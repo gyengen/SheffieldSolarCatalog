@@ -1,0 +1,76 @@
+{
+  "workload": "synthetic",
+  "summary": {
+    "run_id": "0406914e97874452a2d186ebd6211b04",
+    "source": "synthetic",
+    "execution": "finished",
+    "slots": 1,
+    "coverage": {
+      "detections": 1
+    },
+    "gaps": 0,
+    "regions": 1,
+    "whole_spots": 1,
+    "umbrae": 1,
+    "measurements": 6
+  },
+  "wall_seconds": 6.885358635000102,
+  "committed_per_hour": 522.8485821639335,
+  "stages_seconds": {
+    "inference": {
+      "n": 1,
+      "first": 3.206900009899982e-05,
+      "median": 3.206900009899982e-05,
+      "p95": 3.206900009899982e-05,
+      "warm_median": null
+    },
+    "measure": {
+      "n": 1,
+      "first": 0.0819754929998453,
+      "median": 0.0819754929998453,
+      "p95": 0.0819754929998453,
+      "warm_median": null
+    },
+    "prepare_and_align": {
+      "n": 1,
+      "first": 0.04382534700016549,
+      "median": 0.04382534700016549,
+      "p95": 0.04382534700016549,
+      "warm_median": null
+    },
+    "products": {
+      "n": 1,
+      "first": 4.966999767930247e-06,
+      "median": 4.966999767930247e-06,
+      "p95": 4.966999767930247e-06,
+      "warm_median": null
+    },
+    "read": {
+      "n": 1,
+      "first": 4.808003609000025,
+      "median": 4.808003609000025,
+      "p95": 4.808003609000025,
+      "warm_median": null
+    },
+    "segmentation": {
+      "n": 1,
+      "first": 0.06857200600006763,
+      "median": 0.06857200600006763,
+      "p95": 0.06857200600006763,
+      "warm_median": null
+    }
+  },
+  "peak_rss_MiB": 250.45703125,
+  "end_rss_MiB": 250.9765625,
+  "gpu_peak_MiB": null,
+  "output_bytes": 35767,
+  "verification": {
+    "ok": true,
+    "checked": 5,
+    "errors": [],
+    "gaps": 0
+  },
+  "formats": [
+    "sqlite"
+  ]
+}

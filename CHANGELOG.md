@@ -1,0 +1,46 @@
+# Changes
+
+## 0.2.0.dev9 · 15 December 2026
+
+- Pin the supplied U-Net by SHA-256 in the packaged model registry. Include registry bytes in the source digest used for replay. See [installation and hosting](docs/MODEL_RELEASE.md).
+- Add a separate, opt-in YOLOv5x diagnostic for groups missing from aligned HARP bitmaps. Preserve detection boxes and provisional identifiers on error. Standard catalogue processing, masks and scientific settings are unchanged.
+- Use dev8 for exact replay of dev8 records. Earlier examples and their recorded test reports retain their original version.
+
+## 0.2.0.dev8
+
+- Replaced production MorphACWE with a fixed, per-spot two-peak screen and deterministic intensity K-means. The previous method is retained for explicit offline comparison.
+- Schema 2.4 preserves unsplit parent IDs and suppresses unsupported subregion measurements. Review new and legacy counts separately.
+- Recorded field definitions, verification scope and experimental magnetic status. Added a versioned citation, portable recipe, methods draft, plan estimates, progress display, local diagnostics and two offline tutorials.
+- Added numerical and archive regression tests. Trained prediction validation and release permissions remain open.
+
+## 0.2.0.dev7
+
+- Added opt-in magnetic structure, potential-field profiles, energy and decay diagnostics. Schema 2.3 separates these outputs from ordinary spot measurements.
+- Added eleven photospheric descriptors. The default CSV remains at 13 fields.
+- Added post-processing, local field plots, optional layer archives and HTML profile previews. See [magnetic analysis](docs/POTENTIAL.md).
+
+## 0.2.0.dev6
+
+- Added flux, morphology, contrast, quality flags and HARP summaries. Schema 2.2 records the new methods.
+- Public tables default to 13 columns plus a SQLite primary key. Use the all preset for complete tables. The streamed index keeps every measurement.
+- Added catalogue views, evolution plots, Parquet export and a self-contained HTML report. See [output selection](docs/OUTPUTS.md).
+
+## 0.2.0.dev5
+
+- Included a [testing guide](TESTING.md), 84 runnable test cases, derived HMI geometry, an input inventory and per-case results. The test supplement leaves the scientific code unchanged.
+- Corrected the primary area estimates for whole spots, umbrae and penumbra-only masks in both image types. The calculation uses the full spherical Jacobian with cosine latitude and the two cross derivatives.
+- Evaluated centred derivatives with neighbouring coordinates from the parent image. Added local longitude wrapping and propagated missing geometry.
+- Retained the independent `spherical_area_*` corner calculation. Schema 2.1 records the method in exported rows and the area conventions in metadata. Archived dev4 results retain their original values.
+- Added analytical and rotated-grid tests, repeated the HMI comparison on five test patches and checked all ten numbered HARP footprints.
+
+## 0.2.0.dev4
+
+- Added validated plans, a command line, a synthetic offline example, local streaming, status summaries and explicit missing-slot records.
+- Made fresh runs non-destructive and added per-attempt product directories, recoverable snapshots, integrity verification, raw-file relinking and a cleanup preview.
+- Preserved invalid pixels through rotation and added quality flags, valid counts, physical units and HARP-aware feature keys with fractional timestamps.
+- Introduced schema 2.0 and an independent spherical area comparison. Table feature `penumbra` is now `whole_spot`. Use `penumbra_only` for the remaining pixels after removing umbrae. Revisit downstream queries and FITS readers.
+- Added device-side FP32 blending, a low-memory fallback, bounded model caching, label slices, batched centroid transforms and regional field conversion in streaming runs without full-disk figures.
+- Added execution records, machine-readable schemas, tests, benchmark scripts and release documentation.
+
+Preserve earlier catalogues in their original directories. Schema 2.0 uses a fresh streaming index. Legacy `group.penumbra` remains the outer outline.
+

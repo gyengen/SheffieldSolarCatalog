@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+ssc_data/
+*.log
+*.err
+
+*.pth
+*.pt
+.venv/
+build/
+dist/
+*.egg-info/

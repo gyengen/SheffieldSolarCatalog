@@ -1,0 +1,346 @@
+{
+  "slot": "20230701_120000_TAI",
+  "observed_utc": "2023-07-01T11:59:08.900000",
+  "source": "SDO/HMI 45 s continuum, line-of-sight magnetogram and Mharp 720 s bitmaps",
+  "files": [
+    {
+      "file": "hmi.ic_45s.20230701_120000_TAI.2.continuum.fits",
+      "sha256": "e7d95aa57628b6a8da4d12c0c188f8231f49ffde7179c4d7b162f526840594e4"
+    },
+    {
+      "file": "hmi.m_45s.20230701_120000_TAI.2.magnetogram.fits",
+      "sha256": "e0d7463d4ce187b1c69b3128613f3273ea9c2668d852553fdf7017d860876b4c"
+    },
+    {
+      "file": "hmi.Mharp_720s.9699.20230701_120000_TAI.bitmap.fits",
+      "sha256": "4acbcb422ce62f13cfc0bf4f6a01c5e200ca63a67f837b7b5bda499475688af8"
+    },
+    {
+      "file": "hmi.Mharp_720s.9716.20230701_120000_TAI.bitmap.fits",
+      "sha256": "9c1baf0878bb6d92e6c47b2e5a0145dd88f64f379daf4621ec686988ce0fce0e"
+    },
+    {
+      "file": "hmi.Mharp_720s.9720.20230701_120000_TAI.bitmap.fits",
+      "sha256": "49e292abaddcf20c261c46042b2d53194c3a304a80afffa0568d57e1fd431540"
+    },
+    {
+      "file": "hmi.Mharp_720s.9727.20230701_120000_TAI.bitmap.fits",
+      "sha256": "2a56679771835ea182a15c3c6dae74a00cd11c77b387934f1aab35c41a76554b"
+    },
+    {
+      "file": "hmi.Mharp_720s.9729.20230701_120000_TAI.bitmap.fits",
+      "sha256": "d1fb71ac5a102eabc10542c32d67dd9ab32ed24740af87946f4a87f79bd5fded"
+    },
+    {
+      "file": "hmi.Mharp_720s.9738.20230701_120000_TAI.bitmap.fits",
+      "sha256": "65e713dee14d03e3493b3a8843c6504c311863c3621fd8b7989510005fe9fb2b"
+    },
+    {
+      "file": "hmi.Mharp_720s.9741.20230701_120000_TAI.bitmap.fits",
+      "sha256": "8a65cc71651b12e77f079b729b1e28cb200acef36683b4439039b28042dca143"
+    },
+    {
+      "file": "hmi.Mharp_720s.9743.20230701_120000_TAI.bitmap.fits",
+      "sha256": "f3eebc01b06625bbc4b859bc57d8049f69c6b3cdd08de7befec1cca72bf6ae40"
+    },
+    {
+      "file": "hmi.Mharp_720s.9744.20230701_120000_TAI.bitmap.fits",
+      "sha256": "0fc8c47cf79c71433bfa9639b485400cefe1dad109aa05d6d3ab93f794c3697c"
+    },
+    {
+      "file": "hmi.Mharp_720s.9745.20230701_120000_TAI.bitmap.fits",
+      "sha256": "15cfcd7b1b0193fbceb5ef9c778c4b94a89f473610ac270315e3891e77e224b9"
+    },
+    {
+      "file": "hmi.Mharp_720s.9747.20230701_120000_TAI.bitmap.fits",
+      "sha256": "b14e36745aea8718377c281a8f450aaeaed961d5d0a895a2c8eb02980fbdf092"
+    },
+    {
+      "file": "hmi.Mharp_720s.9751.20230701_120000_TAI.bitmap.fits",
+      "sha256": "bdb2a6f9647f3f239d4430b9f53c45a621963754d87a53629f96d875c4b46fdd"
+    },
+    {
+      "file": "hmi.Mharp_720s.9752.20230701_120000_TAI.bitmap.fits",
+      "sha256": "fc1ad9122d044bb25c8ad84ae084c4e93c6e79de1ec42570230fb802a8c16dde"
+    },
+    {
+      "file": "hmi.Mharp_720s.9761.20230701_120000_TAI.bitmap.fits",
+      "sha256": "28cfaee823f68bc82b41fdc8072d0c9f5efb062fd5bca785c1bdf36f134e85fe"
+    },
+    {
+      "file": "hmi.Mharp_720s.9762.20230701_120000_TAI.bitmap.fits",
+      "sha256": "97147fca1379bedd3e50df9aee45dc095872e8644a40b13874b3a91eed10aedf"
+    },
+    {
+      "file": "hmi.Mharp_720s.9763.20230701_120000_TAI.bitmap.fits",
+      "sha256": "6ada42b8548746bfafacd35e43dc30faa9567b9051e6a6cb289dcb9972f92ccb"
+    },
+    {
+      "file": "hmi.Mharp_720s.9765.20230701_120000_TAI.bitmap.fits",
+      "sha256": "d9b43420dcac257a111eecc154547f10605426ac5ce974589f4106ec9db3f7f2"
+    }
+  ],
+  "shape": [
+    4096,
+    4096
+  ],
+  "continuum_wcs": {
+    "WCSAXES": 2,
+    "CRPIX1": 2059.9126299829,
+    "CRPIX2": 2042.7406484996,
+    "PC1_2": -8.8796109095505e-20,
+    "PC2_1": 2.0881706788671e-19,
+    "CDELT1": 0.00014001372777778,
+    "CDELT2": 0.00014001372777778,
+    "CUNIT1": "deg",
+    "CUNIT2": "deg",
+    "CTYPE1": "HPLN-TAN",
+    "CTYPE2": "HPLT-TAN",
+    "CRVAL1": 0.0,
+    "CRVAL2": 0.0,
+    "LONPOLE": 180.0,
+    "LATPOLE": 0.0,
+    "MJDREF": 0.0,
+    "DATE-OBS": "2023-07-01T11:59:08.900",
+    "MJD-OBS": 60126.499408565,
+    "DATE-AVG": "2023-07-01T11:59:31.359",
+    "MJD-AVG": 60126.499668507,
+    "RSUN_REF": 696000000.0,
+    "DSUN_OBS": 152103709167.01,
+    "HGLN_OBS": 0.013397475480861,
+    "HGLT_OBS": 2.86334562
+  },
+  "magnetogram_wcs": {
+    "WCSAXES": 2,
+    "CRPIX1": 2059.9126299829,
+    "CRPIX2": 2042.7406484996,
+    "PC1_2": -8.8796109095505e-20,
+    "PC2_1": 2.0881706788671e-19,
+    "CDELT1": 0.00014001372777778,
+    "CDELT2": 0.00014001372777778,
+    "CUNIT1": "deg",
+    "CUNIT2": "deg",
+    "CTYPE1": "HPLN-TAN",
+    "CTYPE2": "HPLT-TAN",
+    "CRVAL1": 0.0,
+    "CRVAL2": 0.0,
+    "LONPOLE": 180.0,
+    "LATPOLE": 0.0,
+    "MJDREF": 0.0,
+    "DATE-OBS": "2023-07-01T11:59:08.900",
+    "MJD-OBS": 60126.499408565,
+    "DATE-AVG": "2023-07-01T11:59:31.359",
+    "MJD-AVG": 60126.499668507,
+    "RSUN_REF": 696000000.0,
+    "DSUN_OBS": 152103709167.01,
+    "HGLN_OBS": 0.013397475480861,
+    "HGLT_OBS": 2.86334562
+  },
+  "harps": {
+    "9699": {
+      "noaa": 13340,
+      "lo": [
+        3637,
+        2486
+      ],
+      "hi": [
+        3876,
+        3032
+      ],
+      "origin_error_px": 8.72201924229474e-06
+    },
+    "9716": {
+      "noaa": 13341,
+      "lo": [
+        3573,
+        1218
+      ],
+      "hi": [
+        3907,
+        1738
+      ],
+      "origin_error_px": 3.89572801974961e-05
+    },
+    "9720": {
+      "noaa": 13345,
+      "lo": [
+        3777,
+        2239
+      ],
+      "hi": [
+        3920,
+        2610
+      ],
+      "origin_error_px": 3.506228398966001e-05
+    },
+    "9727": {
+      "noaa": 13348,
+      "lo": [
+        3060,
+        899
+      ],
+      "hi": [
+        3412,
+        1096
+      ],
+      "origin_error_px": 2.6026009859201957e-05
+    },
+    "9729": {
+      "noaa": 13354,
+      "lo": [
+        2617,
+        2225
+      ],
+      "hi": [
+        3507,
+        2784
+      ],
+      "origin_error_px": 2.039693676741011e-05
+    },
+    "9738": {
+      "noaa": 13355,
+      "lo": [
+        1315,
+        1335
+      ],
+      "hi": [
+        1760,
+        1636
+      ],
+      "origin_error_px": 7.4417064493098364e-06
+    },
+    "9741": {
+      "noaa": 0,
+      "lo": [
+        1508,
+        1577
+      ],
+      "hi": [
+        1896,
+        1786
+      ],
+      "origin_error_px": 4.462445580214587e-06
+    },
+    "9743": {
+      "noaa": 0,
+      "lo": [
+        1496,
+        2457
+      ],
+      "hi": [
+        1627,
+        2579
+      ],
+      "origin_error_px": 6.885550410869422e-06
+    },
+    "9744": {
+      "noaa": 0,
+      "lo": [
+        2107,
+        2376
+      ],
+      "hi": [
+        2395,
+        2532
+      ],
+      "origin_error_px": 7.630151166906261e-06
+    },
+    "9745": {
+      "noaa": 0,
+      "lo": [
+        1853,
+        1552
+      ],
+      "hi": [
+        1962,
+        1615
+      ],
+      "origin_error_px": 3.953820241440232e-06
+    },
+    "9747": {
+      "noaa": 13357,
+      "lo": [
+        679,
+        1469
+      ],
+      "hi": [
+        1421,
+        1894
+      ],
+      "origin_error_px": 7.269252598619458e-06
+    },
+    "9751": {
+      "noaa": 13359,
+      "lo": [
+        193,
+        1171
+      ],
+      "hi": [
+        715,
+        1864
+      ],
+      "origin_error_px": 4.289443092049496e-05
+    },
+    "9752": {
+      "noaa": 13360,
+      "lo": [
+        290,
+        2392
+      ],
+      "hi": [
+        902,
+        2993
+      ],
+      "origin_error_px": 5.405651400415276e-05
+    },
+    "9761": {
+      "noaa": 0,
+      "lo": [
+        769,
+        2827
+      ],
+      "hi": [
+        914,
+        2933
+      ],
+      "origin_error_px": 4.413675628957858e-05
+    },
+    "9762": {
+      "noaa": 13361,
+      "lo": [
+        267,
+        2565
+      ],
+      "hi": [
+        574,
+        3117
+      ],
+      "origin_error_px": 4.235709827087983e-05
+    },
+    "9763": {
+      "noaa": 0,
+      "lo": [
+        2322,
+        1400
+      ],
+      "hi": [
+        2378,
+        1432
+      ],
+      "origin_error_px": 1.4411744689822441e-05
+    },
+    "9765": {
+      "noaa": 0,
+      "lo": [
+        574,
+        995
+      ],
+      "hi": [
+        787,
+        1169
+      ],
+      "origin_error_px": 2.1393398985115573e-05
+    }
+  },
+  "masks_sha256": "7d18f365154de4d9c0d273c4f6d261d83f017457e884b7ef778e49f602138dc2"
+}
