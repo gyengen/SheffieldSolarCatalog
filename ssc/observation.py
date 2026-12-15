@@ -94,7 +94,7 @@ class HarpPatch:
     time : HARP record time.
     bottom_left, top_right : bounding box ``(x, y)`` in the *raw* HMI pixel
         frame, as stored in the HARP header.
-    bitmap : the HARP bitmap. SSC retains codes >1, including patch membership.
+    bitmap : the HMI bitmap. Codes 33 and 34 identify members of this HARP.
     crota2 : orientation of the bitmap (degrees); 180 means the raw image is
         upside down relative to the prepared (north-up) images.
     """

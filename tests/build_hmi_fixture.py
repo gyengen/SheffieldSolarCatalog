@@ -1,4 +1,4 @@
-"""Rebuild the offline geometry fixture from a complete 1 July 2023 HMI slot.
+"""Rebuild the historical geometry fixture from a complete 1 July 2023 HMI slot.
 
 Run this script explicitly when reviewing a fixture update. Tests never generate
 their own expected inputs. Only numerical pointing data and binary masks are kept.
@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 
 from ssc import Observation
-from ssc.alignment import align_harp, verify_pair
+from ssc.alignment import _aligned_bitmap, verify_pair
 from ssc.preprocess import prepare_map
 
 SLOT = "20230701_120000_TAI"
@@ -59,7 +59,7 @@ def build(root, destination):
     )
     masks = {}
     for patch in obs.harps:
-        lo, hi, mask, err = align_harp(patch, continuum)
+        lo, hi, bitmap, err = _aligned_bitmap(patch, continuum)
         key = str(patch.harpnum)
         if key in data["harps"]:
             raise ValueError(f"Duplicate HARP {key}")
@@ -68,8 +68,9 @@ def build(root, destination):
         )
         if patch.is_numbered:
             finite = np.isfinite(continuum.data[lo[1] : hi[1] + 1, lo[0] : hi[0] + 1])
-            # Bit 0 records aligned bitmap membership. Bit 1 records
-            # membership after removing pixels without usable continuum.
+            # Preserve the original area benchmark, including external code 2.
+            # Bit 1 restricts that historical footprint to finite continuum.
+            mask = bitmap > 1
             masks[key] = mask.astype(np.uint8) + 2 * (mask & finite).astype(np.uint8)
     if len(masks) != 10:
         raise ValueError("The reference observation must contain ten numbered patches")

@@ -9,6 +9,7 @@ from importlib import metadata
 from pathlib import Path
 
 from . import detect, neural
+from .alignment import HARP_MEMBER_CODES
 from .measure import AREA_METHOD, COMPARISON_AREA_METHOD, SOLAR_RADIUS_KM
 from .preprocess import MODEL_LIMB_CUT
 
@@ -86,7 +87,9 @@ def method():
         overlap=neural.OVERLAP_SIZE,
         merge="cosine_weighted_mean",
         threshold_gt=neural.PROBABILITY_THRESHOLD,
-        harp="nearest pixel, bitmap > 1, numbered regions",
+        harp="nearest-neighbour selection of bitmap codes "
+        + " and ".join(map(str, HARP_MEMBER_CODES))
+        + " in numbered HARPs",
         connectivity=8,
         umbra=detect.umbra_method(),
         measurement_status=measurement_status(),

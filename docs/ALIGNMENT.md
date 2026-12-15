@@ -1,4 +1,4 @@
-# Registration in 0.2.0.dev5
+# Registration and HARP membership
 
 The continuum is the reference grid. After north-up rotation SSC removes
 symmetric padding to preserve the original HMI sampling and dimensions.
@@ -10,9 +10,15 @@ observations. The registration check adds no further interpolation after north-u
 For Mharp files, SSC converts the parent CCD reference pixel, patch offset,
 plate scale and roll into a local TAN projection. It checks the patch origin
 against CRVAL within 0.5 pixel. It projects the patch edges, then maps each
-target pixel centre back to the nearest source class. The existing >1 filter
-includes quiet on-patch code 33 and active codes 2 and 34. A future comparison
-should quantify how a membership-only filter changes spot attribution.
+target pixel centre back to the nearest source class.
+
+As of 0.2.0.dev10, SSC retains codes 33 and 34, the weak-field and strong-field
+members of the patch. Code 2 denotes strong field outside the patch. See
+[Bobra et al. (2014), Table A.2](https://doi.org/10.1007/s11207-014-0529-3).
+SSC intersects the full-disk prediction with these members and finite continuum
+samples before labelling connected components. The YOLO coverage check uses
+the same membership rule, including for unnumbered patches. The independent
+overlap diagnostic still flags pixels shared by retained spot masks.
 
 Pass the prepared continuum map to HarpPatch.roi_and_mask(continuum).
 The old width and height arguments alone cannot express pointing or roll.
@@ -60,3 +66,25 @@ nearest-sample active codes (2, 34) and quiet codes (1, 33) independently,
 then compare the median absolute prepared radial field over each set,
 ignoring non-finite values. Active exceeded quiet in all 10 numbered regions.
 This single observation cannot establish general or subpixel accuracy.
+
+## Membership check
+
+For the 1 July 2023 12:00 TAI reference slot, the 10 numbered HARP boxes
+included four pairs with shared pixels under the historical filter. With
+membership enforced, the aligned masks have 441,163 member pixels before
+the continuum validity check and no shared pixels.
+
+The following comparison uses the same full-disk U-Net prediction and
+component filters under both rules.
+
+| Bitmap selection | Whole-spot entries | Pixel assignments | Distinct spot pixels |
+|---|---:|---:|---:|
+| dev9, values greater than one | 49 | 19,050 | 18,971 |
+| dev10, codes 33 and 34 | 46 | 18,971 | 18,971 |
+
+The 79 spot pixels previously attributed to HARP 9762 had code 2 there.
+They remain part of one detection in HARP 9752. This checks attribution
+on one observation. It does not establish the physical number of sunspots.
+Use the original data and a fresh output directory to regenerate labels,
+local feature IDs and regional totals. The coordinate frame, pixel-area
+calculation, magnetic polarity convention and measurement units are unchanged.

@@ -4,7 +4,7 @@ The [reference U-Net](https://github.com/cjing00923/Automated-Sunspot-Segmentati
 
 SSC rotates the 4096 × 4096 continuum north-up, applies limb-darkening correction, masks beyond 0.99 solar radii, fills invalid samples only in the model input, scales to 8-bit grayscale levels and flips vertically. It merges 16 overlapping predictions by a cosine-weighted FP32 mean, flips back and retains probabilities strictly above 0.5. The upstream maximum merge can give different masks. The integration tests check the SSC blending arithmetic separately from trained-model accuracy.
 
-SSC intersects the result with each aligned, numbered HARP using bitmap values greater than one. Connectivity is eight and the retained contour area must exceed one square pixel. Continuous outer masks can merge adjoining spots. The cutoff cannot eliminate all small islands. A HARP selection can include quiet pixels and share pixels with neighbouring patches.
+SSC intersects the result with finite continuum samples and the [member pixels](ALIGNMENT.md) of each aligned, numbered HARP (bitmap codes 33 and 34). Connectivity is eight and the retained contour area must exceed one square pixel. Continuous outer masks can merge adjoining spots. The cutoff cannot eliminate all small islands. SSC flags any remaining shared detections.
 
 ## Umbra separation
 

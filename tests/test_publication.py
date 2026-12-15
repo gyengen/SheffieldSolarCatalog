@@ -124,11 +124,14 @@ def test_products_are_citable_verifiable_and_experimental(tmp_path, capsys):
     assert "mean_bz" not in info["field_definitions"]
     assert info["method"]["measurement_status"]["magnetic"] == "experimental"
     assert info["method"]["umbra"] == info["model"]["umbra_refinement"]
+    assert info["model"]["harp_member_codes"] == [33, 34]
+    assert "bitmap codes 33 and 34" in info["method"]["harp"]
     assert c.describe("lon_deg") == ssc.describe("lon_deg")
     for name in ("run_config.json", "CITATION.bib", "METHODS.md"):
         assert tmp_path / name in c.files
         assert info["files"][name] == product(tmp_path / name)
     methods = c.methods()
+    assert info["method"]["harp"] in methods
     assert "K-means" in methods and "10.3847/1538-4357/ae22d6" in methods
     assert "synthetic" in methods and "experimental" in methods
     assert "MorphACWE" not in methods and c.summary()["run_id"] in methods

@@ -1,12 +1,12 @@
 # Sheffield Solar Catalog
 
-**0.2.0.dev9 • research preview • Python 3.10 or later**
+**0.2.0.dev10 • research preview • Python 3.10 or later**
 
 SSC turns matched SDO/HMI continuum images, line-of-sight magnetograms and HARP bitmaps into active-region figures, labelled cutouts and sunspot measurements. A single-channel U-Net predicts the whole spot. A two-peak screen and fixed K-means split identify darker cores inside eligible whole spots. Magnetic measurements use a radial-field approximation and are **experimental**.
 
 **Real observations.** Install the neural dependencies and set `SSC_UNET_CHECKPOINT` to the supplied local U-Net file. SSC verifies the SHA-256 stored in [models.json](ssc/models.json). The release address is planned. [Installation and optional YOLO coverage check](docs/MODEL_RELEASE.md) explains how to use the files before publication. Independent scientific validation is pending.
 
-**Release evidence.** [135 tests passed](test-results/dev9-tests.xml) with two GPU checks skipped. See [known limitations](docs/KNOWN_ISSUES.md) before using measurements in a paper.
+**HARP membership in dev10.** SSC now selects bitmap codes 33 and 34 before labelling spots. This excludes strong-field pixels outside the patch. On the [reference observation](docs/ALIGNMENT.md#membership-check), three duplicate entries disappeared while all 18,971 distinct spot pixels were retained. Reprocess older observations in a fresh output directory before comparing regional totals. See [known limitations](docs/KNOWN_ISSUES.md).
 
 **Area correction in dev5.** Use `area_msh` for the corrected area in millionths of a solar hemisphere. Check `area_method` before combining results from different releases. Existing tables keep their original numbers. See [validation](docs/VALIDATION.md) and [recalculating from saved masks](docs/STREAMING.md#correcting-earlier-measurements).
 
@@ -25,7 +25,7 @@ ssc inspect my-example
 ssc verify my-example
 ```
 
-On Windows PowerShell, use `.venv\Scripts\Activate.ps1` to activate the environment. To install the packaged wheel, run `python -m pip install dist/sheffield_solar_catalog-0.2.0.dev9-py3-none-any.whl`.
+On Windows PowerShell, use `.venv\Scripts\Activate.ps1` to activate the environment. To install the packaged wheel, run `python -m pip install dist/sheffield_solar_catalog-0.2.0.dev10-py3-none-any.whl`.
 
 ```python
 import ssc

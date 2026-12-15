@@ -6,6 +6,10 @@ from scipy.ndimage import map_coordinates
 # Maximum geometric mismatch before reusing the same integer pixel indices.
 MAX_OFFSET = 0.5
 
+# HMI BITMAP, Bobra et al. (2014), Table A.2. Both weak and strong
+# fields can belong to a patch. Code 2 is strong field outside it.
+HARP_MEMBER_CODES = (33, 34)
+
 
 class AlignmentError(ValueError):
     """The available geometry cannot support a common pixel grid."""
@@ -76,6 +80,12 @@ def _patch_wcs(harp):
 
 
 def align_harp(harp, continuum):
+    """Return inclusive bounds, the registered membership mask and origin error."""
+    lo, hi, bitmap, error = _aligned_bitmap(harp, continuum)
+    return lo, hi, np.isin(bitmap, HARP_MEMBER_CODES), error
+
+
+def _aligned_bitmap(harp, continuum):
     """Inverse sample the categorical bitmap at continuum pixel centres."""
     source, error = _patch_wcs(harp)
     target = continuum.wcs
@@ -94,9 +104,5 @@ def align_harp(harp, continuum):
     local = _project(target, source, np.column_stack((x.ravel(), y.ravel())))
     # Nearest neighbour preserves discrete activity classes. Never interpolate
     # the category values or extend edge pixels beyond their half-pixel support.
-    # Preserve SSC selection (>1 includes 2, 33 and 34). Code 33 is
-    # quiet inside a patch, so this is not an activity-only classifier.
-    active = map_coordinates(
-        (harp.bitmap > 1).astype(np.uint8), local.T[::-1], order=0, mode="grid-constant", cval=0
-    )
-    return lo, hi, active.reshape(x.shape).astype(bool), error
+    bitmap = map_coordinates(harp.bitmap, local.T[::-1], order=0, mode="grid-constant", cval=0)
+    return lo, hi, bitmap.reshape(x.shape), error

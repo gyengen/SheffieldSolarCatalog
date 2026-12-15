@@ -1,5 +1,11 @@
 # Changes
 
+## 0.2.0.dev10 · 15 December 2026
+
+- Restrict catalogue masks and the optional YOLO coverage check to HMI bitmap codes 33 and 34. Code 2 denotes strong field outside the patch. The previous filter could duplicate detections, area and unsigned flux across neighbouring regions.
+- Record the membership codes and aligned member counts. Retain the independent overlap warning. On the [1 July 2023 reference observation](docs/ALIGNMENT.md#membership-check), the change removes three duplicate detections and preserves all 18,971 distinct spot pixels.
+- Use a fresh output directory to recompute earlier results. Local spot IDs and regional totals can change. The area formula, field conversion and model weights are unchanged. Use the original SSC version for exact replay.
+
 ## 0.2.0.dev9 · 15 December 2026
 
 - Pin the supplied U-Net by SHA-256 in the packaged model registry. Include registry bytes in the source digest used for replay. See [installation and hosting](docs/MODEL_RELEASE.md).

@@ -73,6 +73,7 @@ def test_error_preserves_report(tmp_path, monkeypatch):
     with pytest.raises(MissingHarpError, match="UNKNOWN_yolo_1") as exc:
         yolo_check.check_observation(obs, "yolo.pt", report_path=p)
     assert json.loads(p.read_text()) == exc.value.report
+    assert exc.value.report["harp_member_codes"] == [33, 34]
 
 
 def test_registry_download_target():

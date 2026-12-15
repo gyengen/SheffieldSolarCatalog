@@ -84,6 +84,13 @@ Regional totals use only whole-spot continuum areas and whole-spot magnetic flux
 
 ## Images and provenance
 
+From dev10, `model.harp_member_codes` records the accepted HMI bitmap values.
+Each entry in `observations[].alignment.harps[]` reports `member_pixels` on
+the aligned grid before continuum filtering. A `no_members` status means
+the patch has no member pixels at this time. Its regional row still records
+zero detections. Check this status before interpreting a zero as an observed
+quiet region. The YOLO report records the same codes in `harp_member_codes`.
+
 Regional FITS primary data contain the prepared cutout, units, WCS, time, NOAA, HARPNUM, inclusive zero-based ROI corners in the parent image and a processing history. Label extensions `WHOLE_SPOT`, `UMBRA` and `PENUMBRA_ONLY` use zero for background. `LAT` and `LON` store Stonyhurst degrees. The historical group attributes `penumbra` and `penumbra_mask` retain their whole-spot meaning. Prefer `group.label_mask("whole_spot")` or `group.penumbra_only_mask`.
 
 The manifest records settings, source digest, method, checkpoint identity, query strings, FITS inventory, execution segments, flags, offsets, staged timings, output hashes and one entry per requested slot. The segment records Python, libraries, platform, thread settings, device information when available and numerical options. A file SHA-256 covers the original bytes. The source SHA-256 combines each installed SSC Python filename, a zero byte, the file bytes and a zero byte in sorted filename order. Timing fields are seconds. `segmentation` includes `prepare_and_align` and `inference`. Do not add a parent timer to its children.

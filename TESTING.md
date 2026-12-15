@@ -55,7 +55,7 @@ The [numerical WCS information](tests/data/hmi-20230701.json) and [compressed re
 
 For the five 32 × 32 pixel rectangles, the tests compare the earlier gradient product, the full spherical Jacobian, spherical triangles at the pixel corners and a cross product of three-dimensional tangent vectors. At latitude 35.21° and longitude −0.41° relative to the central meridian, the earlier calculation gives 66.9326 millionths of a solar hemisphere. The Jacobian gives 54.68385 and the corner calculation gives 54.68385 at this precision. The difference of 22.40% applies to this rectangle.
 
-For each numbered footprint, the tests check the pixel count, total area difference and maximum individual-pixel difference. Overlapping regions can share pixels. The independent analytic integral tests use neither solar maps nor the comparison code.
+The frozen area benchmark retains the pre-dev10 selection (`bitmap > 1`) so the original pixel counts, shared pixels and area comparisons remain reproducible. The full-resolution test checks the historical masks separately from the [current membership rule](docs/ALIGNMENT.md#membership-check). It verifies that code 2 is excluded, all 441,163 aligned member pixels are retained before continuum filtering and no two numbered patches share a member pixel on this observation.
 
 | Check | Regression threshold |
 |---|---:|

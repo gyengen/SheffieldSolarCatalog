@@ -8,7 +8,7 @@ import pytest
 from astropy.wcs import WCS
 
 from ssc import pipeline
-from ssc.alignment import AlignmentError, align_harp, verify_pair
+from ssc.alignment import AlignmentError, _aligned_bitmap, align_harp, verify_pair
 from ssc.observation import HarpPatch, Observation
 
 
@@ -30,7 +30,7 @@ def patch():
         datetime(2023, 7, 1),
         (2, 1),
         (4, 2),
-        np.array([[2, 1, 1], [33, 34, 1]]),
+        np.array([[2, 1, 0], [33, 34, 35]]),
         180.0,
         dict(
             IMCRPIX1=6.0,
@@ -61,7 +61,7 @@ def test_flip_inclusive_bounds_and_categories():
     lo, hi, mask, error = align_harp(h, image())
     assert tuple(lo) == (6, 6) and tuple(hi) == (8, 7)
     assert error < 1e-6
-    np.testing.assert_array_equal(mask, [[False, True, True], [False, False, True]])
+    np.testing.assert_array_equal(mask, [[False, True, True], [False, False, False]])
 
 
 def test_quarter_turn():
@@ -69,7 +69,7 @@ def test_quarter_turn():
     h.geometry.update(CROTA2=90.0, CRVAL1=3.0, CRVAL2=-3.0)
     lo, hi, mask, _ = align_harp(h, image())
     assert tuple(lo) == (7, 1) and tuple(hi) == (8, 3)
-    np.testing.assert_array_equal(mask, np.rot90(h.bitmap > 1, -1))
+    np.testing.assert_array_equal(mask, [[True, False], [True, False], [False, False]])
 
 
 @pytest.mark.parametrize("change", [dict(CRVAL1=4.0), dict(IMCRPIX2=None)])
@@ -91,14 +91,46 @@ def test_pipeline(monkeypatch, tmp_path):
         pipeline, "predict_full_disk", lambda data, **kw: (data > 0, data, {"architecture": "stub"})
     )
     catalog = pipeline.contour(obs, strict=True)
-    assert catalog[0].penumbra_mask.sum() == 3
+    assert catalog[0].whole_spot_mask.sum() == 2
     catalog.save(tmp_path, formats=())
     info = json.loads((tmp_path / "catalog_metadata.json").read_text())
     assert info["model"]["alignment"][0]["harps"][0]["status"] == "processed"
+    assert info["model"]["harp_member_codes"] == [33, 34]
     obs.prepared = lambda: (image(), image(dx=1))
     with pytest.raises(AlignmentError):
         pipeline.contour(obs, strict=True)
     assert len(pipeline.contour(obs)) == 0
+
+
+def test_external_field_does_not_duplicate_a_neighbouring_spot():
+    from dataclasses import replace
+
+    h = patch()
+    other = replace(h, harpnum=2, noaa=12346, bitmap=np.full_like(h.bitmap, 2))
+    obs = Observation(h.time, None, None, [h, other])
+    obs.prepared = lambda: (image(), image())
+
+    def predict(data, **kwargs):
+        return data > 0, None, {}
+
+    groups, info = pipeline._contour_one(obs, None, "cpu", True, predictor=predict)
+    assert [g.whole_spot_mask.sum() for g in groups] == [2, 0]
+    assert not any(g.overlap for g in groups)
+    alignment = info["alignment"]
+    assert alignment["shared_spot_pixels"] == [{"harps": [2, 1], "pixels": 0}]
+    assert alignment["harps"][1]["status"] == "no_members"
+    assert [record["member_pixels"] for record in alignment["harps"]] == [2, 0]
+
+
+def test_yolo_coverage_uses_membership_after_rotation():
+    from ssc.yolo_check import match_groups
+
+    h, c = patch(), image()
+    lo, _, mask, _ = align_harp(h, c)
+    # One-pixel detector boxes on codes 2, 33 and 34, using top-down PNG rows.
+    boxes = [[x, y, x + 1, y + 1, "A", 0.9] for x, y in ((8, 1), (8, 2), (7, 2))]
+    report = match_groups(boxes, [(h.noaa, *lo, mask)], c.data.shape)
+    assert [r["box_xyxy"] for r in report["missing"]] == [boxes[0][:4]]
 
 
 @pytest.fixture(scope="module")
@@ -138,14 +170,13 @@ def test_real_hmi(full_hmi):
         lo, hi, mask, error = align_harp(h, c)
         assert error <= 0.5
         assert mask.shape == tuple((hi - lo + 1)[::-1])
-        assert mask.any() == (h.bitmap > 1).any()
+        assert mask.any() == np.isin(h.bitmap, (33, 34)).any()
 
 
 @pytest.mark.external_hmi
 def test_raw_slot_matches_offline_fixture_and_magnetic_reference(full_hmi):
     """Validate the derived fixture and both field paths against the original FITS."""
     import json
-    from dataclasses import replace
     from pathlib import Path
 
     from astropy import units as u
@@ -162,6 +193,7 @@ def test_raw_slot_matches_offline_fixture_and_magnetic_reference(full_hmi):
     los = prepare_map(obs.magnetogram, "magnetogram", radial=False)
     assert len(obs.harps) == 17
     tested = set()
+    members = np.zeros(continuum.data.shape, dtype=bool)
     with np.load(directory / "hmi-20230701.npz", allow_pickle=False) as saved:
         for h in obs.harps:
             lo, hi, mask, err = align_harp(h, continuum)
@@ -174,24 +206,31 @@ def test_raw_slot_matches_offline_fixture_and_magnetic_reference(full_hmi):
             tested.add(key)
             box = np.s_[lo[1] : hi[1] + 1, lo[0] : hi[0] + 1]
             finite = np.isfinite(continuum.data[box])
-            np.testing.assert_array_equal(mask, (saved[key] & 1) != 0)
-            np.testing.assert_array_equal(mask & finite, (saved[key] & 2) != 0)
+            # The frozen area benchmark used the pre-dev10 selection. Check it
+            # separately from the current membership rule on the same grid.
+            _, _, codes, _ = _aligned_bitmap(h, continuum)
+            np.testing.assert_array_equal(codes > 1, (saved[key] & 1) != 0)
+            np.testing.assert_array_equal((codes > 1) & finite, (saved[key] & 2) != 0)
+            np.testing.assert_array_equal(mask, (codes == 33) | (codes == 34))
+            assert not (members[box] & mask).any()
+            members[box] |= mask
+            if h.harpnum == 9762:
+                assert (codes == 2).sum() == 1142 and not mask.any()
             cutout = los.submap(lo * u.pix, top_right=hi * u.pix)
             regional = los_to_bz(cutout, parent=los, origin=lo).data
             np.testing.assert_allclose(
                 regional, global_field.data[box], atol=1e-7, rtol=1e-9, equal_nan=True
             )
-            # For this observation only, compare the absolute field in each
-            # class after separate nearest-neighbour resampling of its bitmap.
+            # Field strength and patch membership are independent categories.
             medians = []
-            for codes in ((2, 34), (1, 33)):
-                categorical = replace(h, bitmap=2 * np.isin(h.bitmap, codes).astype(np.uint8))
-                _, _, selected, _ = align_harp(categorical, continuum)
+            for classes in ((2, 34), (1, 33)):
+                selected = np.isin(codes, classes)
                 field = np.abs(regional[selected & np.isfinite(regional)])
                 assert field.size
                 medians.append(np.median(field))
             assert medians[0] > medians[1]
         assert tested == set(saved.files) and len(tested) == 10
+        assert members.sum() == 441163
 
 
 @pytest.mark.external_hmi

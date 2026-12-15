@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial import cKDTree
 
-from .alignment import align_harp, verify_pair
+from .alignment import HARP_MEMBER_CODES, align_harp, verify_pair
 from .neural import MODELS, predict_full_disk
 from .observation import Observation
 
@@ -68,8 +68,8 @@ def check_observation(obs, yolo, *, report_path=None):
     for harp in obs.harps:
         if abs((harp.time - obs.time).total_seconds()) > 720:
             raise ValueError("HARP outside 12 minute matching window")
-        lo, _, active, _ = align_harp(harp, continuum)
-        patches.append((harp.noaa, *lo, active))
+        lo, _, member, _ = align_harp(harp, continuum)
+        patches.append((harp.noaa, *lo, member))
     path = Path(yolo)
     if _sha256(path) != MODELS["yolo"]["sha256"]:
         raise ValueError("YOLO SHA-256 mismatch")
@@ -80,6 +80,7 @@ def check_observation(obs, yolo, *, report_path=None):
     report.update(
         time=obs.time.isoformat(),
         harps=len(patches),
+        harp_member_codes=list(HARP_MEMBER_CODES),
         unet_sha256=digest,
         yolo_sha256=MODELS["yolo"]["sha256"],
         boxes=boxes,

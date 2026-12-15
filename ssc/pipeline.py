@@ -6,7 +6,7 @@ import logging
 
 import numpy as np
 
-from .alignment import MAX_OFFSET, align_harp, verify_pair
+from .alignment import HARP_MEMBER_CODES, MAX_OFFSET, align_harp, verify_pair
 from .catalog import Catalog, SunspotGroup
 from .detect import components, disk_maximum, separate_umbrae, umbra_method
 from .index import CatalogIndex
@@ -79,6 +79,7 @@ def _contour_one(
     model_info["alignment"] = checks
     model_info["time_scale"] = "UTC"
     model_info["component_connectivity"] = 8
+    model_info["harp_member_codes"] = list(HARP_MEMBER_CODES)
     model_info["area_method"] = AREA_METHOD
     model_info["comparison_area_method"] = COMPARISON_AREA_METHOD
     model_info["umbra_refinement"] = umbra_method()
@@ -100,21 +101,22 @@ def _contour_one(
         }
         checks["harps"].append(record)
         try:
-            bl, tr, active, origin_error = align_harp(harp, continuum)
+            bl, tr, member, origin_error = align_harp(harp, continuum)
             record["origin_error_px"] = origin_error
+            record["member_pixels"] = int(member.sum())
             x0, y0 = (int(v) for v in bl)
             x1, y1 = (int(v) for v in tr)
             if not (0 <= x0 <= x1 < nx and 0 <= y0 <= y1 < ny):
                 raise ValueError(f"HARP bounds {bl}, {tr} outside {(nx, ny)}")
             c_sub = continuum.submap(bottom_left=bl * u.pixel, top_right=tr * u.pixel)
             nn_region = disk_mask[y0 : y1 + 1, x0 : x1 + 1]
-            if c_sub.data.shape != active.shape or nn_region.shape != active.shape:
+            if c_sub.data.shape != member.shape or nn_region.shape != member.shape:
                 raise ValueError(
-                    f"HARP/model mask {active.shape} does not match cutout/ROI "
+                    f"HARP/model mask {member.shape} does not match cutout/ROI "
                     f"{c_sub.data.shape}/{nn_region.shape}"
                 )
             # Off-limb pixels were zero-filled for inference only.
-            valid = nn_region & active & np.isfinite(c_sub.data)
+            valid = nn_region & member & np.isfinite(c_sub.data)
             penumbra_contours, spots = components(valid)
             whole_spot = spots > 0
             umbra_contours, cores, umbra_parent_spot_ids, unsplit = separate_umbrae(
@@ -141,7 +143,7 @@ def _contour_one(
                     else probabilities[y0 : y1 + 1, x0 : x1 + 1].copy(),
                 )
             )
-            record["status"] = "processed"
+            record["status"] = "processed" if record["member_pixels"] else "no_members"
         except Exception as exc:
             record.update(status="skipped", reason=str(exc))
             if strict:

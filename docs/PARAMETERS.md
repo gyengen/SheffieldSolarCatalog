@@ -65,7 +65,7 @@ Internal constants in `ssc/neural.py`:
 | Tile stride | 1024 pixels |
 | Overlap | 256 pixels; cosine-weighted probability averaging |
 | Probability cutoff | 0.5 |
-| HARP handling | Intersect predictions with each numbered HARP bitmap |
+| HARP handling | Intersect predictions with finite continuum samples and bitmap codes 33 or 34 of each numbered HARP before labelling |
 | Preprocessing | North-up, limb-darkening corrected, outer 1% trimmed |
 
 Input scaling and vertical orientation follow the reference grayscale PNG path. SSC uses its own cosine-weighted merge.
