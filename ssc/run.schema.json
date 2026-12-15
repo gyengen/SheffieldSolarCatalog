@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sheffield Solar Catalog streamed run 2.4",
+  "type": "object",
+  "required": ["software","software_version","schema_version","run_id","created_utc","updated_utc","method","detections","field_definitions","model","segments","settings","execution","status","coverage","gaps","observations","inventory","queries","files"],
+  "properties": {
+    "software":{"const":"Sheffield Solar Catalog"},
+    "software_version":{"type":"string"},
+    "schema_version":{"const":"2.4"},
+    "run_id":{"type":"string","pattern":"^[a-f0-9]{32}$"},
+    "status":{"enum":["complete","partial","interrupted"]},
+    "execution":{"enum":["finished","interrupted"]},
+    "coverage":{"type":"object","additionalProperties":{"type":"integer","minimum":0}},
+    "gaps":{"type":"integer","minimum":0},
+    "method":{"type":"object","required":["quality_policy","area","comparison_area","solar_radius_km","umbra","measurement_status","threshold_gt","merge"],
+      "properties":{
+        "umbra":{"type":"object","required":["method","clusters","peak_height","peak_prominence","peak_distance","reference_doi"],"properties":{
+          "method":{"const":"K-means"},"clusters":{"const":2},"peak_height":{"const":10},"peak_prominence":{"const":2},"peak_distance":{"const":90}}},
+        "measurement_status":{"type":"object","required":["magnetic","potential_field"],"properties":{"magnetic":{"const":"experimental"},"potential_field":{"const":"experimental"}}},
+        "area":{"const":"spherical_jacobian_v1"},"comparison_area":{"const":"spherical_corners_v1"},"solar_radius_km":{"type":"number","exclusiveMinimum":0}}},
+    "detections":{"type":"object","required":["whole_spots","unsplit","umbrae"],"additionalProperties":{"type":"integer","minimum":0}},
+    "field_definitions":{"type":"object","additionalProperties":{"type":"string"}},
+    "model":{"type":"object","properties":{"checkpoint_sha256":{"$ref":"#/$defs/hash"}}},
+    "settings":{"type":"object","required":["start_utc","end_utc","cadence","source","source_sha256","quality","formats"],"properties":{
+      "source":{"enum":["JSOC","local","synthetic"]},"cadence":{"type":"integer","minimum":1},
+      "source_sha256":{"$ref":"#/$defs/hash"},"quality":{"enum":["flag","strict"]}} },
+    "files":{"$ref":"#/$defs/products"},
+    "queries":{"type":"array","items":{"type":"object","required":["continuum","magnetogram","harp"]}},
+    "inventory":{"type":"array","items":{"$ref":"#/$defs/source"}},
+    "segments":{"type":"array","items":{"type":"object","required":["id","started_utc","finished_utc","execution","environment"]}},
+    "observations":{"type":"array","items":{"type":"object",
+      "required":["requested_utc","time_utc","status","inputs","outputs","measurements","regions","flags","stale","device","seconds"],
+      "properties":{"status":{"enum":["pending","missing_continuum","missing_magnetogram","missing_harp","rejected_quality","no_spots","no_numbered_harp","detections","failed"]},
+        "time_utc":{"type":["string","null"]},"requested_utc":{"type":"string"},"stale":{"type":"boolean"},
+        "measurements":{"type":"integer","minimum":0},"regions":{"type":"integer","minimum":0},
+        "inputs":{"type":"array","items":{"anyOf":[{"type":"null"},{"$ref":"#/$defs/source"}]}},
+        "outputs":{"$ref":"#/$defs/products"},"flags":{"type":"array"},"seconds":{"type":"object"}
+      }}}
+  },
+  "allOf":[{"if":{"properties":{"status":{"const":"complete"}}},"then":{"properties":{"gaps":{"const":0},"execution":{"const":"finished"}}}}],
+  "$defs":{
+    "hash":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "file":{"type":"object","required":["bytes","sha256"],"properties":{"bytes":{"type":"integer","minimum":0},"sha256":{"$ref":"#/$defs/hash"}}},
+    "products":{"type":"object","additionalProperties":{"$ref":"#/$defs/file"}},
+    "source":{"allOf":[{"$ref":"#/$defs/file"},{"type":"object","required":["series","segment","file","record_utc","time_utc","QUALITY","ARM_QUAL","DATE-OBS","T_OBS","T_REC"]}]}
+  }
+}

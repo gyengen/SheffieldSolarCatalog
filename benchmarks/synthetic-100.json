@@ -1,0 +1,78 @@
+{
+  "workload": "synthetic",
+  "summary": {
+    "run_id": "9223e7ff5f6d4f04833e6e42abba130f",
+    "source": "synthetic",
+    "execution": "finished",
+    "slots": 100,
+    "coverage": {
+      "detections": 67,
+      "no_numbered_harp": 16,
+      "no_spots": 17
+    },
+    "gaps": 0,
+    "regions": 100,
+    "whole_spots": 287,
+    "umbrae": 355,
+    "measurements": 1858
+  },
+  "wall_seconds": 32.42597501900036,
+  "committed_per_hour": 11102.210489863573,
+  "stages_seconds": {
+    "inference": {
+      "n": 84,
+      "first": 1.3400999705481809e-05,
+      "median": 1.3660000149684492e-05,
+      "p95": 4.706530019120685e-05,
+      "warm_median": 1.3670000043930486e-05
+    },
+    "measure": {
+      "n": 100,
+      "first": 0.07611618200007797,
+      "median": 0.0732779395000307,
+      "p95": 0.17172470909990806,
+      "warm_median": 0.07309862500005693
+    },
+    "prepare_and_align": {
+      "n": 84,
+      "first": 0.03588850599999205,
+      "median": 0.040357539000069664,
+      "p95": 0.06441681244994013,
+      "warm_median": 0.04035956300003818
+    },
+    "products": {
+      "n": 100,
+      "first": 3.834999915852677e-06,
+      "median": 3.13999976242485e-06,
+      "p95": 4.251050108905474e-06,
+      "warm_median": 3.1249996936821844e-06
+    },
+    "read": {
+      "n": 100,
+      "first": 0.009507015000053798,
+      "median": 0.009957389000192052,
+      "p95": 0.018517026749941573,
+      "warm_median": 0.009963653000340855
+    },
+    "segmentation": {
+      "n": 100,
+      "first": 0.041038708000087354,
+      "median": 0.04523203899998407,
+      "p95": 0.06973869160008234,
+      "warm_median": 0.0452763819998836
+    }
+  },
+  "peak_rss_MiB": 252.15234375,
+  "end_rss_MiB": 252.06640625,
+  "gpu_peak_MiB": null,
+  "output_bytes": 1373556,
+  "verification": {
+    "ok": true,
+    "checked": 318,
+    "errors": [],
+    "gaps": 0
+  },
+  "formats": [
+    "sqlite"
+  ]
+}

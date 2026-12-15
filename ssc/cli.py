@@ -1,0 +1,156 @@
+"""A thin command line over the Python API. Credentials come from the environment."""
+
+import argparse
+import json
+import sqlite3
+
+from . import (
+    __version__,
+    benchmark,
+    check_environment,
+    cite,
+    describe,
+    example,
+    load_config,
+    open_catalog,
+    plan,
+)
+from .params import PlotStyle
+
+
+def resume(out_dir, *, strict=False):
+    """Reconstruct a saved streaming request, including the original source mode."""
+    from .potential import PotentialField
+
+    index = open_catalog(out_dir)
+    with index._connect() as db:
+        cfg = json.loads(db.execute("SELECT settings FROM run").fetchone()[0])
+    style = PlotStyle(**cfg["style"]) if cfg["style"] else None
+    p = plan(
+        cfg["start_utc"],
+        cfg["end_utc"],
+        cadence=cfg["cadence"],
+        device=cfg["device"],
+        data_dir=cfg["data_dir"],
+        out_dir=out_dir,
+        formats=cfg["formats"],
+        extrapolation=PotentialField(**cfg["extrapolation"]) if cfg.get("extrapolation") else False,
+        columns=cfg.get("columns", "basic"),
+        include_regions=cfg.get("include_regions", True),
+        style=style,
+        quality=cfg["quality"],
+        harp_tolerance_minutes=cfg["harp_tolerance_minutes"],
+        full_disk=cfg["full_disk"],
+        local=cfg["source"] != "JSOC",
+        strict=strict,
+    )
+    if cfg["source"] == "synthetic":
+        from .example import _predict
+        from .streaming import run_streaming
+
+        return run_streaming(**p._options, _predictor=_predict, _cases=cfg.get("synthetic_cases"))
+    return p.run()
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="ssc", description="Sheffield Solar Catalog")
+    commands = parser.add_subparsers(dest="command", required=True)
+    doctor = commands.add_parser("doctor")
+    doctor.add_argument("--device", default="auto")
+    commands.add_parser("describe").add_argument("field", nargs="?")
+    commands.add_parser("cite").add_argument("--bibtex", action="store_true")
+    commands.add_parser("methods").add_argument("out_dir")
+    replay = commands.add_parser("replay")
+    replay.add_argument("path")
+    replay.add_argument("--out-dir", default="ssc_replay")
+    replay.add_argument("--data-dir", default="ssc_data")
+    for name in ("plan", "run"):
+        child = commands.add_parser(name, argument_default=argparse.SUPPRESS)
+        if name == "plan":
+            child.add_argument("--save-config")
+            child.add_argument("--seconds-per-slot", type=float)
+            child.add_argument("--benchmark")
+        child.add_argument("--progress", action=argparse.BooleanOptionalAction)
+        child.add_argument("start")
+        child.add_argument("end", nargs="?", default=None)
+        child.add_argument("--cadence", type=int)
+        child.add_argument("--device")
+        child.add_argument("--data-dir")
+        child.add_argument("--out-dir")
+        child.add_argument("--formats", nargs="+")
+        child.add_argument("--extrapolation", action="store_true")
+        child.add_argument(
+            "--columns",
+            help="Preset name or comma-separated fields",
+            type=lambda x: (
+                x
+                if x in {"basic", "all", "quality", "magnetic", "morphology"}
+                else [f.strip() for f in x.split(",")]
+            ),
+        )
+        child.add_argument("--no-regions", dest="include_regions", action="store_false")
+        child.add_argument("--quality", choices=("flag", "strict"))
+        for flag in ("local", "full-disk", "strict"):
+            child.add_argument("--" + flag, action="store_true")
+        child.add_argument("--fresh", dest="resume", action="store_false")
+    for name in ("resume", "inspect", "verify", "example", "benchmark"):
+        child = commands.add_parser(name)
+        child.add_argument("out_dir")
+        if name == "benchmark":
+            child.add_argument("--observations", type=int, default=1)
+        if name == "resume":
+            child.add_argument("--strict", action="store_true")
+        if name == "verify":
+            child.add_argument("--products-only", action="store_true")
+    opts = vars(parser.parse_args(argv))
+    name = opts.pop("command")
+    try:
+        if name == "cite":
+            print(cite("bibtex" if opts["bibtex"] else "text"))
+            return 0
+        if name == "methods":
+            print(open_catalog(opts["out_dir"]).methods())
+            return 0
+        if name == "describe":
+            result = describe(opts["field"])
+        elif name == "doctor":
+            from .provenance import environment
+
+            diagnostics = check_environment(**opts)
+            result = dict(version=__version__, environment=environment(), **diagnostics)
+        elif name == "plan":
+            path = opts.pop("save_config", None)
+            rate = opts.pop("seconds_per_slot", None)
+            bench = opts.pop("benchmark", None)
+            request = plan(**opts)
+            result = request.summary(seconds_per_slot=rate, benchmark=bench)
+            if path:
+                request.save_config(path)
+        elif name == "benchmark":
+            result = benchmark(**opts)
+        elif name == "verify":
+            result = open_catalog(opts["out_dir"]).verify(raw=not opts["products_only"])
+        else:
+            if name == "replay":
+                catalog = load_config(**opts).run()
+            elif name == "inspect":
+                catalog = open_catalog(**opts)
+            elif name == "resume":
+                catalog = resume(**opts)
+            elif name == "example":
+                catalog = example(**opts)
+            else:
+                catalog = plan(**opts).run()
+            result = catalog.summary()
+            result["out_dir"] = str(catalog.out_dir)
+    except (ValueError, TypeError, OSError, RuntimeError, ImportError, sqlite3.Error) as exc:
+        parser.error(str(exc))
+    if isinstance(result, str):
+        print(result)
+        return 0
+    print(json.dumps(result, indent=2))
+    return int(bool(result.get("gaps") or result.get("errors") or result.get("blockers")))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

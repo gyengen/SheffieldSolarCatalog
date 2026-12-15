@@ -1,0 +1,2 @@
+time,noaa,harpnum,pil_length_mm,strong_pil_length_mm,near_strong_pil_flux_mx,tilt_deg,polarity_separation_mm,flux_imbalance,mean_gradient_g_mm,valid_fraction,context_fraction,latitude_deg,longitude_deg,step_mm,domain_imbalance,device,quality_flags
+2023-07-01 12:00:00,19999,9999,23.0,0.0,0.0,1.6058265828178264e-12,15.660344303142754,-0.03071218611554496,27.709991768298956,1.0,0.2264447086801427,3.0000000000000004,9.208501421844259e-29,0.5,-0.020921586009336152,cpu,partial_context
