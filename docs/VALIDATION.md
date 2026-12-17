@@ -1,6 +1,6 @@
 # Validation evidence for 0.2.0.dev8
 
-> For dev11 see the [current verification report](../VERIFICATION.md). The dev8 evidence below predates checkpoint receipt. For dev9 see the [model guide](MODEL_RELEASE.md) and the new release notes. The baseline remains available for comparison.
+> For dev12 see the [current verification report](../VERIFICATION.md). The dev8 evidence below predates checkpoint receipt. For dev9 see the [model guide](MODEL_RELEASE.md) and the new release notes. The baseline remains available for comparison.
 
 ## Segmentation and position
 

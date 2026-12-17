@@ -1,0 +1,147 @@
+"""Public preferences, acquisition failure isolation and reporter regression checks."""
+
+import json
+import xml.etree.ElementTree as ET
+
+import pytest
+
+import ssc
+from ssc import configuration, neural
+from ssc.verification import runner
+from ssc.verification.acquisition import CHECKS, Acquisition
+from ssc.verification.report import Report
+
+
+@pytest.fixture(autouse=True)
+def isolated(tmp_path, monkeypatch):
+    for key in (*configuration.ENV.values(), "SSC_TEST_DATA", "SSC_UNET_CHECKPOINT"):
+        monkeypatch.delenv(key, raising=False)
+    monkeypatch.setenv("SSC_CONFIG_FILE", str(tmp_path / "prefs.json"))
+
+
+def test_private_preferences_and_reset(tmp_path):
+    root = tmp_path / "solar"
+    root.mkdir()
+    raw = root / "keep.fits"
+    raw.write_bytes(b"keep")
+    result = ssc.configure(
+        email="private@example.org", working_dir=root, device="cpu", formats=["csv"]
+    )
+    assert result["email"] == "*** (configured)" and "private@example.org" not in repr(result)
+    ssc.configure(progress=False)
+    assert ssc.configure()["formats"] == ["csv"]
+    assert ssc.configure()["data_dir"] == str(root / "ssc_data")
+    assert ssc.configure(reset=True)["email"] is None
+    assert raw.read_bytes() == b"keep" and not configuration._path().exists()
+
+
+def test_explicit_environment_and_saved_precedence(monkeypatch, tmp_path):
+    ssc.configure(email="saved@example.org", device="cuda", resume=False, working_dir=tmp_path)
+    assert ssc.plan("2012-01-01")._options["email"] == "saved@example.org"
+    monkeypatch.setenv("JSOC_EMAIL", "env@example.org")
+    monkeypatch.setenv("SSC_DEVICE", "cpu")
+    current = ssc.plan("2012-01-01")._options
+    assert current["email"] == "env@example.org" and current["device"] == "cpu"
+    explicit = ssc.plan(
+        "2012-01-01", email="explicit@example.org", device="auto", resume=True
+    )._options
+    assert explicit["email"] == "explicit@example.org" and explicit["device"] == "auto"
+    assert explicit["resume"] and not current["resume"]
+    assert current["out_dir"] == tmp_path / "ssc_output"
+
+
+def test_invalid_preferences_preserve_last_good_file():
+    ssc.configure(device="cpu")
+    saved = configuration._path().read_bytes()
+    for change in (
+        dict(device="gpu"),
+        dict(offline="yes"),
+        dict(email="bad"),
+        dict(formats=["txt"]),
+        dict(columns="missing"),
+        dict(threshold=0),
+    ):
+        with pytest.raises((ValueError, TypeError)):
+            ssc.configure(**change)
+        assert configuration._path().read_bytes() == saved
+
+
+def test_offline_blocks_models_and_exports(tmp_path):
+    ssc.configure(offline=True, working_dir=tmp_path, model_dir="cache")
+    assert ssc.plan("2012-01-01")._options["local"]
+    assert neural._checkpoint_path().parent == tmp_path / "cache"
+    with pytest.raises(RuntimeError, match="Offline"):
+        neural.ensure_checkpoint()
+    with pytest.raises(RuntimeError, match="Offline"):
+        ssc.download("2012-01-01")
+    assert not (tmp_path / "ssc_data").exists()
+
+
+def test_missing_email_blocks_only_dependent_checks(tmp_path):
+    checks = Acquisition("online", tmp_path)
+    assert checks.check("integrity")[0] == "blocked"
+    assert checks.results["email"][0] == "failed"
+    assert "ssc.configure" in checks.results["email"][1]
+    assert sum(x[0] == "blocked" for x in checks.results.values()) == 5
+
+
+def test_service_exception_is_redacted(tmp_path, monkeypatch):
+    secret = "private@example.org"
+    check = Acquisition("online", tmp_path, secret)
+
+    def unavailable():
+        raise OSError("address=" + secret)
+
+    monkeypatch.setattr(check, "check_connectivity", unavailable)
+    assert check.check("registration")[0] == "blocked"
+    assert check.results["connectivity"][0] == "failed"
+    assert secret not in repr(check.results)
+
+
+def test_local_input_never_contacts_jsoc(tmp_path):
+    check = Acquisition("local", tmp_path)
+    assert check.check("integrity")[0] == "failed"
+    assert all(check.results[k][0] == "skipped" for k in list(CHECKS)[:-1])
+
+
+def test_html_and_machine_results_agree(tmp_path):
+    report = Report(
+        tmp_path, {"geometry": runner.SUITES["geometry"]}, {"ssc": "test", "started": "now"}
+    )
+    report.results.append(
+        dict(
+            suite="geometry",
+            nodeid="tests/geometry/test_a.py::test_a",
+            title="Check <unsafe>",
+            status="failed",
+            seconds=0.1,
+            note="inspect input",
+            measurements={"area": 2.5},
+        )
+    )
+    report.write()
+    assert report.exit_code == 1 and report.failed == 1
+    assert "&lt;unsafe&gt;" in report.html_path.read_text(encoding="utf-8")
+    assert json.loads((tmp_path / "report.json").read_text())["summary"]["failed"] == 1
+    assert ET.parse(tmp_path / "results.xml").find(".//failure") is not None
+
+
+def test_worker_failure_is_incomplete(tmp_path, monkeypatch):
+    def interrupted(*args):
+        raise OSError("private@example.org")
+
+    monkeypatch.setattr(runner, "_execute", interrupted)
+    ssc.configure(email="private@example.org")
+    report = ssc.self_test(suite="geometry", offline=True, out_dir=tmp_path / "check")
+    assert report.status == "incomplete" and report.exit_code == 2
+    assert all(
+        "private@example.org" not in p.read_text(encoding="utf-8")
+        for p in report.directory.iterdir()
+    )
+
+
+def test_all_skipped_cannot_pass(tmp_path):
+    report = Report(tmp_path, {}, {})
+    report.results = [dict(suite="acquisition", status="skipped")]
+    assert report.status == "incomplete"
+    assert report.summary()["skipped"] == 1

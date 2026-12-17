@@ -74,9 +74,18 @@ def cartesian_area(image, x0, y0, size):
     REFERENCE["areas"],
     ids=lambda row: f"B{row['latitude']:.2f}_L{row['longitude']:.2f}",
 )
-def test_published_area_comparison(image, expected):
+def test_published_area_comparison(image, expected, request):
     x, y = expected["bottom_left_px"]
     actual = compare_area(image, (x, y), (32, 32))
+    request.node.user_properties.append(
+        ("Measured Jacobian area (deg²)", float(actual["jacobian_deg2"]))
+    )
+    request.node.user_properties.append(
+        ("Archived Jacobian area (deg²)", float(expected["jacobian_deg2"]))
+    )
+    request.node.user_properties.append(
+        ("Relative area difference (absolute limit 0.0001)", float(actual["relative_difference"]))
+    )
     assert actual["valid_pixels"] == 1024
     for field in ("latitude", "longitude"):
         assert actual[field] == pytest.approx(expected[field], abs=1e-5)

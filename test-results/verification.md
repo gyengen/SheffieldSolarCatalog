@@ -1,32 +1,22 @@
-# Section 6. Software verification
+# Acquisition and reproduction notes for dev12
 
-We grouped the Sheffield Solar Catalog (SSC) verification suite by the scientific or computational question each test addresses (Table 2). The suite comprised 139 independently selectable cases across 11 modules. Each parameter combination counted as one case. Several cases therefore tested the same numerical property under different conditions.
+## Live JSOC acquisition
 
-We ran the tests against an installed SSC 0.2.0.dev11 wheel on Linux with Python 3.12.16 and CPU-only PyTorch 2.6.0. With the bundled reference data, 133 cases passed and six were skipped. Adding a full-resolution SDO/HMI continuum image, line-of-sight magnetogram and HARP bitmaps from 1 January 2012 at 01:00 TAI enabled three further cases. All 136 executed cases passed. Two checks required CUDA hardware, and one required the original 1 July 2023 files to reproduce the archived reference data.
+On 17 December 2026 a live acquisition run passed email configuration, connectivity, registration, observation discovery and the HMI export. The 19 downloaded files formed a readable full-resolution observation. **None of the 19 SHA-256 values matched the archived set.** File identity therefore failed. This difference alone cannot establish whether pixel values, metadata or both changed.
 
-**Table 2. Verification of SSC by objective.** Each column pair describes a separate run of the same suite. Both runs had zero failures and zero errors in every category.
+SSC retains the [original reference hashes](../tests/data/hmi-20230701.json). A structurally usable export with different hashes can still exercise registration, magnetic modelling and intensity screening. The report marks the exact replay as blocked. Reproduction requires the original files. The runner never replaces the archived reference.
 
-| Verification objective | Cases | Bundled data passed | Skipped | With HMI passed | Skipped |
-|---|---:|---:|---:|---:|---:|
-| Geometrical and spatial consistency | 50 | 46 | 4 | 49 | 1 |
-| Feature identification and segmentation | 18 | 17 | 1 | 17 | 1 |
-| Scientific measurements and catalogue generation | 21 | 21 | 0 | 21 | 0 |
-| Magnetic field modelling | 15 | 14 | 1 | 14 | 1 |
-| Reproducibility and operational reliability | 35 | 35 | 0 | 35 | 0 |
-| **Total** | **139** | **133** | **6** | **136** | **3** |
+## Missing email
 
-The full-disc registration tests required alignment within 0.5 pixel. At five disc positions, relative differences between two surface-area calculations were below 0.0001 for each 32 × 32 pixel region. The other two additional checks exercised potential-field modelling and umbral peak screening on real intensities with proxy masks. We assigned all three integration cases to geometry because they share the registered observation. The suite also checked two-cluster separation against exhaustive minimisation, catalogue exports against known feature relationships, potential fields against analytical solutions, and reproducibility through verification and replay. These checks establish implementation consistency under the tested conditions. Estimating detection completeness or bias in individual solar measurements requires independent observational validation.
+The default command without a registered address configured produced one failure, five blocked acquisition steps, four blocked HMI tests, two CUDA skips and 143 passes. The report included the JSOC registration link and setup instructions.
 
-## Reproduction and audit record
+## Reproducing Table 2
 
-Run date 17 December 2026. SSC 0.2.0.dev11 was compared with the original 0.2.0.dev10 wheel at base revision `1a2f79d87a0212962ed04d6a34849fa549baaf7b`. The original and reorganised suites produced identical bundled-data outcomes for every case after mapping module names. Nine modules were unchanged byte for byte. Two required only adjustments to the paths used to locate fixtures. Shared data, production code and workflow files were unchanged.
-
-Follow the [installed-wheel instructions](../tests/README.md) and [dependency guide](../TESTING.md). From the external test directory, run the following commands. For the second run, set HMI_ROOT to the directory containing the obs and harp subdirectories matching the input hashes in the JSON record. The raw images are external to the distribution.
+Install the wheel with CPU PyTorch and PyArrow. Run these commands outside the source checkout. Leave `SSC_TEST_DATA` unset for the first run. For the second, set HMI_ROOT to the directory containing the full-resolution 1 January 2012 01:00 TAI continuum image, magnetogram and 16 HARP bitmaps.
 
 ```bash
-unset SSC_TEST_DATA
-python -m pytest tests -q -ra --junitxml=offline-local.xml
-SSC_TEST_DATA="${HMI_ROOT:?Set HMI_ROOT to the HMI data directory}" python -m pytest tests -q -ra --junitxml=hmi-local.xml
+ssc self-test --offline --out-dir offline
+ssc self-test --data-dir "$HMI_ROOT" --out-dir local-hmi
 ```
 
-The [case inventory](verification.json) and [readable case index](cases.md) connect recorded pytest IDs to current names. The inventory includes original IDs, outcomes, skip reasons, input SHA-256 hashes and package versions. The [bundled-data JUnit report](suites-offline.xml) and [HMI JUnit report](suites-hmi.xml) retain per-case timings. Hostnames were removed and test paths made relative. Each run emitted one AnyIO pytest plugin deprecation warning concerning CallSpec2. The local runs cover Python 3.12 only. The hosted GitHub Actions matrix also includes Python 3.10 and 3.13.
+Compare [recorded inputs and outcomes](verification.json) and the [case index](cases.md). The [archived dev11 inventory](archive/dev11/verification.json) associates the same local HMI digests with their original file names. Raw FITS are external to the wheel. The [testing guide](../TESTING.md) describes the six suites, optional dependencies and selection of single cases.

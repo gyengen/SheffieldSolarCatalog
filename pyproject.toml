@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "sheffield-solar-catalog"
 authors = [{name = "Sheffield Solar Catalog contributors"}]
-version = "0.2.0.dev11"
+version = "0.2.0.dev12"
 description = "Automatic sunspot detection and contouring for SDO/HMI, as a local Python library"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -27,12 +27,15 @@ dependencies = [
     "drms>=0.6",
     "psutil>=5.9",
     "tqdm>=4.64",
+    "pytest>=7",
+    "jsonschema>=4.18",
+    "platformdirs>=3",
 ]
 
 [project.optional-dependencies]
 nn = ["torch>=2.6"]
 parquet = ["pyarrow>=14"]
-dev = ["pytest","jsonschema>=4.18","ruff"]
+dev = ["ruff"]
 
 [project.scripts]
 ssc = "ssc.cli:main"
@@ -56,6 +59,7 @@ markers = [
 
 [tool.setuptools.package-data]
 ssc = ["run.schema.json", "models.json"]
+"ssc.verification" = ["metadata.json", "templates/*.html"]
 
 [tool.ruff]
 target-version = "py310"

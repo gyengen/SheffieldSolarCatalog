@@ -28,6 +28,7 @@ jobs:
           cp -R tests benchmarks examples pyproject.toml "$RUNNER_TEMP/"
           cd "$RUNNER_TEMP"
           python -m pytest tests -q -ra --junitxml="$RUNNER_TEMP/tests.xml"
+          ssc self-test --offline --out-dir "$RUNNER_TEMP/ssc-verification"
           ssc example smoke
           ssc verify smoke
           ssc inspect smoke
@@ -42,5 +43,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: pytest-python-${{ matrix.python }}
-          path: ${{ runner.temp }}/tests.xml
+          path: |
+            ${{ runner.temp }}/tests.xml
+            ${{ runner.temp }}/ssc-verification/
           if-no-files-found: warn

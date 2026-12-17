@@ -16,6 +16,8 @@ from pathlib import Path
 from types import MappingProxyType
 
 from . import fetch, io, neural
+from .configuration import RUN_KEYS, preferences, resolve
+from .configuration import settings as user_settings
 from .params import PlotStyle
 
 
@@ -165,6 +167,7 @@ def hardware(device):
     return "cpu"
 
 
+@preferences("device")
 def check_environment(device="auto"):
     """Local checks only. Never expose the email, checkpoint URL or tokens."""
     blockers = []
@@ -186,6 +189,8 @@ def check_environment(device="auto"):
     if path.is_file():
         if not path.stat().st_size or (digest and digest.lower() != neural._sha256(path)):
             blockers.append("Empty checkpoint or SHA-256 mismatch")
+    elif user_settings()["offline"]:
+        blockers.append("Offline mode requires a local U-Net checkpoint")
     elif "REPLACE_WITH" in url or not url.startswith("https://") or "example.com" in url:
         checkpoint = "unconfigured"
         blockers.append("Set SSC_UNET_CHECKPOINT or SSC_UNET_MODEL_URL")
@@ -378,5 +383,6 @@ def plan(start, end=None, **kwargs):
     from .pipeline import run
 
     args = inspect.signature(run).bind(start, end, **kwargs)
+    resolve(args.arguments,RUN_KEYS)
     args.apply_defaults()
     return Plan(MappingProxyType(validate(args.arguments)))

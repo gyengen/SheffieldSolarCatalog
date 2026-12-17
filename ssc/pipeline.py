@@ -8,6 +8,7 @@ import numpy as np
 
 from .alignment import HARP_MEMBER_CODES, MAX_OFFSET, align_harp, verify_pair
 from .catalog import Catalog, SunspotGroup
+from .configuration import RUN_KEYS, preferences
 from .detect import components, disk_maximum, separate_umbrae, umbra_method
 from .index import CatalogIndex
 from .measure import AREA_METHOD, COMPARISON_AREA_METHOD
@@ -17,6 +18,7 @@ from .observation import Observation
 log = logging.getLogger("ssc")
 
 
+@preferences("device")
 def contour(observations, *, strict=False, device="auto") -> Catalog:
     """Use U-Net for whole spots and fixed K-means settings for their umbrae."""
     if isinstance(observations, Observation):
@@ -172,6 +174,7 @@ def _contour_one(
     return groups, model_info
 
 
+@preferences(*RUN_KEYS)
 def run(
     start,
     end=None,

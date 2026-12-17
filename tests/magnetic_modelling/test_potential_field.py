@@ -20,7 +20,7 @@ from ssc.potential import decay, layers, structure
         "grid_61x63",
     ],
 )
-def test_harmonic_and_dc(shape):
+def test_harmonic_and_dc(shape, request):
     y, x = np.indices(shape)
     kx, ky = 4 * np.pi / shape[1], 2 * np.pi / shape[0]
     phase = x * kx + y * ky
@@ -28,11 +28,21 @@ def test_harmonic_and_dc(shape):
     b = 9 + np.cos(phase)
     for z, (bx, by, bz) in zip([0, 1, 4], layers(b, 1, [0, 1, 4], pad=False), strict=True):
         amp = np.exp(-k * z)
-        for value, want in [
-            (bx, kx / k * np.sin(phase) * amp),
-            (by, ky / k * np.sin(phase) * amp),
-            (bz, 9 + np.cos(phase) * amp),
-        ]:
+        for component, (value, want) in zip(
+            "xyz",
+            [
+                (bx, kx / k * np.sin(phase) * amp),
+                (by, ky / k * np.sin(phase) * amp),
+                (bz, 9 + np.cos(phase) * amp),
+            ],
+            strict=True,
+        ):
+            request.node.user_properties.append(
+                (
+                    f"Height {z}, component {component}, maximum absolute error",
+                    float(np.max(np.abs(value - want))),
+                )
+            )
             np.testing.assert_allclose(value, want, atol=2e-13)
 
 

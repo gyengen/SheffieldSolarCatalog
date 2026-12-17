@@ -23,6 +23,7 @@ import logging as _logging
 from .analysis import output_columns
 from .benchmark import benchmark
 from .catalog import Catalog, SunspotGroup
+from .configuration import configure
 from .dictionary import describe
 from .example import example
 from .fetch import download, load
@@ -34,8 +35,9 @@ from .pipeline import contour, run
 from .planning import check_environment, plan
 from .potential import PotentialField
 from .publication import cite, load_config
+from .verification import self_test
 
-__version__ = "0.2.0.dev11"
+__version__ = "0.2.0.dev12"
 
 __all__ = [
     "Catalog",
@@ -50,6 +52,7 @@ __all__ = [
     "check_environment",
     "cite",
     "clear_model_cache",
+    "configure",
     "contour",
     "describe",
     "download",
@@ -61,6 +64,7 @@ __all__ = [
     "output_columns",
     "plan",
     "run",
+    "self_test",
 ]
 
 # A library must not configure logging for the application; stay quiet until

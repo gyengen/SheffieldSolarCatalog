@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 
 from .analysis import Analysis
+from .configuration import preferences
 from .detect import polygon_mask
 from .metrics import EXTRA
 from .params import PlotStyle
@@ -258,6 +259,7 @@ class Catalog(Analysis):
     to_dataframe = measure
 
     # -- saving ------------------------------------------------------------
+    @preferences("out_dir","formats","columns")
     def save(
         self,
         out_dir="ssc_output",

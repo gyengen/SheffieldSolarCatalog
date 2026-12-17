@@ -13,6 +13,8 @@ from urllib.request import Request, urlopen
 
 import numpy as np
 
+from .configuration import settings
+
 log = logging.getLogger("ssc")
 
 MODELS = json.loads(Path(__file__).with_name("models.json").read_text(encoding="utf8"))["models"]
@@ -35,11 +37,7 @@ def _checkpoint_path():
     configured = os.environ.get("SSC_UNET_CHECKPOINT")
     if configured:
         return Path(configured).expanduser()
-    cache = Path(
-        os.environ.get(
-            "SSC_MODEL_CACHE_DIR", str(Path.home() / ".cache" / "sheffield-solar-catalog")
-        )
-    )
+    cache = Path(settings()["model_dir"])
     return cache / CHECKPOINT_FILENAME
 
 
@@ -66,6 +64,8 @@ def ensure_checkpoint():
             raise ValueError(f"SHA-256 mismatch for model checkpoint {path}")
         return path
 
+    if settings()["offline"]:
+        raise RuntimeError("Offline mode requires a local U-Net checkpoint")
     url = os.environ.get("SSC_UNET_MODEL_URL", DEFAULT_CHECKPOINT_URL).strip()
     if not url or "REPLACE_WITH" in url or "example.com" in url:
         raise RuntimeError(

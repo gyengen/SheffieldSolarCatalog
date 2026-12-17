@@ -134,6 +134,10 @@ def load_config(path, *, out_dir="ssc_replay", data_dir="ssc_data", email=None, 
         not isinstance(digest, str) or not re.fullmatch("[0-9a-f]{64}", digest)
     ):
         raise ValueError("Invalid checkpoint hash")
+    from .configuration import settings
+
+    if email is None:
+        email = settings()["email"]
     p = plan(
         **opts,
         local=source != "JSOC",

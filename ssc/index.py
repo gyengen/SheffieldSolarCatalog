@@ -15,6 +15,7 @@ import numpy as np
 
 from .analysis import Analysis, project_regions, region_fields, save_regions, table_columns
 from .catalog import Catalog, SunspotGroup
+from .configuration import preferences
 from .detect import components, umbra_parent_ids
 from .fetch import to_datetime
 from .records import fingerprint
@@ -680,6 +681,7 @@ class CatalogIndex(Analysis):
         return Catalog(groups).plot_full_disk(obs_type=obs_type, style=style)
 
 
+@preferences("out_dir")
 def open_catalog(out_dir="ssc_output"):
     """Reopen the saved index, including committed work from interrupted runs."""
     return CatalogIndex(out_dir)

@@ -1,12 +1,24 @@
 # Sheffield Solar Catalog
 
-**0.2.0.dev11 • research preview • Python 3.10 or later**
+**0.2.0.dev12 • research preview • Python 3.10 or later**
 
 SSC turns matched SDO/HMI continuum images, line-of-sight magnetograms and HARP bitmaps into active-region figures, labelled cutouts and sunspot measurements. A single-channel U-Net predicts the whole spot. A two-peak screen and fixed K-means split identify darker cores inside eligible whole spots. Magnetic measurements use a radial-field approximation and are **experimental**.
 
 **Real observations.** Install the neural dependencies and set `SSC_UNET_CHECKPOINT` to the supplied local U-Net file. SSC verifies the SHA-256 stored in [models.json](ssc/models.json). The release address is planned. [Installation and optional YOLO coverage check](docs/MODEL_RELEASE.md) explains how to use the files before publication. Independent scientific validation is pending.
 
-**Verification in dev11.** The [five verification suites](tests/README.md) group all 139 cases by scientific objective. See the [installed-wheel results](test-results/verification.md).
+**Verify your installation.** Run `ssc self-test --offline` for a local report without a Git checkout. Run `ssc self-test` to include a JSOC reference export. See the [six suites](tests/README.md) and [verification results](VERIFICATION.md).
+
+## Configure and verify
+
+```python
+import ssc
+
+ssc.configure(email="researcher@example.org", device="auto", working_dir="SolarData")
+report = ssc.self_test()
+print(report.status, report.html_path)
+```
+
+Replace the example address with your [registered JSOC email](http://jsoc.stanford.edu/ajax/register_email.html). The address is stored locally in plain text. On shared systems use `JSOC_EMAIL` instead. Missing registration blocks dependent HMI checks while independent suites continue. [Preferences, overrides and reset](docs/CONFIGURATION.md)
 
 **HARP membership since dev10.** SSC selects bitmap codes 33 and 34 before labelling spots. This excludes strong-field pixels outside the patch. On the [reference observation](docs/ALIGNMENT.md#membership-check), three duplicate entries disappeared while all 18,971 distinct spot pixels were retained. Reprocess older observations in a fresh output directory before comparing regional totals. See [known limitations](docs/KNOWN_ISSUES.md).
 
@@ -27,7 +39,7 @@ ssc inspect my-example
 ssc verify my-example
 ```
 
-On Windows PowerShell, use `.venv\Scripts\Activate.ps1` to activate the environment. To install the packaged wheel, run `python -m pip install dist/sheffield_solar_catalog-0.2.0.dev11-py3-none-any.whl`.
+On Windows PowerShell, use `.venv\Scripts\Activate.ps1` to activate the environment. To install the packaged wheel, run `python -m pip install dist/sheffield_solar_catalog-0.2.0.dev12-py3-none-any.whl`.
 
 ```python
 import ssc
@@ -111,7 +123,7 @@ catalog.export("more-fields", formats="csv", columns="all")
 ## Run with real observations
 
 1. Install PyTorch for the machine. `python -m pip install ".[nn]"` installs the default compatible package. Pinned environments are described in [Reproducibility](docs/REPRODUCIBILITY.md).
-2. Set `JSOC_EMAIL` to a [registered address](http://jsoc.stanford.edu/ajax/register_email.html). For stored FITS use `local=True` and point `data_dir` at the folder containing `obs/` and `harp/`.
+2. Use `ssc.configure(email=...)` or set `JSOC_EMAIL` to a [registered address](http://jsoc.stanford.edu/ajax/register_email.html). For stored FITS use `local=True` and point `data_dir` at the folder containing `obs/` and `harp/`.
 3. Set `SSC_UNET_CHECKPOINT` to the local state dictionary or `SSC_UNET_MODEL_URL` to its trusted HTTPS location. The manifest pins the supplied checkpoint by default.
 4. Preview a short interval. Include the checkpoint, raw FITS and the whole result directory in any long-term retention plan.
 

@@ -1,4 +1,4 @@
-"""A thin command line over the Python API. Credentials come from the environment."""
+"""A thin command line over the Python API. Use environment variables or local preferences."""
 
 import argparse
 import json
@@ -56,7 +56,16 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="ssc", description="Sheffield Solar Catalog")
     commands = parser.add_subparsers(dest="command", required=True)
     doctor = commands.add_parser("doctor")
-    doctor.add_argument("--device", default="auto")
+    doctor.add_argument("--device", default=argparse.SUPPRESS)
+    check = commands.add_parser(
+        "self-test", help="Verify this installation and write an HTML report"
+    )
+    check.add_argument("--offline", action=argparse.BooleanOptionalAction, default=None)
+    check.add_argument("--suite", default="all")
+    check.add_argument("--out-dir")
+    check.add_argument("--data-dir")
+    check.add_argument("--verbose", action="store_true", default=None)
+    check.add_argument("--open-report", action="store_true")
     commands.add_parser("describe").add_argument("field", nargs="?")
     commands.add_parser("cite").add_argument("--bibtex", action="store_true")
     commands.add_parser("methods").add_argument("out_dir")
@@ -105,6 +114,10 @@ def main(argv=None):
     opts = vars(parser.parse_args(argv))
     name = opts.pop("command")
     try:
+        if name == "self-test":
+            from . import self_test
+
+            return self_test(**opts).exit_code
         if name == "cite":
             print(cite("bibtex" if opts["bibtex"] else "text"))
             return 0

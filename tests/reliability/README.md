@@ -4,6 +4,8 @@ Can a run be verified, resumed and replayed without silently changing its inputs
 
 ## Method
 
+[Configuration and reporting checks](test_user_verification.py) use isolated preference files, missing inputs and controlled failures to verify precedence, privacy and status reporting. No live service or personal configuration is required.
+
 Interrupt processing, simulate partial transfers, corrupt stored labels and substitute an incorrect model digest. Check that SSC detects failures, preserves committed results and repairs recoverable products. Verify coverage, provenance and replay using controlled inputs.
 
 ## Reference and acceptance criteria

@@ -4,7 +4,7 @@ type: software
 title: Sheffield Solar Catalog
 authors:
   - name: Sheffield Solar Catalog contributors
-version: 0.2.0.dev11
+version: 0.2.0.dev12
 abstract: "Generate HMI active-region cutouts, whole-spot and umbral masks, intensity statistics and estimated radial-field measurements with reproducible run metadata."
 keywords:
   - solar physics

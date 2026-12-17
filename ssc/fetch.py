@@ -8,7 +8,7 @@ Three JSOC series are used:
 
 JSOC requires a **registered e-mail address** for exports; register yours (free)
 at http://jsoc.stanford.edu/ajax/register_email.html and pass it as ``email=``
-or set the ``JSOC_EMAIL`` environment variable.
+or set ``JSOC_EMAIL`` or use ``ssc.configure(email=...)``.
 """
 
 from __future__ import annotations
@@ -18,6 +18,7 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .configuration import preferences, settings
 from .observation import build_observations, find_local_files
 
 log = logging.getLogger("ssc")
@@ -87,6 +88,7 @@ def jsoc_time_spec(start: datetime, end: datetime | None, cadence_min: int, sing
     return f"{tai:%Y.%m.%d_%H:%M:%S}_TAI/{duration}m@{query_cadence}m"
 
 
+@preferences("email","data_dir")
 def download(
     start,
     end=None,
@@ -149,6 +151,8 @@ def download(
 
 def _download_files(start, end, *, cadence, email, data_dir, poll_seconds, max_wait_polls):
     """Export raw paths only. The caller decides when to decode the images."""
+    if settings()["offline"]:
+        raise RuntimeError("Offline mode prevents JSOC downloads. Use ssc.load() or configure offline=False.")
     email = email or os.environ.get("JSOC_EMAIL")
     if not email:
         raise ValueError(
@@ -194,6 +198,7 @@ def _download_files(start, end, *, cadence, email, data_dir, poll_seconds, max_w
     return files
 
 
+@preferences("data_dir")
 def load(
     data_dir=DEFAULT_DATA_DIR, start=None, end=None, *, harp_tolerance_minutes=HARP_CADENCE_MIN
 ):

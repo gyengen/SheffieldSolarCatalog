@@ -45,7 +45,7 @@ class Grid:
         "south_60deg",
     ],
 )
-def test_analytic_latitude_band(centre):
+def test_analytic_latitude_band(centre, request):
     # A one-degree square in coordinates. Integrate cos(latitude) exactly,
     # independently of the corner routine and SSC's unit conversion constants.
     n = 64
@@ -53,6 +53,10 @@ def test_analytic_latitude_band(centre):
     _, _, pixels = heliographic_grid(image, (0, 0), (n - 1, n - 1), (n, n))
     measured = spot_area(pixels, np.ones_like(pixels, bool))
     omega = np.deg2rad(1) * (np.sin(np.deg2rad(centre + 0.5)) - np.sin(np.deg2rad(centre - 0.5)))
+    request.node.user_properties.append(("Measured area (deg²)", float(measured["area_deg2"])))
+    request.node.user_properties.append(
+        ("Analytical area (deg², relative tolerance 1e-7)", float(omega * (180 / np.pi) ** 2))
+    )
     assert measured["area_deg2"] == pytest.approx(omega * (180 / np.pi) ** 2, rel=1e-7)
     assert measured["area_msh"] == pytest.approx(omega * 1e6 / (2 * np.pi), rel=1e-7)
     assert measured["area_km2"] == pytest.approx(omega * SOLAR_RADIUS_KM**2, rel=1e-7)

@@ -1,10 +1,41 @@
 # Testing the Sheffield Solar Catalog
 
-SSC 0.2.0.dev11 has [139 cases across five suites](tests/README.md). The [verification report](VERIFICATION.md) explains what passed, what was skipped and which conclusions the tests support. See the [archive](test-results/archive/) for dev8 and dev9.
+## Verify an installed package
 
-The repository ZIP and source distribution include the tests and shared data. Use either to test an installed wheel.
+```bash
+ssc self-test
+ssc self-test --offline
+ssc self-test --data-dir /path/to/one_slot
+ssc self-test --suite geometry --offline --verbose
+```
 
-## Run the tests
+These are alternative commands. The first runs all [155 cases across six suites](tests/README.md). Acquisition runs first and can request 19 FITS files from JSOC. It needs a [registered email](docs/CONFIGURATION.md), temporary disk space and network access. A fresh export can take several minutes. Files are staged in a temporary directory, reused by the geometry checks and removed after verification. Acquisition has a fifteen-minute time limit. Other suites each have a thirty-minute limit.
+
+Offline mode skips the six acquisition checks and runs all available independent checks. Local mode uses one continuum image, magnetogram and associated HARP bitmaps under the supplied directory, skips the five online stages and checks input integrity. `SSC_TEST_DATA` also selects local mode. A supplied directory takes precedence over online export. A single scientific suite never requests a download. Use `--suite acquisition` to diagnose JSOC alone.
+
+```python
+import ssc
+
+report = ssc.self_test(offline=True, out_dir="my_checks", open_report=True)
+print(report.status, report.passed, report.failed, report.blocked, report.skipped)
+print(report.summary("geometry"))
+print(report.html_path)
+```
+
+Reports go into `ssc_verification` under the working directory unless `out_dir` is supplied. Existing directories receive a fresh run subdirectory. Open `report.html` locally to expand cases and inspect measurements. `report.json` holds structured results, `results.xml` is JUnit, `environment.json` records software, hardware and digests, and `verification.log` records case outcomes and times. Review environment details before publishing.
+
+| Outcome | Interpretation |
+|---|---|
+| Passed | All requested cases passed |
+| Passed with limitations | Executed cases passed and optional checks were skipped |
+| Failed | A check failed. Dependent cases are blocked and independent checks continue |
+| Incomplete | Collection or execution failed, the user interrupted execution or no checks ran |
+
+The CLI returns 0 for either passing outcome, 1 for failed checks and 2 for incomplete execution. Python returns a report with `exit_code`. A missing email causes one failure. Register the address, configure it and retry. A connectivity failure calls for checking JSOC availability. A checksum mismatch requires investigation of the export version. Missing CUDA, PyArrow or PyTorch causes skips where applicable.
+
+The installed wheel includes a copy of the canonical test modules and reference inputs. Verification runs these in fresh Python processes with isolated preferences and automatic pytest plugin loading disabled. Model tests use controlled inputs. Passing the suite does not measure observational completeness or test production U-Net weights. [Recorded runs](VERIFICATION.md) describe their own environments.
+
+## Developer checks
 
 From the unpacked project directory, install the project and its development dependencies once in a Python environment.
 
@@ -37,10 +68,12 @@ The two [notebooks](examples/) are ordinary Python notebooks. Open them with a J
 
 ## Find a specific check
 
-The [five verification objectives](tests/README.md) group tests by the question they answer. Run a whole suite with, for example, `python -m pytest tests/geometry -ra`.
+The [six verification objectives](tests/README.md) group tests by the question they answer. Run a whole suite with, for example, `python -m pytest tests/geometry -ra`.
 
 | Objective | Module | What it tests |
 |---|---|---|
+| Data acquisition and connectivity | [Acquisition](tests/acquisition/test_data_acquisition.py) | Email, connectivity, registration, discovery, FITS export and integrity |
+| Reproducibility and operational reliability | [Preferences and reporting](tests/reliability/test_user_verification.py) | Private settings, precedence, failure isolation and report consistency |
 | Geometrical and spatial consistency | [test_surface_area.py](tests/geometry/test_surface_area.py) | Exact surface integrals, latitude, rotated and mirrored grids, shear, longitude wrap, invalid coordinates, narrow crops, strip edges, units, method identifiers and reading older results |
 | Geometrical and spatial consistency | [test_hmi_reference_geometry.py](tests/geometry/test_hmi_reference_geometry.py) | The five HMI rectangles, all ten numbered HARP footprints, the recorded geometry, overlapping masks and a third Cartesian calculation |
 | Geometrical and spatial consistency | [test_image_registration_and_harp_membership.py](tests/geometry/test_image_registration_and_harp_membership.py) | WCS offsets, inclusive bounds, orientation, HARP origins, pipeline behaviour, optional full-resolution FITS, field conversion and independent active and quiet pixel samples |
@@ -90,5 +123,5 @@ With a compatible PyTorch installation, run `python -m pytest -m torch -v`. A CU
 
 The [benchmark directory](benchmarks/) also contains historical timing and memory reports for synthetic series of 1, 24 and 100 observations, plus a plotting run. Use the [performance instructions](docs/REPRODUCIBILITY.md#performance) to time your own machine. Runtime varies across machines and has no fixed pass threshold.
 
-The [CI workflow](.github/workflows/test.yml) builds the package, tests the installed wheel outside the source checkout, runs the example and retains a JUnit report per Python version.
+The [CI workflow](.github/workflows/test.yml) builds the package, tests the installed wheel outside the source checkout, runs the offline self-test and examples, and retains the JUnit and self-test reports per Python version.
 

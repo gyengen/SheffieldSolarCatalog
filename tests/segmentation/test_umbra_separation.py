@@ -42,10 +42,12 @@ def test_exact_two_means_matches_brute_force():
         "maximum_separation",
     ],
 )
-def test_screen_inclusive_limits(distance, height, expected):
+def test_screen_inclusive_limits(distance, height, expected, request):
     data = np.full((5, 10), 255.0)
     data.flat[:height] -= distance
     mask, _ = detect.find_umbrae(data, np.ones_like(data, bool))
+    request.node.user_properties.append(("Detected umbral pixels", int(mask.sum())))
+    request.node.user_properties.append(("Expected umbral pixels", int(expected)))
     assert mask.sum() == expected
     assert (data[mask] < 255).all()
 

@@ -20,11 +20,17 @@ def demo(tmp_path_factory):
     )
 
 
-def test_flux_and_weighted_centre():
+def test_flux_and_weighted_centre(request):
     field = np.array([[2.0, -3.0]])
     area = np.array([[1.0, 4.0]])
     use = np.ones_like(area, bool)
     m = magnetic(field, area, use, (10, 5), "G")
+    request.node.user_properties.append(
+        ("Signed flux (Mx, expected −100000000000)", float(m["signed_flux_mx"]))
+    )
+    request.node.user_properties.append(
+        ("Unsigned flux (Mx, expected 140000000000)", float(m["unsigned_flux_mx"]))
+    )
     assert m["positive_flux_mx"] == 2e10 and m["negative_flux_mx"] == -12e10
     assert m["unsigned_flux_mx"] == 14e10 and m["signed_flux_mx"] == -10e10
     assert m["magnetic_x_px"] == pytest.approx(10 + 12 / 14)

@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSC $version | Verification</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:980px;background:#f4f7fa;color:#192f43;padding:3%;font:16px/1.55 system-ui,sans-serif}
+header,section{padding:clamp(12px,3vw,32px);border-radius:12px;background:white;margin:18px 0}
+header{background:#102e47;color:white;border-top:6px solid #eeae44}h1,h2{line-height:1.2;margin:.4em 0}header strong{color:#ffd477}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:9px;text-align:right;border-bottom:1px solid #dfe5ec}th:first-child{text-align:left}
+a{color:#115783}details{border-top:1px solid #dae1e6;padding:10px 0}summary{cursor:pointer}b{display:inline-block;font-size:.75em;min-width:94px;letter-spacing:.04em}
+small{color:#516375;float:right}.passed{color:#00634f}.failed,.incomplete{color:#af2f21}.blocked,.skipped{color:#835500}
+code,pre{font-size:.84em;overflow-wrap:anywhere;white-space:pre-wrap}code{display:block;color:#546679;margin-top:8px}
+@media print{body{background:white;color:black;font-size:10pt}header{color:black;background:white}header strong{color:black}details,tr{break-inside:avoid}details::details-content{content-visibility:visible}}
+</style>
+<header>Sheffield Solar Catalog &nbsp; / &nbsp; $version<h1>Installation verification</h1>
+<strong>$status</strong> &nbsp; $summary<p>$errors</p>$stamp &nbsp; · &nbsp; $duration seconds</header>
+<section><h2>Results by objective</h2><div style="overflow:auto"><table><thead><tr><th>Suite</th><th>Passed</th><th>Failed</th><th>Blocked</th><th>Skipped</th><th>Incomplete</th></tr></thead><tbody>$table</tbody></table></div>
+<p>Select a case to inspect its criterion, available measurements and pytest identifier. Blocked cases depend on an unmet prerequisite. Skipped cases were outside the selected mode or lacked an optional resource.</p>
+<p>These checks assess software behaviour. They do not measure solar detection completeness or observational bias.</p></section>
+$details<section><h2>Execution environment and input hashes</h2><pre>$environment</pre></section></html>

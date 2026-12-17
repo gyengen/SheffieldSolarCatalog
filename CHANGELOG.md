@@ -1,9 +1,17 @@
 # Changes
 
+## 0.2.0.dev12 · 17 December 2026
+
+- Save, inspect and reset [user preferences](docs/CONFIGURATION.md) through `ssc.configure()`.
+- Run `ssc.self_test()` or `ssc self-test` from the installed wheel. JSOC acquisition runs first unless offline or local input mode is selected. Independent checks continue after failed prerequisites.
+- Add six acquisition and ten reliability cases. Retain the previous 139 cases and their numerical criteria. Report selected measured values, input hashes, skip reasons and blocked dependencies.
+- Include pytest, jsonschema and platformdirs in the base installation. PyTorch, CUDA and PyArrow remain optional.
+- Scientific algorithms and default segmentation parameters are unchanged. Use the original release for exact replay of earlier runs.
+
 ## 0.2.0.dev11 · 17 December 2026
 
 - Organise 139 cases into [five verification suites](tests/README.md) with independent execution instructions, reference inputs and acceptance criteria.
-- Include [installed-wheel results](test-results/verification.md), per-case outcomes and input hashes in the source distribution.
+- Include [installed-wheel results](test-results/archive/dev11/verification.md), per-case outcomes and input hashes in the source distribution.
 - Scientific algorithms, model weights, measurement definitions and test tolerances are unchanged. Use dev10 for exact replay of dev10 runs.
 
 ## 0.2.0.dev10 · 15 December 2026
