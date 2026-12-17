@@ -1,3 +1,7 @@
+# Verification suites for SSC 0.2.0.dev11
+
+See the [current five-suite verification results](verification.md) for the 139-case installed-wheel assessment. The earlier records below retain their original scope and module names.
+
 # Verification of Sheffield Solar Catalog 0.2.0.dev9
 
 15 December 2026 · Linux · Python 3.12 · CPU with PyTorch, PyArrow and an HMI observation. [JUnit results](dev9-tests.xml) cover 137 tests against the extracted wheel. 135 passed. Two CUDA tests were skipped because a GPU was unavailable. The tests check the registry and rejection of incorrect downloads using a simulated server. The remote release address is untested.

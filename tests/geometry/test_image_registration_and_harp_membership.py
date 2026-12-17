@@ -185,7 +185,7 @@ def test_raw_slot_matches_offline_fixture_and_magnetic_reference(full_hmi):
     from ssc.preprocess import los_to_bz, prepare_map
 
     root, obs, (continuum, global_field) = full_hmi
-    directory = Path(__file__).parent / "data"
+    directory = Path(__file__).resolve().parents[1] / "data"
     info = json.loads((directory / "hmi-20230701.json").read_text(encoding="utf-8"))
     if obs.time.isoformat() != info["observed_utc"]:
         pytest.skip("Fixture regeneration requires the 1 July 2023 reference observation")

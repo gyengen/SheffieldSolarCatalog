@@ -17,7 +17,7 @@ from ssc.alignment import verify_pair
 from ssc.measure import MSH_DEG2, heliographic_grid, spherical_grid, spot_area
 from ssc.validation import compare_area
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]
 DATA = HERE / "data"
 GEOMETRY = json.loads((DATA / "hmi-20230701.json").read_text(encoding="utf-8"))
 REFERENCE = json.loads((HERE.parent / "benchmarks/hmi-20230701.json").read_text(encoding="utf-8"))

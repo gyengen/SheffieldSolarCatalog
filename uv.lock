@@ -5068,7 +5068,7 @@ wheels = [
 
 [[package]]
 name = "sheffield-solar-catalog"
-version = "0.2.0.dev10"
+version = "0.2.0.dev11"
 source = { editable = "." }
 dependencies = [
     { name = "astropy", version = "6.1.7", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },

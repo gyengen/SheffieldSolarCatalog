@@ -1,3 +1,7 @@
+# Verification suites for SSC 0.2.0.dev11
+
+See the [current five-suite verification results](test-results/verification.md) for the 139-case installed-wheel assessment. The earlier records below retain their original scope and module names.
+
 # Verification of Sheffield Solar Catalog 0.2.0.dev8
 
 > The dev8 evidence below predates checkpoint receipt. For dev9 see the [model guide](docs/MODEL_RELEASE.md) and the new release notes. The baseline remains available for comparison.
