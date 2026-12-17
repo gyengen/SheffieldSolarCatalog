@@ -1,10 +1,8 @@
 # Testing the Sheffield Solar Catalog
 
-> The dev8 evidence below predates checkpoint receipt. For dev9 see the [model guide](docs/MODEL_RELEASE.md) and the new release notes. The baseline remains available for comparison.
+SSC 0.2.0.dev11 has [139 cases across five suites](tests/README.md). The [verification report](VERIFICATION.md) explains what passed, what was skipped and which conclusions the tests support. See the [archive](test-results/archive/) for dev8 and dev9.
 
-The [test suite](tests/) includes the scientific comparisons reported for SSC 0.2.0.dev8. [Individual results](test-results/README.md) and the [validation report](docs/VALIDATION.md) give the outcomes and their interpretation. Tests and data travel with the ZIP and source distribution. Use either of those to run tests against an installed wheel.
-
-See the [current five-suite verification results](test-results/verification.md) for the 139-case installed-wheel assessment. The earlier records below retain their original scope and module names.
+The repository ZIP and source distribution include the tests and shared data. Use either to test an installed wheel.
 
 ## Run the tests
 

@@ -33,7 +33,14 @@ def test_exact_two_means_matches_brute_force():
 
 
 @pytest.mark.parametrize(
-    "distance,height,expected", [(89, 10, 0), (90, 9, 0), (90, 10, 10), (255, 10, 10)]
+    "distance,height,expected",
+    [(89, 10, 0), (90, 9, 0), (90, 10, 10), (255, 10, 10)],
+    ids=[
+        "separation_below_limit",
+        "height_below_limit",
+        "both_at_limit",
+        "maximum_separation",
+    ],
 )
 def test_screen_inclusive_limits(distance, height, expected):
     data = np.full((5, 10), 255.0)

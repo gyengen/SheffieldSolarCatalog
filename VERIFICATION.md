@@ -1,29 +1,32 @@
-# Verification suites for SSC 0.2.0.dev11
+# SSC 0.2.0.dev11 verification
 
-See the [current five-suite verification results](test-results/verification.md) for the 139-case installed-wheel assessment. The earlier records below retain their original scope and module names.
+All 136 cases executed with full-resolution HMI data passed. Three required other inputs or hardware. The [five suites](tests/README.md) group 139 selectable cases by the question each addresses. A case is one set of test inputs. For example, four latitudes exercise the same surface-area calculation.
 
-# Verification of Sheffield Solar Catalog 0.2.0.dev8
+## Installed-wheel results
 
-> The dev8 evidence below predates checkpoint receipt. For dev9 see the [model guide](docs/MODEL_RELEASE.md) and the new release notes. The baseline remains available for comparison.
+Both runs used Linux, Python 3.12.16 and CPU PyTorch. Neither run had failures or errors. Each row counts cases once per run.
 
-14 December 2026 · Linux · Python 3.12 · 133 test cases
+| Verification objective | Cases | Bundled data passed | Skipped | With HMI passed | Skipped |
+|---|---:|---:|---:|---:|---:|
+| [Geometrical and spatial consistency](tests/geometry/) | 50 | 46 | 4 | 49 | 1 |
+| [Feature identification and segmentation](tests/segmentation/) | 18 | 17 | 1 | 17 | 1 |
+| [Scientific measurements and catalogue generation](tests/measurements/) | 21 | 21 | 0 | 21 | 0 |
+| [Magnetic field modelling](tests/magnetic_modelling/) | 15 | 14 | 1 | 14 | 1 |
+| [Reproducibility and operational reliability](tests/reliability/) | 35 | 35 | 0 | 35 | 0 |
+| **Total** | **139** | **133** | **6** | **136** | **3** |
 
-| Environment | Passed | Skipped | Failed |
-|---|---:|---:|---:|
-| Clean installation with development dependencies | 123 | 10 | 0 |
-| Full-resolution HMI files, CPU PyTorch and PyArrow | 131 | 2 | 0 |
+## What the tests establish
 
-The clean installation omitted four raw HMI cases, four PyTorch cases and two Parquet cases. The full run skipped only the two CUDA checks because no GPU was available. Both reports record test timing and skip reasons. Machine names have been removed.
+The 1 January 2012 HMI observation enabled three additional checks. Registration had to agree within 0.5 pixel, and two area calculations had to agree within 0.01% at five disc positions. The other checks exercised potential-field modelling and umbral intensity screening on that observation. All three are counted under geometry because they use the same registered inputs.
 
-## Interpretation
+Two CUDA checks required a GPU. Rebuilding the archived fixture required the exact 1 July 2023 observation. All three remained untested in these runs.
 
-- **Umbra separation.** The synthetic reference circle contains 109 dark pixels within 697 whole-spot pixels. The foreground K-means procedure recovered all 109 in that fixture. The legacy comparator also recovered the circle. The suite checks exact threshold boundaries, multiple cores, quiet and unsplit components, missing values and the area partition for resolved spots.
-- **Real HMI data.** The observation contains a continuum image, magnetogram and 17 HARP bitmaps. Ten HARPs have NOAA numbers. The tests check registration, the angular surface integral, regional radial-field conversion and one real patch modelled at 0, 2 and 10 Mm. To stress the intensity split without a trained checkpoint, a separate test uses a simple threshold to provide provisional outer masks. The real-image trial supports software checks only.
-- **Reproduction.** Both notebooks passed format validation and all 11 code cells executed in IPython using isolated working directories. The synthetic reference run completed with zero gaps, six measurement rows and 18 successful integrity checks including raw inputs. The distributed sample contains the public products. Replaying its configuration regenerates the private index and synthetic inputs.
-- **Limits.** The trained U-Net checkpoint, independent solar boundary annotations, a live JSOC acquisition and CUDA computation were unavailable for these measurements. The tests establish no recognition accuracy, magnetic calibration or GPU speed-up. Review the [publication evidence](docs/PUBLICATION.md) before citing numerical results.
+These results establish consistency for the tested inputs. The intensity check used proxy masks. Estimating detection completeness, segmentation bias or magnetic accuracy on the Sun requires independent observations and reference measurements.
 
-See the [per-test results](test-results/README.md) and [testing instructions](TESTING.md).
+## Explore the evidence
 
-## Sensitivity to domain size
-
-[The benchmark](benchmarks/domain_sensitivity.py) uses the same synthetic Gaussian bipole in three increasingly large zero-filled domains, each with the normal FFT padding. Run it with python -m benchmarks.domain_sensitivity. Comparing 65 and 257 Mm widths, central horizontal field strength differed by about 0.04% at 1 Mm and 27% at 60 Mm, using the widest domain as the reference. These are case-specific numerical differences. See [the results](benchmarks/domain-sensitivity.json). Check margin sensitivity on each scientific use case.
+- [Browse individual outcomes and current test names](test-results/cases.md)
+- [Read the full report and reproduction instructions](test-results/verification.md)
+- [Inspect the machine-readable results](test-results/README.md)
+- [Run a suite or an individual case](TESTING.md)
+- [Consult the dev8 and dev9 archive](test-results/archive/)

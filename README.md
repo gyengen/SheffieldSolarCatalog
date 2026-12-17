@@ -183,7 +183,7 @@ GROUP BY time, noaa, harpnum;
 - [User controls and fixed scientific settings](docs/PARAMETERS.md)
 - [Long runs, recovery, relocation and selection](docs/STREAMING.md)
 - [Data dictionary](docs/DATA_DICTIONARY.md) and [manifest schema](ssc/run.schema.json)
-- [Model card](docs/MODEL_CARD.md), [alignment](docs/ALIGNMENT.md) and [validation results](docs/VALIDATION.md)
+- [Model card](docs/MODEL_CARD.md), [alignment](docs/ALIGNMENT.md) and [dev8 validation results](docs/VALIDATION.md)
 - [Reproducibility and benchmarks](docs/REPRODUCIBILITY.md) and [release checklist](docs/RELEASE.md)
 - [Changes](CHANGELOG.md), [citation metadata](CITATION.cff), [rights status](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md)
 

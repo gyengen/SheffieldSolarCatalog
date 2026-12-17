@@ -2,19 +2,23 @@
 
 Run all five suites with `python -m pytest tests -ra` from the project root. Select a directory to investigate one objective. The [testing guide](../TESTING.md) explains dependencies and numerical tolerances.
 
-| Objective | Question |
-|---|---|
-| [Geometrical and spatial consistency](geometry/) | Do the continuum, magnetogram and HARP masks refer to the same pixels, and do those pixels have the correct surface area? |
-| [Feature identification and segmentation](segmentation/) | Does SSC construct the intended masks and preserve unresolved spots? |
-| [Scientific measurements and catalogue generation](measurements/) | Can a user trace a measurement back to the correct feature and recover it after export? |
-| [Magnetic field modelling](magnetic_modelling/) | Does the optional potential-field solver reproduce known mathematical solutions? |
-| [Reproducibility and operational reliability](reliability/) | Can a run be verified, resumed and replayed without silently changing its inputs or results? |
+| Objective | Question | Cases |
+|---|---| ---: |
+| [Geometrical and spatial consistency](geometry/) | Do the continuum, magnetogram and HARP masks refer to the same pixels, and do those pixels have the correct surface area? | 50 |
+| [Feature identification and segmentation](segmentation/) | Does SSC construct the intended masks and preserve unresolved spots? | 18 |
+| [Scientific measurements and catalogue generation](measurements/) | Can a user trace a measurement back to the correct feature and recover it after export? | 21 |
+| [Magnetic field modelling](magnetic_modelling/) | Does the optional potential-field solver reproduce known mathematical solutions? | 15 |
+| [Reproducibility and operational reliability](reliability/) | Can a run be verified, resumed and replayed without silently changing its inputs or results? | 35 |
+| **Total** | **Five verification objectives** | **139** |
+
+One registration check has three cases because a translation, a rotation and a change of pixel scale can each misalign the images. These cases isolate different causes of failure. The [case index](../test-results/cases.md) links recorded outcomes to current pytest names.
 
 ## Reference inputs and acceptance
 
 Each category links to the modules that define its numerical tolerances or exact checks. The [testing guide](../TESTING.md) describes the optional dependencies, HMI input hashes and controlled reference calculations. Run a specific parameter combination by quoting its complete node ID, for example
 
 ```bash
+python -m pytest 'tests/geometry/test_image_registration_and_harp_membership.py::test_misregistration[rotation_0.2rad]' -v
 python -m pytest 'tests/geometry/test_hmi_reference_geometry.py::test_published_area_comparison[B35.21_L-0.41]' -v
 ```
 

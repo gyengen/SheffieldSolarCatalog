@@ -194,7 +194,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9699]"
     },
     {
       "original": "tests/test_hmi_geometry.py::test_each_numbered_footprint[HARP-9716]",
@@ -207,7 +208,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9716]"
     },
     {
       "original": "tests/test_hmi_geometry.py::test_each_numbered_footprint[HARP-9720]",
@@ -220,7 +222,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9720]"
     },
     {
       "original": "tests/test_hmi_geometry.py::test_each_numbered_footprint[HARP-9727]",
@@ -233,7 +236,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9727]"
     },
     {
       "original": "tests/test_hmi_geometry.py::test_each_numbered_footprint[HARP-9729]",
@@ -246,7 +250,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9729]"
     },
     {
       "original": "tests/test_hmi_geometry.py::test_each_numbered_footprint[HARP-9738]",
@@ -259,7 +264,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9738]"
     },
     {
       "original": "tests/test_hmi_geometry.py::test_each_numbered_footprint[HARP-9747]",
@@ -272,7 +278,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9747]"
     },
     {
       "original": "tests/test_hmi_geometry.py::test_each_numbered_footprint[HARP-9751]",
@@ -285,7 +292,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9751]"
     },
     {
       "original": "tests/test_hmi_geometry.py::test_each_numbered_footprint[HARP-9752]",
@@ -298,7 +306,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9752]"
     },
     {
       "original": "tests/test_hmi_geometry.py::test_each_numbered_footprint[HARP-9762]",
@@ -311,7 +320,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9762]"
     },
     {
       "original": "tests/test_hmi_geometry.py::test_published_area_comparison[B1.33_L66.27]",
@@ -324,7 +334,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_published_area_comparison[B1.33_L66.27]"
     },
     {
       "original": "tests/test_hmi_geometry.py::test_published_area_comparison[B3.04_L-0.33]",
@@ -337,7 +348,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_published_area_comparison[B3.04_L-0.33]"
     },
     {
       "original": "tests/test_hmi_geometry.py::test_published_area_comparison[B34.60_L39.76]",
@@ -350,7 +362,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_published_area_comparison[B34.60_L39.76]"
     },
     {
       "original": "tests/test_hmi_geometry.py::test_published_area_comparison[B35.21_L-0.41]",
@@ -363,7 +376,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_published_area_comparison[B35.21_L-0.41]"
     },
     {
       "original": "tests/test_hmi_geometry.py::test_published_area_comparison[B70.42_L-1.03]",
@@ -376,7 +390,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_published_area_comparison[B70.42_L-1.03]"
     },
     {
       "original": "tests/test_hmi_geometry.py::test_saved_geometry_and_inventory",
@@ -389,7 +404,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_saved_geometry_and_inventory"
     },
     {
       "original": "tests/test_hmi_geometry.py::test_shared_bitmap_pixels",
@@ -402,7 +418,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_shared_bitmap_pixels"
     },
     {
       "original": "tests/test_alignment.py::test_bad_origin[change0]",
@@ -415,7 +432,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_bad_origin[inconsistent_CRVAL1]"
     },
     {
       "original": "tests/test_alignment.py::test_bad_origin[change1]",
@@ -428,7 +446,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_bad_origin[missing_IMCRPIX2]"
     },
     {
       "original": "tests/test_alignment.py::test_external_field_does_not_duplicate_a_neighbouring_spot",
@@ -441,7 +460,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_external_field_does_not_duplicate_a_neighbouring_spot"
     },
     {
       "original": "tests/test_alignment.py::test_flip_inclusive_bounds_and_categories",
@@ -454,7 +474,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_flip_inclusive_bounds_and_categories"
     },
     {
       "original": "tests/test_alignment.py::test_fractional_shift",
@@ -467,7 +488,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_fractional_shift"
     },
     {
       "original": "tests/test_alignment.py::test_misregistration[other0]",
@@ -480,7 +502,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_misregistration[translation_0.6px]"
     },
     {
       "original": "tests/test_alignment.py::test_misregistration[other1]",
@@ -493,7 +516,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_misregistration[rotation_0.2rad]"
     },
     {
       "original": "tests/test_alignment.py::test_misregistration[other2]",
@@ -506,7 +530,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_misregistration[pixel_scale_1.2]"
     },
     {
       "original": "tests/test_alignment.py::test_peak_screen_on_real_intensities_with_proxy_outer_masks",
@@ -521,7 +546,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_peak_screen_on_real_intensities_with_proxy_outer_masks"
     },
     {
       "original": "tests/test_alignment.py::test_pipeline",
@@ -534,7 +560,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_pipeline"
     },
     {
       "original": "tests/test_alignment.py::test_quarter_turn",
@@ -547,7 +574,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_quarter_turn"
     },
     {
       "original": "tests/test_alignment.py::test_raw_slot_matches_offline_fixture_and_magnetic_reference",
@@ -563,7 +591,8 @@
       "hmi": {
         "status": "skipped",
         "reason": "Fixture regeneration requires the 1 July 2023 reference observation"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_raw_slot_matches_offline_fixture_and_magnetic_reference"
     },
     {
       "original": "tests/test_alignment.py::test_real_hmi",
@@ -578,7 +607,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_real_hmi"
     },
     {
       "original": "tests/test_alignment.py::test_real_hmi_potential",
@@ -593,7 +623,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_real_hmi_potential"
     },
     {
       "original": "tests/test_alignment.py::test_yolo_coverage_uses_membership_after_rotation",
@@ -606,7 +637,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_yolo_coverage_uses_membership_after_rotation"
     },
     {
       "original": "tests/test_area.py::test_analytic_latitude_band[-60.0]",
@@ -619,7 +651,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_surface_area.py::test_analytic_latitude_band[south_60deg]"
     },
     {
       "original": "tests/test_area.py::test_analytic_latitude_band[0.0]",
@@ -632,7 +665,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_surface_area.py::test_analytic_latitude_band[equator]"
     },
     {
       "original": "tests/test_area.py::test_analytic_latitude_band[35.21]",
@@ -645,7 +679,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_surface_area.py::test_analytic_latitude_band[north_35.21deg]"
     },
     {
       "original": "tests/test_area.py::test_analytic_latitude_band[60.0]",
@@ -658,7 +693,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_surface_area.py::test_analytic_latitude_band[north_60deg]"
     },
     {
       "original": "tests/test_area.py::test_area_method_in_archived_products",
@@ -671,7 +707,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_surface_area.py::test_area_method_in_archived_products"
     },
     {
       "original": "tests/test_area.py::test_bad_geometry_stays_local_and_is_not_zero_area",
@@ -684,7 +721,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_surface_area.py::test_bad_geometry_stays_local_and_is_not_zero_area"
     },
     {
       "original": "tests/test_area.py::test_old_area_table_is_not_silently_mixed",
@@ -697,7 +735,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_surface_area.py::test_old_area_table_is_not_silently_mixed"
     },
     {
       "original": "tests/test_area.py::test_old_bias_confined_to_diagnostic",
@@ -710,7 +749,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_surface_area.py::test_old_bias_confined_to_diagnostic"
     },
     {
       "original": "tests/test_area.py::test_remeasure_legacy_labels_without_overwriting_archive",
@@ -723,7 +763,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_surface_area.py::test_remeasure_legacy_labels_without_overwriting_archive"
     },
     {
       "original": "tests/test_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[-1-0]",
@@ -736,7 +777,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_surface_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[mirrored-rotation_0deg]"
     },
     {
       "original": "tests/test_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[-1-180]",
@@ -749,7 +791,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_surface_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[mirrored-rotation_180deg]"
     },
     {
       "original": "tests/test_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[-1-37]",
@@ -762,7 +805,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_surface_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[mirrored-rotation_37deg]"
     },
     {
       "original": "tests/test_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[-1-90]",
@@ -775,7 +819,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_surface_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[mirrored-rotation_90deg]"
     },
     {
       "original": "tests/test_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[1-0]",
@@ -788,7 +833,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_surface_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[standard-rotation_0deg]"
     },
     {
       "original": "tests/test_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[1-180]",
@@ -801,7 +847,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_surface_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[standard-rotation_180deg]"
     },
     {
       "original": "tests/test_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[1-37]",
@@ -814,7 +861,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_surface_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[standard-rotation_37deg]"
     },
     {
       "original": "tests/test_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[1-90]",
@@ -827,7 +875,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_surface_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[standard-rotation_90deg]"
     },
     {
       "original": "tests/test_area.py::test_shear_and_submap_boundaries",
@@ -840,7 +889,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/geometry/test_surface_area.py::test_shear_and_submap_boundaries"
     },
     {
       "original": "tests/test_potential.py::test_boundary_divergence_and_curl",
@@ -853,7 +903,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/magnetic_modelling/test_potential_field.py::test_boundary_divergence_and_curl"
     },
     {
       "original": "tests/test_potential.py::test_gpu",
@@ -869,7 +920,8 @@
       "hmi": {
         "status": "skipped",
         "reason": "CUDA hardware unavailable"
-      }
+      },
+      "current_nodeid": "tests/magnetic_modelling/test_potential_field.py::test_gpu"
     },
     {
       "original": "tests/test_potential.py::test_harmonic_and_dc[shape0]",
@@ -882,7 +934,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/magnetic_modelling/test_potential_field.py::test_harmonic_and_dc[grid_29x48]"
     },
     {
       "original": "tests/test_potential.py::test_harmonic_and_dc[shape1]",
@@ -895,7 +948,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/magnetic_modelling/test_potential_field.py::test_harmonic_and_dc[grid_32x37]"
     },
     {
       "original": "tests/test_potential.py::test_harmonic_and_dc[shape2]",
@@ -908,7 +962,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/magnetic_modelling/test_potential_field.py::test_harmonic_and_dc[grid_61x63]"
     },
     {
       "original": "tests/test_potential.py::test_model_roundtrip",
@@ -921,7 +976,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/magnetic_modelling/test_potential_field.py::test_model_roundtrip"
     },
     {
       "original": "tests/test_potential.py::test_optional_and_custom",
@@ -934,7 +990,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/magnetic_modelling/test_potential_field.py::test_optional_and_custom"
     },
     {
       "original": "tests/test_potential.py::test_parquet_model",
@@ -947,7 +1004,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/magnetic_modelling/test_potential_field.py::test_parquet_model"
     },
     {
       "original": "tests/test_potential.py::test_pil",
@@ -960,7 +1018,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/magnetic_modelling/test_potential_field.py::test_pil"
     },
     {
       "original": "tests/test_potential.py::test_reference_heights",
@@ -973,7 +1032,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/magnetic_modelling/test_potential_field.py::test_reference_heights"
     },
     {
       "original": "tests/test_potential.py::test_settings[kw0]",
@@ -986,7 +1046,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/magnetic_modelling/test_potential_field.py::test_settings[descending_heights]"
     },
     {
       "original": "tests/test_potential.py::test_settings[kw1]",
@@ -999,7 +1060,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/magnetic_modelling/test_potential_field.py::test_settings[nan_height]"
     },
     {
       "original": "tests/test_potential.py::test_settings[kw2]",
@@ -1012,7 +1074,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/magnetic_modelling/test_potential_field.py::test_settings[unsupported_free_energy_column]"
     },
     {
       "original": "tests/test_potential.py::test_settings[kw3]",
@@ -1025,7 +1088,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/magnetic_modelling/test_potential_field.py::test_settings[unknown_target]"
     },
     {
       "original": "tests/test_potential.py::test_settings[kw4]",
@@ -1038,7 +1102,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/magnetic_modelling/test_potential_field.py::test_settings[invalid_device]"
     },
     {
       "original": "tests/test_catalog.py::test_checkpoint",
@@ -1051,7 +1116,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/measurements/test_feature_catalogue.py::test_checkpoint"
     },
     {
       "original": "tests/test_catalog.py::test_disk_edge_hole_and_noise",
@@ -1064,7 +1130,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/measurements/test_feature_catalogue.py::test_disk_edge_hole_and_noise"
     },
     {
       "original": "tests/test_catalog.py::test_empty_catalog",
@@ -1077,7 +1144,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/measurements/test_feature_catalogue.py::test_empty_catalog"
     },
     {
       "original": "tests/test_catalog.py::test_missing_measurements",
@@ -1090,7 +1158,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/measurements/test_feature_catalogue.py::test_missing_measurements"
     },
     {
       "original": "tests/test_catalog.py::test_parent_ids",
@@ -1103,7 +1172,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/measurements/test_feature_catalogue.py::test_parent_ids"
     },
     {
       "original": "tests/test_catalog.py::test_refinement",
@@ -1116,7 +1186,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/measurements/test_feature_catalogue.py::test_refinement"
     },
     {
       "original": "tests/test_catalog.py::test_sqlite_migration",
@@ -1129,7 +1200,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/measurements/test_feature_catalogue.py::test_sqlite_migration"
     },
     {
       "original": "tests/test_catalog.py::test_style_and_public_api",
@@ -1142,7 +1214,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/measurements/test_feature_catalogue.py::test_style_and_public_api"
     },
     {
       "original": "tests/test_catalog.py::test_time_scales",
@@ -1155,7 +1228,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/measurements/test_feature_catalogue.py::test_time_scales"
     },
     {
       "original": "tests/test_outputs.py::test_area_and_contrast",
@@ -1168,7 +1242,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/measurements/test_measurements_and_exports.py::test_area_and_contrast"
     },
     {
       "original": "tests/test_outputs.py::test_custom_snapshot_and_reexport",
@@ -1181,7 +1256,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/measurements/test_measurements_and_exports.py::test_custom_snapshot_and_reexport"
     },
     {
       "original": "tests/test_outputs.py::test_flux_and_weighted_centre",
@@ -1194,7 +1270,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/measurements/test_measurements_and_exports.py::test_flux_and_weighted_centre"
     },
     {
       "original": "tests/test_outputs.py::test_html_and_plot",
@@ -1207,7 +1284,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/measurements/test_measurements_and_exports.py::test_html_and_plot"
     },
     {
       "original": "tests/test_outputs.py::test_parquet",
@@ -1220,7 +1298,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/measurements/test_measurements_and_exports.py::test_parquet"
     },
     {
       "original": "tests/test_outputs.py::test_preset[all]",
@@ -1233,7 +1312,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/measurements/test_measurements_and_exports.py::test_preset[all]"
     },
     {
       "original": "tests/test_outputs.py::test_preset[basic]",
@@ -1246,7 +1326,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/measurements/test_measurements_and_exports.py::test_preset[basic]"
     },
     {
       "original": "tests/test_outputs.py::test_preset[magnetic]",
@@ -1259,7 +1340,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/measurements/test_measurements_and_exports.py::test_preset[magnetic]"
     },
     {
       "original": "tests/test_outputs.py::test_preset[morphology]",
@@ -1272,7 +1354,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/measurements/test_measurements_and_exports.py::test_preset[morphology]"
     },
     {
       "original": "tests/test_outputs.py::test_preset[quality]",
@@ -1285,7 +1368,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/measurements/test_measurements_and_exports.py::test_preset[quality]"
     },
     {
       "original": "tests/test_outputs.py::test_probability_and_shape",
@@ -1298,7 +1382,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/measurements/test_measurements_and_exports.py::test_probability_and_shape"
     },
     {
       "original": "tests/test_outputs.py::test_quiet_overlap_and_filter",
@@ -1311,7 +1396,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/measurements/test_measurements_and_exports.py::test_quiet_overlap_and_filter"
     },
     {
       "original": "tests/test_model_registry.py::test_bitmap_and_numbering",
@@ -1324,7 +1410,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_model_integrity_and_coverage.py::test_bitmap_and_numbering"
     },
     {
       "original": "tests/test_model_registry.py::test_default_pin",
@@ -1337,7 +1424,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_model_integrity_and_coverage.py::test_default_pin"
     },
     {
       "original": "tests/test_model_registry.py::test_error_preserves_report",
@@ -1350,7 +1438,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_model_integrity_and_coverage.py::test_error_preserves_report"
     },
     {
       "original": "tests/test_model_registry.py::test_registry_download_target",
@@ -1363,7 +1452,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_model_integrity_and_coverage.py::test_registry_download_target"
     },
     {
       "original": "tests/test_publication.py::test_benchmark_time_requires_matching_verified_workload",
@@ -1376,7 +1466,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_provenance_and_replay.py::test_benchmark_time_requires_matching_verified_workload"
     },
     {
       "original": "tests/test_publication.py::test_checkpoint_digest_cannot_be_silently_substituted",
@@ -1389,7 +1480,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_provenance_and_replay.py::test_checkpoint_digest_cannot_be_silently_substituted"
     },
     {
       "original": "tests/test_publication.py::test_dictionary_covers_every_table",
@@ -1402,7 +1494,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_provenance_and_replay.py::test_dictionary_covers_every_table"
     },
     {
       "original": "tests/test_publication.py::test_doctor_and_citation_cli_redaction",
@@ -1415,7 +1508,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_provenance_and_replay.py::test_doctor_and_citation_cli_redaction"
     },
     {
       "original": "tests/test_publication.py::test_methods_real_metadata_does_not_conflate_network_and_simulation",
@@ -1428,7 +1522,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_provenance_and_replay.py::test_methods_real_metadata_does_not_conflate_network_and_simulation"
     },
     {
       "original": "tests/test_publication.py::test_portable_recipe_hides_paths_credentials_and_locks_code",
@@ -1441,7 +1536,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_provenance_and_replay.py::test_portable_recipe_hides_paths_credentials_and_locks_code"
     },
     {
       "original": "tests/test_publication.py::test_products_are_citable_verifiable_and_experimental",
@@ -1454,7 +1550,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_provenance_and_replay.py::test_products_are_citable_verifiable_and_experimental"
     },
     {
       "original": "tests/test_publication.py::test_read_only_plan_storage_time_and_cli",
@@ -1467,7 +1564,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_provenance_and_replay.py::test_read_only_plan_storage_time_and_cli"
     },
     {
       "original": "tests/test_publication.py::test_synthetic_replay_including_unsplit",
@@ -1480,7 +1578,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_provenance_and_replay.py::test_synthetic_replay_including_unsplit"
     },
     {
       "original": "tests/test_streaming.py::test_bad_options[opts0]",
@@ -1493,7 +1592,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[boolean_cadence]"
     },
     {
       "original": "tests/test_streaming.py::test_bad_options[opts1]",
@@ -1506,7 +1606,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[fractional_cadence]"
     },
     {
       "original": "tests/test_streaming.py::test_bad_options[opts2]",
@@ -1519,7 +1620,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[zero_cadence]"
     },
     {
       "original": "tests/test_streaming.py::test_bad_options[opts3]",
@@ -1532,7 +1634,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[nan_poll_interval]"
     },
     {
       "original": "tests/test_streaming.py::test_bad_options[opts4]",
@@ -1545,7 +1648,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[zero_wait_polls]"
     },
     {
       "original": "tests/test_streaming.py::test_bad_options[opts5]",
@@ -1558,7 +1662,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[negative_harp_tolerance]"
     },
     {
       "original": "tests/test_streaming.py::test_bad_options[opts6]",
@@ -1571,7 +1676,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[unsupported_jpeg]"
     },
     {
       "original": "tests/test_streaming.py::test_bad_options[opts7]",
@@ -1584,7 +1690,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[zero_png_dpi]"
     },
     {
       "original": "tests/test_streaming.py::test_bad_options[opts8]",
@@ -1597,7 +1704,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[invalid_device_gpu]"
     },
     {
       "original": "tests/test_streaming.py::test_bad_options[opts9]",
@@ -1610,7 +1718,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[string_resume_flag]"
     },
     {
       "original": "tests/test_streaming.py::test_distinct_statuses",
@@ -1623,7 +1732,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_streaming_and_recovery.py::test_distinct_statuses"
     },
     {
       "original": "tests/test_streaming.py::test_empty_batch_and_strict",
@@ -1636,7 +1746,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_streaming_and_recovery.py::test_empty_batch_and_strict"
     },
     {
       "original": "tests/test_streaming.py::test_export_failure_repaired",
@@ -1649,7 +1760,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_streaming_and_recovery.py::test_export_failure_repaired"
     },
     {
       "original": "tests/test_streaming.py::test_failed_retry_preserves_prior_and_recovers",
@@ -1662,7 +1774,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_streaming_and_recovery.py::test_failed_retry_preserves_prior_and_recovers"
     },
     {
       "original": "tests/test_streaming.py::test_full_example",
@@ -1675,7 +1788,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_streaming_and_recovery.py::test_full_example"
     },
     {
       "original": "tests/test_streaming.py::test_interruption_after_move",
@@ -1688,7 +1802,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_streaming_and_recovery.py::test_interruption_after_move"
     },
     {
       "original": "tests/test_streaming.py::test_label_corruption_detected_and_repaired",
@@ -1701,7 +1816,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_streaming_and_recovery.py::test_label_corruption_detected_and_repaired"
     },
     {
       "original": "tests/test_streaming.py::test_partial_jsoc_retry_only_missing",
@@ -1714,7 +1830,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_streaming_and_recovery.py::test_partial_jsoc_retry_only_missing"
     },
     {
       "original": "tests/test_streaming.py::test_plan",
@@ -1727,7 +1844,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_streaming_and_recovery.py::test_plan"
     },
     {
       "original": "tests/test_streaming.py::test_reject_and_preserve_zero",
@@ -1740,7 +1858,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_streaming_and_recovery.py::test_reject_and_preserve_zero"
     },
     {
       "original": "tests/test_streaming.py::test_relink_and_corruption",
@@ -1753,7 +1872,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_streaming_and_recovery.py::test_relink_and_corruption"
     },
     {
       "original": "tests/test_streaming.py::test_unsafe_replacement_blocked_before_acquisition",
@@ -1766,7 +1886,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/reliability/test_streaming_and_recovery.py::test_unsafe_replacement_blocked_before_acquisition"
     },
     {
       "original": "tests/test_science.py::test_blend_against_reference[cpu]",
@@ -1779,7 +1900,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/segmentation/test_mask_refinement_and_inference.py::test_blend_against_reference[cpu]"
     },
     {
       "original": "tests/test_science.py::test_blend_against_reference[cuda]",
@@ -1795,7 +1917,8 @@
       "hmi": {
         "status": "skipped",
         "reason": "CUDA hardware unavailable"
-      }
+      },
+      "current_nodeid": "tests/segmentation/test_mask_refinement_and_inference.py::test_blend_against_reference[cuda]"
     },
     {
       "original": "tests/test_science.py::test_checkpoint_download_mock",
@@ -1808,7 +1931,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/segmentation/test_mask_refinement_and_inference.py::test_checkpoint_download_mock"
     },
     {
       "original": "tests/test_science.py::test_fixed_point_matches_all_iterations",
@@ -1821,7 +1945,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/segmentation/test_mask_refinement_and_inference.py::test_fixed_point_matches_all_iterations"
     },
     {
       "original": "tests/test_science.py::test_refinement_and_areas",
@@ -1834,7 +1959,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/segmentation/test_mask_refinement_and_inference.py::test_refinement_and_areas"
     },
     {
       "original": "tests/test_science.py::test_spherical_geometry_wrap_and_latitude",
@@ -1847,7 +1973,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/segmentation/test_mask_refinement_and_inference.py::test_spherical_geometry_wrap_and_latitude"
     },
     {
       "original": "tests/test_science.py::test_unet_cpu_forward_without_weights",
@@ -1860,7 +1987,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/segmentation/test_mask_refinement_and_inference.py::test_unet_cpu_forward_without_weights"
     },
     {
       "original": "tests/test_kmeans.py::test_against_generated_circle_and_previous_algorithm",
@@ -1873,7 +2001,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/segmentation/test_umbra_separation.py::test_against_generated_circle_and_previous_algorithm"
     },
     {
       "original": "tests/test_kmeans.py::test_exact_two_means_matches_brute_force",
@@ -1886,7 +2015,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/segmentation/test_umbra_separation.py::test_exact_two_means_matches_brute_force"
     },
     {
       "original": "tests/test_kmeans.py::test_metrics_handle_missing_and_false_pixels",
@@ -1899,7 +2029,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/segmentation/test_umbra_separation.py::test_metrics_handle_missing_and_false_pixels"
     },
     {
       "original": "tests/test_kmeans.py::test_multiple_cores_different_parents_and_background",
@@ -1912,7 +2043,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/segmentation/test_umbra_separation.py::test_multiple_cores_different_parents_and_background"
     },
     {
       "original": "tests/test_kmeans.py::test_prominence_and_unimodal_rejection",
@@ -1925,7 +2057,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/segmentation/test_umbra_separation.py::test_prominence_and_unimodal_rejection"
     },
     {
       "original": "tests/test_kmeans.py::test_reference_pixel_and_longitude_wrap",
@@ -1938,7 +2071,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/segmentation/test_umbra_separation.py::test_reference_pixel_and_longitude_wrap"
     },
     {
       "original": "tests/test_kmeans.py::test_rejected_components_do_not_gain_false_penumbrae",
@@ -1951,7 +2085,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/segmentation/test_umbra_separation.py::test_rejected_components_do_not_gain_false_penumbrae"
     },
     {
       "original": "tests/test_kmeans.py::test_screen_inclusive_limits[255-10-10]",
@@ -1964,7 +2099,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/segmentation/test_umbra_separation.py::test_screen_inclusive_limits[maximum_separation]"
     },
     {
       "original": "tests/test_kmeans.py::test_screen_inclusive_limits[89-10-0]",
@@ -1977,7 +2113,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/segmentation/test_umbra_separation.py::test_screen_inclusive_limits[separation_below_limit]"
     },
     {
       "original": "tests/test_kmeans.py::test_screen_inclusive_limits[90-10-10]",
@@ -1990,7 +2127,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/segmentation/test_umbra_separation.py::test_screen_inclusive_limits[both_at_limit]"
     },
     {
       "original": "tests/test_kmeans.py::test_screen_inclusive_limits[90-9-0]",
@@ -2003,7 +2141,8 @@
       },
       "hmi": {
         "status": "passed"
-      }
+      },
+      "current_nodeid": "tests/segmentation/test_umbra_separation.py::test_screen_inclusive_limits[height_below_limit]"
     }
   ],
   "baseline_package": "0.2.0.dev10"

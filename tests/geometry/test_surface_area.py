@@ -35,7 +35,16 @@ class Grid:
         return SimpleNamespace(heliographic_stonyhurst=hgs)
 
 
-@pytest.mark.parametrize("centre", [0.0, 35.21, 60.0, -60.0])
+@pytest.mark.parametrize(
+    "centre",
+    [0.0, 35.21, 60.0, -60.0],
+    ids=[
+        "equator",
+        "north_35.21deg",
+        "north_60deg",
+        "south_60deg",
+    ],
+)
 def test_analytic_latitude_band(centre):
     # A one-degree square in coordinates. Integrate cos(latitude) exactly,
     # independently of the corner routine and SSC's unit conversion constants.
@@ -49,8 +58,24 @@ def test_analytic_latitude_band(centre):
     assert measured["area_km2"] == pytest.approx(omega * SOLAR_RADIUS_KM**2, rel=1e-7)
 
 
-@pytest.mark.parametrize("angle", [0, 37, 90, 180])
-@pytest.mark.parametrize("sign", [-1, 1])
+@pytest.mark.parametrize(
+    "angle",
+    [0, 37, 90, 180],
+    ids=[
+        "rotation_0deg",
+        "rotation_37deg",
+        "rotation_90deg",
+        "rotation_180deg",
+    ],
+)
+@pytest.mark.parametrize(
+    "sign",
+    [-1, 1],
+    ids=[
+        "mirrored",
+        "standard",
+    ],
+)
 def test_rotated_and_mirrored_pixels_across_longitude_seam(angle, sign):
     c, s = np.cos(np.deg2rad(angle)), np.sin(np.deg2rad(angle))
 

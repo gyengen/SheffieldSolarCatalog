@@ -46,7 +46,15 @@ def patch():
     )
 
 
-@pytest.mark.parametrize("other", [image(dx=0.6), image(angle=0.2), image(scale=1.2)])
+@pytest.mark.parametrize(
+    "other",
+    [image(dx=0.6), image(angle=0.2), image(scale=1.2)],
+    ids=[
+        "translation_0.6px",
+        "rotation_0.2rad",
+        "pixel_scale_1.2",
+    ],
+)
 def test_misregistration(other):
     with pytest.raises(AlignmentError):
         verify_pair(image(), other)
@@ -72,7 +80,14 @@ def test_quarter_turn():
     np.testing.assert_array_equal(mask, [[True, False], [True, False], [False, False]])
 
 
-@pytest.mark.parametrize("change", [dict(CRVAL1=4.0), dict(IMCRPIX2=None)])
+@pytest.mark.parametrize(
+    "change",
+    [dict(CRVAL1=4.0), dict(IMCRPIX2=None)],
+    ids=[
+        "inconsistent_CRVAL1",
+        "missing_IMCRPIX2",
+    ],
+)
 def test_bad_origin(change):
     h = patch()
     h.geometry.update(change)

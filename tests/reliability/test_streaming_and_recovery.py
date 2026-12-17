@@ -47,6 +47,18 @@ def local(tmp_path, n=1, **kwargs):
         dict(device="gpu"),
         dict(resume="true"),
     ],
+    ids=[
+        "boolean_cadence",
+        "fractional_cadence",
+        "zero_cadence",
+        "nan_poll_interval",
+        "zero_wait_polls",
+        "negative_harp_tolerance",
+        "unsupported_jpeg",
+        "zero_png_dpi",
+        "invalid_device_gpu",
+        "string_resume_flag",
+    ],
 )
 def test_bad_options(opts):
     with pytest.raises((ValueError, TypeError)):

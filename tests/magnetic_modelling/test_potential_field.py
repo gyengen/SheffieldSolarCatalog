@@ -11,7 +11,15 @@ from ssc.cli import resume
 from ssc.potential import decay, layers, structure
 
 
-@pytest.mark.parametrize("shape", [(29, 48), (32, 37), (61, 63)])
+@pytest.mark.parametrize(
+    "shape",
+    [(29, 48), (32, 37), (61, 63)],
+    ids=[
+        "grid_29x48",
+        "grid_32x37",
+        "grid_61x63",
+    ],
+)
 def test_harmonic_and_dc(shape):
     y, x = np.indices(shape)
     kx, ky = 4 * np.pi / shape[1], 2 * np.pi / shape[0]
@@ -75,6 +83,13 @@ def test_reference_heights():
         {"columns": ["free_energy"]},
         {"targets": ["unknown"]},
         {"device": "bad"},
+    ],
+    ids=[
+        "descending_heights",
+        "nan_height",
+        "unsupported_free_energy_column",
+        "unknown_target",
+        "invalid_device",
     ],
 )
 def test_settings(kw):

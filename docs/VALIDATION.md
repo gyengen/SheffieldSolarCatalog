@@ -1,6 +1,6 @@
 # Validation evidence for 0.2.0.dev8
 
-> The dev8 evidence below predates checkpoint receipt. For dev9 see the [model guide](MODEL_RELEASE.md) and the new release notes. The baseline remains available for comparison.
+> For dev11 see the [current verification report](../VERIFICATION.md). The dev8 evidence below predates checkpoint receipt. For dev9 see the [model guide](MODEL_RELEASE.md) and the new release notes. The baseline remains available for comparison.
 
 ## Segmentation and position
 
@@ -34,7 +34,7 @@ For an independent check, the second routine maps the four pixel corners into th
 
 ### Repeating the checks
 
-The [testing guide](../TESTING.md) gives the commands and numerical tolerances. The [offline HMI tests](../tests/geometry/test_hmi_reference_geometry.py) use the saved pointing data and masks. The [full-resolution tests](../tests/geometry/test_image_registration_and_harp_membership.py) verify those masks and the magnetic measurements with the original FITS files. Each case has a [recorded outcome](../test-results/README.md).
+The [testing guide](../TESTING.md) gives the commands and numerical tolerances. The [offline HMI tests](../tests/geometry/test_hmi_reference_geometry.py) use the saved pointing data and masks. The [full-resolution tests](../tests/geometry/test_image_registration_and_harp_membership.py) verify those masks and the magnetic measurements with the original FITS files. Each case has a [recorded outcome](../test-results/archive/README.md).
 
 ### Analytic tests
 
