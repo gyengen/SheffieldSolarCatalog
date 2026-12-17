@@ -61,12 +61,12 @@ class Capture:
                 row["status"], row["note"] = self.session.results[key]
                 return
         if report.failed:
-            path, line, _ = report.location
+            path, line, case = report.location
             crash = getattr(report.longrepr, "reprcrash", None)
             error = getattr(crash, "message", "").split(":")[0]
             if not error.isidentifier() or len(error) > 45:
                 error = "Check failed"
-            note = f"{error} during {report.when} at {path}:{getattr(crash, 'lineno', line + 1)}. Rerun this case with pytest -v."
+            note = f"{error} during {report.when} in {path}:{line + 1} ({case}). Rerun this case with pytest -v."
             if row["suite"] == "environment":
                 note = {
                     "test_requested_device": "Requested device unavailable. Check PyTorch and use ssc.configure(device='auto') or select a valid GPU.",

@@ -1,5 +1,7 @@
 # Acquisition and reproduction notes for dev13
 
+The recorded Linux runs used [dev13 at c66d82d](https://github.com/gyengen/SheffieldSolarCatalog/commit/c66d82dcf4f669a210f270008ed84bbc8edadc36), before the Windows file flush and failure-location fixes.
+
 ## Comparing two exports
 
 We obtained the [original files](https://github.com/cjing00923/Automated-Sunspot-Segmentation/tree/5e3658a389f2ac27c751eef303481dedc1645c8a/ssc_data/data) and confirmed all 19 SHA-256 digests against the pre-existing [inventory](../tests/data/hmi-20230701.json). We then compared a fresh JSOC export for 1 July 2023 12:00 TAI using the SSC downloader. Both full-suite runs used local input mode to keep retrieval separate from processing.

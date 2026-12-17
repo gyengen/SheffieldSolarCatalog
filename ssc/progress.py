@@ -199,7 +199,8 @@ class Progress:
         for path in products:
             if not path.stat().st_size:
                 raise OSError("Empty product")
-            with path.open("rb") as stream:
+            # Windows requires write access to flush a staged file handle.
+            with path.open("r+b" if os.name == "nt" else "rb") as stream:
                 os.fsync(stream.fileno())
             outputs[(base / path.relative_to(staging)).as_posix()] = prov.product(path)
         target = self.directory / base

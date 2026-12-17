@@ -2,6 +2,7 @@
 
 ## 0.2.0.dev13 · 17 December 2026
 
+- Open staged products with write access for Windows file synchronisation. Report the failing test at its definition.
 - Group 164 cases into seven objectives and 14 modules. Retain all 155 previous cases and their scientific thresholds.
 - Check configured hardware, directories and local weights. Report progress, measurements, capability limits and interrupted cases.
 - Compare decoded HMI inputs independently of exact archive replay. Cache verified reference exports and support `--refresh`.
