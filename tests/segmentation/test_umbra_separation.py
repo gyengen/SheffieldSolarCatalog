@@ -108,7 +108,7 @@ def test_rejected_components_do_not_gain_false_penumbrae(tmp_path):
     assert manifest["observations"][0]["alignment"]["harps"][0]["unsplit_spot_ids"] == [1]
 
 
-def test_against_generated_circle_and_previous_algorithm(tmp_path):
+def test_against_generated_circle_and_previous_algorithm(tmp_path, request):
     group = ssc.example(tmp_path, formats=("csv",))[0]
     x0, y0 = group.roi[0]
     y, x = np.indices(group.shape)
@@ -116,6 +116,13 @@ def test_against_generated_circle_and_previous_algorithm(tmp_path):
     # threshold or segmented output is used to construct the truth mask.
     expected = (x + x0 - 48) ** 2 + (y + y0 - 48) ** 2 < 36
     report = compare_umbrae(group, expected)
+    request.node.user_properties.extend(
+        [
+            ("Dice", float(report["reference"]["dice"])),
+            ("IoU", float(report["reference"]["iou"])),
+            ("Expected pixels", float(expected.sum())),
+        ]
+    )
     assert report["reference"]["dice"] == 1 and report["reference"]["iou"] == 1
     assert report["reference"]["actual_components"] == 1
     assert report["legacy_vs_reference"]["iou"] == 1
@@ -134,7 +141,7 @@ def test_metrics_handle_missing_and_false_pixels():
         compare_masks([[True]], [[1, 0]])
 
 
-def test_reference_pixel_and_longitude_wrap(tmp_path):
+def test_reference_pixel_and_longitude_wrap(tmp_path, request):
     image = ssc.example(tmp_path, formats=("csv",))[0].images["continuum"]
     image.meta["crln_obs"] = 359.99
     # FITS CRPIX=48.5, centred between pixels 47 and 48 in zero-based arrays.
@@ -144,6 +151,13 @@ def test_reference_pixel_and_longitude_wrap(tmp_path):
     assert centre["lat_deg"] == pytest.approx(3, abs=1e-7)
     assert centre["lon_deg"] == pytest.approx(359.99, abs=1e-7)
     off = spot_coordinates(image, (48, 47), np.ones((2, 2), bool))
+    request.node.user_properties.extend(
+        [
+            ("Reference latitude (deg)", float(centre["lat_deg"])),
+            ("Reference longitude (deg)", float(centre["lon_deg"])),
+            ("Wrapped longitude (deg)", float(off["lon_deg"])),
+        ]
+    )
     assert off["x_arcsec"] == pytest.approx(0.5, abs=1e-8)
     assert off["y_arcsec"] == pytest.approx(0, abs=1e-8)
     assert 0 < off["lon_deg"] < 0.1

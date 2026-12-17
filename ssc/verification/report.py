@@ -4,6 +4,7 @@ import json
 from collections import Counter
 from dataclasses import dataclass, field
 from html import escape
+from itertools import groupby
 from pathlib import Path
 from string import Template
 from xml.etree import ElementTree as ET
@@ -74,6 +75,57 @@ class Report:
     def exit_code(self):
         return {"failed": 1, "incomplete": 2}.get(self.status, 0)
 
+    def account(self, name):
+        """Keep all requested cases visible even before pytest can collect them."""
+        missing = self.suites[name]["count"] - sum(r["suite"] == name for r in self.results)
+        for i in range(missing):
+            self.results.append(
+                dict(
+                    suite=name,
+                    status="incomplete",
+                    seconds=0,
+                    nodeid=f"tests/{name}/unreported::case_{i + 1}",
+                    title=f"Unreported case {i + 1}",
+                    note="No result received. Inspect the execution error and retry this suite.",
+                    measurements={},
+                )
+            )
+
+    def recover(self, name, path):
+        rows = []
+        if path.exists():
+            for line in path.read_text(encoding="utf-8").splitlines():
+                try:
+                    row = json.loads(line)
+                except json.JSONDecodeError:
+                    break
+                if row["suite"] == name:
+                    rows.append(row)
+        if rows:
+            self._append(name, rows)
+
+    @property
+    def capabilities(self):
+        def status(case):
+            record = next((r for r in self.results if r["nodeid"].endswith("::" + case)), None)
+            return record["status"] if record else "untested"
+
+        caps = {
+            "CPU arithmetic": status("test_cpu"),
+            "Configured device": status("test_requested_device"),
+            "CUDA parity": status("test_cuda_parity"),
+            "Local U-Net digest": status("test_checkpoint_digest"),
+            "JSOC export": status("test_acquisition[download]"),
+            "HMI input": status("test_acquisition[integrity]"),
+            "Reference pixels and headers": status("test_acquisition[science]"),
+            "Exact file identity": "untested"
+            if self.environment.get("archive_matches") is None
+            else ("identical" if self.environment["archive_matches"] == 19 else "different"),
+            "Full-disc registration": status("test_real_hmi"),
+            "Magnetic flux arithmetic": status("test_flux_and_weighted_centre"),
+        }
+        return caps
+
     def add(self, name, result):
         rows = result["rows"]
         if (
@@ -88,10 +140,14 @@ class Report:
         if result["inputs"]:
             self.environment["observed_utc"] = result["observed"]
             self.environment["archive_matches"] = result["archive_matches"]
+            self.environment["reference_comparison"] = result.get("comparison", {})
             self.environment["hmi_sha256"] = {
                 f"file-{i}": v for i, v in enumerate(sorted(result["inputs"].values()), 1)
             }
         self.environment.update(result.get("hardware", {}))
+        self._append(name, rows)
+
+    def _append(self, name, rows):
         for row in rows:
             case = row["nodeid"].split("::")[-1]
             title, _, params = case.partition("[")
@@ -112,6 +168,7 @@ class Report:
 
         payload = dict(
             status=self.status,
+            capabilities=self.capabilities,
             duration=self.duration,
             summary=self.summary(),
             environment=self.environment,
@@ -154,17 +211,7 @@ class Report:
                         message=note,
                     )
         if self.errors:
-            group = ET.SubElement(
-                xml,
-                "testsuite",
-                name="execution",
-                tests=str(len(self.errors)),
-                errors=str(len(self.errors)),
-            )
-            for error in self.errors:
-                ET.SubElement(
-                    ET.SubElement(group, "testcase", name="worker"), "error", message=error
-                )
+            ET.SubElement(xml, "system-err").text = "\n".join(self.errors)
         save("results.xml", ET.tostring(xml, encoding="unicode"))
         save("verification.log", "\n".join(log) + "\n")
         save("report.html", self.html())
@@ -179,21 +226,33 @@ class Report:
                 + "</tr>"
             )
             details += f'<section id="{key}"><h2>{title}</h2><p>{escape(info["method"])}</p>'
-            for row in self.results:
-                if row["suite"] != key:
-                    continue
-                status = row["status"]
-                opened = " open" if status in ("blocked", "failed", "incomplete") else ""
-                details += f'<details{opened}><summary><b class="{status}">{status.upper()}</b> {escape(row["title"])} <small>{row["seconds"]:.3f} s</small></summary>'
-                details += f"<p>{escape(row['note'] or info['criterion'])}</p>"
-                for k, v in row["measurements"].items():
-                    details += f"<div>{escape(k)} <strong>{escape(str(v))}</strong></div>"
-                details += f"<code>{escape(row['nodeid'])}</code></details>"
+            rows = [r for r in self.results if r["suite"] == key]
+            for module, items in groupby(rows, lambda r: r["nodeid"].split("::")[0]):
+                entries = list(items)
+                label = Path(module).stem.removeprefix("test_").replace("_", " ").capitalize()
+                bad = sum(r["status"] in ("failed", "blocked", "incomplete") for r in entries)
+                passed = sum(r["status"] == "passed" for r in entries)
+                details += f'<details class="module"{" open" if bad else ""}><summary>{escape(label)} <small>{passed}/{len(entries)} passed · {bad} need attention</small></summary>'
+                for row in entries:
+                    status = row["status"]
+                    opened = " open" if status in ("blocked", "failed", "incomplete") else ""
+                    details += f'<details class="case" data-state="{status}"{opened}><summary><b class="{status}">{status.upper()}</b> {escape(row["title"])} <small>{row["seconds"]:.3f} s</small></summary>'
+                    details += f"<p>{escape(row['note'] or info['criterion'])}</p>"
+                    for k, v in row["measurements"].items():
+                        details += f"<div>{escape(k)} <strong>{escape(str(v))}</strong></div>"
+                    details += f"<code>{escape(row['nodeid'])}</code></details>"
+                details += "</details>"
             details += "</section>"
         template = Template(
             (Path(__file__).parent / "templates/report.html").read_text(encoding="utf-8")
         )
         return template.substitute(
+            capabilities="".join(
+                f'<div>{escape(k)} <b class="{v}">{v.upper()}</b></div>'
+                for k, v in self.capabilities.items()
+            ),
+            mode=escape(self.environment.get("mode", "unknown")),
+            chart=self._chart(),
             status=self.status.capitalize(),
             version=escape(self.environment["ssc"]),
             stamp=escape(self.environment["started"]),
@@ -204,3 +263,18 @@ class Report:
             errors=escape(" ".join(self.errors)),
             environment=escape(json.dumps(self.environment, indent=2)),
         )
+
+    def _chart(self):
+        rows = [
+            r["measurements"]
+            for r in self.results
+            if r["status"] == "passed" and "Latitude (deg)" in r["measurements"]
+        ]
+        if not rows:
+            return ""
+        chart = "<section><h2>Surface area at five disc positions</h2><p>Absolute relative difference between the Jacobian and spherical corner calculations, as a percentage of the allowed error (0.0001). Each bar uses the same full scale.</p>"
+        for m in sorted(rows, key=lambda x: x["Latitude (deg)"]):
+            error = abs(m["Relative area difference (absolute limit 0.0001)"])
+            pct = error * 1e6
+            chart += f'<div class="measure"><span>Latitude {m["Latitude (deg)"]:.2f}° · CMD {m["CMD (deg)"]:.2f}°</span><meter min="0" max="100" value="{pct}"></meter><span>{pct:.3g}%</span></div>'
+        return chart + "</section>"

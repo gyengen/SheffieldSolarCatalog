@@ -12,6 +12,7 @@ from pathlib import Path
 
 from ..configuration import settings
 from ..provenance import digest, environment, now, source_digest
+from .acquisition import cached_slot, publish_cache
 from .report import Report
 
 HERE = Path(__file__).parent
@@ -50,6 +51,19 @@ def _execute(work, suites, mode, config, data, blocked):
         OMP_NUM_THREADS="2",
         OPENBLAS_NUM_THREADS="2",
     )
+    if "environment" in suites:
+        env["SSC_DEVICE"] = config["device"]
+        env["SSC_MODEL_CACHE_DIR"] = config["model_dir"]
+        env["SSC_VERIFY_DIRS"] = json.dumps(
+            {k: config[k] for k in ("working_dir", "data_dir", "out_dir")}
+        )
+        for key in ("SSC_UNET_CHECKPOINT", "SSC_UNET_MODEL_SHA256"):
+            if os.getenv(key):
+                env[key] = (
+                    str(Path(os.environ[key]).expanduser().resolve())
+                    if key.endswith("CHECKPOINT")
+                    else os.environ[key]
+                )
     if mode == "online" and config["email"]:
         env["JSOC_EMAIL"] = config["email"]
     if data:
@@ -58,23 +72,55 @@ def _execute(work, suites, mode, config, data, blocked):
         env["SSC_HMI_BLOCKED"] = str(blocked)
     output = work / "outcome.json"
     output.unlink(missing_ok=True)
-    subprocess.run(
+    current = work / "active.txt"
+    started = time.monotonic()
+    last = started
+    previous = ""
+    limit = 900 if mode == "online" else 1800
+    with subprocess.Popen(
         [sys.executable, "-m", "ssc.verification.worker", mode, *suites],
         cwd=work,
         env=env,
-        timeout=900 if mode == "online" else 1800,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
-        check=True,
-    )
+    ) as child:
+        try:
+            while child.poll() is None:
+                stamp = time.monotonic()
+                if stamp - started > limit:
+                    raise subprocess.TimeoutExpired("verification", limit)
+                if current.exists():
+                    active = current.read_text(encoding="utf-8").strip()
+                    if active and active != previous and (mode == "online" or config["verbose"]):
+                        print("  " + active.split("::")[-1], flush=True)
+                        previous = active
+                    if stamp - last >= 15:
+                        n = sum(1 for _ in work.rglob("*.fits"))
+                        files = f", {n} FITS files received" if mode == "online" else ""
+                        print(f"  {int(stamp - started)} s elapsed{files}", flush=True)
+                        last = stamp
+                time.sleep(0.25)
+        finally:
+            if child.poll() is None:
+                child.kill()
+        if child.returncode:
+            raise subprocess.CalledProcessError(child.returncode, "verification")
     return json.loads(output.read_text(encoding="utf-8"))
 
 
 def self_test(
-    *, suite="all", out_dir=None, data_dir=None, offline=None, verbose=None, open_report=False
+    *,
+    suite="all",
+    out_dir=None,
+    data_dir=None,
+    offline=None,
+    verbose=None,
+    open_report=False,
+    refresh=False,
 ):
     """Run SSC checks and return a Report. By default JSOC acquisition runs first.
 
+    Set refresh=True to replace the current cache after a successful reference comparison.
     Supply offline=True to suppress exports or data_dir for a single local HMI
     slot. Reports go into a new directory. No previous results are overwritten.
     """
@@ -87,9 +133,15 @@ def self_test(
         offline = config["offline"]
     if verbose is None:
         verbose = config["verbose"]
-    if any(type(x) is not bool for x in (offline, verbose, open_report)):
-        raise TypeError("offline, verbose and open_report must be booleans")
+    if any(type(x) is not bool for x in (offline, verbose, open_report, refresh)):
+        raise TypeError("offline, verbose, refresh and open_report must be booleans")
     chosen = list(SUITES) if suite == "all" else [suite]
+    config["verbose"] = verbose
+    if suite in ("segmentation", "magnetic_modelling") and str(config["device"]).startswith("cuda"):
+        chosen.insert(0, "environment")
+    data_dir = data_dir or os.getenv("SSC_TEST_DATA")
+    if refresh and (offline or data_dir or "acquisition" not in chosen):
+        raise ValueError("refresh requires online acquisition without local test data")
     folder = (
         Path(out_dir or Path(config["working_dir"]) / "ssc_verification").expanduser().resolve()
     )
@@ -100,9 +152,14 @@ def self_test(
         if not folder.is_dir():
             raise
         folder = Path(tempfile.mkdtemp(prefix="run-", dir=folder))
-    data_dir = data_dir or os.getenv("SSC_TEST_DATA")
     data = Path(data_dir).expanduser().resolve() if data_dir else None
     mode = "local" if data else "offline" if offline or "acquisition" not in chosen else "online"
+    cache = Path(config["working_dir"]) / "ssc_verification" / "reference"
+    if mode == "online" and not refresh:
+        data = cached_slot(cache)
+        if data:
+            mode = "cached"
+            print("Using cached FITS. Use refresh=True to repeat live JSOC checks.")
     started = time.monotonic()
     report = Report(
         folder,
@@ -134,6 +191,8 @@ def self_test(
                 if p.suffix in (".npz", ".json", ".py")
             }
             for name in chosen:
+                for f in ("active.txt", "completed.jsonl"):
+                    (work / f).unlink(missing_ok=True)
                 print(f"{SUITES[name]['title']} ...", flush=True)
                 try:
                     result = _execute(
@@ -145,10 +204,11 @@ def self_test(
                         blocked,
                     )
                     report.add(name, result)
-                    if verbose:
-                        for item in result["rows"]:
-                            print(item["nodeid"], item["status"], item["note"])
-                except (OSError, ValueError, subprocess.SubprocessError) as exc:
+
+                except (OSError, ValueError, subprocess.SubprocessError, KeyboardInterrupt) as exc:
+                    report.recover(name, work / "completed.jsonl")
+                    if isinstance(exc, KeyboardInterrupt):
+                        raise
                     report.errors.append(
                         f"{name} worker did not finish ({type(exc).__name__}). Check the installation and available resources."
                     )
@@ -157,15 +217,32 @@ def self_test(
                         r["nodeid"].endswith("[integrity]") and r["status"] == "passed"
                         for r in report.results
                     )
-                    if not valid and report.environment.get("observed_utc") and mode == "online":
-                        # Only the historical replay depends on byte identity.
-                        data = work / "raw"
-                        blocked = "archive"
-                    elif not valid:
+                    if not valid:
                         data = None
                         blocked = True
-                    elif not data:
-                        data = work / "raw"
+                    else:
+                        scientific = any(
+                            r["nodeid"].endswith("[science]") and r["status"] == "passed"
+                            for r in report.results
+                        )
+                        if report.environment.get("archive_matches") not in (19, None):
+                            blocked = "archive"
+                        if mode == "online":
+                            data = work / "raw"
+                            if scientific:
+                                try:
+                                    publish_cache(data, cache)
+                                    report.environment["cache"] = "saved"
+                                except (OSError, ValueError):
+                                    report.environment["cache"] = "write failed"
+                                    print(
+                                        "Could not save the verified cache. Continuing with temporary files."
+                                    )
+                        if blocked == "archive":
+                            print(
+                                "Archive bytes differ. Review the scientific comparison. Exact replay skipped."
+                            )
+                report.account(name)
                 print(report.line(name), flush=True)
                 for row in report.results:
                     if row["suite"] == name and row["status"] == "failed":
@@ -176,6 +253,8 @@ def self_test(
         report.errors.append(
             f"Could not stage verification resources ({type(exc).__name__}). Reinstall SSC."
         )
+    for name in chosen:
+        report.account(name)
     report.duration = time.monotonic() - started
     report.write()
     for error in report.errors:

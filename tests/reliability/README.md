@@ -6,6 +6,8 @@ Can a run be verified, resumed and replayed without silently changing its inputs
 
 [Configuration and reporting checks](test_user_verification.py) use isolated preference files, missing inputs and controlled failures to verify precedence, privacy and status reporting. No live service or personal configuration is required.
 
+The same module checks rejection of incomplete cache updates and changed files. A small FITS unit fixture distinguishes header comments from changes to pointing or pixels. The interruption check requires every missing result to appear in the report.
+
 Interrupt processing, simulate partial transfers, corrupt stored labels and substitute an incorrect model digest. Check that SSC detects failures, preserves committed results and repairs recoverable products. Verify coverage, provenance and replay using controlled inputs.
 
 ## Reference and acceptance criteria

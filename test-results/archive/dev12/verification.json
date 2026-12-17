@@ -1,0 +1,3184 @@
+{
+  "offline": {
+    "status": "passed with limitations",
+    "duration": 60.75645787299982,
+    "summary": {
+      "passed": 143,
+      "failed": 0,
+      "blocked": 0,
+      "skipped": 12,
+      "incomplete": 0
+    },
+    "environment": {
+      "ssc": "0.2.0.dev12",
+      "started": "2026-12-17T22:16:19.603616+00:00",
+      "source_sha256": "72b55fa7222fbe8aaccbdae001c781e189632fc6c4e5391552c5ad6a52240769",
+      "mode": "offline",
+      "requested_device": "auto",
+      "python": "3.12.16",
+      "platform": "Linux",
+      "os_release": "6.18.64",
+      "machine": "x86_64",
+      "packages": {
+        "astropy": "8.0.3",
+        "sunpy": "8.0.2",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "scikit-image": "0.26.0",
+        "pandas": "3.1.2",
+        "matplotlib": "3.11.2",
+        "drms": "0.9.1",
+        "tqdm": "4.70.2",
+        "torch": "2.6.0+cpu",
+        "pyarrow": "26.0.1"
+      },
+      "precision": "FP32 inference",
+      "fixtures": {
+        "benchmarks/hmi-20230701.json": "5f3b2b9ae63f43192d0cf3213611aa8d7056e1129d18be46921022fd58efee0d",
+        "tests/build_hmi_fixture.py": "e136583130e67a4532c62618510da458c70789605eb232cbd74e3e419d636457",
+        "tests/data/hmi-20230701.npz": "7d18f365154de4d9c0d273c4f6d261d83f017457e884b7ef778e49f602138dc2",
+        "tests/data/hmi-20230701.json": "c50ec91039368ae29d3b75a29f15611e92a3171bdec08a3e639c65ee1f2d8ef7",
+        "tests/geometry/test_surface_area.py": "e8daab17bc52364ff6fc7951c674fbc08d5dc9e0b3c93dded8d0c0000b3e6ff9",
+        "tests/geometry/test_image_registration_and_harp_membership.py": "e15bb8ed7792cfc1724b0102d98e94e77897128bcb3c2c3038a90fa20a3887ef",
+        "tests/geometry/test_hmi_reference_geometry.py": "a39129e16bc29210d9fe9d8e55b1055c85da3619e2a05915e340a541e1579784",
+        "tests/magnetic_modelling/test_potential_field.py": "a2af738f709312a5e5a8777d39dfdce09a9d959fdf4532ce7ca98f1b2ec039e6",
+        "tests/measurements/test_feature_catalogue.py": "5d1e5f48191663b70a2f3d6158253589a0e662f485045d736f9856aab33c8e28",
+        "tests/measurements/test_measurements_and_exports.py": "015c5e8a4e8af038614caf76330b4efbf9bf13d387dfe798eb0db551b91dc8a3",
+        "tests/segmentation/test_mask_refinement_and_inference.py": "8990be010d1f96629549211c201753f4b44afe5b24d40696454de9e548cb1ebe",
+        "tests/segmentation/test_umbra_separation.py": "5b555e697db1b1e7b701b5b9cdc7fe82371cc9f3da1a52613de140f33cb9581e",
+        "tests/reliability/test_user_verification.py": "9592a01e9f32f5884fde629620cb81024678bca897dd4192044bc334aa813841",
+        "tests/reliability/test_provenance_and_replay.py": "9f176681298e8277f84134d58ec1209b2b61a56ec1f12316fe6e7e8c06e07bd6",
+        "tests/reliability/test_streaming_and_recovery.py": "dd95aa295ca2feaf3fd1f17c3c271bcbaee72f4fce0850a7a15f6ad6f316351b",
+        "tests/reliability/test_model_integrity_and_coverage.py": "4c650b08a45f09bc07d957e31c6a2906305de6e3ac094cc190da60c324c78bd8",
+        "tests/acquisition/test_data_acquisition.py": "5e9d67f73a5996d73625410c6ccb24b69941dbdb6ee441b374845d591b6373f2"
+      },
+      "cuda": null,
+      "cudnn": null,
+      "torch_threads": 2,
+      "deterministic": false,
+      "cudnn_deterministic": false,
+      "tf32": true
+    },
+    "errors": [],
+    "results": [
+      {
+        "nodeid": "tests/acquisition/test_data_acquisition.py::test_acquisition[email]",
+        "suite": "acquisition",
+        "status": "skipped",
+        "seconds": 0.0005035090002820652,
+        "note": "Network acquisition disabled.",
+        "measurements": {},
+        "title": "Check the JSOC email format"
+      },
+      {
+        "nodeid": "tests/acquisition/test_data_acquisition.py::test_acquisition[connectivity]",
+        "suite": "acquisition",
+        "status": "skipped",
+        "seconds": 0.00025241899993488914,
+        "note": "Network acquisition disabled.",
+        "measurements": {},
+        "title": "Reach the JSOC metadata service"
+      },
+      {
+        "nodeid": "tests/acquisition/test_data_acquisition.py::test_acquisition[registration]",
+        "suite": "acquisition",
+        "status": "skipped",
+        "seconds": 0.0003323420005472144,
+        "note": "Network acquisition disabled.",
+        "measurements": {},
+        "title": "Confirm JSOC recognises the address"
+      },
+      {
+        "nodeid": "tests/acquisition/test_data_acquisition.py::test_acquisition[discovery]",
+        "suite": "acquisition",
+        "status": "skipped",
+        "seconds": 0.0001723089994811744,
+        "note": "Network acquisition disabled.",
+        "measurements": {},
+        "title": "Locate all three HMI series at 12:00 TAI on 1 July 2023"
+      },
+      {
+        "nodeid": "tests/acquisition/test_data_acquisition.py::test_acquisition[download]",
+        "suite": "acquisition",
+        "status": "skipped",
+        "seconds": 0.00016011100069590611,
+        "note": "Network acquisition disabled.",
+        "measurements": {},
+        "title": "Export continuum, magnetogram and HARP FITS"
+      },
+      {
+        "nodeid": "tests/acquisition/test_data_acquisition.py::test_acquisition[integrity]",
+        "suite": "acquisition",
+        "status": "skipped",
+        "seconds": 0.00015634600049452274,
+        "note": "Network acquisition disabled.",
+        "measurements": {},
+        "title": "Read one paired 4096 × 4096 observation and its HARP maps"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_saved_geometry_and_inventory",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 1.4690111949998936,
+        "note": "",
+        "measurements": {},
+        "title": "Verify the saved HMI geometry and inventory"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_published_area_comparison[B3.04_L-0.33]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.02393722599981629,
+        "note": "",
+        "measurements": {
+          "Measured Jacobian area (deg²)": 0.950034994730566,
+          "Archived Jacobian area (deg²)": 0.9500349947287801,
+          "Relative area difference (absolute limit 0.0001)": 2.3967704043670324e-08
+        },
+        "title": "Compare the area of a 32 × 32 HMI rectangle with the archived value · B3.04 L-0.33"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_published_area_comparison[B35.21_L-0.41]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.015454732999842236,
+        "note": "",
+        "measurements": {
+          "Measured Jacobian area (deg²)": 1.127935386444048,
+          "Archived Jacobian area (deg²)": 1.1279353864396087,
+          "Relative area difference (absolute limit 0.0001)": 9.246292997922012e-08
+        },
+        "title": "Compare the area of a 32 × 32 HMI rectangle with the archived value · B35.21 L-0.41"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_published_area_comparison[B34.60_L39.76]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.015954136999880575,
+        "note": "",
+        "measurements": {
+          "Measured Jacobian area (deg²)": 1.448814695724824,
+          "Archived Jacobian area (deg²)": 1.4488146957223944,
+          "Relative area difference (absolute limit 0.0001)": 1.256357813339548e-07
+        },
+        "title": "Compare the area of a 32 × 32 HMI rectangle with the archived value · B34.60 L39.76"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_published_area_comparison[B70.42_L-1.03]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.014421135000247887,
+        "note": "",
+        "measurements": {
+          "Measured Jacobian area (deg²)": 2.5337133369277,
+          "Archived Jacobian area (deg²)": 2.533713336860683,
+          "Relative area difference (absolute limit 0.0001)": 4.701918028038321e-06
+        },
+        "title": "Compare the area of a 32 × 32 HMI rectangle with the archived value · B70.42 L-1.03"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_published_area_comparison[B1.33_L66.27]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.014563969999926485,
+        "note": "",
+        "measurements": {
+          "Measured Jacobian area (deg²)": 2.394271086417456,
+          "Archived Jacobian area (deg²)": 2.39427108644324,
+          "Relative area difference (absolute limit 0.0001)": 3.483749995147889e-06
+        },
+        "title": "Compare the area of a 32 × 32 HMI rectangle with the archived value · B1.33 L66.27"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9699]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.010483570999895164,
+        "note": "",
+        "measurements": {},
+        "title": "Reproduce the reference area for the numbered HARP · HARP-9699"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9716]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.14075688599950809,
+        "note": "",
+        "measurements": {},
+        "title": "Reproduce the reference area for the numbered HARP · HARP-9716"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9720]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.027201737999348552,
+        "note": "",
+        "measurements": {},
+        "title": "Reproduce the reference area for the numbered HARP · HARP-9720"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9727]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.04674176799971974,
+        "note": "",
+        "measurements": {},
+        "title": "Reproduce the reference area for the numbered HARP · HARP-9727"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9729]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.503933083999982,
+        "note": "",
+        "measurements": {},
+        "title": "Reproduce the reference area for the numbered HARP · HARP-9729"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9738]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.1322089820000656,
+        "note": "",
+        "measurements": {},
+        "title": "Reproduce the reference area for the numbered HARP · HARP-9738"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9747]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.2599834899997404,
+        "note": "",
+        "measurements": {},
+        "title": "Reproduce the reference area for the numbered HARP · HARP-9747"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9751]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.27843457900007706,
+        "note": "",
+        "measurements": {},
+        "title": "Reproduce the reference area for the numbered HARP · HARP-9751"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9752]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.2221492429994214,
+        "note": "",
+        "measurements": {},
+        "title": "Reproduce the reference area for the numbered HARP · HARP-9752"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9762]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.06305790900023567,
+        "note": "",
+        "measurements": {},
+        "title": "Reproduce the reference area for the numbered HARP · HARP-9762"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_shared_bitmap_pixels",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.2606602149999162,
+        "note": "",
+        "measurements": {},
+        "title": "Identify pixels shared by HARP bitmaps"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_misregistration[translation_0.6px]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0033019680004144902,
+        "note": "",
+        "measurements": {},
+        "title": "Reject misaligned continuum and magnetic images · translation 0.6px"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_misregistration[rotation_0.2rad]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0005626180000035674,
+        "note": "",
+        "measurements": {},
+        "title": "Reject misaligned continuum and magnetic images · rotation 0.2rad"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_misregistration[pixel_scale_1.2]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0005259919998934492,
+        "note": "",
+        "measurements": {},
+        "title": "Reject misaligned continuum and magnetic images · pixel scale 1.2"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_fractional_shift",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0007662950001758873,
+        "note": "",
+        "measurements": {},
+        "title": "Measure a quarter-pixel shift"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_flip_inclusive_bounds_and_categories",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0024573840000812197,
+        "note": "",
+        "measurements": {},
+        "title": "Preserve mask categories and inclusive bounds after a flip"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_quarter_turn",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0007514529997934005,
+        "note": "",
+        "measurements": {},
+        "title": "Align an active region after a 90° rotation"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_bad_origin[inconsistent_CRVAL1]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.00036916600038239267,
+        "note": "",
+        "measurements": {},
+        "title": "Reject an invalid HARP origin · inconsistent CRVAL1"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_bad_origin[missing_IMCRPIX2]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0002713890003178676,
+        "note": "",
+        "measurements": {},
+        "title": "Reject an invalid HARP origin · missing IMCRPIX2"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_pipeline",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.026802576000591216,
+        "note": "",
+        "measurements": {},
+        "title": "Check end-to-end image registration and membership"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_external_field_does_not_duplicate_a_neighbouring_spot",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0015094549994500994,
+        "note": "",
+        "measurements": {},
+        "title": "Exclude a neighbouring spot outside the HARP"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_yolo_coverage_uses_membership_after_rotation",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0027156840001225646,
+        "note": "",
+        "measurements": {},
+        "title": "Use rotated HARP membership in the YOLO coverage check"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_real_hmi",
+        "suite": "geometry",
+        "status": "skipped",
+        "seconds": 0.0001853479998317198,
+        "note": "Supply a matching HMI slot with data_dir.",
+        "measurements": {},
+        "title": "Check full-disc registration within 0.5 pixel and five area comparisons"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_raw_slot_matches_offline_fixture_and_magnetic_reference",
+        "suite": "geometry",
+        "status": "skipped",
+        "seconds": 0.00013208899963501608,
+        "note": "Supply a matching HMI slot with data_dir.",
+        "measurements": {},
+        "title": "Rebuild the archived masks and verify the magnetic reference"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_real_hmi_potential",
+        "suite": "geometry",
+        "status": "skipped",
+        "seconds": 0.00011660599966489826,
+        "note": "Supply a matching HMI slot with data_dir.",
+        "measurements": {},
+        "title": "Run the potential-field calculation on a central HARP"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_peak_screen_on_real_intensities_with_proxy_outer_masks",
+        "suite": "geometry",
+        "status": "skipped",
+        "seconds": 0.00012355599983493448,
+        "note": "Supply a matching HMI slot with data_dir.",
+        "measurements": {},
+        "title": "Screen real HMI intensities inside proxy spot masks"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_analytic_latitude_band[equator]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0018192009997619607,
+        "note": "",
+        "measurements": {
+          "Measured area (deg²)": 0.9999873107545272,
+          "Analytical area (deg², relative tolerance 1e-7)": 0.9999873076558378
+        },
+        "title": "Recover the exact integral of a one-degree latitude band · equator"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_analytic_latitude_band[north_35.21deg]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0007106309994924231,
+        "note": "",
+        "measurements": {
+          "Measured area (deg²)": 0.8170339117960659,
+          "Analytical area (deg², relative tolerance 1e-7)": 0.8170339092642986
+        },
+        "title": "Recover the exact integral of a one-degree latitude band · north 35.21deg"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_analytic_latitude_band[north_60deg]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0006876570005260874,
+        "note": "",
+        "measurements": {
+          "Measured area (deg²)": 0.4999936553772636,
+          "Analytical area (deg², relative tolerance 1e-7)": 0.49999365382792205
+        },
+        "title": "Recover the exact integral of a one-degree latitude band · north 60deg"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_analytic_latitude_band[south_60deg]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.000603137999860337,
+        "note": "",
+        "measurements": {
+          "Measured area (deg²)": 0.49999365537726365,
+          "Analytical area (deg², relative tolerance 1e-7)": 0.49999365382792205
+        },
+        "title": "Recover the exact integral of a one-degree latitude band · south 60deg"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[mirrored-rotation_0deg]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0010235429999738699,
+        "note": "",
+        "measurements": {},
+        "title": "Preserve area across the longitude seam · mirrored-rotation 0deg"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[mirrored-rotation_37deg]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.000639633000446338,
+        "note": "",
+        "measurements": {},
+        "title": "Preserve area across the longitude seam · mirrored-rotation 37deg"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[mirrored-rotation_90deg]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0006149770001684374,
+        "note": "",
+        "measurements": {},
+        "title": "Preserve area across the longitude seam · mirrored-rotation 90deg"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[mirrored-rotation_180deg]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0006185330007610901,
+        "note": "",
+        "measurements": {},
+        "title": "Preserve area across the longitude seam · mirrored-rotation 180deg"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[standard-rotation_0deg]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0006135860003269045,
+        "note": "",
+        "measurements": {},
+        "title": "Preserve area across the longitude seam · standard-rotation 0deg"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[standard-rotation_37deg]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0006499500000245462,
+        "note": "",
+        "measurements": {},
+        "title": "Preserve area across the longitude seam · standard-rotation 37deg"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[standard-rotation_90deg]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0007810879997123266,
+        "note": "",
+        "measurements": {},
+        "title": "Preserve area across the longitude seam · standard-rotation 90deg"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[standard-rotation_180deg]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0020621489998120524,
+        "note": "",
+        "measurements": {},
+        "title": "Preserve area across the longitude seam · standard-rotation 180deg"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_shear_and_submap_boundaries",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0012196779998703278,
+        "note": "",
+        "measurements": {},
+        "title": "Handle a sheared grid and submap boundaries"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_bad_geometry_stays_local_and_is_not_zero_area",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.000275964999673306,
+        "note": "",
+        "measurements": {},
+        "title": "Keep invalid geometry local and distinguish it from zero area"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_area_method_in_archived_products",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.3493682190000982,
+        "note": "",
+        "measurements": {},
+        "title": "Retain the area method in archived products"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_old_area_table_is_not_silently_mixed",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.003119631999197736,
+        "note": "",
+        "measurements": {},
+        "title": "Prevent mixing area tables from different methods"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_old_bias_confined_to_diagnostic",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0011828619999505463,
+        "note": "",
+        "measurements": {},
+        "title": "Keep the legacy area bias confined to diagnostics"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_remeasure_legacy_labels_without_overwriting_archive",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.40094982500022525,
+        "note": "",
+        "measurements": {},
+        "title": "Remeasure archived labels without overwriting them"
+      },
+      {
+        "nodeid": "tests/segmentation/test_mask_refinement_and_inference.py::test_spherical_geometry_wrap_and_latitude",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.003691013999741699,
+        "note": "",
+        "measurements": {},
+        "title": "Handle latitude and longitude wrapping in spherical geometry"
+      },
+      {
+        "nodeid": "tests/segmentation/test_mask_refinement_and_inference.py::test_refinement_and_areas",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 2.613166213000113,
+        "note": "",
+        "measurements": {},
+        "title": "Check refined boundaries and enclosed areas"
+      },
+      {
+        "nodeid": "tests/segmentation/test_mask_refinement_and_inference.py::test_fixed_point_matches_all_iterations",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.010301395000624325,
+        "note": "",
+        "measurements": {},
+        "title": "Compare convergence with the full iteration count"
+      },
+      {
+        "nodeid": "tests/segmentation/test_mask_refinement_and_inference.py::test_blend_against_reference[cpu]",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 1.2477884900004028,
+        "note": "",
+        "measurements": {},
+        "title": "Compare blended prediction tiles with the numerical reference · cpu"
+      },
+      {
+        "nodeid": "tests/segmentation/test_mask_refinement_and_inference.py::test_blend_against_reference[cuda]",
+        "suite": "segmentation",
+        "status": "skipped",
+        "seconds": 0.0007223890002023836,
+        "note": "CUDA hardware unavailable",
+        "measurements": {},
+        "title": "Compare blended prediction tiles with the numerical reference · cuda"
+      },
+      {
+        "nodeid": "tests/segmentation/test_mask_refinement_and_inference.py::test_checkpoint_download_mock",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.0014215119995242276,
+        "note": "",
+        "measurements": {},
+        "title": "Verify a simulated checkpoint transfer"
+      },
+      {
+        "nodeid": "tests/segmentation/test_mask_refinement_and_inference.py::test_unet_cpu_forward_without_weights",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.47240317299974777,
+        "note": "",
+        "measurements": {},
+        "title": "Check U-Net output dimensions on CPU with initialised weights"
+      },
+      {
+        "nodeid": "tests/segmentation/test_umbra_separation.py::test_exact_two_means_matches_brute_force",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.004286411000066437,
+        "note": "",
+        "measurements": {},
+        "title": "Compare K-means with the minimum over every possible split"
+      },
+      {
+        "nodeid": "tests/segmentation/test_umbra_separation.py::test_screen_inclusive_limits[separation_below_limit]",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.0015829260000828071,
+        "note": "",
+        "measurements": {
+          "Detected umbral pixels": 0,
+          "Expected umbral pixels": 0
+        },
+        "title": "Check whether the two intensity peaks permit an umbral split · separation below limit"
+      },
+      {
+        "nodeid": "tests/segmentation/test_umbra_separation.py::test_screen_inclusive_limits[height_below_limit]",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.0013533900000766153,
+        "note": "",
+        "measurements": {
+          "Detected umbral pixels": 0,
+          "Expected umbral pixels": 0
+        },
+        "title": "Check whether the two intensity peaks permit an umbral split · height below limit"
+      },
+      {
+        "nodeid": "tests/segmentation/test_umbra_separation.py::test_screen_inclusive_limits[both_at_limit]",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.001299198000197066,
+        "note": "",
+        "measurements": {
+          "Detected umbral pixels": 10,
+          "Expected umbral pixels": 10
+        },
+        "title": "Check whether the two intensity peaks permit an umbral split · both at limit"
+      },
+      {
+        "nodeid": "tests/segmentation/test_umbra_separation.py::test_screen_inclusive_limits[maximum_separation]",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.0012093030004507455,
+        "note": "",
+        "measurements": {
+          "Detected umbral pixels": 10,
+          "Expected umbral pixels": 10
+        },
+        "title": "Check whether the two intensity peaks permit an umbral split · maximum separation"
+      },
+      {
+        "nodeid": "tests/segmentation/test_umbra_separation.py::test_prominence_and_unimodal_rejection",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.000765363000027719,
+        "note": "",
+        "measurements": {},
+        "title": "Reject weak secondary peaks and unimodal distributions"
+      },
+      {
+        "nodeid": "tests/segmentation/test_umbra_separation.py::test_multiple_cores_different_parents_and_background",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.00359101300000475,
+        "note": "",
+        "measurements": {},
+        "title": "Associate multiple cores with their own parent spots"
+      },
+      {
+        "nodeid": "tests/segmentation/test_umbra_separation.py::test_rejected_components_do_not_gain_false_penumbrae",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.3943455640001048,
+        "note": "",
+        "measurements": {},
+        "title": "Keep rejected components free of false penumbrae"
+      },
+      {
+        "nodeid": "tests/segmentation/test_umbra_separation.py::test_against_generated_circle_and_previous_algorithm",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.33514506900019114,
+        "note": "",
+        "measurements": {},
+        "title": "Compare a known circular core with the legacy method"
+      },
+      {
+        "nodeid": "tests/segmentation/test_umbra_separation.py::test_metrics_handle_missing_and_false_pixels",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.001275663999876997,
+        "note": "",
+        "measurements": {},
+        "title": "Account for missed and spurious pixels"
+      },
+      {
+        "nodeid": "tests/segmentation/test_umbra_separation.py::test_reference_pixel_and_longitude_wrap",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.43186706999995295,
+        "note": "",
+        "measurements": {},
+        "title": "Check the reference pixel across Carrington zero"
+      },
+      {
+        "nodeid": "tests/measurements/test_feature_catalogue.py::test_disk_edge_hole_and_noise",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.011345829999754642,
+        "note": "",
+        "measurements": {},
+        "title": "Distinguish a spot boundary from holes and noise"
+      },
+      {
+        "nodeid": "tests/measurements/test_feature_catalogue.py::test_parent_ids",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.00046493000036207377,
+        "note": "",
+        "measurements": {},
+        "title": "Associate each umbra with its parent spot"
+      },
+      {
+        "nodeid": "tests/measurements/test_feature_catalogue.py::test_refinement",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.0015666200001760444,
+        "note": "",
+        "measurements": {},
+        "title": "Refine the spot mask while preserving its structure"
+      },
+      {
+        "nodeid": "tests/measurements/test_feature_catalogue.py::test_missing_measurements",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.0002140830001735594,
+        "note": "",
+        "measurements": {},
+        "title": "Represent missing measurements explicitly"
+      },
+      {
+        "nodeid": "tests/measurements/test_feature_catalogue.py::test_sqlite_migration",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.0189213770004244,
+        "note": "",
+        "measurements": {},
+        "title": "Read older SQLite catalogues"
+      },
+      {
+        "nodeid": "tests/measurements/test_feature_catalogue.py::test_empty_catalog",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.3047065539999494,
+        "note": "",
+        "measurements": {},
+        "title": "Save and reopen a catalogue with no detections"
+      },
+      {
+        "nodeid": "tests/measurements/test_feature_catalogue.py::test_time_scales",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.14583368299963695,
+        "note": "",
+        "measurements": {},
+        "title": "Convert between observation time scales"
+      },
+      {
+        "nodeid": "tests/measurements/test_feature_catalogue.py::test_checkpoint",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.0010501819997443818,
+        "note": "",
+        "measurements": {},
+        "title": "Detect missing or corrupted model weights"
+      },
+      {
+        "nodeid": "tests/measurements/test_feature_catalogue.py::test_style_and_public_api",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.00035396499924900127,
+        "note": "",
+        "measurements": {},
+        "title": "Validate plot settings and public functions"
+      },
+      {
+        "nodeid": "tests/measurements/test_measurements_and_exports.py::test_flux_and_weighted_centre",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.0005086569999548374,
+        "note": "",
+        "measurements": {
+          "Signed flux (Mx, expected −100000000000)": -100000000000.0,
+          "Unsigned flux (Mx, expected 140000000000)": 140000000000.0
+        },
+        "title": "Recover signed and unsigned magnetic flux and the weighted centre"
+      },
+      {
+        "nodeid": "tests/measurements/test_measurements_and_exports.py::test_custom_snapshot_and_reexport",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 4.159409296999911,
+        "note": "",
+        "measurements": {},
+        "title": "Reopen selected fields and export the snapshot again"
+      },
+      {
+        "nodeid": "tests/measurements/test_measurements_and_exports.py::test_area_and_contrast",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.029820300999745086,
+        "note": "",
+        "measurements": {},
+        "title": "Check area and contrast measurements"
+      },
+      {
+        "nodeid": "tests/measurements/test_measurements_and_exports.py::test_probability_and_shape",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.0029735709999840765,
+        "note": "",
+        "measurements": {},
+        "title": "Recover probability and shape measures"
+      },
+      {
+        "nodeid": "tests/measurements/test_measurements_and_exports.py::test_html_and_plot",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.00898391900000206,
+        "note": "",
+        "measurements": {},
+        "title": "Generate the HTML view and plots"
+      },
+      {
+        "nodeid": "tests/measurements/test_measurements_and_exports.py::test_quiet_overlap_and_filter",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.5491575719997854,
+        "note": "",
+        "measurements": {},
+        "title": "Distinguish quiet and overlapping regions when filtering"
+      },
+      {
+        "nodeid": "tests/measurements/test_measurements_and_exports.py::test_preset[basic]",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.0037379130003500904,
+        "note": "",
+        "measurements": {},
+        "title": "Verify exported columns for the selected preset · basic"
+      },
+      {
+        "nodeid": "tests/measurements/test_measurements_and_exports.py::test_preset[magnetic]",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.003050186999644211,
+        "note": "",
+        "measurements": {},
+        "title": "Verify exported columns for the selected preset · magnetic"
+      },
+      {
+        "nodeid": "tests/measurements/test_measurements_and_exports.py::test_preset[morphology]",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.0024128970003403083,
+        "note": "",
+        "measurements": {},
+        "title": "Verify exported columns for the selected preset · morphology"
+      },
+      {
+        "nodeid": "tests/measurements/test_measurements_and_exports.py::test_preset[quality]",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.0024325869999302085,
+        "note": "",
+        "measurements": {},
+        "title": "Verify exported columns for the selected preset · quality"
+      },
+      {
+        "nodeid": "tests/measurements/test_measurements_and_exports.py::test_preset[all]",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.0026986769998984528,
+        "note": "",
+        "measurements": {},
+        "title": "Verify exported columns for the selected preset · all"
+      },
+      {
+        "nodeid": "tests/measurements/test_measurements_and_exports.py::test_parquet",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.39568034300054933,
+        "note": "",
+        "measurements": {},
+        "title": "Reopen Parquet measurements"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_harmonic_and_dc[grid_29x48]",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 0.002535841999360855,
+        "note": "",
+        "measurements": {
+          "Height 0, component x, maximum absolute error": 2.6645352591003757e-15,
+          "Height 0, component y, maximum absolute error": 3.2751579226442118e-15,
+          "Height 0, component z, maximum absolute error": 1.7763568394002505e-15,
+          "Height 1, component x, maximum absolute error": 1.3322676295501878e-15,
+          "Height 1, component y, maximum absolute error": 1.3877787807814457e-15,
+          "Height 1, component z, maximum absolute error": 3.552713678800501e-15,
+          "Height 4, component x, maximum absolute error": 5.273559366969494e-16,
+          "Height 4, component y, maximum absolute error": 4.961309141293668e-16,
+          "Height 4, component z, maximum absolute error": 1.7763568394002505e-15
+        },
+        "title": "Compare the uniform and sinusoidal field components at three heights · grid 29x48"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_harmonic_and_dc[grid_32x37]",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 0.001550166000470199,
+        "note": "",
+        "measurements": {
+          "Height 0, component x, maximum absolute error": 4.6629367034256575e-15,
+          "Height 0, component y, maximum absolute error": 5.495603971894525e-15,
+          "Height 0, component z, maximum absolute error": 7.105427357601002e-15,
+          "Height 1, component x, maximum absolute error": 1.915134717478395e-15,
+          "Height 1, component y, maximum absolute error": 1.970645868709653e-15,
+          "Height 1, component z, maximum absolute error": 3.552713678800501e-15,
+          "Height 4, component x, maximum absolute error": 6.591949208711867e-16,
+          "Height 4, component y, maximum absolute error": 7.008282842946301e-16,
+          "Height 4, component z, maximum absolute error": 3.552713678800501e-15
+        },
+        "title": "Compare the uniform and sinusoidal field components at three heights · grid 32x37"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_harmonic_and_dc[grid_61x63]",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 0.002376140999786003,
+        "note": "",
+        "measurements": {
+          "Height 0, component x, maximum absolute error": 4.9960036108132044e-15,
+          "Height 0, component y, maximum absolute error": 8.826273045769994e-15,
+          "Height 0, component z, maximum absolute error": 8.881784197001252e-15,
+          "Height 1, component x, maximum absolute error": 3.0531133177191805e-15,
+          "Height 1, component y, maximum absolute error": 2.942091015256665e-15,
+          "Height 1, component z, maximum absolute error": 7.105427357601002e-15,
+          "Height 4, component x, maximum absolute error": 1.7486012637846216e-15,
+          "Height 4, component y, maximum absolute error": 1.6514567491299204e-15,
+          "Height 4, component z, maximum absolute error": 5.329070518200751e-15
+        },
+        "title": "Compare the uniform and sinusoidal field components at three heights · grid 61x63"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_boundary_divergence_and_curl",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 0.017849029999524646,
+        "note": "",
+        "measurements": {},
+        "title": "Recover the boundary and check field divergence and curl"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_pil",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 0.0017731029997776204,
+        "note": "",
+        "measurements": {},
+        "title": "Locate the polarity inversion line"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_reference_heights",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 0.0008793660003902914,
+        "note": "",
+        "measurements": {},
+        "title": "Recover analytical decay indices and critical heights"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_settings[descending_heights]",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 0.0004709899994850275,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid potential-field settings · descending heights"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_settings[nan_height]",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 0.0002019230000769312,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid potential-field settings · nan height"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_settings[unsupported_free_energy_column]",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 0.0001941029995577992,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid potential-field settings · unsupported free energy column"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_settings[unknown_target]",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 0.00024964600015664473,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid potential-field settings · unknown target"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_settings[invalid_device]",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 0.0002141629997822747,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid potential-field settings · invalid device"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_model_roundtrip",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 8.399468674000218,
+        "note": "",
+        "measurements": {},
+        "title": "Reopen the saved potential-field model"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_optional_and_custom",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 1.6367227880000428,
+        "note": "",
+        "measurements": {},
+        "title": "Check optional and custom model settings"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_parquet_model",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 0.48506598899984965,
+        "note": "",
+        "measurements": {},
+        "title": "Recover model measurements from Parquet"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_gpu",
+        "suite": "magnetic_modelling",
+        "status": "skipped",
+        "seconds": 0.0004544130001704616,
+        "note": "CUDA hardware unavailable",
+        "measurements": {},
+        "title": "Compare CUDA and CPU potential fields"
+      },
+      {
+        "nodeid": "tests/reliability/test_model_integrity_and_coverage.py::test_default_pin",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0033350859994243365,
+        "note": "",
+        "measurements": {},
+        "title": "Reject a checkpoint with the wrong SHA-256 digest"
+      },
+      {
+        "nodeid": "tests/reliability/test_model_integrity_and_coverage.py::test_bitmap_and_numbering",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0009479499999542895,
+        "note": "",
+        "measurements": {},
+        "title": "Match detection boxes to numbered regions"
+      },
+      {
+        "nodeid": "tests/reliability/test_model_integrity_and_coverage.py::test_error_preserves_report",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 1.1234893949999787,
+        "note": "",
+        "measurements": {},
+        "title": "Preserve the coverage report when a check fails"
+      },
+      {
+        "nodeid": "tests/reliability/test_model_integrity_and_coverage.py::test_registry_download_target",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0003422449995014176,
+        "note": "",
+        "measurements": {},
+        "title": "Check the registered model download location"
+      },
+      {
+        "nodeid": "tests/reliability/test_provenance_and_replay.py::test_dictionary_covers_every_table",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.002033765999840398,
+        "note": "",
+        "measurements": {},
+        "title": "Document every catalogue field"
+      },
+      {
+        "nodeid": "tests/reliability/test_provenance_and_replay.py::test_read_only_plan_storage_time_and_cli",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.9428895979995104,
+        "note": "",
+        "measurements": {},
+        "title": "Estimate storage and time without starting a run"
+      },
+      {
+        "nodeid": "tests/reliability/test_provenance_and_replay.py::test_benchmark_time_requires_matching_verified_workload",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.003139361000194185,
+        "note": "",
+        "measurements": {},
+        "title": "Use timing estimates only for a matching verified workload"
+      },
+      {
+        "nodeid": "tests/reliability/test_provenance_and_replay.py::test_portable_recipe_hides_paths_credentials_and_locks_code",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.009244642999874486,
+        "note": "",
+        "measurements": {},
+        "title": "Omit private settings and pin the source in a portable recipe"
+      },
+      {
+        "nodeid": "tests/reliability/test_provenance_and_replay.py::test_checkpoint_digest_cannot_be_silently_substituted",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0034636720001799404,
+        "note": "",
+        "measurements": {},
+        "title": "Reject a substituted model digest"
+      },
+      {
+        "nodeid": "tests/reliability/test_provenance_and_replay.py::test_products_are_citable_verifiable_and_experimental",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 3.4874718089999988,
+        "note": "",
+        "measurements": {},
+        "title": "Check citations, product hashes and experimental labels"
+      },
+      {
+        "nodeid": "tests/reliability/test_provenance_and_replay.py::test_synthetic_replay_including_unsplit",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 2.09263312199937,
+        "note": "",
+        "measurements": {},
+        "title": "Replay generated observations including unsplit spots"
+      },
+      {
+        "nodeid": "tests/reliability/test_provenance_and_replay.py::test_doctor_and_citation_cli_redaction",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.022479787999600376,
+        "note": "",
+        "measurements": {},
+        "title": "Keep private values out of diagnostics and citation output"
+      },
+      {
+        "nodeid": "tests/reliability/test_provenance_and_replay.py::test_methods_real_metadata_does_not_conflate_network_and_simulation",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.002437172000099963,
+        "note": "",
+        "measurements": {},
+        "title": "Describe real observations separately from simulations"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[boolean_cadence]",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0010235719996671833,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid processing options before processing · boolean cadence"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[fractional_cadence]",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0009072980005839781,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid processing options before processing · fractional cadence"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[zero_cadence]",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.000908729000002495,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid processing options before processing · zero cadence"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[nan_poll_interval]",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0009217780002472864,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid processing options before processing · nan poll interval"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[zero_wait_polls]",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0008994259992505249,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid processing options before processing · zero wait polls"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[negative_harp_tolerance]",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0010107729999617732,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid processing options before processing · negative harp tolerance"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[unsupported_jpeg]",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0009619289999136527,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid processing options before processing · unsupported jpeg"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[zero_png_dpi]",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.000989501999811182,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid processing options before processing · zero png dpi"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[invalid_device_gpu]",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0009433919999537466,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid processing options before processing · invalid device gpu"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[string_resume_flag]",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0008906429998205567,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid processing options before processing · string resume flag"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_plan",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.026937163999264158,
+        "note": "",
+        "measurements": {},
+        "title": "Check the processing plan before acquisition"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_full_example",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 5.966612959000031,
+        "note": "",
+        "measurements": {},
+        "title": "Verify the complete offline example and its exports"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_distinct_statuses",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 1.2688942110003154,
+        "note": "",
+        "measurements": {},
+        "title": "Distinguish missing observations from quiet regions"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_empty_batch_and_strict",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.05185962900031882,
+        "note": "",
+        "measurements": {},
+        "title": "Handle an empty batch and strict processing"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_reject_and_preserve_zero",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.4318391099996006,
+        "note": "",
+        "measurements": {},
+        "title": "Keep a valid zero distinct from a rejected measurement"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_failed_retry_preserves_prior_and_recovers",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.8242827520007268,
+        "note": "",
+        "measurements": {},
+        "title": "Recover a failed retry without losing prior results"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_interruption_after_move",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 1.132446894000168,
+        "note": "",
+        "measurements": {},
+        "title": "Resume after an interruption during file replacement"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_export_failure_repaired",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.4360130570007641,
+        "note": "",
+        "measurements": {},
+        "title": "Repair a failed export"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_relink_and_corruption",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.43545026399988274,
+        "note": "",
+        "measurements": {},
+        "title": "Relink input files and detect corruption"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_partial_jsoc_retry_only_missing",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.5515476030009268,
+        "note": "",
+        "measurements": {},
+        "title": "Retry only missing JSOC slots"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_label_corruption_detected_and_repaired",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.7840105309996943,
+        "note": "",
+        "measurements": {},
+        "title": "Detect and repair corrupted labels"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_unsafe_replacement_blocked_before_acquisition",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.4168156610007827,
+        "note": "",
+        "measurements": {},
+        "title": "Reject unsafe replacement before acquisition"
+      },
+      {
+        "nodeid": "tests/reliability/test_user_verification.py::test_private_preferences_and_reset",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0029584159997284587,
+        "note": "",
+        "measurements": {},
+        "title": "Mask saved email and reset preferences without removing data"
+      },
+      {
+        "nodeid": "tests/reliability/test_user_verification.py::test_explicit_environment_and_saved_precedence",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.002733587000875559,
+        "note": "",
+        "measurements": {},
+        "title": "Apply explicit, environment and saved settings in order"
+      },
+      {
+        "nodeid": "tests/reliability/test_user_verification.py::test_invalid_preferences_preserve_last_good_file",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.001551206999920396,
+        "note": "",
+        "measurements": {},
+        "title": "Preserve valid settings after a rejected update"
+      },
+      {
+        "nodeid": "tests/reliability/test_user_verification.py::test_offline_blocks_models_and_exports",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0025965520003410347,
+        "note": "",
+        "measurements": {},
+        "title": "Block model and observation downloads in offline mode"
+      },
+      {
+        "nodeid": "tests/reliability/test_user_verification.py::test_missing_email_blocks_only_dependent_checks",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0007232799998746486,
+        "note": "",
+        "measurements": {},
+        "title": "Block only dependent checks when email is missing"
+      },
+      {
+        "nodeid": "tests/reliability/test_user_verification.py::test_service_exception_is_redacted",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0007316529995478049,
+        "note": "",
+        "measurements": {},
+        "title": "Keep addresses out of service errors"
+      },
+      {
+        "nodeid": "tests/reliability/test_user_verification.py::test_local_input_never_contacts_jsoc",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0007947060003061779,
+        "note": "",
+        "measurements": {},
+        "title": "Validate local input without contacting JSOC"
+      },
+      {
+        "nodeid": "tests/reliability/test_user_verification.py::test_html_and_machine_results_agree",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.001748323999436252,
+        "note": "",
+        "measurements": {},
+        "title": "Compare HTML, JSON and JUnit results"
+      },
+      {
+        "nodeid": "tests/reliability/test_user_verification.py::test_worker_failure_is_incomplete",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.019409151999752794,
+        "note": "",
+        "measurements": {},
+        "title": "Report interrupted workers as incomplete"
+      },
+      {
+        "nodeid": "tests/reliability/test_user_verification.py::test_all_skipped_cannot_pass",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0009002459996736434,
+        "note": "",
+        "measurements": {},
+        "title": "Prevent an entirely skipped run from passing"
+      }
+    ],
+    "suites": {
+      "acquisition": {
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "skipped": 6,
+        "incomplete": 0
+      },
+      "geometry": {
+        "passed": 46,
+        "failed": 0,
+        "blocked": 0,
+        "skipped": 4,
+        "incomplete": 0
+      },
+      "segmentation": {
+        "passed": 17,
+        "failed": 0,
+        "blocked": 0,
+        "skipped": 1,
+        "incomplete": 0
+      },
+      "measurements": {
+        "passed": 21,
+        "failed": 0,
+        "blocked": 0,
+        "skipped": 0,
+        "incomplete": 0
+      },
+      "magnetic_modelling": {
+        "passed": 14,
+        "failed": 0,
+        "blocked": 0,
+        "skipped": 1,
+        "incomplete": 0
+      },
+      "reliability": {
+        "passed": 45,
+        "failed": 0,
+        "blocked": 0,
+        "skipped": 0,
+        "incomplete": 0
+      }
+    }
+  },
+  "hmi": {
+    "status": "passed with limitations",
+    "duration": 86.42328030500039,
+    "summary": {
+      "passed": 147,
+      "failed": 0,
+      "blocked": 0,
+      "skipped": 8,
+      "incomplete": 0
+    },
+    "environment": {
+      "ssc": "0.2.0.dev12",
+      "started": "2026-12-17T22:17:21.403361+00:00",
+      "source_sha256": "72b55fa7222fbe8aaccbdae001c781e189632fc6c4e5391552c5ad6a52240769",
+      "mode": "local",
+      "requested_device": "auto",
+      "python": "3.12.16",
+      "platform": "Linux",
+      "os_release": "6.18.64",
+      "machine": "x86_64",
+      "packages": {
+        "astropy": "8.0.3",
+        "sunpy": "8.0.2",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "scikit-image": "0.26.0",
+        "pandas": "3.1.2",
+        "matplotlib": "3.11.2",
+        "drms": "0.9.1",
+        "tqdm": "4.70.2",
+        "torch": "2.6.0+cpu",
+        "pyarrow": "26.0.1"
+      },
+      "precision": "FP32 inference",
+      "fixtures": {
+        "benchmarks/hmi-20230701.json": "5f3b2b9ae63f43192d0cf3213611aa8d7056e1129d18be46921022fd58efee0d",
+        "tests/build_hmi_fixture.py": "e136583130e67a4532c62618510da458c70789605eb232cbd74e3e419d636457",
+        "tests/data/hmi-20230701.npz": "7d18f365154de4d9c0d273c4f6d261d83f017457e884b7ef778e49f602138dc2",
+        "tests/data/hmi-20230701.json": "c50ec91039368ae29d3b75a29f15611e92a3171bdec08a3e639c65ee1f2d8ef7",
+        "tests/geometry/test_surface_area.py": "e8daab17bc52364ff6fc7951c674fbc08d5dc9e0b3c93dded8d0c0000b3e6ff9",
+        "tests/geometry/test_image_registration_and_harp_membership.py": "e15bb8ed7792cfc1724b0102d98e94e77897128bcb3c2c3038a90fa20a3887ef",
+        "tests/geometry/test_hmi_reference_geometry.py": "a39129e16bc29210d9fe9d8e55b1055c85da3619e2a05915e340a541e1579784",
+        "tests/magnetic_modelling/test_potential_field.py": "a2af738f709312a5e5a8777d39dfdce09a9d959fdf4532ce7ca98f1b2ec039e6",
+        "tests/measurements/test_feature_catalogue.py": "5d1e5f48191663b70a2f3d6158253589a0e662f485045d736f9856aab33c8e28",
+        "tests/measurements/test_measurements_and_exports.py": "015c5e8a4e8af038614caf76330b4efbf9bf13d387dfe798eb0db551b91dc8a3",
+        "tests/segmentation/test_mask_refinement_and_inference.py": "8990be010d1f96629549211c201753f4b44afe5b24d40696454de9e548cb1ebe",
+        "tests/segmentation/test_umbra_separation.py": "5b555e697db1b1e7b701b5b9cdc7fe82371cc9f3da1a52613de140f33cb9581e",
+        "tests/reliability/test_user_verification.py": "9592a01e9f32f5884fde629620cb81024678bca897dd4192044bc334aa813841",
+        "tests/reliability/test_provenance_and_replay.py": "9f176681298e8277f84134d58ec1209b2b61a56ec1f12316fe6e7e8c06e07bd6",
+        "tests/reliability/test_streaming_and_recovery.py": "dd95aa295ca2feaf3fd1f17c3c271bcbaee72f4fce0850a7a15f6ad6f316351b",
+        "tests/reliability/test_model_integrity_and_coverage.py": "4c650b08a45f09bc07d957e31c6a2906305de6e3ac094cc190da60c324c78bd8",
+        "tests/acquisition/test_data_acquisition.py": "5e9d67f73a5996d73625410c6ccb24b69941dbdb6ee441b374845d591b6373f2"
+      },
+      "observed_utc": "2012-01-01T00:58:55.200000",
+      "archive_matches": null,
+      "hmi_sha256": {
+        "file-1": "0ecc5dea5187996631e03ae6db8a00974204a5eff753ad4fcdf6aefc4f06152e",
+        "file-2": "1c464e9b5dac2d66191ddf4f920c365b26800264786330e7079483a199237b07",
+        "file-3": "1fe94f1487d6f956c79350da6c2d582dabd6b345b8dfc22a0c07ba384026b048",
+        "file-4": "2371af418bcbb9888b57b2781ef267bcb8ca8bf2247b04e87bc39b2f3498cc33",
+        "file-5": "4083234093fa82f513fffbc3f9b9737d56b0188888b6ccd33ef8babe006e7bb0",
+        "file-6": "4f819a74f8b2b986dcbfe115094ae042a43d2f5cde5c59cbfb9a3a8893adc223",
+        "file-7": "52cc1c4fe0e2aa1c9a7adb4e223582d44283dd9aef14dc793c9f72be18d22270",
+        "file-8": "5b802cb8e7c1456a22c7c85646ac2dc7b0459e754a3df59a53674ee097952d43",
+        "file-9": "7bad5d53dd3ff7fcb0248ea0bbf32e4e2ff4098efadaca83e7d1a2af6ec7d01f",
+        "file-10": "84dd8e9ab8cfcb6add2a0ad77b3aa93ed98614a742e989fdee43366ae16e77eb",
+        "file-11": "89f4b62eaac2dbc0666df6a73086c1e22fa67a6581d60a29978b099e4efe4437",
+        "file-12": "8a741956f1262b8b38627a8c6293678f11e848fd79461cf3b165332f3eaaa0a6",
+        "file-13": "99d6c46763eb65beee0e828c5d7bc00d10f465600d05741add73f96018688d8a",
+        "file-14": "bbe6e6a470e8f05489a11ca776eada4a6ec2ee5b4c4c6f94917449a61067fbfe",
+        "file-15": "d5d3605ba5e322969f6446adc4680e6f34931bea2a9ecc893587507b331d1049",
+        "file-16": "d752f8f4a6e6ef66a731b31f685e6691fee611764a24c0dcefbda856c83b2616",
+        "file-17": "ed1e0aeb13486d2eb7851dca05980f53674518528ffc36f60db500aba5975b75",
+        "file-18": "feb6ede45c569e8dba39dcba3f882485c904e45d3dfaf078219f77f74b889943"
+      },
+      "cuda": null,
+      "cudnn": null,
+      "torch_threads": 2,
+      "deterministic": false,
+      "cudnn_deterministic": false,
+      "tf32": true
+    },
+    "errors": [],
+    "results": [
+      {
+        "nodeid": "tests/acquisition/test_data_acquisition.py::test_acquisition[email]",
+        "suite": "acquisition",
+        "status": "skipped",
+        "seconds": 0.0004454319996511913,
+        "note": "Network acquisition disabled.",
+        "measurements": {},
+        "title": "Check the JSOC email format"
+      },
+      {
+        "nodeid": "tests/acquisition/test_data_acquisition.py::test_acquisition[connectivity]",
+        "suite": "acquisition",
+        "status": "skipped",
+        "seconds": 0.00021877900007893913,
+        "note": "Network acquisition disabled.",
+        "measurements": {},
+        "title": "Reach the JSOC metadata service"
+      },
+      {
+        "nodeid": "tests/acquisition/test_data_acquisition.py::test_acquisition[registration]",
+        "suite": "acquisition",
+        "status": "skipped",
+        "seconds": 0.00029069900074318866,
+        "note": "Network acquisition disabled.",
+        "measurements": {},
+        "title": "Confirm JSOC recognises the address"
+      },
+      {
+        "nodeid": "tests/acquisition/test_data_acquisition.py::test_acquisition[discovery]",
+        "suite": "acquisition",
+        "status": "skipped",
+        "seconds": 0.00016908499947021483,
+        "note": "Network acquisition disabled.",
+        "measurements": {},
+        "title": "Locate all three HMI series at 12:00 TAI on 1 July 2023"
+      },
+      {
+        "nodeid": "tests/acquisition/test_data_acquisition.py::test_acquisition[download]",
+        "suite": "acquisition",
+        "status": "skipped",
+        "seconds": 0.00020843400079684216,
+        "note": "Network acquisition disabled.",
+        "measurements": {},
+        "title": "Export continuum, magnetogram and HARP FITS"
+      },
+      {
+        "nodeid": "tests/acquisition/test_data_acquisition.py::test_acquisition[integrity]",
+        "suite": "acquisition",
+        "status": "passed",
+        "seconds": 2.637452198000574,
+        "note": "",
+        "measurements": {},
+        "title": "Read one paired 4096 × 4096 observation and its HARP maps"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_saved_geometry_and_inventory",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 1.3106208300005164,
+        "note": "",
+        "measurements": {},
+        "title": "Verify the saved HMI geometry and inventory"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_published_area_comparison[B3.04_L-0.33]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.027869817999999213,
+        "note": "",
+        "measurements": {
+          "Measured Jacobian area (deg²)": 0.950034994730566,
+          "Archived Jacobian area (deg²)": 0.9500349947287801,
+          "Relative area difference (absolute limit 0.0001)": 2.3967704043670324e-08
+        },
+        "title": "Compare the area of a 32 × 32 HMI rectangle with the archived value · B3.04 L-0.33"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_published_area_comparison[B35.21_L-0.41]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.018498786000236578,
+        "note": "",
+        "measurements": {
+          "Measured Jacobian area (deg²)": 1.127935386444048,
+          "Archived Jacobian area (deg²)": 1.1279353864396087,
+          "Relative area difference (absolute limit 0.0001)": 9.246292997922012e-08
+        },
+        "title": "Compare the area of a 32 × 32 HMI rectangle with the archived value · B35.21 L-0.41"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_published_area_comparison[B34.60_L39.76]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0133111589998407,
+        "note": "",
+        "measurements": {
+          "Measured Jacobian area (deg²)": 1.448814695724824,
+          "Archived Jacobian area (deg²)": 1.4488146957223944,
+          "Relative area difference (absolute limit 0.0001)": 1.256357813339548e-07
+        },
+        "title": "Compare the area of a 32 × 32 HMI rectangle with the archived value · B34.60 L39.76"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_published_area_comparison[B70.42_L-1.03]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.018916045999958442,
+        "note": "",
+        "measurements": {
+          "Measured Jacobian area (deg²)": 2.5337133369277,
+          "Archived Jacobian area (deg²)": 2.533713336860683,
+          "Relative area difference (absolute limit 0.0001)": 4.701918028038321e-06
+        },
+        "title": "Compare the area of a 32 × 32 HMI rectangle with the archived value · B70.42 L-1.03"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_published_area_comparison[B1.33_L66.27]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.01742836299990813,
+        "note": "",
+        "measurements": {
+          "Measured Jacobian area (deg²)": 2.394271086417456,
+          "Archived Jacobian area (deg²)": 2.39427108644324,
+          "Relative area difference (absolute limit 0.0001)": 3.483749995147889e-06
+        },
+        "title": "Compare the area of a 32 × 32 HMI rectangle with the archived value · B1.33 L66.27"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9699]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0101750130002074,
+        "note": "",
+        "measurements": {},
+        "title": "Reproduce the reference area for the numbered HARP · HARP-9699"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9716]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.09806564900009107,
+        "note": "",
+        "measurements": {},
+        "title": "Reproduce the reference area for the numbered HARP · HARP-9716"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9720]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.022309980999580148,
+        "note": "",
+        "measurements": {},
+        "title": "Reproduce the reference area for the numbered HARP · HARP-9720"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9727]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0359234950001337,
+        "note": "",
+        "measurements": {},
+        "title": "Reproduce the reference area for the numbered HARP · HARP-9727"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9729]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.3974336789992776,
+        "note": "",
+        "measurements": {},
+        "title": "Reproduce the reference area for the numbered HARP · HARP-9729"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9738]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.1780976830000327,
+        "note": "",
+        "measurements": {},
+        "title": "Reproduce the reference area for the numbered HARP · HARP-9738"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9747]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.3940212449997489,
+        "note": "",
+        "measurements": {},
+        "title": "Reproduce the reference area for the numbered HARP · HARP-9747"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9751]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.32860808199984604,
+        "note": "",
+        "measurements": {},
+        "title": "Reproduce the reference area for the numbered HARP · HARP-9751"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9752]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.2170643900003597,
+        "note": "",
+        "measurements": {},
+        "title": "Reproduce the reference area for the numbered HARP · HARP-9752"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_each_numbered_footprint[HARP-9762]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.06260822699960045,
+        "note": "",
+        "measurements": {},
+        "title": "Reproduce the reference area for the numbered HARP · HARP-9762"
+      },
+      {
+        "nodeid": "tests/geometry/test_hmi_reference_geometry.py::test_shared_bitmap_pixels",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.20438364399933562,
+        "note": "",
+        "measurements": {},
+        "title": "Identify pixels shared by HARP bitmaps"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_misregistration[translation_0.6px]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0009314039998571388,
+        "note": "",
+        "measurements": {},
+        "title": "Reject misaligned continuum and magnetic images · translation 0.6px"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_misregistration[rotation_0.2rad]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0005920120001974283,
+        "note": "",
+        "measurements": {},
+        "title": "Reject misaligned continuum and magnetic images · rotation 0.2rad"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_misregistration[pixel_scale_1.2]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0005288369998197595,
+        "note": "",
+        "measurements": {},
+        "title": "Reject misaligned continuum and magnetic images · pixel scale 1.2"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_fractional_shift",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0004770190003000607,
+        "note": "",
+        "measurements": {},
+        "title": "Measure a quarter-pixel shift"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_flip_inclusive_bounds_and_categories",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0011526159996719798,
+        "note": "",
+        "measurements": {},
+        "title": "Preserve mask categories and inclusive bounds after a flip"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_quarter_turn",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0005977010005153716,
+        "note": "",
+        "measurements": {},
+        "title": "Align an active region after a 90° rotation"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_bad_origin[inconsistent_CRVAL1]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.00036772599969481234,
+        "note": "",
+        "measurements": {},
+        "title": "Reject an invalid HARP origin · inconsistent CRVAL1"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_bad_origin[missing_IMCRPIX2]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.00029675499945369666,
+        "note": "",
+        "measurements": {},
+        "title": "Reject an invalid HARP origin · missing IMCRPIX2"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_pipeline",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.015946009999879607,
+        "note": "",
+        "measurements": {},
+        "title": "Check end-to-end image registration and membership"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_external_field_does_not_duplicate_a_neighbouring_spot",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0015345930005423725,
+        "note": "",
+        "measurements": {},
+        "title": "Exclude a neighbouring spot outside the HARP"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_yolo_coverage_uses_membership_after_rotation",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0017022449992509792,
+        "note": "",
+        "measurements": {},
+        "title": "Use rotated HARP membership in the YOLO coverage check"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_real_hmi",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 15.92424748600024,
+        "note": "",
+        "measurements": {},
+        "title": "Check full-disc registration within 0.5 pixel and five area comparisons"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_raw_slot_matches_offline_fixture_and_magnetic_reference",
+        "suite": "geometry",
+        "status": "skipped",
+        "seconds": 0.0017041299997799797,
+        "note": "Fixture regeneration requires the 1 July 2023 reference observation",
+        "measurements": {},
+        "title": "Rebuild the archived masks and verify the magnetic reference"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_real_hmi_potential",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 1.9603240170004028,
+        "note": "",
+        "measurements": {},
+        "title": "Run the potential-field calculation on a central HARP"
+      },
+      {
+        "nodeid": "tests/geometry/test_image_registration_and_harp_membership.py::test_peak_screen_on_real_intensities_with_proxy_outer_masks",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 1.0206177999998545,
+        "note": "",
+        "measurements": {},
+        "title": "Screen real HMI intensities inside proxy spot masks"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_analytic_latitude_band[equator]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0018756760000542272,
+        "note": "",
+        "measurements": {
+          "Measured area (deg²)": 0.9999873107545272,
+          "Analytical area (deg², relative tolerance 1e-7)": 0.9999873076558378
+        },
+        "title": "Recover the exact integral of a one-degree latitude band · equator"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_analytic_latitude_band[north_35.21deg]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0006205250001585227,
+        "note": "",
+        "measurements": {
+          "Measured area (deg²)": 0.8170339117960659,
+          "Analytical area (deg², relative tolerance 1e-7)": 0.8170339092642986
+        },
+        "title": "Recover the exact integral of a one-degree latitude band · north 35.21deg"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_analytic_latitude_band[north_60deg]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0008547589995941962,
+        "note": "",
+        "measurements": {
+          "Measured area (deg²)": 0.4999936553772636,
+          "Analytical area (deg², relative tolerance 1e-7)": 0.49999365382792205
+        },
+        "title": "Recover the exact integral of a one-degree latitude band · north 60deg"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_analytic_latitude_band[south_60deg]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0007548759999735921,
+        "note": "",
+        "measurements": {
+          "Measured area (deg²)": 0.49999365537726365,
+          "Analytical area (deg², relative tolerance 1e-7)": 0.49999365382792205
+        },
+        "title": "Recover the exact integral of a one-degree latitude band · south 60deg"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[mirrored-rotation_0deg]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0008225490000768332,
+        "note": "",
+        "measurements": {},
+        "title": "Preserve area across the longitude seam · mirrored-rotation 0deg"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[mirrored-rotation_37deg]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0008140569998431602,
+        "note": "",
+        "measurements": {},
+        "title": "Preserve area across the longitude seam · mirrored-rotation 37deg"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[mirrored-rotation_90deg]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0010549799999353127,
+        "note": "",
+        "measurements": {},
+        "title": "Preserve area across the longitude seam · mirrored-rotation 90deg"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[mirrored-rotation_180deg]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0009811680001803325,
+        "note": "",
+        "measurements": {},
+        "title": "Preserve area across the longitude seam · mirrored-rotation 180deg"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[standard-rotation_0deg]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.000729599999885977,
+        "note": "",
+        "measurements": {},
+        "title": "Preserve area across the longitude seam · standard-rotation 0deg"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[standard-rotation_37deg]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0016503269994245784,
+        "note": "",
+        "measurements": {},
+        "title": "Preserve area across the longitude seam · standard-rotation 37deg"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[standard-rotation_90deg]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0008545480000066163,
+        "note": "",
+        "measurements": {},
+        "title": "Preserve area across the longitude seam · standard-rotation 90deg"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_rotated_and_mirrored_pixels_across_longitude_seam[standard-rotation_180deg]",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0012369649998618115,
+        "note": "",
+        "measurements": {},
+        "title": "Preserve area across the longitude seam · standard-rotation 180deg"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_shear_and_submap_boundaries",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0013390799995249836,
+        "note": "",
+        "measurements": {},
+        "title": "Handle a sheared grid and submap boundaries"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_bad_geometry_stays_local_and_is_not_zero_area",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0003804530001616513,
+        "note": "",
+        "measurements": {},
+        "title": "Keep invalid geometry local and distinguish it from zero area"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_area_method_in_archived_products",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.5019654220004668,
+        "note": "",
+        "measurements": {},
+        "title": "Retain the area method in archived products"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_old_area_table_is_not_silently_mixed",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0035794949994851777,
+        "note": "",
+        "measurements": {},
+        "title": "Prevent mixing area tables from different methods"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_old_bias_confined_to_diagnostic",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.0014801009997427172,
+        "note": "",
+        "measurements": {},
+        "title": "Keep the legacy area bias confined to diagnostics"
+      },
+      {
+        "nodeid": "tests/geometry/test_surface_area.py::test_remeasure_legacy_labels_without_overwriting_archive",
+        "suite": "geometry",
+        "status": "passed",
+        "seconds": 0.4965688610000143,
+        "note": "",
+        "measurements": {},
+        "title": "Remeasure archived labels without overwriting them"
+      },
+      {
+        "nodeid": "tests/segmentation/test_mask_refinement_and_inference.py::test_spherical_geometry_wrap_and_latitude",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.001654271999541379,
+        "note": "",
+        "measurements": {},
+        "title": "Handle latitude and longitude wrapping in spherical geometry"
+      },
+      {
+        "nodeid": "tests/segmentation/test_mask_refinement_and_inference.py::test_refinement_and_areas",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 2.8888206249998802,
+        "note": "",
+        "measurements": {},
+        "title": "Check refined boundaries and enclosed areas"
+      },
+      {
+        "nodeid": "tests/segmentation/test_mask_refinement_and_inference.py::test_fixed_point_matches_all_iterations",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.01753504599992084,
+        "note": "",
+        "measurements": {},
+        "title": "Compare convergence with the full iteration count"
+      },
+      {
+        "nodeid": "tests/segmentation/test_mask_refinement_and_inference.py::test_blend_against_reference[cpu]",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 1.3278782419997697,
+        "note": "",
+        "measurements": {},
+        "title": "Compare blended prediction tiles with the numerical reference · cpu"
+      },
+      {
+        "nodeid": "tests/segmentation/test_mask_refinement_and_inference.py::test_blend_against_reference[cuda]",
+        "suite": "segmentation",
+        "status": "skipped",
+        "seconds": 0.0010701030005293433,
+        "note": "CUDA hardware unavailable",
+        "measurements": {},
+        "title": "Compare blended prediction tiles with the numerical reference · cuda"
+      },
+      {
+        "nodeid": "tests/segmentation/test_mask_refinement_and_inference.py::test_checkpoint_download_mock",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.0017144639996331534,
+        "note": "",
+        "measurements": {},
+        "title": "Verify a simulated checkpoint transfer"
+      },
+      {
+        "nodeid": "tests/segmentation/test_mask_refinement_and_inference.py::test_unet_cpu_forward_without_weights",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.6488329549997616,
+        "note": "",
+        "measurements": {},
+        "title": "Check U-Net output dimensions on CPU with initialised weights"
+      },
+      {
+        "nodeid": "tests/segmentation/test_umbra_separation.py::test_exact_two_means_matches_brute_force",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.006540726999901381,
+        "note": "",
+        "measurements": {},
+        "title": "Compare K-means with the minimum over every possible split"
+      },
+      {
+        "nodeid": "tests/segmentation/test_umbra_separation.py::test_screen_inclusive_limits[separation_below_limit]",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.0018120820000149251,
+        "note": "",
+        "measurements": {
+          "Detected umbral pixels": 0,
+          "Expected umbral pixels": 0
+        },
+        "title": "Check whether the two intensity peaks permit an umbral split · separation below limit"
+      },
+      {
+        "nodeid": "tests/segmentation/test_umbra_separation.py::test_screen_inclusive_limits[height_below_limit]",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.001293570000143518,
+        "note": "",
+        "measurements": {
+          "Detected umbral pixels": 0,
+          "Expected umbral pixels": 0
+        },
+        "title": "Check whether the two intensity peaks permit an umbral split · height below limit"
+      },
+      {
+        "nodeid": "tests/segmentation/test_umbra_separation.py::test_screen_inclusive_limits[both_at_limit]",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.001613031999568193,
+        "note": "",
+        "measurements": {
+          "Detected umbral pixels": 10,
+          "Expected umbral pixels": 10
+        },
+        "title": "Check whether the two intensity peaks permit an umbral split · both at limit"
+      },
+      {
+        "nodeid": "tests/segmentation/test_umbra_separation.py::test_screen_inclusive_limits[maximum_separation]",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.0015352949999396515,
+        "note": "",
+        "measurements": {
+          "Detected umbral pixels": 10,
+          "Expected umbral pixels": 10
+        },
+        "title": "Check whether the two intensity peaks permit an umbral split · maximum separation"
+      },
+      {
+        "nodeid": "tests/segmentation/test_umbra_separation.py::test_prominence_and_unimodal_rejection",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.0011316339996483293,
+        "note": "",
+        "measurements": {},
+        "title": "Reject weak secondary peaks and unimodal distributions"
+      },
+      {
+        "nodeid": "tests/segmentation/test_umbra_separation.py::test_multiple_cores_different_parents_and_background",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.0052333680005176575,
+        "note": "",
+        "measurements": {},
+        "title": "Associate multiple cores with their own parent spots"
+      },
+      {
+        "nodeid": "tests/segmentation/test_umbra_separation.py::test_rejected_components_do_not_gain_false_penumbrae",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.4900008700001308,
+        "note": "",
+        "measurements": {},
+        "title": "Keep rejected components free of false penumbrae"
+      },
+      {
+        "nodeid": "tests/segmentation/test_umbra_separation.py::test_against_generated_circle_and_previous_algorithm",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.39025720700010424,
+        "note": "",
+        "measurements": {},
+        "title": "Compare a known circular core with the legacy method"
+      },
+      {
+        "nodeid": "tests/segmentation/test_umbra_separation.py::test_metrics_handle_missing_and_false_pixels",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.0012296129993956129,
+        "note": "",
+        "measurements": {},
+        "title": "Account for missed and spurious pixels"
+      },
+      {
+        "nodeid": "tests/segmentation/test_umbra_separation.py::test_reference_pixel_and_longitude_wrap",
+        "suite": "segmentation",
+        "status": "passed",
+        "seconds": 0.42839004599954933,
+        "note": "",
+        "measurements": {},
+        "title": "Check the reference pixel across Carrington zero"
+      },
+      {
+        "nodeid": "tests/measurements/test_feature_catalogue.py::test_disk_edge_hole_and_noise",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.011230777000491798,
+        "note": "",
+        "measurements": {},
+        "title": "Distinguish a spot boundary from holes and noise"
+      },
+      {
+        "nodeid": "tests/measurements/test_feature_catalogue.py::test_parent_ids",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.00031028700004753773,
+        "note": "",
+        "measurements": {},
+        "title": "Associate each umbra with its parent spot"
+      },
+      {
+        "nodeid": "tests/measurements/test_feature_catalogue.py::test_refinement",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.0018813550000231771,
+        "note": "",
+        "measurements": {},
+        "title": "Refine the spot mask while preserving its structure"
+      },
+      {
+        "nodeid": "tests/measurements/test_feature_catalogue.py::test_missing_measurements",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.0001722090000839671,
+        "note": "",
+        "measurements": {},
+        "title": "Represent missing measurements explicitly"
+      },
+      {
+        "nodeid": "tests/measurements/test_feature_catalogue.py::test_sqlite_migration",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.010364400000071328,
+        "note": "",
+        "measurements": {},
+        "title": "Read older SQLite catalogues"
+      },
+      {
+        "nodeid": "tests/measurements/test_feature_catalogue.py::test_empty_catalog",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.34674340699984896,
+        "note": "",
+        "measurements": {},
+        "title": "Save and reopen a catalogue with no detections"
+      },
+      {
+        "nodeid": "tests/measurements/test_feature_catalogue.py::test_time_scales",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.28110256599984496,
+        "note": "",
+        "measurements": {},
+        "title": "Convert between observation time scales"
+      },
+      {
+        "nodeid": "tests/measurements/test_feature_catalogue.py::test_checkpoint",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.0022224409995033056,
+        "note": "",
+        "measurements": {},
+        "title": "Detect missing or corrupted model weights"
+      },
+      {
+        "nodeid": "tests/measurements/test_feature_catalogue.py::test_style_and_public_api",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.0005591920003098494,
+        "note": "",
+        "measurements": {},
+        "title": "Validate plot settings and public functions"
+      },
+      {
+        "nodeid": "tests/measurements/test_measurements_and_exports.py::test_flux_and_weighted_centre",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.0011117250005554524,
+        "note": "",
+        "measurements": {
+          "Signed flux (Mx, expected −100000000000)": -100000000000.0,
+          "Unsigned flux (Mx, expected 140000000000)": 140000000000.0
+        },
+        "title": "Recover signed and unsigned magnetic flux and the weighted centre"
+      },
+      {
+        "nodeid": "tests/measurements/test_measurements_and_exports.py::test_custom_snapshot_and_reexport",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 5.078410001000066,
+        "note": "",
+        "measurements": {},
+        "title": "Reopen selected fields and export the snapshot again"
+      },
+      {
+        "nodeid": "tests/measurements/test_measurements_and_exports.py::test_area_and_contrast",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.03667549800047709,
+        "note": "",
+        "measurements": {},
+        "title": "Check area and contrast measurements"
+      },
+      {
+        "nodeid": "tests/measurements/test_measurements_and_exports.py::test_probability_and_shape",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.004119317999993655,
+        "note": "",
+        "measurements": {},
+        "title": "Recover probability and shape measures"
+      },
+      {
+        "nodeid": "tests/measurements/test_measurements_and_exports.py::test_html_and_plot",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.012469381000300928,
+        "note": "",
+        "measurements": {},
+        "title": "Generate the HTML view and plots"
+      },
+      {
+        "nodeid": "tests/measurements/test_measurements_and_exports.py::test_quiet_overlap_and_filter",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.6654157749994738,
+        "note": "",
+        "measurements": {},
+        "title": "Distinguish quiet and overlapping regions when filtering"
+      },
+      {
+        "nodeid": "tests/measurements/test_measurements_and_exports.py::test_preset[basic]",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.004935918000228412,
+        "note": "",
+        "measurements": {},
+        "title": "Verify exported columns for the selected preset · basic"
+      },
+      {
+        "nodeid": "tests/measurements/test_measurements_and_exports.py::test_preset[magnetic]",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.00404577800009065,
+        "note": "",
+        "measurements": {},
+        "title": "Verify exported columns for the selected preset · magnetic"
+      },
+      {
+        "nodeid": "tests/measurements/test_measurements_and_exports.py::test_preset[morphology]",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.003884583999933966,
+        "note": "",
+        "measurements": {},
+        "title": "Verify exported columns for the selected preset · morphology"
+      },
+      {
+        "nodeid": "tests/measurements/test_measurements_and_exports.py::test_preset[quality]",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.0037560790005954914,
+        "note": "",
+        "measurements": {},
+        "title": "Verify exported columns for the selected preset · quality"
+      },
+      {
+        "nodeid": "tests/measurements/test_measurements_and_exports.py::test_preset[all]",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.003842480000002979,
+        "note": "",
+        "measurements": {},
+        "title": "Verify exported columns for the selected preset · all"
+      },
+      {
+        "nodeid": "tests/measurements/test_measurements_and_exports.py::test_parquet",
+        "suite": "measurements",
+        "status": "passed",
+        "seconds": 0.41823438199980956,
+        "note": "",
+        "measurements": {},
+        "title": "Reopen Parquet measurements"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_harmonic_and_dc[grid_29x48]",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 0.0022823589997642557,
+        "note": "",
+        "measurements": {
+          "Height 0, component x, maximum absolute error": 2.6645352591003757e-15,
+          "Height 0, component y, maximum absolute error": 3.2751579226442118e-15,
+          "Height 0, component z, maximum absolute error": 1.7763568394002505e-15,
+          "Height 1, component x, maximum absolute error": 1.3322676295501878e-15,
+          "Height 1, component y, maximum absolute error": 1.3877787807814457e-15,
+          "Height 1, component z, maximum absolute error": 3.552713678800501e-15,
+          "Height 4, component x, maximum absolute error": 5.273559366969494e-16,
+          "Height 4, component y, maximum absolute error": 4.961309141293668e-16,
+          "Height 4, component z, maximum absolute error": 1.7763568394002505e-15
+        },
+        "title": "Compare the uniform and sinusoidal field components at three heights · grid 29x48"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_harmonic_and_dc[grid_32x37]",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 0.0018454220003150112,
+        "note": "",
+        "measurements": {
+          "Height 0, component x, maximum absolute error": 4.6629367034256575e-15,
+          "Height 0, component y, maximum absolute error": 5.495603971894525e-15,
+          "Height 0, component z, maximum absolute error": 7.105427357601002e-15,
+          "Height 1, component x, maximum absolute error": 1.915134717478395e-15,
+          "Height 1, component y, maximum absolute error": 1.970645868709653e-15,
+          "Height 1, component z, maximum absolute error": 3.552713678800501e-15,
+          "Height 4, component x, maximum absolute error": 6.591949208711867e-16,
+          "Height 4, component y, maximum absolute error": 7.008282842946301e-16,
+          "Height 4, component z, maximum absolute error": 3.552713678800501e-15
+        },
+        "title": "Compare the uniform and sinusoidal field components at three heights · grid 32x37"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_harmonic_and_dc[grid_61x63]",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 0.0037421289998746943,
+        "note": "",
+        "measurements": {
+          "Height 0, component x, maximum absolute error": 4.9960036108132044e-15,
+          "Height 0, component y, maximum absolute error": 8.826273045769994e-15,
+          "Height 0, component z, maximum absolute error": 8.881784197001252e-15,
+          "Height 1, component x, maximum absolute error": 3.0531133177191805e-15,
+          "Height 1, component y, maximum absolute error": 2.942091015256665e-15,
+          "Height 1, component z, maximum absolute error": 7.105427357601002e-15,
+          "Height 4, component x, maximum absolute error": 1.7486012637846216e-15,
+          "Height 4, component y, maximum absolute error": 1.6514567491299204e-15,
+          "Height 4, component z, maximum absolute error": 5.329070518200751e-15
+        },
+        "title": "Compare the uniform and sinusoidal field components at three heights · grid 61x63"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_boundary_divergence_and_curl",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 0.024591600999883667,
+        "note": "",
+        "measurements": {},
+        "title": "Recover the boundary and check field divergence and curl"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_pil",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 0.002005222000207141,
+        "note": "",
+        "measurements": {},
+        "title": "Locate the polarity inversion line"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_reference_heights",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 0.001101448999634158,
+        "note": "",
+        "measurements": {},
+        "title": "Recover analytical decay indices and critical heights"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_settings[descending_heights]",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 0.0004862519995185721,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid potential-field settings · descending heights"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_settings[nan_height]",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 0.00032931599980656756,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid potential-field settings · nan height"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_settings[unsupported_free_energy_column]",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 0.0004541940002127376,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid potential-field settings · unsupported free energy column"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_settings[unknown_target]",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 0.0003497669999887876,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid potential-field settings · unknown target"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_settings[invalid_device]",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 0.0003135119991384272,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid potential-field settings · invalid device"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_model_roundtrip",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 9.07503021499997,
+        "note": "",
+        "measurements": {},
+        "title": "Reopen the saved potential-field model"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_optional_and_custom",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 1.771593180000309,
+        "note": "",
+        "measurements": {},
+        "title": "Check optional and custom model settings"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_parquet_model",
+        "suite": "magnetic_modelling",
+        "status": "passed",
+        "seconds": 0.5017347150001115,
+        "note": "",
+        "measurements": {},
+        "title": "Recover model measurements from Parquet"
+      },
+      {
+        "nodeid": "tests/magnetic_modelling/test_potential_field.py::test_gpu",
+        "suite": "magnetic_modelling",
+        "status": "skipped",
+        "seconds": 0.0004692760003308649,
+        "note": "CUDA hardware unavailable",
+        "measurements": {},
+        "title": "Compare CUDA and CPU potential fields"
+      },
+      {
+        "nodeid": "tests/reliability/test_model_integrity_and_coverage.py::test_default_pin",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.003485283000372874,
+        "note": "",
+        "measurements": {},
+        "title": "Reject a checkpoint with the wrong SHA-256 digest"
+      },
+      {
+        "nodeid": "tests/reliability/test_model_integrity_and_coverage.py::test_bitmap_and_numbering",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0009672670003055828,
+        "note": "",
+        "measurements": {},
+        "title": "Match detection boxes to numbered regions"
+      },
+      {
+        "nodeid": "tests/reliability/test_model_integrity_and_coverage.py::test_error_preserves_report",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 1.062057952000032,
+        "note": "",
+        "measurements": {},
+        "title": "Preserve the coverage report when a check fails"
+      },
+      {
+        "nodeid": "tests/reliability/test_model_integrity_and_coverage.py::test_registry_download_target",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.00027399300006436533,
+        "note": "",
+        "measurements": {},
+        "title": "Check the registered model download location"
+      },
+      {
+        "nodeid": "tests/reliability/test_provenance_and_replay.py::test_dictionary_covers_every_table",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0017359459998260718,
+        "note": "",
+        "measurements": {},
+        "title": "Document every catalogue field"
+      },
+      {
+        "nodeid": "tests/reliability/test_provenance_and_replay.py::test_read_only_plan_storage_time_and_cli",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 1.2791849840000395,
+        "note": "",
+        "measurements": {},
+        "title": "Estimate storage and time without starting a run"
+      },
+      {
+        "nodeid": "tests/reliability/test_provenance_and_replay.py::test_benchmark_time_requires_matching_verified_workload",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0025274979998357594,
+        "note": "",
+        "measurements": {},
+        "title": "Use timing estimates only for a matching verified workload"
+      },
+      {
+        "nodeid": "tests/reliability/test_provenance_and_replay.py::test_portable_recipe_hides_paths_credentials_and_locks_code",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.007140850999803661,
+        "note": "",
+        "measurements": {},
+        "title": "Omit private settings and pin the source in a portable recipe"
+      },
+      {
+        "nodeid": "tests/reliability/test_provenance_and_replay.py::test_checkpoint_digest_cannot_be_silently_substituted",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.002922244000274077,
+        "note": "",
+        "measurements": {},
+        "title": "Reject a substituted model digest"
+      },
+      {
+        "nodeid": "tests/reliability/test_provenance_and_replay.py::test_products_are_citable_verifiable_and_experimental",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 3.477230958000291,
+        "note": "",
+        "measurements": {},
+        "title": "Check citations, product hashes and experimental labels"
+      },
+      {
+        "nodeid": "tests/reliability/test_provenance_and_replay.py::test_synthetic_replay_including_unsplit",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 2.077307464999194,
+        "note": "",
+        "measurements": {},
+        "title": "Replay generated observations including unsplit spots"
+      },
+      {
+        "nodeid": "tests/reliability/test_provenance_and_replay.py::test_doctor_and_citation_cli_redaction",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.01451962300006926,
+        "note": "",
+        "measurements": {},
+        "title": "Keep private values out of diagnostics and citation output"
+      },
+      {
+        "nodeid": "tests/reliability/test_provenance_and_replay.py::test_methods_real_metadata_does_not_conflate_network_and_simulation",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.001905962000364525,
+        "note": "",
+        "measurements": {},
+        "title": "Describe real observations separately from simulations"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[boolean_cadence]",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0008992560001388483,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid processing options before processing · boolean cadence"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[fractional_cadence]",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0007863549994908681,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid processing options before processing · fractional cadence"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[zero_cadence]",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0006031789998814929,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid processing options before processing · zero cadence"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[nan_poll_interval]",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0006978310002523358,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid processing options before processing · nan poll interval"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[zero_wait_polls]",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0005541350001294632,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid processing options before processing · zero wait polls"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[negative_harp_tolerance]",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0005758580000474467,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid processing options before processing · negative harp tolerance"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[unsupported_jpeg]",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0006080860002839472,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid processing options before processing · unsupported jpeg"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[zero_png_dpi]",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0006134850000307779,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid processing options before processing · zero png dpi"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[invalid_device_gpu]",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0007567809993815899,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid processing options before processing · invalid device gpu"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_bad_options[string_resume_flag]",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0007001349995334749,
+        "note": "",
+        "measurements": {},
+        "title": "Reject invalid processing options before processing · string resume flag"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_plan",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.02098247099957007,
+        "note": "",
+        "measurements": {},
+        "title": "Check the processing plan before acquisition"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_full_example",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 6.048322653000014,
+        "note": "",
+        "measurements": {},
+        "title": "Verify the complete offline example and its exports"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_distinct_statuses",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 1.280864377999933,
+        "note": "",
+        "measurements": {},
+        "title": "Distinguish missing observations from quiet regions"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_empty_batch_and_strict",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.05349108900009014,
+        "note": "",
+        "measurements": {},
+        "title": "Handle an empty batch and strict processing"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_reject_and_preserve_zero",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.40806665499985684,
+        "note": "",
+        "measurements": {},
+        "title": "Keep a valid zero distinct from a rejected measurement"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_failed_retry_preserves_prior_and_recovers",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.7252517729998544,
+        "note": "",
+        "measurements": {},
+        "title": "Recover a failed retry without losing prior results"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_interruption_after_move",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.9558663820002948,
+        "note": "",
+        "measurements": {},
+        "title": "Resume after an interruption during file replacement"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_export_failure_repaired",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.3678187030004665,
+        "note": "",
+        "measurements": {},
+        "title": "Repair a failed export"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_relink_and_corruption",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.3745944110005439,
+        "note": "",
+        "measurements": {},
+        "title": "Relink input files and detect corruption"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_partial_jsoc_retry_only_missing",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.5020047290004186,
+        "note": "",
+        "measurements": {},
+        "title": "Retry only missing JSOC slots"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_label_corruption_detected_and_repaired",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.6467067370003861,
+        "note": "",
+        "measurements": {},
+        "title": "Detect and repair corrupted labels"
+      },
+      {
+        "nodeid": "tests/reliability/test_streaming_and_recovery.py::test_unsafe_replacement_blocked_before_acquisition",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.3408480550006061,
+        "note": "",
+        "measurements": {},
+        "title": "Reject unsafe replacement before acquisition"
+      },
+      {
+        "nodeid": "tests/reliability/test_user_verification.py::test_private_preferences_and_reset",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.002339013999517192,
+        "note": "",
+        "measurements": {},
+        "title": "Mask saved email and reset preferences without removing data"
+      },
+      {
+        "nodeid": "tests/reliability/test_user_verification.py::test_explicit_environment_and_saved_precedence",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0024659549999341834,
+        "note": "",
+        "measurements": {},
+        "title": "Apply explicit, environment and saved settings in order"
+      },
+      {
+        "nodeid": "tests/reliability/test_user_verification.py::test_invalid_preferences_preserve_last_good_file",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.00121571999943626,
+        "note": "",
+        "measurements": {},
+        "title": "Preserve valid settings after a rejected update"
+      },
+      {
+        "nodeid": "tests/reliability/test_user_verification.py::test_offline_blocks_models_and_exports",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0021720520003327692,
+        "note": "",
+        "measurements": {},
+        "title": "Block model and observation downloads in offline mode"
+      },
+      {
+        "nodeid": "tests/reliability/test_user_verification.py::test_missing_email_blocks_only_dependent_checks",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0006446920006055734,
+        "note": "",
+        "measurements": {},
+        "title": "Block only dependent checks when email is missing"
+      },
+      {
+        "nodeid": "tests/reliability/test_user_verification.py::test_service_exception_is_redacted",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0008804469994174724,
+        "note": "",
+        "measurements": {},
+        "title": "Keep addresses out of service errors"
+      },
+      {
+        "nodeid": "tests/reliability/test_user_verification.py::test_local_input_never_contacts_jsoc",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0006854019993625116,
+        "note": "",
+        "measurements": {},
+        "title": "Validate local input without contacting JSOC"
+      },
+      {
+        "nodeid": "tests/reliability/test_user_verification.py::test_html_and_machine_results_agree",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.001421490999746311,
+        "note": "",
+        "measurements": {},
+        "title": "Compare HTML, JSON and JUnit results"
+      },
+      {
+        "nodeid": "tests/reliability/test_user_verification.py::test_worker_failure_is_incomplete",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.015393104999930074,
+        "note": "",
+        "measurements": {},
+        "title": "Report interrupted workers as incomplete"
+      },
+      {
+        "nodeid": "tests/reliability/test_user_verification.py::test_all_skipped_cannot_pass",
+        "suite": "reliability",
+        "status": "passed",
+        "seconds": 0.0007653629995729716,
+        "note": "",
+        "measurements": {},
+        "title": "Prevent an entirely skipped run from passing"
+      }
+    ],
+    "suites": {
+      "acquisition": {
+        "passed": 1,
+        "failed": 0,
+        "blocked": 0,
+        "skipped": 5,
+        "incomplete": 0
+      },
+      "geometry": {
+        "passed": 49,
+        "failed": 0,
+        "blocked": 0,
+        "skipped": 1,
+        "incomplete": 0
+      },
+      "segmentation": {
+        "passed": 17,
+        "failed": 0,
+        "blocked": 0,
+        "skipped": 1,
+        "incomplete": 0
+      },
+      "measurements": {
+        "passed": 21,
+        "failed": 0,
+        "blocked": 0,
+        "skipped": 0,
+        "incomplete": 0
+      },
+      "magnetic_modelling": {
+        "passed": 14,
+        "failed": 0,
+        "blocked": 0,
+        "skipped": 1,
+        "incomplete": 0
+      },
+      "reliability": {
+        "passed": 45,
+        "failed": 0,
+        "blocked": 0,
+        "skipped": 0,
+        "incomplete": 0
+      }
+    }
+  }
+}

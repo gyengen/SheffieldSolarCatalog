@@ -61,6 +61,7 @@ def main(argv=None):
         "self-test", help="Verify this installation and write an HTML report"
     )
     check.add_argument("--offline", action=argparse.BooleanOptionalAction, default=None)
+    check.add_argument("--refresh",action="store_true",help="Request a fresh JSOC slot instead of using verified cached files")
     check.add_argument("--suite", default="all")
     check.add_argument("--out-dir")
     check.add_argument("--data-dir")

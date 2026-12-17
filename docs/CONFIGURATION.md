@@ -10,7 +10,7 @@ report = ssc.self_test()
 print(report.status, report.html_path)
 ~~~
 
-The default verification requests the July 2023 reference observation from JSOC. Use `ssc.self_test(offline=True)` for a check without network access. See the [verification guide](../TESTING.md) for local FITS and single-suite runs. Verification does not install a trained network or guarantee its availability. Check `ssc.check_environment()` before processing observations.
+Verification reuses a verified July 2023 slot under `working_dir/ssc_verification/reference` when available. Use `ssc.self_test(refresh=True)` to request a fresh JSOC export. Use `ssc.self_test(offline=True)` for a check without network access. See the [verification guide](../TESTING.md) for local FITS and single-suite runs. Verification does not install a trained network or guarantee its availability. Check `ssc.check_environment()` before processing observations.
 
 ## Inspect and change preferences
 
@@ -42,6 +42,6 @@ The email is stored as plain text in a private file. On a shared computer, prefe
 
 Explicit call arguments take priority over environment variables, saved settings and built-in defaults, in that order. Supported environment overrides are `JSOC_EMAIL`, `SSC_DEVICE` and `SSC_MODEL_CACHE_DIR`. `SSC_UNET_CHECKPOINT` selects a specific file ahead of the model cache. Passing `device="cpu"` to one run leaves the saved preference unchanged.
 
-Saved relative directories resolve under the configured working directory. Explicit relative paths follow the calling process's working directory. SSC never changes that directory. A saved offline policy prevents network transfers by normal processing, including replay. For verification, `offline=False` explicitly requests the online check unless local test data are supplied.
+Saved relative directories resolve under the configured working directory. Explicit relative paths follow the calling process's working directory. SSC never changes that directory. A saved offline policy prevents network transfers by normal processing, including replay. For verification, `offline=False` allows online access when no local input or verified cache is available.
 
 Scientific parameters remain part of the processing request. `ssc.load_config()` reconstructs a recorded scientific plan. Exact replay requires the original SSC version and source digest.

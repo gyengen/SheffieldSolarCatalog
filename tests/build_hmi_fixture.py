@@ -16,6 +16,7 @@ import numpy as np
 from ssc import Observation
 from ssc.alignment import _aligned_bitmap, verify_pair
 from ssc.preprocess import prepare_map
+from ssc.verification.acquisition import science_signature
 
 SLOT = "20230701_120000_TAI"
 
@@ -51,7 +52,9 @@ def build(root, destination):
         slot=SLOT,
         observed_utc=obs.time.isoformat(),
         source="SDO/HMI 45 s continuum, line-of-sight magnetogram and Mharp 720 s bitmaps",
-        files=[dict(file=path.name, sha256=digest(path)) for path in paths],
+        files=[
+            dict(file=path.name, sha256=digest(path), **science_signature(path)) for path in paths
+        ],
         shape=list(continuum.data.shape),
         continuum_wcs=dict(continuum.wcs.to_header()),
         magnetogram_wcs=dict(magnetic.wcs.to_header()),

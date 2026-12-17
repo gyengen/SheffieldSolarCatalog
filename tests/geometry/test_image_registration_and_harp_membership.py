@@ -168,9 +168,12 @@ def full_hmi():
 
 
 @pytest.mark.external_hmi
-def test_real_hmi(full_hmi):
+def test_real_hmi(full_hmi, request):
     _, obs, (c, m) = full_hmi
     assert c.data.shape == (4096, 4096)
+    request.node.user_properties.extend(
+        [("Registration error (px, limit 0.5)", float(verify_pair(c, m)))]
+    )
     assert verify_pair(c, m) <= 0.5
     from ssc.validation import compare_area
 
@@ -178,6 +181,9 @@ def test_real_hmi(full_hmi):
     # far from the central meridian. Compare sums on common valid pixels.
     for bottom_left in ((2032, 2032), (2032, 3032), (3032, 3032), (2032, 3760), (3760, 2032)):
         comparison = compare_area(c, bottom_left, (32, 32))
+        request.node.user_properties.append(
+            (f"Relative area residual at {bottom_left}", float(comparison["relative_difference"]))
+        )
         assert comparison["valid_pixels"] == 1024
         assert abs(comparison["relative_difference"]) < 1e-4
     assert obs.harps

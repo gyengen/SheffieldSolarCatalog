@@ -64,10 +64,16 @@ def test_boundary_divergence_and_curl():
         assert abs(err).max() < 3e-5
 
 
-def test_pil():
+def test_pil(request):
     y, x = np.indices((64, 80))
     b = (x - 39.5) * 100
     m, pil = structure(b, np.ones_like(b, bool), 1)
+    request.node.user_properties.extend(
+        [
+            ("PIL length (Mm)", float(m["pil_length_mm"])),
+            ("Flux imbalance", float(m["flux_imbalance"])),
+        ]
+    )
     assert m["pil_length_mm"] == pytest.approx(63)
     assert m["strong_pil_length_mm"] == pytest.approx(63)
     assert abs(m["tilt_deg"]) < 1e-8

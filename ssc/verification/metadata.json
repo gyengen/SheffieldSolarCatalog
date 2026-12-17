@@ -1,9 +1,23 @@
 {
+  "environment": {
+    "title": "Installation and computational environment",
+    "method": "Probe the effective device, CPU arithmetic, storage and local checkpoint. CUDA parity uses a small matrix and records free memory. The checkpoint is neither loaded nor downloaded.",
+    "criterion": "The selected resource passed the stated local check.",
+    "count": 6,
+    "cases": {
+      "test_cpu": "Check CPU arithmetic against an exact sum",
+      "test_directories": "Check write access for configured directories",
+      "test_torch": "Check PyTorch tensor operations",
+      "test_requested_device": "Execute a tensor operation on the configured device",
+      "test_cuda_parity": "Compare CPU and CUDA matrix products and measure free memory",
+      "test_checkpoint_digest": "Verify the local U-Net checkpoint against its pinned SHA-256"
+    }
+  },
   "acquisition": {
     "title": "Data acquisition and connectivity",
-    "method": "Check email setup, service access and registration before requesting the July 2023 reference slot. Local inputs bypass the network.",
+    "method": "Verify the local slot or obtain HMI FITS from JSOC. Compare the July reference pixels and selected metadata independently of the original file hashes.",
     "criterion": "The selected prerequisite or FITS check succeeded.",
-    "count": 6,
+    "count": 7,
     "cases": {}
   },
   "geometry": {
@@ -106,7 +120,7 @@
     "title": "Reproducibility and operational reliability",
     "method": "Exercise replay, invalid settings, interruption, recovery and model integrity using isolated temporary files.",
     "criterion": "The expected result was preserved or the unsafe operation was rejected.",
-    "count": 45,
+    "count": 47,
     "cases": {
       "test_bad_options": "Reject invalid processing options before processing",
       "test_plan": "Check the processing plan before acquisition",
@@ -143,7 +157,9 @@
       "test_local_input_never_contacts_jsoc": "Validate local input without contacting JSOC",
       "test_html_and_machine_results_agree": "Compare HTML, JSON and JUnit results",
       "test_worker_failure_is_incomplete": "Report interrupted workers as incomplete",
-      "test_all_skipped_cannot_pass": "Prevent an entirely skipped run from passing"
+      "test_all_skipped_cannot_pass": "Prevent an entirely skipped run from passing",
+      "test_cache_integrity": "Detect missing or modified cached files",
+      "test_science_fingerprint": "Distinguish a changed pixel or pointing from a changed comment"
     }
   }
 }

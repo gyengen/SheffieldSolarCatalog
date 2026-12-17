@@ -4,13 +4,14 @@ Run `ssc self-test` from an installed wheel or use `ssc self-test --offline` wit
 
 | Objective | Question | Cases |
 |---|---| ---: |
-| [Data acquisition and connectivity](acquisition/) | Can SSC obtain and read the reference observation from JSOC? | 6 |
+| [Installation and computational environment](environment/) | Can the configured device and directories be used, and are optional resources available? | 6 |
+| [Data acquisition and connectivity](acquisition/) | Can SSC obtain and read the reference observation from JSOC? | 7 |
 | [Geometrical and spatial consistency](geometry/) | Do the continuum, magnetogram and HARP masks refer to the same pixels, and do those pixels have the correct surface area? | 50 |
 | [Feature identification and segmentation](segmentation/) | Does SSC construct the intended masks and preserve unresolved spots? | 18 |
 | [Scientific measurements and catalogue generation](measurements/) | Can a user trace a measurement back to the correct feature and recover it after export? | 21 |
 | [Magnetic field modelling](magnetic_modelling/) | Does the optional potential-field solver reproduce known mathematical solutions? | 15 |
-| [Reproducibility and operational reliability](reliability/) | Can a run be verified, resumed and replayed without silently changing its inputs or results? | 45 |
-| **Total** | **Six verification objectives** | **155** |
+| [Reproducibility and operational reliability](reliability/) | Can a run be verified, resumed and replayed without silently changing its inputs or results? | 47 |
+| **Total** | **Seven objectives across 14 modules** | **164** |
 
 One registration check has three cases because a translation, a rotation and a change of pixel scale can each misalign the images. These cases isolate different causes of failure. The [case index](../test-results/cases.md) lists the results for each case.
 
@@ -31,6 +32,6 @@ Each module belongs to one primary objective. Some integration cases exercise mo
 
 Pytest counts each input combination separately. Testing a surface integral at four latitudes produces four cases for one numerical claim. Use `python -m pytest --collect-only -q` to see the cases and `python -m pytest -ra --junitxml=local-results.xml` to record outcomes. Report skips separately and identify the tested revision. Historical reports retain their original file names.
 
-Shared [reference data](data/) and the [fixture builder](build_hmi_fixture.py) serve several checks. Keep new tests in the suite whose question they address. Describe the reference and the failure condition in the test. Mark optional data and hardware requirements explicitly.
+Shared [reference data](data/) and the [fixture builder](build_hmi_fixture.py) serve several checks. Extend an existing module when the objective is shared. Add a module only for a distinct objective. Use named parameters when the same check needs multiple inputs. Describe the reference and the failure condition in the test. Mark optional data and hardware requirements explicitly.
 
 The [verification report](../VERIFICATION.md) records installed-wheel results by objective. Independent observations are needed to measure scientific accuracy.

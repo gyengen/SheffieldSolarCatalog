@@ -1,22 +1,27 @@
-# Acquisition and reproduction notes for dev12
+# Acquisition and reproduction notes for dev13
 
-## Live JSOC acquisition
+## Comparing two exports
 
-On 17 December 2026 a live acquisition run passed email configuration, connectivity, registration, observation discovery and the HMI export. The 19 downloaded files formed a readable full-resolution observation. **None of the 19 SHA-256 values matched the archived set.** File identity therefore failed. This difference alone cannot establish whether pixel values, metadata or both changed.
+We obtained the [original files](https://github.com/cjing00923/Automated-Sunspot-Segmentation/tree/5e3658a389f2ac27c751eef303481dedc1645c8a/ssc_data/data) and confirmed all 19 SHA-256 digests against the pre-existing [inventory](../tests/data/hmi-20230701.json). We then compared a fresh JSOC export for 1 July 2023 12:00 TAI using the SSC downloader. Both full-suite runs used local input mode to keep retrieval separate from processing.
 
-SSC retains the [original reference hashes](../tests/data/hmi-20230701.json). A structurally usable export with different hashes can still exercise registration, magnetic modelling and intensity screening. The report marks the exact replay as blocked. Reproduction requires the original files. The runner never replaces the archived reference.
+| Check | Original files | Fresh JSOC export |
+|---|---:|---:|
+| Original file SHA-256 matches | 19/19 | 0/19 |
+| Exact arrays with matching NaN positions | 19/19 | 19/19 |
+| Selected observing and geometry header matches | 19/19 | 19/19 |
+| Full suite passed / skipped | 155 / 9 | 154 / 10 |
 
-## Missing email
-
-The default command without a registered address configured produced one failure, five blocked acquisition steps, four blocked HMI tests, two CUDA skips and 143 passes. The report included the JSOC registration link and setup instructions.
+The maximum absolute pixel difference was zero for the continuum, LOS magnetogram and all 17 unscaled HARP maps. The image headers differed in checksums, comments and policy or licence text. Some HARP summary values also differed. Absolute changes reached 0.000008 for AREA_ACR and MSTDEV and 0.000001 for LATFWTNE and LATFWTPO in their recorded units. The [reference comparison](../tests/acquisition/) excludes those derived statistics. Applications using them should check them separately. Only the original files passed exact replay.
 
 ## Reproducing Table 2
 
-Install the wheel with CPU PyTorch and PyArrow. Run these commands outside the source checkout. Leave `SSC_TEST_DATA` unset for the first run. For the second, set HMI_ROOT to the directory containing the full-resolution 1 January 2012 01:00 TAI continuum image, magnetogram and 16 HARP bitmaps.
+Install the wheel with CPU PyTorch and PyArrow. Run outside the checkout with SSC_TEST_DATA unset. Point HMI_ROOT at the original 19 files, preserving their names and subdirectories.
 
 ```bash
 ssc self-test --offline --out-dir offline
 ssc self-test --data-dir "$HMI_ROOT" --out-dir local-hmi
 ```
 
-Compare [recorded inputs and outcomes](verification.json) and the [case index](cases.md). The [archived dev11 inventory](archive/dev11/verification.json) associates the same local HMI digests with their original file names. Raw FITS are external to the wheel. The [testing guide](../TESTING.md) describes the six suites, optional dependencies and selection of single cases.
+For a new export, configure [JSOC access](../docs/CONFIGURATION.md) and run `ssc self-test --refresh`. The online stages depend on the service. In a separate missing-email acquisition run, one check failed with registration guidance and six were blocked. A cached run on the fresh files passed both local acquisition checks and skipped five online stages. An explicit unavailable CUDA device failed the device probe.
+
+[Recorded runs](verification.json) · [Case index](cases.md) · [Testing guide](../TESTING.md)

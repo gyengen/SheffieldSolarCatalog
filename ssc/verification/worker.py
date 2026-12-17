@@ -22,6 +22,13 @@ class Capture:
     def pytest_configure(self, config):
         config.ssc_acquisition = self.session
 
+    def pytest_runtest_logstart(self, nodeid, location):
+        Path("active.txt").write_text(nodeid, encoding="utf-8")
+
+    def pytest_runtest_logfinish(self, nodeid, location):
+        with Path("completed.jsonl").open("a", encoding="utf-8") as f:
+            print(json.dumps(self.rows[nodeid]), file=f)
+
     def pytest_runtest_setup(self, item):
         if (
             os.getenv("SSC_HMI_BLOCKED") == "archive"
@@ -59,16 +66,21 @@ class Capture:
             error = getattr(crash, "message", "").split(":")[0]
             if not error.isidentifier() or len(error) > 45:
                 error = "Check failed"
-            row.update(
-                status="failed",
-                note=f"{error} during {report.when} at {path}:{getattr(crash, 'lineno', line + 1)}. Rerun this case with pytest -v.",
-            )
+            note = f"{error} during {report.when} at {path}:{getattr(crash, 'lineno', line + 1)}. Rerun this case with pytest -v."
+            if row["suite"] == "environment":
+                note = {
+                    "test_requested_device": "Requested device unavailable. Check PyTorch and use ssc.configure(device='auto') or select a valid GPU.",
+                    "test_directories": "Check write access to the configured working, data and output directories.",
+                    "test_checkpoint_digest": "Check SSC_UNET_CHECKPOINT and compare its SHA-256 with the approved model.",
+                    "test_cuda_parity": "Check GPU memory, driver compatibility and CPU–GPU parity.",
+                }.get(report.nodeid.split("::")[-1], note)
+            row.update(status="failed", note=note)
         elif report.skipped:
             note = str(report.longrepr[-1]).removeprefix("Skipped: ")
             if note == "Exact archive unavailable":
                 row.update(
-                    status="blocked",
-                    note="The downloaded slot did not match the archived FITS digests. Supply the original July 2023 inputs.",
+                    status="skipped",
+                    note="Exact replay requires the original file hashes. See the separate scientific comparison.",
                 )
                 return
             if report.nodeid.startswith("tests/geometry/") and "optional full-resolution" in note:
@@ -130,6 +142,7 @@ def main():
         inputs=capture.session.hashes,
         observed=capture.session.observed,
         archive_matches=capture.session.matches,
+        comparison=capture.session.comparison,
     )
     Path("outcome.json").write_text(json.dumps(result, allow_nan=False), encoding="utf-8")
 

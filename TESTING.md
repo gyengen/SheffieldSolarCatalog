@@ -9,9 +9,9 @@ ssc self-test --data-dir /path/to/one_slot
 ssc self-test --suite geometry --offline --verbose
 ```
 
-These are alternative commands. The first runs all [155 cases across six suites](tests/README.md). Acquisition runs first and can request 19 FITS files from JSOC. It needs a [registered email](docs/CONFIGURATION.md), temporary disk space and network access. A fresh export can take several minutes. Files are staged in a temporary directory, reused by the geometry checks and removed after verification. Acquisition has a fifteen-minute time limit. Other suites each have a thirty-minute limit.
+These are alternative commands. The first runs all [164 cases across seven suites](tests/README.md). Acquisition follows the environment checks and can request 19 FITS files from JSOC. It needs a [registered email](docs/CONFIGURATION.md), temporary disk space and network access. A fresh export can take several minutes. SSC saves successful reference exports under `working_dir/ssc_verification/reference`. Later runs verify the digests and skip live checks when the cache is valid. Use `ssc self-test --refresh` or `ssc.self_test(refresh=True)` to repeat the live checks. Older generations stay on disk. Remove the reference directory between runs to clear the cache. Acquisition has a fifteen-minute time limit. Other suites each have a thirty-minute limit.
 
-Offline mode skips the six acquisition checks and runs all available independent checks. Local mode uses one continuum image, magnetogram and associated HARP bitmaps under the supplied directory, skips the five online stages and checks input integrity. `SSC_TEST_DATA` also selects local mode. A supplied directory takes precedence over online export. A single scientific suite never requests a download. Use `--suite acquisition` to diagnose JSOC alone.
+Offline mode skips the seven acquisition checks and cache and runs all available independent checks. Local mode uses one continuum image, magnetogram and associated HARP bitmaps under the supplied directory, skips the five online stages and checks input integrity plus pixel and header agreement for the July reference. `SSC_TEST_DATA` also selects local mode. A supplied directory takes precedence over online export. A single scientific suite never requests a download. Use `--suite acquisition` to diagnose JSOC alone.
 
 ```python
 import ssc
@@ -22,7 +22,7 @@ print(report.summary("geometry"))
 print(report.html_path)
 ```
 
-Reports go into `ssc_verification` under the working directory unless `out_dir` is supplied. Existing directories receive a fresh run subdirectory. Open `report.html` locally to expand cases and inspect measurements. `report.json` holds structured results, `results.xml` is JUnit, `environment.json` records software, hardware and digests, and `verification.log` records case outcomes and times. Review environment details before publishing.
+Reports go into `ssc_verification` under the working directory unless `out_dir` is supplied. Existing directories receive a fresh run subdirectory. Open `report.html` locally to filter by outcome, expand modules and inspect measurements. The area chart expresses each absolute residual as a percentage of its allowed limit. Interrupted workers retain completed results and count remaining cases as incomplete. `report.json` holds structured results, `results.xml` is JUnit, `environment.json` records software, hardware and digests, and `verification.log` records case outcomes and times. Review environment details before publishing.
 
 | Outcome | Interpretation |
 |---|---|
@@ -31,7 +31,7 @@ Reports go into `ssc_verification` under the working directory unless `out_dir` 
 | Failed | A check failed. Dependent cases are blocked and independent checks continue |
 | Incomplete | Collection or execution failed, the user interrupted execution or no checks ran |
 
-The CLI returns 0 for either passing outcome, 1 for failed checks and 2 for incomplete execution. Python returns a report with `exit_code`. A missing email causes one failure. Register the address, configure it and retry. A connectivity failure calls for checking JSOC availability. A checksum mismatch requires investigation of the export version. Missing CUDA, PyArrow or PyTorch causes skips where applicable.
+The CLI returns 0 for either passing outcome, 1 for failed checks and 2 for incomplete execution. Python returns a report with `exit_code`. A missing email causes one failure. Register the address, configure it and retry. A connectivity failure calls for checking JSOC availability. See [FITS comparison](tests/acquisition/) for the distinction between scientific inputs and exact file identity. Missing CUDA, PyArrow or PyTorch causes skips where applicable.
 
 The installed wheel includes a copy of the canonical test modules and reference inputs. Verification runs these in fresh Python processes with isolated preferences and automatic pytest plugin loading disabled. Model tests use controlled inputs. Passing the suite does not measure observational completeness or test production U-Net weights. [Recorded runs](VERIFICATION.md) describe their own environments.
 
@@ -68,10 +68,11 @@ The two [notebooks](examples/) are ordinary Python notebooks. Open them with a J
 
 ## Find a specific check
 
-The [six verification objectives](tests/README.md) group tests by the question they answer. Run a whole suite with, for example, `python -m pytest tests/geometry -ra`.
+The [seven verification objectives](tests/README.md) group tests by the question they answer. Run a whole suite with, for example, `python -m pytest tests/geometry -ra`.
 
 | Objective | Module | What it tests |
 |---|---|---|
+| Installation and computational environment | [Environment](tests/environment/test_environment.py) | CPU, directories, PyTorch, selected device, CUDA parity and model digest |
 | Data acquisition and connectivity | [Acquisition](tests/acquisition/test_data_acquisition.py) | Email, connectivity, registration, discovery, FITS export and integrity |
 | Reproducibility and operational reliability | [Preferences and reporting](tests/reliability/test_user_verification.py) | Private settings, precedence, failure isolation and report consistency |
 | Geometrical and spatial consistency | [test_surface_area.py](tests/geometry/test_surface_area.py) | Exact surface integrals, latitude, rotated and mirrored grids, shear, longitude wrap, invalid coordinates, narrow crops, strip edges, units, method identifiers and reading older results |
@@ -117,7 +118,7 @@ On PowerShell use `$env:SSC_TEST_DATA = "C:\path\to\ssc_data\data"` before pytes
 
 To rebuild the numerical geometry inputs for review, choose a new empty destination and run `python tests/build_hmi_fixture.py "$SSC_TEST_DATA" rebuilt-geometry`. This writes separate candidate files. Running tests never replaces the stored reference values.
 
-With a compatible PyTorch installation, run `python -m pytest -m torch -v`. A CUDA device enables the two `-m cuda` cases. The forward-pass test uses a reproducibly initialised model and the blending checks use a deterministic tile function. No test loads a trained solar checkpoint or requests a real JSOC export.
+With a compatible PyTorch installation, run `python -m pytest -m torch -v`. A CUDA device enables the two `-m cuda` cases. The forward-pass test uses a reproducibly initialised model and the blending checks use a deterministic tile function. The environment suite additionally probes CUDA parity when available. Direct pytest never exports observations or loads trained weights.
 
 ## Performance and continuous integration
 
@@ -125,3 +126,5 @@ The [benchmark directory](benchmarks/) also contains historical timing and memor
 
 The [CI workflow](.github/workflows/test.yml) builds the package, tests the installed wheel outside the source checkout, runs the offline self-test and examples, and retains the JUnit and self-test reports per Python version.
 
+
+Windows and macOS smoke jobs run the installed environment and geometry suites with Python 3.12. The complete CI matrix runs on Linux.

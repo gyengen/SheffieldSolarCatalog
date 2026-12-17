@@ -86,6 +86,9 @@ def test_published_area_comparison(image, expected, request):
     request.node.user_properties.append(
         ("Relative area difference (absolute limit 0.0001)", float(actual["relative_difference"]))
     )
+    request.node.user_properties.extend(
+        [("Latitude (deg)", float(actual["latitude"])), ("CMD (deg)", float(actual["longitude"]))]
+    )
     assert actual["valid_pixels"] == 1024
     for field in ("latitude", "longitude"):
         assert actual[field] == pytest.approx(expected[field], abs=1e-5)
@@ -104,7 +107,7 @@ def test_published_area_comparison(image, expected, request):
 @pytest.mark.parametrize(
     "expected", REFERENCE["numbered_harp_areas"], ids=lambda item: f"HARP-{item['harpnum']}"
 )
-def test_each_numbered_footprint(image, masks, expected):
+def test_each_numbered_footprint(image, masks, expected, request):
     key = str(expected["harpnum"])
     bounds = GEOMETRY["harps"][key]
     valid = (masks[key] & 2) != 0
@@ -123,6 +126,14 @@ def test_each_numbered_footprint(image, masks, expected):
     check = spot_area(reference, valid)["area_msh"]
     residual = total / check - 1
     pixel_error = float(np.max(np.abs(primary[valid] / reference[valid] - 1)))
+    request.node.user_properties.extend(
+        [
+            ("Jacobian area (MSH)", float(total)),
+            ("Spherical area (MSH)", float(check)),
+            ("Relative residual (absolute limit 0.0002)", float(residual)),
+            ("Max pixel error (limit 0.0003)", float(pixel_error)),
+        ]
+    )
     assert residual == pytest.approx(expected["relative_difference"], abs=1e-6)
     assert pixel_error == pytest.approx(expected["max_pixel_relative_error"], abs=2e-6)
     assert abs(residual) < 2e-4

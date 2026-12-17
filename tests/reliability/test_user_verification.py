@@ -79,10 +79,10 @@ def test_offline_blocks_models_and_exports(tmp_path):
 
 def test_missing_email_blocks_only_dependent_checks(tmp_path):
     checks = Acquisition("online", tmp_path)
-    assert checks.check("integrity")[0] == "blocked"
+    assert checks.check("science")[0] == "blocked"
     assert checks.results["email"][0] == "failed"
     assert "ssc.configure" in checks.results["email"][1]
-    assert sum(x[0] == "blocked" for x in checks.results.values()) == 5
+    assert sum(x[0] == "blocked" for x in checks.results.values()) == len(CHECKS) - 1
 
 
 def test_service_exception_is_redacted(tmp_path, monkeypatch):
@@ -101,7 +101,8 @@ def test_service_exception_is_redacted(tmp_path, monkeypatch):
 def test_local_input_never_contacts_jsoc(tmp_path):
     check = Acquisition("local", tmp_path)
     assert check.check("integrity")[0] == "failed"
-    assert all(check.results[k][0] == "skipped" for k in list(CHECKS)[:-1])
+    assert check.check("science")[0] == "blocked"
+    assert all(check.results[k][0] == "skipped" for k in list(CHECKS)[:5])
 
 
 def test_html_and_machine_results_agree(tmp_path):
@@ -134,6 +135,8 @@ def test_worker_failure_is_incomplete(tmp_path, monkeypatch):
     ssc.configure(email="private@example.org")
     report = ssc.self_test(suite="geometry", offline=True, out_dir=tmp_path / "check")
     assert report.status == "incomplete" and report.exit_code == 2
+    assert report.incomplete == 50
+    assert len(ET.parse(report.directory / "results.xml").findall(".//testcase")) == 50
     assert all(
         "private@example.org" not in p.read_text(encoding="utf-8")
         for p in report.directory.iterdir()
@@ -145,3 +148,43 @@ def test_all_skipped_cannot_pass(tmp_path):
     report.results = [dict(suite="acquisition", status="skipped")]
     assert report.status == "incomplete"
     assert report.summary()["skipped"] == 1
+
+
+def test_cache_integrity(tmp_path):
+    from ssc.verification.acquisition import cached_slot, publish_cache
+
+    raw, cache = tmp_path / "raw", tmp_path / "cache"
+    raw.mkdir()
+    for i in range(19):
+        (raw / f"{i}.fits").write_bytes(bytes([i]))
+    publish_cache(raw, cache)
+    first = cached_slot(cache)
+    assert first is not None
+    (raw / "0.fits").unlink()
+    with pytest.raises(ValueError):
+        publish_cache(raw, cache)
+    assert cached_slot(cache) == first
+    (first / "1.fits").write_bytes(b"changed")
+    assert cached_slot(cache) is None
+
+
+def test_science_fingerprint(tmp_path):
+    import numpy as np
+    from astropy.io import fits
+
+    from ssc.verification.acquisition import science_signature
+
+    path = tmp_path / "probe.fits"
+    hdu = fits.PrimaryHDU(np.array([[0.0, np.nan], [3.0, 4.0]]))
+
+    def signature():
+        hdu.writeto(path, overwrite=True)
+        return science_signature(path)
+
+    original = signature()
+    hdu.header["COMMENT"] = "Export policy"
+    assert signature() == original
+    hdu.header["CRPIX1"] = 2.0
+    assert signature()["metadata"] != original["metadata"]
+    hdu.data[0, 0] = 1.0
+    assert signature()["pixels"] != original["pixels"]

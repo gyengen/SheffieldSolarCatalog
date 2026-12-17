@@ -55,8 +55,15 @@ def test_custom_snapshot_and_reexport(demo, tmp_path):
     assert "quality_flags" in demo.measure()
 
 
-def test_area_and_contrast(demo):
+def test_area_and_contrast(demo, request):
     whole = demo.spots("all").iloc[0]
+    request.node.user_properties.extend(
+        [
+            ("Umbral fraction", float(whole.umbra_fraction)),
+            ("Whole area (MSH)", float(whole.area_msh)),
+            ("Contrast", float(whole.intensity_contrast)),
+        ]
+    )
     assert whole.umbra_count == 1 and whole.has_umbra
     assert whole.umbra_fraction == pytest.approx(demo.umbrae().area_msh.iloc[0] / whole.area_msh)
     assert np.pi * (whole.diameter_km / 2) ** 2 == pytest.approx(whole.area_km2)

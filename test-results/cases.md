@@ -1,8 +1,19 @@
-# SSC 0.2.0.dev12 case index
+# SSC 0.2.0.dev13 case index
 
 [Verification report](../VERIFICATION.md) · [Machine-readable outcomes](verification.json) · [Earlier releases](archive/)
 
 The two runs used the installed wheel on CPU. Select a module to inspect its assertions. The [testing guide](../TESTING.md) explains how to rerun cases.
+
+## [tests/environment/test_environment.py](../tests/environment/test_environment.py)
+
+| Objective | Case | Offline | Local HMI |
+|---|---|---|---|
+| Check CPU arithmetic against an exact sum | `test_cpu` | passed | passed |
+| Check write access for configured directories | `test_directories` | passed | passed |
+| Check PyTorch tensor operations | `test_torch` | passed | passed |
+| Execute a tensor operation on the configured device | `test_requested_device` | passed | passed |
+| Compare CPU and CUDA matrix products and measure free memory | `test_cuda_parity` | skipped | skipped |
+| Verify the local U-Net checkpoint against its pinned SHA-256 | `test_checkpoint_digest` | skipped | skipped |
 
 ## [tests/acquisition/test_data_acquisition.py](../tests/acquisition/test_data_acquisition.py)
 
@@ -14,6 +25,7 @@ The two runs used the installed wheel on CPU. Select a module to inspect its ass
 | Locate all three HMI series at 12:00 TAI on 1 July 2023 | `test_acquisition[discovery]` | skipped | skipped |
 | Export continuum, magnetogram and HARP FITS | `test_acquisition[download]` | skipped | skipped |
 | Read one paired 4096 × 4096 observation and its HARP maps | `test_acquisition[integrity]` | skipped | passed |
+| Compare decoded pixels and observing metadata with the original July slot | `test_acquisition[science]` | skipped | passed |
 
 ## [tests/geometry/test_hmi_reference_geometry.py](../tests/geometry/test_hmi_reference_geometry.py)
 
@@ -53,7 +65,7 @@ The two runs used the installed wheel on CPU. Select a module to inspect its ass
 | Exclude a neighbouring spot outside the HARP | `test_external_field_does_not_duplicate_a_neighbouring_spot` | passed | passed |
 | Use rotated HARP membership in the YOLO coverage check | `test_yolo_coverage_uses_membership_after_rotation` | passed | passed |
 | Check full-disc registration within 0.5 pixel and five area comparisons | `test_real_hmi` | skipped | passed |
-| Rebuild the archived masks and verify the magnetic reference | `test_raw_slot_matches_offline_fixture_and_magnetic_reference` | skipped | skipped |
+| Rebuild the archived masks and verify the magnetic reference | `test_raw_slot_matches_offline_fixture_and_magnetic_reference` | skipped | passed |
 | Run the potential-field calculation on a central HARP | `test_real_hmi_potential` | skipped | passed |
 | Screen real HMI intensities inside proxy spot masks | `test_peak_screen_on_real_intensities_with_proxy_outer_masks` | skipped | passed |
 
@@ -223,3 +235,5 @@ The two runs used the installed wheel on CPU. Select a module to inspect its ass
 | Compare HTML, JSON and JUnit results | `test_html_and_machine_results_agree` | passed | passed |
 | Report interrupted workers as incomplete | `test_worker_failure_is_incomplete` | passed | passed |
 | Prevent an entirely skipped run from passing | `test_all_skipped_cannot_pass` | passed | passed |
+| Detect missing or modified cached files | `test_cache_integrity` | passed | passed |
+| Distinguish a changed pixel or pointing from a changed comment | `test_science_fingerprint` | passed | passed |
