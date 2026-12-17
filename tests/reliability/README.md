@@ -1,0 +1,25 @@
+# Reproducibility and operational reliability
+
+Can a run be verified, resumed and replayed without silently changing its inputs or results?
+
+## Method
+
+Interrupt processing, simulate partial transfers, corrupt stored labels and substitute an incorrect model digest. Check that SSC detects failures, preserves committed results and repairs recoverable products. Verify coverage, provenance and replay using controlled inputs.
+
+## Reference and acceptance criteria
+
+Use controlled inputs, expected digests and recorded run manifests. A mismatch must be reported, and a resumed run must preserve verified work. Coverage, provenance and replay checks compare output keys and settings to their expected values.
+
+## Limits
+
+Simulated transfers and interruptions cover specific failure paths. They cannot guarantee live JSOC availability, uninterrupted execution or recovery from every storage failure.
+
+## Run this category
+
+Run from the repository root with `python -m pytest tests/reliability -v -ra`.
+
+- [Model integrity and coverage](test_model_integrity_and_coverage.py)
+- [Provenance and replay](test_provenance_and_replay.py)
+- [Streaming and recovery](test_streaming_and_recovery.py)
+
+[All objectives](../README.md) · [Test requirements](../../TESTING.md)

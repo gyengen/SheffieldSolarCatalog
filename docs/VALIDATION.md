@@ -4,7 +4,7 @@
 
 ## Segmentation and position
 
-The [new tests](../tests/test_kmeans.py) compare the one-dimensional K-means solver with exhaustive error calculations, check the exact peak cutoffs and verify multi-core association, bright and dark backgrounds, missing pixels, and unsplit records after reopening. The analytic circle has 697 whole-spot pixels, 109 core pixels and 588 surrounding pixels. Both the current split and legacy comparator recover that synthetic core exactly. This exercise cannot discriminate their solar performance.
+The [new tests](../tests/segmentation/test_umbra_separation.py) compare the one-dimensional K-means solver with exhaustive error calculations, check the exact peak cutoffs and verify multi-core association, bright and dark backgrounds, missing pixels, and unsplit records after reopening. The analytic circle has 697 whole-spot pixels, 109 core pixels and 588 surrounding pixels. Both the current split and legacy comparator recover that synthetic core exactly. This exercise cannot discriminate their solar performance.
 
 At the synthetic reference pixel, the measured Stonyhurst latitude is 3°. Moving one pixel in x changes the helioprojective x coordinate by 0.5 arcsec and crosses the chosen Carrington zero. The test checks the wrapped longitude and the unchanged y coordinate. The real-data stress test feeds real HMI intensities through the split using a test-only continuum mask below 90% of the finite disk median. It checks containment and intensity ordering. It provides no labelled accuracy estimate.
 
@@ -34,7 +34,7 @@ For an independent check, the second routine maps the four pixel corners into th
 
 ### Repeating the checks
 
-The [testing guide](../TESTING.md) gives the commands and numerical tolerances. The [offline HMI tests](../tests/test_hmi_geometry.py) use the saved pointing data and masks. The [full-resolution tests](../tests/test_alignment.py) verify those masks and the magnetic measurements with the original FITS files. Each case has a [recorded outcome](../test-results/README.md).
+The [testing guide](../TESTING.md) gives the commands and numerical tolerances. The [offline HMI tests](../tests/geometry/test_hmi_reference_geometry.py) use the saved pointing data and masks. The [full-resolution tests](../tests/geometry/test_image_registration_and_harp_membership.py) verify those masks and the magnetic measurements with the original FITS files. Each case has a [recorded outcome](../test-results/README.md).
 
 ### Analytic tests
 

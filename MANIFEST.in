@@ -1,7 +1,7 @@
 include TESTING.md VERIFICATION.md README.md CITATION.cff CITATION.bib CHANGELOG.md CONTRIBUTING.md THIRD_PARTY_NOTICES.md LICENSE uv.lock
 recursive-include docs *.md *.svg
-recursive-include tests *.py *.json *.npz
-recursive-include test-results *.xml *.md
+recursive-include tests *.py *.json *.npz *.md
+recursive-include test-results *.xml *.md *.json
 recursive-include examples *.ipynb *.md *.bib *.py *.csv *.png *.fits *.json *.sqlite *.html
 recursive-include environments *.txt
 recursive-include benchmarks *.py *.json
