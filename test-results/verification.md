@@ -2,7 +2,7 @@
 
 We grouped the Sheffield Solar Catalog (SSC) verification suite by the scientific or computational question each test addresses (Table 2). The suite comprised 139 independently selectable cases across 11 modules. Each parameter combination counted as one case. Several cases therefore tested the same numerical property under different conditions.
 
-We ran the tests against an installed SSC wheel on Linux with Python 3.12.16 and CPU-only PyTorch 2.6.0. With the bundled reference data, 133 cases passed and six were skipped. Adding a full-resolution SDO/HMI continuum image, line-of-sight magnetogram and HARP bitmaps from 1 January 2012 at 01:00 TAI enabled three further cases. All 136 executed cases passed. Two checks required CUDA hardware, and one required the original 1 July 2023 files to reproduce the archived reference data.
+We ran the tests against an installed SSC 0.2.0.dev11 wheel on Linux with Python 3.12.16 and CPU-only PyTorch 2.6.0. With the bundled reference data, 133 cases passed and six were skipped. Adding a full-resolution SDO/HMI continuum image, line-of-sight magnetogram and HARP bitmaps from 1 January 2012 at 01:00 TAI enabled three further cases. All 136 executed cases passed. Two checks required CUDA hardware, and one required the original 1 July 2023 files to reproduce the archived reference data.
 
 **Table 2. Verification of SSC by objective.** Each column pair describes a separate run of the same suite. Both runs had zero failures and zero errors in every category.
 
@@ -19,7 +19,7 @@ The full-disc registration tests required alignment within 0.5 pixel. At five di
 
 ## Reproduction and audit record
 
-Run date 17 December 2026. SSC 0.2.0.dev10, base revision `1a2f79d87a0212962ed04d6a34849fa549baaf7b`. The original and reorganised suites produced identical bundled-data outcomes for every case after mapping module names. Nine modules were unchanged byte for byte. Two required only adjustments to the paths used to locate fixtures. Shared data, production code and workflow files were unchanged.
+Run date 17 December 2026. SSC 0.2.0.dev11 was compared with the original 0.2.0.dev10 wheel at base revision `1a2f79d87a0212962ed04d6a34849fa549baaf7b`. The original and reorganised suites produced identical bundled-data outcomes for every case after mapping module names. Nine modules were unchanged byte for byte. Two required only adjustments to the paths used to locate fixtures. Shared data, production code and workflow files were unchanged.
 
 Follow the [installed-wheel instructions](../tests/README.md) and [dependency guide](../TESTING.md). From the external test directory, run the following commands. For the second run, set HMI_ROOT to the directory containing the obs and harp subdirectories matching the input hashes in the JSON record. The raw images are external to the distribution.
 

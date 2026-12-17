@@ -1,4 +1,4 @@
-# Verification suites for SSC 0.2.0.dev10
+# Verification suites for SSC 0.2.0.dev11
 
 See the [current five-suite verification results](test-results/verification.md) for the 139-case installed-wheel assessment. The earlier records below retain their original scope and module names.
 

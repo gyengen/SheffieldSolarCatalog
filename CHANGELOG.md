@@ -1,5 +1,11 @@
 # Changes
 
+## 0.2.0.dev11 · 17 December 2026
+
+- Organise 139 cases into [five verification suites](tests/README.md) with independent execution instructions, reference inputs and acceptance criteria.
+- Include [installed-wheel results](test-results/verification.md), per-case outcomes and input hashes in the source distribution.
+- Scientific algorithms, model weights, measurement definitions and test tolerances are unchanged. Use dev10 for exact replay of dev10 runs.
+
 ## 0.2.0.dev10 · 15 December 2026
 
 - Restrict catalogue masks and the optional YOLO coverage check to HMI bitmap codes 33 and 34. Code 2 denotes strong field outside the patch. The previous filter could duplicate detections, area and unsigned flux across neighbouring regions.

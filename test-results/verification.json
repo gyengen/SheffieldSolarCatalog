@@ -4,7 +4,7 @@
   "python": "3.12.16",
   "platform": "Linux",
   "packages": {
-    "sheffield-solar-catalog": "0.2.0.dev10",
+    "sheffield-solar-catalog": "0.2.0.dev11",
     "pytest": "9.2.0",
     "numpy": "2.3.5",
     "scipy": "1.17.0",
@@ -15,7 +15,7 @@
     "pyarrow": "26.0.1",
     "anyio": "4.14.2"
   },
-  "method": "Installed wheel outside checkout. Baseline uses original tests. Offline and HMI use reorganised tests. Only HMI sets SSC_TEST_DATA.",
+  "method": "Installed wheel outside checkout. Baseline uses dev10 and original tests. Offline and HMI use dev11 and reorganised tests. Only HMI sets SSC_TEST_DATA.",
   "audit": {
     "modules_moved": 11,
     "fixture_path_edits": 2,
@@ -2005,5 +2005,6 @@
         "status": "passed"
       }
     }
-  ]
+  ],
+  "baseline_package": "0.2.0.dev10"
 }
