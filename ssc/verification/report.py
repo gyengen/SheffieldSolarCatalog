@@ -110,14 +110,32 @@ class Report:
             record = next((r for r in self.results if r["nodeid"].endswith("::" + case)), None)
             return record["status"] if record else "untested"
 
+        checkpoint = next(
+            (r for r in self.results if r["nodeid"].endswith("::test_checkpoint_digest")), {}
+        )
+        measured = checkpoint.get("measurements", {})
+        verified = "Verified checkpoint SHA-256" in measured
+        inference = measured.get(
+            "Checkpoint inference",
+            "failed" if verified and checkpoint.get("status") == "failed" else "untested",
+        )
+        comparison = self.environment.get("reference_comparison", {})
+        reference = status("test_acquisition[science]")
+        if reference == "untested" and comparison:
+            reference = (
+                "passed"
+                if len(comparison) == 19 and all(all(v.values()) for v in comparison.values())
+                else "failed"
+            )
         caps = {
             "CPU arithmetic": status("test_cpu"),
             "Configured device": status("test_requested_device"),
             "CUDA parity": status("test_cuda_parity"),
-            "Local U-Net digest": status("test_checkpoint_digest"),
+            "Local U-Net digest": "passed" if verified else status("test_checkpoint_digest"),
+            "Checkpoint inference": inference,
             "JSOC export": status("test_acquisition[download]"),
             "HMI input": status("test_acquisition[integrity]"),
-            "Reference pixels and headers": status("test_acquisition[science]"),
+            "Reference pixels and headers": reference,
             "Exact file identity": "untested"
             if self.environment.get("archive_matches") is None
             else ("identical" if self.environment["archive_matches"] == 19 else "different"),
@@ -160,6 +178,10 @@ class Report:
                 row["title"] = description + (
                     " · " + params[:-1].replace("_", " ") if params else ""
                 )
+            key = params[:-1] if name == "acquisition" else title
+            row["criterion"] = self.suites[name]["criteria"].get(
+                key, self.suites[name]["criterion"]
+            )
             self.results.append(row)
 
     def write(self):
@@ -203,6 +225,10 @@ class Report:
                     name=case,
                     time=str(row["seconds"]),
                 )
+                if row["measurements"]:
+                    properties = ET.SubElement(entry, "properties")
+                    for label, value in row["measurements"].items():
+                        ET.SubElement(properties, "property", name=label, value=str(value))
                 if status != "passed":
                     ET.SubElement(
                         entry,
@@ -237,7 +263,12 @@ class Report:
                     status = row["status"]
                     opened = " open" if status in ("blocked", "failed", "incomplete") else ""
                     details += f'<details class="case" data-state="{status}"{opened}><summary><b class="{status}">{status.upper()}</b> {escape(row["title"])} <small>{row["seconds"]:.3f} s</small></summary>'
-                    details += f"<p>{escape(row['note'] or info['criterion'])}</p>"
+                    if row["note"]:
+                        details += f"<p>{escape(row['note'])}</p>"
+                    if row.get("criterion"):
+                        details += (
+                            f"<p><strong>Acceptance</strong> · {escape(row['criterion'])}</p>"
+                        )
                     for k, v in row["measurements"].items():
                         details += f"<div>{escape(k)} <strong>{escape(str(v))}</strong></div>"
                     details += f"<code>{escape(row['nodeid'])}</code></details>"

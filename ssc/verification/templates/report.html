@@ -22,7 +22,7 @@ summary::after{content:"";display:block;clear:both}small{padding-left:6px}
 <header>Sheffield Solar Catalog &nbsp; / &nbsp; $version<h1>Installation verification</h1>
 <strong>$status</strong> &nbsp; $summary<p>$errors</p>$stamp &nbsp; · &nbsp; $duration seconds</header>
 <section><h2>Capabilities · $mode</h2><div class="caps">$capabilities</div>
-<p>Skipped or untested capabilities remain unverified. A model digest checks the file only. A successful CUDA probe does not guarantee sufficient memory for full-disc processing.</p></section>
+<p>Skipped or untested capabilities remain unverified. Checkpoint inference uses a 64 × 64 intensity ramp. A digest alone verifies only the file. A successful CUDA probe does not guarantee sufficient memory for full-disc processing.</p></section>
 <section><h2>Results by objective</h2><div style="overflow:auto"><table><thead><tr><th>Suite</th><th>Passed</th><th>Failed</th><th>Blocked</th><th>Skipped</th><th>Incomplete</th></tr></thead><tbody>$table</tbody></table></div>
 <p>Select a case to inspect its criterion, available measurements and pytest identifier. Blocked cases depend on an unmet prerequisite. Skipped cases were outside the selected mode or lacked an optional resource.</p>
 <p>These checks assess software behaviour. They do not measure solar detection completeness or observational bias.</p></section>

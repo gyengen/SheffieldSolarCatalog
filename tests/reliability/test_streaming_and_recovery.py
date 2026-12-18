@@ -86,10 +86,20 @@ def test_plan(tmp_path, monkeypatch):
         p.run()
 
 
-def test_full_example(tmp_path, monkeypatch):
+def test_full_example(tmp_path, monkeypatch, request):
     f = ("csv", "sqlite", "fits", "png")
     c = ssc.example(tmp_path, formats=f)
     d = c.measure()
+    request.node.user_properties.extend(
+        [
+            (label, int(value))
+            for label, value in zip(
+                ("Whole spot (px)", "Umbra (px)", "Penumbra (px)"),
+                d.n_pixels.tolist()[:3],
+                strict=True,
+            )
+        ]
+    )
     assert d.n_pixels.tolist() == [697, 109, 588] * 2
     assert c.summary()["whole_spots"] == 1 and len(c[:]) == 1
     assert d.feature_id.nunique() == 3 and d.spot_key.nunique() == 6

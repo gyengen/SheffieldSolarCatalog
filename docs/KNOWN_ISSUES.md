@@ -2,7 +2,7 @@
 
 ## Checkpoint
 
-The [checkpoint registry](../ssc/models.json) records the supplied weights. Follow the [local setup](MODEL_RELEASE.md) while hosting is pending. The optional YOLO check can report missing groups independently.
+The [checkpoint registry](../ssc/models.json) records the supplied weights. Follow the [local setup](MODEL_RELEASE.md) for the published release assets. The optional YOLO check can report missing groups independently.
 
 ## Scientific validation
 

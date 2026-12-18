@@ -28,7 +28,7 @@ For a direct developer comparison against the installed wheel, copy `tests/`, `b
 
 ## Reading the results
 
-Each module belongs to one primary objective. Some integration cases exercise more than one component. The geometry suite, for example, also checks the use of aligned HMI pixels in downstream measurements.
+The [verification metadata](../ssc/verification/metadata.json) defines the plain-language titles and acceptance criteria. Update both alongside any change to an assertion. Each module belongs to one primary objective. Some integration cases exercise more than one component. The geometry suite, for example, also checks the use of aligned HMI pixels in downstream measurements.
 
 Pytest counts each input combination separately. Testing a surface integral at four latitudes produces four cases for one numerical claim. Use `python -m pytest --collect-only -q` to see the cases and `python -m pytest -ra --junitxml=local-results.xml` to record outcomes. Report skips separately and identify the tested revision. Historical reports retain their original file names.
 

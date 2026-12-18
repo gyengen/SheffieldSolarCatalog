@@ -75,7 +75,7 @@ def test_cuda_parity(request):
     torch.testing.assert_close((y @ y.T).cpu(), x @ x.T, rtol=0, atol=0)
 
 
-def test_checkpoint_digest(request):
+def test_checkpoint_digest(request, monkeypatch):
     path = neural._checkpoint_path()
     if not path.is_file():
         if os.getenv("SSC_UNET_CHECKPOINT"):
@@ -85,3 +85,37 @@ def test_checkpoint_digest(request):
     if not expected or path.stat().st_size == 0 or neural._sha256(path).lower() != expected.lower():
         pytest.fail("U-Net digest mismatch. Check the configured checkpoint and approved SHA-256.")
     request.node.user_properties.append(("Verified checkpoint SHA-256", expected.lower()))
+
+    # Exercise the production loader only after local verification. Never fetch
+    # a replacement, even if a concurrent process removes the file.
+    try:
+        import torch
+    except ModuleNotFoundError as exc:
+        if exc.name != "torch":
+            raise
+        request.node.user_properties.append(("Checkpoint inference", "skipped"))
+        return
+
+    def deny_transfer(*args, **kwargs):
+        pytest.fail("The local checkpoint disappeared before loading.")
+
+    monkeypatch.setattr(neural, "urlopen", deny_transfer)
+    device = hardware(os.getenv("SSC_DEVICE", "auto"))
+    with torch.random.fork_rng(devices=[]), torch.inference_mode():
+        model, _, _ = neural.load_model(device=device)
+        try:
+            probe = torch.linspace(0, 1, 64 * 64, device=device).reshape(1, 1, 64, 64)
+            prediction = model(probe)
+            assert prediction.shape == probe.shape and torch.isfinite(prediction).all()
+            lo, hi = prediction.amin().item(), prediction.amax().item()
+            request.node.user_properties.extend(
+                [
+                    ("Inference device", device),
+                    ("Minimum probability", lo),
+                    ("Maximum probability", hi),
+                ]
+            )
+            assert 0 <= lo <= hi <= 1
+            request.node.user_properties.append(("Checkpoint inference", "passed"))
+        finally:
+            neural.clear_model_cache()

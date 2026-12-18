@@ -60,14 +60,18 @@ def test_misregistration(other):
         verify_pair(image(), other)
 
 
-def test_fractional_shift():
+def test_fractional_shift(request):
+    request.node.user_properties.append(
+        ("Measured offset (px)", float(verify_pair(image(), image(dx=0.25))))
+    )
     assert verify_pair(image(), image(dx=0.25)) == pytest.approx(0.25)
 
 
-def test_flip_inclusive_bounds_and_categories():
+def test_flip_inclusive_bounds_and_categories(request):
     h = patch()
     lo, hi, mask, error = align_harp(h, image())
     assert tuple(lo) == (6, 6) and tuple(hi) == (8, 7)
+    request.node.user_properties.append(("Alignment error (px)", float(error)))
     assert error < 1e-6
     np.testing.assert_array_equal(mask, [[False, True, True], [False, False, False]])
 
@@ -195,7 +199,7 @@ def test_real_hmi(full_hmi, request):
 
 
 @pytest.mark.external_hmi
-def test_raw_slot_matches_offline_fixture_and_magnetic_reference(full_hmi):
+def test_raw_slot_matches_offline_fixture_and_magnetic_reference(full_hmi, request):
     """Validate the derived fixture and both field paths against the original FITS."""
     import json
     from pathlib import Path
@@ -210,6 +214,16 @@ def test_raw_slot_matches_offline_fixture_and_magnetic_reference(full_hmi):
     info = json.loads((directory / "hmi-20230701.json").read_text(encoding="utf-8"))
     if obs.time.isoformat() != info["observed_utc"]:
         pytest.skip("Fixture regeneration requires the 1 July 2023 reference observation")
+    # Apply the same reference policy for direct pytest and either runner mode.
+    from ssc.verification.acquisition import Acquisition
+
+    comparison = getattr(request.config, "ssc_acquisition", None) or Acquisition("local", root)
+    state, message = comparison.check("science")
+    if state != "passed":
+        pytest.fail(message)
+    request.node.user_properties.append(("Byte-identical files out of 19", comparison.matches))
+    if comparison.matches != 19:
+        pytest.skip("Exact archive unavailable")
     assert sorted(digest(p) for p in inputs(root)) == sorted(f["sha256"] for f in info["files"])
     los = prepare_map(obs.magnetogram, "magnetogram", radial=False)
     assert len(obs.harps) == 17
@@ -251,11 +265,14 @@ def test_raw_slot_matches_offline_fixture_and_magnetic_reference(full_hmi):
                 medians.append(np.median(field))
             assert medians[0] > medians[1]
         assert tested == set(saved.files) and len(tested) == 10
+        request.node.user_properties.extend(
+            [("Numbered HARPs", len(tested)), ("Aligned member pixels", int(members.sum()))]
+        )
         assert members.sum() == 441163
 
 
 @pytest.mark.external_hmi
-def test_real_hmi_potential(full_hmi):
+def test_real_hmi_potential(full_hmi, request):
     """Use the most central numbered patch. No spot masks or network needed."""
     from types import SimpleNamespace
 
@@ -286,13 +303,19 @@ def test_real_hmi_potential(full_hmi):
     rows, _, _ = solve(
         group, PotentialField(device="cpu", targets=["region"], heights_mm=[0, 2, 10])
     )
+    request.node.user_properties.extend(
+        [
+            ("Valid fraction", float(rows["magnetic_structure"][0]["valid_fraction"])),
+            ("Modelled heights", len(rows["potential_field"])),
+        ]
+    )
     assert rows["magnetic_structure"][0]["valid_fraction"] > 0.99
     assert len(rows["potential_field"]) == 3
     assert all(row["mean_b"] > 0 for row in rows["potential_field"])
 
 
 @pytest.mark.external_hmi
-def test_peak_screen_on_real_intensities_with_proxy_outer_masks(full_hmi):
+def test_peak_screen_on_real_intensities_with_proxy_outer_masks(full_hmi, request):
     """Stress the split on the reference HMI frame without using trained weights.
 
     The intensity proxy is limited to this test. It supplies varied real
@@ -319,4 +342,7 @@ def test_peak_screen_on_real_intensities_with_proxy_outer_masks(full_hmi):
             assert np.mean(cut[mask & (cores > 0)]) < np.mean(cut[mask & (cores == 0)])
         split_count += len(set(parents))
         unsplit_count += len(unsplit)
+    request.node.user_properties.extend(
+        [("Split proxy masks", int(split_count)), ("Unsplit proxy masks", int(unsplit_count))]
+    )
     assert split_count > 0 and unsplit_count > 0

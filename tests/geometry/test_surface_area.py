@@ -80,7 +80,7 @@ def test_analytic_latitude_band(centre, request):
         "standard",
     ],
 )
-def test_rotated_and_mirrored_pixels_across_longitude_seam(angle, sign):
+def test_rotated_and_mirrored_pixels_across_longitude_seam(angle, sign, request):
     c, s = np.cos(np.deg2rad(angle)), np.sin(np.deg2rad(angle))
 
     def project(x, y):
@@ -90,6 +90,15 @@ def test_rotated_and_mirrored_pixels_across_longitude_seam(angle, sign):
     image = Grid(project)
     lat, _, a = heliographic_grid(image, (-4, -2), (4, 2), (5, 9))
     expected = 0.03 * 0.02 * np.cos(np.deg2rad(lat))
+    request.node.user_properties.extend(
+        [
+            ("Maximum relative error vs analytic", float(np.max(np.abs(a / expected - 1)))),
+            (
+                "Maximum relative error vs spherical",
+                float(np.max(np.abs(a / spherical_grid(image, (-4, -2), a.shape) - 1))),
+            ),
+        ]
+    )
     np.testing.assert_allclose(a, expected, rtol=1e-10)
     np.testing.assert_allclose(a, spherical_grid(image, (-4, -2), a.shape), rtol=1e-6)
 
@@ -153,9 +162,15 @@ def test_old_area_table_is_not_silently_mixed(tmp_path):
         assert db.execute("SELECT * FROM spots").fetchall() == [("first", 100.0)]
 
 
-def test_old_bias_confined_to_diagnostic():
+def test_old_bias_confined_to_diagnostic(request):
     image = Grid(lambda x, y: (60 + 0.001 * y, 0.001 * x))
     diagnostic = compare_area(image, (-5, -5), (11, 11))
+    request.node.user_properties.extend(
+        [
+            ("Legacy relative difference", float(diagnostic["legacy_relative_difference"])),
+            ("Current relative difference", float(diagnostic["relative_difference"])),
+        ]
+    )
     assert diagnostic["legacy_relative_difference"] == pytest.approx(1, abs=1e-6)
     assert abs(diagnostic["relative_difference"]) < 1e-6
 

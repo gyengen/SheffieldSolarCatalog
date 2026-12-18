@@ -1,6 +1,6 @@
 # Preparing the Sheffield Solar Catalog software paper
 
-> The dev8 evidence below predates checkpoint receipt. For dev9 see the [model guide](MODEL_RELEASE.md) and the new release notes. The baseline remains available for comparison.
+> For the current installation checks, including dev14 inference with published weights, see [verification](../VERIFICATION.md). The dev8 evidence below predates checkpoint receipt. For dev9 see the [model guide](MODEL_RELEASE.md) and the new release notes. The baseline remains available for comparison.
 
 **Research preview 0.2.0.dev8 · 14 December 2026**
 

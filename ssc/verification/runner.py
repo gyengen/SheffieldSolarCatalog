@@ -118,7 +118,7 @@ def self_test(
     open_report=False,
     refresh=False,
 ):
-    """Run SSC checks and return a Report. By default JSOC acquisition runs first.
+    """Run SSC checks and return a Report. Environment checks precede acquisition.
 
     Set refresh=True to replace the current cache after a successful reference comparison.
     Supply offline=True to suppress exports or data_dir for a single local HMI
@@ -225,8 +225,6 @@ def self_test(
                             r["nodeid"].endswith("[science]") and r["status"] == "passed"
                             for r in report.results
                         )
-                        if report.environment.get("archive_matches") not in (19, None):
-                            blocked = "archive"
                         if mode == "online":
                             data = work / "raw"
                             if scientific:
@@ -238,10 +236,6 @@ def self_test(
                                     print(
                                         "Could not save the verified cache. Continuing with temporary files."
                                     )
-                        if blocked == "archive":
-                            print(
-                                "Archive bytes differ. Review the scientific comparison. Exact replay skipped."
-                            )
                 report.account(name)
                 print(report.line(name), flush=True)
                 for row in report.results:

@@ -1,6 +1,6 @@
 # Model installation and optional HARP check
 
-SSC 0.2.0.dev9 uses [models.json](../ssc/models.json) for the default filename, SHA-256 and release address. The supplied checkpoints were identified on 15 December 2026. Their training dates, precise paper runs, evaluation splits and redistribution rights are unconfirmed. The release tag denotes the intake date.
+SSC uses [models.json](../ssc/models.json) for the default filename, SHA-256 and release address. The supplied checkpoints were identified on 15 December 2026. Their training dates, precise paper runs, evaluation splits and redistribution rights are unconfirmed. The release tag denotes the intake date.
 
 ## Use a private copy now
 
@@ -10,7 +10,7 @@ export SSC_UNET_CHECKPOINT="/path/to/unet_model.pth"
 ssc doctor --device cpu
 ```
 
-Use `ssc.run` as usual. Only U-Net is needed for standard inference. With no local path SSC looks for `unet_model.pth` under `~/.cache/sheffield-solar-catalog` or `SSC_MODEL_CACHE_DIR`. Missing weights trigger an HTTPS download to a temporary file. The file must pass the SHA-256 check before it enters the cache. The planned address will fail until the release exists. The doctor command checks configuration locally and cannot verify that a remote asset is live. A trusted mirror can be set with `SSC_UNET_MODEL_URL`. A maintainer can deliberately pin a different digest using `SSC_UNET_MODEL_SHA256`. Unset both variables to restore the defaults.
+Use `ssc.run` as usual. Only U-Net is needed for standard inference. With no local path SSC looks for `unet_model.pth` under `~/.cache/sheffield-solar-catalog` or `SSC_MODEL_CACHE_DIR`. Missing weights trigger an HTTPS download to a temporary file. The file must pass the SHA-256 check before it enters the cache. The [published assets](https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/models-2026-12-15) were checked against both registered digests for dev14. Run `ssc self-test --suite environment` with a local checkpoint to exercise the loader and a small forward pass. The doctor command checks configuration locally and cannot verify that a remote asset is live. A trusted mirror can be set with `SSC_UNET_MODEL_URL`. A maintainer can deliberately pin a different digest using `SSC_UNET_MODEL_SHA256`. Unset both variables to restore the defaults.
 
 ## Check for groups outside HARP coverage
 

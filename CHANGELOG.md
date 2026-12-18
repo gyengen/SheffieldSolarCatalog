@@ -1,12 +1,19 @@
 # Changes
 
+## 0.2.0.dev14 · 18 December 2026
+
+- Keep all 164 case identifiers in seven suites and 14 modules. Preserve scientific processing and numerical tolerances.
+- Apply the same FITS comparison to standalone geometry, direct pytest and the complete run. Reserve exact replay for the original bytes.
+- Verify locally available U-Net weights with a small forward pass when PyTorch is installed. Record the verified hosting status for both release assets.
+- Show per-case acceptance criteria and measurements in the [verification report](VERIFICATION.md). Export measurements as JUnit properties.
+
 ## 0.2.0.dev13 · 17 December 2026
 
 - Open staged products with write access for Windows file synchronisation. Report the failing test at its definition.
 - Group 164 cases into seven objectives and 14 modules. Retain all 155 previous cases and their scientific thresholds.
 - Check configured hardware, directories and local weights. Report progress, measurements, capability limits and interrupted cases.
 - Compare decoded HMI inputs independently of exact archive replay. Cache verified reference exports and support `--refresh`.
-- See [installed-wheel verification](VERIFICATION.md) and [FITS comparison](test-results/verification.md). Scientific processing is unchanged.
+- See [installed-wheel verification](VERIFICATION.md) and [FITS comparison](test-results/archive/dev13/verification.md). Scientific processing is unchanged.
 
 ## 0.2.0.dev12 · 17 December 2026
 

@@ -12,7 +12,7 @@ The exhaustive two-means solution supplies an independent numerical reference. T
 
 ## Limits
 
-The forward pass uses initialised weights. Fixture agreement does not measure observational completeness or the accuracy of released model weights.
+This suite checks initialised weights. The [environment suite](../environment/) separately exercises a verified local checkpoint. Fixture agreement does not measure observational completeness or the accuracy of released model weights.
 
 ## Run this category
 

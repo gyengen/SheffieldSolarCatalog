@@ -22,7 +22,7 @@
       "state_tensors": 76,
       "epoch": null,
       "ssc_usage": "default whole-spot segmentation",
-      "hosting_status": "planned"
+      "hosting_status": "published"
     },
     "yolo": {
       "artifact_id": "yolo-sha256-720f358650424865",
@@ -60,7 +60,7 @@
         "image_size": 1024
       },
       "ssc_usage": "optional HARP coverage check only",
-      "hosting_status": "planned"
+      "hosting_status": "published"
     }
   },
   "inference_note": {

@@ -13,7 +13,7 @@ from ssc.measure import spot_area, spot_statistics
 from ssc.observation import nearest_harps, pair_by_time, parse_jsoc_time
 
 
-def test_disk_edge_hole_and_noise():
+def test_disk_edge_hole_and_noise(request):
     mask = np.ones((7, 11), bool)
     mask[2:4, 3:5] = False
     mask[:, 8:] = False
@@ -21,6 +21,7 @@ def test_disk_edge_hole_and_noise():
     lines, labels = detect.components(mask)
     assert len(lines) == 1
     np.testing.assert_array_equal(lines[0][0], lines[0][-1])
+    request.node.user_properties.append(("Labelled pixels", int(np.count_nonzero(labels))))
     assert np.count_nonzero(labels) == 52
     assert not labels[2, 3] and not labels[-1, -1]
 

@@ -7,6 +7,8 @@ ssc self-test
 ssc self-test --offline
 ssc self-test --data-dir /path/to/one_slot
 ssc self-test --suite geometry --offline --verbose
+ssc self-test --suite geometry --data-dir /path/to/one_slot
+ssc self-test --suite environment
 ```
 
 These are alternative commands. The first runs all [164 cases across seven suites](tests/README.md). Acquisition follows the environment checks and can request 19 FITS files from JSOC. It needs a [registered email](docs/CONFIGURATION.md), temporary disk space and network access. A fresh export can take several minutes. SSC saves successful reference exports under `working_dir/ssc_verification/reference`. Later runs verify the digests and skip live checks when the cache is valid. Use `ssc self-test --refresh` or `ssc.self_test(refresh=True)` to repeat the live checks. Older generations stay on disk. Remove the reference directory between runs to clear the cache. Acquisition has a fifteen-minute time limit. Other suites each have a thirty-minute limit.
@@ -22,7 +24,7 @@ print(report.summary("geometry"))
 print(report.html_path)
 ```
 
-Reports go into `ssc_verification` under the working directory unless `out_dir` is supplied. Existing directories receive a fresh run subdirectory. Open `report.html` locally to filter by outcome, expand modules and inspect measurements. The area chart expresses each absolute residual as a percentage of its allowed limit. Interrupted workers retain completed results and count remaining cases as incomplete. `report.json` holds structured results, `results.xml` is JUnit, `environment.json` records software, hardware and digests, and `verification.log` records case outcomes and times. Review environment details before publishing.
+Reports go into `ssc_verification` under the working directory unless `out_dir` is supplied. Existing directories receive a fresh run subdirectory. Open `report.html` locally to filter by outcome, expand modules and inspect measurements. Each case lists its acceptance criteria in HTML and JSON. JUnit records measured values as testcase properties. The area chart expresses each absolute residual as a percentage of its allowed limit. Interrupted workers retain completed results and count remaining cases as incomplete. `report.json` holds structured results, `results.xml` is JUnit, `environment.json` records software, hardware and digests, and `verification.log` records case outcomes and times. Review environment details before publishing.
 
 | Outcome | Interpretation |
 |---|---|
@@ -33,7 +35,7 @@ Reports go into `ssc_verification` under the working directory unless `out_dir` 
 
 The CLI returns 0 for either passing outcome, 1 for failed checks and 2 for incomplete execution. Python returns a report with `exit_code`. A missing email causes one failure. Register the address, configure it and retry. A connectivity failure calls for checking JSOC availability. See [FITS comparison](tests/acquisition/) for the distinction between scientific inputs and exact file identity. Missing CUDA, PyArrow or PyTorch causes skips where applicable.
 
-The installed wheel includes a copy of the canonical test modules and reference inputs. Verification runs these in fresh Python processes with isolated preferences and automatic pytest plugin loading disabled. Model tests use controlled inputs. Passing the suite does not measure observational completeness or test production U-Net weights. [Recorded runs](VERIFICATION.md) describe their own environments.
+The installed wheel includes a copy of the canonical test modules and reference inputs. Verification runs these in fresh Python processes with isolated preferences and automatic pytest plugin loading disabled. The environment suite tests an available local checkpoint with a 64 × 64 intensity ramp. This verifies loading and finite output. Observational completeness requires independent measurements. [Recorded runs](VERIFICATION.md) describe their own environments.
 
 ## Developer checks
 
@@ -114,11 +116,11 @@ python -m pytest -m external_hmi -v
 python benchmarks/hmi_geometry.py "$SSC_TEST_DATA" > local-hmi-report.json
 ```
 
-On PowerShell use `$env:SSC_TEST_DATA = "C:\path\to\ssc_data\data"` before pytest. The full-resolution tests use the original data for alignment, the five area checks, verification of the saved masks, and a comparison of global and regional radial fields. The exact reference check requires the listed files. A different observation cannot be substituted for it.
+On PowerShell use `$env:SSC_TEST_DATA = "C:\path\to\ssc_data\data"` before pytest. The full-resolution tests use the original data for alignment, the five area checks, verification of the saved masks, and a comparison of global and regional radial fields. The full suite, standalone geometry and direct pytest compare the same pixel and metadata digests for the July reference. A changed scientific input fails. If only file identity differs, exact replay is skipped. The exact reference check requires the listed files. A different observation cannot be substituted for it.
 
 To rebuild the numerical geometry inputs for review, choose a new empty destination and run `python tests/build_hmi_fixture.py "$SSC_TEST_DATA" rebuilt-geometry`. This writes separate candidate files. Running tests never replaces the stored reference values.
 
-With a compatible PyTorch installation, run `python -m pytest -m torch -v`. A CUDA device enables the two `-m cuda` cases. The forward-pass test uses a reproducibly initialised model and the blending checks use a deterministic tile function. The environment suite additionally probes CUDA parity when available. Direct pytest never exports observations or loads trained weights.
+With a compatible PyTorch installation, run `python -m pytest -m torch -v`. A CUDA device enables the two `-m cuda` cases. The forward-pass test uses a reproducibly initialised model and the blending checks use a deterministic tile function. The environment suite additionally probes CUDA parity when available. Direct pytest never exports observations. Like the public runner, the environment module loads local weights after SHA-256 verification when PyTorch is installed.
 
 ## Performance and continuous integration
 

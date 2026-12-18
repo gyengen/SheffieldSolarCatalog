@@ -14,7 +14,9 @@ from .acquisition import Acquisition
 class Capture:
     def __init__(self, mode):
         self.session = Acquisition(
-            mode, os.environ.get("SSC_TEST_DATA", "raw"), os.environ.pop("JSOC_EMAIL", None)
+            "local" if mode == "checks" else mode,
+            os.environ.get("SSC_TEST_DATA", "raw"),
+            os.environ.pop("JSOC_EMAIL", None),
         )
         self.rows = {}
         self.collection_errors = 0
@@ -28,13 +30,6 @@ class Capture:
     def pytest_runtest_logfinish(self, nodeid, location):
         with Path("completed.jsonl").open("a", encoding="utf-8") as f:
             print(json.dumps(self.rows[nodeid]), file=f)
-
-    def pytest_runtest_setup(self, item):
-        if (
-            os.getenv("SSC_HMI_BLOCKED") == "archive"
-            and item.name == "test_raw_slot_matches_offline_fixture_and_magnetic_reference"
-        ):
-            pytest.skip("Exact archive unavailable")
 
     def pytest_collectreport(self, report):
         if report.failed:
@@ -74,13 +69,22 @@ class Capture:
                     "test_checkpoint_digest": "Check SSC_UNET_CHECKPOINT and compare its SHA-256 with the approved model.",
                     "test_cuda_parity": "Check GPU memory, driver compatibility and CPU–GPU parity.",
                 }.get(report.nodeid.split("::")[-1], note)
+            if "Verified checkpoint SHA-256" in row["measurements"]:
+                note = "Checkpoint digest verified, but loading or inference failed. Check PyTorch, available memory and the configured device."
+            if (
+                row["nodeid"].endswith(
+                    "::test_raw_slot_matches_offline_fixture_and_magnetic_reference"
+                )
+                and self.session.results.get("science", ("",))[0] == "failed"
+            ):
+                note = "Reference pixels, file inventory or observing headers differ. Inspect the FITS inputs."
             row.update(status="failed", note=note)
         elif report.skipped:
             note = str(report.longrepr[-1]).removeprefix("Skipped: ")
             if note == "Exact archive unavailable":
                 row.update(
                     status="skipped",
-                    note="Exact replay requires the original file hashes. See the separate scientific comparison.",
+                    note="Pixels and selected headers match. Exact replay requires the original file hashes.",
                 )
                 return
             if report.nodeid.startswith("tests/geometry/") and "optional full-resolution" in note:

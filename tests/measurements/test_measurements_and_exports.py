@@ -75,12 +75,19 @@ def test_area_and_contrast(demo, request):
     assert demo.regions().unsigned_flux_mx.iloc[0] == pytest.approx(whole.unsigned_flux_mx)
 
 
-def test_probability_and_shape(demo):
+def test_probability_and_shape(demo, request):
     g = demo[0]
     g.probabilities = np.full(g.shape, 0.7)
     g.probabilities[1, 2] = 1
     box = np.s_[0:3, 0:5]
     m = morphology(g, box, np.ones((3, 5), bool), (2, 1), "whole_spot", 1)
+    request.node.user_properties.extend(
+        [
+            ("Mean probability", float(m["nn_mean_probability"])),
+            ("Boundary probability", float(m["nn_boundary_probability"])),
+            ("Eccentricity", float(m["eccentricity"])),
+        ]
+    )
     assert m["touches_boundary"] and m["orientation_deg"] == pytest.approx(0)
     assert m["nn_boundary_probability"] == pytest.approx(0.7)
     assert m["nn_mean_probability"] == pytest.approx(0.72)
@@ -108,7 +115,8 @@ def test_quiet_overlap_and_filter(tmp_path):
 
 
 @pytest.mark.parametrize("preset", ["basic", "magnetic", "morphology", "quality", "all"])
-def test_preset(preset, demo):
+def test_preset(preset, demo, request):
+    request.node.user_properties.append(("Selected columns", len(ssc.output_columns(preset))))
     assert set(ssc.output_columns(preset)) <= set(demo.measure())
     with pytest.raises(ValueError, match="Unknown column"):
         ssc.plan("2023-01-01", columns=["bogus"])

@@ -114,6 +114,7 @@ def test_html_and_machine_results_agree(tmp_path):
             suite="geometry",
             nodeid="tests/geometry/test_a.py::test_a",
             title="Check <unsafe>",
+            criterion="Area < 1",
             status="failed",
             seconds=0.1,
             note="inspect input",
@@ -125,6 +126,14 @@ def test_html_and_machine_results_agree(tmp_path):
     assert "&lt;unsafe&gt;" in report.html_path.read_text(encoding="utf-8")
     assert json.loads((tmp_path / "report.json").read_text())["summary"]["failed"] == 1
     assert ET.parse(tmp_path / "results.xml").find(".//failure") is not None
+    assert ET.parse(tmp_path / "results.xml").find(".//property").get("value") == "2.5"
+    assert "Area &lt; 1" in report.html_path.read_text(encoding="utf-8")
+    assert (
+        json.loads((tmp_path / "report.json").read_text())["results"][0]["measurements"]["area"]
+        == 2.5
+    )
+    for name, info in runner.SUITES.items():
+        assert set(info["criteria"]) == set(CHECKS if name == "acquisition" else info["cases"])
 
 
 def test_worker_failure_is_incomplete(tmp_path, monkeypatch):

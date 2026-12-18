@@ -1,4 +1,4 @@
-# SSC 0.2.0.dev13 case index
+# SSC 0.2.0.dev14 case index
 
 [Verification report](../VERIFICATION.md) · [Machine-readable outcomes](verification.json) · [Earlier releases](archive/)
 
@@ -13,7 +13,7 @@ The two runs used the installed wheel on CPU. Select a module to inspect its ass
 | Check PyTorch tensor operations | `test_torch` | passed | passed |
 | Execute a tensor operation on the configured device | `test_requested_device` | passed | passed |
 | Compare CPU and CUDA matrix products and measure free memory | `test_cuda_parity` | skipped | skipped |
-| Verify the local U-Net checkpoint against its pinned SHA-256 | `test_checkpoint_digest` | skipped | skipped |
+| Verify local U-Net weights and exercise inference when PyTorch is installed | `test_checkpoint_digest` | skipped | passed |
 
 ## [tests/acquisition/test_data_acquisition.py](../tests/acquisition/test_data_acquisition.py)
 

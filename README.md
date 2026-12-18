@@ -1,12 +1,12 @@
 # Sheffield Solar Catalog
 
-**0.2.0.dev13 • research preview • Python 3.10 or later**
+**0.2.0.dev14 • research preview • Python 3.10 or later**
 
 SSC turns matched SDO/HMI continuum images, line-of-sight magnetograms and HARP bitmaps into active-region figures, labelled cutouts and sunspot measurements. A single-channel U-Net predicts the whole spot. A two-peak screen and fixed K-means split identify darker cores inside eligible whole spots. Magnetic measurements use a radial-field approximation and are **experimental**.
 
-**Real observations.** Install the neural dependencies and set `SSC_UNET_CHECKPOINT` to the supplied local U-Net file. SSC verifies the SHA-256 stored in [models.json](ssc/models.json). The release address is planned. [Installation and optional YOLO coverage check](docs/MODEL_RELEASE.md) explains how to use the files before publication. Independent scientific validation is pending.
+**Real observations.** Install the neural dependencies and set `SSC_UNET_CHECKPOINT` to the supplied local U-Net file. SSC verifies the SHA-256 stored in [models.json](ssc/models.json). The [model release](https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/models-2026-12-15) supplies both checkpoints. See [installation and optional YOLO coverage check](docs/MODEL_RELEASE.md). Independent scientific validation is pending.
 
-**Verify your installation.** Run `ssc self-test --offline` for a local report without a Git checkout. Run `ssc self-test` to use a verified reference cache or request a JSOC export. Use `ssc self-test --refresh` to repeat live checks. See the [seven suites](tests/README.md) and [verification results](VERIFICATION.md).
+**Verify your installation.** Run `ssc self-test --offline` for a local report without a Git checkout. Run `ssc self-test` to use a verified reference cache or request a JSOC export. Use `ssc self-test --refresh` to repeat live checks. With PyTorch and local weights, verification also runs a small U-Net inference check. See the [seven suites](tests/README.md) and [verification results](VERIFICATION.md).
 
 ## Configure and verify
 
@@ -39,7 +39,7 @@ ssc inspect my-example
 ssc verify my-example
 ```
 
-On Windows PowerShell, use `.venv\Scripts\Activate.ps1` to activate the environment. To install the packaged wheel, run `python -m pip install dist/sheffield_solar_catalog-0.2.0.dev13-py3-none-any.whl`.
+On Windows PowerShell, use `.venv\Scripts\Activate.ps1` to activate the environment. To install the packaged wheel, run `python -m pip install dist/sheffield_solar_catalog-0.2.0.dev14-py3-none-any.whl`.
 
 ```python
 import ssc

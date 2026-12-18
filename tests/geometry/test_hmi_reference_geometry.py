@@ -140,7 +140,7 @@ def test_each_numbered_footprint(image, masks, expected, request):
     assert pixel_error < 3e-4
 
 
-def test_shared_bitmap_pixels(masks):
+def test_shared_bitmap_pixels(masks, request):
     # Count pairwise intersections independently using absolute pixel IDs.
     width = GEOMETRY["shape"][1]
     pixels = {}
@@ -151,4 +151,5 @@ def test_shared_bitmap_pixels(masks):
     shared = [
         np.intersect1d(a, b, assume_unique=True).size for a, b in combinations(pixels.values(), 2)
     ]
+    request.node.user_properties.append(("Overlapping pairs", sum(1 for v in shared if v)))
     assert sorted(v for v in shared if v) == sorted(REFERENCE["shared_bitmap_pixels"])

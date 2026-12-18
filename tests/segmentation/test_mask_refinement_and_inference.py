@@ -49,7 +49,7 @@ def test_fixed_point_matches_all_iterations():
 
 @pytest.mark.torch
 @pytest.mark.parametrize("device", ["cpu", pytest.param("cuda", marks=pytest.mark.cuda)])
-def test_blend_against_reference(monkeypatch, tmp_path, device):
+def test_blend_against_reference(monkeypatch, tmp_path, device, request):
     torch = pytest.importorskip("torch")
     if device == "cuda" and not torch.cuda.is_available():
         pytest.skip("CUDA hardware unavailable")
@@ -90,6 +90,12 @@ def test_blend_against_reference(monkeypatch, tmp_path, device):
     checkpoint.write_bytes(b"dummy")
     loaded = (model, device, checkpoint)
     actual, probs, info = neural.predict_full_disk(raw, loaded_model=loaded)
+    request.node.user_properties.extend(
+        [
+            ("Maximum probability error", float(np.abs(probs - reference).max())),
+            ("Mask disagreement (px)", int(np.count_nonzero(actual != (reference > 0.5)))),
+        ]
+    )
     np.testing.assert_allclose(probs, reference, atol=1e-7 if device == "cpu" else 1e-6, rtol=0)
     np.testing.assert_array_equal(actual, reference > 0.5)
     assert (np.flipud(maximum) > 0.5).sum() > actual.sum()
@@ -116,7 +122,7 @@ def test_checkpoint_download_mock(tmp_path, monkeypatch):
 
 
 @pytest.mark.torch
-def test_unet_cpu_forward_without_weights():
+def test_unet_cpu_forward_without_weights(request):
     torch = pytest.importorskip("torch")
     _, factory = neural._torch_model_class()
     threads = torch.get_num_threads()
@@ -127,6 +133,12 @@ def test_unet_cpu_forward_without_weights():
             model = factory().eval()
             sample = torch.linspace(0, 1, 32 * 32).reshape(1, 1, 32, 32)
             prediction = model(sample)
+            request.node.user_properties.extend(
+                [
+                    ("Minimum probability", float(prediction.min())),
+                    ("Maximum probability", float(prediction.max())),
+                ]
+            )
             assert prediction.shape == sample.shape
             assert bool(torch.isfinite(prediction).all())
             assert prediction.min() >= 0 and prediction.max() <= 1

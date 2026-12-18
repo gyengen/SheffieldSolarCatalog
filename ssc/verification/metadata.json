@@ -1,7 +1,7 @@
 {
   "environment": {
     "title": "Installation and computational environment",
-    "method": "Probe the effective device, CPU arithmetic, storage and local checkpoint. CUDA parity uses a small matrix and records free memory. The checkpoint is neither loaded nor downloaded.",
+    "method": "Check local resources and the configured device. For a verified checkpoint with PyTorch, run one 64 × 64 forward pass. No model download is requested.",
     "criterion": "The selected resource passed the stated local check.",
     "count": 6,
     "cases": {
@@ -10,7 +10,15 @@
       "test_torch": "Check PyTorch tensor operations",
       "test_requested_device": "Execute a tensor operation on the configured device",
       "test_cuda_parity": "Compare CPU and CUDA matrix products and measure free memory",
-      "test_checkpoint_digest": "Verify the local U-Net checkpoint against its pinned SHA-256"
+      "test_checkpoint_digest": "Verify local U-Net weights and exercise inference when PyTorch is installed"
+    },
+    "criteria": {
+      "test_cpu": "The sum of squares from 0 to 1023 must equal the analytical integer result.",
+      "test_directories": "A temporary file must open, accept data and flush in each target or its closest existing parent.",
+      "test_torch": "Squaring the first four integers must yield 0, 1, 4 and 9.",
+      "test_requested_device": "Eight ones must sum to eight on the selected device.",
+      "test_cuda_parity": "Free memory must be positive and no larger than total memory. The small matrix products must agree exactly.",
+      "test_checkpoint_digest": "The file must match its configured SHA-256. With PyTorch, the loaded network must return one 64 × 64 map of finite probabilities in [0, 1]."
     }
   },
   "acquisition": {
@@ -18,7 +26,16 @@
     "method": "Verify the local slot or obtain HMI FITS from JSOC. Compare the July reference pixels and selected metadata independently of the original file hashes.",
     "criterion": "The selected prerequisite or FITS check succeeded.",
     "count": 7,
-    "cases": {}
+    "cases": {},
+    "criteria": {
+      "email": "The configured email must pass the local syntax check.",
+      "connectivity": "The JSOC metadata service must respond.",
+      "registration": "JSOC must recognise the configured address.",
+      "discovery": "Each of the three series queries must return at least one record.",
+      "download": "All three requested products must return existing local files.",
+      "integrity": "One 4096 × 4096 continuum and magnetogram pair must share a slot with all supplied HARP maps.",
+      "science": "All 19 decoded arrays and selected header signatures must match the pinned July reference."
+    }
   },
   "geometry": {
     "title": "Geometrical and spatial consistency",
@@ -50,6 +67,32 @@
       "test_old_area_table_is_not_silently_mixed": "Prevent mixing area tables from different methods",
       "test_old_bias_confined_to_diagnostic": "Keep the legacy area bias confined to diagnostics",
       "test_remeasure_legacy_labels_without_overwriting_archive": "Remeasure archived labels without overwriting them"
+    },
+    "criteria": {
+      "test_misregistration": "Translation, rotation or scale error must raise AlignmentError.",
+      "test_published_area_comparison": "Each rectangle must contain 1024 valid pixels. Absolute relative area difference must be below 0.0001.",
+      "test_analytic_latitude_band": "Area in deg², MSH and km² must agree with the analytical integral within relative tolerance 1e-7.",
+      "test_each_numbered_footprint": "Absolute relative total error must be below 0.0002 and maximum pixel error below 0.0003.",
+      "test_real_hmi": "Registration error must be at most 0.5 px. Each of five rectangles must have absolute relative area error below 0.0001.",
+      "test_bad_origin": "An inconsistent or missing origin must raise AlignmentError.",
+      "test_pipeline": "Retain two spot pixels and HARP codes 33 and 34. Reject the one-pixel shift.",
+      "test_raw_slot_matches_offline_fixture_and_magnetic_reference": "Exact replay requires 19 original digests, ten numbered patches, 441163 member pixels and matching regional and global radial fields (atol 1e-7, rtol 1e-9).",
+      "test_real_hmi_potential": "Valid fraction must exceed 0.99 and the mean field magnitude must be positive at all three heights.",
+      "test_saved_geometry_and_inventory": "The inventory must contain 19 files, 17 HARPs, ten masks and 444716 historical eligible pixels.",
+      "test_shared_bitmap_pixels": "Nonzero pairwise overlaps must reproduce the archived pixel counts.",
+      "test_fractional_shift": "The measured translation must agree with 0.25 pixel.",
+      "test_flip_inclusive_bounds_and_categories": "The flipped bounds must run from (6, 6) to (8, 7) with alignment error below 1e-6 pixel.",
+      "test_quarter_turn": "The rotated bounds and all six mask entries must match the reference.",
+      "test_external_field_does_not_duplicate_a_neighbouring_spot": "A neighbouring feature must remain outside the selected membership mask.",
+      "test_yolo_coverage_uses_membership_after_rotation": "Only the box outside codes 33 and 34 may be flagged.",
+      "test_peak_screen_on_real_intensities_with_proxy_outer_masks": "Both split and unsplit proxies must occur. Cores must remain inside their parent and be darker than the surrounding pixels.",
+      "test_rotated_and_mirrored_pixels_across_longitude_seam": "Relative tolerances are 1e-10 against the analytical grid and 1e-6 against spherical corners.",
+      "test_shear_and_submap_boundaries": "The full grid must agree with the sheared analytical solution to 1e-10 relative tolerance and submaps with the parent to 1e-12.",
+      "test_bad_geometry_stays_local_and_is_not_zero_area": "Affected pixels must yield NaN. Distant pixels must stay finite and valid area must stay positive.",
+      "test_area_method_in_archived_products": "The area method must survive export and measured and spherical areas must agree within relative tolerance 1e-5.",
+      "test_old_area_table_is_not_silently_mixed": "Reject appending a new method to a legacy table and preserve the original row.",
+      "test_old_bias_confined_to_diagnostic": "At 60° the legacy relative difference must be 1 and the current absolute difference below 1e-6.",
+      "test_remeasure_legacy_labels_without_overwriting_archive": "Preserve the archive bytes and recover 29.90281856 MSH originally and 29.86120844 MSH on remeasurement."
     }
   },
   "segmentation": {
@@ -72,6 +115,22 @@
       "test_against_generated_circle_and_previous_algorithm": "Compare a known circular core with the legacy method",
       "test_metrics_handle_missing_and_false_pixels": "Account for missed and spurious pixels",
       "test_reference_pixel_and_longitude_wrap": "Check the reference pixel across Carrington zero"
+    },
+    "criteria": {
+      "test_screen_inclusive_limits": "The detected pixel count must equal the expected count at the selected peak separation and height.",
+      "test_exact_two_means_matches_brute_force": "The selected split must minimise within-cluster squared error. Resolve the controlled tie at zero.",
+      "test_unet_cpu_forward_without_weights": "Initialised CPU weights must return a finite 32 × 32 probability map in [0, 1].",
+      "test_spherical_geometry_wrap_and_latitude": "Wrapping must preserve area. The equatorial and high-latitude cells must approximate 1 and 0.5 deg².",
+      "test_refinement_and_areas": "The reference IoU must equal 1 and the surrounding mask must contain 588 pixels.",
+      "test_fixed_point_matches_all_iterations": "Early convergence must give the same mask as the full 100-step calculation.",
+      "test_blend_against_reference": "Maximum absolute probability error may reach 1e-7 on CPU or 1e-6 on CUDA. Thresholded masks must match exactly.",
+      "test_checkpoint_download_mock": "The approved mock transfer must create the expected local checkpoint.",
+      "test_prominence_and_unimodal_rejection": "Reject a weak second peak and return no umbra on invalid input.",
+      "test_multiple_cores_different_parents_and_background": "Assign cores to parents 1, 1 and 2, with no unresolved spot.",
+      "test_rejected_components_do_not_gain_false_penumbrae": "Preserve one whole spot and zero cores. No penumbra-only pixels may appear.",
+      "test_against_generated_circle_and_previous_algorithm": "The 109-pixel core must form one component with Dice and IoU equal to 1.",
+      "test_metrics_handle_missing_and_false_pixels": "Recover precision 1/3, recall 1/2, Dice 2/5 and IoU 1/4. Undefined ratios must remain missing.",
+      "test_reference_pixel_and_longitude_wrap": "Recover latitude 3° and longitude 359.99°. A 0.5 arcsec displacement must cross Carrington zero."
     }
   },
   "measurements": {
@@ -97,6 +156,25 @@
       "test_probability_and_shape": "Recover probability and shape measures",
       "test_html_and_plot": "Generate the HTML view and plots",
       "test_quiet_overlap_and_filter": "Distinguish quiet and overlapping regions when filtering"
+    },
+    "criteria": {
+      "test_flux_and_weighted_centre": "Signed and unsigned flux must be −1e11 and 1.4e11 Mx. Invalid field coverage must suppress signed flux.",
+      "test_preset": "Every preset column must exist and unknown column names must be rejected.",
+      "test_parquet": "Reopened magnetic columns must match the preset and the region must have one spot.",
+      "test_parent_ids": "Core parent identifiers must equal 1, 1 and 2 in order.",
+      "test_disk_edge_hole_and_noise": "Retain one contour with 52 labelled pixels and exclude the hole and isolated noise.",
+      "test_refinement": "Keep one outline inside the outer mask and reject a uniform field.",
+      "test_missing_measurements": "Missing intensity and area sums must remain NaN.",
+      "test_sqlite_migration": "Repeated writes must preserve both keys and their parent values. Reject duplicate keys.",
+      "test_empty_catalog": "Save both output files and reopen a catalogue with zero rows.",
+      "test_time_scales": "12:00:00 TAI on 1 July 2023 must map to 11:59:23 UTC and matching must handle missing patches.",
+      "test_checkpoint": "Accept the pinned local fixture and reject missing or damaged weights.",
+      "test_style_and_public_api": "Accept the valid plot change and reject unsupported parameters.",
+      "test_custom_snapshot_and_reexport": "Preserve selected columns, one spot and one umbra. Re-export all fields without the region file.",
+      "test_area_and_contrast": "The umbral fraction must equal the area ratio. Contrast must equal mean intensity divided by background minus one.",
+      "test_probability_and_shape": "Mean and boundary probabilities must equal 0.72 and 0.7 with zero orientation.",
+      "test_html_and_plot": "Embed at least three images, mark the synthetic source and omit the output path.",
+      "test_quiet_overlap_and_filter": "Retain a quiet region with zero area, flag both overlaps and return empty selections for the absent region."
     }
   },
   "magnetic_modelling": {
@@ -114,6 +192,17 @@
       "test_model_roundtrip": "Reopen the saved potential-field model",
       "test_optional_and_custom": "Check optional and custom model settings",
       "test_parquet_model": "Recover model measurements from Parquet"
+    },
+    "criteria": {
+      "test_harmonic_and_dc": "Compare all three components at heights 0, 1 and 4 with the harmonic solution using atol 2e-13 and rtol 1e-7.",
+      "test_settings": "Invalid model settings must be rejected.",
+      "test_gpu": "CPU and CUDA fields at 2 Mm must agree within atol 1e-10 and rtol 1e-7.",
+      "test_pil": "Both inversion line lengths must equal 63 Mm. Tilt magnitude must be below 1e-8 degrees with zero flux imbalance.",
+      "test_boundary_divergence_and_curl": "The boundary must agree within atol 1e-13 and rtol 1e-7. Each divergence and curl residual must be below 3e-5.",
+      "test_reference_heights": "Critical heights must reproduce exp(t) for t = 1, 1.5 and 2. Invalid profiles must yield NaN.",
+      "test_model_roundtrip": "Recover 20 field rows, five layer files and four valid decay indices.",
+      "test_optional_and_custom": "Default processing must omit the potential field product and respect selected columns.",
+      "test_parquet_model": "Reopen region, whole spot and umbra records with verified file integrity."
     }
   },
   "reliability": {
@@ -160,6 +249,46 @@
       "test_all_skipped_cannot_pass": "Prevent an entirely skipped run from passing",
       "test_cache_integrity": "Detect missing or modified cached files",
       "test_science_fingerprint": "Distinguish a changed pixel or pointing from a changed comment"
+    },
+    "criteria": {
+      "test_bad_options": "Invalid processing options must be rejected before starting a run.",
+      "test_plan": "The plan must show 24 slots and blockers without exposing the secret or writing files.",
+      "test_default_pin": "Reject incorrect local and downloaded bytes. A valid transfer must be reusable.",
+      "test_full_example": "Recover whole, core and surrounding areas of 697, 109 and 588 pixels for both observables. Repair damaged output on resume.",
+      "test_bitmap_and_numbering": "The three missing box identifiers must be stable when detection order changes.",
+      "test_error_preserves_report": "The saved JSON must match the error report and identify membership codes 33 and 34.",
+      "test_registry_download_target": "The default URL and filename must target the registered U-Net release.",
+      "test_dictionary_covers_every_table": "The field dictionary must account for the columns in every exported table.",
+      "test_read_only_plan_storage_time_and_cli": "Planning must estimate the requested workload without creating a catalogue.",
+      "test_benchmark_time_requires_matching_verified_workload": "Timing must be used only for the verified matching workload.",
+      "test_portable_recipe_hides_paths_credentials_and_locks_code": "The shared recipe must exclude local paths and credentials and enforce source identity.",
+      "test_checkpoint_digest_cannot_be_silently_substituted": "A different checkpoint digest must prevent silent replay.",
+      "test_products_are_citable_verifiable_and_experimental": "Products must expose citation information, verification status and experimental labels.",
+      "test_synthetic_replay_including_unsplit": "Replay must reproduce unresolved detections as well as resolved features.",
+      "test_doctor_and_citation_cli_redaction": "The diagnostic and citation commands must keep private configuration out of output.",
+      "test_methods_real_metadata_does_not_conflate_network_and_simulation": "Real observations must retain their own method description.",
+      "test_distinct_statuses": "The six coverage rows must preserve two gaps and distinguish incomplete field coverage.",
+      "test_empty_batch_and_strict": "An empty day must retain 24 gaps and strict processing must record interruption.",
+      "test_reject_and_preserve_zero": "A rejected slot must retain its quality flag. A valid zero must keep all valid pixels.",
+      "test_failed_retry_preserves_prior_and_recovers": "A failed retry must hide stale rows, preserve the committed copy and recover without duplication.",
+      "test_interruption_after_move": "After interruption, committed files must remain available and resuming must verify successfully.",
+      "test_export_failure_repaired": "A retry must repair an interrupted export.",
+      "test_relink_and_corruption": "Relinking must preserve input identity and detect corrupted files.",
+      "test_partial_jsoc_retry_only_missing": "A partial retry must request only missing observation slots.",
+      "test_label_corruption_detected_and_repaired": "Corrupted labels must be detected and recoverable.",
+      "test_unsafe_replacement_blocked_before_acquisition": "Unsafe output replacement must stop before any remote request.",
+      "test_private_preferences_and_reset": "Mask the address and reset saved preferences without deleting observations.",
+      "test_explicit_environment_and_saved_precedence": "Explicit arguments must override environment variables, which override saved values.",
+      "test_invalid_preferences_preserve_last_good_file": "Invalid updates must leave the saved configuration byte-for-byte unchanged.",
+      "test_offline_blocks_models_and_exports": "Offline mode must prevent both checkpoint and JSOC transfers.",
+      "test_missing_email_blocks_only_dependent_checks": "Missing email must fail the initial stage with guidance and block all dependent stages.",
+      "test_service_exception_is_redacted": "A failed connection must block registration and keep the submitted address private.",
+      "test_local_input_never_contacts_jsoc": "Skip all five network stages and reject incomplete local data without contacting JSOC.",
+      "test_html_and_machine_results_agree": "HTML must escape the case title and JSON and JUnit must retain the failure and measured value.",
+      "test_worker_failure_is_incomplete": "An interrupted geometry worker must account for 50 cases and return exit code 2 without exposing the address.",
+      "test_all_skipped_cannot_pass": "A run with only skips must be incomplete.",
+      "test_cache_integrity": "Reject partial replacement, retain the previous generation and reject modified cache contents.",
+      "test_science_fingerprint": "Comments must preserve the signatures. A pointing change must alter the metadata digest and a pixel change the data digest."
     }
   }
 }

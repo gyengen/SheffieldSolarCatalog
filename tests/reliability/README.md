@@ -4,7 +4,7 @@ Can a run be verified, resumed and replayed without silently changing its inputs
 
 ## Method
 
-[Configuration and reporting checks](test_user_verification.py) use isolated preference files, missing inputs and controlled failures to verify precedence, privacy and status reporting. No live service or personal configuration is required.
+[Configuration and reporting checks](test_user_verification.py) use isolated preference files, missing inputs and controlled failures to verify precedence, privacy and status reporting. The HTML, JSON and JUnit comparison checks escaped text and reported measurements. Each suite must define acceptance criteria for all its cases. No live service or personal configuration is required.
 
 The same module checks rejection of incomplete cache updates and changed files. A small FITS unit fixture distinguishes header comments from changes to pointing or pixels. The interruption check requires every missing result to appear in the report.
 

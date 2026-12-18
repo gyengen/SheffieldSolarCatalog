@@ -46,7 +46,7 @@ def test_harmonic_and_dc(shape, request):
             np.testing.assert_allclose(value, want, atol=2e-13)
 
 
-def test_boundary_divergence_and_curl():
+def test_boundary_divergence_and_curl(request):
     y, x = np.indices((128, 192))
     boundary = np.cos(2 * np.pi * x / 192) * np.cos(2 * np.pi * y / 128)
     np.testing.assert_allclose(next(layers(boundary, 0.5, [0]))[2], boundary, atol=1e-13)
@@ -60,7 +60,11 @@ def test_boundary_divergence_and_curl():
 
     bx, by, bz = field
     xz, yz, zz = (np.asarray(after) - before) / 0.02
-    for err in (dx(bx) + dy(by) + zz, dy(bz) - yz, xz - dx(bz), dx(by) - dy(bx)):
+    residuals = (dx(bx) + dy(by) + zz, dy(bz) - yz, xz - dx(bz), dx(by) - dy(bx))
+    for label, err in zip(("Divergence", "Curl x", "Curl y", "Curl z"), residuals, strict=True):
+        request.node.user_properties.append(
+            (label + " maximum absolute residual", float(abs(err).max()))
+        )
         assert abs(err).max() < 3e-5
 
 
@@ -113,7 +117,7 @@ def test_settings(kw):
         ssc.PotentialField(**kw)
 
 
-def test_model_roundtrip(tmp_path):
+def test_model_roundtrip(tmp_path, request):
     import matplotlib.pyplot as plt
 
     cfg = ssc.PotentialField(
@@ -130,6 +134,7 @@ def test_model_roundtrip(tmp_path):
     assert c.umbrae("all").boundary_intensity.iloc[0] > 0
     assert c.umbrae("all").boundary_field_g.iloc[0] > 0
     df = c.atmospheric_table()
+    request.node.user_properties.append(("Potential field rows", len(df)))
     assert len(df) == 20
     e = df[df.feature == "region"].potential_energy_erg
     assert e.iloc[0] == 0 and (e.diff().dropna() > 0).all()
