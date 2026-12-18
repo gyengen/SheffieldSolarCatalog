@@ -65,11 +65,17 @@ hide: [navigation, toc]
 </div>
 </section>
 <section class="pathways"><div class="frame">
-<div class="eyebrow">Documentation</div><h2>Work with SSC</h2>
+<div class="eyebrow">Documentation</div><h2>Explore SSC</h2>
 <div class="routes">
-<a href="guide/"><span>01 &nbsp; / &nbsp; User guide</span><strong>Build a catalogue ↗</strong>Choose output fields, inspect coverage and resume long runs.</a>
-<a href="api/setup/"><span>02 &nbsp; / &nbsp; API reference</span><strong>Use Python functions ↗</strong>Look up signatures, options and return values in the source documentation.</a>
-<a href="VERIFICATION/"><span>03 &nbsp; / &nbsp; Verification</span><strong>Review the evidence ↗</strong>Explore seven verification suites and the limits of each comparison.</a>
+<a href="start/"><strong>Getting started</strong>Install SSC, configure data access and process your first HMI observation.</a>
+<a href="guide/"><strong>User guide</strong>Work with catalogues, resume long runs and reproduce an analysis.</a>
+<a href="gallery/"><strong>Examples</strong>Try the offline notebooks or explore eight examples from one real solar observation.</a>
+<a href="science/"><strong>Scientific methods</strong>Follow the image alignment, segmentation and measurement calculations.</a>
+<a href="OUTPUTS/"><strong>Data products</strong>Choose output formats and look up the definitions and units of all 70 fields.</a>
+<a href="api/setup/"><strong>API reference</strong>Find Python functions, arguments, return values and worked examples.</a>
+<a href="VERIFICATION/"><strong>Verification</strong>Check your installation and review the evidence and its limits.</a>
+<a href="performance/"><strong>Performance</strong><span>Planned</span> See how we intend to compare processing time, memory and storage.</a>
+<a href="about/"><strong>About</strong>Find project information, citations and release history.</a>
 </div>
 </div></section>
 </div>

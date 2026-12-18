@@ -6,7 +6,6 @@ import sqlite3
 
 from . import (
     __version__,
-    benchmark,
     check_environment,
     cite,
     describe,
@@ -79,7 +78,6 @@ def main(argv=None):
         if name == "plan":
             child.add_argument("--save-config")
             child.add_argument("--seconds-per-slot", type=float)
-            child.add_argument("--benchmark")
         child.add_argument("--progress", action=argparse.BooleanOptionalAction)
         child.add_argument("start")
         child.add_argument("end", nargs="?", default=None)
@@ -103,11 +101,9 @@ def main(argv=None):
         for flag in ("local", "full-disk", "strict"):
             child.add_argument("--" + flag, action="store_true")
         child.add_argument("--fresh", dest="resume", action="store_false")
-    for name in ("resume", "inspect", "verify", "example", "benchmark"):
+    for name in ("resume", "inspect", "verify", "example"):
         child = commands.add_parser(name)
         child.add_argument("out_dir")
-        if name == "benchmark":
-            child.add_argument("--observations", type=int, default=1)
         if name == "resume":
             child.add_argument("--strict", action="store_true")
         if name == "verify":
@@ -135,13 +131,10 @@ def main(argv=None):
         elif name == "plan":
             path = opts.pop("save_config", None)
             rate = opts.pop("seconds_per_slot", None)
-            bench = opts.pop("benchmark", None)
             request = plan(**opts)
-            result = request.summary(seconds_per_slot=rate, benchmark=bench)
+            result = request.summary(seconds_per_slot=rate)
             if path:
                 request.save_config(path)
-        elif name == "benchmark":
-            result = benchmark(**opts)
         elif name == "verify":
             result = open_catalog(opts["out_dir"]).verify(raw=not opts["products_only"])
         else:

@@ -91,7 +91,7 @@ The [seven verification objectives](tests/README.md) group tests by the question
 
 ## Reproduce the area comparison without the raw observations
 
-The [numerical WCS information](tests/data/hmi-20230701.json) and [compressed region masks](tests/data/hmi-20230701.npz) are derived from the HMI slot at 2023-07-01 12:00:00 TAI. They contain no continuum intensities, magnetic values, trained predictions or hand-labelled sunspots. The offline tests construct maps using the saved WCS, recompute the geometry, and check results against the [earlier full-resolution measurements](benchmarks/hmi-20230701.json). Both estimators use the same image coordinates.
+The [numerical WCS information](tests/data/hmi-20230701.json) and [compressed region masks](tests/data/hmi-20230701.npz) are derived from the HMI slot at 2023-07-01 12:00:00 TAI. They contain no continuum intensities, magnetic values, trained predictions or hand-labelled sunspots. The offline tests construct maps using the saved WCS, recompute the geometry, and check results against the [earlier full-resolution measurements](tests/data/hmi-20230701-areas.json). Both estimators use the same image coordinates.
 
 For the five 32 × 32 pixel rectangles, the tests compare the earlier gradient product, the full spherical Jacobian, spherical triangles at the pixel corners and a cross product of three-dimensional tangent vectors. At latitude 35.21° and longitude −0.41° relative to the central meridian, the earlier calculation gives 66.9326 millionths of a solar hemisphere. The Jacobian gives 54.68385 and the corner calculation gives 54.68385 at this precision. The difference of 22.40% applies to this rectangle.
 
@@ -113,7 +113,6 @@ Set `SSC_TEST_DATA` to a directory containing a single continuum, magnetogram an
 ```bash
 export SSC_TEST_DATA="/path/to/ssc_data/data"
 python -m pytest -m external_hmi -v
-python benchmarks/hmi_geometry.py "$SSC_TEST_DATA" > local-hmi-report.json
 ```
 
 On PowerShell use `$env:SSC_TEST_DATA = "C:\path\to\ssc_data\data"` before pytest. The full-resolution tests use the original data for alignment, the five area checks, verification of the saved masks, and a comparison of global and regional radial fields. The full suite, standalone geometry and direct pytest compare the same pixel and metadata digests for the July reference. A changed scientific input fails. If only file identity differs, exact replay is skipped. The exact reference check requires the listed files. A different observation cannot be substituted for it.
@@ -122,9 +121,7 @@ To rebuild the numerical geometry inputs for review, choose a new empty destinat
 
 With a compatible PyTorch installation, run `python -m pytest -m torch -v`. A CUDA device enables the two `-m cuda` cases. The forward-pass test uses a reproducibly initialised model and the blending checks use a deterministic tile function. The environment suite additionally probes CUDA parity when available. Direct pytest never exports observations. Like the public runner, the environment module loads local weights after SHA-256 verification when PyTorch is installed.
 
-## Performance and continuous integration
-
-The [benchmark directory](benchmarks/) also contains historical timing and memory reports for synthetic series of 1, 24 and 100 observations, plus a plotting run. Use the [performance instructions](docs/REPRODUCIBILITY.md#performance) to time your own machine. Runtime varies across machines and has no fixed pass threshold.
+## Continuous integration
 
 The [CI workflow](.github/workflows/test.yml) builds the package, tests the installed wheel outside the source checkout, runs the offline self-test and examples, and retains the JUnit and self-test reports per Python version.
 

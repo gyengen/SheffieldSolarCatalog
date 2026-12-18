@@ -58,6 +58,7 @@ nav = [
     { "Verify your installation" = "TESTING.md" },
     { "Known limitations" = "KNOWN_ISSUES.md" }
   ] },
+  { Performance = "performance.md" },
   { About = [
     { "Project and citations" = "about/index.md" },
     { "Release history" = "CHANGELOG.md" }

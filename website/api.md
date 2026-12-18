@@ -155,19 +155,6 @@ print(len(catalog.spots()), len(catalog.umbrae()))
 
 **Expected result** is one spot and one umbra. If a changed request raises `ValueError` when resuming, choose a new output directory. See [your first catalogue](../start/index.md).
 
-## benchmark | Time a fresh workload
-
-**Returns** a `dict` and writes `benchmark.json`. Without `start`, the workload uses generated inputs. Its timing excludes real acquisition and U-Net inference.
-
-```python
-import ssc
-
-result = ssc.benchmark("timing", observations=1)
-print(result["workload"], result["wall_seconds"])
-```
-
-**If you repeat the timing** choose an empty directory each time. A nonempty directory raises `ValueError`. Supply `start` for a real workload, which may contact JSOC.
-
 ## load_config | Reconstruct a saved run
 
 **Returns** a `Plan` without executing it. Use the configuration saved by [example](#ssc.example) here. For real data, retain the original inputs and model digest.

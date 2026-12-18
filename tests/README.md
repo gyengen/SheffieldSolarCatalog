@@ -24,7 +24,7 @@ python -m pytest 'tests/geometry/test_image_registration_and_harp_membership.py:
 python -m pytest 'tests/geometry/test_hmi_reference_geometry.py::test_published_area_comparison[B35.21_L-0.41]' -v
 ```
 
-For a direct developer comparison against the installed wheel, copy `tests/`, `benchmarks/`, `examples/` and `pyproject.toml` into an empty directory outside the checkout. Run pytest there using the environment containing the installed wheel. This keeps local package sources off the import path.
+For a direct developer comparison against the installed wheel, copy `tests/`, `examples/` and `pyproject.toml` into an empty directory outside the checkout. Run pytest there using the environment containing the installed wheel. This keeps local package sources off the import path.
 
 ## Reading the results
 

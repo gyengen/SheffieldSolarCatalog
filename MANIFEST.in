@@ -4,6 +4,5 @@ recursive-include tests *.py *.json *.npz *.md
 recursive-include test-results *.xml *.md *.json
 recursive-include examples *.ipynb *.md *.bib *.py *.csv *.png *.fits *.json *.sqlite *.html
 recursive-include environments *.txt
-recursive-include benchmarks *.py *.json
 include .github/workflows/test.yml
 global-exclude *.py[cod]

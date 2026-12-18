@@ -21,7 +21,6 @@ settings object :class:`PlotStyle`.
 import logging as _logging
 
 from .analysis import output_columns
-from .benchmark import benchmark
 from .catalog import Catalog, SunspotGroup
 from .configuration import configure
 from .dictionary import describe
@@ -37,7 +36,7 @@ from .potential import PotentialField
 from .publication import cite, load_config
 from .verification import self_test
 
-__version__ = "0.2.0.dev14"
+__version__ = "0.2.0.dev17"
 
 __all__ = [
     "Catalog",
@@ -48,7 +47,6 @@ __all__ = [
     "PotentialField",
     "SunspotGroup",
     "__version__",
-    "benchmark",
     "check_environment",
     "cite",
     "clear_model_cache",

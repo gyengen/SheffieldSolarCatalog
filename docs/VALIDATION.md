@@ -56,7 +56,7 @@ For the 35.21° test the old 66.9326 MSH becomes 54.68385 MSH. The independent c
 
 The ten numbered HARP footprints included 444,716 eligible pixel samples with finite continuum and bitmap value greater than one. All had finite values under both estimators. The largest absolute difference between the two total areas of any one footprint was 0.0141%. The maximum individual-pixel difference was 0.0250%. Overlapping footprints can count a sample more than once. This check tests the geometry on one image and does not measure segmentation accuracy.
 
-[Reproduction script](../benchmarks/hmi_geometry.py) and [raw results](../benchmarks/hmi-20230701.json)
+[Reproduction script](https://github.com/gyengen/SheffieldSolarCatalog/blob/88b5dc05dbab00e96c3111378ab28e3226fcc646/benchmarks/hmi_geometry.py) and [raw results](https://github.com/gyengen/SheffieldSolarCatalog/blob/88b5dc05dbab00e96c3111378ab28e3226fcc646/benchmarks/hmi-20230701.json)
 
 ## Synthetic workflow benchmark from dev4
 
@@ -71,5 +71,5 @@ These historical timings predate the dev5 area correction. Linux CPU, Python 3.1
 
 All four runs reported zero gaps and passed integrity checks. The difference between 24 and 100 slots was below 1 MiB in this workload. Measuring production throughput and memory still requires 4096 × 4096 input, trained inference and representative product settings.
 
-The [benchmark directory](../benchmarks/) includes raw machine-readable reports. `ssc.validation.compare_umbrae(group, reference=mask)` compares the current result and the frozen dev7 MorphACWE comparator with the same registered reference. Neither the comparator nor the reference changes production results. The tile test checks threshold crossings and probability arithmetic against independent NumPy cosine blending. Trained CPU/GPU equivalence, reference maximum blending and scientific agreement on labelled masks remain release checks.
+The [archived benchmark directory](https://github.com/gyengen/SheffieldSolarCatalog/tree/88b5dc05dbab00e96c3111378ab28e3226fcc646/benchmarks/) includes raw machine-readable reports. `ssc.validation.compare_umbrae(group, reference=mask)` compares the current result and the frozen dev7 MorphACWE comparator with the same registered reference. Neither the comparator nor the reference changes production results. The tile test checks threshold crossings and probability arithmetic against independent NumPy cosine blending. Trained CPU/GPU equivalence, reference maximum blending and scientific agreement on labelled masks remain release checks.
 

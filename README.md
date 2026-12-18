@@ -1,6 +1,6 @@
 # Sheffield Solar Catalog
 
-**Under development · 0.2.0.dev14 · Python 3.10 or later**
+**Under development · 0.2.0.dev17 · Python 3.10 or later**
 
 [Project website](https://gyengen.github.io/SheffieldSolarCatalog/) · [Get started](https://gyengen.github.io/SheffieldSolarCatalog/start/) · [Examples](https://gyengen.github.io/SheffieldSolarCatalog/gallery/) · [API reference](https://gyengen.github.io/SheffieldSolarCatalog/api/setup/) · [Verification](VERIFICATION.md)
 
@@ -41,7 +41,7 @@ ssc inspect my-example
 ssc verify my-example
 ```
 
-On Windows PowerShell, use `.venv\Scripts\Activate.ps1` to activate the environment. To install the packaged wheel, run `python -m pip install dist/sheffield_solar_catalog-0.2.0.dev14-py3-none-any.whl`.
+On Windows PowerShell, use `.venv\Scripts\Activate.ps1` to activate the environment. To install the packaged wheel, run `python -m pip install dist/sheffield_solar_catalog-0.2.0.dev17-py3-none-any.whl`.
 
 ```python
 import ssc
@@ -197,7 +197,7 @@ GROUP BY time, noaa, harpnum;
 - [Long runs, recovery, relocation and selection](docs/STREAMING.md)
 - [Data dictionary](docs/DATA_DICTIONARY.md) and [manifest schema](ssc/run.schema.json)
 - [Model card](docs/MODEL_CARD.md), [alignment](docs/ALIGNMENT.md) and [current limitations](docs/KNOWN_ISSUES.md)
-- [Reproducibility and benchmarks](docs/REPRODUCIBILITY.md) and [release checklist](docs/RELEASE.md)
+- [Reproducibility](docs/REPRODUCIBILITY.md) and [release checklist](docs/RELEASE.md)
 - [Changes](CHANGELOG.md), [citation metadata](CITATION.cff), [rights status](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md)
 
 The API for exploratory work remains `ssc.download()` or `ssc.load()` followed by `ssc.contour()` and `Catalog.save()`. These eager operations hold selected observations in memory. Use the default streaming workflow for a sampling inventory, resumable results and a schema 2.4 run record.

@@ -12,7 +12,7 @@ The package is a local research preview. No public release or repository tag is 
 
 For the validation study, predeclare mask overlap, detection and false-positive metrics, core-parent association, area differences and signed field statistics. Compare the fixed K-means segmentation with independent labels and report the historical MorphACWE result on identical outer masks. Follow the [publication guide](PUBLICATION.md). Review QUALITY and ARM_QUAL conventions with HMI documentation before applying bit-specific exclusions. Repeat the [HARP membership check](ALIGNMENT.md#membership-check) on additional observations. Validate recovery on the production filesystem and confirm the intended retention period.
 
-For a release candidate use `python -m pytest`, `ruff check ssc tests benchmarks` and `uv build`. Install the resulting wheel outside the source tree, execute `ssc example`, check `ssc verify` and validate its manifest. Update citation, metadata and checksum records for the exact released bytes. Add an ORCID only with consent. Recreate the DOI links once identifiers exist.
+For a release candidate use `python -m pytest`, `ruff check ssc tests` and `uv build`. Install the resulting wheel outside the source tree, execute `ssc example`, check `ssc verify` and validate its manifest. Update citation, metadata and checksum records for the exact released bytes. Add an ORCID only with consent. Recreate the DOI links once identifiers exist.
 
 
 ## Archived model release instructions (dev9)

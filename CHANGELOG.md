@@ -1,5 +1,12 @@
 # Changes
 
+## 0.2.0.dev17 · 18 December 2026
+
+- Align the homepage with the documentation and outline the planned fixed-observation performance comparison.
+- Remove the old benchmark scripts, timing reports, `ssc.benchmark()`, `ssc benchmark` and the CLI option `ssc plan --benchmark`. Use `--seconds-per-slot` with your own measured rate. Python plans still accept previously saved timing reports.
+- Move the frozen HMI area references to the verification data directory. Scientific processing and acceptance criteria are unchanged.
+- The Dev15 and Dev16 documentation updates introduced the project website, API reference and eight real-observation tutorials. Those updates used the dev14 scientific package.
+
 ## 0.2.0.dev14 · 18 December 2026
 
 - Keep all 164 case identifiers in seven suites and 14 modules. Preserve scientific processing and numerical tolerances.

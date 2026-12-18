@@ -15,7 +15,6 @@ class BuildWithChecks(build_py):
             "tests/build_hmi_fixture.py",
             "tests/data/*.json",
             "tests/data/*.npz",
-            "benchmarks/hmi-20230701.json",
         ):
             for path in Path().glob(pattern):
                 dst = target / path

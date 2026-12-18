@@ -78,11 +78,13 @@ body[data-md-color-primary] { --md-primary-fg-color: #0c607a; --md-accent-fg-col
 .ssc-home .credit {font-size:14px;color:var(--md-default-fg-color--light);margin:12px 0 0}
 .pathways {background:var(--md-code-bg-color)}
 .routes {display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
-.ssc-home .routes a {border-top:1px solid var(--md-default-fg-color--lighter);padding:20px 10px 0 0;line-height:1.55;color:inherit}
-.routes strong {display:block;font-size:21px;margin:12px 0 5px}
-.routes a:hover strong {color:var(--md-typeset-a-color)}
+.ssc-home .routes a {text-decoration:none;border-top:1px solid var(--md-default-fg-color--lighter);padding:20px 10px 0 0;line-height:1.55;color:inherit}
+.routes strong {display:flex;align-items:center;justify-content:space-between;font-size:21px;margin:0 0 6px}
+.routes strong::after {content:"↗";color:var(--md-typeset-a-color);font-size:18px}
+.ssc-home .routes a:focus-visible {outline:2px solid var(--md-typeset-a-color);outline-offset:4px}
+.routes a:hover strong {color:var(--md-typeset-a-color);text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:850px) {
-  .intro,.plate,.routes {grid-template-columns:1fr;gap:0}
+  .intro,.plate {grid-template-columns:1fr;gap:0}
   .intro {padding:44px 0 32px}
   .ssc-home .scope {margin:20px auto 0;max-width:460px;width:92%}
   .ssc-home h1 {font-size:clamp(43px,11vw,70px)}
@@ -90,12 +92,13 @@ body[data-md-color-primary] { --md-primary-fg-color: #0c607a; --md-accent-fg-col
   .actions {gap:9px;margin:24px 0 16px}
   .ssc-home .actions a {padding:12px 14px;font-size:14px;gap:8px}
   .observation,.pathways {padding:40px 0}
-  .routes {gap:25px}
+  .routes {grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
   .aim span {left:130%;font-size:10px;padding:3px}
   .scope figcaption,.release,.eyebrow {font-size:11px}
   .views {gap:0}
   .views button {font-size:13px;padding:8px}
 }
+@media(max-width:600px){.routes{grid-template-columns:1fr;gap:16px}.ssc-home .routes a{padding:14px 0 0}.routes strong{font-size:19px}}
 @media(max-width:440px){.scope figcaption,.release{font-size:10px;letter-spacing:0}.ssc-home .routes a{text-decoration:none}}
 @media(max-width:510px) {
   .views {display:grid;grid-template-columns:1fr 1fr;width:100%;text-align:center;gap:3px}

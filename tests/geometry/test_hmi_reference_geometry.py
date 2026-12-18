@@ -20,7 +20,7 @@ from ssc.validation import compare_area
 HERE = Path(__file__).resolve().parents[1]
 DATA = HERE / "data"
 GEOMETRY = json.loads((DATA / "hmi-20230701.json").read_text(encoding="utf-8"))
-REFERENCE = json.loads((HERE.parent / "benchmarks/hmi-20230701.json").read_text(encoding="utf-8"))
+REFERENCE = json.loads((DATA / "hmi-20230701-areas.json").read_text(encoding="utf-8"))
 
 
 def geometry_map(kind):

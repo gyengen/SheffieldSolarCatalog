@@ -1,7 +1,7 @@
 name: Documentation preview
 on:
   push:
-    branches: [master, preview/dev15-docs, preview/dev16-docs]
+    branches: [master, preview/dev15-docs, preview/dev16-docs, preview/dev17-cleanup]
   pull_request:
     branches: [master]
   workflow_dispatch:

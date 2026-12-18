@@ -29,7 +29,7 @@ API = {
     ),
     "data": (
         "Observations and processing",
-        "download load plan run contour example benchmark load_config clear_model_cache",
+        "download load plan run contour example load_config clear_model_cache",
     ),
     "catalogues": (
         "Catalogues and measurements",
@@ -250,6 +250,19 @@ def check_links(root):
     links = []
     for f in root.rglob("index.html"):
         s = BeautifulSoup(f.read_bytes(), "html.parser")
+        if f == root / "index.html":
+            # Use the rendered theme navigation so changes in order or URLs are visible.
+            tabs = [
+                (a.get_text(strip=True), urljoin("https://a/", a["href"]))
+                for a in s.select(".md-tabs a[href]")
+                if a["href"] not in ("", ".", "./")
+            ]
+            routes = [
+                (a.strong.get_text(strip=True), urljoin("https://a/", a["href"]))
+                for a in s.select(".routes a[href]")
+            ]
+            if not tabs or tabs != routes:
+                raise ValueError(f"Homepage sections differ from navigation: {tabs} vs {routes}")
         banner = s.select_one(".md-banner")
         if not banner or "Under development" not in banner.get_text():
             raise ValueError(f"Missing development notice on {f}")

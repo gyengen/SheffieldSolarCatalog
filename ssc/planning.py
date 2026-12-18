@@ -272,7 +272,7 @@ class Plan:
                 model["blockers"].append(
                     "Set SSC_UNET_MODEL_SHA256 to the archived checkpoint digest"
                 )
-        basis = "Supply seconds_per_slot or a comparable benchmark.json to estimate time"
+        basis = "Supply seconds_per_slot to estimate time"
         if benchmark is not None:
             if seconds_per_slot is not None:
                 raise ValueError("Choose either benchmark or seconds_per_slot")

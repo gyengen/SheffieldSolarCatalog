@@ -28,7 +28,6 @@ def _copy_inputs(work):
         "tests/build_hmi_fixture.py",
         "tests/data/*.json",
         "tests/data/*.npz",
-        "benchmarks/hmi-20230701.json",
     ):
         for p in root.glob(pattern):
             target = work / p.relative_to(root)

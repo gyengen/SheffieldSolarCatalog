@@ -8,7 +8,7 @@ Apply known rotations, reflections and shifts. Reject incompatible coordinates a
 
 ## Reference and acceptance criteria
 
-Use the [saved geometry and masks](../data/) and [reference areas](../../benchmarks/hmi-20230701.json) alongside controlled grids. The full-disc check requires registration within 0.5 pixel and relative area differences below 0.0001 on each of five rectangles. The full suite, standalone geometry and direct pytest apply the same [reference comparison](../acquisition/). Only the original 19 file hashes permit exact replay. Changed pixels or selected headers fail the July reference comparison. Matching science with changed bytes skips exact replay.
+Use the [saved geometry and masks](../data/) and [reference areas](../data/hmi-20230701-areas.json) alongside controlled grids. The full-disc check requires registration within 0.5 pixel and relative area differences below 0.0001 on each of five rectangles. The full suite, standalone geometry and direct pytest apply the same [reference comparison](../acquisition/). Only the original 19 file hashes permit exact replay. Changed pixels or selected headers fail the July reference comparison. Matching science with changed bytes skips exact replay.
 
 ## Limits
 
