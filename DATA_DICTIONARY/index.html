@@ -1,0 +1,2470 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Under development. Measure sunspots, umbrae and magnetic fields from SDO&#x2f;HMI observations with the Sheffield Solar Catalog Python library.">
+      
+      
+      
+        <link rel="canonical" href="https://gyengen.github.io/SheffieldSolarCatalog/DATA_DICTIONARY/">
+      
+      
+      
+      
+        <link rel="prev" href="../OUTPUTS/">
+      
+      
+        <link rel="next" href="../PARAMETERS/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.1.7">
+    
+    
+      
+        <title>Data dictionary - Sheffield Solar Catalog</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.eb881c21.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/ssc.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  <strong>Under development</strong>
+  <span>SSC and its documentation may change. Independent scientific validation is ongoing.</span>
+
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Sheffield Solar Catalog" class="md-header__button md-logo" aria-label="Sheffield Solar Catalog" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Sheffield Solar Catalog">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Sheffield Solar Catalog
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Data dictionary
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Use dark theme"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Use dark theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Use light theme"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Use light theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/gyengen/SheffieldSolarCatalog" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../start/" class="md-tabs__link">
+          
+  
+  Getting started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../guide/" class="md-tabs__link">
+          
+  
+  User guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../gallery/" class="md-tabs__link">
+          
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../api/setup/" class="md-tabs__link">
+          
+  
+  API reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../science/" class="md-tabs__link">
+          
+  
+  Science
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../about/" class="md-tabs__link">
+          
+  
+  About
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Sheffield Solar Catalog" class="md-nav__button md-logo" aria-label="Sheffield Solar Catalog" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Sheffield Solar Catalog">
+
+    </a>
+    Sheffield Solar Catalog
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/gyengen/SheffieldSolarCatalog" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../start/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Getting started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONFIGURATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Configuration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/hmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Real observations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TESTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Verify your installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../guide/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  User guide
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  User guide
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OUTPUTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Selecting outputs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data dictionary
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data dictionary
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sampling-and-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sampling and coverage
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#measurement-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Measurement rows
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#additional-fields-in-dev7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Additional fields in dev7
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#additional-fields-in-dev6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Additional fields in dev6
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Additional fields in dev6">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#magnetic-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Magnetic properties
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#morphology-and-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Morphology and structure
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intensity-and-contrast" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Intensity and contrast
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#measurement-quality" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Measurement quality
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#active-region-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Active-region properties
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#images-and-provenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Images and provenance
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PARAMETERS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Parameters
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../STREAMING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Long runs and recovery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../REPRODUCIBILITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reproducibility
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../POTENTIAL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Potential fields
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MODEL_RELEASE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Model installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../gallery/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Examples
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Examples
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gallery/01_catalogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Your first catalogue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gallery/02_validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Validating measurements
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  API reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Setup and verification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Observations and processing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/catalogues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalogues and measurements
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Observations and options
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../science/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Science
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Science
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MODEL_CARD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Segmentation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ALIGNMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Alignment and membership
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../VERIFICATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Verification results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../KNOWN_ISSUES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Known limitations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../about/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  About
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  About
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CHANGELOG/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release history
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_3" id="__nav_7_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Maintainer notes
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Maintainer notes
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PUBLICATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Publication planning
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RELEASE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release checklist
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_4" id="__nav_7_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Archive
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Archive
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../VALIDATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  dev8 validation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../REVIEW/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  dev1 review
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sampling-and-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sampling and coverage
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#measurement-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Measurement rows
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#additional-fields-in-dev7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Additional fields in dev7
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#additional-fields-in-dev6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Additional fields in dev6
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Additional fields in dev6">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#magnetic-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Magnetic properties
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#morphology-and-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Morphology and structure
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intensity-and-contrast" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Intensity and contrast
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#measurement-quality" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Measurement quality
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#active-region-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Active-region properties
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#images-and-provenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Images and provenance
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="ssc-schema-24">SSC schema 2.4<a class="headerlink" href="#ssc-schema-24" title="Permanent link">&para;</a></h1>
+<p>Use <code>ssc.describe("area_msh")</code> for one definition or <code>ssc.describe()</code> for all available fields. Streamed manifests include <code>field_definitions</code> for the selected table columns and <code>method.measurement_status</code> for their evidence. Magnetic measurements, including all magnetogram statistics, fluxes, modelled fields and their derivatives, are experimental. Position and area have numerical tests conditional on the mask and WCS. Independent umbral boundary validation remains open.</p>
+<p>An <code>unsplit</code> parent has only whole-spot measurements. Its <code>umbra_count</code> and <code>has_umbra</code> describe detected cores. A zero count cannot establish physical absence. Its <code>umbra_fraction</code> is missing. In FITS, <code>NUNSPLIT</code> gives the number of such parents, <code>UMBMETH</code> records K-means and <code>MAGSTAT</code> marks experimental magnetic data. An unsplit ID occurs in <code>WHOLE_SPOT</code> and neither subregion extension.</p>
+<p>Each streamed catalogue has a run ID and a portable <code>catalog_metadata.json</code> matching <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/ssc/run.schema.json">run.schema.json</a>. All date/time values in the tables represent UTC. A bare timestamp is UTC. The manifest preserves original FITS time strings and records their scale conventions. A FITS <code>T_REC</code> with suffix <code>_TAI</code> denotes the nominal slot. <code>DATE-OBS</code> usually denotes exposure start. For the 1 July 2023 test, 12:00 TAI corresponds to 11:59:23 UTC and exposure began at 11:59:08.900 UTC. The difference was 14.1 seconds.</p>
+<p>The <code>detections</code> section counts whole spots, unsplit parents and umbral components from the committed continuum rows only. Counts are per exposure and HARP. Repeated observations of one physical spot contribute repeatedly.</p>
+<h2 id="sampling-and-coverage">Sampling and coverage<a class="headerlink" href="#sampling-and-coverage" title="Permanent link">&para;</a></h2>
+<p>Requested slots are <code>start + i × cadence</code> before the exclusive end. SSC matches the nearest unused continuum record time within the lesser of 45 s and half the requested cadence. It pairs the nearest unused magnetogram by exposure time within the lesser of 60 s and half the cadence. Ties prefer earlier times. All bitmaps with the nearest HARP record time within <code>harp_tolerance_minutes</code> are eligible. A HARP can serve several observations. Only one record per HARPNUM per HARP time is used.</p>
+<table>
+<thead>
+<tr>
+<th>Coverage state</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>detections</code></td>
+<td>At least one measured spot</td>
+</tr>
+<tr>
+<td><code>no_spots</code></td>
+<td>Numbered region processed with no retained detections</td>
+</tr>
+<tr>
+<td><code>no_numbered_harp</code></td>
+<td>HARP files available but none has a NOAA number</td>
+</tr>
+<tr>
+<td><code>missing_continuum</code>, <code>missing_magnetogram</code>, <code>missing_harp</code></td>
+<td>Absent or unmatched input</td>
+</tr>
+<tr>
+<td><code>rejected_quality</code></td>
+<td>Conservative screening excluded one or more files</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>Processing failed at the recorded stage</td>
+</tr>
+<tr>
+<td><code>pending</code></td>
+<td>Processing did not reach a final decision</td>
+</tr>
+</tbody>
+</table>
+<p><code>coverage.slot</code> is the requested UTC timestamp. <code>actual</code> is the matched continuum exposure. <code>flags</code> is a JSON list of raw quality warnings. <code>stale=1</code> preserves a previous result privately after an unsuccessful retry. <code>stage</code> and <code>reason</code> describe failures. A finished execution can have incomplete coverage. The default <code>flag</code> policy records nonzero and unknown QUALITY and available nonzero ARM_QUAL. <code>strict</code> quality rejects those warnings. This is conservative screening, without an instrument-specific interpretation of each bit. Missing ARM_QUAL alone is allowed. Partial HARP lists can be indistinguishable from complete downloads without an independent JSOC record census.</p>
+<h2 id="measurement-rows">Measurement rows<a class="headerlink" href="#measurement-rows" title="Permanent link">&para;</a></h2>
+<p>The full index holds every field. Public tables follow the <a href="../OUTPUTS/">selected columns</a>. Empty CSV fields and SQL NULL mean unavailable. An actual measured zero remains zero.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spot_key</code></td>
+<td>Primary key made from feature_id and obs_type</td>
+</tr>
+<tr>
+<td><code>feature_id</code></td>
+<td>UTC exposure to microseconds, HARPNUM, NOAA, feature name and local spot_id, separated by slashes</td>
+</tr>
+<tr>
+<td><code>time</code>, <code>noaa</code>, <code>harpnum</code></td>
+<td>Continuum exposure UTC, NOAA region and HMI patch number</td>
+</tr>
+<tr>
+<td><code>obs_type</code></td>
+<td><code>continuum</code> or <code>magnetogram</code></td>
+</tr>
+<tr>
+<td><code>quantity</code>, <code>unit</code></td>
+<td>Limb-corrected continuum intensity, normally DN/s, or radial field estimated from line-of-sight data, normally G. Units come from BUNIT. Missing units read <code>unknown</code></td>
+</tr>
+<tr>
+<td><code>feature</code></td>
+<td><code>whole_spot</code> includes all cores. <code>umbra</code> identifies one connected core. For resolved parents <code>penumbra_only</code> subtracts every core from its parent, including when the remaining pixels are disconnected</td>
+</tr>
+<tr>
+<td><code>spot_id</code>, <code>parent_spot_id</code></td>
+<td>One-based component ID and enclosing whole-spot ID. A penumbra-only mask shares its outer ID. A completely empty difference mask has no row</td>
+</tr>
+<tr>
+<td><code>n_pixels</code>, <code>n_valid</code>, <code>valid_fraction</code></td>
+<td>Mask size, finite image samples and their ratio. The two observation types can have different valid counts</td>
+</tr>
+<tr>
+<td><code>x_arcsec</code>, <code>y_arcsec</code>, <code>r_arcsec</code></td>
+<td>Unweighted pixel centroid transformed to helioprojective coordinates and distance from map origin in arcseconds</td>
+</tr>
+<tr>
+<td><code>theta_deg</code></td>
+<td>Position angle from positive map x toward positive y, in degrees</td>
+</tr>
+<tr>
+<td><code>lat_deg</code>, <code>lcm_deg</code>, <code>lon_deg</code></td>
+<td>Stonyhurst latitude and longitude, then Carrington longitude modulo 360°, all in degrees</td>
+</tr>
+<tr>
+<td><code>area_deg2</code>, <code>area_msh</code>, <code>area_km2</code></td>
+<td>Full spherical Jacobian at pixel centres, expressed in square degrees, millionths of a solar hemisphere and square kilometres</td>
+</tr>
+<tr>
+<td><code>spherical_area_deg2</code>, <code>spherical_area_msh</code>, <code>spherical_area_km2</code></td>
+<td>Comparison <code>spherical_corners_v1</code> using two spherical triangles per pixel. Same units as the primary columns</td>
+</tr>
+<tr>
+<td><code>area_method</code></td>
+<td>Primary estimator identifier. New rows use <code>spherical_jacobian_v1</code>. Reading previously saved dev4 measurements adds the label <code>gradient_product_v1</code> without recalculating the values</td>
+</tr>
+<tr>
+<td><code>sum</code>, <code>mean</code>, <code>min</code>, <code>max</code>, <code>std</code></td>
+<td>Statistics over finite samples, using population standard deviation. Sum of field samples has no pixel-area factor and cannot be interpreted as flux</td>
+</tr>
+</tbody>
+</table>
+<p>The Jacobian uses both angular derivatives along both image axes and the cosine of heliographic latitude. SSC uses centred differences in degrees per pixel, so the determinant has units of square degrees. Multiplication by (π/180)² gives steradians. The area conversion uses a radius of 695,700 km. One millionth of a solar hemisphere is 2π/1,000,000 steradians. A missing central coordinate or an invalid neighbour required for a derivative gives an undefined pixel area. Longitude is singular at an exact pole. The corner calculation requires four finite corners. Any missing geometric contribution leaves the total for that estimator undefined. The SQLite metadata table records both method identifiers and the radius. FITS headers carry <code>AREAMETH</code>, <code>AREACOMP</code> and <code>AREARAD</code>. The public SQLite <code>features</code> view uses one continuum row per local feature. Select <code>whole_spot</code> when counting spots. Neither the two images nor the three masks are mutually exclusive partitions. IDs are local to an exposure and HARP. Overlapping HARPs can include shared detections, reported in the alignment metadata. No tracking across time is implied.</p>
+<h2 id="additional-fields-in-dev7">Additional fields in dev7<a class="headerlink" href="#additional-fields-in-dev7" title="Permanent link">&para;</a></h2>
+<p>See <a href="../POTENTIAL/">magnetic structure and model profiles</a> for all three optional tables. The ordinary catalogue also gains the following fields when requesting all columns or naming them individually.</p>
+<table>
+<thead>
+<tr>
+<th>Fields</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>flux_imbalance, centroid_offset_px</td>
+<td>Signed divided by unsigned magnetic flux, and image-plane distance between the geometric and absolute-flux centroids. Both require nonzero unsigned flux.</td>
+</tr>
+<tr>
+<td>solidity, convexity</td>
+<td>Image-plane mask area divided by convex hull area, and hull perimeter divided by mask perimeter. Both perimeters use four-direction Crofton estimates.</td>
+</tr>
+<tr>
+<td>boundary_box_dimension</td>
+<td>Exploratory box-counting slope of the inner mask boundary on a dyadic pixel grid anchored at the local bounding box. Requires at least 16 pixels on the shorter side. This is a finite-resolution descriptor.</td>
+</tr>
+<tr>
+<td>intensity_skewness, field_skewness, intensity_excess_kurtosis, field_excess_kurtosis</td>
+<td>Standardised third and fourth population moments of valid values, subtracting three from the fourth. At least four valid samples and nonzero variance are required.</td>
+</tr>
+<tr>
+<td>boundary_intensity, boundary_field_g</td>
+<td>Mean continuum intensity and mean absolute estimated radial field in G on umbral pixels adjacent to the penumbra in four-connectivity. These are inner-edge samples. The field is estimated from line-of-sight data.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="additional-fields-in-dev6">Additional fields in dev6<a class="headerlink" href="#additional-fields-in-dev6" title="Permanent link">&para;</a></h2>
+<h3 id="magnetic-properties">Magnetic properties<a class="headerlink" href="#magnetic-properties" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Fields</th>
+<th>Calculation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>positive_flux_mx, negative_flux_mx</td>
+<td>Sum positive and negative radial field contributions separately. Negative flux retains its sign. Each sample in gauss is multiplied by its magnetogram surface area in km² and by 10¹⁰ cm²/km².</td>
+</tr>
+<tr>
+<td>signed_flux_mx, unsigned_flux_mx</td>
+<td>Positive plus negative, and positive minus negative, respectively. Only complete masks with recognised field units yield flux. These are radial estimates from line-of-sight observations.</td>
+</tr>
+<tr>
+<td>flux_valid_fraction</td>
+<td>Fraction of the mask's surface area with usable magnetic samples. Unknown geometry or units give a missing value.</td>
+</tr>
+<tr>
+<td>x_px, y_px, magnetic_x_px, magnetic_y_px</td>
+<td>Geometric and absolute-flux-weighted centres in zero-based prepared full-disc pixels. A zero unsigned flux has no magnetic centre.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="morphology-and-structure">Morphology and structure<a class="headerlink" href="#morphology-and-structure" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Fields</th>
+<th>Calculation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>diameter_km</td>
+<td>Equivalent diameter of a circle of the same surface area, 2√(area_km2/π).</td>
+</tr>
+<tr>
+<td>perimeter_px, circularity</td>
+<td>Image-plane four-direction Crofton perimeter P including hole edges, and 4π times the pixel count divided by P². Digitisation can give values above one.</td>
+</tr>
+<tr>
+<td>eccentricity, orientation_deg</td>
+<td>Derived from the eigenvalues and principal axis of the image-plane pixel covariance. Angle increases from +x towards +y modulo 180°. An isotropic mask has undefined orientation.</td>
+</tr>
+<tr>
+<td>umbra_count, has_umbra, umbra_fraction</td>
+<td>Number and presence of cores in the parent. The ratio of core surface area to whole-spot area is defined on resolved whole spots only.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="intensity-and-contrast">Intensity and contrast<a class="headerlink" href="#intensity-and-contrast" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Fields</th>
+<th>Calculation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>background_intensity, intensity_contrast</td>
+<td>Local quiet-Sun proxy using the median positive finite continuum outside retained spots in the rectangular HARP cutout. Contrast is mean intensity divided by that median minus one. Other activity in the cutout can bias this proxy.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="measurement-quality">Measurement quality<a class="headerlink" href="#measurement-quality" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Fields</th>
+<th>Calculation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mu, limb_distance_arcsec</td>
+<td>Cosine of the centroid viewing angle from the observer distance and apparent separation, and observed angular radius minus centroid distance.</td>
+</tr>
+<tr>
+<td>area_disagreement</td>
+<td>Absolute fractional difference relative to the independent spherical-corner area.</td>
+</tr>
+<tr>
+<td>nn_mean_probability, nn_boundary_probability</td>
+<td>Outer U-Net score averaged over the mask and over the inner pixel boundary using a four-connected erosion. These are uncalibrated whole-spot diagnostics even on umbral rows. Synthetic runs have no scores. Read persisted scores from the measurement table. Recomputing from saved labels alone cannot recover the network output.</td>
+</tr>
+<tr>
+<td>quality_flags</td>
+<td>Pipe-separated feature warnings or ok. Flags retain the measurement.</td>
+</tr>
+</tbody>
+</table>
+<p>Warnings include near_limb (μ below 0.3 or unavailable), area_mismatch (fraction above 0.01), missing_geometry, cutout_edge, missing_samples, no_background, unsplit, legacy no_umbra, flux_unavailable and overlapping_harp. These thresholds are screening choices, not instrument uncertainty estimates. All records in a HARP sharing any detected pixels receive the overlap flag. A mask touching only the interior bitmap boundary may still be truncated.</p>
+<h3 id="active-region-properties">Active-region properties<a class="headerlink" href="#active-region-properties" title="Permanent link">&para;</a></h3>
+<p>Regional totals use only whole-spot continuum areas and whole-spot magnetic fluxes, with counts of distinct local spots and cores from continuum rows. Any unavailable contribution makes the corresponding total unavailable. A quiet patch has zero detected spot area and flux, which says nothing about the magnetic field outside spots. Regional quality combines all feature warnings. Never add regional totals across overlapping HARPs without resolving shared pixels.</p>
+<p>For optional polarity separation, tilt and polarity inversion lines, see <a href="../POTENTIAL/#magnetic_structure">magnetic structure</a>. These diagnostics use the full rectangular patch, including quiet pixels.</p>
+<h2 id="images-and-provenance">Images and provenance<a class="headerlink" href="#images-and-provenance" title="Permanent link">&para;</a></h2>
+<p>From dev10, <code>model.harp_member_codes</code> records the accepted HMI bitmap values.
+Each entry in <code>observations[].alignment.harps[]</code> reports <code>member_pixels</code> on
+the aligned grid before continuum filtering. A <code>no_members</code> status means
+the patch has no member pixels at this time. Its regional row still records
+zero detections. Check this status before interpreting a zero as an observed
+quiet region. The YOLO report records the same codes in <code>harp_member_codes</code>.</p>
+<p>Regional FITS primary data contain the prepared cutout, units, WCS, time, NOAA, HARPNUM, inclusive zero-based ROI corners in the parent image and a processing history. Label extensions <code>WHOLE_SPOT</code>, <code>UMBRA</code> and <code>PENUMBRA_ONLY</code> use zero for background. <code>LAT</code> and <code>LON</code> store Stonyhurst degrees. The historical group attributes <code>penumbra</code> and <code>penumbra_mask</code> retain their whole-spot meaning. Prefer <code>group.label_mask("whole_spot")</code> or <code>group.penumbra_only_mask</code>.</p>
+<p>The manifest records settings, source digest, method, checkpoint identity, query strings, FITS inventory, execution segments, flags, offsets, staged timings, output hashes and one entry per requested slot. The segment records Python, libraries, platform, thread settings, device information when available and numerical options. A file SHA-256 covers the original bytes. The source SHA-256 combines each installed SSC Python filename, a zero byte, the file bytes and a zero byte in sorted filename order. Timing fields are seconds. <code>segmentation</code> includes <code>prepare_and_align</code> and <code>inference</code>. Do not add a parent timer to its children.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Sheffield Solar Catalog · Solar observations courtesy of NASA/SDO and the HMI science team
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.tabs","navigation.sections","navigation.indexes","navigation.top","content.code.copy","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.40ef154a.min.js"></script>
+      
+      
+        <script src="../assets/ssc.js"></script>
+      
+    
+  </body>
+</html>
