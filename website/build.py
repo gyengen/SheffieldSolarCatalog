@@ -95,6 +95,9 @@ def check_links(root):
     links = []
     for f in root.rglob("index.html"):
         s = BeautifulSoup(f.read_bytes(), "html.parser")
+        banner = s.select_one(".md-banner")
+        if not banner or "Under development" not in banner.get_text():
+            raise ValueError(f"Missing development notice on {f}")
         pages[f] = {t["id"] for t in s.select("[id]")}
         for t in s.select("a[href],img[src],script[src],link[rel=stylesheet]"):
             u = urlsplit(
@@ -124,6 +127,7 @@ def main():
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / "docs", DOCS)
     shutil.copytree(ROOT / "website/assets", DOCS / "assets")
+    shutil.copytree(ROOT / "website/overrides", OUT / "overrides")
     shutil.copyfile(ROOT / "zensical.toml", OUT / "zensical.toml")
     shutil.copytree(ROOT / "ssc", OUT / "ssc", ignore=shutil.ignore_patterns("__pycache__"))
     for name in ("VERIFICATION", "TESTING", "CHANGELOG"):

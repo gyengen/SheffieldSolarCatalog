@@ -1,6 +1,6 @@
 [project]
 site_name = "Sheffield Solar Catalog"
-site_description = "Measure sunspots, umbrae and magnetic fields from SDO/HMI observations with the Sheffield Solar Catalog Python library."
+site_description = "Under development. Measure sunspots, umbrae and magnetic fields from SDO/HMI observations with the Sheffield Solar Catalog Python library."
 site_url = "https://gyengen.github.io/SheffieldSolarCatalog/"
 repo_url = "https://github.com/gyengen/SheffieldSolarCatalog"
 repo_name = "GitHub"
@@ -39,6 +39,7 @@ nav = [
   ] }
 ]
 [project.theme]
+custom_dir = "overrides"
 logo = "assets/mark.svg"
 favicon = "assets/mark.svg"
 features = ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "content.code.copy", "search.highlight"]

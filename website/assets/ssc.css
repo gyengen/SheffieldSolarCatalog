@@ -120,3 +120,18 @@ body[data-md-color-primary] { --md-primary-fg-color: #0c607a; --md-accent-fg-col
   .formats strong {width:100%;margin-bottom:4px}
   .outputs {font-size:15px}
 }
+
+/* Use one root-relative size for commands, including generated API signatures. */
+.md-typeset :is(code, pre), .md-typeset .jp-OutputArea .jp-RenderedText pre {font-size:.7rem}
+.md-typeset :is(h1,h2,h3,h4,h5,h6) code {line-height:1.55;overflow-wrap:anywhere}
+.md-typeset .doc-heading {line-height:1.15}
+.md-typeset td code {overflow-wrap:normal;word-break:normal}
+.md-typeset div.arithmatex {max-width:100%;overflow-x:auto}
+
+/* Development status is visible on every landing page, including deep links. */
+.md-banner {background:#fff1d9;color:#492504}
+.md-banner .md-banner__inner {display:flex;align-items:baseline;justify-content:center;gap:4px 14px;flex-wrap:wrap;text-align:center;font-size:.7rem;line-height:1.45;padding:10px 16px;margin:0 auto}
+.md-banner strong {font-weight:700;color:#893600}
+@media(max-width:600px) {
+  .md-banner .md-banner__inner {font-size:.65rem;padding:8px 15px}
+}

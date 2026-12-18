@@ -14,6 +14,8 @@ Open [the local preview](http://127.0.0.1:8000/). The GitHub Actions workflow pr
 
 ## Editing the site
 
+The shared notice in `website/overrides/main.html` identifies SSC as under development. The build checks every documentation page for this notice. When the software is ready for stable release, update the template, the build check, the site description and the homepage version label together.
+
 Edit navigation in `zensical.toml`, content in `docs/` and styling and interactions in `website/assets/`. The builder replaces `build/website/` on each run. It stages the existing testing, verification and changelog pages, resolves repository links and generates four reference pages from the public API. Update the groups in `website/build.py` when exports change. Reinstall SSC after changing its source.
 
 The build executes both trusted notebooks in `examples/` with the installed package in separate temporary directories. It captures figures, tables and printed results, and distributes the unexecuted source notebooks. The examples use generated data. The build needs no JSOC credentials, model weights, GPU or FITS archive.

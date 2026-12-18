@@ -11,7 +11,7 @@ hide: [navigation, toc]
 <h1>Sheffield<br>Solar Catalog</h1>
 <p>Measure sunspot positions, shapes, brightness and magnetic flux from SDO/HMI observations. Trace each result back to its image and mask.</p>
 <div class="actions"><a class="primary" href="start/">Get started <span aria-hidden="true">→</span></a><a href="gallery/">Explore examples</a></div>
-<div class="release">Research preview &nbsp; · &nbsp; SSC @VERSION@ &nbsp; · &nbsp; Python 3.10+</div>
+<div class="release">Under development &nbsp; · &nbsp; SSC @VERSION@ &nbsp; · &nbsp; Python 3.10+</div>
 </div>
 <figure class="scope">
 <div class="orbit"><img src="assets/disc.jpg" width="1873" height="1873" alt="Contrast-enhanced SDO/HMI continuum, with a large sunspot group in the upper right quadrant.">
