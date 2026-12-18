@@ -62,17 +62,34 @@ See [magnetic structure and model profiles](POTENTIAL.md) for all three optional
 
 ## Additional fields in dev6
 
+### Magnetic properties
+
 | Fields | Calculation |
 |---|---|
 | positive_flux_mx, negative_flux_mx | Sum positive and negative radial field contributions separately. Negative flux retains its sign. Each sample in gauss is multiplied by its magnetogram surface area in km² and by 10¹⁰ cm²/km². |
 | signed_flux_mx, unsigned_flux_mx | Positive plus negative, and positive minus negative, respectively. Only complete masks with recognised field units yield flux. These are radial estimates from line-of-sight observations. |
 | flux_valid_fraction | Fraction of the mask's surface area with usable magnetic samples. Unknown geometry or units give a missing value. |
 | x_px, y_px, magnetic_x_px, magnetic_y_px | Geometric and absolute-flux-weighted centres in zero-based prepared full-disc pixels. A zero unsigned flux has no magnetic centre. |
+
+### Morphology and structure
+
+| Fields | Calculation |
+|---|---|
 | diameter_km | Equivalent diameter of a circle of the same surface area, 2√(area_km2/π). |
 | perimeter_px, circularity | Image-plane four-direction Crofton perimeter P including hole edges, and 4π times the pixel count divided by P². Digitisation can give values above one. |
 | eccentricity, orientation_deg | Derived from the eigenvalues and principal axis of the image-plane pixel covariance. Angle increases from +x towards +y modulo 180°. An isotropic mask has undefined orientation. |
 | umbra_count, has_umbra, umbra_fraction | Number and presence of cores in the parent. The ratio of core surface area to whole-spot area is defined on resolved whole spots only. |
+
+### Intensity and contrast
+
+| Fields | Calculation |
+|---|---|
 | background_intensity, intensity_contrast | Local quiet-Sun proxy using the median positive finite continuum outside retained spots in the rectangular HARP cutout. Contrast is mean intensity divided by that median minus one. Other activity in the cutout can bias this proxy. |
+
+### Measurement quality
+
+| Fields | Calculation |
+|---|---|
 | mu, limb_distance_arcsec | Cosine of the centroid viewing angle from the observer distance and apparent separation, and observed angular radius minus centroid distance. |
 | area_disagreement | Absolute fractional difference relative to the independent spherical-corner area. |
 | nn_mean_probability, nn_boundary_probability | Outer U-Net score averaged over the mask and over the inner pixel boundary using a four-connected erosion. These are uncalibrated whole-spot diagnostics even on umbral rows. Synthetic runs have no scores. Read persisted scores from the measurement table. Recomputing from saved labels alone cannot recover the network output. |
@@ -80,7 +97,11 @@ See [magnetic structure and model profiles](POTENTIAL.md) for all three optional
 
 Warnings include near_limb (μ below 0.3 or unavailable), area_mismatch (fraction above 0.01), missing_geometry, cutout_edge, missing_samples, no_background, unsplit, legacy no_umbra, flux_unavailable and overlapping_harp. These thresholds are screening choices, not instrument uncertainty estimates. All records in a HARP sharing any detected pixels receive the overlap flag. A mask touching only the interior bitmap boundary may still be truncated.
 
+### Active-region properties
+
 Regional totals use only whole-spot continuum areas and whole-spot magnetic fluxes, with counts of distinct local spots and cores from continuum rows. Any unavailable contribution makes the corresponding total unavailable. A quiet patch has zero detected spot area and flux, which says nothing about the magnetic field outside spots. Regional quality combines all feature warnings. Never add regional totals across overlapping HARPs without resolving shared pixels.
+
+For optional polarity separation, tilt and polarity inversion lines, see [magnetic structure](POTENTIAL.md#magnetic_structure). These diagnostics use the full rectangular patch, including quiet pixels.
 
 ## Images and provenance
 

@@ -9,7 +9,7 @@ hide: [navigation, toc]
 <div class="welcome">
 <div class="eyebrow"><span></span> Solar physics &nbsp; / &nbsp; Python library</div>
 <h1>Sheffield<br>Solar Catalog</h1>
-<p>Turn SDO/HMI observations into a catalogue of sunspots. Trace each measurement back to its image, magnetic field and segmentation mask.</p>
+<p>Measure sunspot positions, shapes, brightness and magnetic flux from SDO/HMI observations. Trace each result back to its image and mask.</p>
 <div class="actions"><a class="primary" href="start/">Get started <span aria-hidden="true">→</span></a><a href="gallery/">Explore examples</a></div>
 <div class="release">Research preview &nbsp; · &nbsp; SSC @VERSION@ &nbsp; · &nbsp; Python 3.10+</div>
 </div>
@@ -24,12 +24,14 @@ hide: [navigation, toc]
 <section class="frame observation" id="observation">
 <div class="eyebrow">Observation &nbsp; / &nbsp; HARP 9729</div>
 <h2>Inside active region NOAA 13354</h2>
-<p>Switch views to compare the same patch of the Sun in intensity, segmentation and magnetic field.</p>
-<div class="views" role="group" aria-label="Observation layer">
+<p>Explore how SSC transforms solar observations into sunspot masks, magnetic field measurements and catalogues for research.</p>
+<div class="views" role="group" aria-label="Observation and catalogue views">
 <button type="button" aria-pressed="false" data-layer="intensity">Continuum</button>
 <button type="button" aria-pressed="true" data-layer="masks">SSC contours</button>
 <button type="button" aria-pressed="false" data-layer="field">Magnetic field</button>
+<button type="button" aria-pressed="false" data-layer="output">Output</button>
 </div>
+<div class="image-view">
 <div class="plate">
 <img width="891" height="560" src="assets/masks.png" alt="Detected whole spots and umbrae in NOAA 13354" id="region">
 <div class="readout">
@@ -43,6 +45,24 @@ hide: [navigation, toc]
 <a href="science/">How SSC measures a spot &nbsp;→</a>
 </div></div>
 <p class="credit">Continuum shown in false colour. Images courtesy of NASA/SDO and the HMI science team. <a href="science/#reference-observation">Data and processing details</a></p>
+</div>
+<div id="output" class="outputs" hidden>
+<h3>From observations to scientific measurements</h3>
+<p>SSC links sunspots, umbrae and penumbrae to their active regions. Choose from 70 catalogue columns and optional magnetic modelling tables.</p>
+<div class="output-grid">
+<a href="DATA_DICTIONARY/#measurement-rows"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg><span><strong>Position and geometry</strong>Heliographic latitude, Carrington longitude, central meridian distance and corrected surface area.</span></a>
+<a href="DATA_DICTIONARY/#morphology-and-structure"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10Q1 4 9 3T20 8Q24 14 18 18T7 20Q2 19 3 10ZM8 11Q7 7 12 8T16 14Q13 18 10 15Z"/></svg><span><strong>Morphology and structure</strong>Diameter, perimeter, eccentricity, orientation, circularity and the fraction of each spot covered by umbrae.</span></a>
+<a href="DATA_DICTIONARY/#intensity-and-contrast"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg><span><strong>Intensity and contrast</strong>Continuum brightness, contrast against the local quiet Sun and intensity along the umbral boundary.</span></a>
+<a href="DATA_DICTIONARY/#magnetic-properties"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h5v10a3 3 0 0 0 6 0V4h5v10a8 8 0 0 1-16 0ZM4 9h5m6 0h5"/></svg><span><strong>Magnetic properties</strong>Estimated radial field, signed and unsigned flux, polarity imbalance and magnetic centroids.</span></a>
+<a href="DATA_DICTIONARY/#active-region-properties"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 16a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 8a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 14l8-4M5 16h.1M19 8h.1M5 5v4M3 7h4m10 10h4"/></svg><span><strong>Active-region properties</strong>Spot and umbra counts, total area and flux, plus optional polarity separation, tilt and inversion lines.</span></a>
+<a href="POTENTIAL/#potential_field"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 20h20M3 17C3-2 21-2 21 17M6 17C6 4 18 4 18 17M9 17C9 10 15 10 15 17"/></svg><span><strong>Magnetic field modelling</strong>Optional profiles of the potential field, magnetic energy, pressure and decay index at different heights.</span></a>
+<a href="DATA_DICTIONARY/#measurement-quality"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6ZM8 12l3 3 5-6"/></svg><span><strong>Quality and reproducibility</strong>Segmentation scores, quality flags, observation coverage, processing settings and input file checksums.</span></a>
+<a href="DATA_DICTIONARY/#images-and-provenance"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span><strong>Images and segmentation</strong>Continuum images, magnetic maps, labelled masks, feature contours and solar coordinate grids.</span></a>
+</div>
+<div class="formats"><strong>Export formats</strong><span>CSV</span><span>SQLite</span><span>Parquet</span><span>FITS</span><span>PNG</span><span>PDF</span><span>HTML</span></div>
+<div class="output-links"><a href="DATA_DICTIONARY/">Explore all measurements →</a><a href="gallery/01_catalogue/">View example catalogue →</a></div>
+<p class="caution">Magnetic measurements and modelling products are experimental.</p>
+</div>
 </section>
 <section class="pathways"><div class="frame">
 <div class="eyebrow">Documentation</div><h2>Work with SSC</h2>
