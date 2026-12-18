@@ -2,12 +2,14 @@
 
 import ast
 import base64
+import inspect
 import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+from html import escape
 from importlib.metadata import version
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -70,23 +72,99 @@ def notebooks():
             print("Executed", name, flush=True)
 
 
+def signature(name, obj):
+    """Show the installed public callable, even when a module shares its name."""
+    sig = inspect.signature(obj).replace(return_annotation=inspect.Signature.empty)
+    prefix = f"ssc.{name}"
+    if len(prefix + str(sig)) <= 72:
+        return prefix + str(sig)
+    lines = [prefix + "("]
+    keyword_only = False
+    params = list(sig.parameters.values())
+    for i, param in enumerate(params):
+        if param.kind == inspect.Parameter.VAR_POSITIONAL:
+            keyword_only = True
+        if param.kind == inspect.Parameter.KEYWORD_ONLY and not keyword_only:
+            lines.append("    *,")
+            keyword_only = True
+        lines.append(f"    {param},")
+        if param.kind == inspect.Parameter.POSITIONAL_ONLY and (
+            i + 1 == len(params) or params[i + 1].kind != param.kind
+        ):
+            lines.append("    /,")
+    return "\n".join([*lines, ")"])
+
+
 def api():
+    import ssc
+
     (DOCS / "api").mkdir()
-    module = ast.parse((ROOT / "ssc/__init__.py").read_text(encoding="utf-8"))
-    exports = next(
-        ast.literal_eval(n.value)
-        for n in module.body
-        if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", None) == "__all__"
-    )
-    documented = set()
-    for slug, (title, names) in API.items():
-        page = [f"# {title}", ""]
-        for name in names.split():
-            documented.add(name)
-            page.extend([f"::: ssc.{name}", ""])
-        (DOCS / "api" / (slug + ".md")).write_text("\n".join(page), encoding="utf-8")
-    if documented != set(exports) - {"__version__"}:
-        raise ValueError("Update website/build.py to match ssc.__all__")
+    text = (ROOT / "website/api.md").read_text(encoding="utf-8")
+    entries = {}
+    for section in re.split(r"^## ", text, flags=re.MULTILINE)[1:]:
+        heading, body = section.strip().split("\n", 1)
+        name, task = heading.split(" | ", 1)
+        if name in entries:
+            raise ValueError(f"Duplicate API entry for {name}")
+        entries[name] = (task, body.strip())
+
+    names = [name for _, group in API.values() for name in group.split()]
+    if sorted(names) != sorted(entries) or set(names) != set(ssc.__all__) - {"__version__"}:
+        raise ValueError("Keep website/api.md and API groups in sync with ssc.__all__")
+
+    for slug, (title, group) in API.items():
+        intro = "Choose a task to see its signature and example."
+        if slug == "types":
+            intro += " In a constructor signature, `<factory>` creates a fresh default for each instance."
+        page = [f"# {title}", "", intro, ""]
+        sections = []
+        for name in group.split():
+            task, body = entries[name]
+            obj = getattr(ssc, name)
+            page.append(f"- [{task}](#ssc.{name}) · `ssc.{name}`")
+            sections.extend([f"## ssc.{name} {{#ssc.{name}}}", "", f"**{task}**", ""])
+            call = signature(name, obj)
+            if "\n" in call or inspect.isclass(obj):
+                sections.extend(
+                    [
+                        '<details class="ssc-signature"><summary>Full signature</summary>',
+                        f"<pre><code>{escape(call)}</code></pre>",
+                        "</details>",
+                        "",
+                    ]
+                )
+            else:
+                sections.extend([f"`{call}`", ""])
+            examples = re.findall(r"^```python\n(.*?)^```", body, re.MULTILINE | re.DOTALL)
+            if not examples:
+                raise ValueError(f"Missing example for {name}")
+            for example in examples:
+                # Bind argument names and arity without executing downloads or inference.
+                for node in ast.walk(ast.parse(example)):
+                    if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+                        owner = node.func.value
+                        if isinstance(owner, ast.Name) and owner.id == "ssc":
+                            target = getattr(ssc, node.func.attr)
+                            if target is ssc.plan:
+                                target = ssc.run  # plan forwards options to run
+                            inspect.signature(target).bind(
+                                *node.args, **{k.arg: k.value for k in node.keywords}
+                            )
+            sections.extend([body, ""])
+            if inspect.isclass(obj):
+                sections.extend(
+                    [
+                        f"::: ssc.{name}",
+                        "    options:",
+                        "      show_root_heading: false",
+                        "      show_root_toc_entry: false",
+                        "      heading_level: 3",
+                        "",
+                    ]
+                )
+        (DOCS / "api" / (slug + ".md")).write_text(
+            "\n".join(page + [""] + sections), encoding="utf-8"
+        )
 
 
 def check_links(root):

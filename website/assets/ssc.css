@@ -139,3 +139,16 @@ body[data-md-color-primary] { --md-primary-fg-color: #0c607a; --md-accent-fg-col
 }
 .md-nav__source .md-source {color:var(--md-default-fg-color)}
 [data-md-color-scheme="default"] .md-nav--primary .md-nav__link--active {color:#075a74}
+
+/* Keep the disclosure label clear of theme icons on narrow screens. */
+.md-typeset details.ssc-signature > summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:.55rem .75rem;
+  font-size:.7rem;
+  cursor:pointer;
+}
+.md-typeset details.ssc-signature > summary::before {display:none}
+.md-typeset details.ssc-signature > summary::after {position:static;margin:0}
+.md-typeset details.ssc-signature pre {overflow-x:auto}

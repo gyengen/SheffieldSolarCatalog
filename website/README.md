@@ -16,7 +16,13 @@ Open [the local preview](http://127.0.0.1:8000/). The GitHub Actions workflow pr
 
 The shared notice in `website/overrides/main.html` identifies SSC as under development. The build checks every documentation page for this notice. When the software is ready for stable release, update the template, the build check, the site description and the homepage version label together.
 
-Edit navigation in `zensical.toml`, content in `docs/` and styling and interactions in `website/assets/`. The builder replaces `build/website/` on each run. It stages the existing testing, verification and changelog pages, resolves repository links and generates four reference pages from the public API. Update the groups in `website/build.py` when exports change. Reinstall SSC after changing its source.
+Edit navigation in `zensical.toml`, content in `docs/` and styling and interactions in `website/assets/`. The builder replaces `build/website/` on each run. It stages the existing testing, verification and changelog pages, resolves repository links and generates four reference pages from the public API. Reinstall SSC after changing its source.
+
+## Updating the API reference
+
+Edit `website/api.md` for explanations and examples. Each entry starts with `## name | Task description` and includes a fenced Python example. Keep the public name in exactly one group in `website/build.py`. The build checks coverage against the installed package's `ssc.__all__` (excluding the version constant), derives call signatures with `inspect` and includes class members from mkdocstrings.
+
+The builder checks direct `ssc.name(...)` calls for valid argument names and counts. These static checks do not run the examples or validate values, forwarded options or method calls. Exercise changed examples separately in a temporary working directory. The download example contacts JSOC. The HMI examples use the file layout and output directory from Getting started.
 
 The build executes both trusted notebooks in `examples/` with the installed package in separate temporary directories. It captures figures, tables and printed results, and distributes the unexecuted source notebooks. The examples use generated data. The build needs no JSOC credentials, model weights, GPU or FITS archive.
 
