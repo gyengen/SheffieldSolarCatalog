@@ -2533,7 +2533,7 @@ when absent and a real URL is configured.</p>
 </table>
 <p>Input scaling and vertical orientation follow the reference grayscale PNG path. SSC uses its own cosine-weighted merge.</p>
 <h2 id="fixed-umbra-detection">Fixed umbra detection<a class="headerlink" href="#fixed-umbra-detection" title="Permanent link">&para;</a></h2>
-<p><a href="https://doi.org/10.3847/1538-4357/ae22d6">Wang et al. (2026), Section 3.3</a> provide the peak-screen thresholds and the two-cluster approach. These are fixed in <code>ssc/detect.py</code>. The user selects observations, computing resources and outputs.</p>
+<p>SSC uses two clusters following <a href="https://doi.org/10.3847/1538-4357/ae22d6">Wang et al. (2026), Section 3.3</a>. SSC fixes its own relative criterion in <code>ssc/detect.py</code> for consistent catalogue generation.</p>
 <table>
 <thead>
 <tr>
@@ -2548,15 +2548,15 @@ when absent and a real URL is configured.</p>
 </tr>
 <tr>
 <td>Intensity</td>
-<td>Corrected continuum, clipped at zero, rounded to 256 levels through the full prepared disk maximum</td>
+<td>Finite prepared continuum samples without binning, at least two distinct values</td>
 </tr>
 <tr>
-<td>Histogram</td>
-<td>One count per foreground pixel, padded with zero counts at both ends</td>
+<td>Reference</td>
+<td>Positive mean B of the brighter cluster in this whole spot</td>
 </tr>
 <tr>
-<td>Eligible peaks</td>
-<td>At least two peaks with height ≥10 pixels, prominence ≥2 and separation ≥90 bins</td>
+<td>Relative contrast</td>
+<td>(B − D) / B ≥ 0.15, where D is the darker mean</td>
 </tr>
 <tr>
 <td>Split</td>
@@ -2576,7 +2576,7 @@ when absent and a real URL is configured.</p>
 </tr>
 </tbody>
 </table>
-<p>These choices are recorded in <code>catalog_metadata.json</code> under <code>method.umbra</code>. The per-observation alignment record contains the intensity scale and unsplit IDs. The <a href="../MODEL_CARD/">model card</a> distinguishes the SSC adaptation from the published counting procedure.</p>
+<p>See <code>method.umbra</code> in <code>catalog_metadata.json</code> for <code>screen="relative_contrast_v1"</code> and <code>minimum_relative_contrast=0.15</code>. The alignment record retains the disc maximum for diagnostics and lists unsplit IDs. See the <a href="../MODEL_CARD/">model card</a> for limitations.</p>
 <p>Each core carries its parent whole-spot ID. Difference masks inherit the whole-spot ID. See the <a href="../DATA_DICTIONARY/">data dictionary</a> for identity and units.</p>
 <h2 id="saving-and-figures">Saving and figures<a class="headerlink" href="#saving-and-figures" title="Permanent link">&para;</a></h2>
 <p><a href="../POTENTIAL/">Optional potential-field configuration</a> covers heights, footprints, magnetic columns, cube output and solver device. These outputs are experimental.</p>

@@ -2244,7 +2244,7 @@
 <h1 id="quality-and-reproducibility">Quality and reproducibility<a class="headerlink" href="#quality-and-reproducibility" title="Permanent link">&para;</a></h1>
 <p>Why do some whole spots have no measured umbra? Inspect the status and the number of usable continuum pixels. Keep the original inputs available for verification.</p>
 <h2 id="run-the-example">Run the example<a class="headerlink" href="#run-the-example" title="Permanent link">&para;</a></h2>
-<p>Use the single observation from <a href="../../start/hmi/">your first HMI run</a>. Run this code from the directory containing <code>july/</code>. The reference results use SSC 0.2.0.dev14 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.</p>
+<p>Use the single observation from <a href="../../start/hmi/">your first HMI run</a>. Run this code from the directory containing <code>july/</code>. The reference results use SSC 0.2.0.dev18 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="s2">"july"</span><span class="p">)</span>
@@ -2276,17 +2276,17 @@
 </tr>
 <tr>
 <td>At least 20 valid pixels, unsplit</td>
-<td style="text-align: right;">10</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td>Resolved</td>
-<td style="text-align: right;">3</td>
+<td style="text-align: right;">12</td>
 </tr>
 </tbody>
 </table>
-<p>Two histogram peaks each require at least ten samples. SSC skips the split below 20 valid pixels. These 15 masks contain only 133 pixels combined. The other ten unsplit spots meet the sample minimum, but the saved flag alone cannot distinguish a rejected peak pair from an empty filtered core mask.</p>
+<p>The 20-pixel boundary here is a reporting choice. Earlier SSC versions needed at least 20 samples to populate two histogram peaks. Dev18 instead checks whether the darker cluster averages at least 15% below the brighter cluster. All 15 small spots in this patch remain unresolved. The flag alone cannot distinguish insufficient contrast from a failed fit or the removal of isolated pixels.</p>
 <p>These counts describe detection behaviour. They cannot establish how many real umbrae were missed. Retain the manifest, original files, weights and run configuration to investigate further.</p>
-<p><a href="../../MODEL_CARD/#umbra-separation">Peak screening</a> · <a href="../../REPRODUCIBILITY/">Reproduce a run</a></p>
+<p><a href="../../MODEL_CARD/#umbra-separation">Relative contrast</a> · <a href="../../REPRODUCIBILITY/">Reproduce a run</a></p>
 <p><a href="../#real-hmi-observation">All HMI examples</a> · <a href="../hmi_examples.ipynb" download>Download all eight examples</a></p>
 
 

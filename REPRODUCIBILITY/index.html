@@ -2260,6 +2260,7 @@
 
 <h1 id="reproduce-a-run">Reproduce a run<a class="headerlink" href="#reproduce-a-run" title="Permanent link">&para;</a></h1>
 <p>The source distribution, trained weights and catalogue have distinct identities. Archive the full run directory, raw inputs, manifest, code and checksum-pinned weights. Protect the private index when sharing paths would disclose local details.</p>
+<p>Check <code>method.umbra</code> in <code>catalog_metadata.json</code> before pooling catalogues. Dev18 records <code>relative_contrast_v1</code> with a minimum contrast of 0.15. Older runs using the histogram rule record peak height, prominence and distance. Use the original version for replay or process all inputs again with the same version to compare core counts, penumbra-only areas and mask-dependent magnetic measurements.</p>
 <h2 id="install-and-verify">Install and verify<a class="headerlink" href="#install-and-verify" title="Permanent link">&para;</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uv<span class="w"> </span>sync<span class="w"> </span>--frozen<span class="w"> </span>--extra<span class="w"> </span>dev
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>uv<span class="w"> </span>run<span class="w"> </span>--frozen<span class="w"> </span>--extra<span class="w"> </span>dev<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q

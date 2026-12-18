@@ -2244,7 +2244,7 @@
 <h1 id="morphology-and-structure">Morphology and structure<a class="headerlink" href="#morphology-and-structure" title="Permanent link">&para;</a></h1>
 <p>Which umbrae share a whole spot? Group the cores by their parent within this one exposure and patch. Compare the sum of their surface areas with the area of that parent.</p>
 <h2 id="run-the-example">Run the example<a class="headerlink" href="#run-the-example" title="Permanent link">&para;</a></h2>
-<p>Use the single observation from <a href="../../start/hmi/">your first HMI run</a>. Run this code from the directory containing <code>july/</code>. The reference results use SSC 0.2.0.dev14 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.</p>
+<p>Use the single observation from <a href="../../start/hmi/">your first HMI run</a>. Run this code from the directory containing <code>july/</code>. The reference results use SSC 0.2.0.dev18 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">region</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="s2">"july"</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">noaa</span><span class="o">=</span><span class="mi">13354</span><span class="p">)</span>
@@ -2270,16 +2270,40 @@
 </thead>
 <tbody>
 <tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">11.03</td>
+<td style="text-align: right;">24.01%</td>
+</tr>
+<tr>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">77.02</td>
 <td style="text-align: right;">19.83%</td>
 </tr>
 <tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.17</td>
+<td style="text-align: right;">37.63%</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4.46</td>
+<td style="text-align: right;">50.37%</td>
+</tr>
+<tr>
 <td style="text-align: right;">9</td>
 <td style="text-align: right;">5</td>
-<td style="text-align: right;">49.18</td>
-<td style="text-align: right;">26.24%</td>
+<td style="text-align: right;">49.06</td>
+<td style="text-align: right;">26.18%</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">15.50</td>
+<td style="text-align: right;">30.65%</td>
 </tr>
 <tr>
 <td style="text-align: right;">18</td>
@@ -2287,9 +2311,39 @@
 <td style="text-align: right;">43.37</td>
 <td style="text-align: right;">24.04%</td>
 </tr>
+<tr>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.95</td>
+<td style="text-align: right;">41.91%</td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.64</td>
+<td style="text-align: right;">41.33%</td>
+</tr>
+<tr>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.00</td>
+<td style="text-align: right;">64.47%</td>
+</tr>
+<tr>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5.07</td>
+<td style="text-align: right;">35.06%</td>
+</tr>
+<tr>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">11.55</td>
+<td style="text-align: right;">30.56%</td>
+</tr>
 </tbody>
 </table>
-<p>Only three of the 28 whole spots have a resolved partition. The other 25 have no measured umbral fraction. Treating them as zero would change the question.</p>
+<p>Twelve of the 28 whole spots have a resolved partition. The other 16 have no measured umbral fraction. Treating them as zero would change the question.</p>
 <p>Parent 3 has an equivalent surface diameter of 38,780 km. Its eccentricity (0.759) and circularity (0.316) describe the projected mask. The equivalent diameter is the diameter of a circle with the same corrected area.</p>
 <p><a href="../quality/">Inspect the unresolved spots</a> · <a href="../../DATA_DICTIONARY/#morphology-and-structure">Shape definitions</a></p>
 <p><a href="../#real-hmi-observation">All HMI examples</a> · <a href="../hmi_examples.ipynb" download>Download all eight examples</a></p>

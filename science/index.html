@@ -2232,7 +2232,7 @@
 </blockquote>
 <p>SSC excludes continuum pixels beyond 0.99 solar radii. Use the <a href="../ALIGNMENT/">registration checks</a> to distinguish pointing differences from a change in the spot boundary. The checks do not correct for rotation of the Sun between exposures.</p>
 <h2 id="identify-a-spot-and-its-umbrae">Identify a spot and its umbrae<a class="headerlink" href="#identify-a-spot-and-its-umbrae" title="Permanent link">&para;</a></h2>
-<p>The <a href="../MODEL_CARD/">U-Net and K-means procedure</a> produces a whole-spot mask and, where possible, one or more darker cores. A HARP number identifies a patch. Its NOAA assignment determines whether SSC processes that patch. Check the <a href="../ALIGNMENT/#membership-check">membership rule</a> before combining patches.</p>
+<p>The <a href="../MODEL_CARD/">U-Net and K-means procedure</a> produces a whole-spot mask and, where possible, one or more darker cores. A HARP number identifies a patch. Its NOAA assignment determines whether SSC processes that patch. SSC accepts a candidate umbra when its cluster mean is at least 15% below the brighter mean in that spot. Check the <a href="../ALIGNMENT/#membership-check">membership rule</a> before combining patches.</p>
 <table>
 <thead>
 <tr>
@@ -2264,7 +2264,7 @@
 </tr>
 </tbody>
 </table>
-<p>For the reference region below, 17,197 whole-spot pixels comprise <strong>2,994 umbral pixels, 10,426 penumbra-only pixels and 3,777 pixels in unsplit spots</strong>. Subtracting the umbral count alone would assign the unresolved pixels to penumbrae. <a href="../gallery/images/">Check the label maps in Python</a>.</p>
+<p>For the reference region below, 17,197 whole-spot pixels comprise <strong>3,972 umbral pixels, 12,520 penumbra-only pixels and 705 pixels in unsplit spots</strong>. Subtracting the umbral count alone would assign the unresolved pixels to penumbrae. <a href="../gallery/images/">Check the label maps in Python</a>.</p>
 <h2 id="measure-the-surface-area">Measure the surface area<a class="headerlink" href="#measure-the-surface-area" title="Permanent link">&para;</a></h2>
 <p>The projected footprint <code>n_pixels</code> counts image pixels. For surface area, let B and L be heliographic latitude and longitude in radians. A subscript x or y denotes a centred derivative per image pixel. SSC wraps each local longitude difference to the shortest angle before differentiation.</p>
 <blockquote>
@@ -2290,7 +2290,7 @@
 <h2 id="reference-observation">Reference observation<a class="headerlink" href="#reference-observation" title="Permanent link">&para;</a></h2>
 <p>The homepage shows the <strong>1 July 2023, 12:00:00 TAI</strong> SDO/HMI record. This slot corresponds to 11:59:23 UTC. The continuum exposure began at 11:59:08.9 UTC. The full disc uses false colour and enhanced contrast for display. The outlined region is NOAA 13354, HARP 9729.</p>
 <p><img alt="Whole spots in cyan and umbrae in pink on the HMI continuum" src="../assets/masks.png" /></p>
-<p>SSC 0.2.0.dev14 processed this observation on CPU using the released U-Net. The cyan boundaries enclose 17,197 whole-spot pixels in this patch, including 2,994 umbral pixels outlined in pink. These counts describe one observation at its original sampling.</p>
+<p>SSC 0.2.0.dev18 processed this observation on CPU using the released U-Net. The cyan boundaries enclose 17,197 whole-spot pixels in this patch, including 3,972 umbral pixels outlined in pink. These counts describe one observation at its original sampling.</p>
 <p><img alt="Estimated radial field in NOAA 13354" src="../assets/field.png" /></p>
 <p>The magnetic view shows the radial field estimated from a line-of-sight measurement under a radial-field assumption. Blue represents negative values and red positive values, with the display saturated at ±1,500 G. The assumption becomes particularly sensitive to viewing geometry near the limb. Magnetic outputs remain experimental.</p>
 <p>The <a href="https://github.com/cjing00923/Automated-Sunspot-Segmentation/tree/5e3658a389f2ac27c751eef303481dedc1645c8a/ssc_data/data">archived inputs</a> are identified by the <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/tests/data/hmi-20230701.json">reference file checksums</a>. Images courtesy of NASA/SDO and the HMI science team.</p>
@@ -2300,7 +2300,7 @@
 <li><a href="https://doi.org/10.1007/s11207-011-9834-2">Scherrer et al. (2012)</a> describe the HMI instrument and observing programme.</li>
 <li><a href="https://doi.org/10.1051/0004-6361:20054262">Thompson (2006)</a> defines solar image coordinate systems. <a href="https://arxiv.org/abs/1309.2392">Sun's technical note</a> explains HMI patch coordinates and equal-area geometry.</li>
 <li><a href="https://doi.org/10.1007/s11207-014-0529-3">Bobra et al. (2014)</a> document HMI active-region patches and bitmap classes.</li>
-<li><a href="https://doi.org/10.3847/1538-4357/adac5e">Chen et al. (2025)</a> describe whole-spot segmentation. <a href="https://doi.org/10.3847/1538-4357/ae22d6">Wang et al. (2026)</a> describe the count procedure that informed the umbra screen. The <a href="../MODEL_CARD/">implementation notes</a> explain where SSC differs.</li>
+<li><a href="https://doi.org/10.3847/1538-4357/adac5e">Chen et al. (2025)</a> describe whole-spot segmentation. <a href="https://doi.org/10.3847/1538-4357/ae22d6">Wang et al. (2026)</a> describe the count procedure that informed the two-cluster fit. The <a href="../MODEL_CARD/">implementation notes</a> explain where SSC differs.</li>
 </ul>
 
 

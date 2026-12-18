@@ -2244,7 +2244,7 @@
 <h1 id="active-region-properties">Active-region properties<a class="headerlink" href="#active-region-properties" title="Permanent link">&para;</a></h1>
 <p>How many detections belong to a region? Start with the region table and reproduce the whole-spot total from the feature view. Keep the exposure and patch identifiers together.</p>
 <h2 id="run-the-example">Run the example<a class="headerlink" href="#run-the-example" title="Permanent link">&para;</a></h2>
-<p>Use the single observation from <a href="../../start/hmi/">your first HMI run</a>. Run this code from the directory containing <code>july/</code>. The reference results use SSC 0.2.0.dev14 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.</p>
+<p>Use the single observation from <a href="../../start/hmi/">your first HMI run</a>. Run this code from the directory containing <code>july/</code>. The reference results use SSC 0.2.0.dev18 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="s2">"july"</span><span class="p">)</span>
@@ -2256,7 +2256,7 @@
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">spots</span><span class="o">.</span><span class="n">area_msh</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">skipna</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
 </span></code></pre></div>
 <h2 id="read-the-result">Read the result<a class="headerlink" href="#read-the-result" title="Permanent link">&para;</a></h2>
-<p>Ten numbered patches were processed in this slot. NOAA 13354 has <strong>28 whole spots and 16 cores</strong>. Its whole spots cover <strong>975.4453 MSH</strong> with an estimated unsigned flux of <strong>2.452 × 10²² Mx</strong>.</p>
+<p>Ten numbered patches were processed in this slot. NOAA 13354 has <strong>28 whole spots and 26 cores</strong>. Its whole spots cover <strong>975.4453 MSH</strong> with an estimated unsigned flux of <strong>2.452 × 10²² Mx</strong>.</p>
 <p>The area includes the cores and the unsplit parents. Adding either the umbral rows or the second image channel would count some area twice. The regional flux covers the retained spots. The <a href="../modelling/">field model</a> uses a wider footprint, including non-spot pixels.</p>
 <p><a href="../../ALIGNMENT/#membership-check">Check shared pixels between HARPs</a></p>
 <p><a href="../#real-hmi-observation">All HMI examples</a> · <a href="../hmi_examples.ipynb" download>Download all eight examples</a></p>

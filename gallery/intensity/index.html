@@ -2244,7 +2244,7 @@
 <h1 id="intensity-and-contrast">Intensity and contrast<a class="headerlink" href="#intensity-and-contrast" title="Permanent link">&para;</a></h1>
 <p>How dark is the largest spot relative to its surroundings? Use the continuum rows. The background is the median positive finite intensity outside retained spots in the rectangular patch.</p>
 <h2 id="run-the-example">Run the example<a class="headerlink" href="#run-the-example" title="Permanent link">&para;</a></h2>
-<p>Use the single observation from <a href="../../start/hmi/">your first HMI run</a>. Run this code from the directory containing <code>july/</code>. The reference results use SSC 0.2.0.dev14 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.</p>
+<p>Use the single observation from <a href="../../start/hmi/">your first HMI run</a>. Run this code from the directory containing <code>july/</code>. The reference results use SSC 0.2.0.dev18 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">region</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="s2">"july"</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">noaa</span><span class="o">=</span><span class="mi">13354</span><span class="p">)</span>
@@ -2261,7 +2261,7 @@
 <p><img alt="Limb-corrected continuum in false colour for NOAA 13354" src="../../assets/intensity.png" /></p>
 <p><em>SDO/HMI continuum. Image courtesy of NASA/SDO and the HMI science team.</em></p>
 <p>The mean intensity of whole spot 3 is <strong>32,043.72 DN/s</strong>. The local background is <strong>48,535.36 DN/s</strong>. Dividing the first by the second and subtracting one gives −0.340, about 34% below the local proxy.</p>
-<p>The two cores have contrasts of −0.509 and −0.679. Only umbral rows carry an inner-edge intensity. Other activity inside the patch can affect the background, so compare contrasts with the same background convention.</p>
+<p>The two cores have contrasts of −0.509 and −0.679. These values compare each core with the patch background. The 15% segmentation test compares the two cluster means within the parent. Only umbral rows carry an inner-edge intensity. Other activity inside the patch can affect the background, so compare contrasts with the same background convention.</p>
 <p><a href="../../science/#prepare-a-common-image-grid">Continuum preparation</a></p>
 <p><a href="../#real-hmi-observation">All HMI examples</a> · <a href="../hmi_examples.ipynb" download>Download all eight examples</a></p>
 

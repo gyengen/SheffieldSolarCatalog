@@ -2244,7 +2244,7 @@
 <h1 id="images-and-segmentation">Images and segmentation<a class="headerlink" href="#images-and-segmentation" title="Permanent link">&para;</a></h1>
 <p>Where do the pixels go when a whole spot has no detected core? Read integer labels directly from the saved group. In each map, zero denotes background. Compare nonzero pixels rather than summing the numeric IDs.</p>
 <h2 id="run-the-example">Run the example<a class="headerlink" href="#run-the-example" title="Permanent link">&para;</a></h2>
-<p>Use the single observation from <a href="../../start/hmi/">your first HMI run</a>. Run this code from the directory containing <code>july/</code>. The reference results use SSC 0.2.0.dev14 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.</p>
+<p>Use the single observation from <a href="../../start/hmi/">your first HMI run</a>. Run this code from the directory containing <code>july/</code>. The reference results use SSC 0.2.0.dev18 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">region</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="s2">"july"</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">noaa</span><span class="o">=</span><span class="mi">13354</span><span class="p">)</span>
@@ -2264,7 +2264,7 @@
 <h2 id="read-the-result">Read the result<a class="headerlink" href="#read-the-result" title="Permanent link">&para;</a></h2>
 <p><img alt="Whole-spot outlines in cyan and umbral outlines in pink" src="../../assets/masks.png" /></p>
 <p><em>NOAA 13354 on 1 July 2023. SDO/HMI data courtesy of NASA/SDO and the HMI science team.</em></p>
-<p>The cutout has 560 rows and 891 columns. Of 17,197 whole-spot pixels, 2,994 are umbral, 10,426 are penumbra only and 3,777 belong to unresolved spots.</p>
+<p>The cutout has 560 rows and 891 columns. Of 17,197 whole-spot pixels, 3,972 are umbral, 12,520 are penumbra only and 705 belong to unresolved spots.</p>
 <p>For an external analysis, read the <code>WHOLE_SPOT</code>, <code>UMBRA</code> and <code>PENUMBRA_ONLY</code> FITS extensions. Keep the WCS and the original row order. The PNG outlines are intended for visual checks.</p>
 <p><a href="../../DATA_DICTIONARY/#images-and-provenance">FITS labels and coordinate grids</a></p>
 <p><a href="../#real-hmi-observation">All HMI examples</a> · <a href="../hmi_examples.ipynb" download>Download all eight examples</a></p>
