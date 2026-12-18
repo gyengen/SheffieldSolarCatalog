@@ -2,6 +2,17 @@
 
 Run `ssc self-test` to check your installation. Use `--offline` to skip acquisition or `--refresh` to request a new JSOC export. Open the reported HTML file to review capabilities and expand individual modules.
 
+## What the evidence covers
+
+| Evidence | What was checked | What remains open |
+| --- | --- | --- |
+| Controlled inputs | Known geometries, split thresholds, parent assignment, catalogue arithmetic and analytic magnetic fields | Detection accuracy and physical realism on the Sun |
+| Archived HMI data | File identity, registration, geometry, area estimators and replay on one exposure | Behaviour across different dates, disc positions and levels of activity |
+| Released checkpoint | Digest, strict loading and finite output on a controlled ramp | Training provenance, calibration and performance against independent masks |
+| Operational checks | Configuration, acquisition paths, interruption and recovery | Remote service availability and hardware-specific checks skipped in each run |
+
+The [worked HMI examples](docs/gallery/index.md#real-hmi-observation) process the archived exposure with the trained U-Net. They illustrate the resulting products separately from the counted cases below.
+
 ## Table 2. Verification by objective
 
 Each column pair represents a separate installed-wheel run. Both used Python 3.12.16 on Linux with CPU PyTorch and PyArrow. Neither had failures, blocked cases or execution errors.
@@ -19,7 +30,7 @@ Each column pair represents a separate installed-wheel run. Both used Python 3.1
 
 ## Interpretation
 
-The seven objectives cover 14 modules. All 164 dev13 case identifiers are retained. The HTML and JSON reports state the acceptance criteria for each case. The local HMI run includes recorded values in 64 cases. Parameterised cases count separately.
+The seven objectives cover 14 modules. Each column pair describes the same 164 cases. A skip means that the case did not establish a result in that environment. The HTML and JSON reports state the acceptance criteria for each case. The local HMI run includes recorded values in 64 cases. Parameterised cases count separately.
 
 The second run used the original 1 July 2023 12:00 TAI continuum image, magnetogram and 17 HARP maps. All 50 geometry cases passed, including full-resolution registration within 0.5 pixel, area comparisons at five disc positions with absolute relative differences below 0.0001, and exact replay. The eight skips comprised five network stages and three CUDA checks. The published U-Net checkpoint passed SHA-256 verification, strict loading and a CPU forward pass on a controlled 64 × 64 intensity ramp. This probe exercised the network separately from the HMI geometry checks.
 

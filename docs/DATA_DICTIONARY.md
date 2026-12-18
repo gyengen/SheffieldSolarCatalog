@@ -1,4 +1,17 @@
-# SSC schema 2.4
+# Data dictionary
+
+Schema 2.4 contains **70 feature columns**. Use [output selection](OUTPUTS.md) to choose which to export. The coverage table, region summaries, optional model tables and FITS extensions are separate products.
+
+| Question | Where to look |
+| --- | --- |
+| Which exposure, region and feature? | [Identifiers](#measurement-rows) and [sampling](#sampling-and-coverage) |
+| Where is the spot and how large is it? | [Position and geometry](#position-and-geometry) |
+| Which cores share a parent? | [Morphology and structure](#morphology-and-structure) |
+| How dark is it? | [Intensity and contrast](#intensity-and-contrast) |
+| What does the magnetogram imply? | [Magnetic properties](#magnetic-properties) |
+| Which results need review? | [Measurement quality](#measurement-quality) |
+| Which quantities describe the entire region? | [Regional and model tables](#active-region-properties) |
+| Where are the masks and inputs? | [Images and provenance](#images-and-provenance) |
 
 Use `ssc.describe("area_msh")` for one definition or `ssc.describe()` for all available fields. Streamed manifests include `field_definitions` for the selected table columns and `method.measurement_status` for their evidence. Magnetic measurements, including all magnetogram statistics, fluxes, modelled fields and their derivatives, are experimental. Position and area have numerical tests conditional on the mask and WCS. Independent umbral boundary validation remains open.
 
@@ -28,72 +41,83 @@ Requested slots are `start + i × cadence` before the exclusive end. SSC matches
 
 The full index holds every field. Public tables follow the [selected columns](OUTPUTS.md). Empty CSV fields and SQL NULL mean unavailable. An actual measured zero remains zero.
 
-| Column | Definition |
-|---|---|
+| Fields | Definition |
+| --- | --- |
 | `spot_key` | Primary key made from feature_id and obs_type |
 | `feature_id` | UTC exposure to microseconds, HARPNUM, NOAA, feature name and local spot_id, separated by slashes |
 | `time`, `noaa`, `harpnum` | Continuum exposure UTC, NOAA region and HMI patch number |
 | `obs_type` | `continuum` or `magnetogram` |
 | `quantity`, `unit` | Limb-corrected continuum intensity, normally DN/s, or radial field estimated from line-of-sight data, normally G. Units come from BUNIT. Missing units read `unknown` |
 | `feature` | `whole_spot` includes all cores. `umbra` identifies one connected core. For resolved parents `penumbra_only` subtracts every core from its parent, including when the remaining pixels are disconnected |
-| `spot_id`, `parent_spot_id` | One-based component ID and enclosing whole-spot ID. A penumbra-only mask shares its outer ID. A completely empty difference mask has no row |
+| `spot_id`, `parent_spot_id` | One-based local component ID and enclosing whole-spot ID. A penumbra-only row shares its parent ID. An empty difference mask has no row. |
+
+Use `feature_id` to pair channels. A feature can have both a continuum and a magnetogram row. Use `spot_key` for one row, and include the run ID when combining catalogues. IDs do not track features between observations.
+
+### Sampling within a mask
+
+| Fields | Definition |
+| --- | --- |
 | `n_pixels`, `n_valid`, `valid_fraction` | Mask size, finite image samples and their ratio. The two observation types can have different valid counts |
+| `sum`, `mean`, `min`, `max`, `std` | Finite pixel sum, arithmetic mean, minimum, maximum and population standard deviation in the row unit. A sum of field samples lacks the area factor required for flux. |
+
+For a channel-specific mean, filter `catalog.measure()` by `obs_type`. The convenience call `catalog.spots(columns="all")` uses continuum statistics and joins magnetic diagnostics. Select `columns="magnetic"` for magnetic means.
+
+### Position and geometry
+
+| Fields | Definition |
+| --- | --- |
+| `x_px`, `y_px` | Unweighted centroid in zero-based full-disc pixels after rotation, x along columns and y along rows. |
 | `x_arcsec`, `y_arcsec`, `r_arcsec` | Unweighted pixel centroid transformed to helioprojective coordinates and distance from map origin in arcseconds |
 | `theta_deg` | Position angle from positive map x toward positive y, in degrees |
 | `lat_deg`, `lcm_deg`, `lon_deg` | Stonyhurst latitude and longitude, then Carrington longitude modulo 360°, all in degrees |
 | `area_deg2`, `area_msh`, `area_km2` | Full spherical Jacobian at pixel centres, expressed in square degrees, millionths of a solar hemisphere and square kilometres |
 | `spherical_area_deg2`, `spherical_area_msh`, `spherical_area_km2` | Comparison `spherical_corners_v1` using two spherical triangles per pixel. Same units as the primary columns |
 | `area_method` | Primary estimator identifier. New rows use `spherical_jacobian_v1`. Reading previously saved dev4 measurements adds the label `gradient_product_v1` without recalculating the values |
-| `sum`, `mean`, `min`, `max`, `std` | Statistics over finite samples, using population standard deviation. Sum of field samples has no pixel-area factor and cannot be interpreted as flux |
+| `mu`, `limb_distance_arcsec` | Cosine of the centroid viewing angle from the observer distance and apparent separation, and observed angular radius minus centroid distance. |
+| `area_disagreement` | Absolute fractional difference relative to the independent spherical-corner area. |
 
 The Jacobian uses both angular derivatives along both image axes and the cosine of heliographic latitude. SSC uses centred differences in degrees per pixel, so the determinant has units of square degrees. Multiplication by (π/180)² gives steradians. The area conversion uses a radius of 695,700 km. One millionth of a solar hemisphere is 2π/1,000,000 steradians. A missing central coordinate or an invalid neighbour required for a derivative gives an undefined pixel area. Longitude is singular at an exact pole. The corner calculation requires four finite corners. Any missing geometric contribution leaves the total for that estimator undefined. The SQLite metadata table records both method identifiers and the radius. FITS headers carry `AREAMETH`, `AREACOMP` and `AREARAD`. The public SQLite `features` view uses one continuum row per local feature. Select `whole_spot` when counting spots. Neither the two images nor the three masks are mutually exclusive partitions. IDs are local to an exposure and HARP. Overlapping HARPs can include shared detections, reported in the alignment metadata. No tracking across time is implied.
 
-## Additional fields in dev7
-
-See [magnetic structure and model profiles](POTENTIAL.md) for all three optional tables. The ordinary catalogue also gains the following fields when requesting all columns or naming them individually.
-
-| Fields | Definition |
-|---|---|
-| flux_imbalance, centroid_offset_px | Signed divided by unsigned magnetic flux, and image-plane distance between the geometric and absolute-flux centroids. Both require nonzero unsigned flux. |
-| solidity, convexity | Image-plane mask area divided by convex hull area, and hull perimeter divided by mask perimeter. Both perimeters use four-direction Crofton estimates. |
-| boundary_box_dimension | Exploratory box-counting slope of the inner mask boundary on a dyadic pixel grid anchored at the local bounding box. Requires at least 16 pixels on the shorter side. This is a finite-resolution descriptor. |
-| intensity_skewness, field_skewness, intensity_excess_kurtosis, field_excess_kurtosis | Standardised third and fourth population moments of valid values, subtracting three from the fourth. At least four valid samples and nonzero variance are required. |
-| boundary_intensity, boundary_field_g | Mean continuum intensity and mean absolute estimated radial field in G on umbral pixels adjacent to the penumbra in four-connectivity. These are inner-edge samples. The field is estimated from line-of-sight data. |
-
-## Additional fields in dev6
-
-### Magnetic properties
-
-| Fields | Calculation |
-|---|---|
-| positive_flux_mx, negative_flux_mx | Sum positive and negative radial field contributions separately. Negative flux retains its sign. Each sample in gauss is multiplied by its magnetogram surface area in km² and by 10¹⁰ cm²/km². |
-| signed_flux_mx, unsigned_flux_mx | Positive plus negative, and positive minus negative, respectively. Only complete masks with recognised field units yield flux. These are radial estimates from line-of-sight observations. |
-| flux_valid_fraction | Fraction of the mask's surface area with usable magnetic samples. Unknown geometry or units give a missing value. |
-| x_px, y_px, magnetic_x_px, magnetic_y_px | Geometric and absolute-flux-weighted centres in zero-based prepared full-disc pixels. A zero unsigned flux has no magnetic centre. |
-
 ### Morphology and structure
 
-| Fields | Calculation |
-|---|---|
-| diameter_km | Equivalent diameter of a circle of the same surface area, 2√(area_km2/π). |
-| perimeter_px, circularity | Image-plane four-direction Crofton perimeter P including hole edges, and 4π times the pixel count divided by P². Digitisation can give values above one. |
-| eccentricity, orientation_deg | Derived from the eigenvalues and principal axis of the image-plane pixel covariance. Angle increases from +x towards +y modulo 180°. An isotropic mask has undefined orientation. |
-| umbra_count, has_umbra, umbra_fraction | Number and presence of cores in the parent. The ratio of core surface area to whole-spot area is defined on resolved whole spots only. |
+| Fields | Definition |
+| --- | --- |
+| `diameter_km` | Equivalent diameter of a circle of the same surface area, 2√(area_km2/π). |
+| `perimeter_px`, `circularity` | Image-plane four-direction Crofton perimeter P including hole edges, and 4π times the pixel count divided by P². Digitisation can give values above one. |
+| `eccentricity`, `orientation_deg` | Derived from the eigenvalues and principal axis of the image-plane pixel covariance. Angle increases from +x towards +y modulo 180°. An isotropic mask has undefined orientation. |
+| `solidity`, `convexity` | Image-plane mask area divided by convex hull area, and hull perimeter divided by mask perimeter. Both perimeters use four-direction Crofton estimates. |
+| `boundary_box_dimension` | Exploratory box-counting slope of the inner mask boundary on a dyadic pixel grid anchored at the local bounding box. Requires at least 16 pixels on the shorter side. This is a finite-resolution descriptor. |
+| `umbra_count`, `has_umbra`, `umbra_fraction` | Number and presence of cores in the parent. The ratio of core surface area to whole-spot area is defined on resolved whole spots only. |
 
 ### Intensity and contrast
 
-| Fields | Calculation |
-|---|---|
-| background_intensity, intensity_contrast | Local quiet-Sun proxy using the median positive finite continuum outside retained spots in the rectangular HARP cutout. Contrast is mean intensity divided by that median minus one. Other activity in the cutout can bias this proxy. |
+| Fields | Definition |
+| --- | --- |
+| `background_intensity`, `intensity_contrast` | Local quiet-Sun proxy using the median positive finite continuum outside retained spots in the rectangular HARP cutout. Contrast is mean intensity divided by that median minus one. Other activity in the cutout can bias this proxy. |
+| `boundary_intensity` | Mean corrected intensity over umbral pixels with a four-connected penumbral neighbour, in the continuum image unit. |
+| `intensity_skewness`, `intensity_excess_kurtosis` | Standardised third and fourth population moments of corrected continuum intensity, subtracting three from the fourth. Requires at least four finite samples and nonzero variance. |
+
+### Magnetic properties
+
+The [projection and flux equations](science/index.md#from-the-los-magnetogram-to-flux) apply to the estimated radial field. A mean has units of gauss and an integrated flux has units of maxwells.
+
+| Fields | Definition |
+| --- | --- |
+| `positive_flux_mx`, `negative_flux_mx` | Sum positive and negative radial field contributions separately. Negative flux retains its sign. Each sample in gauss is multiplied by its magnetogram surface area in km² and by 10¹⁰ cm²/km². |
+| `signed_flux_mx`, `unsigned_flux_mx` | Positive plus negative, and positive minus negative, respectively. Only complete masks with recognised field units yield flux. These are radial estimates from line-of-sight observations. |
+| `flux_valid_fraction` | Fraction of the mask's surface area with usable magnetic samples. Unknown geometry or units give a missing value. |
+| `magnetic_x_px`, `magnetic_y_px` | Centroid weighted by absolute magnetic flux in the same full-disc pixels. Undefined for zero unsigned flux. |
+| `flux_imbalance`, `centroid_offset_px` | Signed divided by unsigned magnetic flux, and image-plane distance between the geometric and absolute-flux centroids. Both require nonzero unsigned flux. |
+| `boundary_field_g` | Mean absolute estimated radial field in G over umbral pixels with a four-connected penumbral neighbour. Excludes edges against quiet Sun. |
+| `field_skewness`, `field_excess_kurtosis` | Standardised third and fourth population moments of signed estimated radial field, subtracting three from the fourth. Requires at least four finite samples and nonzero variance. |
 
 ### Measurement quality
 
-| Fields | Calculation |
-|---|---|
-| mu, limb_distance_arcsec | Cosine of the centroid viewing angle from the observer distance and apparent separation, and observed angular radius minus centroid distance. |
-| area_disagreement | Absolute fractional difference relative to the independent spherical-corner area. |
-| nn_mean_probability, nn_boundary_probability | Outer U-Net score averaged over the mask and over the inner pixel boundary using a four-connected erosion. These are uncalibrated whole-spot diagnostics even on umbral rows. Synthetic runs have no scores. Read persisted scores from the measurement table. Recomputing from saved labels alone cannot recover the network output. |
-| quality_flags | Pipe-separated feature warnings or ok. Flags retain the measurement. |
+| Fields | Definition |
+| --- | --- |
+| `touches_boundary` | 1 when the mask reaches any edge of the rectangular cutout, otherwise 0. An internal HARP membership boundary can truncate a mask without triggering this flag. |
+| `nn_mean_probability`, `nn_boundary_probability` | Outer U-Net score averaged over the mask and over the inner pixel boundary using a four-connected erosion. These are uncalibrated whole-spot diagnostics even on umbral rows. Synthetic runs have no scores. Read persisted scores from the measurement table. Recomputing from saved labels alone cannot recover the network output. |
+| `quality_flags` | Pipe-separated feature warnings or ok. Flags retain the measurement. |
 
 Warnings include near_limb (μ below 0.3 or unavailable), area_mismatch (fraction above 0.01), missing_geometry, cutout_edge, missing_samples, no_background, unsplit, legacy no_umbra, flux_unavailable and overlapping_harp. These thresholds are screening choices, not instrument uncertainty estimates. All records in a HARP sharing any detected pixels receive the overlap flag. A mask touching only the interior bitmap boundary may still be truncated.
 
@@ -103,9 +127,19 @@ Regional totals use only whole-spot continuum areas and whole-spot magnetic flux
 
 For optional polarity separation, tilt and polarity inversion lines, see [magnetic structure](POTENTIAL.md#magnetic_structure). These diagnostics use the full rectangular patch, including quiet pixels.
 
+### Optional model tables
+
+| Table | What one row describes |
+| --- | --- |
+| [magnetic_structure](POTENTIAL.md#magnetic_structure) | Remapped photospheric patch, including non-spot pixels |
+| [potential_field](POTENTIAL.md#potential_field) | A region or feature footprint at one height |
+| [decay_index](POTENTIAL.md#decay_index) | Horizontal field decay above the polarity inversion line at one height |
+
+In these tables `height_mm` is in megametres (Mm). Check model flags separately from feature flags. See the [height profile example](gallery/modelling.md).
+
 ## Images and provenance
 
-From dev10, `model.harp_member_codes` records the accepted HMI bitmap values.
+`model.harp_member_codes` records the accepted HMI bitmap values.
 Each entry in `observations[].alignment.harps[]` reports `member_pixels` on
 the aligned grid before continuum filtering. A `no_members` status means
 the patch has no member pixels at this time. Its regional row still records

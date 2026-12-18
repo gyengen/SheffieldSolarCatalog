@@ -25,7 +25,17 @@ nav = [
   { Examples = [
     { Gallery = "gallery/index.md" },
     { "Your first catalogue" = "gallery/01_catalogue.ipynb" },
-    { "Checking measurements" = "gallery/02_validation.ipynb" }
+    { "Checking measurements" = "gallery/02_validation.ipynb" },
+    { "Real HMI examples" = [
+      { "Position and geometry" = "gallery/geometry.md" },
+      { "Morphology and structure" = "gallery/morphology.md" },
+      { "Intensity and contrast" = "gallery/intensity.md" },
+      { "Magnetic properties" = "gallery/magnetism.md" },
+      { "Active-region properties" = "gallery/regions.md" },
+      { "Magnetic field modelling" = "gallery/modelling.md" },
+      { "Quality and reproducibility" = "gallery/quality.md" },
+      { "Images and segmentation" = "gallery/images.md" }
+    ] }
   ] },
   { "Scientific methods" = [
     { "From pixels to measurements" = "science/index.md" },

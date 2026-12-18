@@ -167,6 +167,83 @@ def api():
         )
 
 
+def check_dictionary():
+    """Require each public measurement column in exactly one dictionary row."""
+    import ssc
+
+    fields = re.findall(
+        r"^\| ([^|]+) \|",
+        (DOCS / "DATA_DICTIONARY.md")
+        .read_text(encoding="utf-8")
+        .split("## Measurement rows\n", 1)[1],
+        re.MULTILINE,
+    )
+    documented = [key for cell in fields for key in re.findall(r"`(\w+)`", cell)]
+    if sorted(documented) != sorted(ssc.output_columns("all")):
+        raise ValueError("Check feature column coverage in DATA_DICTIONARY.md")
+
+
+def observation_notebook():
+    """Package the gallery code without requiring network or HMI data in CI."""
+    text = (DOCS / "gallery/index.md").read_text(encoding="utf-8")
+    slugs = re.findall(r"^\d+\. \[.*?\]\((\w+)\.md\)", text, re.MULTILINE)
+    if len(set(slugs)) != 8 or len(slugs) != 8:
+        raise ValueError("Expected eight distinct HMI examples")
+    cells = []
+
+    def add(kind, source):
+        cell = kind(source.strip())
+        cell.id = f"ssc-hmi-{len(cells):02d}"
+        cells.append(cell)
+
+    add(
+        nbformat.v4.new_markdown_cell,
+        """# Sheffield Solar Catalog · One HMI observation
+
+Run the [first HMI walkthrough](https://gyengen.github.io/SheffieldSolarCatalog/start/hmi/) before starting.
+Open this notebook in the directory containing `july/` and retain the original FITS files.
+Each section runs independently. The stored examples use 1 July 2023, NOAA 13354, HARP 9729 and SSC 0.2.0.dev14.
+The text after each cell describes that reference run. Magnetic products are experimental.
+""",
+    )
+    for number, slug in enumerate(slugs, 1):
+        source = (DOCS / "gallery" / (slug + ".md")).read_text(encoding="utf-8")
+        intro, example = source.split("## Run the example", 1)
+        (code,) = re.findall(r"^```python\n(.*?)^```", example, re.MULTILINE | re.DOTALL)
+        ast.parse(code)
+        add(nbformat.v4.new_markdown_cell, f"## {number}. " + intro.removeprefix("# "))
+        add(nbformat.v4.new_code_cell, code)
+        result = source.split("## Read the result", 1)[1].split("\n\n[", 1)[0]
+        result = re.sub(r"^!\[.*?\]\(.*?\)\n\n(?:\*.*?\*\n\n)?", "", result.strip())
+        result = re.sub(r"\[([^]]+)\]\(\w+\.md\)", r"\1", result)
+        add(nbformat.v4.new_markdown_cell, "**Reference run**\n\n" + result)
+    book = nbformat.v4.new_notebook(cells=cells)
+    nbformat.validate(book)
+    nbformat.write(book, OUT / "site/gallery/hmi_examples.ipynb")
+
+
+def archived_routes():
+    """Preserve old bookmarks without indexing historical pages as current guidance."""
+    for name in ("PUBLICATION", "RELEASE", "REVIEW", "VALIDATION"):
+        target = f"{REPO}/blob/master/docs/{name}.md"
+        if not (ROOT / "docs" / (name + ".md")).is_file():
+            raise ValueError(f"Missing archived source for {name}")
+        folder = OUT / "site" / name
+        folder.mkdir()
+        (folder / "index.html").write_text(
+            f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0;url={target}">
+<title>Archived SSC document</title></head>
+<body><p class="md-banner">Under development</p>
+<p><a href="{target}">Open the archived {name}.md document on GitHub</a></p>
+<p><a href="../">Current SSC documentation</a></p></body></html>""",
+            encoding="utf-8",
+        )
+
+
 def check_links(root):
     """Check page links, anchors, downloads and local assets without network access."""
     pages = {}
@@ -259,6 +336,9 @@ def main():
         dest = OUT / "site/gallery" / name / (name + ".ipynb")
         shutil.copyfile(ROOT / "examples" / dest.name, dest)
 
+    check_dictionary()
+    observation_notebook()
+    archived_routes()
     check_links(OUT / "site")
 
 

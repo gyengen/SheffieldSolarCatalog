@@ -1,6 +1,6 @@
 # Registration and HARP membership
 
-The continuum is the reference grid. After north-up rotation SSC removes
+The continuum is the reference grid. See [the measurement sequence](science/index.md) for the coordinate conventions and area equations. After north-up rotation SSC removes
 symmetric padding to preserve the original HMI sampling and dimensions.
 Before inference it transforms nine continuum points into magnetogram
 pixel coordinates. A mismatch over 0.5 pixel or a different image shape
@@ -12,7 +12,7 @@ plate scale and roll into a local TAN projection. It checks the patch origin
 against CRVAL within 0.5 pixel. It projects the patch edges, then maps each
 target pixel centre back to the nearest source class.
 
-As of 0.2.0.dev10, SSC retains codes 33 and 34, the weak-field and strong-field
+SSC retains codes 33 and 34, the weak-field and strong-field
 members of the patch. Code 2 denotes strong field outside the patch. See
 [Bobra et al. (2014), Table A.2](https://doi.org/10.1007/s11207-014-0529-3).
 SSC intersects the full-disk prediction with these members and finite continuum

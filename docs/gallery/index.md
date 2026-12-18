@@ -1,6 +1,6 @@
 # Example gallery
 
-Both notebooks use generated data and run offline. The figures and tables below come from executing the notebooks during the documentation build. Download a clean copy to rerun the analysis in your own Jupyter environment with SSC installed.
+Start with [the real HMI examples](#real-hmi-observation) if you have a catalogue. The first two notebooks use generated data and run offline. The figures and tables below come from executing the notebooks during the documentation build. Use a clean copy in your own Jupyter environment with SSC installed.
 
 ## 1. Build a catalogue
 
@@ -18,8 +18,19 @@ Check which umbra belongs to which spot. Change the reference boundary and see h
 
 [Read the walkthrough](02_validation.ipynb) · <a href="02_validation/02_validation.ipynb" download>Download the notebook</a>
 
-## 3. Work with SDO/HMI
+## Real HMI observation
 
 [![SSC contours on NOAA 13354](../assets/masks.png)](../start/hmi.md)
 
-[Process one real observation](../start/hmi.md) using local FITS files or JSOC. See the [observation and processing details](../science/index.md#reference-observation) for the solar images used on this site.
+[Process one real observation](../start/hmi.md) first. Keep the resulting `july/` directory and the original FITS files. All eight examples share [one reference observation](../science/index.md#reference-observation). They can be run separately. Local IDs such as spot 3 apply only to this catalogue.
+
+<a href="hmi_examples.ipynb" download>Download all eight examples as one notebook</a>
+
+1. [Position and geometry](geometry.md)
+2. [Morphology and structure](morphology.md)
+3. [Intensity and contrast](intensity.md)
+4. [Magnetic properties](magnetism.md)
+5. [Active-region properties](regions.md)
+6. [Magnetic field modelling](modelling.md)
+7. [Quality and reproducibility](quality.md)
+8. [Images and segmentation](images.md)

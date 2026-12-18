@@ -1,4 +1,4 @@
-# Model and measurement scope
+# Sunspot segmentation
 
 The [reference U-Net](https://github.com/cjing00923/Automated-Sunspot-Segmentation) returns one whole-spot mask. The supplied unet_model.pth loaded strictly in the dev8 baseline and repeated CPU inference reproduced the whole-spot and umbra labels across ten numbered patches on 1 July 2023. Independent reference accuracy and checkpoint training identity remain unknown. See [the model guide](MODEL_RELEASE.md).
 
@@ -7,6 +7,18 @@ SSC rotates the 4096 × 4096 continuum north-up, applies limb-darkening correcti
 SSC intersects the result with finite continuum samples and the [member pixels](ALIGNMENT.md) of each aligned, numbered HARP (bitmap codes 33 and 34). Connectivity is eight and the retained contour area must exceed one square pixel. Continuous outer masks can merge adjoining spots. The cutoff cannot eliminate all small islands. SSC flags any remaining shared detections.
 
 ## Umbra separation
+
+SSC skips the split when fewer than 20 finite pixels are available because two peaks require at least ten samples each. For every other whole spot, SSC bins its finite foreground intensities on a common 0–255 scale defined by the positive maximum of the prepared disc. It pads both ends of the histogram with zeros. At least two peaks must meet the height (10 pixels), prominence (2 counts) and separation (90 bins) thresholds.
+
+For eligible spots, each candidate threshold t partitions occupied intensities into two classes. Let n₁ and n₂ be the class sizes and S₁ and S₂ their summed intensities. SSC chooses the threshold maximising
+
+> S₁² / n₁ + S₂² / n₂
+
+This minimises the within-class sum of squared deviations because the total sum of squared intensities is fixed. Ties favour the lowest threshold. The darker class is restricted to the parent mask and filtered for connected cores. No random initial centres are needed.
+
+The height threshold counts pixels in one bin. A small or broad intensity population can fail even at substantial contrast. The [real example](gallery/morphology.md) shows how to report unresolved parents. It does not isolate a cause for any individual missed core.
+
+## Relationship to published methods
 
 MorphACWE contributed to training pseudo-labels for the outer-mask model described by [Chen et al. (2025)](https://doi.org/10.3847/1538-4357/adac5e). Inference in this version uses a fixed two-peak screen and K-means based on [Wang et al. (2026), Section 3.3 and Figure 6](https://doi.org/10.3847/1538-4357/ae22d6). MorphACWE is available only through the explicit legacy comparison in `ssc.validation`. There is no automatic fallback.
 

@@ -50,7 +50,7 @@ hide: [navigation, toc]
 <h3>From observations to scientific measurements</h3>
 <p>SSC links sunspots, umbrae and penumbrae to their active regions. Choose from 70 catalogue columns and optional magnetic modelling tables.</p>
 <div class="output-grid">
-<a href="DATA_DICTIONARY/#measurement-rows"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg><span><strong>Position and geometry</strong>Heliographic latitude, Carrington longitude, central meridian distance and corrected surface area.</span></a>
+<a href="DATA_DICTIONARY/#position-and-geometry"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg><span><strong>Position and geometry</strong>Heliographic latitude, Carrington longitude, central meridian distance and corrected surface area.</span></a>
 <a href="DATA_DICTIONARY/#morphology-and-structure"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10Q1 4 9 3T20 8Q24 14 18 18T7 20Q2 19 3 10ZM8 11Q7 7 12 8T16 14Q13 18 10 15Z"/></svg><span><strong>Morphology and structure</strong>Diameter, perimeter, eccentricity, orientation, circularity and the fraction of each spot covered by umbrae.</span></a>
 <a href="DATA_DICTIONARY/#intensity-and-contrast"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg><span><strong>Intensity and contrast</strong>Continuum brightness, contrast against the local quiet Sun and intensity along the umbral boundary.</span></a>
 <a href="DATA_DICTIONARY/#magnetic-properties"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h5v10a3 3 0 0 0 6 0V4h5v10a8 8 0 0 1-16 0ZM4 9h5m6 0h5"/></svg><span><strong>Magnetic properties</strong>Estimated radial field, signed and unsigned flux, polarity imbalance and magnetic centroids.</span></a>
@@ -60,7 +60,7 @@ hide: [navigation, toc]
 <a href="DATA_DICTIONARY/#images-and-provenance"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span><strong>Images and segmentation</strong>Continuum images, magnetic maps, labelled masks, feature contours and solar coordinate grids.</span></a>
 </div>
 <div class="formats"><strong>Export formats</strong><span>CSV</span><span>SQLite</span><span>Parquet</span><span>FITS</span><span>PNG</span><span>PDF</span><span>HTML</span></div>
-<div class="output-links"><a href="DATA_DICTIONARY/">Explore all measurements →</a><a href="gallery/01_catalogue/">View example catalogue →</a></div>
+<div class="output-links"><a href="DATA_DICTIONARY/">Explore all measurements →</a><a href="gallery/#real-hmi-observation">Explore HMI examples →</a></div>
 <p class="caution">Magnetic measurements and modelling products are experimental.</p>
 </div>
 </section>

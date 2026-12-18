@@ -4,13 +4,25 @@
 
 The default `basic` view includes experimental unsigned flux. For a geometry-only table choose `columns=["lat_deg", "lon_deg", "area_msh", "quality_flags"]`. See the [data dictionary](DATA_DICTIONARY.md) for units and definitions, the [optional magnetic tables](POTENTIAL.md#data-products) for model outputs and the [verification results](../VERIFICATION.md) for the checks performed. A streamed run also saves `METHODS.md`, `CITATION.bib` and `run_config.json`. Distribute `catalog_metadata.json` with every CSV to retain definitions and scientific status.
 
+## Choose the right table
+
+| You want to inspect | Start with | What to keep in mind |
+| --- | --- | --- |
+| Requested times and failures | `catalog.coverage()` | A missing slot differs from a processed quiet patch |
+| Regional totals | `catalog.regions()` | Check overlapping HARPs before adding regions |
+| One record per spot or core | `catalog.spots()` or `catalog.umbrae()` | For magnetic means use `columns="magnetic"` |
+| Image-specific values | `catalog.measure()` | Filter by `obs_type` and `feature` before aggregating |
+| Modelled profiles | `catalog.atmospheric_table("potential_field")` | Requires stored model results |
+
+[Explore the eight HMI examples](gallery/index.md#real-hmi-observation) for worked selections from a real catalogue.
+
 ## Try a complete example offline
 
 ```python
 import ssc
 
 catalog = ssc.example(
-    "first-example",
+    "output-example",
     formats=("csv", "sqlite", "html"),
     columns=["area_msh", "unsigned_flux_mx", "umbra_fraction"],
 )
@@ -36,7 +48,7 @@ Run `print(ssc.output_columns("all"))` to see the names. `ssc.output_columns(["a
 ## Change your mind without repeating inference
 
 ```python
-catalog = ssc.open_catalog("first-example")
+catalog = ssc.open_catalog("output-example")
 region = catalog.select(noaa=19999)
 region.export("field-study", formats=("csv", "sqlite"), columns="magnetic")
 region.export("areas", formats="csv", columns=["area_msh"], include_regions=False)

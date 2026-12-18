@@ -1,10 +1,12 @@
 # Sheffield Solar Catalog
 
-**0.2.0.dev14 • research preview • Python 3.10 or later**
+**Under development · 0.2.0.dev14 · Python 3.10 or later**
+
+[Project website](https://gyengen.github.io/SheffieldSolarCatalog/) · [Get started](https://gyengen.github.io/SheffieldSolarCatalog/start/) · [Examples](https://gyengen.github.io/SheffieldSolarCatalog/gallery/) · [API reference](https://gyengen.github.io/SheffieldSolarCatalog/api/setup/) · [Verification](VERIFICATION.md)
 
 SSC turns matched SDO/HMI continuum images, line-of-sight magnetograms and HARP bitmaps into active-region figures, labelled cutouts and sunspot measurements. A single-channel U-Net predicts the whole spot. A two-peak screen and fixed K-means split identify darker cores inside eligible whole spots. Magnetic measurements use a radial-field approximation and are **experimental**.
 
-**Real observations.** Install the neural dependencies and set `SSC_UNET_CHECKPOINT` to the supplied local U-Net file. SSC verifies the SHA-256 stored in [models.json](ssc/models.json). The [model release](https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/models-2026-12-15) supplies both checkpoints. See [installation and optional YOLO coverage check](docs/MODEL_RELEASE.md). Independent scientific validation is pending.
+**Real observations.** Install the neural dependencies. The first inference can download the registered U-Net weights. For offline use set `SSC_UNET_CHECKPOINT` to a verified local copy. SSC verifies the SHA-256 stored in [models.json](ssc/models.json). The [model release](https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/models-2026-12-15) supplies both checkpoints. See [installation and optional YOLO coverage check](docs/MODEL_RELEASE.md). Independent scientific validation is pending.
 
 **Verify your installation.** Run `ssc self-test --offline` for a local report without a Git checkout. Run `ssc self-test` to use a verified reference cache or request a JSOC export. Use `ssc self-test --refresh` to repeat live checks. With PyTorch and local weights, verification also runs a small U-Net inference check. See the [seven suites](tests/README.md) and [verification results](VERIFICATION.md).
 
@@ -22,7 +24,7 @@ Replace the example address with your [registered JSOC email](http://jsoc.stanfo
 
 **HARP membership since dev10.** SSC selects bitmap codes 33 and 34 before labelling spots. This excludes strong-field pixels outside the patch. On the [reference observation](docs/ALIGNMENT.md#membership-check), three duplicate entries disappeared while all 18,971 distinct spot pixels were retained. Reprocess older observations in a fresh output directory before comparing regional totals. See [known limitations](docs/KNOWN_ISSUES.md).
 
-**Area correction in dev5.** Use `area_msh` for the corrected area in millionths of a solar hemisphere. Check `area_method` before combining results from different releases. Existing tables keep their original numbers. See [validation](docs/VALIDATION.md) and [recalculating from saved masks](docs/STREAMING.md#correcting-earlier-measurements).
+**Area correction in dev5.** Use `area_msh` for the corrected area in millionths of a solar hemisphere. Check `area_method` before combining results from different releases. Existing tables keep their original numbers. See [surface area](docs/science/index.md#measure-the-surface-area) and [recalculating from saved masks](docs/STREAMING.md#correcting-earlier-measurements).
 
 **Run the tests.** The [testing guide](TESTING.md) covers the test suite, including the 35.21° area comparison. See [individual results](test-results/README.md) for the offline and full-resolution runs.
 
@@ -190,12 +192,11 @@ GROUP BY time, noaa, harpnum;
 
 ## Guides
 
-- [Publication evidence and outstanding checks](docs/PUBLICATION.md) and [BibTeX](CITATION.bib)
-
+- [Real HMI tutorials](docs/gallery/index.md#real-hmi-observation), [measurement methods](docs/science/index.md) and [BibTeX](CITATION.bib)
 - [User controls and fixed scientific settings](docs/PARAMETERS.md)
 - [Long runs, recovery, relocation and selection](docs/STREAMING.md)
 - [Data dictionary](docs/DATA_DICTIONARY.md) and [manifest schema](ssc/run.schema.json)
-- [Model card](docs/MODEL_CARD.md), [alignment](docs/ALIGNMENT.md) and [dev8 validation results](docs/VALIDATION.md)
+- [Model card](docs/MODEL_CARD.md), [alignment](docs/ALIGNMENT.md) and [current limitations](docs/KNOWN_ISSUES.md)
 - [Reproducibility and benchmarks](docs/REPRODUCIBILITY.md) and [release checklist](docs/RELEASE.md)
 - [Changes](CHANGELOG.md), [citation metadata](CITATION.cff), [rights status](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md)
 

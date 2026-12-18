@@ -42,8 +42,10 @@ ssc = "ssc.cli:main"
 
 
 [project.urls]
-Homepage = "https://ssc.shef.ac.uk"
-"Legacy source" = "https://github.com/gyengen/SheffieldSolarCatalog"
+Homepage = "https://gyengen.github.io/SheffieldSolarCatalog/"
+Documentation = "https://gyengen.github.io/SheffieldSolarCatalog/start/"
+Repository = "https://github.com/gyengen/SheffieldSolarCatalog"
+Issues = "https://github.com/gyengen/SheffieldSolarCatalog/issues"
 
 [tool.setuptools.packages.find]
 include = ["ssc*"]
