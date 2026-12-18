@@ -11,7 +11,7 @@ body[data-md-color-primary] { --md-primary-fg-color: #0c607a; --md-accent-fg-col
 .md-header,.md-tabs {background:var(--night); color:#f8fbff;box-shadow:none}
 .md-header {border:none}
 .md-tabs {border-bottom:1px solid var(--line)}
-.md-tabs__link,.md-header__button,.md-header__topic,.md-source {color:#eef5ff}
+.md-tabs__link,.md-header__button,.md-header__topic,.md-header .md-source {color:#eef5ff}
 .md-header__button.md-logo img {width:2.1rem;height:1.55rem}
 .md-header__topic {letter-spacing:-.03em}
 .md-tabs__link {font-size:.73rem}
@@ -137,3 +137,5 @@ body[data-md-color-primary] { --md-primary-fg-color: #0c607a; --md-accent-fg-col
 @media(max-width:600px) {
   .md-banner .md-banner__inner {font-size:.65rem;padding:8px 15px}
 }
+.md-nav__source .md-source {color:var(--md-default-fg-color)}
+[data-md-color-scheme="default"] .md-nav--primary .md-nav__link--active {color:#075a74}
