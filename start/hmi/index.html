@@ -17,10 +17,10 @@
       
       
       
-        <link rel="prev" href="../../CONFIGURATION/">
+        <link rel="prev" href="../../MODEL_RELEASE/">
       
       
-        <link rel="next" href="../../TESTING/">
+        <link rel="next" href="../troubleshooting/">
       
       
         
@@ -31,7 +31,7 @@
     
     
       
-        <title>Real observations - Sheffield Solar Catalog</title>
+        <title>First HMI observation - Sheffield Solar Catalog</title>
       
     
     
@@ -126,7 +126,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Real observations
+              First HMI observation
             
           </span>
         </div>
@@ -241,6 +241,8 @@
       
         
       
+        
+      
     
     
     
@@ -267,14 +269,6 @@
       
         
           
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -315,6 +309,8 @@
       
         
       
+        
+      
     
     
     
@@ -324,6 +320,68 @@
           
   
   Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../science/" class="md-tabs__link">
+          
+  
+  Scientific methods
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../OUTPUTS/" class="md-tabs__link">
+          
+  
+  Data products
 
         </a>
       </li>
@@ -372,12 +430,6 @@
       
       
         
-          
-        
-      
-        
-      
-        
       
         
       
@@ -388,10 +440,10 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../science/" class="md-tabs__link">
+        <a href="../../VERIFICATION/" class="md-tabs__link">
           
   
-  Science
+  Verification
 
         </a>
       </li>
@@ -409,10 +461,6 @@
       
         
           
-        
-      
-        
-      
         
       
         
@@ -524,6 +572,8 @@
       
         
       
+        
+      
     
     
     
@@ -611,6 +661,33 @@
                   
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MODEL_RELEASE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Model installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
     
   
   
@@ -630,7 +707,7 @@
   <span class="md-ellipsis">
     
   
-  Real observations
+  First HMI observation
 
     
   </span>
@@ -647,7 +724,7 @@
   <span class="md-ellipsis">
     
   
-  Real observations
+  First HMI observation
 
     
   </span>
@@ -673,10 +750,49 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#prepare-the-model" class="md-nav__link">
+  <a href="#1-choose-the-input" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Prepare the model
+        1. Choose the input
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Choose the input">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#download-through-jsoc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Download through JSOC
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local-fits-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local FITS files
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-preview-and-run-one-slot" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Preview and run one slot
       </span>
     </span>
   </a>
@@ -684,10 +800,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#select-the-input" class="md-nav__link">
+  <a href="#3-check-the-result" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Select the input
+        3. Check the result
       </span>
     </span>
   </a>
@@ -695,10 +811,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#preview-the-request" class="md-nav__link">
+  <a href="#4-inspect-noaa-13354" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Preview the request
+        4. Inspect NOAA 13354
       </span>
     </span>
   </a>
@@ -706,10 +822,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#run-and-inspect" class="md-nav__link">
+  <a href="#5-use-the-saved-products" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Run and inspect
+        5. Use the saved products
       </span>
     </span>
   </a>
@@ -732,14 +848,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../TESTING/" class="md-nav__link">
+      <a href="../troubleshooting/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Verify your installation
+  Troubleshooting
 
     
   </span>
@@ -771,14 +887,6 @@
       
         
           
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -838,60 +946,6 @@
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
               
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../OUTPUTS/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Selecting outputs
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../DATA_DICTIONARY/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Data dictionary
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
                 
               
                 
@@ -962,61 +1016,7 @@
   <span class="md-ellipsis">
     
   
-  Reproducibility
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../POTENTIAL/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Potential fields
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../MODEL_RELEASE/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Model installation
+  Reproduce a run
 
     
   </span>
@@ -1048,6 +1048,8 @@
       
         
           
+        
+      
         
       
         
@@ -1148,7 +1150,581 @@
   <span class="md-ellipsis">
     
   
-  Validating measurements
+  Checking measurements
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Real HMI examples
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Real HMI examples
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gallery/geometry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Position and geometry
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gallery/morphology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Morphology and structure
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gallery/intensity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Intensity and contrast
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gallery/magnetism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Magnetic properties
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gallery/regions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Active-region properties
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gallery/modelling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Magnetic field modelling
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gallery/quality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quality and reproducibility
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gallery/images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Images and segmentation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../science/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Scientific methods
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Scientific methods
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ALIGNMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Image alignment and HARP membership
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MODEL_CARD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sunspot segmentation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POTENTIAL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Magnetic structure and potential fields
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data products
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Data products
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../OUTPUTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Choose outputs and formats
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DATA_DICTIONARY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data dictionary
 
     
   </span>
@@ -1199,10 +1775,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -1220,8 +1796,8 @@
           </label>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_5">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -1356,12 +1932,6 @@
     
       
         
-          
-        
-      
-        
-      
-        
       
         
       
@@ -1380,99 +1950,36 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
-          <div class="md-nav__link md-nav__container">
-            <a href="../../science/" class="md-nav__link ">
-              
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
     
   
-  Science
+  Verification
 
     
   </span>
   
   
 
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
+            <span class="md-nav__icon md-icon"></span>
+          </label>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_6">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
               <span class="md-nav__icon md-icon"></span>
               
   
-  Science
+  Verification
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
-              
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../MODEL_CARD/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Segmentation
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../ALIGNMENT/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Alignment and membership
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
               
                 
                   
@@ -1489,6 +1996,33 @@
     
   
   Verification results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../TESTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Verify your installation
 
     
   </span>
@@ -1551,10 +2085,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -1568,7 +2098,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1589,15 +2119,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_7">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -1630,246 +2160,6 @@
   
 
       </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_7_3" id="__nav_7_3_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Maintainer notes
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_3_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_7_3">
-              <span class="md-nav__icon md-icon"></span>
-              
-  
-  Maintainer notes
-
-            </label>
-            <ul class="md-nav__list" data-md-scrollfix>
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../PUBLICATION/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Publication planning
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../RELEASE/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Release checklist
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-            </ul>
-          </nav>
-        
-      
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_7_4" id="__nav_7_4_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Archive
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_4_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_7_4">
-              <span class="md-nav__icon md-icon"></span>
-              
-  
-  Archive
-
-            </label>
-            <ul class="md-nav__list" data-md-scrollfix>
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../VALIDATION/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  dev8 validation
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../REVIEW/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  dev1 review
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-            </ul>
-          </nav>
-        
-      
     </li>
   
 
@@ -1924,10 +2214,49 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#prepare-the-model" class="md-nav__link">
+  <a href="#1-choose-the-input" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Prepare the model
+        1. Choose the input
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Choose the input">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#download-through-jsoc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Download through JSOC
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#local-fits-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local FITS files
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-preview-and-run-one-slot" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Preview and run one slot
       </span>
     </span>
   </a>
@@ -1935,10 +2264,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#select-the-input" class="md-nav__link">
+  <a href="#3-check-the-result" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Select the input
+        3. Check the result
       </span>
     </span>
   </a>
@@ -1946,10 +2275,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#preview-the-request" class="md-nav__link">
+  <a href="#4-inspect-noaa-13354" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Preview the request
+        4. Inspect NOAA 13354
       </span>
     </span>
   </a>
@@ -1957,10 +2286,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#run-and-inspect" class="md-nav__link">
+  <a href="#5-use-the-saved-products" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Run and inspect
+        5. Use the saved products
       </span>
     </span>
   </a>
@@ -1987,41 +2316,127 @@
   
 
 
-<h1 id="process-one-hmi-observation">Process one HMI observation<a class="headerlink" href="#process-one-hmi-observation" title="Permanent link">&para;</a></h1>
-<p>SSC pairs an SDO/HMI continuum image with a line-of-sight magnetogram and HMI Active Region Patch (HARP) maps. Start with one nominal slot before committing to a time series.</p>
-<h2 id="prepare-the-model">Prepare the model<a class="headerlink" href="#prepare-the-model" title="Permanent link">&para;</a></h2>
-<p>Install the neural dependencies in your SSC environment.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"sheffield-solar-catalog[nn] @ git+https://github.com/gyengen/SheffieldSolarCatalog.git@master"</span>
+<h1 id="process-your-first-hmi-observation">Process your first HMI observation<a class="headerlink" href="#process-your-first-hmi-observation" title="Permanent link">&para;</a></h1>
+<p>This walkthrough uses the 1 July 2023 observation from the homepage. You will request one time slot, identify sunspots, inspect the resulting catalogue and open an image of NOAA 13354.</p>
+<p><img alt="SSC whole-spot outlines in cyan and umbral boundaries in pink on NOAA 13354" src="../../assets/masks.png" /></p>
+<p><em>SDO/HMI continuum in false colour. Cyan outlines mark whole spots and pink outlines mark umbrae. Images courtesy of NASA/SDO and the HMI science team.</em></p>
+<p>Start in <code>ssc-work</code> with your Python environment activated and the <a href="../../MODEL_RELEASE/">U-Net model</a> ready. The model runs on CPU or CUDA. Full-disc inference may take several minutes on CPU.</p>
+<h2 id="1-choose-the-input">1. Choose the input<a class="headerlink" href="#1-choose-the-input" title="Permanent link">&para;</a></h2>
+<p>SSC needs a continuum intensity image, a line-of-sight magnetogram and HMI Active Region Patch (HARP) bitmaps. The bitmaps associate detections with numbered active regions.</p>
+<h3 id="download-through-jsoc">Download through JSOC<a class="headerlink" href="#download-through-jsoc" title="Permanent link">&para;</a></h3>
+<p><a href="../../CONFIGURATION/">Register and configure your email</a> before requesting data. Keep <code>local=False</code> in the script below. SSC submits the exports when you run the plan, saves the FITS files under <code>hmi/</code> and processes them. You can skip the local setup.</p>
+<p>If you prefer to download first and analyse later, run the following in Python <strong>instead of</strong> using the combined download above. Then use <code>local=True</code> in step 2 to avoid another export.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">observations</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s2">"2023-07-01 11:59:23"</span><span class="p">,</span> <span class="n">data_dir</span><span class="o">=</span><span class="s2">"hmi"</span><span class="p">)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">observations</span><span class="p">))</span>
 </span></code></pre></div>
-<p>Download <a href="https://github.com/gyengen/SheffieldSolarCatalog/releases/download/models-2026-12-15/unet_model.pth">unet_model.pth</a>. Set <code>SSC_UNET_CHECKPOINT</code> to its absolute path and run <code>ssc self-test --suite environment</code>. The <a href="../../MODEL_RELEASE/">model guide</a> explains the checksum, cache and optional YOLO check. A CPU is supported. A full-disc run is substantially more demanding than the installation check.</p>
-<h2 id="select-the-input">Select the input<a class="headerlink" href="#select-the-input" title="Permanent link">&para;</a></h2>
-<p>For a download, <a href="http://jsoc.stanford.edu/ajax/register_email.html">register with JSOC</a> and set <code>JSOC_EMAIL</code> in your environment. Keep the address out of shared notebooks. You can also <a href="../../CONFIGURATION/">save preferences</a> privately.</p>
-<p>For existing FITS files, place the continuum and magnetogram under <code>hmi/obs/</code> and corresponding bitmaps under <code>hmi/harp/</code>. Set <code>local=True</code> below to avoid a remote export.</p>
-<h2 id="preview-the-request">Preview the request<a class="headerlink" href="#preview-the-request" title="Permanent link">&para;</a></h2>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">request</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-07-01 11:59:23"</span><span class="p">,</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">data_dir</span><span class="o">=</span><span class="s2">"hmi"</span><span class="p">,</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">out_dir</span><span class="o">=</span><span class="s2">"july"</span><span class="p">,</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">,</span> <span class="s2">"fits"</span><span class="p">),</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">device</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">local</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="p">)</span>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="n">preview</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="nb">print</span><span class="p">(</span><span class="n">preview</span><span class="p">)</span>
+<h3 id="local-fits-files">Local FITS files<a class="headerlink" href="#local-fits-files" title="Permanent link">&para;</a></h3>
+<p>If you already have the observations, set <code>local=True</code> in the script. Keep the original filenames. For the <a href="../../science/#reference-observation">archived reference observation</a>, the directory layout is as follows.</p>
+<table>
+<thead>
+<tr>
+<th>Directory under <code>ssc-work</code></th>
+<th>Contents for this observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hmi/obs/</code></td>
+<td>One <code>*.continuum.fits</code> and one <code>*.magnetogram.fits</code></td>
+</tr>
+<tr>
+<td><code>hmi/harp/</code></td>
+<td>17 <code>*.bitmap.fits</code> files, including HARP 9729</td>
+</tr>
+</tbody>
+</table>
+<p>The number of patches varies by observation. To check the contents before running the model, use the following in the terminal.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import ssc; obs = ssc.load('hmi'); print(len(obs))"</span>
 </span></code></pre></div>
-<p>SSC takes UTC input. Here 11:59:23 UTC selects the nominal 12:00:00 TAI record. The original continuum exposure began 14.1 seconds earlier. Preserve both times when matching a catalogue.</p>
-<h2 id="run-and-inspect">Run and inspect<a class="headerlink" href="#run-and-inspect" title="Permanent link">&para;</a></h2>
-<p>The following step can request files from JSOC. Resolve any blockers in the preview first.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">if</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"blockers"</span><span class="p">]:</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">preview</span><span class="p">[</span><span class="s2">"blockers"</span><span class="p">])</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">coverage</span><span class="p">())</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">failure_table</span><span class="p">())</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">verify</span><span class="p">())</span>
+<p>Expect <code>1</code> for a folder containing this single matched observation. Local input avoids a JSOC request. To prevent a model download as well, prepare the checkpoint locally and set <code>ssc.configure(offline=True)</code> in Python. This preference persists until you change it.</p>
+<h2 id="2-preview-and-run-one-slot">2. Preview and run one slot<a class="headerlink" href="#2-preview-and-run-one-slot" title="Permanent link">&para;</a></h2>
+<p>SSC accepts UTC. For this date, <strong>11:59:23 UTC</strong> corresponds to the nominal <strong>12:00:00 TAI</strong> record. The continuum exposure began at 11:59:08.900 UTC. The catalogue records the exposure time, so its timestamp differs from the requested slot.</p>
+<p>Save the following as <code>first_hmi.py</code>. Choose the appropriate value of <code>local</code> before running it.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">request</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-07-01 11:59:23"</span><span class="p">,</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">data_dir</span><span class="o">=</span><span class="s2">"hmi"</span><span class="p">,</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">out_dir</span><span class="o">=</span><span class="s2">"july"</span><span class="p">,</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">local</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">,</span> <span class="s2">"fits"</span><span class="p">,</span> <span class="s2">"html"</span><span class="p">),</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="p">)</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">preview</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Slots:"</span><span class="p">,</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"slots"</span><span class="p">])</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Device:"</span><span class="p">,</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"device"</span><span class="p">])</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"JSOC exports:"</span><span class="p">,</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"fresh_exports"</span><span class="p">])</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Blockers:"</span><span class="p">,</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"blockers"</span><span class="p">])</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="k">if</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"blockers"</span><span class="p">]:</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">preview</span><span class="p">[</span><span class="s2">"blockers"</span><span class="p">])</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">coverage</span><span class="p">())</span>
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">failure_table</span><span class="p">())</span>
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">verify</span><span class="p">())</span>
 </span></code></pre></div>
-<p>A missing exposure and a successfully processed quiet exposure have different scientific meanings. Review coverage before counting spots. Continue to the <a href="../../guide/">measurement workflow</a>.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>first_hmi.py
+</span></code></pre></div>
+<p>To review the plan without starting any transfer or inference, run only the lines above <code>catalog = request.run()</code>. For a fresh request expect one slot, three JSOC exports for remote input or zero for local input, and an empty list of blockers. A clean preview cannot guarantee that a remote export will succeed.</p>
+<h2 id="3-check-the-result">3. Check the result<a class="headerlink" href="#3-check-the-result" title="Permanent link">&para;</a></h2>
+<p>Wait for the script to finish. The progress bar can reach 100% while SSC is still writing the report. Read the coverage row first. For this observation, look for <code>detections</code>, an empty failure table and a verification result with <code>ok=True</code> and <code>gaps=0</code>. File integrity and coverage are separate checks. A valid set of saved files can still represent an incomplete request.</p>
+<p>If any slots are missing, <a href="../troubleshooting/#missing-data-or-empty-results">check the coverage status</a> before interpreting the measurements.</p>
+<h2 id="4-inspect-noaa-13354">4. Inspect NOAA 13354<a class="headerlink" href="#4-inspect-noaa-13354" title="Permanent link">&para;</a></h2>
+<p>Open <code>july/report.html</code> in a browser. To examine the same region in Python, save the following as <code>inspect_region.py</code>. This reads the saved catalogue without repeating inference.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="s2">"july"</span><span class="p">)</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">region</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">noaa</span><span class="o">=</span><span class="mi">13354</span><span class="p">)</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">spots</span> <span class="o">=</span> <span class="n">region</span><span class="o">.</span><span class="n">spots</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"lat_deg"</span><span class="p">,</span> <span class="s2">"lon_deg"</span><span class="p">,</span> <span class="s2">"area_msh"</span><span class="p">,</span> <span class="s2">"quality_flags"</span><span class="p">])</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">umbrae</span> <span class="o">=</span> <span class="n">region</span><span class="o">.</span><span class="n">umbrae</span><span class="p">()</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Whole spots:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">spots</span><span class="p">))</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Umbrae:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">umbrae</span><span class="p">))</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">spots</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">umbrae</span><span class="p">[[</span><span class="s2">"spot_id"</span><span class="p">,</span> <span class="s2">"parent_spot_id"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</span></code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>inspect_region.py
+</span></code></pre></div>
+<p>With the 19 archived reference files and released U-Net weights, SSC 0.2.0.dev14 on CPU returned <strong>28 whole spots and 16 umbrae</strong> for NOAA 13354. These counts illustrate the workflow. They do not establish detection accuracy.</p>
+<p>A whole spot can contain several umbrae. Use <code>parent_spot_id</code> to associate a core with its spot within this exposure and HARP. The whole-spot area already includes its umbrae. Areas in <code>area_msh</code> are corrected for viewing geometry and expressed in millionths of a solar hemisphere.</p>
+<h2 id="5-use-the-saved-products">5. Use the saved products<a class="headerlink" href="#5-use-the-saved-products" title="Permanent link">&para;</a></h2>
+<p>Start in <code>july/</code>. Under <code>products/</code>, open the generated folder shown below as <code>&lt;id&gt;</code>. In the PNG directory, look for <code>13354.H9729.continuum</code> in the filename to see the region used in step 4.</p>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>catalog.csv</code> and <code>regions.csv</code></td>
+<td>Compare feature measurements and regional totals.</td>
+</tr>
+<tr>
+<td><code>catalog.sqlite</code></td>
+<td>Query tables with SQL. Keep the whole run folder, including the hidden <code>.ssc</code> directory, for SSC.</td>
+</tr>
+<tr>
+<td><code>products/&lt;id&gt;/AR2023-07-01/png/</code></td>
+<td>Inspect the segmentation and magnetic maps visually.</td>
+</tr>
+<tr>
+<td><code>products/&lt;id&gt;/AR2023-07-01/fits/</code></td>
+<td>Read the prepared cutouts, coordinates and labelled masks for quantitative work.</td>
+</tr>
+<tr>
+<td><code>catalog_metadata.json</code> and <code>run_config.json</code></td>
+<td>Preserve measurement definitions and the processing request. Keep the original FITS inputs for replay.</td>
+</tr>
+</tbody>
+</table>
+<p>Magnetic outputs are experimental. See <a href="../../DATA_DICTIONARY/">measurement definitions</a> before interpreting a radial field estimate as a physical measurement.</p>
+<p>Continue to <a href="../../guide/">Work with a catalogue</a> or <a href="../../OUTPUTS/">choose additional output fields</a>.</p>
 
 
 

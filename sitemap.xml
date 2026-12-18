@@ -34,25 +34,13 @@
         <loc>https://gyengen.github.io/SheffieldSolarCatalog/POTENTIAL/</loc>
       </url>
       <url>
-        <loc>https://gyengen.github.io/SheffieldSolarCatalog/PUBLICATION/</loc>
-      </url>
-      <url>
-        <loc>https://gyengen.github.io/SheffieldSolarCatalog/RELEASE/</loc>
-      </url>
-      <url>
         <loc>https://gyengen.github.io/SheffieldSolarCatalog/REPRODUCIBILITY/</loc>
-      </url>
-      <url>
-        <loc>https://gyengen.github.io/SheffieldSolarCatalog/REVIEW/</loc>
       </url>
       <url>
         <loc>https://gyengen.github.io/SheffieldSolarCatalog/STREAMING/</loc>
       </url>
       <url>
         <loc>https://gyengen.github.io/SheffieldSolarCatalog/TESTING/</loc>
-      </url>
-      <url>
-        <loc>https://gyengen.github.io/SheffieldSolarCatalog/VALIDATION/</loc>
       </url>
       <url>
         <loc>https://gyengen.github.io/SheffieldSolarCatalog/VERIFICATION/</loc>
@@ -82,6 +70,30 @@
         <loc>https://gyengen.github.io/SheffieldSolarCatalog/gallery/02_validation/</loc>
       </url>
       <url>
+        <loc>https://gyengen.github.io/SheffieldSolarCatalog/gallery/geometry/</loc>
+      </url>
+      <url>
+        <loc>https://gyengen.github.io/SheffieldSolarCatalog/gallery/images/</loc>
+      </url>
+      <url>
+        <loc>https://gyengen.github.io/SheffieldSolarCatalog/gallery/intensity/</loc>
+      </url>
+      <url>
+        <loc>https://gyengen.github.io/SheffieldSolarCatalog/gallery/magnetism/</loc>
+      </url>
+      <url>
+        <loc>https://gyengen.github.io/SheffieldSolarCatalog/gallery/modelling/</loc>
+      </url>
+      <url>
+        <loc>https://gyengen.github.io/SheffieldSolarCatalog/gallery/morphology/</loc>
+      </url>
+      <url>
+        <loc>https://gyengen.github.io/SheffieldSolarCatalog/gallery/quality/</loc>
+      </url>
+      <url>
+        <loc>https://gyengen.github.io/SheffieldSolarCatalog/gallery/regions/</loc>
+      </url>
+      <url>
         <loc>https://gyengen.github.io/SheffieldSolarCatalog/guide/</loc>
       </url>
       <url>
@@ -92,5 +104,8 @@
       </url>
       <url>
         <loc>https://gyengen.github.io/SheffieldSolarCatalog/start/hmi/</loc>
+      </url>
+      <url>
+        <loc>https://gyengen.github.io/SheffieldSolarCatalog/start/troubleshooting/</loc>
       </url>
 </urlset>
