@@ -14,7 +14,9 @@ body[data-md-color-primary] { --md-primary-fg-color: #0c607a; --md-accent-fg-col
 .md-tabs__link,.md-header__button,.md-header__topic,.md-source {color:#eef5ff}
 .md-header__button.md-logo img {width:2.1rem;height:1.55rem}
 .md-header__topic {letter-spacing:-.03em}
-.md-tabs__link {font-size:.77rem}
+.md-tabs__link {font-size:.73rem}
+.md-tabs__list {justify-content:space-between}
+.md-tabs__item {padding-inline:clamp(5px,.6vw,12px)}
 .md-tabs__item--active .md-tabs__link,.md-tabs__link:hover,.md-header__button:hover {color:var(--solar)}
 .md-tabs__item--active {border-color:var(--solar)}
 .md-search__button {background:#ffffff10;color:#e3edf6;border:1px solid var(--line)}

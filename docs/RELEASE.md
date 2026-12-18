@@ -14,3 +14,18 @@ For the validation study, predeclare mask overlap, detection and false-positive 
 
 For a release candidate use `python -m pytest`, `ruff check ssc tests benchmarks` and `uv build`. Install the resulting wheel outside the source tree, execute `ssc example`, check `ssc verify` and validate its manifest. Update citation, metadata and checksum records for the exact released bytes. Add an ORCID only with consent. Recreate the DOI links once identifiers exist.
 
+
+## Archived model release instructions (dev9)
+
+These notes predate the published assets. For current installation instructions, see [model installation](MODEL_RELEASE.md).
+
+1. Confirm rights, attribution and paper checkpoint identities. Keep the weights private until cleared. The source tree ignores *.pt and *.pth files.
+2. Use the repository `gyengen/SheffieldSolarCatalog`, or edit the two download addresses before tagging if the target changes. Create a separate GitHub Release with the exact tag `models-2026-12-15`. Attach the original files individually as `unet_model.pth` and `yolo_model.pt` with the registry and checksums. A ZIP cannot substitute for the raw U-Net asset.
+3. Check the public download in a disposable empty cache. Compare both SHA-256 values with the Git-tracked registry. Mark hosting as published in the metadata only after verification. Archive the authorised models with a version-specific DOI and keep previous releases accessible. For new bytes assign a new tag, digest and artifact ID.
+4. Tag the code independently as `v0.2.0.dev9`. The supplied wheel has been built with the proposed URL. Rebuild if any source or registry field changes. The GitHub URL is an address reservation in the code only. No external record has been created.
+
+```bash
+unset SSC_UNET_MODEL_URL SSC_UNET_CHECKPOINT SSC_UNET_MODEL_SHA256
+export SSC_MODEL_CACHE_DIR="$(mktemp -d)"
+python -c 'from ssc.neural import ensure_checkpoint; print(ensure_checkpoint())'
+```

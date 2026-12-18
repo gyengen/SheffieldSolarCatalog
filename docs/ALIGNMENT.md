@@ -49,7 +49,7 @@ R² cos(B) |dL/dx dB/dy − dL/dy dB/dx| dx dy. The longitude gradients
 take the shortest local angular difference across a wrap. Each strip includes
 one neighbouring row and column on each side so that a change in crop does
 not change the derivative at an otherwise identical pixel. No second
-line-of-sight foreshortening factor is needed. The [area comparison](VALIDATION.md)
+line-of-sight foreshortening factor is needed. The [area comparison](DATA_DICTIONARY.md#measurement-rows)
 uses an independent calculation at the four WCS-transformed pixel corners.
 
 ## Long runs

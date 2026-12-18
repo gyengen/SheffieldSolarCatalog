@@ -14,7 +14,7 @@ The paper counts components without two qualifying peaks separately. For eligibl
 
 The [fixed settings](PARAMETERS.md) specify scaling, endpoint treatment, optimisation and filtering for this implementation. The full-disk maximum is sensitive to bright outliers. Dim or small spots may fail the peak screen. Noise can fragment a core. A component without a retained core is labelled `unsplit`, with no assigned penumbra-only or umbral area. This is a measurement status, not a physical pore classification. Region summaries count whole masks and retained umbral components separately. They do not reproduce the paper's total sunspot number.
 
-Independent outer and inner mask validation is pending. No new training was performed. The [publication guide](PUBLICATION.md) describes the evidence required before reporting accuracy.
+Independent outer and inner mask validation is pending. No new training was performed. The [verification results](../VERIFICATION.md#interpretation) distinguish software checks from independent tests of segmentation accuracy.
 
 ## Checkpoint procedure
 

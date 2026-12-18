@@ -6,7 +6,7 @@ The [checkpoint registry](../ssc/models.json) records the supplied weights. Foll
 
 ## Scientific validation
 
-The network returns one whole-sunspot mask. SSC then uses a fixed foreground K-means procedure whose independent validation is pending. The published count comparison addresses a different endpoint. See the [model card](MODEL_CARD.md) for the differences and the [publication guide](PUBLICATION.md) for evidence and limitations. Magnetic quantities and the optional potential-field analysis remain experimental.
+The network returns one whole-sunspot mask. SSC then uses a fixed foreground K-means procedure whose independent validation is pending. The published count comparison addresses a different endpoint. See the [model card](MODEL_CARD.md) for the differences and the [verification report](../VERIFICATION.md#interpretation) for the scope of the checks. Magnetic quantities and the optional potential-field analysis remain experimental.
 
 The model was developed for single-channel 4096 × 4096 continuum images. SSC
 rejects other dimensions rather than resizing and changing the pixel scale.
@@ -20,7 +20,7 @@ separation network or a scientifically validated minimum spot-size cutoff.
 
 ## Implementation review
 
-See [validation results](VALIDATION.md) and the [model card](MODEL_CARD.md) for current limitations.
+See [verification results](../VERIFICATION.md) and the [model card](MODEL_CARD.md) for current limitations.
 
 ## Remaining preprocessing sensitivity
 
@@ -28,4 +28,4 @@ The reference U-Net uses min/max scaling. The separate peak screen uses a common
 
 ## Current test coverage
 
-See [alignment and tests](ALIGNMENT.md). Real checkpoint verification covers one HMI record. The earlier dev8 geometry study identified a Carrington longitude offset of about 0.0134 degrees at the tested centroids and a parallel-ray field approximation. These conventions remain unchanged in dev9. Magnetic products are experimental.
+See [alignment and tests](ALIGNMENT.md). Real checkpoint verification covers one HMI record. The earlier [dev8 geometry study](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/docs/VALIDATION.md) identified a Carrington longitude offset of about 0.0134 degrees at the tested centroids and a parallel-ray field approximation. These conventions remain unchanged in dev9. Magnetic products are experimental.

@@ -2,7 +2,7 @@
 
 `formats` selects file types. `columns` selects the public measurements. `include_regions` switches the separate regional tables on or off. These options leave detection and scientific settings unchanged.
 
-The default `basic` view includes experimental unsigned flux. For a geometry-only table choose `columns=["lat_deg", "lon_deg", "area_msh", "quality_flags"]`. The [publication guide](PUBLICATION.md) describes the evidence for each group of measurements. A streamed run also saves `METHODS.md`, `CITATION.bib` and `run_config.json`. Distribute `catalog_metadata.json` with every CSV to retain definitions and scientific status.
+The default `basic` view includes experimental unsigned flux. For a geometry-only table choose `columns=["lat_deg", "lon_deg", "area_msh", "quality_flags"]`. See the [data dictionary](DATA_DICTIONARY.md) for units and definitions, the [optional magnetic tables](POTENTIAL.md#data-products) for model outputs and the [verification results](../VERIFICATION.md) for the checks performed. A streamed run also saves `METHODS.md`, `CITATION.bib` and `run_config.json`. Distribute `catalog_metadata.json` with every CSV to retain definitions and scientific status.
 
 ## Try a complete example offline
 

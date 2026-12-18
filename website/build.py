@@ -125,7 +125,12 @@ def check_links(root):
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
-    shutil.copytree(ROOT / "docs", DOCS)
+    # Keep historical reviews and maintainer notes out of public pages and search.
+    shutil.copytree(
+        ROOT / "docs",
+        DOCS,
+        ignore=shutil.ignore_patterns("PUBLICATION.md", "RELEASE.md", "REVIEW.md", "VALIDATION.md"),
+    )
     shutil.copytree(ROOT / "website/assets", DOCS / "assets")
     shutil.copytree(ROOT / "website/overrides", OUT / "overrides")
     shutil.copyfile(ROOT / "zensical.toml", OUT / "zensical.toml")

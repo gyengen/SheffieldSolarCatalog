@@ -1,6 +1,6 @@
 # Optional magnetic structure and potential fields
 
-**Experimental.** All photospheric magnetic diagnostics and modelled fields are subject to the limitations in the [publication guide](PUBLICATION.md).
+**Experimental.** All photospheric magnetic diagnostics and modelled fields are subject to the limitations in the [known limitations](KNOWN_ISSUES.md#scientific-validation).
 
 This research preview estimates a local current-free field from the radial approximation to HMI line-of-sight data. Every elevated field value is a model prediction. Geometric heights do not identify particular emission layers. Fixed footprints do not follow field lines.
 

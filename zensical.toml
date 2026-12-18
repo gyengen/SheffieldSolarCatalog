@@ -10,32 +10,46 @@ extra_javascript = ["assets/ssc.js"]
 nav = [
   { Home = "index.md" },
   { "Getting started" = [
-    { "Install SSC" = "start/index.md" }, { "Configuration" = "CONFIGURATION.md" },
-    { "Real observations" = "start/hmi.md" }, { "Verify your installation" = "TESTING.md" }
+    { "Install SSC" = "start/index.md" },
+    { "Configuration" = "CONFIGURATION.md" },
+    { "Model installation" = "MODEL_RELEASE.md" },
+    { "First HMI observation" = "start/hmi.md" }
   ] },
   { "User guide" = [
-    { "Workflow" = "guide/index.md" }, { "Selecting outputs" = "OUTPUTS.md" },
-    { "Data dictionary" = "DATA_DICTIONARY.md" }, { "Parameters" = "PARAMETERS.md" },
-    { "Long runs and recovery" = "STREAMING.md" }, { "Reproducibility" = "REPRODUCIBILITY.md" },
-    { "Potential fields" = "POTENTIAL.md" }, { "Model installation" = "MODEL_RELEASE.md" }
+    { "Work with a catalogue" = "guide/index.md" },
+    { "Parameters" = "PARAMETERS.md" },
+    { "Long runs and recovery" = "STREAMING.md" },
+    { "Reproduce a run" = "REPRODUCIBILITY.md" }
   ] },
   { Examples = [
-    { Gallery = "gallery/index.md" }, { "Your first catalogue" = "gallery/01_catalogue.ipynb" },
-    { "Validating measurements" = "gallery/02_validation.ipynb" }
+    { Gallery = "gallery/index.md" },
+    { "Your first catalogue" = "gallery/01_catalogue.ipynb" },
+    { "Checking measurements" = "gallery/02_validation.ipynb" }
+  ] },
+  { "Scientific methods" = [
+    { "From pixels to measurements" = "science/index.md" },
+    { "Image alignment and HARP membership" = "ALIGNMENT.md" },
+    { "Sunspot segmentation" = "MODEL_CARD.md" },
+    { "Magnetic structure and potential fields" = "POTENTIAL.md" }
+  ] },
+  { "Data products" = [
+    { "Choose outputs and formats" = "OUTPUTS.md" },
+    { "Data dictionary" = "DATA_DICTIONARY.md" }
   ] },
   { "API reference" = [
-    { "Setup and verification" = "api/setup.md" }, { "Observations and processing" = "api/data.md" },
-    { "Catalogues and measurements" = "api/catalogues.md" }, { "Observations and options" = "api/types.md" }
+    { "Setup and verification" = "api/setup.md" },
+    { "Observations and processing" = "api/data.md" },
+    { "Catalogues and measurements" = "api/catalogues.md" },
+    { "Observations and options" = "api/types.md" }
   ] },
-  { Science = [
-    { "From pixels to measurements" = "science/index.md" }, { "Segmentation" = "MODEL_CARD.md" },
-    { "Alignment and membership" = "ALIGNMENT.md" }, { "Verification results" = "VERIFICATION.md" },
+  { Verification = [
+    { "Verification results" = "VERIFICATION.md" },
+    { "Verify your installation" = "TESTING.md" },
     { "Known limitations" = "KNOWN_ISSUES.md" }
   ] },
   { About = [
-    { "Project and citations" = "about/index.md" }, { "Release history" = "CHANGELOG.md" },
-    { "Maintainer notes" = [{ "Publication planning" = "PUBLICATION.md" }, { "Release checklist" = "RELEASE.md" }] },
-    { Archive = [{ "dev8 validation" = "VALIDATION.md" }, { "dev1 review" = "REVIEW.md" }] }
+    { "Project and citations" = "about/index.md" },
+    { "Release history" = "CHANGELOG.md" }
   ] }
 ]
 [project.theme]
