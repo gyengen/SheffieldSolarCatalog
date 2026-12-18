@@ -72,20 +72,20 @@ Input scaling and vertical orientation follow the reference grayscale PNG path. 
 
 ## Fixed umbra detection
 
-[Wang et al. (2026), Section 3.3](https://doi.org/10.3847/1538-4357/ae22d6) provide the peak-screen thresholds and the two-cluster approach. These are fixed in `ssc/detect.py`. The user selects observations, computing resources and outputs.
+SSC uses two clusters following [Wang et al. (2026), Section 3.3](https://doi.org/10.3847/1538-4357/ae22d6). SSC fixes its own relative criterion in `ssc/detect.py` for consistent catalogue generation.
 
 | Setting | Value |
 |---|---|
 | Parent | Retained eight-connected U-Net whole spot inside a numbered HARP |
-| Intensity | Corrected continuum, clipped at zero, rounded to 256 levels through the full prepared disk maximum |
-| Histogram | One count per foreground pixel, padded with zero counts at both ends |
-| Eligible peaks | At least two peaks with height ≥10 pixels, prominence ≥2 and separation ≥90 bins |
+| Intensity | Finite prepared continuum samples without binning, at least two distinct values |
+| Reference | Positive mean B of the brighter cluster in this whole spot |
+| Relative contrast | (B − D) / B ≥ 0.15, where D is the darker mean |
 | Split | Exact one-dimensional K-means with two clusters, per component, foreground only |
 | Assignment | Darker cluster forms candidate umbrae, with ties in cost resolved at the lowest threshold |
 | Retention | Both pixel count and absolute outer-contour area must exceed one |
 | Unresolved parent | Keep the whole spot, mark `unsplit` and withhold the inner and penumbra-only measurements |
 
-These choices are recorded in `catalog_metadata.json` under `method.umbra`. The per-observation alignment record contains the intensity scale and unsplit IDs. The [model card](MODEL_CARD.md) distinguishes the SSC adaptation from the published counting procedure.
+See `method.umbra` in `catalog_metadata.json` for `screen="relative_contrast_v1"` and `minimum_relative_contrast=0.15`. The alignment record retains the disc maximum for diagnostics and lists unsplit IDs. See the [model card](MODEL_CARD.md) for limitations.
 
 Each core carries its parent whole-spot ID. Difference masks inherit the whole-spot ID. See the [data dictionary](DATA_DICTIONARY.md) for identity and units.
 

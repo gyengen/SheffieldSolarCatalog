@@ -2,6 +2,8 @@
 
 The source distribution, trained weights and catalogue have distinct identities. Archive the full run directory, raw inputs, manifest, code and checksum-pinned weights. Protect the private index when sharing paths would disclose local details.
 
+Check `method.umbra` in `catalog_metadata.json` before pooling catalogues. Dev18 records `relative_contrast_v1` with a minimum contrast of 0.15. Older runs using the histogram rule record peak height, prominence and distance. Use the original version for replay or process all inputs again with the same version to compare core counts, penumbra-only areas and mask-dependent magnetic measurements.
+
 ## Install and verify
 
 ```bash

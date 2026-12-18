@@ -4,34 +4,28 @@ from __future__ import annotations
 
 import numpy as np
 from scipy import ndimage
-from scipy.signal import find_peaks
 from skimage import measure
 
 MIN_CONTOUR_AREA = 1.0
-# Wang et al. (2026), Section 3.3, DOI 10.3847/1538-4357/ae22d6
-PEAK_HEIGHT = 10
-PEAK_PROMINENCE = 2
-PEAK_DISTANCE = 90
+MIN_RELATIVE_CONTRAST = 0.15
 
 
 def umbra_method():
-    """Record both the published screening rule and the SSC implementation choices."""
+    """Record SSC-specific contrast selection separately from the K-means precedent."""
     return dict(
         method="K-means",
         reference_doi="10.3847/1538-4357/ae22d6",
         clusters=2,
-        histogram_bins=256,
-        peak_height=PEAK_HEIGHT,
-        peak_prominence=PEAK_PROMINENCE,
-        peak_distance=PEAK_DISTANCE,
-        scaling="round to 8 bits from zero to the positive finite prepared disk maximum",
-        endpoints="zero-padded histogram",
+        screen="relative_contrast_v1",
+        minimum_relative_contrast=MIN_RELATIVE_CONTRAST,
+        contrast="(bright_mean - dark_mean) / bright_mean, positive bright mean required",
+        intensity="prepared continuum without quantisation",
         population="finite foreground pixels per retained 8-connected spot, no background",
         solver="global 1D squared-error minimum, lowest threshold on ties",
         umbra="darker cluster intersected with the parent",
-        unsplit="retain whole spot only if <2 peaks or no retained core",
+        unsplit="retain whole spot only if invalid fit, insufficient contrast or no retained core",
         minimum_contour_area_pixels=MIN_CONTOUR_AREA,
-        validation="published precedent, independent umbral boundary validation pending",
+        validation="independent umbral boundary validation pending",
     )
 
 
@@ -82,55 +76,49 @@ def umbra_parent_ids(cores, spots):
     return parents
 
 
-def _two_means(hist):
-    """Optimal 1D K-means threshold over occupied grey levels.
+def _two_means(samples):
+    """Return the last dark intensity at the global two-means minimum.
 
-    An optimal partition is contiguous in 1D. For each boundary the within-
-    cluster sum of squares is sum(x²) - sum_j(sum_j(x)² / n_j). The first
-    term is constant. Cumulative counts and moments avoid random starts.
+    A 1D optimum splits sorted values between distinct levels. Minimising
+    within-cluster squared error maximises the sum of squared cluster sums
+    divided by their counts. The first maximum breaks ties deterministically.
     """
-    levels = np.flatnonzero(hist)
-    if levels.size < 2:
+    values = np.sort(np.asarray(samples, dtype=float))
+    cuts = np.flatnonzero(np.diff(values) > 0)
+    if not cuts.size:
         raise ValueError("K-means requires two distinct intensities")
-    counts = np.asarray(hist[levels], dtype=np.float64)
-    n = np.cumsum(counts)
-    s = np.cumsum(counts * levels)
-    score = s[:-1] ** 2 / n[:-1] + (s[-1] - s[:-1]) ** 2 / (n[-1] - n[:-1])
-    return int(levels[score.argmax()])
+    sums = values.cumsum()
+    n = cuts + 1
+    score = sums[cuts] ** 2 / n + (sums[-1] - sums[cuts]) ** 2 / (values.size - n)
+    return values[cuts[score.argmax()]]
 
 
 def disk_maximum(continuum):
-    """Use one fixed intensity scale for all HARPs of an observation."""
+    """Record the prepared disk maximum for observation diagnostics."""
     data = np.asarray(continuum)
     return float(np.max(data, where=np.isfinite(data), initial=0))
 
 
-def separate_umbrae(continuum, spots, maximum):
-    """Split eligible spot IDs independently, preserving unknown interiors.
-
-    Wang et al. count background with the dark cluster and subtract it. For
-    pixel photometry we exclude background from the fit, so changing the
-    surrounding crop cannot change either cluster centre at a fixed scale.
-    """
+def separate_umbrae(continuum, spots, maximum=None):
+    """Fit each parent independently. The former disk maximum argument is ignored."""
     image = np.asarray(continuum)
     if image.shape != spots.shape or image.ndim != 2:
         raise ValueError("continuum and whole_spot_mask must have matching 2D shapes")
     selected = np.zeros(spots.shape, dtype=bool)
     for number, box in enumerate(ndimage.find_objects(spots), 1):
-        if box is None or maximum <= 0:
+        if box is None:
             continue
         valid = (spots[box] == number) & np.isfinite(image[box])
-        if valid.sum() < 2 * PEAK_HEIGHT:
-            continue
         samples = np.asarray(image[box][valid], dtype=float)
-        levels = np.rint(np.clip(samples / maximum, 0, 1) * 255).astype(np.uint8)
-        hist = np.bincount(levels, minlength=256)
-        # Padding lets a genuine mode at either intensity endpoint qualify.
-        peaks, _ = find_peaks(
-            np.pad(hist, 1), height=PEAK_HEIGHT, prominence=PEAK_PROMINENCE, distance=PEAK_DISTANCE
-        )
-        if len(peaks) >= 2:
-            selected[box][valid] = levels <= _two_means(hist)
+        if samples.size < 2 or samples.min() == samples.max():
+            continue
+        dark = samples <= _two_means(samples)
+        bright_mean = samples[~dark].mean()
+        if bright_mean <= 0:
+            continue
+        contrast = (bright_mean - samples[dark].mean()) / bright_mean
+        if contrast >= MIN_RELATIVE_CONTRAST:
+            selected[box][valid] = dark
     contours, cores = components(selected)
     parents = umbra_parent_ids(cores, spots)
     unsplit = tuple(sorted(set(range(1, int(spots.max(initial=0)) + 1)) - set(parents)))
@@ -138,13 +126,13 @@ def separate_umbrae(continuum, spots, maximum):
 
 
 def find_umbrae(continuum, whole_spot_mask):
-    """Separate an isolated image using that image as the intensity reference."""
+    """Separate umbrae using the brighter cluster in each spot as its reference."""
     image = np.asarray(continuum)
     outer = np.asarray(whole_spot_mask, dtype=bool)
     if outer.shape != image.shape or image.ndim != 2:
         raise ValueError("continuum and whole_spot_mask must have matching 2D shapes")
     _, spots = components(outer & np.isfinite(image))
-    contours, ids, _, _ = separate_umbrae(image, spots, disk_maximum(image))
+    contours, ids, _, _ = separate_umbrae(image, spots)
     return ids > 0, contours
 
 

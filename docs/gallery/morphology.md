@@ -4,7 +4,7 @@ Which umbrae share a whole spot? Group the cores by their parent within this one
 
 ## Run the example
 
-Use the single observation from [your first HMI run](../start/hmi.md). Run this code from the directory containing `july/`. The reference results use SSC 0.2.0.dev14 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.
+Use the single observation from [your first HMI run](../start/hmi.md). Run this code from the directory containing `july/`. The reference results use SSC 0.2.0.dev18 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.
 
 ```python
 import ssc
@@ -25,11 +25,20 @@ print(parents.loc[3, [
 
 | Parent | Cores | Core area (MSH) | Fraction of parent |
 | ---: | ---: | ---: | ---: |
+| 2 | 1 | 11.03 | 24.01% |
 | 3 | 2 | 77.02 | 19.83% |
-| 9 | 5 | 49.18 | 26.24% |
+| 6 | 1 | 3.17 | 37.63% |
+| 8 | 1 | 4.46 | 50.37% |
+| 9 | 5 | 49.06 | 26.18% |
+| 13 | 1 | 15.50 | 30.65% |
 | 18 | 9 | 43.37 | 24.04% |
+| 23 | 1 | 2.95 | 41.91% |
+| 24 | 1 | 1.64 | 41.33% |
+| 26 | 1 | 3.00 | 64.47% |
+| 27 | 1 | 5.07 | 35.06% |
+| 28 | 2 | 11.55 | 30.56% |
 
-Only three of the 28 whole spots have a resolved partition. The other 25 have no measured umbral fraction. Treating them as zero would change the question.
+Twelve of the 28 whole spots have a resolved partition. The other 16 have no measured umbral fraction. Treating them as zero would change the question.
 
 Parent 3 has an equivalent surface diameter of 38,780 km. Its eccentricity (0.759) and circularity (0.316) describe the projected mask. The equivalent diameter is the diameter of a circle with the same corrected area.
 

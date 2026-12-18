@@ -1,5 +1,11 @@
 # Changes
 
+## 0.2.0.dev18 · 18 December 2026
+
+- Fit two intensity clusters within each whole spot and retain candidate umbrae at a relative contrast of at least 15%. This replaces the 8-bit peak screen for umbrae. The U-Net and component filters are unchanged.
+- Record the criterion in run metadata and generated methods. Historical runs keep their original description. Use the original software version to reproduce older partitions.
+- Refresh the HMI gallery, contours and notebook. Recompute umbrae, penumbra-only areas and associated magnetic measurements together before comparing across versions.
+
 ## 0.2.0.dev17 · 18 December 2026
 
 - Align the homepage with the documentation and outline the planned fixed-observation performance comparison.

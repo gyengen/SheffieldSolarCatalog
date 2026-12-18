@@ -4,7 +4,7 @@ How dark is the largest spot relative to its surroundings? Use the continuum row
 
 ## Run the example
 
-Use the single observation from [your first HMI run](../start/hmi.md). Run this code from the directory containing `july/`. The reference results use SSC 0.2.0.dev14 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.
+Use the single observation from [your first HMI run](../start/hmi.md). Run this code from the directory containing `july/`. The reference results use SSC 0.2.0.dev18 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.
 
 ```python
 import ssc
@@ -28,7 +28,7 @@ print(family[[
 
 The mean intensity of whole spot 3 is **32,043.72 DN/s**. The local background is **48,535.36 DN/s**. Dividing the first by the second and subtracting one gives −0.340, about 34% below the local proxy.
 
-The two cores have contrasts of −0.509 and −0.679. Only umbral rows carry an inner-edge intensity. Other activity inside the patch can affect the background, so compare contrasts with the same background convention.
+The two cores have contrasts of −0.509 and −0.679. These values compare each core with the patch background. The 15% segmentation test compares the two cluster means within the parent. Only umbral rows carry an inner-edge intensity. Other activity inside the patch can affect the background, so compare contrasts with the same background convention.
 
 [Continuum preparation](../science/index.md#prepare-a-common-image-grid)
 

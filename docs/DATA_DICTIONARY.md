@@ -91,6 +91,8 @@ The Jacobian uses both angular derivatives along both image axes and the cosine 
 
 ### Intensity and contrast
 
+The reported `intensity_contrast` uses the background of the patch. The [15% segmentation criterion](MODEL_CARD.md#umbra-separation) uses the brighter cluster within one whole spot. Applying a cut to the catalogue column will therefore give a different selection.
+
 | Fields | Definition |
 | --- | --- |
 | `background_intensity`, `intensity_contrast` | Local quiet-Sun proxy using the median positive finite continuum outside retained spots in the rectangular HARP cutout. Contrast is mean intensity divided by that median minus one. Other activity in the cutout can bias this proxy. |

@@ -235,8 +235,27 @@ def methods(summary):
             )
     if regions:
         u = method["umbra"]
+        if u.get("screen") == "relative_contrast_v1":
+            selection = (
+                f"Following the K-means approach of Wang et al. (2026, doi:{u['reference_doi']}), "
+                "we minimised two-cluster squared error on finite, unquantised prepared continuum "
+                "pixels within each eight-connected whole spot. SSC retained the darker cluster "
+                "only when the brighter mean was positive and the difference between the means "
+                f"was at least {u['minimum_relative_contrast']:.0%} of the brighter mean. "
+                "This relative criterion is specific to SSC."
+            )
+        else:
+            selection = (
+                f"We adapted the two-peak screen and K-means method of Wang et al. (2026, doi:{u['reference_doi']}). "
+                "Corrected intensities were rounded to 256 levels between zero and the finite positive disk maximum. "
+                "Each eight-connected spot required at least two peaks in its zero-padded histogram "
+                f"(minimum height {u['peak_height']}, prominence {u['peak_prominence']}, separation {u['peak_distance']} bins). "
+                "We minimised two-cluster squared error on eligible foreground pixels and selected the darker cluster."
+            )
         paragraphs.append(
-            f"Before labelling whole spots, we applied {method['harp']}. We adapted the two-peak screen and K-means method of Wang et al. (2026, doi:{u['reference_doi']}). Corrected intensities were rounded to 256 levels between zero and the finite positive disk maximum. Each eight-connected spot required at least two peaks in its zero-padded histogram (minimum height {u['peak_height']}, prominence {u['peak_prominence']}, separation {u['peak_distance']} bins). We minimised the two-cluster squared error on foreground pixels separately for each eligible spot, assigning the darker cluster to the umbra. We required at least two pixels per component and a contour area greater than {method['contour_area_gt']:g} square pixel. We retained only whole-spot measurements when the screen failed or no core survived filtering. Independent boundary validation is pending."
+            f"Before labelling whole spots, we applied {method['harp']}. {selection} "
+            f"We required at least two pixels per component and a contour area greater than {method['contour_area_gt']:g} square pixel. "
+            "We retained only whole-spot measurements when the screen failed or no core survived filtering. Independent boundary validation is pending."
         )
         paragraphs.append(
             f"Surface areas were calculated from the spherical Jacobian of the heliographic coordinates using a solar radius of {method['solar_radius_km']:g} km. Line-of-sight fields were converted under a radial-field approximation. Magnetic measurements and other derived diagnostics are experimental. Flux estimates integrated the radial field over the pixel surface areas. HARP totals were kept separate because footprints can overlap."

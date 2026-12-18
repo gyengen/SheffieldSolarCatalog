@@ -4,7 +4,7 @@ Why do some whole spots have no measured umbra? Inspect the status and the numbe
 
 ## Run the example
 
-Use the single observation from [your first HMI run](../start/hmi.md). Run this code from the directory containing `july/`. The reference results use SSC 0.2.0.dev14 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.
+Use the single observation from [your first HMI run](../start/hmi.md). Run this code from the directory containing `july/`. The reference results use SSC 0.2.0.dev18 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.
 
 ```python
 import ssc
@@ -30,13 +30,13 @@ The original run verified 67 files with zero gaps. The number of files depends o
 | Whole-spot status | Count |
 | --- | ---: |
 | Fewer than 20 valid pixels, unsplit | 15 |
-| At least 20 valid pixels, unsplit | 10 |
-| Resolved | 3 |
+| At least 20 valid pixels, unsplit | 1 |
+| Resolved | 12 |
 
-Two histogram peaks each require at least ten samples. SSC skips the split below 20 valid pixels. These 15 masks contain only 133 pixels combined. The other ten unsplit spots meet the sample minimum, but the saved flag alone cannot distinguish a rejected peak pair from an empty filtered core mask.
+The 20-pixel boundary here is a reporting choice. Earlier SSC versions needed at least 20 samples to populate two histogram peaks. Dev18 instead checks whether the darker cluster averages at least 15% below the brighter cluster. All 15 small spots in this patch remain unresolved. The flag alone cannot distinguish insufficient contrast from a failed fit or the removal of isolated pixels.
 
 These counts describe detection behaviour. They cannot establish how many real umbrae were missed. Retain the manifest, original files, weights and run configuration to investigate further.
 
-[Peak screening](../MODEL_CARD.md#umbra-separation) · [Reproduce a run](../REPRODUCIBILITY.md)
+[Relative contrast](../MODEL_CARD.md#umbra-separation) · [Reproduce a run](../REPRODUCIBILITY.md)
 
 [All HMI examples](index.md#real-hmi-observation) · <a href="hmi_examples.ipynb" download>Download all eight examples</a>

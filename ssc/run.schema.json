@@ -14,8 +14,15 @@
     "gaps":{"type":"integer","minimum":0},
     "method":{"type":"object","required":["quality_policy","area","comparison_area","solar_radius_km","umbra","measurement_status","threshold_gt","merge"],
       "properties":{
-        "umbra":{"type":"object","required":["method","clusters","peak_height","peak_prominence","peak_distance","reference_doi"],"properties":{
-          "method":{"const":"K-means"},"clusters":{"const":2},"peak_height":{"const":10},"peak_prominence":{"const":2},"peak_distance":{"const":90}}},
+        "umbra":{"type":"object","required":["method","clusters","reference_doi"],
+          "properties":{"method":{"const":"K-means"},"clusters":{"const":2}},
+          "oneOf":[
+            {"required":["screen","minimum_relative_contrast","contrast","intensity"],
+             "properties":{"screen":{"const":"relative_contrast_v1"},"minimum_relative_contrast":{"const":0.15},
+               "peak_height":false,"peak_prominence":false,"peak_distance":false}},
+            {"required":["peak_height","peak_prominence","peak_distance"],
+             "properties":{"peak_height":{"const":10},"peak_prominence":{"const":2},"peak_distance":{"const":90},
+               "screen":false,"minimum_relative_contrast":false}}]},
         "measurement_status":{"type":"object","required":["magnetic","potential_field"],"properties":{"magnetic":{"const":"experimental"},"potential_field":{"const":"experimental"}}},
         "area":{"const":"spherical_jacobian_v1"},"comparison_area":{"const":"spherical_corners_v1"},"solar_radius_km":{"type":"number","exclusiveMinimum":0}}},
     "detections":{"type":"object","required":["whole_spots","unsplit","umbrae"],"additionalProperties":{"type":"integer","minimum":0}},

@@ -4,7 +4,7 @@ Where do the pixels go when a whole spot has no detected core? Read integer labe
 
 ## Run the example
 
-Use the single observation from [your first HMI run](../start/hmi.md). Run this code from the directory containing `july/`. The reference results use SSC 0.2.0.dev14 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.
+Use the single observation from [your first HMI run](../start/hmi.md). Run this code from the directory containing `july/`. The reference results use SSC 0.2.0.dev18 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.
 
 ```python
 import ssc
@@ -30,7 +30,7 @@ for mask in (whole, cores, outer, unresolved):
 
 *NOAA 13354 on 1 July 2023. SDO/HMI data courtesy of NASA/SDO and the HMI science team.*
 
-The cutout has 560 rows and 891 columns. Of 17,197 whole-spot pixels, 2,994 are umbral, 10,426 are penumbra only and 3,777 belong to unresolved spots.
+The cutout has 560 rows and 891 columns. Of 17,197 whole-spot pixels, 3,972 are umbral, 12,520 are penumbra only and 705 belong to unresolved spots.
 
 For an external analysis, read the `WHOLE_SPOT`, `UMBRA` and `PENUMBRA_ONLY` FITS extensions. Keep the WCS and the original row order. The PNG outlines are intended for visual checks.
 

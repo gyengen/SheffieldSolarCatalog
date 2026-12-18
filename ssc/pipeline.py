@@ -122,7 +122,7 @@ def _contour_one(
             penumbra_contours, spots = components(valid)
             whole_spot = spots > 0
             umbra_contours, cores, umbra_parent_spot_ids, unsplit = separate_umbrae(
-                c_sub.data, spots, maximum
+                c_sub.data, spots
             )
             record["unsplit_spot_ids"] = list(unsplit)
             groups.append(

@@ -1,10 +1,10 @@
 # Sheffield Solar Catalog
 
-**Under development · 0.2.0.dev17 · Python 3.10 or later**
+**Under development · 0.2.0.dev18 · Python 3.10 or later**
 
 [Project website](https://gyengen.github.io/SheffieldSolarCatalog/) · [Get started](https://gyengen.github.io/SheffieldSolarCatalog/start/) · [Examples](https://gyengen.github.io/SheffieldSolarCatalog/gallery/) · [API reference](https://gyengen.github.io/SheffieldSolarCatalog/api/setup/) · [Verification](VERIFICATION.md)
 
-SSC turns matched SDO/HMI continuum images, line-of-sight magnetograms and HARP bitmaps into active-region figures, labelled cutouts and sunspot measurements. A single-channel U-Net predicts the whole spot. A two-peak screen and fixed K-means split identify darker cores inside eligible whole spots. Magnetic measurements use a radial-field approximation and are **experimental**.
+SSC turns matched SDO/HMI continuum images, line-of-sight magnetograms and HARP bitmaps into active-region figures, labelled cutouts and sunspot measurements. A single-channel U-Net predicts the whole spot. K-means identifies candidate umbrae where the darker cluster averages at least 15% below the brighter cluster in the same spot. Magnetic measurements use a radial-field approximation and are **experimental**.
 
 **Real observations.** Install the neural dependencies. The first inference can download the registered U-Net weights. For offline use set `SSC_UNET_CHECKPOINT` to a verified local copy. SSC verifies the SHA-256 stored in [models.json](ssc/models.json). The [model release](https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/models-2026-12-15) supplies both checkpoints. See [installation and optional YOLO coverage check](docs/MODEL_RELEASE.md). Independent scientific validation is pending.
 
@@ -41,7 +41,7 @@ ssc inspect my-example
 ssc verify my-example
 ```
 
-On Windows PowerShell, use `.venv\Scripts\Activate.ps1` to activate the environment. To install the packaged wheel, run `python -m pip install dist/sheffield_solar_catalog-0.2.0.dev17-py3-none-any.whl`.
+On Windows PowerShell, use `.venv\Scripts\Activate.ps1` to activate the environment. To install the packaged wheel, run `python -m pip install dist/sheffield_solar_catalog-0.2.0.dev18-py3-none-any.whl`.
 
 ```python
 import ssc
@@ -59,7 +59,7 @@ Expect one synthetic HARP, one whole spot of 697 pixels, one umbra of 109 pixels
 
 ## What can be claimed
 
-The segmentation builds on [Chen et al. (2025)](https://doi.org/10.3847/1538-4357/adac5e) and [Wang et al. (2026)](https://doi.org/10.3847/1538-4357/ae22d6). SSC fits two intensity clusters to each eligible spot's foreground. The published count correlation cannot establish pixel-level boundary accuracy for this adaptation. A spot that cannot be split retains its whole-spot measurements, receives `unsplit` and has no inferred penumbra-only row.
+The segmentation builds on [Chen et al. (2025)](https://doi.org/10.3847/1538-4357/adac5e) and [Wang et al. (2026)](https://doi.org/10.3847/1538-4357/ae22d6). SSC fits two clusters to unquantised foreground intensities. The [15% relative contrast criterion](docs/MODEL_CARD.md#umbra-separation) is specific to SSC. The published count correlation cannot establish pixel-level boundary accuracy for this adaptation. A spot that cannot be split retains its whole-spot measurements, receives `unsplit` and has no inferred penumbra-only row.
 
 Position and surface area have numerical checks given a mask and WCS. The [publication guide](docs/PUBLICATION.md) separates these checks from segmentation accuracy and the experimental magnetic and derived diagnostics. The [verification record](VERIFICATION.md) gives the measured results.
 

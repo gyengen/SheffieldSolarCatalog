@@ -202,7 +202,7 @@ def observation_notebook():
 
 Run the [first HMI walkthrough](https://gyengen.github.io/SheffieldSolarCatalog/start/hmi/) before starting.
 Open this notebook in the directory containing `july/` and retain the original FITS files.
-Each section runs independently. The stored examples use 1 July 2023, NOAA 13354, HARP 9729 and SSC 0.2.0.dev14.
+Each section runs independently. The stored examples use 1 July 2023, NOAA 13354, HARP 9729 and SSC 0.2.0.dev18.
 The text after each cell describes that reference run. Magnetic products are experimental.
 """,
     )

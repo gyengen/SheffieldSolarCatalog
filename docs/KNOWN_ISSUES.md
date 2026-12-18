@@ -20,7 +20,7 @@ separation network or a scientifically validated minimum spot-size cutoff.
 
 ## Remaining preprocessing sensitivity
 
-The reference U-Net uses min/max scaling. The separate peak screen uses a common zero-to-maximum intensity scale across each observation. Extreme pixels can change both steps. Fixed peak-height and separation thresholds may exclude small or low-contrast structures. Report the unsplit fraction by size and disk position.
+The U-Net uses min/max scaling and can be sensitive to extreme pixels. The [relative K-means criterion](MODEL_CARD.md#umbra-separation) uses only each spot’s intensities. Gradients or outliers can generate apparent splits. Small cores can lose contrast through spatial averaging. Report the unsplit fraction by size and disc position.
 
 ## Geometry and field conventions
 

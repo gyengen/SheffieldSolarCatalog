@@ -38,7 +38,7 @@ hide: [navigation, toc]
 <h3>01 July 2023</h3>
 <p>12:00 TAI record · SDO/HMI</p>
 <div aria-live="polite">
-<div id="masks"><strong>SSC contours</strong><p>The U-Net identifies whole spots. K-means separates darker cores within eligible spots.</p><div class="key"><i></i>Whole spot <i></i>Umbra</div></div>
+<div id="masks"><strong>SSC contours</strong><p>The U-Net outlines whole spots. K-means identifies candidate cores when their mean intensity is at least 15% below the brighter cluster in the same spot.</p><div class="key"><i></i>Whole spot <i></i>Umbra</div></div>
 <div id="intensity" hidden><strong>Continuum intensity</strong><p>The darker areas trace lower continuum intensity. SSC rotates the image north-up and corrects for limb darkening.</p></div>
 <div id="field" hidden><strong>Estimated radial field</strong><p>SSC derives this estimate from the line-of-sight magnetogram. Blue and red indicate opposite polarities. The display clips at ±1,500 G.</p><div class="scale"></div><div class="limits">−1,500 G <span>0</span> +1,500 G</div></div>
 </div>

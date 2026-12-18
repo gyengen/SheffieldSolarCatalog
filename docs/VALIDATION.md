@@ -1,5 +1,7 @@
 # Validation evidence for 0.2.0.dev8
 
+> Historical dev8 record. For the dev18 relative contrast method see [umbra separation](MODEL_CARD.md#umbra-separation).
+
 > For dev14 see the [current verification report](../VERIFICATION.md). The dev8 evidence below predates checkpoint receipt. For dev9 see the [model guide](MODEL_RELEASE.md) and the new release notes. The baseline remains available for comparison.
 
 ## Segmentation and position

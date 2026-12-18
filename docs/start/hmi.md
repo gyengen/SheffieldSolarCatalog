@@ -105,7 +105,7 @@ print(umbrae[["spot_id", "parent_spot_id"]].head())
 python inspect_region.py
 ```
 
-With the 19 archived reference files and released U-Net weights, SSC 0.2.0.dev14 on CPU returned **28 whole spots and 16 umbrae** for NOAA 13354. These counts illustrate the workflow. They do not establish detection accuracy.
+With the 19 archived reference files and released U-Net weights, SSC 0.2.0.dev18 on CPU returned **28 whole spots and 26 umbrae** for NOAA 13354. These counts illustrate the workflow. They do not establish detection accuracy.
 
 A whole spot can contain several umbrae. Use `parent_spot_id` to associate a core with its spot within this exposure and HARP. The whole-spot area already includes its umbrae. Areas in `area_msh` are corrected for viewing geometry and expressed in millionths of a solar hemisphere.
 

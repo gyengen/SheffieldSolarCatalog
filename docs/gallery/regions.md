@@ -4,7 +4,7 @@ How many detections belong to a region? Start with the region table and reproduc
 
 ## Run the example
 
-Use the single observation from [your first HMI run](../start/hmi.md). Run this code from the directory containing `july/`. The reference results use SSC 0.2.0.dev14 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.
+Use the single observation from [your first HMI run](../start/hmi.md). Run this code from the directory containing `july/`. The reference results use SSC 0.2.0.dev18 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.
 
 ```python
 import ssc
@@ -20,7 +20,7 @@ print(spots.area_msh.sum(skipna=False))
 
 ## Read the result
 
-Ten numbered patches were processed in this slot. NOAA 13354 has **28 whole spots and 16 cores**. Its whole spots cover **975.4453 MSH** with an estimated unsigned flux of **2.452 × 10²² Mx**.
+Ten numbered patches were processed in this slot. NOAA 13354 has **28 whole spots and 26 cores**. Its whole spots cover **975.4453 MSH** with an estimated unsigned flux of **2.452 × 10²² Mx**.
 
 The area includes the cores and the unsplit parents. Adding either the umbral rows or the second image channel would count some area twice. The regional flux covers the retained spots. The [field model](modelling.md) uses a wider footprint, including non-spot pixels.
 

@@ -14,7 +14,7 @@ SSC excludes continuum pixels beyond 0.99 solar radii. Use the [registration che
 
 ## Identify a spot and its umbrae
 
-The [U-Net and K-means procedure](../MODEL_CARD.md) produces a whole-spot mask and, where possible, one or more darker cores. A HARP number identifies a patch. Its NOAA assignment determines whether SSC processes that patch. Check the [membership rule](../ALIGNMENT.md#membership-check) before combining patches.
+The [U-Net and K-means procedure](../MODEL_CARD.md) produces a whole-spot mask and, where possible, one or more darker cores. A HARP number identifies a patch. Its NOAA assignment determines whether SSC processes that patch. SSC accepts a candidate umbra when its cluster mean is at least 15% below the brighter mean in that spot. Check the [membership rule](../ALIGNMENT.md#membership-check) before combining patches.
 
 | Mask | Pixels included | Interpretation |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ The [U-Net and K-means procedure](../MODEL_CARD.md) produces a whole-spot mask a
 | Penumbra only | Resolved parent minus all its cores | Can be disconnected |
 | Unsplit parent | Whole spot only | Internal partition unavailable |
 
-For the reference region below, 17,197 whole-spot pixels comprise **2,994 umbral pixels, 10,426 penumbra-only pixels and 3,777 pixels in unsplit spots**. Subtracting the umbral count alone would assign the unresolved pixels to penumbrae. [Check the label maps in Python](../gallery/images.md).
+For the reference region below, 17,197 whole-spot pixels comprise **3,972 umbral pixels, 12,520 penumbra-only pixels and 705 pixels in unsplit spots**. Subtracting the umbral count alone would assign the unresolved pixels to penumbrae. [Check the label maps in Python](../gallery/images.md).
 
 ## Measure the surface area
 
@@ -63,7 +63,7 @@ The homepage shows the **1 July 2023, 12:00:00 TAI** SDO/HMI record. This slot c
 
 ![Whole spots in cyan and umbrae in pink on the HMI continuum](../assets/masks.png)
 
-SSC 0.2.0.dev14 processed this observation on CPU using the released U-Net. The cyan boundaries enclose 17,197 whole-spot pixels in this patch, including 2,994 umbral pixels outlined in pink. These counts describe one observation at its original sampling.
+SSC 0.2.0.dev18 processed this observation on CPU using the released U-Net. The cyan boundaries enclose 17,197 whole-spot pixels in this patch, including 3,972 umbral pixels outlined in pink. These counts describe one observation at its original sampling.
 
 ![Estimated radial field in NOAA 13354](../assets/field.png)
 
@@ -78,4 +78,4 @@ See [verification results](../VERIFICATION.md) and [known limitations](../KNOWN_
 - [Scherrer et al. (2012)](https://doi.org/10.1007/s11207-011-9834-2) describe the HMI instrument and observing programme.
 - [Thompson (2006)](https://doi.org/10.1051/0004-6361:20054262) defines solar image coordinate systems. [Sun's technical note](https://arxiv.org/abs/1309.2392) explains HMI patch coordinates and equal-area geometry.
 - [Bobra et al. (2014)](https://doi.org/10.1007/s11207-014-0529-3) document HMI active-region patches and bitmap classes.
-- [Chen et al. (2025)](https://doi.org/10.3847/1538-4357/adac5e) describe whole-spot segmentation. [Wang et al. (2026)](https://doi.org/10.3847/1538-4357/ae22d6) describe the count procedure that informed the umbra screen. The [implementation notes](../MODEL_CARD.md) explain where SSC differs.
+- [Chen et al. (2025)](https://doi.org/10.3847/1538-4357/adac5e) describe whole-spot segmentation. [Wang et al. (2026)](https://doi.org/10.3847/1538-4357/ae22d6) describe the count procedure that informed the two-cluster fit. The [implementation notes](../MODEL_CARD.md) explain where SSC differs.

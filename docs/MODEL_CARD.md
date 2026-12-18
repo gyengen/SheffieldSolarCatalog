@@ -8,7 +8,7 @@ SSC intersects the result with finite continuum samples and the [member pixels](
 
 ## Umbra separation
 
-SSC skips the split when fewer than 20 finite pixels are available because two peaks require at least ten samples each. For every other whole spot, SSC bins its finite foreground intensities on a common 0–255 scale defined by the positive maximum of the prepared disc. It pads both ends of the histogram with zeros. At least two peaks must meet the height (10 pixels), prominence (2 counts) and separation (90 bins) thresholds.
+Since 0.2.0.dev18, SSC fits two clusters to the finite, limb-darkening-corrected continuum intensities inside each whole spot. It uses the original prepared values without the U-Net’s 8-bit conversion. At least two distinct intensities are needed.
 
 For eligible spots, each candidate threshold t partitions occupied intensities into two classes. Let n₁ and n₂ be the class sizes and S₁ and S₂ their summed intensities. SSC chooses the threshold maximising
 
@@ -16,15 +16,21 @@ For eligible spots, each candidate threshold t partitions occupied intensities i
 
 This minimises the within-class sum of squared deviations because the total sum of squared intensities is fixed. Ties favour the lowest threshold. The darker class is restricted to the parent mask and filtered for connected cores. No random initial centres are needed.
 
-The height threshold counts pixels in one bin. A small or broad intensity population can fail even at substantial contrast. The [real example](gallery/morphology.md) shows how to report unresolved parents. It does not isolate a cause for any individual missed core.
+Let B and D denote the brighter and darker cluster means. SSC requires B > 0 and
+
+> **Relative contrast = (B − D) / B ≥ 0.15**
+
+For example, means of 50,000 and 42,500 meet the threshold exactly. Multiplying both by the same positive factor preserves the ratio. This is a comparison within one spot. The [reported intensity contrast](gallery/intensity.md) uses a separate background estimate.
+
+SSC retains eight-connected components of the darker cluster with at least two pixels and contour area above one square pixel. A single whole spot can have several cores. If the fit or contrast check fails, or no component survives, SSC marks the spot `unsplit`. Whole-spot measurements remain available. Umbra and penumbra-only areas are unavailable.
 
 ## Relationship to published methods
 
-MorphACWE contributed to training pseudo-labels for the outer-mask model described by [Chen et al. (2025)](https://doi.org/10.3847/1538-4357/adac5e). Inference in this version uses a fixed two-peak screen and K-means based on [Wang et al. (2026), Section 3.3 and Figure 6](https://doi.org/10.3847/1538-4357/ae22d6). MorphACWE is available only through the explicit legacy comparison in `ssc.validation`. There is no automatic fallback.
+[Chen et al. (2025)](https://doi.org/10.3847/1538-4357/adac5e) used MorphACWE to produce training pseudo-labels for the outer-mask model. [Wang et al. (2026), Section 3.3](https://doi.org/10.3847/1538-4357/ae22d6) motivated the two-cluster approach. The 15% criterion is an SSC adaptation. MorphACWE remains an explicit legacy comparison in `ssc.validation`.
 
-The paper counts components without two qualifying peaks separately. For eligible regions it places background and umbra in the darker class, then accounts for background when counting. SSC needs pixel masks tied to a parent spot. It excludes background from the fit, solves the two-class sum-of-squares problem per eligible parent and identifies the darker cluster by intensity. This prevents a different crop margin changing the fitted centres at a given intensity scale. A parent can have multiple cores.
+Through dev17, SSC required two histogram peaks with minimum height 10 pixels, prominence 2 counts and separation 90 bins. A small population could fail solely because too few pixels occupied one bin. The [current settings](PARAMETERS.md) remove that dependence. The recorded disc maximum is diagnostic only for this step.
 
-The [fixed settings](PARAMETERS.md) specify scaling, endpoint treatment, optimisation and filtering for this implementation. The full-disk maximum is sensitive to bright outliers. Dim or small spots may fail the peak screen. Noise can fragment a core. A component without a retained core is labelled `unsplit`, with no assigned penumbra-only or umbral area. This is a measurement status, not a physical pore classification. Region summaries count whole masks and retained umbral components separately. They do not reproduce the paper's total sunspot number.
+A continuous intensity gradient can still produce two distinct means. Noise can fragment cores, and spatial sampling can dilute contrast in small structures. The threshold was selected in an exploratory HMI pilot. Its performance on independent observations remains to be established. An unresolved parent does not establish a physical pore. [Inspect the example](gallery/quality.md) before using counts.
 
 Independent outer and inner mask validation is pending. No new training was performed. The [verification results](../VERIFICATION.md#interpretation) distinguish software checks from independent tests of segmentation accuracy.
 

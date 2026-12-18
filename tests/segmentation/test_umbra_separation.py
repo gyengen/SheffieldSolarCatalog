@@ -24,42 +24,36 @@ def test_exact_two_means_matches_brute_force():
                 for block in (data[data <= limit], data[data > limit])
             )
 
-        limit = detect._two_means(np.bincount(data, minlength=256))
+        limit = detect._two_means(data)
         assert error(limit) == pytest.approx(min(map(error, np.unique(data)[:-1])))
     # Same cost on either side of the central level.
-    assert detect._two_means(np.array([2, 2, 2])) == 0
+    assert detect._two_means(np.array([0, 0, 1, 1, 2, 2])) == 0
     with pytest.raises(ValueError):
-        detect._two_means(np.array([0, 5, 0]))
+        detect._two_means(np.array([5, 5, 5]))
 
 
 @pytest.mark.parametrize(
-    "distance,height,expected",
-    [(89, 10, 0), (90, 9, 0), (90, 10, 10), (255, 10, 10)],
-    ids=[
-        "separation_below_limit",
-        "height_below_limit",
-        "both_at_limit",
-        "maximum_separation",
-    ],
+    "dark,count,expected",
+    [(85.01, 10, 0), (85, 2, 2), (85, 10, 10), (0, 10, 10)],
+    ids=["below_contrast", "two_pixel_core", "at_contrast", "maximum_contrast"],
 )
-def test_screen_inclusive_limits(distance, height, expected, request):
-    data = np.full((5, 10), 255.0)
-    data.flat[:height] -= distance
+def test_screen_inclusive_limits(dark, count, expected, request):
+    data = np.full((5, 10), 100.0)
+    data.flat[:count] = dark
     mask, _ = detect.find_umbrae(data, np.ones_like(data, bool))
+    for scale in (0.25, 1024):
+        scaled, _ = detect.find_umbrae(data * scale, np.ones_like(data, bool))
+        np.testing.assert_array_equal(scaled, mask)
     request.node.user_properties.append(("Detected umbral pixels", int(mask.sum())))
     request.node.user_properties.append(("Expected umbral pixels", int(expected)))
     assert mask.sum() == expected
-    assert (data[mask] < 255).all()
+    assert (data[mask] < 100).all()
 
 
-def test_prominence_and_unimodal_rejection():
-    # The summit is only one count above its saddle, far from the main peak.
-    hist = np.zeros(256, int)
-    hist[10:120] = 9
-    hist[[10, 119]] = [10, 100]
-    data = np.repeat(np.arange(256), hist)[None, :]
-    labels = np.ones_like(data, dtype=np.int32)
-    assert detect.separate_umbrae(data, labels, 255)[-1] == (1,)
+def test_invalid_and_uniform_rejection():
+    labels = np.ones((4, 6), dtype=np.int32)
+    for data in (labels * 10, labels * 0, np.arange(-23, 1).reshape(labels.shape)):
+        assert detect.separate_umbrae(data, labels)[-1] == (1,)
     assert not detect.find_umbrae(np.full((4, 6), np.nan), np.ones((4, 6)))[0].any()
     with pytest.raises(ValueError, match="matching"):
         detect.find_umbrae(data, labels.T)

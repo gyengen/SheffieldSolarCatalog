@@ -97,11 +97,11 @@
   },
   "segmentation": {
     "title": "Feature identification and segmentation",
-    "method": "Check histogram cutoffs, mask containment, numerical optimisation and tiled inference using controlled inputs.",
+    "method": "Check relative contrast, mask containment, numerical optimisation and tiled inference using controlled inputs.",
     "criterion": "Masks, parent associations or numerical predictions agree with the reference for this case.",
     "count": 18,
     "cases": {
-      "test_screen_inclusive_limits": "Check whether the two intensity peaks permit an umbral split",
+      "test_screen_inclusive_limits": "Check whether the relative contrast permits an umbral split",
       "test_exact_two_means_matches_brute_force": "Compare K-means with the minimum over every possible split",
       "test_unet_cpu_forward_without_weights": "Check U-Net output dimensions on CPU with initialised weights",
       "test_spherical_geometry_wrap_and_latitude": "Handle latitude and longitude wrapping in spherical geometry",
@@ -109,7 +109,7 @@
       "test_fixed_point_matches_all_iterations": "Compare convergence with the full iteration count",
       "test_blend_against_reference": "Compare blended prediction tiles with the numerical reference",
       "test_checkpoint_download_mock": "Verify a simulated checkpoint transfer",
-      "test_prominence_and_unimodal_rejection": "Reject weak secondary peaks and unimodal distributions",
+      "test_invalid_and_uniform_rejection": "Reject invalid and constant intensities",
       "test_multiple_cores_different_parents_and_background": "Associate multiple cores with their own parent spots",
       "test_rejected_components_do_not_gain_false_penumbrae": "Keep rejected components free of false penumbrae",
       "test_against_generated_circle_and_previous_algorithm": "Compare a known circular core with the legacy method",
@@ -117,7 +117,7 @@
       "test_reference_pixel_and_longitude_wrap": "Check the reference pixel across Carrington zero"
     },
     "criteria": {
-      "test_screen_inclusive_limits": "The detected pixel count must equal the expected count at the selected peak separation and height.",
+      "test_screen_inclusive_limits": "The detected pixel count must equal the expected count at the 15% threshold and remain invariant under intensity scaling.",
       "test_exact_two_means_matches_brute_force": "The selected split must minimise within-cluster squared error. Resolve the controlled tie at zero.",
       "test_unet_cpu_forward_without_weights": "Initialised CPU weights must return a finite 32 × 32 probability map in [0, 1].",
       "test_spherical_geometry_wrap_and_latitude": "Wrapping must preserve area. The equatorial and high-latitude cells must approximate 1 and 0.5 deg².",
@@ -125,7 +125,7 @@
       "test_fixed_point_matches_all_iterations": "Early convergence must give the same mask as the full 100-step calculation.",
       "test_blend_against_reference": "Maximum absolute probability error may reach 1e-7 on CPU or 1e-6 on CUDA. Thresholded masks must match exactly.",
       "test_checkpoint_download_mock": "The approved mock transfer must create the expected local checkpoint.",
-      "test_prominence_and_unimodal_rejection": "Reject a weak second peak and return no umbra on invalid input.",
+      "test_invalid_and_uniform_rejection": "Return no umbra for constant intensities, a nonpositive brighter mean or invalid input.",
       "test_multiple_cores_different_parents_and_background": "Assign cores to parents 1, 1 and 2, with no unresolved spot.",
       "test_rejected_components_do_not_gain_false_penumbrae": "Preserve one whole spot and zero cores. No penumbra-only pixels may appear.",
       "test_against_generated_circle_and_previous_algorithm": "The 109-pixel core must form one component with Dice and IoU equal to 1.",

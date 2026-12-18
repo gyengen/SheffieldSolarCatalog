@@ -1,5 +1,7 @@
 # Preparing the Sheffield Solar Catalog software paper
 
+> Historical dev8 record. For the dev18 relative contrast method see [umbra separation](MODEL_CARD.md#umbra-separation).
+
 > For the current installation checks, including dev14 inference with published weights, see [verification](../VERIFICATION.md). The dev8 evidence below predates checkpoint receipt. For dev9 see the [model guide](MODEL_RELEASE.md) and the new release notes. The baseline remains available for comparison.
 
 **Research preview 0.2.0.dev8 · 14 December 2026**
