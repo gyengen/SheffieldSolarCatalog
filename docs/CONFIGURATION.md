@@ -1,29 +1,89 @@
-# Set up SSC once
+# Configure data access and processing
 
-Register a [JSOC export address](http://jsoc.stanford.edu/ajax/register_email.html) before requesting HMI data. Save it on a trusted machine or supply JSOC_EMAIL in the environment. Saving an address does not register it at Stanford.
+Start in the activated environment from [Install SSC](start/index.md). The basic example needs no saved configuration. For a real observation, choose how to obtain the FITS files.
 
-~~~python
+## 1. Choose a data source
+
+**Already have the files?** Skip registration and continue to the device settings. The [HMI walkthrough](start/hmi.md) shows the required directory layout.
+
+**Need a download?** [Register your email with JSOC](http://jsoc.stanford.edu/ajax/register_email.html) and complete the confirmation from Stanford. SSC cannot register the address for you. The address is sent to JSOC for registration checks and exports.
+
+Choose one of the following methods. Avoid putting an address in a shared script, notebook or repository.
+
+### Use this terminal only
+
+**Linux or macOS**
+
+```bash
+read -r JSOC_EMAIL && export JSOC_EMAIL
+```
+
+Run the command, type the registered address on the blank line and press Enter. The address is available to programs launched from this shell.
+
+**Windows PowerShell**
+
+```powershell
+$env:JSOC_EMAIL = Read-Host "Registered JSOC email"
+```
+
+### Save the address on a private computer
+
+Run `python` in the terminal and enter the following in the Python interpreter. This saves the address as plain text in your user settings. Use the terminal-only method on a shared machine.
+
+```python
 import ssc
 
-ssc.configure(email="researcher@example.org", working_dir="~/SolarData", device="auto")
-report = ssc.self_test()
-print(report.status, report.html_path)
-~~~
+ssc.configure(email=input("Registered JSOC email: ").strip())
+print(ssc.configure())
+```
 
-Verification reuses a verified July 2023 slot under `working_dir/ssc_verification/reference` when available. Use `ssc.self_test(refresh=True)` to request a fresh JSOC export. Use `ssc.self_test(offline=True)` for a check without network access. See the [verification guide](../TESTING.md) for local FITS and single-suite runs. Verification does not install a trained network or guarantee its availability. Check `ssc.check_environment()` before processing observations.
+The displayed address is masked. Use `exit()` to return to the terminal. If the address is already saved, you can skip this step on later runs.
+
+## 2. Choose a device and working folder
+
+The default `auto` selects CUDA when available and otherwise uses the CPU. You can keep the defaults throughout this tutorial. To inspect them, run this in the terminal.
+
+```bash
+python -c "import ssc; print(ssc.configure())"
+```
+
+For a persistent change, run this example in Python on a machine where you want CPU processing and a dedicated working directory.
+
+```python
+import ssc
+
+ssc.configure(device="cpu", working_dir="~/SolarData")
+print(ssc.configure())
+```
+
+The working directory supplies defaults for saved relative paths. An explicit path such as `out_dir="july"` still resolves under the directory from which you run Python. SSC does not change that directory.
+
+## 3. Decide whether to test JSOC
+
+The [offline check](start/index.md#3-check-the-installation) does not contact JSOC. If you want to check the connection separately, run the following in the terminal. This optional check can download 19 reference FITS files. You can skip it and use the HMI walkthrough for your first download.
+
+```bash
+ssc self-test --suite acquisition
+```
+
+Verification can reuse a verified reference under `working_dir/ssc_verification/reference`. Add `--refresh` to request a fresh export. The verification cache and the tutorial's `hmi` folder are separate. See [verification options](../TESTING.md) and [JSOC troubleshooting](start/troubleshooting.md#jsoc-access).
+
+**Next step** [Prepare the U-Net model](MODEL_RELEASE.md).
 
 ## Inspect and change preferences
 
-~~~python
-print(ssc.configure())                # Effective settings with the email masked
-ssc.configure(device="cpu")           # Keep other saved settings
-ssc.configure(device=None)            # Remove one preference
-ssc.configure(reset=True)             # Delete only the user preferences file
-~~~
+Use these calls independently in Python after `import ssc`.
+
+| Task | Python call |
+| --- | --- |
+| Check effective settings with the address masked | `print(ssc.configure())` |
+| Remove a saved device override | `ssc.configure(device=None)` |
+| Remove the saved email | `ssc.configure(email=None)` |
+| Delete all saved preferences | `ssc.configure(reset=True)` |
 
 SSC stores JSON in the user configuration directory chosen by platformdirs for the app named `ssc`. This is normally `~/.config/ssc/config.json` on Linux, `~/Library/Application Support/ssc/config.json` on macOS and the ssc folder in Local AppData on Windows. Set `SSC_CONFIG_FILE` to select a separate file for a project or a job. Reset leaves environment variables, catalogues, models and observations untouched.
 
-The email is stored as plain text in a private file. On a shared computer, prefer the environment variable. The address is sent to JSOC through the installed DRMS client for registration checks and exports. SSC omits it from reports and portable run recipes. Review local paths and hardware information before sharing diagnostics.
+The email is stored as plain text in a private file. On a shared computer, prefer the environment variable. SSC omits it from reports and portable run recipes. Review local paths and hardware information before sharing diagnostics.
 
 | Preference | Default | Effect |
 |---|---|---|
@@ -42,6 +102,6 @@ The email is stored as plain text in a private file. On a shared computer, prefe
 
 Explicit call arguments take priority over environment variables, saved settings and built-in defaults, in that order. Supported environment overrides are `JSOC_EMAIL`, `SSC_DEVICE` and `SSC_MODEL_CACHE_DIR`. `SSC_UNET_CHECKPOINT` selects a specific file ahead of the model cache. Passing `device="cpu"` to one run leaves the saved preference unchanged.
 
-Saved relative directories resolve under the configured working directory. Explicit relative paths follow the calling process's working directory. SSC never changes that directory. A saved offline policy prevents network transfers by normal processing, including replay. For verification, `offline=False` allows online access when no local input or verified cache is available.
+A saved offline policy prevents network transfers by normal processing, including replay. For verification, `offline=False` allows online access when no local input or verified cache is available.
 
 Scientific parameters remain part of the processing request. `ssc.load_config()` reconstructs a recorded scientific plan. Exact replay requires the original SSC version and source digest.

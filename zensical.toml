@@ -13,7 +13,8 @@ nav = [
     { "Install SSC" = "start/index.md" },
     { "Configuration" = "CONFIGURATION.md" },
     { "Model installation" = "MODEL_RELEASE.md" },
-    { "First HMI observation" = "start/hmi.md" }
+    { "First HMI observation" = "start/hmi.md" },
+    { "Troubleshooting" = "start/troubleshooting.md" }
   ] },
   { "User guide" = [
     { "Work with a catalogue" = "guide/index.md" },
