@@ -456,6 +456,22 @@
   
   
   
+    <li class="md-tabs__item">
+      <a href="../performance/" class="md-tabs__link">
+        
+  
+  Performance
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
     
       
       
@@ -2010,10 +2026,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#performance-and-continuous-integration" class="md-nav__link">
+  <a href="#continuous-integration" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Performance and continuous integration
+        Continuous integration
       </span>
     </span>
   </a>
@@ -2070,6 +2086,32 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Performance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
       
@@ -2092,7 +2134,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2113,15 +2155,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_9">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2274,10 +2316,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#performance-and-continuous-integration" class="md-nav__link">
+  <a href="#continuous-integration" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Performance and continuous integration
+        Continuous integration
       </span>
     </span>
   </a>
@@ -2451,7 +2493,7 @@
 </tbody>
 </table>
 <h2 id="reproduce-the-area-comparison-without-the-raw-observations">Reproduce the area comparison without the raw observations<a class="headerlink" href="#reproduce-the-area-comparison-without-the-raw-observations" title="Permanent link">&para;</a></h2>
-<p>The <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/tests/data/hmi-20230701.json">numerical WCS information</a> and <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/tests/data/hmi-20230701.npz">compressed region masks</a> are derived from the HMI slot at 2023-07-01 12:00:00 TAI. They contain no continuum intensities, magnetic values, trained predictions or hand-labelled sunspots. The offline tests construct maps using the saved WCS, recompute the geometry, and check results against the <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/benchmarks/hmi-20230701.json">earlier full-resolution measurements</a>. Both estimators use the same image coordinates.</p>
+<p>The <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/tests/data/hmi-20230701.json">numerical WCS information</a> and <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/tests/data/hmi-20230701.npz">compressed region masks</a> are derived from the HMI slot at 2023-07-01 12:00:00 TAI. They contain no continuum intensities, magnetic values, trained predictions or hand-labelled sunspots. The offline tests construct maps using the saved WCS, recompute the geometry, and check results against the <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/tests/data/hmi-20230701-areas.json">earlier full-resolution measurements</a>. Both estimators use the same image coordinates.</p>
 <p>For the five 32 × 32 pixel rectangles, the tests compare the earlier gradient product, the full spherical Jacobian, spherical triangles at the pixel corners and a cross product of three-dimensional tangent vectors. At latitude 35.21° and longitude −0.41° relative to the central meridian, the earlier calculation gives 66.9326 millionths of a solar hemisphere. The Jacobian gives 54.68385 and the corner calculation gives 54.68385 at this precision. The difference of 22.40% applies to this rectangle.</p>
 <p>The frozen area benchmark retains the pre-dev10 selection (<code>bitmap &gt; 1</code>) so the original pixel counts, shared pixels and area comparisons remain reproducible. The full-resolution test checks the historical masks separately from the <a href="../ALIGNMENT/#membership-check">current membership rule</a>. It verifies that code 2 is excluded, all 441,163 aligned member pixels are retained before continuum filtering and no two numbered patches share a member pixel on this observation.</p>
 <table>
@@ -2485,13 +2527,11 @@
 <p>Set <code>SSC_TEST_DATA</code> to a directory containing a single continuum, magnetogram and corresponding HARP bitmaps. For exact reproduction, use the 19 FITS files listed by filename and SHA-256 in <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/tests/data/hmi-20230701.json">the input inventory</a>. The reference files came from <code>ssc_data/data</code> in the <a href="https://github.com/cjing00923/Automated-Sunspot-Segmentation">U-Net reference project</a>. Keep the original time-stamped filenames and directory structure.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">SSC_TEST_DATA</span><span class="o">=</span><span class="s2">"/path/to/ssc_data/data"</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-m<span class="w"> </span>external_hmi<span class="w"> </span>-v
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>python<span class="w"> </span>benchmarks/hmi_geometry.py<span class="w"> </span><span class="s2">"</span><span class="nv">$SSC_TEST_DATA</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>local-hmi-report.json
 </span></code></pre></div>
 <p>On PowerShell use <code>$env:SSC_TEST_DATA = "C:\path\to\ssc_data\data"</code> before pytest. The full-resolution tests use the original data for alignment, the five area checks, verification of the saved masks, and a comparison of global and regional radial fields. The full suite, standalone geometry and direct pytest compare the same pixel and metadata digests for the July reference. A changed scientific input fails. If only file identity differs, exact replay is skipped. The exact reference check requires the listed files. A different observation cannot be substituted for it.</p>
 <p>To rebuild the numerical geometry inputs for review, choose a new empty destination and run <code>python tests/build_hmi_fixture.py "$SSC_TEST_DATA" rebuilt-geometry</code>. This writes separate candidate files. Running tests never replaces the stored reference values.</p>
 <p>With a compatible PyTorch installation, run <code>python -m pytest -m torch -v</code>. A CUDA device enables the two <code>-m cuda</code> cases. The forward-pass test uses a reproducibly initialised model and the blending checks use a deterministic tile function. The environment suite additionally probes CUDA parity when available. Direct pytest never exports observations. Like the public runner, the environment module loads local weights after SHA-256 verification when PyTorch is installed.</p>
-<h2 id="performance-and-continuous-integration">Performance and continuous integration<a class="headerlink" href="#performance-and-continuous-integration" title="Permanent link">&para;</a></h2>
-<p>The <a href="https://github.com/gyengen/SheffieldSolarCatalog/tree/master/benchmarks">benchmark directory</a> also contains historical timing and memory reports for synthetic series of 1, 24 and 100 observations, plus a plotting run. Use the <a href="../REPRODUCIBILITY/#performance">performance instructions</a> to time your own machine. Runtime varies across machines and has no fixed pass threshold.</p>
+<h2 id="continuous-integration">Continuous integration<a class="headerlink" href="#continuous-integration" title="Permanent link">&para;</a></h2>
 <p>The <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/.github/workflows/test.yml">CI workflow</a> builds the package, tests the installed wheel outside the source checkout, runs the offline self-test and examples, and retains the JUnit and self-test reports per Python version.</p>
 <p>Windows and macOS smoke jobs run the installed environment and geometry suites with Python 3.12. The complete CI matrix runs on Linux.</p>
 

@@ -456,6 +456,22 @@
   
   
   
+    <li class="md-tabs__item">
+      <a href="../performance/" class="md-tabs__link">
+        
+  
+  Performance
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
     
       
       
@@ -953,17 +969,6 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Plan, record and replay
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#performance" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Performance
       </span>
     </span>
   </a>
@@ -2037,6 +2042,32 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Performance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
       
@@ -2059,7 +2090,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2080,15 +2111,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_9">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2197,17 +2228,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#performance" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Performance
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#compare-a-result" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2246,7 +2266,7 @@
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>uv<span class="w"> </span>build
 </span></code></pre></div>
 <p>For Linux x86-64 Python 3.12, the <code>environments</code> directory includes resolved CPU and CUDA 13.0 inference specifications. Use the one appropriate to the machine with an isolated environment. For example, <code>uv pip install --torch-backend cpu -r environments/linux-py312-cpu.txt</code> followed by <code>uv pip install --no-deps .</code>. The CUDA list records a dependency solution. Driver compatibility, peak memory and numerical parity must still be checked on the target GPU. The general <code>uv.lock</code> covers the Python project and extras. Kept separately, a materialised run's <code>segments</code> identify the packages actually used.</p>
-<p>The <a href="../TESTING/">testing guide</a> includes the offline area comparisons and an inventory of the 19 raw files needed for the full-resolution tests. Set <code>SSC_TEST_DATA</code> to a folder holding the matched HMI image pair and its HARP bitmaps. Run <code>python benchmarks/hmi_geometry.py "$SSC_TEST_DATA"</code> for the full-disk versus regional magnetic-field comparison. PyTorch enables the network and tile tests. CUDA parity requires a compatible GPU. The <code>.github/workflows/test.yml</code> workflow installs a wheel outside the checkout. It requires no secrets.</p>
+<p>The <a href="../TESTING/">testing guide</a> includes the offline area comparisons and an inventory of the 19 raw files needed for the full-resolution tests. Set <code>SSC_TEST_DATA</code> to a folder holding the matched HMI image pair and its HARP bitmaps. Run <code>python -m pytest -m external_hmi -v</code> from the source checkout for the full-disk versus regional magnetic-field comparison. PyTorch enables the network and tile tests. CUDA parity requires a compatible GPU. The <code>.github/workflows/test.yml</code> workflow installs a wheel outside the checkout. It requires no secrets.</p>
 <h2 id="plan-record-and-replay">Plan, record and replay<a class="headerlink" href="#plan-record-and-replay" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
@@ -2259,7 +2279,7 @@
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">restored</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">load_config</span><span class="p">(</span><span class="s2">"sample-plan.json"</span><span class="p">,</span> <span class="n">out_dir</span><span class="o">=</span><span class="s2">"second-run"</span><span class="p">,</span> <span class="n">data_dir</span><span class="o">=</span><span class="s2">"hmi"</span><span class="p">)</span>
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">restored</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
 </span></code></pre></div>
-<p>Planning performs local checks. Call <code>restored.run()</code> to execute. The plan estimates raw storage at 130 MiB per pending remote slot. Its estimated output size assumes five patches and two images per patch. It excludes HTML, optional field cubes and model summaries. Time is unknown without prior observations, a measured <code>seconds_per_slot</code>, or a comparable verified <code>benchmark.json</code> supplied as <code>summary(benchmark="pilot/benchmark.json")</code>. A resume estimate uses up to 24 previously recorded observations and excludes acquisition and final export. The live progress indicator counts completed sampling slots and estimates remaining time as they finish. The final publication step can take additional time.</p>
+<p>Planning performs local checks. Call <code>restored.run()</code> to execute. The plan estimates raw storage at 130 MiB per pending remote slot. Its estimated output size assumes five patches and two images per patch. It excludes HTML, optional field cubes and model summaries. For a new request, supply your own measured <code>seconds_per_slot</code> for an indicative time estimate. See <a href="../performance/">performance</a> for the limits of such estimates. A resume estimate uses up to 24 previously recorded observations and excludes acquisition and final export. The live progress indicator counts completed sampling slots and estimates remaining time as they finish. The final publication step can take additional time.</p>
 <p>Each streamed run includes three small files. <code>run_config.json</code> stores the science and product options. <code>CITATION.bib</code> contains the software entry and both method references. <code>METHODS.md</code> summarises that run, including incomplete coverage and experimental measurements. The manifest hashes all three. Check <code>catalog.verify()</code> and <code>catalog.failure_table()</code> before using them.</p>
 <p>The recipe omits credentials, machine-specific paths, retry policy and interface options. Supply the output and raw directories at replay, and for JSOC set <code>JSOC_EMAIL</code> separately. <code>ssc.load_config</code> checks the SSC version and source digest. A completed trained run records the actual checkpoint digest. Set <code>SSC_UNET_MODEL_SHA256</code> to that value before replay. A plan saved before any inference has no observed model identity. A recipe by itself cannot guarantee identical JSOC records or floating-point results. Compare input digests, environments, coverage, mask labels and numerical results. Use the same preserved raw files for a controlled local comparison.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ssc<span class="w"> </span>example<span class="w"> </span>offline
@@ -2268,14 +2288,6 @@
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>ssc<span class="w"> </span>methods<span class="w"> </span>offline-repeat
 </span></code></pre></div>
 <p>An explicit replay creates a new run. Resume instead with <code>ssc resume offline</code> to recover the existing run. Preserve the private index and raw data for recovery. A shared selection carries <code>selection.json</code> and references the parent run.</p>
-<h2 id="performance">Performance<a class="headerlink" href="#performance" title="Permanent link">&para;</a></h2>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">result</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">benchmark</span><span class="p">(</span><span class="s2">"test-24"</span><span class="p">,</span> <span class="n">observations</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"sqlite"</span><span class="p">,))</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"stages_seconds"</span><span class="p">])</span>
-</span></code></pre></div>
-<p>Synthetic runs cycle through a standard feature, a quiet patch, multiple features, missing samples, overlapping HARPs and an unnumbered patch. Repeat in fresh output directories with 1, 24 and 100 slots, and then with figures and FITS. For a trained run use <code>ssc.benchmark("gpu", start="2023-07-01 11:59:23", local=True, data_dir="hmi", device="cuda:0", profile=True)</code>. Omit <code>local=True</code> for a transfer-inclusive measurement. CUDA timing includes synchronisation. <code>profile=True</code> saves a PyTorch trace for a short model run. Profiling overhead affects comparisons. Separate a first call from warm inference and repeat under comparable load.</p>
-<p>Each <code>benchmark.json</code> includes wall time, committed slots per hour, peak resident memory sampled every 50 ms, peak allocated CUDA memory if available, summed public output size, integrity status, first, median, warm median and p95 stage times. Very short memory spikes can escape sampling. The benchmark writes generated FITS in synthetic mode. Its wall clock includes their creation. The reported public bytes exclude raw and private storage.</p>
 <h2 id="compare-a-result">Compare a result<a class="headerlink" href="#compare-a-result" title="Permanent link">&para;</a></h2>
 <p>Rehash files with <code>catalog.verify()</code>, compare coverage by requested slot, and match features by time, HARPNUM, NOAA and local labels. For repeated runs in one fixed environment the regression target is identical masks, IDs, parent links, valid counts and consistent measurement values. Inference checks require identical thresholded masks on fixed test tiles and a maximum absolute FP32 probability difference of 10⁻⁶. These are engineering checks. Define acceptance limits for real solar data and validate separately by limb position, area, crowding and instrument flags. Never treat synthetic timing or one observation as population-level evidence.</p>
 

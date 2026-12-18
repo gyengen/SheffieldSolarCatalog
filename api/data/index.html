@@ -456,6 +456,22 @@
   
   
   
+    <li class="md-tabs__item">
+      <a href="../../performance/" class="md-tabs__link">
+        
+  
+  Performance
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
     
       
       
@@ -1835,17 +1851,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ssc.benchmark" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        ssc.benchmark
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#ssc.load_config" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2092,6 +2097,32 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Performance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
       
@@ -2114,7 +2145,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2135,15 +2166,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_9">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2296,17 +2327,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ssc.benchmark" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        ssc.benchmark
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#ssc.load_config" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2357,7 +2377,6 @@
 <li><a href="#ssc.run">Process a time series and save results</a> · <code>ssc.run</code></li>
 <li><a href="#ssc.contour">Segment observations in memory</a> · <code>ssc.contour</code></li>
 <li><a href="#ssc.example">Create an offline practice catalogue</a> · <code>ssc.example</code></li>
-<li><a href="#ssc.benchmark">Time a fresh workload</a> · <code>ssc.benchmark</code></li>
 <li><a href="#ssc.load_config">Reconstruct a saved run</a> · <code>ssc.load_config</code></li>
 <li><a href="#ssc.clear_model_cache">Release in-memory model references</a> · <code>ssc.clear_model_cache</code></li>
 </ul>
@@ -2497,28 +2516,6 @@
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">spots</span><span class="p">()),</span> <span class="nb">len</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">umbrae</span><span class="p">()))</span>
 </span></code></pre></div>
 <p><strong>Expected result</strong> is one spot and one umbra. If a changed request raises <code>ValueError</code> when resuming, choose a new output directory. See <a href="../../start/">your first catalogue</a>.</p>
-<h2 id="ssc.benchmark">ssc.benchmark<a class="headerlink" href="#ssc.benchmark" title="Permanent link">&para;</a></h2>
-<p><strong>Time a fresh workload</strong></p>
-<details class="ssc-signature"><summary>Full signature</summary>
-<pre><code>ssc.benchmark(
-    out_dir,
-    *,
-    observations=1,
-    formats=(&#x27;sqlite&#x27;,),
-    start=None,
-    end=None,
-    profile=False,
-    **options,
-)</code></pre>
-</details>
-
-<p><strong>Returns</strong> a <code>dict</code> and writes <code>benchmark.json</code>. Without <code>start</code>, the workload uses generated inputs. Its timing excludes real acquisition and U-Net inference.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">result</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">benchmark</span><span class="p">(</span><span class="s2">"timing"</span><span class="p">,</span> <span class="n">observations</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"workload"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"wall_seconds"</span><span class="p">])</span>
-</span></code></pre></div>
-<p><strong>If you repeat the timing</strong> choose an empty directory each time. A nonempty directory raises <code>ValueError</code>. Supply <code>start</code> for a real workload, which may contact JSOC.</p>
 <h2 id="ssc.load_config">ssc.load_config<a class="headerlink" href="#ssc.load_config" title="Permanent link">&para;</a></h2>
 <p><strong>Reconstruct a saved run</strong></p>
 <details class="ssc-signature"><summary>Full signature</summary>
@@ -2533,19 +2530,19 @@
 </details>
 
 <p><strong>Returns</strong> a <code>Plan</code> without executing it. Use the configuration saved by <a href="#ssc.example">example</a> here. For real data, retain the original inputs and model digest.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">replay</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">load_config</span><span class="p">(</span><span class="s2">"first-example/run_config.json"</span><span class="p">,</span> <span class="n">out_dir</span><span class="o">=</span><span class="s2">"replay"</span><span class="p">)</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">replay</span><span class="o">.</span><span class="n">summary</span><span class="p">()[</span><span class="s2">"slots"</span><span class="p">])</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">replay</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">load_config</span><span class="p">(</span><span class="s2">"first-example/run_config.json"</span><span class="p">,</span> <span class="n">out_dir</span><span class="o">=</span><span class="s2">"replay"</span><span class="p">)</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">replay</span><span class="o">.</span><span class="n">summary</span><span class="p">()[</span><span class="s2">"slots"</span><span class="p">])</span>
 </span></code></pre></div>
 <p><strong>If replay is rejected</strong> check that you have the original SSC version and sources. A missing file raises <code>FileNotFoundError</code> and incompatible recipes raise <code>ValueError</code>. See <a href="../../REPRODUCIBILITY/">reproducibility</a>.</p>
 <h2 id="ssc.clear_model_cache">ssc.clear_model_cache<a class="headerlink" href="#ssc.clear_model_cache" title="Permanent link">&para;</a></h2>
 <p><strong>Release in-memory model references</strong></p>
 <p><code>ssc.clear_model_cache()</code></p>
 <p><strong>Returns</strong> <code>None</code>. Clears SSC's model, blending-plan and checksum caches in the current process. The checkpoint remains on disk.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">ssc</span><span class="o">.</span><span class="n">clear_model_cache</span><span class="p">()</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">ssc</span><span class="o">.</span><span class="n">clear_model_cache</span><span class="p">()</span>
 </span></code></pre></div>
 <p><strong>If memory stays allocated</strong> check whether your application still holds tensor or model references. This call has no required setup and can run with an empty cache.</p>
 
