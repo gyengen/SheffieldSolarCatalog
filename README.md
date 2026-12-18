@@ -1,6 +1,6 @@
 # Sheffield Solar Catalog
 
-**Under development · 0.2.0.dev18 · Python 3.10 or later**
+**Under development · 0.2.0.dev19 · Python 3.10 or later**
 
 [Project website](https://gyengen.github.io/SheffieldSolarCatalog/) · [Get started](https://gyengen.github.io/SheffieldSolarCatalog/start/) · [Examples](https://gyengen.github.io/SheffieldSolarCatalog/gallery/) · [API reference](https://gyengen.github.io/SheffieldSolarCatalog/api/setup/) · [Verification](VERIFICATION.md)
 
@@ -9,6 +9,12 @@ SSC turns matched SDO/HMI continuum images, line-of-sight magnetograms and HARP 
 **Real observations.** Install the neural dependencies. The first inference can download the registered U-Net weights. For offline use set `SSC_UNET_CHECKPOINT` to a verified local copy. SSC verifies the SHA-256 stored in [models.json](ssc/models.json). The [model release](https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/models-2026-12-15) supplies both checkpoints. See [installation and optional YOLO coverage check](docs/MODEL_RELEASE.md). Independent scientific validation is pending.
 
 **Verify your installation.** Run `ssc self-test --offline` for a local report without a Git checkout. Run `ssc self-test` to use a verified reference cache or request a JSOC export. Use `ssc self-test --refresh` to repeat live checks. With PyTorch and local weights, verification also runs a small U-Net inference check. See the [seven suites](tests/README.md) and [verification results](VERIFICATION.md).
+
+## Licence
+
+The [SSC core](LICENSE) is © 2026 Norbert G. Gyenge and licensed under **BSD-2-Clause**. You may use, modify and redistribute the core, including commercially, subject to the notice requirements in the licence.
+
+The model implementations, trained weights, third-party code and observational data have separate terms. Check the [component guide](docs/about/licensing.md) and [third-party notices](THIRD_PARTY_NOTICES.md) before redistribution. Please [cite SSC](CITATION.cff) when publishing research.
 
 ## Configure and verify
 
@@ -41,7 +47,7 @@ ssc inspect my-example
 ssc verify my-example
 ```
 
-On Windows PowerShell, use `.venv\Scripts\Activate.ps1` to activate the environment. To install the packaged wheel, run `python -m pip install dist/sheffield_solar_catalog-0.2.0.dev18-py3-none-any.whl`.
+On Windows PowerShell, use `.venv\Scripts\Activate.ps1` to activate the environment. To install the packaged wheel, run `python -m pip install dist/sheffield_solar_catalog-0.2.0.dev19-py3-none-any.whl`.
 
 ```python
 import ssc
@@ -198,7 +204,7 @@ GROUP BY time, noaa, harpnum;
 - [Data dictionary](docs/DATA_DICTIONARY.md) and [manifest schema](ssc/run.schema.json)
 - [Model card](docs/MODEL_CARD.md), [alignment](docs/ALIGNMENT.md) and [current limitations](docs/KNOWN_ISSUES.md)
 - [Reproducibility](docs/REPRODUCIBILITY.md) and [release checklist](docs/RELEASE.md)
-- [Changes](CHANGELOG.md), [citation metadata](CITATION.cff), [rights status](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md)
+- [Changes](CHANGELOG.md), [citation metadata](CITATION.cff), [core licence](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md)
 
 The API for exploratory work remains `ssc.download()` or `ssc.load()` followed by `ssc.contour()` and `Catalog.save()`. These eager operations hold selected observations in memory. Use the default streaming workflow for a sampling inventory, resumable results and a schema 2.4 run record.
 

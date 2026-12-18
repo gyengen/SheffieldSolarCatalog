@@ -21,6 +21,6 @@ print(ssc.cite())
 
 Solar observations courtesy of NASA/SDO and the HMI science team. The project uses [JSOC](https://jsoc.stanford.edu/) data and a [reference implementation and observation archive](https://github.com/cjing00923/Automated-Sunspot-Segmentation). Follow the applicable data acknowledgement requirements when publishing your results.
 
-See the [rights notice](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/LICENSE) and [third-party acknowledgements](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/THIRD_PARTY_NOTICES.md) before redistribution.
+The SSC core is © 2026 Norbert G. Gyenge under BSD-2-Clause. See [licensing and reuse](licensing.md) for the separate model terms. Read the [core licence](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/LICENSE) and [third-party acknowledgements](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/THIRD_PARTY_NOTICES.md) before redistribution.
 
 [Report an issue](https://github.com/gyengen/SheffieldSolarCatalog/issues) with your version, platform, input time and a minimal reproducer. Remove personal addresses, private paths and credentials first.

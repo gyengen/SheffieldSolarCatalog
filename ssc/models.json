@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "inventory_date": "2026-12-15",
-  "purpose": "SSC model registry. Redistribution permissions pending.",
+  "purpose": "SSC model registry. See THIRD_PARTY_NOTICES.md for model-specific terms.",
   "models": {
     "unet": {
       "artifact_id": "unet-sha256-d4d03268110740b2",
@@ -11,6 +11,8 @@
       "upstream_version": null,
       "archive_doi": null,
       "download_url": "https://github.com/gyengen/SheffieldSolarCatalog/releases/download/models-2026-12-15/unet_model.pth",
+      "rights_holders": ["Jing Chen", "Yimin Wang"],
+      "proposed_license": "BSD-2-Clause",
       "redistribution_permissions": "unconfirmed",
       "paper_checkpoint_identity": "unconfirmed",
       "architecture": "U-Net",
@@ -32,6 +34,8 @@
       "upstream_version": null,
       "archive_doi": null,
       "download_url": "https://github.com/gyengen/SheffieldSolarCatalog/releases/download/models-2026-12-15/yolo_model.pt",
+      "reference_repository_license": "AGPL-3.0",
+      "reference_license_url": "https://github.com/cjing00923/cjing00923-sunspot_group_detection_yolov5/blob/d36c3d124bfee99c94b7a462aa4a6c357d419f6f/LICENSE",
       "redistribution_permissions": "unconfirmed",
       "paper_checkpoint_identity": "unconfirmed",
       "architecture": "YOLOv5x",

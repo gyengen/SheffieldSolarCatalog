@@ -1,10 +1,11 @@
 cff-version: 1.2.0
 message: "Please cite the precise SSC version and record the model digest and catalogue run ID separately."
 type: software
+license-url: https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/
 title: Sheffield Solar Catalog
 authors:
   - name: Sheffield Solar Catalog contributors
-version: 0.2.0.dev18
+version: 0.2.0.dev19
 abstract: "Generate HMI active-region cutouts, whole-spot and umbral masks, intensity statistics and estimated radial-field measurements with reproducible run metadata."
 keywords:
   - solar physics
