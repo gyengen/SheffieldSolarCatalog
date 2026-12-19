@@ -14,7 +14,7 @@ The default `basic` view includes experimental unsigned flux. For a geometry-onl
 | Image-specific values | `catalog.measure()` | Filter by `obs_type` and `feature` before aggregating |
 | Modelled profiles | `catalog.atmospheric_table("potential_field")` | Requires stored model results |
 
-[Explore the eight HMI examples](gallery/index.md#real-hmi-observation) for worked selections from a real catalogue.
+[Explore the HMI examples](gallery/index.md#real-hmi-observation) for worked selections from a real catalogue.
 
 ## Try a complete example offline
 
@@ -36,11 +36,11 @@ Open `report.html` in a browser. The [bundled sample](../examples/reference/repo
 
 | Choice | Intended use |
 |---|---|
-| `"basic"` | Default 13-column table with identifiers, area, location, unsigned flux, flags and area method |
+| `"basic"` | Default table with identifiers, area, location, unsigned flux, flags and area method |
 | `"magnetic"` | Field and intensity means with units, four fluxes, coverage and magnetic centroid |
 | `"morphology"` | Shape, position, umbral structure and contrast |
 | `"quality"` | Measurement coverage, geometry, segmentation scores and warnings |
-| `"all"` | All 70 columns, including the independent area estimator |
+| `"all"` | All available columns, including the independent area estimator |
 | List of exact names | Only the measurements requested, plus essential identifiers and the area method |
 
 Run `print(ssc.output_columns("all"))` to see the names. `ssc.output_columns(["area_msh"])` previews a minimal table. SSC retains time, NOAA number, HARP number, feature, local spot ID, observation type and area method. SQLite also retains the primary key. For umbral associations include `parent_spot_id` in a custom export. Add `unit` when selecting field or intensity statistics.

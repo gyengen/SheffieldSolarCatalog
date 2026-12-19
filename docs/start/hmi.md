@@ -123,4 +123,4 @@ Start in `july/`. Under `products/`, open the generated folder shown below as `<
 
 Magnetic outputs are experimental. See [measurement definitions](../DATA_DICTIONARY.md) before interpreting a radial field estimate as a physical measurement.
 
-Continue to [Work with a catalogue](../guide/index.md) or [choose additional output fields](../OUTPUTS.md).
+Continue to [Conduct a research workflow](../guide/index.md) or [choose additional output fields](../OUTPUTS.md).
