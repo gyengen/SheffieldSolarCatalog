@@ -2575,7 +2575,7 @@
 <tbody>
 <tr>
 <td><code>Install SSC with the nn extra</code></td>
-<td>Follow <a href="../../MODEL_RELEASE/#1-install-the-neural-dependencies">neural installation</a>. Verify that <code>import torch</code> works in this environment.</td>
+<td>Follow <a href="../install/#2-install-ssc">Step 1: Install SSC</a>. Verify that <code>import torch</code> works in this environment.</td>
 </tr>
 <tr>
 <td>No compatible PyTorch distribution</td>
@@ -2587,7 +2587,7 @@
 </tr>
 <tr>
 <td><code>download required</code></td>
-<td>With network access, allow the first run to download the weights. For offline use, <a href="../../MODEL_RELEASE/#2-choose-how-to-obtain-the-weights">select a local checkpoint</a>.</td>
+<td>Run <code>ssc download-model</code> from <a href="../install/#3-download-the-u-net-model">Step 1</a> (or set <code>SSC_UNET_CHECKPOINT</code> for a local file).</td>
 </tr>
 <tr>
 <td>SHA-256 mismatch</td>
