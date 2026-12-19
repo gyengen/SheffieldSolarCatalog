@@ -2373,6 +2373,10 @@
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Whole spots:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">spots</span><span class="p">()))</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Umbrae:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">umbrae</span><span class="p">()))</span>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">verify</span><span class="p">())</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="c1"># Save a continuum plot with whole-spot and umbral contours</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">fig</span> <span class="o">=</span> <span class="n">catalog</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"first-example/spot.png"</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Run the script from your activated <code>ssc</code> terminal:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>first_catalogue.py
@@ -2380,7 +2384,9 @@
 <p>SSC will create a synthetic continuum image and magnetogram, segment the test sunspot, compute its area and position, and save all results into a new <code>first-example/</code> folder.</p>
 <h2 id="2-inspect-the-outputs">2. Inspect the outputs<a class="headerlink" href="#2-inspect-the-outputs" title="Permanent link">&para;</a></h2>
 <p>In your terminal, you should see <strong>1 whole spot</strong>, <strong>1 umbra</strong>, and a verification dictionary with <code>ok: True</code> and <code>gaps: 0</code>, confirming that every exported file was written cleanly and matches its recorded checksums.</p>
-<p>Open <code>first-example/report.html</code> in your browser to see a visual summary of the run. Inside <code>first-example/</code>, you will also find:</p>
+<p>Open <code>first-example/spot.png</code> (or <code>first-example/report.html</code> in your browser) to visually check the segmented sunspot:</p>
+<p><img alt="Synthetic sunspot with whole-spot and umbral contours" src="../../assets/01_catalogue.png" /></p>
+<p>Inside <code>first-example/</code>, you will also find:</p>
 <ul>
 <li><strong><code>catalog.csv</code></strong> — the main measurement table, containing one row per feature and image channel.</li>
 <li><strong><code>regions.csv</code></strong> — active-region counts and totals.</li>

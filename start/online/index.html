@@ -2418,13 +2418,19 @@
 </span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="n">region</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">noaa</span><span class="o">=</span><span class="mi">13354</span><span class="p">)</span>
 </span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="nb">print</span><span class="p">(</span><span class="n">region</span><span class="o">.</span><span class="n">spots</span><span class="p">()</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
 </span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="nb">print</span><span class="p">(</span><span class="n">region</span><span class="o">.</span><span class="n">umbrae</span><span class="p">()[[</span><span class="s2">"spot_id"</span><span class="p">,</span> <span class="s2">"parent_spot_id"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="c1"># Save a continuum plot of NOAA 13354 with whole-spot and umbral contours</span>
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="n">fig</span> <span class="o">=</span> <span class="n">region</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"july/noaa13354.png"</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Run the script from your activated <code>ssc</code> terminal:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>first_hmi.py
 </span></code></pre></div>
 <p>Depending on JSOC server load, downloading the continuum image, magnetogram, and active-region (HARP) bitmaps into <code>hmi/</code> can take a couple of minutes. SSC then runs the U-Net model to outline whole sunspots, separates darker umbrae using K-means clustering, and writes the resulting catalogue to <code>july/</code>.</p>
 <h2 id="3-inspect-the-results">3. Inspect the results<a class="headerlink" href="#3-inspect-the-results" title="Permanent link">&para;</a></h2>
-<p>When the script finishes, confirm that <code>catalog.verify()</code> reports <code>ok: True</code> and <code>gaps: 0</code>, then open <code>july/report.html</code> in your browser to inspect the detected sunspots, umbrae, and segmentation overlays.</p>
+<p>When the script finishes, confirm that <code>catalog.verify()</code> reports <code>ok: True</code> and <code>gaps: 0</code>, then open <code>july/noaa13354.png</code> or <code>july/report.html</code> in your browser to inspect the detected sunspots, umbrae, and segmentation overlays:</p>
+<p><img alt="Whole-spot outlines in cyan and umbral outlines in pink for NOAA 13354" src="../../assets/masks.png" /></p>
+<p><em>NOAA 13354 on 1 July 2023. SDO/HMI data courtesy of NASA/SDO and the HMI science team.</em></p>
 <p>Keep the <code>hmi/</code> and <code>july/</code> folders—they are used directly in the <a href="../../gallery/#real-hmi-observation">Real HMI examples</a>. From here, you can also continue to the <a href="../../guide/">User guide</a> to process multi-observation time series and customise outputs.</p>
 
 
