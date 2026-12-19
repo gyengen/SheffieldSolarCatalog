@@ -2498,7 +2498,7 @@
 
 
 <h1 id="3-inspect-analyse-and-export">3. Inspect, analyse, and export<a class="headerlink" href="#3-inspect-analyse-and-export" title="Permanent link">&para;</a></h1>
-<p>Once a run finishes, you can reopen the saved catalogue in any later Python session without repeating downloads or neural-network inference.</p>
+<p>When <code>request.run()</code> finishes, SSC has already saved the catalogue to <code>research-july/</code>. In any later Python session, you can reopen that saved catalogue without repeating downloads or neural-network inference.</p>
 <h2 id="1-reopen-and-verify-completeness">1. Reopen and verify completeness<a class="headerlink" href="#1-reopen-and-verify-completeness" title="Permanent link">&para;</a></h2>
 <p>Use <code>ssc.open_catalog()</code> to open a saved run directory, then check <strong>coverage</strong>, <strong>failures</strong>, and <strong>file integrity</strong> before analysing any numbers:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>

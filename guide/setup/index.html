@@ -2483,7 +2483,11 @@
 </span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">columns</span><span class="o">=</span><span class="s2">"basic"</span><span class="p">,</span>
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">quality</span><span class="o">=</span><span class="s2">"flag"</span><span class="p">,</span>
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="p">)</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="c1"># Execute the plan and save the catalogue into out_dir ("research-july/")</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 </span></code></pre></div>
+<p>Calling <code>request.run()</code> processes the observations and saves the catalogue—tables, figures, HTML report, and internal index—into <code>research-july/</code>.</p>
 <p>For the complete list of all preferences, optional values, and parameters, see the <a href="../../CONFIGURATION/">Configuration reference</a> and <a href="../../PARAMETERS/">Parameters reference</a> in the <strong>Cookbook</strong>.</p>
 <hr />
 <p><a href="../analyse/">Next: 3. Inspect, analyse, and export →</a></p>
