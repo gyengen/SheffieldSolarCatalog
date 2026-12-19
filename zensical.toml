@@ -19,8 +19,8 @@ nav = [
   ] },
   { "Research workflow" = [
     { "Overview" = "guide/index.md" },
-    { "1. Plan and run a time series" = "guide/workflow.md" },
-    { "2. Typical setup" = "guide/setup.md" },
+    { "1. Typical setup" = "guide/setup.md" },
+    { "2. Plan and run a time series" = "guide/workflow.md" },
     { "3. Inspect, analyse, and export" = "guide/analyse.md" },
     { "4. Long runs and recovery" = "STREAMING.md" },
     { "5. Reproduce and share" = "REPRODUCIBILITY.md" }

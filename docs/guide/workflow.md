@@ -1,4 +1,4 @@
-# 1. Plan and run a time series
+# 2. Plan and run a time series
 
 A typical research study tracks an active region across multiple observations. In SSC, you first **plan** the request to check settings and storage estimates without starting downloads, and then **run** it to build a disk-backed catalogue.
 
@@ -50,4 +50,4 @@ Wait until the run finishes, including final report generation. If a long run is
 
 ---
 
-[Next: 2. Typical setup →](setup.md)
+[Next: 3. Inspect, analyse, and export →](analyse.md)

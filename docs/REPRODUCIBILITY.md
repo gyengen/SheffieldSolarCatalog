@@ -4,7 +4,7 @@ Every streamed SSC run records the software version, model digest, input checksu
 
 ## 1. Provenance files included in every run
 
-When `request.run()` finishes (such as your `research-july/` run from Step 1), SSC writes four provenance files into the output directory:
+When `request.run()` finishes (such as your `research-july/` run from Step 2), SSC writes four provenance files into the output directory:
 
 | File | Purpose |
 | --- | --- |
