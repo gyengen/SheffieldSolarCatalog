@@ -20,7 +20,7 @@
         <link rel="prev" href="./01_catalogue/">
       
       
-        <link rel="next" href="./02_validation/">
+        <link rel="next" href="../CONFIGURATION/">
       
       
         
@@ -31,7 +31,7 @@
     
     
       
-        <title>Gallery - Sheffield Solar Catalog</title>
+        <title>Overview - Sheffield Solar Catalog</title>
       
     
     
@@ -126,7 +126,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Gallery
+              Overview
             
           </span>
         </div>
@@ -321,6 +321,18 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -440,6 +452,8 @@
   
     
       
+      
+        
       
         
       
@@ -1071,6 +1085,18 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1134,33 +1160,6 @@
   
   
     <li class="md-nav__item">
-      <a href="./02_validation/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Checking measurements
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../CONFIGURATION/" class="md-nav__link">
         
   
@@ -1214,78 +1213,6 @@
   
   
   
-    
-    
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-          
-          
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Real HMI examples
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        
-          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_4_5">
-              <span class="md-nav__icon md-icon"></span>
-              
-  
-  Real HMI examples
-
-            </label>
-            <ul class="md-nav__list" data-md-scrollfix>
-              
-                
-                  
-  
-  
-  
-  
     <li class="md-nav__item">
       <a href="./geometry/" class="md-nav__link">
         
@@ -1294,7 +1221,7 @@
   <span class="md-ellipsis">
     
   
-  Position and geometry
+  1. Position and geometry
 
     
   </span>
@@ -1321,7 +1248,7 @@
   <span class="md-ellipsis">
     
   
-  Morphology and structure
+  2. Morphology and structure
 
     
   </span>
@@ -1348,7 +1275,7 @@
   <span class="md-ellipsis">
     
   
-  Intensity and contrast
+  3. Intensity and contrast
 
     
   </span>
@@ -1375,7 +1302,7 @@
   <span class="md-ellipsis">
     
   
-  Magnetic properties
+  4. Magnetic properties
 
     
   </span>
@@ -1402,7 +1329,7 @@
   <span class="md-ellipsis">
     
   
-  Active-region properties
+  5. Active-region properties
 
     
   </span>
@@ -1429,7 +1356,7 @@
   <span class="md-ellipsis">
     
   
-  Magnetic field modelling
+  6. Magnetic field modelling
 
     
   </span>
@@ -1456,7 +1383,7 @@
   <span class="md-ellipsis">
     
   
-  Quality and reproducibility
+  7. Quality and reproducibility
 
     
   </span>
@@ -1483,7 +1410,7 @@
   <span class="md-ellipsis">
     
   
-  Images and segmentation
+  8. Images and segmentation
 
     
   </span>
@@ -1491,15 +1418,6 @@
   
 
       </a>
-    </li>
-  
-
-                
-              
-            </ul>
-          </nav>
-        
-      
     </li>
   
 
@@ -2014,6 +1932,8 @@
       
         
       
+        
+      
     
     
     
@@ -2073,6 +1993,33 @@
     
   
   Verification results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./02_validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Checking measurements
 
     
   </span>
@@ -2346,10 +2293,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#check-a-measurement" class="md-nav__link">
+  <a href="#references" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Check a measurement
+        References
       </span>
     </span>
   </a>
@@ -2388,24 +2335,25 @@
 
 
 <h1 id="cookbook">Cookbook<a class="headerlink" href="#cookbook" title="Permanent link">&para;</a></h1>
-<p>Start with <a href="#real-hmi-observation">the real HMI examples</a> if you already have a catalogue from Getting started. The validation notebook below uses generated data and runs offline. The figures and tables come from executing the notebook during the documentation build. Use a clean copy in your own Jupyter environment with SSC installed.</p>
-<h2 id="check-a-measurement">Check a measurement<a class="headerlink" href="#check-a-measurement" title="Permanent link">&para;</a></h2>
-<p><a href="02_validation/"><img alt="Comparison of the masks used in the verification example" src="../assets/02_validation.png" /></a></p>
-<p>Check which umbra belongs to which spot. Change the reference boundary and see how it affects agreement. Compare two estimates of surface area using the same mask.</p>
-<p><a href="02_validation/">Read the walkthrough</a> · <a href="02_validation/02_validation.ipynb" download>Download the notebook</a></p>
+<p>Practical references and focused recipes for working with Sheffield Solar Catalog outputs.</p>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../CONFIGURATION/"><strong>Configuration reference</strong></a> — all persistent preferences (<code>ssc.configure()</code>), allowed values, environment overrides, and local FITS layout.</li>
+<li><a href="../PARAMETERS/"><strong>Parameters reference</strong></a> — all per-run arguments (<code>ssc.plan()</code>, <code>ssc.run()</code>), allowed values, presets, and export formats.</li>
+</ul>
 <h2 id="real-hmi-observation">Real HMI observation<a class="headerlink" href="#real-hmi-observation" title="Permanent link">&para;</a></h2>
 <p><a href="../start/online/"><img alt="SSC contours on NOAA 13354" src="../assets/masks.png" /></a></p>
-<p><a href="../start/online/">Process one real observation</a> first. Keep the resulting <code>july/</code> directory and the original FITS files. All eight examples share <a href="../science/#reference-observation">one reference observation</a>. They can be run separately. Local IDs such as spot 3 apply only to this catalogue.</p>
-<p><a href="hmi_examples.ipynb" download>Download all eight examples as one notebook</a></p>
+<p>The eight recipes below use the <code>july/</code> catalogue and FITS files from <a href="../start/online/">Getting started: 4. Online example</a>. All recipes share <a href="../science/#reference-observation">one reference observation</a> (1 July 2023, NOAA 13354, HARP 9729) and can be run independently.</p>
+<p><a href="hmi_examples.ipynb" download>Download all eight recipes as one notebook</a></p>
 <ol>
-<li><a href="geometry/">Position and geometry</a></li>
-<li><a href="morphology/">Morphology and structure</a></li>
-<li><a href="intensity/">Intensity and contrast</a></li>
-<li><a href="magnetism/">Magnetic properties</a></li>
-<li><a href="regions/">Active-region properties</a></li>
-<li><a href="modelling/">Magnetic field modelling</a></li>
-<li><a href="quality/">Quality and reproducibility</a></li>
-<li><a href="images/">Images and segmentation</a></li>
+<li><a href="geometry/">Position and geometry</a> — compare surface area estimators and heliographic coordinates.</li>
+<li><a href="morphology/">Morphology and structure</a> — link umbrae to parent spots and inspect shape metrics.</li>
+<li><a href="intensity/">Intensity and contrast</a> — measure continuum brightness and umbral contrast.</li>
+<li><a href="magnetism/">Magnetic properties</a> — inspect signed/unsigned radial flux and polarity contributions.</li>
+<li><a href="regions/">Active-region properties</a> — reconcile region-level totals with feature rows.</li>
+<li><a href="modelling/">Magnetic field modelling</a> — run experimental potential-field extrapolation (<code>region.extrapolate()</code>).</li>
+<li><a href="quality/">Quality and reproducibility</a> — inspect <code>quality_flags</code>, unsplit spots, and file verification.</li>
+<li><a href="images/">Images and segmentation</a> — read <code>whole_spot</code>, <code>umbra</code>, and <code>penumbra_only</code> pixel masks directly.</li>
 </ol>
 
 
