@@ -3,6 +3,7 @@
 ## 0.2.0.dev19 · 18 December 2026
 
 - Adopt BSD-2-Clause for the SSC core. Document the separate status of the U-Net and YOLO checkpoints, retain the MorphSnakes notice and include the limb-darkening reference notice.
+- Confirm U-Net BSD-2-Clause permissions, record YOLO checkpoint redistribution under AGPL-3.0, and remove the unrelated limb-darkening software attribution.
 - Link the [licensing guide](docs/about/licensing.md) from the distribution and website. Scientific algorithms and checkpoint digests are unchanged.
 
 ## 0.2.0.dev18 · 18 December 2026
