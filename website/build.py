@@ -25,7 +25,7 @@ TUTORIALS = ("01_catalogue", "02_validation")
 API = {
     "setup": (
         "Setup and verification",
-        "configure check_environment self_test enable_logging cite",
+        "configure download_model check_environment self_test enable_logging cite",
     ),
     "data": (
         "Observations and processing",

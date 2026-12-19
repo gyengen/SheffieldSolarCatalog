@@ -64,7 +64,7 @@ The working directory supplies defaults for saved relative paths. An explicit pa
 
 ## 3. Decide whether to test JSOC
 
-The [offline check](start/index.md#3-check-the-installation) does not contact JSOC. If you want to check the connection separately, run the following in the terminal. This optional check can download 19 reference FITS files. You can skip it and use the HMI walkthrough for your first download.
+The [offline check](start/verify.md#2-run-the-offline-self-test) does not contact JSOC. If you want to check the connection separately, run the following in the terminal. This optional check can download 19 reference FITS files. You can skip it and use the HMI walkthrough for your first download.
 
 ```bash
 ssc self-test --suite acquisition

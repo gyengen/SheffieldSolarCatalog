@@ -9,6 +9,7 @@ from . import (
     check_environment,
     cite,
     describe,
+    download_model,
     example,
     load_config,
     open_catalog,
@@ -56,6 +57,9 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     doctor = commands.add_parser("doctor")
     doctor.add_argument("--device", default=argparse.SUPPRESS)
+    commands.add_parser(
+        "download-model", help="Download and verify the U-Net segmentation weights"
+    )
     check = commands.add_parser(
         "self-test", help="Verify this installation and write an HTML report"
     )
@@ -117,6 +121,9 @@ def main(argv=None):
             return self_test(**opts).exit_code
         if name == "cite":
             print(cite("bibtex" if opts["bibtex"] else "text"))
+            return 0
+        if name == "download-model":
+            print(download_model())
             return 0
         if name == "methods":
             print(open_catalog(opts["out_dir"]).methods())

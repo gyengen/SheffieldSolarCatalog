@@ -111,6 +111,11 @@ def ensure_checkpoint():
     return path
 
 
+def download_model():
+    """Return the local U-Net checkpoint path, downloading and verifying it if missing."""
+    return ensure_checkpoint()
+
+
 @lru_cache(maxsize=1)
 def _torch_model_class():
     try:
