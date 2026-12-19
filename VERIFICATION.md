@@ -1,4 +1,4 @@
-# SSC 0.2.0.dev14 verification
+# SSC Verification
 
 Run `ssc self-test` to check your installation. Use `--offline` to skip acquisition or `--refresh` to request a new JSOC export. Open the reported HTML file to review capabilities and expand individual modules.
 
@@ -15,7 +15,7 @@ The [worked HMI examples](docs/gallery/index.md#real-hmi-observation) process th
 
 ## Table 2. Verification by objective
 
-Each column pair represents a separate installed-wheel run. Both used Python 3.12.16 on Linux with CPU PyTorch and PyArrow. Neither had failures, blocked cases or execution errors.
+The recorded results below are for SSC 0.2.0.dev14, not the current development version. Each column pair represents a separate installed-wheel run. Both used Python 3.12.16 on Linux with CPU PyTorch and PyArrow. Neither had failures, blocked cases or execution errors.
 
 | Verification objective | Cases | Offline passed | Skipped | Local HMI + weights passed | Skipped |
 |---|---:|---:|---:|---:|---:|
@@ -34,8 +34,12 @@ The seven objectives cover 14 modules. Each column pair describes the same 164 c
 
 The second run used the original 1 July 2023 12:00 TAI continuum image, magnetogram and 17 HARP maps. All 50 geometry cases passed, including full-resolution registration within 0.5 pixel, area comparisons at five disc positions with absolute relative differences below 0.0001, and exact replay. The eight skips comprised five network stages and three CUDA checks. The published U-Net checkpoint passed SHA-256 verification, strict loading and a CPU forward pass on a controlled 64 × 64 intensity ramp. This probe exercised the network separately from the HMI geometry checks.
 
-A previously retrieved JSOC export reproduced all 19 arrays and selected headers. Its file hashes differed, so the exact replay was skipped. This run had 155 passes, 9 skips and no failures. The offline base installation without PyTorch and PyArrow had 142 passes, 22 skips and no failures.
+A previously retrieved JSOC export reproduced all 19 arrays and selected headers. Its file hashes differed, so the exact replay was skipped. This run had 155 passes, 9 skips and no failures. All 19 decoded arrays matched exactly, including NaN positions. A negative control changing CRLN_OBS by 0.25 degrees in a disposable HARP bitmap failed the metadata comparison while retaining its pixel digest. The offline base installation without PyTorch and PyArrow had 142 passes, 22 skips and no failures.
 
 These results establish reproducibility for the tested inputs. Segmentation checks use controlled examples. Observational completeness and the accuracy of trained weights require independent validation.
 
-[All cases](test-results/cases.md) · [Machine-readable evidence](test-results/README.md) · [Acquisition and reproduction notes](test-results/verification.md) · [Earlier verification reports](test-results/archive/)
+## Historical numerical evidence
+
+The earlier Dev8 geometry study compared the local Jacobian and spherical-corner area estimators on five 32 × 32 HMI patches. Their relative differences were below 0.0005%; the earlier gradient-product estimator differed by +22.40% at latitude 35.21° and +199.39% at latitude 70.42°. On ten numbered HARP footprints the largest total-area difference between the two corrected estimators was 0.0141%. These are historical geometry checks, not independent segmentation validation or new Dev20 results. See the [original evidence](https://github.com/gyengen/SheffieldSolarCatalog/blob/ec0307afe2e93eb0370914c344f6f221621c9867/docs/VALIDATION.md) for the formulae, inputs and reproduction links.
+
+[Combined JSON](test-results/verification.json) · [Offline JUnit](test-results/suites-offline.xml) · [Local HMI JUnit](test-results/suites-hmi.xml) · [Historical case index](https://github.com/gyengen/SheffieldSolarCatalog/blob/01b4c732b8b857da61ffe167bc7362d22e0b1ad1/test-results/cases.md) · [Detailed acquisition evidence](https://github.com/gyengen/SheffieldSolarCatalog/blob/01b4c732b8b857da61ffe167bc7362d22e0b1ad1/test-results/verification.md) · [Earlier verification reports](https://github.com/gyengen/SheffieldSolarCatalog/tree/ec0307afe2e93eb0370914c344f6f221621c9867/test-results/archive/)

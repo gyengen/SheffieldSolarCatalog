@@ -24,7 +24,7 @@ python -c "import ssc; print(ssc.configure())"
 
 - **Missing or unregistered email.** Complete [registration and configuration](../CONFIGURATION.md#1-choose-a-data-source) in the same terminal. An environment variable overrides a saved address.
 - **Offline mode is enabled.** To resume network access, run `python -c "import ssc; ssc.configure(offline=False)"`. This changes your saved settings. Leave offline mode enabled if you intend to use only local data.
-- **DNS error, timeout or incomplete export.** Check connectivity and JSOC availability before requesting another export. If you already have matched FITS files, use the [local route](hmi.md#local-fits-files).
+- **DNS error, timeout or incomplete export.** Check connectivity and JSOC availability before requesting another export. If you already have matched FITS files, use the [local route](../CONFIGURATION.md#local-fits-files).
 - **Acquisition checks skipped.** An offline test skips acquisition. A verified cache can also avoid a new request. To test a fresh export, run `ssc self-test --suite acquisition --refresh` with network access and no local test directory selected.
 
 ## Model and device

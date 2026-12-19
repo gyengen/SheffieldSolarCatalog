@@ -12,11 +12,7 @@ The model was developed for single-channel 4096 × 4096 continuum images. SSC
 rejects other dimensions rather than resizing and changing the pixel scale.
 Other resolutions need a separately validated model procedure.
 
-The network mask is intersected with numbered HARP regions to associate spots
-with NOAA numbers. Unnumbered HARPs are ignored. Connected network regions may
-merge nearby spots; disconnected small network detections are retained when
-they exceed the current contour-area floor. SSC does not include an instance
-separation network or a scientifically validated minimum spot-size cutoff.
+The [segmentation methodology](MODEL_CARD.md) explains HARP membership, merged detections and the contour-area floor. Unnumbered HARPs are ignored. SSC has no instance separation network or scientifically validated minimum spot-size cutoff.
 
 ## Remaining preprocessing sensitivity
 
@@ -24,7 +20,7 @@ The U-Net uses min/max scaling and can be sensitive to extreme pixels. The [rela
 
 ## Geometry and field conventions
 
-SSC adds the FITS observer Carrington longitude to Stonyhurst longitude. The [historical coordinate comparison](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/docs/VALIDATION.md) reported a difference of about 0.0134° at the tested centroids. This is a result for the earlier sample. Do not apply a constant correction to other observations. Record the observer and time convention when comparing catalogues.
+SSC adds the FITS observer Carrington longitude to Stonyhurst longitude. The [historical coordinate comparison](https://github.com/gyengen/SheffieldSolarCatalog/blob/ec0307afe2e93eb0370914c344f6f221621c9867/docs/VALIDATION.md) reported a difference of about 0.0134° at the tested centroids. This is a result for the earlier sample. Do not apply a constant correction to other observations. Record the observer and time convention when comparing catalogues.
 
 The magnetic conversion uses a parallel-ray approximation at each pixel. The finite-distance `mu` field applies at the feature centroid. See the [projection equations](science/index.md#from-the-los-magnetogram-to-flux). Magnetic accuracy remains unverified, particularly near the limb and where fields are inclined.
 

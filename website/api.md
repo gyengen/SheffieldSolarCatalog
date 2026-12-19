@@ -78,7 +78,7 @@ Give times in UTC. Omit `end` for one slot. Both `cadence` and the HARP matching
 
 ## load | Read local HMI files
 
-**Returns** a `list[Observation]` matched from existing FITS files. Use the [HMI directory layout](../start/hmi.md#local-fits-files). No model or network is required.
+**Returns** a `list[Observation]` matched from existing FITS files. Use the [HMI directory layout](../CONFIGURATION.md#local-fits-files). No model or network is required.
 
 ```python
 import ssc
@@ -234,7 +234,7 @@ Check the group count before indexing. An empty catalogue has no first group. Us
 
 ## CatalogIndex | Select saved measurements
 
-Use [open_catalog](#ssc.open_catalog) to obtain a disk-backed index. Use `spots()` and `umbrae()` to count features once. This example selects NOAA 13354 from [the HMI walkthrough](../start/hmi.md).
+Use [open_catalog](#ssc.open_catalog) to obtain a disk-backed index. Use `spots()` and `umbrae()` to count features once. This example selects NOAA 13354 from [the HMI walkthrough](../guide/index.md#start-with-one-hmi-observation).
 
 ```python
 import ssc
@@ -270,7 +270,7 @@ for obs in ssc.load("hmi"):
     print(obs.time, len(obs.harps))
 ```
 
-The observation time is UTC. Check the [nominal slot and exposure time](../start/hmi.md) if a timestamp appears offset.
+The observation time is UTC. Check the [nominal slot and exposure time](../guide/index.md#start-with-one-hmi-observation) if a timestamp appears offset.
 
 ## HarpPatch | Identify numbered patches
 

@@ -32,7 +32,7 @@
 - Group 164 cases into seven objectives and 14 modules. Retain all 155 previous cases and their scientific thresholds.
 - Check configured hardware, directories and local weights. Report progress, measurements, capability limits and interrupted cases.
 - Compare decoded HMI inputs independently of exact archive replay. Cache verified reference exports and support `--refresh`.
-- See [installed-wheel verification](VERIFICATION.md) and [FITS comparison](test-results/archive/dev13/verification.md). Scientific processing is unchanged.
+- See [installed-wheel verification](VERIFICATION.md) and [FITS comparison](https://github.com/gyengen/SheffieldSolarCatalog/blob/ec0307afe2e93eb0370914c344f6f221621c9867/test-results/archive/dev13/verification.md). Scientific processing is unchanged.
 
 ## 0.2.0.dev12 · 17 December 2026
 
@@ -45,7 +45,7 @@
 ## 0.2.0.dev11 · 17 December 2026
 
 - Organise 139 cases into [five verification suites](tests/README.md) with independent execution instructions, reference inputs and acceptance criteria.
-- Include [installed-wheel results](test-results/archive/dev11/verification.md), per-case outcomes and input hashes in the source distribution.
+- Include [installed-wheel results](https://github.com/gyengen/SheffieldSolarCatalog/blob/ec0307afe2e93eb0370914c344f6f221621c9867/test-results/archive/dev11/verification.md), per-case outcomes and input hashes in the source distribution.
 - Scientific algorithms, model weights, measurement definitions and test tolerances are unchanged. Use dev10 for exact replay of dev10 runs.
 
 ## 0.2.0.dev10 · 15 December 2026

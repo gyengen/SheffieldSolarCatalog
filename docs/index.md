@@ -48,7 +48,7 @@ hide: [navigation, toc]
 </div>
 <div id="output" class="outputs" hidden>
 <h3>From observations to scientific measurements</h3>
-<p>SSC links sunspots, umbrae and penumbrae to their active regions. Choose from 70 catalogue columns and optional magnetic modelling tables.</p>
+<p>SSC links sunspots, umbrae and penumbrae to their active regions. Choose from available catalogue columns and optional magnetic modelling tables.</p>
 <div class="output-grid">
 <a href="DATA_DICTIONARY/#position-and-geometry"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg><span><strong>Position and geometry</strong>Heliographic latitude, Carrington longitude, central meridian distance and corrected surface area.</span></a>
 <a href="DATA_DICTIONARY/#morphology-and-structure"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10Q1 4 9 3T20 8Q24 14 18 18T7 20Q2 19 3 10ZM8 11Q7 7 12 8T16 14Q13 18 10 15Z"/></svg><span><strong>Morphology and structure</strong>Diameter, perimeter, eccentricity, orientation, circularity and the fraction of each spot covered by umbrae.</span></a>
@@ -67,11 +67,11 @@ hide: [navigation, toc]
 <section class="pathways"><div class="frame">
 <div class="eyebrow">Documentation</div><h2>Explore SSC</h2>
 <div class="routes">
-<a href="start/"><strong>Getting started</strong>Install SSC, configure data access and process your first HMI observation.</a>
-<a href="guide/"><strong>User guide</strong>Work with catalogues, resume long runs and reproduce an analysis.</a>
+<a href="start/"><strong>Getting started</strong>Install SSC, configure data access and prepare the model.</a>
+<a href="guide/"><strong>User guide</strong>Process HMI observations, analyse a time series and reproduce your research.</a>
 <a href="gallery/"><strong>Examples</strong>Try the offline notebooks or explore eight examples from one real solar observation.</a>
 <a href="science/"><strong>Scientific methods</strong>Follow the image alignment, segmentation and measurement calculations.</a>
-<a href="OUTPUTS/"><strong>Data products</strong>Choose output formats and look up the definitions and units of all 70 fields.</a>
+<a href="OUTPUTS/"><strong>Data products</strong>Choose output formats and look up the definitions and units of the available fields.</a>
 <a href="api/setup/"><strong>API reference</strong>Find Python functions, arguments, return values and worked examples.</a>
 <a href="VERIFICATION/"><strong>Verification</strong>Check your installation and review the evidence and its limits.</a>
 <a href="performance/"><strong>Performance</strong><span>Planned</span> See how we intend to compare processing time, memory and storage.</a>

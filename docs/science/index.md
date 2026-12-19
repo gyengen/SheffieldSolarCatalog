@@ -33,7 +33,7 @@ The projected footprint `n_pixels` counts image pixels. For surface area, let B 
 
 Sum J over the mask to obtain solid angle Ω in steradians. The implementation uses degrees for the gradients and converts the sum by (π/180)². With R = 695,700 km, the surface area is **R²Ω** in km² or **10⁶Ω / (2π)** in millionths of a solar hemisphere (MSH). Applying another foreshortening factor would count the projection twice.
 
-The second estimator splits the four transformed corners of each pixel into two spherical triangles. Missing geometry makes the affected estimator unavailable. Both methods share the mask and WCS. In the [worked example](../gallery/geometry.md), the same 7,235 pixels give 388.401141 and 388.401114 MSH. Their agreement tests numerical consistency for this spot. It cannot establish the accuracy of the mask or of the WCS itself.
+The second estimator splits the four transformed corners of each pixel into two spherical triangles. A missing central coordinate or an invalid neighbour required for a centred derivative makes the Jacobian pixel area undefined. Longitude is singular at an exact pole. The corner estimator requires four finite transformed corners. Any missing geometric contribution makes the total for the affected estimator undefined. Both methods share the mask and WCS. In the [worked example](../gallery/geometry.md), the same 7,235 pixels give 388.401141 and 388.401114 MSH. Their agreement tests numerical consistency for this spot. It cannot establish the accuracy of the mask or of the WCS itself.
 
 ## Interpret the coordinates
 

@@ -2,7 +2,7 @@
 
 The [reference U-Net](https://github.com/cjing00923/Automated-Sunspot-Segmentation) returns one whole-spot mask. The supplied unet_model.pth loaded strictly in the dev8 baseline and repeated CPU inference reproduced the whole-spot and umbra labels across ten numbered patches on 1 July 2023. Independent reference accuracy and checkpoint training identity remain unknown. See [the model guide](MODEL_RELEASE.md).
 
-SSC rotates the 4096 × 4096 continuum north-up, applies limb-darkening correction, masks beyond 0.99 solar radii, fills invalid samples only in the model input, scales to 8-bit grayscale levels and flips vertically. It merges 16 overlapping predictions by a cosine-weighted FP32 mean, flips back and retains probabilities strictly above 0.5. The upstream maximum merge can give different masks. The integration tests check the SSC blending arithmetic separately from trained-model accuracy.
+SSC rotates the 4096 × 4096 continuum north-up, applies limb-darkening correction, masks beyond 0.99 solar radii, fills invalid samples only in the model input, scales to 8-bit grayscale levels and flips vertically. It uses a 1024-pixel tile stride and 256-pixel overlap and merges 16 overlapping predictions by a cosine-weighted FP32 mean, flips back and retains probabilities strictly above 0.5. The upstream maximum merge can give different masks. The integration tests check the SSC blending arithmetic separately from trained-model accuracy.
 
 SSC intersects the result with finite continuum samples and the [member pixels](ALIGNMENT.md) of each aligned, numbered HARP (bitmap codes 33 and 34). Connectivity is eight and the retained contour area must exceed one square pixel. Continuous outer masks can merge adjoining spots. The cutoff cannot eliminate all small islands. SSC flags any remaining shared detections.
 
@@ -28,7 +28,7 @@ SSC retains eight-connected components of the darker cluster with at least two p
 
 [Chen et al. (2025)](https://doi.org/10.3847/1538-4357/adac5e) used MorphACWE to produce training pseudo-labels for the outer-mask model. [Wang et al. (2026), Section 3.3](https://doi.org/10.3847/1538-4357/ae22d6) motivated the two-cluster approach. The 15% criterion is an SSC adaptation. MorphACWE remains an explicit legacy comparison in `ssc.validation`.
 
-Through dev17, SSC required two histogram peaks with minimum height 10 pixels, prominence 2 counts and separation 90 bins. A small population could fail solely because too few pixels occupied one bin. The [current settings](PARAMETERS.md) remove that dependence. The recorded disc maximum is diagnostic only for this step.
+Through dev17, SSC required two histogram peaks with minimum height 10 pixels, prominence 2 counts and separation 90 bins. A small population could fail solely because too few pixels occupied one bin. The current relative criterion removes that dependence. The alignment record retains the disc maximum for diagnostics and lists unsplit spot IDs.
 
 A continuous intensity gradient can still produce two distinct means. Noise can fragment cores, and spatial sampling can dilute contrast in small structures. The threshold was selected in an exploratory HMI pilot. Its performance on independent observations remains to be established. An unresolved parent does not establish a physical pore. [Inspect the example](gallery/quality.md) before using counts.
 

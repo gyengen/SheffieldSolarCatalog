@@ -14,7 +14,7 @@ The default `basic` view includes experimental unsigned flux. For a geometry-onl
 | Image-specific values | `catalog.measure()` | Filter by `obs_type` and `feature` before aggregating |
 | Modelled profiles | `catalog.atmospheric_table("potential_field")` | Requires stored model results |
 
-[Explore the eight HMI examples](gallery/index.md#real-hmi-observation) for worked selections from a real catalogue.
+[Explore the HMI examples](gallery/index.md#real-hmi-observation) for worked selections from a real catalogue.
 
 ## Try a complete example offline
 
@@ -36,11 +36,11 @@ Open `report.html` in a browser. The [bundled sample](../examples/reference/repo
 
 | Choice | Intended use |
 |---|---|
-| `"basic"` | Default 13-column table with identifiers, area, location, unsigned flux, flags and area method |
+| `"basic"` | Default table with identifiers, area, location, unsigned flux, flags and area method |
 | `"magnetic"` | Field and intensity means with units, four fluxes, coverage and magnetic centroid |
 | `"morphology"` | Shape, position, umbral structure and contrast |
 | `"quality"` | Measurement coverage, geometry, segmentation scores and warnings |
-| `"all"` | All 70 columns, including the independent area estimator |
+| `"all"` | All available columns, including the independent area estimator |
 | List of exact names | Only the measurements requested, plus essential identifiers and the area method |
 
 Run `print(ssc.output_columns("all"))` to see the names. `ssc.output_columns(["area_msh"])` previews a minimal table. SSC retains time, NOAA number, HARP number, feature, local spot ID, observation type and area method. SQLite also retains the primary key. For umbral associations include `parent_spot_id` in a custom export. Add `unit` when selecting field or intensity statistics.
@@ -70,3 +70,5 @@ Use a fresh export directory each time. The default streamed run keeps every mea
 - Regional tables keep identification, counts and flags plus the requested area in MSH or magnetic fluxes. Summing overlapping HARPs can double count spots. Use `quality_flags` to inspect warnings. A missing slot has no region measurement. A processed empty numbered patch has zero detected spots.
 
 For command-line runs use `--formats csv sqlite html --columns magnetic` or `--columns area_msh,unsigned_flux_mx --no-regions`. See the [data dictionary](DATA_DICTIONARY.md) for equations and units.
+
+For the July reference run, inspect `july/products/<id>/AR2023-07-01/png/` for the file containing `13354.H9729.continuum`. The corresponding `fits/` directory contains prepared cutouts and labelled masks when FITS output is selected. Keep the hidden `.ssc` index with the complete run directory.

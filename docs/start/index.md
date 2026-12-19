@@ -89,6 +89,8 @@ For an offline walkthrough, [explore the example notebook](../gallery/01_catalog
 
 1. [Configure data access and processing](../CONFIGURATION.md)
 2. [Prepare the U-Net model](../MODEL_RELEASE.md)
-3. [Process one HMI observation](hmi.md)
+3. [Process one HMI observation](../guide/index.md#start-with-one-hmi-observation)
+
+After preparing the model, follow the [complete research workflow](../guide/index.md) to produce and analyse a multi-observation catalogue.
 
 See [all verification options](../TESTING.md) to check a particular suite or use local reference files.

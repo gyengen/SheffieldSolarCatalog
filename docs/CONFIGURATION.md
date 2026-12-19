@@ -4,7 +4,7 @@ Start in the activated environment from [Install SSC](start/index.md). The basic
 
 ## 1. Choose a data source
 
-**Already have the files?** Skip registration and continue to the device settings. The [HMI walkthrough](start/hmi.md) shows the required directory layout.
+**Already have the files?** Skip registration and continue to the device settings. See [local FITS files](#local-fits-files) for the directory layout.
 
 **Need a download?** [Register your email with JSOC](http://jsoc.stanford.edu/ajax/register_email.html) and complete the confirmation from Stanford. SSC cannot register the address for you. The address is sent to JSOC for registration checks and exports.
 
@@ -38,6 +38,10 @@ print(ssc.configure())
 ```
 
 The displayed address is masked. Use `exit()` to return to the terminal. If the address is already saved, you can skip this step on later runs.
+
+### Local FITS files
+
+Keep the original filenames in `hmi/obs/` (continuum and magnetogram) and `hmi/harp/` (bitmap files). The July reference has one image pair and 17 bitmaps, including HARP 9729. Check with `python -c "import ssc; print(len(ssc.load('hmi')))"`; expect one matched observation for the reference. For fully offline operation prepare the checkpoint locally and set `ssc.configure(offline=True)`. This preference persists. Alternatively download separately with `ssc.download(start="2023-07-01 11:59:23", data_dir="hmi")` before using `local=True` in the [User guide](guide/index.md).
 
 ## 2. Choose a device and working folder
 

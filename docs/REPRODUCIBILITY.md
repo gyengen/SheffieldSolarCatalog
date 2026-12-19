@@ -4,17 +4,9 @@ The source distribution, trained weights and catalogue have distinct identities.
 
 Check `method.umbra` in `catalog_metadata.json` before pooling catalogues. Dev18 records `relative_contrast_v1` with a minimum contrast of 0.15. Older runs using the histogram rule record peak height, prominence and distance. Use the original version for replay or process all inputs again with the same version to compare core counts, penumbra-only areas and mask-dependent magnetic measurements.
 
-## Install and verify
+## Record the environment
 
-```bash
-uv sync --frozen --extra dev
-uv run --frozen --extra dev python -m pytest -q
-uv build
-```
-
-For Linux x86-64 Python 3.12, the `environments` directory includes resolved CPU and CUDA 13.0 inference specifications. Use the one appropriate to the machine with an isolated environment. For example, `uv pip install --torch-backend cpu -r environments/linux-py312-cpu.txt` followed by `uv pip install --no-deps .`. The CUDA list records a dependency solution. Driver compatibility, peak memory and numerical parity must still be checked on the target GPU. The general `uv.lock` covers the Python project and extras. Kept separately, a materialised run's `segments` identify the packages actually used.
-
-The [testing guide](../TESTING.md) includes the offline area comparisons and an inventory of the 19 raw files needed for the full-resolution tests. Set `SSC_TEST_DATA` to a folder holding the matched HMI image pair and its HARP bitmaps. Run `python -m pytest -m external_hmi -v` from the source checkout for the full-disk versus regional magnetic-field comparison. PyTorch enables the network and tile tests. CUDA parity requires a compatible GPU. The `.github/workflows/test.yml` workflow installs a wheel outside the checkout. It requires no secrets.
+Preserve the resolved environment and actual execution segment metadata. The repository provides Linux x86-64 Python 3.12 CPU and CUDA dependency specifications and a general `uv.lock`. See [Testing](../TESTING.md) for verification and [Contributing](../CONTRIBUTING.md) for developer setup.
 
 ## Plan, record and replay
 

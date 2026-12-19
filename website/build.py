@@ -200,7 +200,7 @@ def observation_notebook():
         nbformat.v4.new_markdown_cell,
         """# Sheffield Solar Catalog · One HMI observation
 
-Run the [first HMI walkthrough](https://gyengen.github.io/SheffieldSolarCatalog/start/hmi/) before starting.
+Run the [first HMI walkthrough](https://gyengen.github.io/SheffieldSolarCatalog/guide/#start-with-one-hmi-observation) before starting.
 Open this notebook in the directory containing `july/` and retain the original FITS files.
 Each section runs independently. The stored examples use 1 July 2023, NOAA 13354, HARP 9729 and SSC 0.2.0.dev18.
 The text after each cell describes that reference run. Magnetic products are experimental.
@@ -220,28 +220,6 @@ The text after each cell describes that reference run. Magnetic products are exp
     book = nbformat.v4.new_notebook(cells=cells)
     nbformat.validate(book)
     nbformat.write(book, OUT / "site/gallery/hmi_examples.ipynb")
-
-
-def archived_routes():
-    """Preserve old bookmarks without indexing historical pages as current guidance."""
-    for name in ("PUBLICATION", "RELEASE", "REVIEW", "VALIDATION"):
-        target = f"{REPO}/blob/master/docs/{name}.md"
-        if not (ROOT / "docs" / (name + ".md")).is_file():
-            raise ValueError(f"Missing archived source for {name}")
-        folder = OUT / "site" / name
-        folder.mkdir()
-        (folder / "index.html").write_text(
-            f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0;url={target}">
-<title>Archived SSC document</title></head>
-<body><p class="md-banner">Under development</p>
-<p><a href="{target}">Open the archived {name}.md document on GitHub</a></p>
-<p><a href="../">Current SSC documentation</a></p></body></html>""",
-            encoding="utf-8",
-        )
 
 
 def check_links(root):
@@ -297,7 +275,6 @@ def main():
     shutil.copytree(
         ROOT / "docs",
         DOCS,
-        ignore=shutil.ignore_patterns("PUBLICATION.md", "RELEASE.md", "REVIEW.md", "VALIDATION.md"),
     )
     shutil.copytree(ROOT / "website/assets", DOCS / "assets")
     shutil.copytree(ROOT / "website/overrides", OUT / "overrides")
@@ -323,11 +300,10 @@ def main():
         target = (base / path).resolve()
         if path.startswith("docs/") and source == ROOT:
             return "](" + match[1][5:] + ")"
-        if (
-            target.is_relative_to(ROOT / "docs")
-            or target.parent == ROOT
-            and target.name in ("TESTING.md", "VERIFICATION.md", "CHANGELOG.md")
-        ):
+        if target.parent == ROOT and target.name in ("TESTING.md", "VERIFICATION.md", "CHANGELOG.md"):
+            depth = len(page.parent.relative_to(DOCS).parts)
+            return "](" + "../" * depth + target.name + sep + fragment + ")"
+        if target.is_relative_to(ROOT / "docs"):
             return (
                 "](" + path.removeprefix("../") + sep + fragment + ")"
                 if page.parent == DOCS
@@ -355,7 +331,6 @@ def main():
 
     check_dictionary()
     observation_notebook()
-    archived_routes()
     check_links(OUT / "site")
 
 

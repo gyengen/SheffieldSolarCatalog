@@ -32,9 +32,7 @@ Relinking matches SHA-256 values anywhere below the new directory and commits on
 For Slurm, allocate one process per GPU, give each independent half-open range a different results directory and preserve HARP context at edges. Compare boundary coverage before combining exported tables. SSC does not coordinate distributed workers.
 
 
-## Replaying a configuration
-
-The [reproduction guide](REPRODUCIBILITY.md) explains the portable configuration, methods, citation, estimates and model digest. An analysis from dev7 or earlier retains its original inner labels. Reopening its archive never runs K-means. Start a fresh analysis to obtain the new split and its provenance.
+For a new analysis using recorded settings rather than recovery of an existing run, see [Reproducibility](REPRODUCIBILITY.md). An analysis from dev7 or earlier retains its original inner labels. Reopening its archive never runs K-means. Start a fresh analysis to obtain the new split and its provenance.
 
 ## Correcting earlier measurements
 
