@@ -2999,7 +2999,8 @@
 <div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[1]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
-<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -3011,6 +3012,7 @@
 <span class="n">formats</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">,</span> <span class="s2">"html"</span><span class="p">,</span> <span class="s2">"fits"</span><span class="p">)</span>
 <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"lat_deg"</span><span class="p">,</span> <span class="s2">"lon_deg"</span><span class="p">,</span> <span class="s2">"area_msh"</span><span class="p">,</span> <span class="s2">"umbra_fraction"</span><span class="p">,</span> <span class="s2">"quality_flags"</span><span class="p">]</span>
 
+<span class="c1"># Generate a synthetic sunspot catalogue and verify its integrity</span>
 <span class="n">catalog</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">example</span><span class="p">(</span><span class="n">destination</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="n">formats</span><span class="p">,</span> <span class="n">resume</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">folder</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">out_dir</span>
 <span class="k">assert</span> <span class="n">catalog</span><span class="o">.</span><span class="n">verify</span><span class="p">()[</span><span class="s2">"ok"</span><span class="p">]</span>
@@ -3028,7 +3030,7 @@
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Summary: {'run_id': '65fa6a3f8dbb4bd88e58d8040dfeb8d5', 'source': 'synthetic', 'execution': 'finished', 'slots': 1, 'coverage': {'detections': 1}, 'gaps': 0, 'regions': 1, 'whole_spots': 1, 'umbrae': 1, 'measurements': 6}
+<pre>Summary: {'run_id': '62b45577e95f42a1a3afcd02154bd503', 'source': 'synthetic', 'execution': 'finished', 'slots': 1, 'coverage': {'detections': 1}, 'gaps': 0, 'regions': 1, 'whole_spots': 1, 'umbrae': 1, 'measurements': 6}
 </pre>
 </div>
 </div>
@@ -3108,16 +3110,17 @@
 <div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[2]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
-<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
-
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="c1"># Read the exported CSV table and query the SQLite database</span>
 <span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">"catalog.csv"</span><span class="p">))</span>
 <span class="k">with</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">"catalog.sqlite"</span><span class="p">)</span> <span class="k">as</span> <span class="n">db</span><span class="p">:</span>
     <span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">read_sql_query</span><span class="p">(</span><span class="s2">"SELECT * FROM metadata"</span><span class="p">,</span> <span class="n">db</span><span class="p">))</span>
-    <span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">read_sql_query</span><span class="p">(</span>
-        <span class="s2">"SELECT feature, spot_id, lat_deg, lon_deg, area_msh, umbra_fraction "</span>
-        <span class="s2">"FROM features WHERE feature='whole_spot'"</span><span class="p">,</span>
-        <span class="n">db</span><span class="p">,</span>
-    <span class="p">))</span>
+    <span class="n">display</span><span class="p">(</span>
+        <span class="n">pd</span><span class="o">.</span><span class="n">read_sql_query</span><span class="p">(</span>
+            <span class="s2">"SELECT feature, spot_id, lat_deg, lon_deg, area_msh, umbra_fraction "</span>
+            <span class="s2">"FROM features WHERE feature='whole_spot'"</span><span class="p">,</span>
+            <span class="n">db</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
 </code></pre></div>
 </div>
 </div>
@@ -3293,7 +3296,7 @@
 <tbody>
 <tr>
 <th>0</th>
-<td>65fa6a3f8dbb4bd88e58d8040dfeb8d5</td>
+<td>62b45577e95f42a1a3afcd02154bd503</td>
 <td>2.4</td>
 <td>0.2.0.dev21</td>
 <td>spherical_jacobian_v1</td>
@@ -3374,7 +3377,8 @@
 <div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[3]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
-<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">group</span> <span class="o">=</span> <span class="n">catalog</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="c1"># Plot continuum and magnetogram cutouts for the first region</span>
+<span class="n">group</span> <span class="o">=</span> <span class="n">catalog</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 <span class="k">for</span> <span class="n">channel</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"continuum"</span><span class="p">,</span> <span class="s2">"magnetogram"</span><span class="p">):</span>
     <span class="n">figure</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">channel</span><span class="p">)</span>
     <span class="n">display</span><span class="p">(</span><span class="n">figure</span><span class="p">)</span>
@@ -3422,7 +3426,8 @@
 <div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[4]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
-<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="n">recipe</span> <span class="o">=</span> <span class="n">folder</span> <span class="o">/</span> <span class="s2">"run_config.json"</span>
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="c1"># Replay the saved recipe and confirm identical measurement tables</span>
+<span class="n">recipe</span> <span class="o">=</span> <span class="n">folder</span> <span class="o">/</span> <span class="s2">"run_config.json"</span>
 <span class="n">plan</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">load_config</span><span class="p">(</span><span class="n">recipe</span><span class="p">,</span> <span class="n">out_dir</span><span class="o">=</span><span class="n">folder</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"tutorial-replay"</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="k">assert</span> <span class="ow">not</span> <span class="n">plan</span><span class="o">.</span><span class="n">summary</span><span class="p">()[</span><span class="s2">"blockers"</span><span class="p">]</span>
 <span class="n">repeated</span> <span class="o">=</span> <span class="n">plan</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
