@@ -5,14 +5,17 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 concurrency:
   group: ssc-documentation-publication
   cancel-in-progress: false
 
 jobs:
-  preview:
+  build:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -24,16 +27,17 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install . -r website/requirements.txt
       - run: python website/build.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
         with:
-          name: ssc-website-preview
-          path: build/website/site/
-          if-no-files-found: error
-      - name: Publish master documentation to gh-pages
-        if: github.ref == 'refs/heads/master'
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: build/website/site
-          commit_message: Publish SSC documentation from ${{ github.sha }}
+          path: build/website/site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
