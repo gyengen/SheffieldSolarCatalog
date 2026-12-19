@@ -33,10 +33,10 @@ Run `ssc doctor` from the activated terminal.
 
 | Symptom | What to do |
 | --- | --- |
-| `Install SSC with the nn extra` | Follow [neural installation](../MODEL_RELEASE.md#1-install-the-neural-dependencies). Verify that `import torch` works in this environment. |
+| `Install SSC with the nn extra` | Follow [Step 1: Install SSC](install.md#2-install-ssc). Verify that `import torch` works in this environment. |
 | No compatible PyTorch distribution | Check the Python version, operating system and processor architecture. The base example can run without PyTorch. Real HMI segmentation requires a compatible PyTorch build even on CPU. |
 | `Requested PyTorch device unavailable` | Try `ssc doctor --device cpu`. If that succeeds, add `device="cpu"` to `ssc.plan()` for this run. |
-| `download required` | With network access, allow the first run to download the weights. For offline use, [select a local checkpoint](../MODEL_RELEASE.md#2-choose-how-to-obtain-the-weights). |
+| `download required` | Run `ssc download-model` from [Step 1](install.md#3-download-the-u-net-model) (or set `SSC_UNET_CHECKPOINT` for a local file). |
 | SHA-256 mismatch | Check which file `SSC_UNET_CHECKPOINT` selects. Obtain a fresh copy of the registered weights and check the digest again. Keep checksum verification enabled. |
 
 A successful local environment check does not test a remote download. If a GPU runs out of memory, try the CPU on a machine with enough system memory for full-resolution processing.
