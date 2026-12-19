@@ -17,7 +17,7 @@ nav = [
     { "4. Online example" = "start/online.md" },
     { "Troubleshooting" = "start/troubleshooting.md" }
   ] },
-  { "User guide" = [
+  { "Research workflow" = [
     { "Overview" = "guide/index.md" },
     { "1. Plan and run a time series" = "guide/workflow.md" },
     { "2. Configure preferences" = "CONFIGURATION.md" },
@@ -26,7 +26,7 @@ nav = [
     { "5. Long runs and recovery" = "STREAMING.md" },
     { "6. Reproduce and share" = "REPRODUCIBILITY.md" }
   ] },
-  { Examples = [
+  { Cookbook = [
     { Gallery = "gallery/index.md" },
     { "Your first catalogue" = "gallery/01_catalogue.ipynb" },
     { "Checking measurements" = "gallery/02_validation.ipynb" },
