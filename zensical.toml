@@ -27,20 +27,17 @@ nav = [
     { "6. Example workflow" = "gallery/01_catalogue.ipynb" }
   ] },
   { Cookbook = [
-    { Gallery = "gallery/index.md" },
-    { "Checking measurements" = "gallery/02_validation.ipynb" },
+    { "Overview" = "gallery/index.md" },
     { "Configuration reference" = "CONFIGURATION.md" },
     { "Parameters reference" = "PARAMETERS.md" },
-    { "Real HMI examples" = [
-      { "Position and geometry" = "gallery/geometry.md" },
-      { "Morphology and structure" = "gallery/morphology.md" },
-      { "Intensity and contrast" = "gallery/intensity.md" },
-      { "Magnetic properties" = "gallery/magnetism.md" },
-      { "Active-region properties" = "gallery/regions.md" },
-      { "Magnetic field modelling" = "gallery/modelling.md" },
-      { "Quality and reproducibility" = "gallery/quality.md" },
-      { "Images and segmentation" = "gallery/images.md" }
-    ] }
+    { "1. Position and geometry" = "gallery/geometry.md" },
+    { "2. Morphology and structure" = "gallery/morphology.md" },
+    { "3. Intensity and contrast" = "gallery/intensity.md" },
+    { "4. Magnetic properties" = "gallery/magnetism.md" },
+    { "5. Active-region properties" = "gallery/regions.md" },
+    { "6. Magnetic field modelling" = "gallery/modelling.md" },
+    { "7. Quality and reproducibility" = "gallery/quality.md" },
+    { "8. Images and segmentation" = "gallery/images.md" }
   ] },
   { "Scientific methods" = [
     { "From pixels to measurements" = "science/index.md" },
@@ -61,6 +58,7 @@ nav = [
   ] },
   { Verification = [
     { "Verification results" = "VERIFICATION.md" },
+    { "Checking measurements" = "gallery/02_validation.ipynb" },
     { "Verify your installation" = "TESTING.md" },
     { "Known limitations" = "KNOWN_ISSUES.md" }
   ] },
