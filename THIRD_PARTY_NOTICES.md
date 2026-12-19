@@ -4,8 +4,8 @@ The [BSD-2-Clause licence](LICENSE) covers the SSC core © 2026 Norbert G. Gyeng
 
 ## Model code and weights
 
-- **U-Net**. Jing Chen and Yimin Wang hold the rights to the U-Net implementation and weights identified by SSC. The network in `ssc/neural.py` follows [Automated Sunspot Segmentation](https://github.com/cjing00923/Automated-Sunspot-Segmentation). Permission to distribute the implementation and `unet_model.pth` under BSD-2-Clause remains unconfirmed. No such grant is made here.
-- **YOLOv5x**. The optional group check in `ssc/_yolo.py` and `ssc/_yolo_weights.py` references the [detector at the pinned revision](https://github.com/cjing00923/cjing00923-sunspot_group_detection_yolov5/blob/d36c3d124bfee99c94b7a462aa4a6c357d419f6f/LICENSE). That repository uses AGPL-3.0. The applicability to the SSC integration and redistribution of `yolo_model.pt` remains under review. See [Ultralytics licensing](https://www.ultralytics.com/license).
+- **U-Net**. J. Chen and Y. Wang hold the rights to the U-Net implementation and weights identified by SSC. The network in `ssc/neural.py` follows [Automated Sunspot Segmentation](https://github.com/cjing00923/Automated-Sunspot-Segmentation). The rights holders have confirmed redistribution of the implementation and `unet_model.pth` under BSD-2-Clause.
+- **YOLOv5x**. The optional group check in `ssc/_yolo.py` and `ssc/_yolo_weights.py` references the [detector at the pinned revision](https://github.com/cjing00923/cjing00923-sunspot_group_detection_yolov5/blob/d36c3d124bfee99c94b7a462aa4a6c357d419f6f/LICENSE). That repository uses AGPL-3.0. The model authors have confirmed redistribution of `yolo_model.pt` subject to AGPL-3.0. The SSC integration licensing boundary remains subject to pre-merge audit. See [Ultralytics licensing](https://www.ultralytics.com/license).
 - Neither checkpoint is bundled in the wheel or source distribution. The [registry](ssc/models.json) identifies the files by SHA-256. A download link or verified digest confers no additional rights.
 
 ## Scientific references and data
@@ -44,28 +44,3 @@ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-## Limb-darkening reference
-
-The reference for `ssc/preprocess.py` is [Limb_darkening](https://github.com/AngelDMartinezC/Limb_darkening/blob/7af4700a8382f109c841e768045593e83e83b25a/LICENSE). Its notice follows.
-
-MIT License
-
-Copyright (c) 2025 Angel Daniel Martínez Cifuentes
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
