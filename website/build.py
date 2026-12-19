@@ -112,20 +112,28 @@ def api():
     if sorted(names) != sorted(entries) or set(names) != set(ssc.__all__) - {"__version__"}:
         raise ValueError("Keep website/api.md and API groups in sync with ssc.__all__")
 
+    page = [
+        "# Python API",
+        "",
+        "Public functions and classes exported by `ssc`. Select a category or symbol from the table of contents.",
+        "",
+    ]
     for slug, (title, group) in API.items():
-        intro = "Choose a task to see its signature and example."
+        page.extend([f"## {title} {{#{slug}}}", ""])
         if slug == "types":
-            intro += " In a constructor signature, `<factory>` creates a fresh default for each instance."
-        page = [f"# {title}", "", intro, ""]
-        sections = []
+            page.extend(
+                [
+                    "In a constructor signature, `<factory>` creates a fresh default for each instance.",
+                    "",
+                ]
+            )
         for name in group.split():
             task, body = entries[name]
             obj = getattr(ssc, name)
-            page.append(f"- [{task}](#ssc.{name}) · `ssc.{name}`")
-            sections.extend([f"## ssc.{name} {{#ssc.{name}}}", "", f"**{task}**", ""])
+            page.extend([f"### ssc.{name} {{#ssc.{name}}}", "", f"**{task}**", ""])
             call = signature(name, obj)
             if "\n" in call or inspect.isclass(obj):
-                sections.extend(
+                page.extend(
                     [
                         '<details class="ssc-signature"><summary>Full signature</summary>',
                         f"<pre><code>{escape(call)}</code></pre>",
@@ -134,7 +142,7 @@ def api():
                     ]
                 )
             else:
-                sections.extend([f"`{call}`", ""])
+                page.extend([f"`{call}`", ""])
             examples = re.findall(r"^```python\n(.*?)^```", body, re.MULTILINE | re.DOTALL)
             if not examples:
                 raise ValueError(f"Missing example for {name}")
@@ -150,21 +158,19 @@ def api():
                             inspect.signature(target).bind(
                                 *node.args, **{k.arg: k.value for k in node.keywords}
                             )
-            sections.extend([body, ""])
+            page.extend([body, ""])
             if inspect.isclass(obj):
-                sections.extend(
+                page.extend(
                     [
                         f"::: ssc.{name}",
                         "    options:",
                         "      show_root_heading: false",
                         "      show_root_toc_entry: false",
-                        "      heading_level: 3",
+                        "      heading_level: 4",
                         "",
                     ]
                 )
-        (DOCS / "api" / (slug + ".md")).write_text(
-            "\n".join(page + [""] + sections), encoding="utf-8"
-        )
+    (DOCS / "api" / "index.md").write_text("\n".join(page), encoding="utf-8")
 
 
 def check_dictionary():

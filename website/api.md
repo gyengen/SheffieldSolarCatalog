@@ -118,7 +118,7 @@ print(preview["slots"], preview["blockers"])
 
 ## run | Process a time series and save results
 
-**Returns** a [CatalogIndex](catalogues.md#ssc.CatalogIndex) in streaming mode or a [Catalog](catalogues.md#ssc.Catalog) with `streaming=False`. This example processes one local HMI slot with U-Net. Prepare the [checkpoint](../start/install.md#3-download-the-u-net-model) first to avoid a model download.
+**Returns** a [CatalogIndex](#ssc.CatalogIndex) in streaming mode or a [Catalog](#ssc.Catalog) with `streaming=False`. This example processes one local HMI slot with U-Net. Prepare the [checkpoint](../start/install.md#3-download-the-u-net-model) first to avoid a model download.
 
 ```python
 import ssc
@@ -143,7 +143,7 @@ Streaming keeps one observation in memory. By default, matching completed slots 
 
 ## contour | Segment observations in memory
 
-**Returns** a [Catalog](catalogues.md#ssc.Catalog) of numbered active regions. U-Net identifies whole spots. K-means separates eligible cores. This performs inference without saving a catalogue.
+**Returns** a [Catalog](#ssc.Catalog) of numbered active regions. U-Net identifies whole spots. K-means separates eligible cores. This performs inference without saving a catalogue.
 
 ```python
 import ssc
@@ -153,11 +153,11 @@ catalog = ssc.contour(observations, device="cpu", strict=True)
 print(catalog.noaa_numbers)
 ```
 
-**If inference fails** use [check_environment](setup.md#ssc.check_environment). A missing offline checkpoint can raise `RuntimeError`. An unexpected input shape or checksum mismatch can raise `ValueError`. Use `strict=True` when diagnosing skipped regions.
+**If inference fails** use [check_environment](#ssc.check_environment). A missing offline checkpoint can raise `RuntimeError`. An unexpected input shape or checksum mismatch can raise `ValueError`. Use `strict=True` when diagnosing skipped regions.
 
 ## example | Create an offline practice catalogue
 
-**Returns** a [CatalogIndex](catalogues.md#ssc.CatalogIndex). Generated FITS data and a fixed mask exercise catalogue handling independently of JSOC and U-Net.
+**Returns** a [CatalogIndex](#ssc.CatalogIndex). Generated FITS data and a fixed mask exercise catalogue handling independently of JSOC and U-Net.
 
 ```python
 import ssc
@@ -195,7 +195,7 @@ ssc.clear_model_cache()
 
 ## open_catalog | Reopen a streaming run
 
-**Returns** a [CatalogIndex](#ssc.CatalogIndex) that includes committed slots from interrupted runs. Create the [offline example](data.md#ssc.example) first.
+**Returns** a [CatalogIndex](#ssc.CatalogIndex) that includes committed slots from interrupted runs. Create the [offline example](#ssc.example) first.
 
 ```python
 import ssc
@@ -233,7 +233,7 @@ print(ssc.output_columns(["area_msh", "lat_deg"]))
 
 ## Catalog | Work with groups in memory
 
-Use [contour](data.md#ssc.contour) for in-memory analysis. Here a group from the offline example is placed into a small catalogue. The result of `measure()` is a pandas DataFrame. One feature can have several measurement rows.
+Use [contour](#ssc.contour) for in-memory analysis. Here a group from the offline example is placed into a small catalogue. The result of `measure()` is a pandas DataFrame. One feature can have several measurement rows.
 
 ```python
 import ssc
@@ -274,7 +274,7 @@ An out-of-range index raises `IndexError`. Keep the original FITS files if you n
 
 ## Observation | Inspect one exposure
 
-An observation joins the continuum, magnetogram and patches by time. [Load local HMI files](data.md#ssc.load) to inspect the available regions before processing.
+An observation joins the continuum, magnetogram and patches by time. [Load local HMI files](#ssc.load) to inspect the available regions before processing.
 
 ```python
 import ssc
