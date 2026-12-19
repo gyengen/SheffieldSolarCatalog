@@ -13,11 +13,10 @@ nav = [
     { "Install SSC" = "start/index.md" },
     { "Configuration" = "CONFIGURATION.md" },
     { "Model installation" = "MODEL_RELEASE.md" },
-    { "First HMI observation" = "start/hmi.md" },
     { "Troubleshooting" = "start/troubleshooting.md" }
   ] },
   { "User guide" = [
-    { "Work with a catalogue" = "guide/index.md" },
+    { "Conduct a research workflow" = "guide/index.md" },
     { "Parameters" = "PARAMETERS.md" },
     { "Long runs and recovery" = "STREAMING.md" },
     { "Reproduce a run" = "REPRODUCIBILITY.md" }

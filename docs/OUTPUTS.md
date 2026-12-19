@@ -70,3 +70,5 @@ Use a fresh export directory each time. The default streamed run keeps every mea
 - Regional tables keep identification, counts and flags plus the requested area in MSH or magnetic fluxes. Summing overlapping HARPs can double count spots. Use `quality_flags` to inspect warnings. A missing slot has no region measurement. A processed empty numbered patch has zero detected spots.
 
 For command-line runs use `--formats csv sqlite html --columns magnetic` or `--columns area_msh,unsigned_flux_mx --no-regions`. See the [data dictionary](DATA_DICTIONARY.md) for equations and units.
+
+For the July reference run, inspect `july/products/<id>/AR2023-07-01/png/` for the file containing `13354.H9729.continuum`. The corresponding `fits/` directory contains prepared cutouts and labelled masks when FITS output is selected. Keep the hidden `.ssc` index with the complete run directory.

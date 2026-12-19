@@ -32,7 +32,7 @@ Edit navigation in `zensical.toml`, content in `docs/` and styling and interacti
 
 Edit `website/api.md` for explanations and examples. Each entry starts with `## name | Task description` and includes a fenced Python example. Keep the public name in exactly one group in `website/build.py`. The build checks coverage against the installed package's `ssc.__all__` (excluding the version constant), derives call signatures with `inspect` and includes class members from mkdocstrings.
 
-The builder checks direct `ssc.name(...)` calls for valid argument names and counts. These static checks do not run the examples or validate values, forwarded options or method calls. Exercise changed examples separately in a temporary working directory. The download example contacts JSOC. The HMI examples use the file layout and output directory from Getting started.
+The builder checks direct `ssc.name(...)` calls for valid argument names and counts. These static checks do not run the examples or validate values, forwarded options or method calls. Exercise changed examples separately in a temporary working directory. The download example contacts JSOC. The HMI examples use the file layout and output directory from Configuration and the User guide.
 
 The build executes both trusted notebooks in `examples/` with the installed package in separate temporary directories. It captures figures, tables and printed results, and distributes the unexecuted source notebooks. The examples use generated data. The build needs no JSOC credentials, model weights, GPU or FITS archive.
 
@@ -48,8 +48,8 @@ The script verifies the input checksums, runs CPU inference and replaces four as
 
 ### HMI examples
 
-The gallery contains eight HMI tutorials. Each has one Python block and a reference result from the July 2023 catalogue. The builder checks that each block parses and collects the blocks into `gallery/hmi_examples.ipynb` in the built site. To verify the numerical examples, run that notebook next to the `july/` directory created by the [HMI walkthrough](docs/start/hmi.md), keeping the original FITS files accessible. The profile graphic uses the five `height_mm` and `mean_bh` pairs from the regional CPU example. Recheck the values, quality flags and figure together if the model changes.
+The gallery contains eight HMI tutorials. Each has one Python block and a reference result from the July 2023 catalogue. The builder checks that each block parses and collects the blocks into `gallery/hmi_examples.ipynb` in the built site. To verify the numerical examples, run that notebook next to the `july/` directory created by the [HMI walkthrough](docs/guide/index.md#start-with-one-hmi-observation), keeping the original FITS files accessible. The profile graphic uses the five `height_mm` and `mean_bh` pairs from the regional CPU example. Recheck the values, quality flags and figure together if the model changes.
 
-The main navigation contains 37 pages. The build compares the titles, order and destinations of the homepage links with the rendered navigation, excluding Home. The strict build also checks that the feature tables cover the installed package's complete output column list.
+The main navigation contains 36 pages. The build compares the titles, order and destinations of the homepage links with the rendered navigation, excluding Home. The strict build also checks that the feature tables cover the installed package's complete output column list.
 
 After review, verify the approved GitHub Pages build, navigation, notebook downloads and under-development banner. The source branch and the deployed site have separate histories.
