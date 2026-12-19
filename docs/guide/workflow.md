@@ -19,6 +19,8 @@ request = ssc.plan(
     out_dir="research-july",
     local=False,
     formats=("csv", "sqlite", "png", "html"),
+    columns="basic",
+    quality="flag",
     progress=True,
 )
 
@@ -27,6 +29,8 @@ print(preview)
 if preview["blockers"]:
     raise RuntimeError(preview["blockers"])
 ```
+
+Here, `formats` selects the exported files (tables, SQLite database, contour figures, and HTML report), `columns="basic"` selects the default measurement preset, and `quality="flag"` retains observations with HMI quality warnings while recording them in `quality_flags` (for all other run options, see the [Parameters reference](../PARAMETERS.md) in the **Cookbook**).
 
 Calling `request.summary()` performs local checks only—it does not download FITS files or run inference. Inspect the printed dictionary before starting a long run:
 
