@@ -10,6 +10,19 @@ print(ssc.configure())
 
 **If settings look wrong** check `JSOC_EMAIL`, `SSC_DEVICE` and `SSC_MODEL_CACHE_DIR` first. They override saved values. Unknown preferences raise `ValueError`. Boolean settings such as `offline` require a real boolean or raise `TypeError`. See [configuration](../CONFIGURATION.md).
 
+## download_model | Download and verify the U-Net weights
+
+**Returns** the local `Path` to `unet_model.pth`. Checks if the checkpoint is already cached and passes SHA-256 verification before downloading.
+
+```python
+import ssc
+
+path = ssc.download_model()
+print(path)
+```
+
+**If the download fails** check your network connection or set `SSC_UNET_CHECKPOINT` to an existing verified file. See [model setup](../MODEL_RELEASE.md).
+
 ## check_environment | Check the device and weights
 
 **Returns** a `dict` with `device`, `checkpoint`, `pinned` and `blockers`. This is a local check. It makes no JSOC requests and downloads no weights.

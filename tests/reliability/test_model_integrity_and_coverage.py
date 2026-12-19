@@ -34,6 +34,28 @@ def test_default_pin(tmp_path, monkeypatch):
     assert neural.ensure_checkpoint().read_bytes() == b"ok"
 
 
+def test_download_model_api_and_cli(tmp_path, monkeypatch, capsys):
+    import ssc
+    from ssc import cli
+
+    monkeypatch.delenv("SSC_UNET_MODEL_SHA256", raising=False)
+    monkeypatch.delenv("SSC_UNET_CHECKPOINT", raising=False)
+    monkeypatch.delenv("SSC_UNET_MODEL_URL", raising=False)
+    monkeypatch.setenv("SSC_MODEL_CACHE_DIR", str(tmp_path))
+    monkeypatch.setitem(neural.UNET, "sha256", hashlib.sha256(b"ok").hexdigest())
+    monkeypatch.setattr(neural, "urlopen", lambda *a, **k: BytesIO(b"ok"))
+
+    path = ssc.download_model()
+    assert path == tmp_path / "unet_model.pth"
+
+    def fail_if_called(*args, **kwargs):
+        raise AssertionError("should not re-download cached checkpoint")
+
+    monkeypatch.setattr(neural, "urlopen", fail_if_called)
+    assert cli.main(["download-model"]) == 0
+    assert capsys.readouterr().out.strip() == str(path)
+
+
 def box(x, y):
     return [x, y, x + 1, y + 1, "A", 0.7]
 

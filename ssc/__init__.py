@@ -27,7 +27,7 @@ from .dictionary import describe
 from .example import example
 from .fetch import download, load
 from .index import CatalogIndex, open_catalog
-from .neural import clear_model_cache
+from .neural import clear_model_cache, download_model
 from .observation import HarpPatch, Observation
 from .params import PlotStyle
 from .pipeline import contour, run
@@ -54,6 +54,7 @@ __all__ = [
     "contour",
     "describe",
     "download",
+    "download_model",
     "enable_logging",
     "example",
     "load",
