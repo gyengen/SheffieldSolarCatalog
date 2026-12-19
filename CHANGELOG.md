@@ -77,7 +77,7 @@
 
 - Added flux, morphology, contrast, quality flags and HARP summaries. Schema 2.2 records the new methods.
 - Public tables default to 13 columns plus a SQLite primary key. Use the all preset for complete tables. The streamed index keeps every measurement.
-- Added catalogue views, evolution plots, Parquet export and a self-contained HTML report. See [output selection](docs/OUTPUTS.md).
+- Added catalogue views, evolution plots, Parquet export and a self-contained HTML report. See [output selection](docs/DATA_DICTIONARY.md#export-formats-and-directory-layout).
 
 ## 0.2.0.dev5
 

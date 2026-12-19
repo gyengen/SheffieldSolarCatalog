@@ -1,6 +1,6 @@
 # Data dictionary
 
-Schema 2.4 contains **70 feature columns**. Use [output selection](OUTPUTS.md) to choose which to export. The coverage table, region summaries, optional model tables and FITS extensions are separate products.
+Schema 2.4 contains **70 feature columns**. Use [Parameters reference](PARAMETERS.md#3-outputs-columns-and-figure-styles) to choose which to export. The coverage table, region summaries, optional model tables and FITS extensions are separate products.
 
 | Question | Where to look |
 | --- | --- |
@@ -39,7 +39,7 @@ Requested slots are `start + i × cadence` before the exclusive end. SSC matches
 
 ## Measurement rows
 
-The full index holds every field. Public tables follow the [selected columns](OUTPUTS.md). Empty CSV fields and SQL NULL mean unavailable. An actual measured zero remains zero.
+The full index holds every field. Public tables follow the [selected columns](PARAMETERS.md#3-outputs-columns-and-figure-styles). Empty CSV fields and SQL NULL mean unavailable. An actual measured zero remains zero.
 
 | Fields | Definition |
 | --- | --- |
@@ -171,4 +171,32 @@ quiet region. The YOLO report records the same codes in `harp_member_codes`.
 Regional FITS primary data contain the prepared cutout, units, WCS, time, NOAA, HARPNUM, inclusive zero-based ROI corners in the parent image and a processing history. Label extensions `WHOLE_SPOT`, `UMBRA` and `PENUMBRA_ONLY` use zero for background. `LAT` and `LON` store Stonyhurst degrees. The historical group attributes `penumbra` and `penumbra_mask` retain their whole-spot meaning. Prefer `group.label_mask("whole_spot")` or `group.penumbra_only_mask`.
 
 The manifest records settings, source digest, method, checkpoint identity, query strings, FITS inventory, execution segments, flags, offsets, staged timings, output hashes and one entry per requested slot. The segment records Python, libraries, platform, thread settings, device information when available and numerical options. A file SHA-256 covers the original bytes. The source SHA-256 combines each installed SSC Python filename, a zero byte, the file bytes and a zero byte in sorted filename order. Timing fields are seconds. `segmentation` includes `prepare_and_align` and `inference`. Do not add a parent timer to its children.
+
+## Export formats and directory layout
+
+- **`csv`** — writes `catalog.csv` (feature rows) and optionally `regions.csv` (active-region summaries). Distribute `catalog_metadata.json` alongside CSV files to retain field definitions and provenance.
+- **`sqlite`** — writes `catalog.sqlite` containing the `spots`, `regions`, `coverage`, and `metadata` tables plus a continuum-only `features` view.
+- **`parquet`** — writes compressed `catalog.parquet` and `regions.parquet` tables with UTC timestamps (requires the optional `pyarrow` dependency: `pip install ".[parquet]"`).
+- **`fits`** — writes per-region prepared continuum and magnetogram FITS cutouts alongside `WHOLE_SPOT`, `UMBRA`, `PENUMBRA_ONLY`, `LAT`, and `LON` extensions, preserving WCS and ROI headers.
+- **`png` / `pdf`** — renders annotated region cutouts with whole-spot and umbral contours (and optional full-disc overviews when `full_disk=True`).
+- **`html`** — creates a self-contained `report.html` summary with coverage, plots, and sample tables (up to 500 regional records, 200 image rows, 100 flagged/missing slots, and 20 illustrated records).
+
+A streamed run directory (such as `research-july/`) contains both public exports and internal state:
+
+```text
+research-july/
+├── catalog.csv                 # Feature measurement table (when csv selected)
+├── regions.csv                 # Regional summary table (when include_regions=True)
+├── catalog.sqlite              # Queryable SQLite export (when sqlite selected)
+├── report.html                 # Standalone HTML summary (when html selected)
+├── catalog_metadata.json       # Full manifest: definitions, coverage, SHA-256 digests
+├── run_config.json             # Portable recipe for ssc.load_config() / ssc replay
+├── METHODS.md                  # Auto-generated plain-text methods summary
+├── CITATION.bib                # BibTeX entries for SSC and segmentation methods
+├── products/                   # Immutable per-attempt image/FITS outputs
+└── .ssc/
+    └── index.sqlite            # Internal streaming index used by ssc.open_catalog() and resume
+```
+
+Keep the hidden `.ssc/` directory and raw FITS inputs (`data_dir`) with the run if you plan to reopen, resume, re-export, or verify the catalogue later.
 

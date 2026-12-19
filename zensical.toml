@@ -44,14 +44,11 @@ nav = [
     { "Magnetic structure and potential fields" = "POTENTIAL.md" },
     { "Model provenance and checks" = "MODEL_RELEASE.md" }
   ] },
+  { "Python API" = "api/index.md" },
   { Reference = [
-    { "Python API" = "api/index.md" },
-    { "Configuration & data" = [
-      { "Configuration reference" = "CONFIGURATION.md" },
-      { "Parameters reference" = "PARAMETERS.md" },
-      { "Catalogue structure and formats" = "OUTPUTS.md" },
-      { "Data dictionary" = "DATA_DICTIONARY.md" }
-    ] }
+    { "Configuration reference" = "CONFIGURATION.md" },
+    { "Parameters reference" = "PARAMETERS.md" },
+    { "Data dictionary" = "DATA_DICTIONARY.md" }
   ] },
   { Verification = [
     { "Verification results" = "VERIFICATION.md" },
