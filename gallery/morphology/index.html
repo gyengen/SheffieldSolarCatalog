@@ -279,6 +279,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -815,6 +819,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -875,6 +883,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../guide/workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Plan and run a time series
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../CONFIGURATION/" class="md-nav__link">
         
   
@@ -882,7 +917,7 @@
   <span class="md-ellipsis">
     
   
-  Configuration
+  2. Configure preferences
 
     
   </span>
@@ -909,7 +944,34 @@
   <span class="md-ellipsis">
     
   
-  Parameters
+  3. Parameters and options
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/analyse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. Inspect, analyse, and export
 
     
   </span>
@@ -936,7 +998,7 @@
   <span class="md-ellipsis">
     
   
-  Long runs and recovery
+  5. Long runs and recovery
 
     
   </span>
@@ -963,7 +1025,7 @@
   <span class="md-ellipsis">
     
   
-  Reproduce a run
+  6. Reproduce and share
 
     
   </span>
@@ -2368,7 +2430,7 @@
 <h1 id="morphology-and-structure">Morphology and structure<a class="headerlink" href="#morphology-and-structure" title="Permanent link">&para;</a></h1>
 <p>Which umbrae share a whole spot? Group the cores by their parent within this one exposure and patch. Compare the sum of their surface areas with the area of that parent.</p>
 <h2 id="run-the-example">Run the example<a class="headerlink" href="#run-the-example" title="Permanent link">&para;</a></h2>
-<p>Use the single observation from <a href="../../guide/#start-with-one-hmi-observation">your first HMI run</a>. Run this code from the directory containing <code>july/</code>. The reference results use SSC 0.2.0.dev18 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.</p>
+<p>Use the single observation from <a href="../../start/online/">your first HMI run</a>. Run this code from the directory containing <code>july/</code>. The reference results use SSC 0.2.0.dev18 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">region</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="s2">"july"</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">noaa</span><span class="o">=</span><span class="mi">13354</span><span class="p">)</span>

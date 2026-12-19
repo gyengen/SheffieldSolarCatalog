@@ -279,6 +279,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -815,6 +819,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -875,6 +883,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../guide/workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Plan and run a time series
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../CONFIGURATION/" class="md-nav__link">
         
   
@@ -882,7 +917,7 @@
   <span class="md-ellipsis">
     
   
-  Configuration
+  2. Configure preferences
 
     
   </span>
@@ -909,7 +944,34 @@
   <span class="md-ellipsis">
     
   
-  Parameters
+  3. Parameters and options
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/analyse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. Inspect, analyse, and export
 
     
   </span>
@@ -936,7 +998,7 @@
   <span class="md-ellipsis">
     
   
-  Long runs and recovery
+  5. Long runs and recovery
 
     
   </span>
@@ -963,7 +1025,7 @@
   <span class="md-ellipsis">
     
   
-  Reproduce a run
+  6. Reproduce and share
 
     
   </span>
@@ -3234,7 +3296,7 @@ full_disk : also write a full-disk overview figure per time (png/pdf
 <pre><code>ssc.CatalogIndex(out_dir, *, noaa=None, time=None)</code></pre>
 </details>
 
-<p>Use <a href="#ssc.open_catalog">open_catalog</a> to obtain a disk-backed index. Use <code>spots()</code> and <code>umbrae()</code> to count features once. This example selects NOAA 13354 from <a href="../../guide/#start-with-one-hmi-observation">the HMI walkthrough</a>.</p>
+<p>Use <a href="#ssc.open_catalog">open_catalog</a> to obtain a disk-backed index. Use <code>spots()</code> and <code>umbrae()</code> to count features once. This example selects NOAA 13354 from <a href="../../start/online/">the HMI walkthrough</a>.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">region</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="s2">"july"</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">noaa</span><span class="o">=</span><span class="mi">13354</span><span class="p">)</span>

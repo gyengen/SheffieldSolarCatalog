@@ -31,7 +31,7 @@
     
     
       
-        <title>Reproduce a run - Sheffield Solar Catalog</title>
+        <title>6. Reproduce and share - Sheffield Solar Catalog</title>
       
     
     
@@ -126,7 +126,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Reproduce a run
+              6. Reproduce and share
             
           </span>
         </div>
@@ -271,6 +271,10 @@
       
         
           
+        
+      
+        
+      
         
       
         
@@ -817,6 +821,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -880,6 +888,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../guide/workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Plan and run a time series
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../CONFIGURATION/" class="md-nav__link">
         
   
@@ -887,7 +922,7 @@
   <span class="md-ellipsis">
     
   
-  Configuration
+  2. Configure preferences
 
     
   </span>
@@ -914,7 +949,34 @@
   <span class="md-ellipsis">
     
   
-  Parameters
+  3. Parameters and options
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guide/analyse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. Inspect, analyse, and export
 
     
   </span>
@@ -941,7 +1003,7 @@
   <span class="md-ellipsis">
     
   
-  Long runs and recovery
+  5. Long runs and recovery
 
     
   </span>
@@ -977,7 +1039,7 @@
   <span class="md-ellipsis">
     
   
-  Reproduce a run
+  6. Reproduce and share
 
     
   </span>
@@ -994,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Reproduce a run
+  6. Reproduce and share
 
     
   </span>
@@ -1020,10 +1082,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#record-the-environment" class="md-nav__link">
+  <a href="#1-save-and-replay-a-portable-recipe" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Record the environment
+        1. Save and replay a portable recipe
       </span>
     </span>
   </a>
@@ -1031,10 +1093,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#plan-record-and-replay" class="md-nav__link">
+  <a href="#2-provenance-files-included-in-every-run" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Plan, record and replay
+        2. Provenance files included in every run
       </span>
     </span>
   </a>
@@ -1042,10 +1104,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#compare-a-result" class="md-nav__link">
+  <a href="#3-checklist-for-archiving-and-comparing-runs" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Compare a result
+        3. Checklist for archiving and comparing runs
       </span>
     </span>
   </a>
@@ -2330,10 +2392,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#record-the-environment" class="md-nav__link">
+  <a href="#1-save-and-replay-a-portable-recipe" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Record the environment
+        1. Save and replay a portable recipe
       </span>
     </span>
   </a>
@@ -2341,10 +2403,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#plan-record-and-replay" class="md-nav__link">
+  <a href="#2-provenance-files-included-in-every-run" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Plan, record and replay
+        2. Provenance files included in every run
       </span>
     </span>
   </a>
@@ -2352,10 +2414,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#compare-a-result" class="md-nav__link">
+  <a href="#3-checklist-for-archiving-and-comparing-runs" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Compare a result
+        3. Checklist for archiving and comparing runs
       </span>
     </span>
   </a>
@@ -2382,34 +2444,73 @@
   
 
 
-<h1 id="reproduce-a-run">Reproduce a run<a class="headerlink" href="#reproduce-a-run" title="Permanent link">&para;</a></h1>
-<p>The source distribution, trained weights and catalogue have distinct identities. Archive the full run directory, raw inputs, manifest, code and checksum-pinned weights. Protect the private index when sharing paths would disclose local details.</p>
-<p>Check <code>method.umbra</code> in <code>catalog_metadata.json</code> before pooling catalogues. Dev18 records <code>relative_contrast_v1</code> with a minimum contrast of 0.15. Older runs using the histogram rule record peak height, prominence and distance. Use the original version for replay or process all inputs again with the same version to compare core counts, penumbra-only areas and mask-dependent magnetic measurements.</p>
-<h2 id="record-the-environment">Record the environment<a class="headerlink" href="#record-the-environment" title="Permanent link">&para;</a></h2>
-<p>Preserve the resolved environment and actual execution segment metadata. The repository provides Linux x86-64 Python 3.12 CPU and CUDA dependency specifications and a general <code>uv.lock</code>. See <a href="../TESTING/">Testing</a> for verification and <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md">Contributing</a> for developer setup.</p>
-<h2 id="plan-record-and-replay">Plan, record and replay<a class="headerlink" href="#plan-record-and-replay" title="Permanent link">&para;</a></h2>
+<h1 id="6-reproduce-and-share">6. Reproduce and share<a class="headerlink" href="#6-reproduce-and-share" title="Permanent link">&para;</a></h1>
+<p>Every streamed SSC run records the software version, model digest, input checksums, and scientific options needed to reproduce or audit your results.</p>
+<h2 id="1-save-and-replay-a-portable-recipe">1. Save and replay a portable recipe<a class="headerlink" href="#1-save-and-replay-a-portable-recipe" title="Permanent link">&para;</a></h2>
+<p>A portable plan (<code>run_config.json</code>) stores your scientific and output options—such as dates, cadence, columns, formats, and quality policy—while omitting private paths and credentials.</p>
+<p>Save a plan without running it, or load an existing <code>run_config.json</code> from any completed run directory to replay it on another machine:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">request</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span><span class="s2">"2023-07-01 11:59:23"</span><span class="p">,</span> <span class="s2">"2023-07-01 14:59:23"</span><span class="p">,</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>                   <span class="n">cadence</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">),</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>                   <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"lat_deg"</span><span class="p">,</span> <span class="s2">"lon_deg"</span><span class="p">,</span> <span class="s2">"area_msh"</span><span class="p">,</span> <span class="s2">"quality_flags"</span><span class="p">],</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>                   <span class="n">out_dir</span><span class="o">=</span><span class="s2">"sample"</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">request</span><span class="o">.</span><span class="n">save_config</span><span class="p">(</span><span class="s2">"sample-plan.json"</span><span class="p">)</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">restored</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">load_config</span><span class="p">(</span><span class="s2">"sample-plan.json"</span><span class="p">,</span> <span class="n">out_dir</span><span class="o">=</span><span class="s2">"second-run"</span><span class="p">,</span> <span class="n">data_dir</span><span class="o">=</span><span class="s2">"hmi"</span><span class="p">)</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">restored</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># Save a portable recipe from a plan</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">request</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="s2">"2023-07-01 11:59:23"</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="s2">"2023-07-01 14:59:23"</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">cadence</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">),</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"lat_deg"</span><span class="p">,</span> <span class="s2">"lon_deg"</span><span class="p">,</span> <span class="s2">"area_msh"</span><span class="p">,</span> <span class="s2">"quality_flags"</span><span class="p">],</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">out_dir</span><span class="o">=</span><span class="s2">"sample"</span><span class="p">,</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p">)</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">request</span><span class="o">.</span><span class="n">save_config</span><span class="p">(</span><span class="s2">"sample-plan.json"</span><span class="p">)</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="c1"># Replay the recipe into a fresh directory</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">restored</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">load_config</span><span class="p">(</span><span class="s2">"sample-plan.json"</span><span class="p">,</span> <span class="n">out_dir</span><span class="o">=</span><span class="s2">"second-run"</span><span class="p">,</span> <span class="n">data_dir</span><span class="o">=</span><span class="s2">"hmi"</span><span class="p">)</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="n">restored</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 </span></code></pre></div>
-<p>Planning performs local checks. Call <code>restored.run()</code> to execute. The plan estimates raw storage at 130 MiB per pending remote slot. Its estimated output size assumes five patches and two images per patch. It excludes HTML, optional field cubes and model summaries. For a new request, supply your own measured <code>seconds_per_slot</code> for an indicative time estimate. See <a href="../performance/">performance</a> for the limits of such estimates. A resume estimate uses up to 24 previously recorded observations and excludes acquisition and final export. The live progress indicator counts completed sampling slots and estimates remaining time as they finish. The final publication step can take additional time.</p>
-<p>Each streamed run includes three small files. <code>run_config.json</code> stores the science and product options. <code>CITATION.bib</code> contains the software entry and both method references. <code>METHODS.md</code> summarises that run, including incomplete coverage and experimental measurements. The manifest hashes all three. Check <code>catalog.verify()</code> and <code>catalog.failure_table()</code> before using them.</p>
-<p>The recipe omits credentials, machine-specific paths, retry policy and interface options. Supply the output and raw directories at replay, and for JSOC set <code>JSOC_EMAIL</code> separately. <code>ssc.load_config</code> checks the SSC version and source digest. A completed trained run records the actual checkpoint digest. Set <code>SSC_UNET_MODEL_SHA256</code> to that value before replay. A plan saved before any inference has no observed model identity. A recipe by itself cannot guarantee identical JSOC records or floating-point results. Compare input digests, environments, coverage, mask labels and numerical results. Use the same preserved raw files for a controlled local comparison.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ssc<span class="w"> </span>example<span class="w"> </span>offline
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ssc<span class="w"> </span>replay<span class="w"> </span>offline/run_config.json<span class="w"> </span>--out-dir<span class="w"> </span>offline-repeat
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>ssc<span class="w"> </span>verify<span class="w"> </span>offline-repeat
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>ssc<span class="w"> </span>methods<span class="w"> </span>offline-repeat
+<p>You can also replay any saved <code>run_config.json</code> directly from the command line:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ssc<span class="w"> </span>replay<span class="w"> </span>sample/run_config.json<span class="w"> </span>--out-dir<span class="w"> </span>sample-repeat<span class="w"> </span>--data-dir<span class="w"> </span>hmi
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ssc<span class="w"> </span>verify<span class="w"> </span>sample-repeat
 </span></code></pre></div>
-<p>An explicit replay creates a new run. Resume instead with <code>ssc resume offline</code> to recover the existing run. Preserve the private index and raw data for recovery. A shared selection carries <code>selection.json</code> and references the parent run.</p>
-<h2 id="compare-a-result">Compare a result<a class="headerlink" href="#compare-a-result" title="Permanent link">&para;</a></h2>
-<p>Rehash files with <code>catalog.verify()</code>, compare coverage by requested slot, and match features by time, HARPNUM, NOAA and local labels. For repeated runs in one fixed environment the regression target is identical masks, IDs, parent links, valid counts and consistent measurement values. Inference checks require identical thresholded masks on fixed test tiles and a maximum absolute FP32 probability difference of 10⁻⁶. These are engineering checks. Define acceptance limits for real solar data and validate separately by limb position, area, crowding and instrument flags. Never treat synthetic timing or one observation as population-level evidence.</p>
+<p>When replaying a run that used a specific U-Net checkpoint, <code>ssc.load_config()</code> checks that the SSC version, source digest, and <code>SSC_UNET_MODEL_SHA256</code> match the recorded run. For an exact local comparison, also point <code>data_dir</code> to the preserved raw FITS files so JSOC does not serve updated records.</p>
+<h2 id="2-provenance-files-included-in-every-run">2. Provenance files included in every run<a class="headerlink" href="#2-provenance-files-included-in-every-run" title="Permanent link">&para;</a></h2>
+<p>Each run directory includes four files to keep with your research records:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run_config.json</code></td>
+<td>Portable scientific and export configuration for <code>ssc.load_config()</code> / <code>ssc replay</code>.</td>
+</tr>
+<tr>
+<td><code>catalog_metadata.json</code></td>
+<td>Full manifest with field definitions, software/model versions, slot coverage, and SHA-256 digests of all inputs and outputs.</td>
+</tr>
+<tr>
+<td><code>METHODS.md</code></td>
+<td>Auto-generated plain-text summary of the methods, coverage, and experimental labels for this run (also printable via <code>ssc methods &lt;out_dir&gt;</code>).</td>
+</tr>
+<tr>
+<td><code>CITATION.bib</code></td>
+<td>BibTeX entries for SSC and the segmentation methods (also printable via <code>ssc cite --bibtex</code>).</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Before sharing:</strong> Review <code>catalog_metadata.json</code> and <code>.ssc/index.sqlite</code> if local filesystem paths are sensitive.</p>
+</blockquote>
+<h2 id="3-checklist-for-archiving-and-comparing-runs">3. Checklist for archiving and comparing runs<a class="headerlink" href="#3-checklist-for-archiving-and-comparing-runs" title="Permanent link">&para;</a></h2>
+<p>When archiving a study or comparing two runs:</p>
+<ol>
+<li><strong>Preserve the essentials:</strong> Keep the full run directory, raw FITS inputs, <code>catalog_metadata.json</code>, <code>run_config.json</code>, and the pinned <code>unet_model.pth</code> checksum.</li>
+<li><strong>Verify integrity and coverage:</strong> Run <code>catalog.verify()</code> (<code>ok: True</code>) and inspect <code>catalog.coverage()</code> and <code>catalog.failure_table()</code> before pooling tables.</li>
+<li><strong>Check method identifiers:</strong> Confirm <code>method.umbra</code> in <code>catalog_metadata.json</code> (current runs record <code>relative_contrast_v1</code> with <code>minimum_relative_contrast=0.15</code>) and <code>area_method</code> (<code>spherical_jacobian_v1</code>) match across runs.</li>
+</ol>
+<hr />
+<p>Continue to the <a href="../../gallery/">Examples</a> to explore worked scientific analyses on the 1 July 2023 observation.</p>
 
 
 

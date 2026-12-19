@@ -281,6 +281,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -922,6 +926,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -982,6 +990,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../guide/workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Plan and run a time series
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../CONFIGURATION/" class="md-nav__link">
         
   
@@ -989,7 +1024,7 @@
   <span class="md-ellipsis">
     
   
-  Configuration
+  2. Configure preferences
 
     
   </span>
@@ -1016,7 +1051,34 @@
   <span class="md-ellipsis">
     
   
-  Parameters
+  3. Parameters and options
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/analyse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. Inspect, analyse, and export
 
     
   </span>
@@ -1043,7 +1105,7 @@
   <span class="md-ellipsis">
     
   
-  Long runs and recovery
+  5. Long runs and recovery
 
     
   </span>
@@ -1070,7 +1132,7 @@
   <span class="md-ellipsis">
     
   
-  Reproduce a run
+  6. Reproduce and share
 
     
   </span>
@@ -2465,7 +2527,7 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import ssc; print(ssc.configure())"</span>
 </span></code></pre></div>
 <ul>
-<li><strong>Missing or unregistered email.</strong> Complete <a href="../../CONFIGURATION/#1-choose-a-data-source">registration and configuration</a> in the same terminal. An environment variable overrides a saved address.</li>
+<li><strong>Missing or unregistered email.</strong> Complete <a href="../../CONFIGURATION/#3-environment-variables-and-local-fits-layout">registration and configuration</a> in the same terminal. An environment variable overrides a saved address.</li>
 <li><strong>Offline mode is enabled.</strong> To resume network access, run <code>python -c "import ssc; ssc.configure(offline=False)"</code>. This changes your saved settings. Leave offline mode enabled if you intend to use only local data.</li>
 <li><strong>DNS error, timeout or incomplete export.</strong> Check connectivity and JSOC availability before requesting another export. If you already have matched FITS files, use the <a href="../../CONFIGURATION/#local-fits-files">local route</a>.</li>
 <li><strong>Acquisition checks skipped.</strong> An offline test skips acquisition. A verified cache can also avoid a new request. To test a fresh export, run <code>ssc self-test --suite acquisition --refresh</code> with network access and no local test directory selected.</li>
