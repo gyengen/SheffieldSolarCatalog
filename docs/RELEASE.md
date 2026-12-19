@@ -15,7 +15,7 @@ For the validation study, predeclare mask overlap, detection and false-positive 
 For a release candidate use `python -m pytest`, `ruff check ssc tests` and `uv build`. Install the resulting wheel outside the source tree, execute `ssc example`, check `ssc verify` and validate its manifest. Update citation, metadata and checksum records for the exact released bytes. Add an ORCID only with consent. Recreate the DOI links once identifiers exist.
 
 
-The SSC core uses BSD-2-Clause. Before republishing the model assets, document permissions for both the U-Net implementation and its weights, and resolve the YOLO integration and checkpoint terms separately. Update the registry and release notes together.
+The SSC core uses BSD-2-Clause. U-Net implementation and weight redistribution is confirmed under BSD-2-Clause. YOLO checkpoint redistribution is confirmed subject to AGPL-3.0; audit the integration boundary before merging. Update the registry and release notes together.
 
 ## Archived model release instructions (dev9)
 
