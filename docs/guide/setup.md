@@ -18,7 +18,7 @@ ssc.configure(email="you@example.com", device="auto")
 
 If you are on a shared machine and do not want to save your email to disk, set `JSOC_EMAIL` in your terminal instead (`export JSOC_EMAIL="you@example.com"` on Linux/macOS, or `$env:JSOC_EMAIL="you@example.com"` in PowerShell).
 
-For the full list of all configurable preferences and environment overrides, see the [Configuration reference](../CONFIGURATION.md) in the **API reference**.
+For the full list of all configurable preferences and environment overrides, see the [Configuration reference](../CONFIGURATION.md) in **Reference**.
 
 ---
 

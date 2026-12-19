@@ -71,8 +71,7 @@ hide: [navigation, toc]
 <a href="guide/"><strong>Research workflow</strong>Process HMI observations, analyse a time series and reproduce your research.</a>
 <a href="gallery/"><strong>Case studies</strong>Explore eight worked studies from one real solar observation.</a>
 <a href="science/"><strong>Scientific methods</strong>Follow the image alignment, segmentation and measurement calculations.</a>
-<a href="OUTPUTS/"><strong>Data products</strong>Choose output formats and look up the definitions and units of the available fields.</a>
-<a href="api/setup/"><strong>API reference</strong>Find Python functions, arguments, return values and worked examples.</a>
+<a href="api/setup/"><strong>Reference</strong>Find Python functions, configuration, parameters, output formats and data definitions.</a>
 <a href="VERIFICATION/"><strong>Verification</strong>Check your installation and review the evidence and its limits.</a>
 <a href="performance/"><strong>Performance</strong><span>Planned</span> See how we intend to compare processing time, memory and storage.</a>
 <a href="about/"><strong>About</strong>Find project information, citations, licensing and release history.</a>
