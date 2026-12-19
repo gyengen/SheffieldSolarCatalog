@@ -6,6 +6,8 @@ Use a separate environment and install `python -m pip install ".[dev]"`. Run `py
 
 For a bug report include the SSC version, failing stage, relevant flags, a minimal reproducer and a redacted traceback. Avoid sharing credentials, signed URLs or private paths. For a scientific change include a labelled comparison or an independent analytic test. Document effects on polarity, units, coordinate frames, mask boundaries and downstream keys. Version any change in scientific meaning and preserve prior reference results.
 
+For a locked developer environment use `uv sync --frozen --extra dev`, `uv run --frozen --extra dev python -m pytest -q` and `uv build`. For Linux Python 3.12 CPU inference, `uv pip install --torch-backend cpu -r environments/linux-py312-cpu.txt` followed by `uv pip install --no-deps .` uses the resolved specification. CUDA 13.0 has a separate specification; check driver compatibility, memory and numerical parity on the target device.
+
 ## Documentation build and maintenance
 
 Build from the repository root using Python 3.12 in a separate environment.

@@ -16,7 +16,7 @@ The core licence does not cover every file used by an SSC workflow. Neither trai
 | Component | Rights and reuse |
 | --- | --- |
 | [U-Net](https://github.com/cjing00923/Automated-Sunspot-Segmentation) and `unet_model.pth` | J. Chen and Y. Wang. BSD-2-Clause confirmed for both implementation and weights. |
-| Optional YOLOv5x check and `yolo_model.pt` | The [reference repository](https://github.com/cjing00923/cjing00923-sunspot_group_detection_yolov5/blob/d36c3d124bfee99c94b7a462aa4a6c357d419f6f/LICENSE) uses AGPL-3.0. Checkpoint redistribution confirmed by the model authors subject to AGPL-3.0; integration licensing boundary pending pre-merge audit. See [Ultralytics licensing](https://www.ultralytics.com/license). |
+| Optional YOLOv5x check and `yolo_model.pt` | The [reference repository](https://github.com/cjing00923/cjing00923-sunspot_group_detection_yolov5/blob/d36c3d124bfee99c94b7a462aa4a6c357d419f6f/LICENSE) uses AGPL-3.0. Checkpoint redistribution confirmed by the model authors subject to AGPL-3.0; integration licensing boundary has not been independently audited. See [Ultralytics licensing](https://www.ultralytics.com/license). |
 | MorphSnakes comparison | P. M. Neila, BSD-3-Clause. Retain the notice and observe the non-endorsement condition. |
 
 When redistributing model files, comply with their respective licence terms. A public download and a matching SHA-256 digest establish availability and file identity only. See the [model registry](../../ssc/models.json) and [model preparation guide](../MODEL_RELEASE.md).

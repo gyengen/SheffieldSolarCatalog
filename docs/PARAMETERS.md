@@ -40,54 +40,9 @@ These affect execution and error handling only.
 
 Use `ssc.plan(...).summary()` to inspect a request. `streaming=False` returns an in-memory `Catalog`. The eager mode has no recovery or quality inventory. With streaming enabled, `resume=False` uses a new run directory when the destination is populated. See [long runs](STREAMING.md) for migration and recovery.
 
-## Checkpoint
+## Model and fixed segmentation settings
 
-The weights are not included. SSC caches `unet_model_epoch_9.pth` at
-`~/.cache/sheffield-solar-catalog/` by default and downloads it automatically
-when absent and a real URL is configured.
-
-| Environment variable | Meaning |
-|---|---|
-| `SSC_UNET_MODEL_URL` | Download URL when the checkpoint is not present |
-| `SSC_UNET_CHECKPOINT` | Explicit local checkpoint path |
-| `SSC_MODEL_CACHE_DIR` | Alternate cache directory |
-| `SSC_UNET_MODEL_SHA256` | Explicit override of the registry SHA-256 |
-
-The [model registry](MODEL_RELEASE.md) supplies the planned GitHub Releases address and pinned hash.
-
-## Fixed U-Net inference
-
-Internal constants in `ssc/neural.py`:
-
-| Setting | Value |
-|---|---:|
-| Input | Single-channel grayscale HMI continuum, 4096 × 4096 |
-| Tile stride | 1024 pixels |
-| Overlap | 256 pixels; cosine-weighted probability averaging |
-| Probability cutoff | 0.5 |
-| HARP handling | Intersect predictions with finite continuum samples and bitmap codes 33 or 34 of each numbered HARP before labelling |
-| Preprocessing | North-up, limb-darkening corrected, outer 1% trimmed |
-
-Input scaling and vertical orientation follow the reference grayscale PNG path. SSC uses its own cosine-weighted merge.
-
-## Fixed umbra detection
-
-SSC uses two clusters following [Wang et al. (2026), Section 3.3](https://doi.org/10.3847/1538-4357/ae22d6). SSC fixes its own relative criterion in `ssc/detect.py` for consistent catalogue generation.
-
-| Setting | Value |
-|---|---|
-| Parent | Retained eight-connected U-Net whole spot inside a numbered HARP |
-| Intensity | Finite prepared continuum samples without binning, at least two distinct values |
-| Reference | Positive mean B of the brighter cluster in this whole spot |
-| Relative contrast | (B − D) / B ≥ 0.15, where D is the darker mean |
-| Split | Exact one-dimensional K-means with two clusters, per component, foreground only |
-| Assignment | Darker cluster forms candidate umbrae, with ties in cost resolved at the lowest threshold |
-| Retention | Both pixel count and absolute outer-contour area must exceed one |
-| Unresolved parent | Keep the whole spot, mark `unsplit` and withhold the inner and penumbra-only measurements |
-
-See `method.umbra` in `catalog_metadata.json` for `screen="relative_contrast_v1"` and `minimum_relative_contrast=0.15`. The alignment record retains the disc maximum for diagnostics and lists unsplit IDs. See the [model card](MODEL_CARD.md) for limitations.
-
-Each core carries its parent whole-spot ID. Difference masks inherit the whole-spot ID. See the [data dictionary](DATA_DICTIONARY.md) for identity and units.
+See [model preparation](MODEL_RELEASE.md) for checkpoint paths and environment overrides. U-Net inference and the 15% relative umbral contrast criterion are fixed scientific settings, not user-adjustable arguments. See [segmentation methodology](MODEL_CARD.md) for the full specification and limitations. The manifest records `method.umbra.screen="relative_contrast_v1"` and `minimum_relative_contrast=0.15`.
 
 ## Saving and figures
 
