@@ -24,7 +24,7 @@ nav = [
     { "3. Inspect, analyse, and export" = "guide/analyse.md" },
     { "4. Long runs and recovery" = "STREAMING.md" },
     { "5. Reproduce and share" = "REPRODUCIBILITY.md" },
-    { "Interactive notebook" = "gallery/01_catalogue.ipynb" }
+    { "6. Example workflow" = "gallery/01_catalogue.ipynb" }
   ] },
   { Cookbook = [
     { Gallery = "gallery/index.md" },

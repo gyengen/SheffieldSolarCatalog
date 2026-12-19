@@ -15,7 +15,6 @@ Complete [Getting started](../start/index.md) so you have an active `ssc` Conda 
 | [**3. Inspect, analyse, and export**](analyse.md) | Turn catalogues into scientific results. | Check coverage and integrity, extract spot/umbra/region tables, plot evolution, and export filtered reports. |
 | [**4. Long runs and recovery**](../STREAMING.md) | Keep large runs safe and resumable. | Resume interrupted jobs, handle failed slots, relink moved FITS files, and clean up temporary attempts. |
 | [**5. Reproduce and share**](../REPRODUCIBILITY.md) | Archive and replay an exact study. | Inspect provenance files, replay a completed run, and save portable recipes. |
+| [**6. Example workflow**](../gallery/01_catalogue.ipynb) | Run a complete worked notebook. | See rendered tables, continuum and magnetogram plots, magnetic data, potential-field extrapolation, and replay in one notebook. |
 
 [Start with Step 1: Typical setup →](setup.md)
-
-*(Prefer a runnable walkthrough with rendered tables and figures? Open the [Interactive notebook](../gallery/01_catalogue.ipynb).)*
