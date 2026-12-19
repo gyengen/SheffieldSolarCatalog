@@ -67,7 +67,7 @@ Expect one synthetic HARP, one whole spot of 697 pixels, one umbra of 109 pixels
 
 The segmentation builds on [Chen et al. (2025)](https://doi.org/10.3847/1538-4357/adac5e) and [Wang et al. (2026)](https://doi.org/10.3847/1538-4357/ae22d6). SSC fits two clusters to unquantised foreground intensities. The [15% relative contrast criterion](docs/MODEL_CARD.md#umbra-separation) is specific to SSC. The published count correlation cannot establish pixel-level boundary accuracy for this adaptation. A spot that cannot be split retains its whole-spot measurements, receives `unsplit` and has no inferred penumbra-only row.
 
-Position and surface area have numerical checks given a mask and WCS. The [publication guide](docs/PUBLICATION.md) separates these checks from segmentation accuracy and the experimental magnetic and derived diagnostics. The [verification record](VERIFICATION.md) gives the measured results.
+Position and surface area have numerical checks given a mask and WCS. These checks are distinct from segmentation accuracy and the experimental magnetic and derived diagnostics. The [verification record](VERIFICATION.md) gives the measured results.
 
 ## Reproduce an analysis
 
@@ -203,7 +203,7 @@ GROUP BY time, noaa, harpnum;
 - [Long runs, recovery, relocation and selection](docs/STREAMING.md)
 - [Data dictionary](docs/DATA_DICTIONARY.md) and [manifest schema](ssc/run.schema.json)
 - [Model card](docs/MODEL_CARD.md), [alignment](docs/ALIGNMENT.md) and [current limitations](docs/KNOWN_ISSUES.md)
-- [Reproducibility](docs/REPRODUCIBILITY.md) and [release checklist](docs/RELEASE.md)
+- [Reproducibility](docs/REPRODUCIBILITY.md)
 - [Changes](CHANGELOG.md), [citation metadata](CITATION.cff), [core licence](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md)
 
 The API for exploratory work remains `ssc.download()` or `ssc.load()` followed by `ssc.contour()` and `Catalog.save()`. These eager operations hold selected observations in memory. Use the default streaming workflow for a sampling inventory, resumable results and a schema 2.4 run record.

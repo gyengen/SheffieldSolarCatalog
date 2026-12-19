@@ -38,4 +38,8 @@ A previously retrieved JSOC export reproduced all 19 arrays and selected headers
 
 These results establish reproducibility for the tested inputs. Segmentation checks use controlled examples. Observational completeness and the accuracy of trained weights require independent validation.
 
-[All cases](test-results/cases.md) · [Machine-readable evidence](test-results/README.md) · [Acquisition and reproduction notes](test-results/verification.md) · [Earlier verification reports](test-results/archive/)
+## Historical numerical evidence
+
+The earlier Dev8 geometry study compared the local Jacobian and spherical-corner area estimators on five 32 × 32 HMI patches. Their relative differences were below 0.0005%; the earlier gradient-product estimator differed by +22.40% at latitude 35.21° and +199.39% at latitude 70.42°. On ten numbered HARP footprints the largest total-area difference between the two corrected estimators was 0.0141%. These are historical geometry checks, not independent segmentation validation or new Dev20 results. See the [original evidence](https://github.com/gyengen/SheffieldSolarCatalog/blob/ec0307afe2e93eb0370914c344f6f221621c9867/docs/VALIDATION.md) for the formulae, inputs and reproduction links.
+
+[All cases](test-results/cases.md) · [Machine-readable evidence](test-results/README.md) · [Acquisition and reproduction notes](test-results/verification.md) · [Earlier verification reports](https://github.com/gyengen/SheffieldSolarCatalog/tree/ec0307afe2e93eb0370914c344f6f221621c9867/test-results/archive/)

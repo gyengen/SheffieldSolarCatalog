@@ -1,6 +1,6 @@
 # Acquisition and reproduction notes for dev14
 
-The dev14 Linux runs reused the [two sets of FITS files retrieved for dev13](archive/dev13/verification.md). The published U-Net and YOLO assets both matched the registered byte sizes and SHA-256 values. Only U-Net was loaded. The 64 × 64 ramp checks execution and probability bounds. It supplies no accuracy estimate for real spots.
+The dev14 Linux runs reused the [two sets of FITS files retrieved for dev13](https://github.com/gyengen/SheffieldSolarCatalog/blob/ec0307afe2e93eb0370914c344f6f221621c9867/test-results/archive/dev13/verification.md). The published U-Net and YOLO assets both matched the registered byte sizes and SHA-256 values. Only U-Net was loaded. The 64 × 64 ramp checks execution and probability bounds. It supplies no accuracy estimate for real spots.
 
 ## Comparing two exports
 

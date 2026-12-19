@@ -225,9 +225,7 @@ The text after each cell describes that reference run. Magnetic products are exp
 def archived_routes():
     """Preserve old bookmarks without indexing historical pages as current guidance."""
     for name in ("PUBLICATION", "RELEASE", "REVIEW", "VALIDATION"):
-        target = f"{REPO}/blob/master/docs/{name}.md"
-        if not (ROOT / "docs" / (name + ".md")).is_file():
-            raise ValueError(f"Missing archived source for {name}")
+        target = f"{REPO}/blob/ec0307afe2e93eb0370914c344f6f221621c9867/docs/{name}.md"
         folder = OUT / "site" / name
         folder.mkdir()
         (folder / "index.html").write_text(

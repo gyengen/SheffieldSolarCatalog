@@ -1,6 +1,6 @@
 # SSC 0.2.0.dev14 case index
 
-[Verification report](../VERIFICATION.md) · [Machine-readable outcomes](verification.json) · [Earlier releases](archive/)
+[Verification report](../VERIFICATION.md) · [Machine-readable outcomes](verification.json) · [Earlier releases](https://github.com/gyengen/SheffieldSolarCatalog/tree/ec0307afe2e93eb0370914c344f6f221621c9867/test-results/archive/)
 
 The two runs used the installed wheel on CPU. Select a module to inspect its assertions. The [testing guide](../TESTING.md) explains how to rerun cases.
 

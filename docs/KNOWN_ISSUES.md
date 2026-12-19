@@ -24,7 +24,7 @@ The U-Net uses min/max scaling and can be sensitive to extreme pixels. The [rela
 
 ## Geometry and field conventions
 
-SSC adds the FITS observer Carrington longitude to Stonyhurst longitude. The [historical coordinate comparison](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/docs/VALIDATION.md) reported a difference of about 0.0134° at the tested centroids. This is a result for the earlier sample. Do not apply a constant correction to other observations. Record the observer and time convention when comparing catalogues.
+SSC adds the FITS observer Carrington longitude to Stonyhurst longitude. The [historical coordinate comparison](https://github.com/gyengen/SheffieldSolarCatalog/blob/ec0307afe2e93eb0370914c344f6f221621c9867/docs/VALIDATION.md) reported a difference of about 0.0134° at the tested centroids. This is a result for the earlier sample. Do not apply a constant correction to other observations. Record the observer and time convention when comparing catalogues.
 
 The magnetic conversion uses a parallel-ray approximation at each pixel. The finite-distance `mu` field applies at the feature centroid. See the [projection equations](science/index.md#from-the-los-magnetogram-to-flux). Magnetic accuracy remains unverified, particularly near the limb and where fields are inclined.
 
