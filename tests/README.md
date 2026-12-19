@@ -13,7 +13,7 @@ Run `ssc self-test` from an installed wheel or use `ssc self-test --offline` wit
 | [Reproducibility and operational reliability](reliability/) | Can a run be verified, resumed and replayed without silently changing its inputs or results? | 47 |
 | **Total** | **Seven objectives across 14 modules** | **164** |
 
-One registration check has three cases because a translation, a rotation and a change of pixel scale can each misalign the images. These cases isolate different causes of failure. The [case index](../test-results/cases.md) lists the results for each case.
+One registration check has three cases because a translation, a rotation and a change of pixel scale can each misalign the images. These cases isolate different causes of failure. The [case index](https://github.com/gyengen/SheffieldSolarCatalog/blob/01b4c732b8b857da61ffe167bc7362d22e0b1ad1/test-results/cases.md) lists the results for each case.
 
 ## Reference inputs and acceptance
 

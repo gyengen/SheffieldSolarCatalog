@@ -11,7 +11,7 @@ ssc self-test --suite geometry --data-dir /path/to/one_slot
 ssc self-test --suite environment
 ```
 
-These are alternative commands. The first runs all [164 cases across seven suites](tests/README.md). Acquisition follows the environment checks and can request 19 FITS files from JSOC. It needs a [registered email](docs/CONFIGURATION.md), temporary disk space and network access. A fresh export can take several minutes. SSC saves successful reference exports under `working_dir/ssc_verification/reference`. Later runs verify the digests and skip live checks when the cache is valid. Use `ssc self-test --refresh` or `ssc.self_test(refresh=True)` to repeat the live checks. Older generations stay on disk. Remove the reference directory between runs to clear the cache. Acquisition has a fifteen-minute time limit. Other suites each have a thirty-minute limit.
+These are alternative commands. The first runs all available cases across the [verification suites](tests/README.md). Acquisition follows the environment checks and can request 19 FITS files from JSOC. It needs a [registered email](docs/CONFIGURATION.md), temporary disk space and network access. A fresh export can take several minutes. SSC saves successful reference exports under `working_dir/ssc_verification/reference`. Later runs verify the digests and skip live checks when the cache is valid. Use `ssc self-test --refresh` or `ssc.self_test(refresh=True)` to repeat the live checks. Older generations stay on disk. Remove the reference directory between runs to clear the cache. Acquisition has a fifteen-minute time limit. Other suites each have a thirty-minute limit.
 
 Offline mode skips the seven acquisition checks and cache and runs all available independent checks. Local mode uses one continuum image, magnetogram and associated HARP bitmaps under the supplied directory, skips the five online stages and checks input integrity plus pixel and header agreement for the July reference. `SSC_TEST_DATA` also selects local mode. A supplied directory takes precedence over online export. A single scientific suite never requests a download. Use `--suite acquisition` to diagnose JSOC alone.
 
@@ -60,7 +60,7 @@ python -m pytest tests/geometry/test_hmi_reference_geometry.py -k B35 -v
 
 For a fresh machine-readable report, append `--junitxml=local-results.xml` to the pytest command. Keep the bundled reports as a record of the verified run. For the locked setup see [Reproducibility](docs/REPRODUCIBILITY.md).
 
-Install the optional Parquet extra to test Parquet round trips. The [current results](test-results/README.md) distinguish optional dependencies from failures.
+Install the optional Parquet extra to test Parquet round trips. The [recorded results](VERIFICATION.md) distinguish optional dependencies from failures.
 
 The [potential-field tests](tests/magnetic_modelling/test_potential_field.py) cover analytic solutions, boundary recovery, divergence and curl, PILs, critical heights, archive reuse and visualisation. The full HMI run adds a real magnetogram check for a central patch. See the [field guide](docs/POTENTIAL.md) for limitations.
 
@@ -120,6 +120,18 @@ On PowerShell use `$env:SSC_TEST_DATA = "C:\path\to\ssc_data\data"` before pytes
 To rebuild the numerical geometry inputs for review, choose a new empty destination and run `python tests/build_hmi_fixture.py "$SSC_TEST_DATA" rebuilt-geometry`. This writes separate candidate files. Running tests never replaces the stored reference values.
 
 With a compatible PyTorch installation, run `python -m pytest -m torch -v`. A CUDA device enables the two `-m cuda` cases. The forward-pass test uses a reproducibly initialised model and the blending checks use a deterministic tile function. The environment suite additionally probes CUDA parity when available. Direct pytest never exports observations. Like the public runner, the environment module loads local weights after SHA-256 verification when PyTorch is installed.
+
+To reproduce the recorded installed-wheel runs, use CPU PyTorch and PyArrow, work outside the checkout, unset `SSC_TEST_DATA` and use an empty model cache. Set `WEIGHTS` to the absolute path of the recorded U-Net checkpoint and `HMI_ROOT` to the original FITS directory.
+
+```bash
+unset SSC_TEST_DATA SSC_UNET_CHECKPOINT SSC_UNET_MODEL_SHA256
+export SSC_MODEL_CACHE_DIR="$(mktemp -d)"
+ssc self-test --offline --out-dir offline
+export SSC_UNET_CHECKPOINT="$WEIGHTS"
+ssc self-test --data-dir "$HMI_ROOT" --out-dir local-hmi
+```
+
+For exact historical reproduction, use the recorded software version and [original acquisition notes](https://github.com/gyengen/SheffieldSolarCatalog/blob/01b4c732b8b857da61ffe167bc7362d22e0b1ad1/test-results/verification.md).
 
 ## Continuous integration
 
