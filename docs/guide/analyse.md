@@ -29,7 +29,7 @@ Filter the catalogue to a specific active region (or time) with `select()`, then
 region = catalog.select(noaa=13354)
 
 # One row per whole spot, umbra, or active region per exposure
-spots = region.spots(columns=["area_msh", "unsigned_flux_mx", "quality_flags"])
+spots = region.spots(columns=["area_msh", "lat_deg", "lon_deg", "quality_flags"])
 umbrae = region.umbrae()
 regional = region.regions()
 
@@ -47,19 +47,16 @@ Use `spots()` and `umbrae()` when counting features—each returns one row per f
 SSC provides built-in plotting helpers for both time-series trends and individual region cutouts:
 
 ```python
-# Plot area and unsigned magnetic flux evolution for NOAA 13354
+# Plot sunspot area evolution for NOAA 13354
 area_fig = region.plot_evolution("area_msh")
 area_fig.savefig("area-evolution.png", bbox_inches="tight")
-
-flux_fig = region.plot_evolution("unsigned_flux_mx")
-flux_fig.savefig("flux-evolution.png", bbox_inches="tight")
 
 # Plot the continuum cutout and contours for the first exposure
 cutout_fig = region[0].plot()
 cutout_fig.savefig("region-cutout.png", bbox_inches="tight")
 ```
 
-Inspect evolution plots alongside `coverage()` and `quality_flags`. Note that magnetic measurements and potential-field products are experimental.
+Inspect evolution plots alongside `coverage()` and `quality_flags`.
 
 ## 4. Export a subset or standalone report
 
@@ -69,9 +66,8 @@ You can export a filtered selection (such as a single NOAA active region) to its
 region.export(
     "noaa-13354-results",
     formats=("csv", "sqlite"),
-    columns="magnetic",
 )
-region.report("noaa-13354.html", columns="magnetic")
+region.report("noaa-13354.html")
 ```
 
 Always export into a fresh directory. When archiving or sharing results, keep the original run directory, input FITS files, `catalog_metadata.json`, `run_config.json`, `METHODS.md`, and `CITATION.bib` together—and review local paths before sharing.

@@ -32,10 +32,6 @@ Pass these options to `ssc.plan()` or `ssc.run()`:
 - **`full_disk`** (default `False`) — also render full-disc overview figures with all numbered regions outlined.
 - **`style`** (default `PlotStyle()`) — customise figure size, DPI, grid spacing, colours, colormaps, and watermarks.
 
-## 4. Optional potential-field modelling
-
-Pass `extrapolation=True` or a `PotentialField(...)` configuration to compute experimental potential-field extrapolations, magnetic energy, pressure, and decay-index profiles at multiple heights. See [Magnetic structure and potential fields](POTENTIAL.md) for parameters and scientific limitations.
-
 ## Fixed segmentation settings
 
 U-Net whole-spot segmentation and the 15% relative umbral contrast check (`method.umbra.screen="relative_contrast_v1"`) are fixed and cannot be overridden per run. See [Sunspot segmentation](MODEL_CARD.md) for details.

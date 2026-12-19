@@ -12,8 +12,8 @@ import ssc
 # View your current settings (email is masked)
 print(ssc.configure())
 
-# Save persistent defaults
-ssc.configure(email="you@example.com", device="cpu", working_dir="~/SolarData")
+# Example: save persistent defaults (optional)
+# ssc.configure(email="you@example.com", device="cpu", working_dir="~/SolarData")
 ```
 
 To clear a single setting or reset everything back to defaults:

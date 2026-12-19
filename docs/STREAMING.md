@@ -20,9 +20,11 @@ By default (`strict=False`), SSC logs individual slot errors and continues proce
 
 ## 3. Move raw data or clean up temporary files
 
-If you move your raw `hmi/` FITS archive to another disk or folder, update the catalogue's internal file paths by SHA-256 checksum without re-running inference:
+For example, if you move your raw `hmi/` FITS archive to another folder such as `/archive/hmi`, update the catalogue's internal file paths by SHA-256 checksum without re-running inference:
 
 ```python
+import ssc
+
 catalog = ssc.open_catalog("research-july")
 catalog.relink("/archive/hmi")
 print(catalog.verify())

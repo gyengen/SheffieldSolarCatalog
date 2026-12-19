@@ -4,9 +4,7 @@ A typical research study tracks an active region across multiple observations. I
 
 ## 1. Define and preview the request
 
-All timestamps in SSC are **UTC**, and the `end` time is **exclusive**. In the example below, we request three hourly observations on 1 July 2023 (11:59, 12:59, and 13:59 UTC), choose `columns="magnetic"`, and ask for CSV, SQLite, PNG, and HTML outputs.
-
-Setting `columns="magnetic"` selects the magnetic measurement preset instead of the default `"basic"` columns—in addition to spot position and area, SSC will export radial magnetic field statistics, signed and unsigned magnetic flux, and polarity imbalance.
+All timestamps in SSC are **UTC**, and the `end` time is **exclusive**. In the example below, we request three hourly observations on 1 July 2023 (11:59, 12:59, and 13:59 UTC) and ask for CSV, SQLite, PNG, and HTML outputs.
 
 Save this as `research_workflow.py` in your workspace (or run it interactively):
 
@@ -21,7 +19,6 @@ request = ssc.plan(
     out_dir="research-july",
     local=False,
     formats=("csv", "sqlite", "png", "html"),
-    columns="magnetic",
     progress=True,
 )
 

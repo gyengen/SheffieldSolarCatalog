@@ -36,7 +36,6 @@ request = ssc.plan(
     cadence=60,
     formats=("sqlite", "png"),
     columns=["lat_deg", "lon_deg", "area_msh", "quality_flags"],
-    out_dir="sample",
 )
 request.save_config("sample-plan.json")
 
