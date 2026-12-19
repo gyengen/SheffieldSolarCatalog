@@ -64,4 +64,4 @@ When the script finishes, confirm that `catalog.verify()` reports `ok: True` and
 
 *NOAA 13354 on 1 July 2023. SDO/HMI data courtesy of NASA/SDO and the HMI science team.*
 
-Keep the `hmi/` and `july/` folders—they are used directly in the [Cookbook](../gallery/index.md#real-hmi-observation). From here, you can also continue to the [Research workflow](../guide/index.md) to process multi-observation time series and customise outputs.
+Keep the `hmi/` and `july/` folders—they are used directly in the [Case studies](../gallery/index.md). From here, you can also continue to the [Research workflow](../guide/index.md) to process multi-observation time series and customise outputs.

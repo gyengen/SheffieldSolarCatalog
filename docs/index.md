@@ -69,7 +69,7 @@ hide: [navigation, toc]
 <div class="routes">
 <a href="start/"><strong>Getting started</strong>Install SSC, configure data access and prepare the model.</a>
 <a href="guide/"><strong>Research workflow</strong>Process HMI observations, analyse a time series and reproduce your research.</a>
-<a href="gallery/"><strong>Cookbook</strong>Browse configuration references and eight recipes from one real solar observation.</a>
+<a href="gallery/"><strong>Case studies</strong>Explore eight worked studies from one real solar observation.</a>
 <a href="science/"><strong>Scientific methods</strong>Follow the image alignment, segmentation and measurement calculations.</a>
 <a href="OUTPUTS/"><strong>Data products</strong>Choose output formats and look up the definitions and units of the available fields.</a>
 <a href="api/setup/"><strong>API reference</strong>Find Python functions, arguments, return values and worked examples.</a>

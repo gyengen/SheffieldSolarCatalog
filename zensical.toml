@@ -26,10 +26,8 @@ nav = [
     { "5. Reproduce and share" = "REPRODUCIBILITY.md" },
     { "6. Example workflow" = "gallery/01_catalogue.ipynb" }
   ] },
-  { Cookbook = [
+  { "Case studies" = [
     { "Overview" = "gallery/index.md" },
-    { "Configuration reference" = "CONFIGURATION.md" },
-    { "Parameters reference" = "PARAMETERS.md" },
     { "1. Position and geometry" = "gallery/geometry.md" },
     { "2. Morphology and structure" = "gallery/morphology.md" },
     { "3. Intensity and contrast" = "gallery/intensity.md" },
@@ -54,7 +52,9 @@ nav = [
     { "Setup and verification" = "api/setup.md" },
     { "Observations and processing" = "api/data.md" },
     { "Catalogues and measurements" = "api/catalogues.md" },
-    { "Observations and options" = "api/types.md" }
+    { "Observations and options" = "api/types.md" },
+    { "Configuration reference" = "CONFIGURATION.md" },
+    { "Parameters reference" = "PARAMETERS.md" }
   ] },
   { Verification = [
     { "Verification results" = "VERIFICATION.md" },
