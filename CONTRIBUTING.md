@@ -44,10 +44,10 @@ python website/figures.py /path/to/one_slot
 
 The script verifies the input checksums, runs CPU inference and replaces four assets. Review the image changes and rebuild. The disc is rotated for display, contrast enhanced, binned and coloured. The region images share the SSC crop. The colours and outlines are for visual inspection. Use the original masks and calibrated data for measurements.
 
-### HMI examples and archived pages
+### HMI examples
 
 The gallery contains eight HMI tutorials. Each has one Python block and a reference result from the July 2023 catalogue. The builder checks that each block parses and collects the blocks into `gallery/hmi_examples.ipynb` in the built site. To verify the numerical examples, run that notebook next to the `july/` directory created by the [HMI walkthrough](docs/start/hmi.md), keeping the original FITS files accessible. The profile graphic uses the five `height_mm` and `mean_bh` pairs from the regional CPU example. Recheck the values, quality flags and figure together if the model changes.
 
-The four retired routes for PUBLICATION, RELEASE, REVIEW and VALIDATION redirect to the original Markdown files at a historical Git commit. They are generated after indexing so the historical material stays out of current search results. The main navigation contains 37 pages. The build compares the titles, order and destinations of the homepage links with the rendered navigation, excluding Home. The strict build also checks that the feature tables cover the installed package's complete output column list.
+The main navigation contains 37 pages. The build compares the titles, order and destinations of the homepage links with the rendered navigation, excluding Home. The strict build also checks that the feature tables cover the installed package's complete output column list.
 
 After review, verify the approved GitHub Pages build, navigation, notebook downloads and under-development banner. The source branch and the deployed site have separate histories.

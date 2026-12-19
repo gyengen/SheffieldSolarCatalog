@@ -222,26 +222,6 @@ The text after each cell describes that reference run. Magnetic products are exp
     nbformat.write(book, OUT / "site/gallery/hmi_examples.ipynb")
 
 
-def archived_routes():
-    """Preserve old bookmarks without indexing historical pages as current guidance."""
-    for name in ("PUBLICATION", "RELEASE", "REVIEW", "VALIDATION"):
-        target = f"{REPO}/blob/ec0307afe2e93eb0370914c344f6f221621c9867/docs/{name}.md"
-        folder = OUT / "site" / name
-        folder.mkdir()
-        (folder / "index.html").write_text(
-            f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0;url={target}">
-<title>Archived SSC document</title></head>
-<body><p class="md-banner">Under development</p>
-<p><a href="{target}">Open the archived {name}.md document on GitHub</a></p>
-<p><a href="../">Current SSC documentation</a></p></body></html>""",
-            encoding="utf-8",
-        )
-
-
 def check_links(root):
     """Check page links, anchors, downloads and local assets without network access."""
     pages = {}
@@ -295,7 +275,6 @@ def main():
     shutil.copytree(
         ROOT / "docs",
         DOCS,
-        ignore=shutil.ignore_patterns("PUBLICATION.md", "RELEASE.md", "REVIEW.md", "VALIDATION.md"),
     )
     shutil.copytree(ROOT / "website/assets", DOCS / "assets")
     shutil.copytree(ROOT / "website/overrides", OUT / "overrides")
@@ -353,7 +332,6 @@ def main():
 
     check_dictionary()
     observation_notebook()
-    archived_routes()
     check_links(OUT / "site")
 
 
