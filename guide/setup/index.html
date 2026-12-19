@@ -957,17 +957,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#2-common-per-run-options" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        2. Common per-run options
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -2422,17 +2411,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#2-common-per-run-options" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        2. Common per-run options
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -2454,7 +2432,7 @@
 
 
 <h1 id="1-typical-setup">1. Typical setup<a class="headerlink" href="#1-typical-setup" title="Permanent link">&para;</a></h1>
-<p>In most studies, you save a few personal defaults once with <code>ssc.configure()</code> and pass run-specific options (like the date range and export formats) when planning a run in the next step.</p>
+<p>In most studies, you save your personal defaults once with <code>ssc.configure()</code> so you do not have to repeat them in every script.</p>
 <h2 id="1-save-your-personal-defaults">1. Save your personal defaults<a class="headerlink" href="#1-save-your-personal-defaults" title="Permanent link">&para;</a></h2>
 <p>Use <code>ssc.configure()</code> to store settings you want reused across sessions—for example, your registered JSOC email and compute device:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
@@ -2466,14 +2444,7 @@
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">ssc</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="n">email</span><span class="o">=</span><span class="s2">"you@example.com"</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">)</span>
 </span></code></pre></div>
 <p>If you are on a shared machine and do not want to save your email to disk, set <code>JSOC_EMAIL</code> in your terminal instead (<code>export JSOC_EMAIL="you@example.com"</code> on Linux/macOS, or <code>$env:JSOC_EMAIL="you@example.com"</code> in PowerShell).</p>
-<h2 id="2-common-per-run-options">2. Common per-run options<a class="headerlink" href="#2-common-per-run-options" title="Permanent link">&para;</a></h2>
-<p>When planning a time series in Step 2, a typical setup uses:</p>
-<ul>
-<li><strong><code>formats=("csv", "sqlite", "png", "html")</code></strong> — tabular exports, a queryable SQLite database, contour figures, and a summary report.</li>
-<li><strong><code>columns="basic"</code></strong> — the default measurement preset (or <code>"morphology"</code>, <code>"magnetic"</code>, <code>"quality"</code>, <code>"all"</code>).</li>
-<li><strong><code>quality="flag"</code></strong> — keeps observations with HMI quality flags and records them in <code>quality_flags</code> (use <code>"strict"</code> to skip flagged slots).</li>
-</ul>
-<p>For the complete list of all preferences, optional values, and parameters, see the <a href="../../CONFIGURATION/">Configuration reference</a> and <a href="../../PARAMETERS/">Parameters reference</a> in the <strong>Cookbook</strong>.</p>
+<p>For the full list of all configurable preferences and environment overrides, see the <a href="../../CONFIGURATION/">Configuration reference</a> in the <strong>Cookbook</strong>.</p>
 <hr />
 <p><a href="../workflow/">Next: 2. Plan and run a time series →</a></p>
 
