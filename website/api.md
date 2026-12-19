@@ -21,7 +21,7 @@ path = ssc.download_model()
 print(path)
 ```
 
-**If the download fails** check your network connection or set `SSC_UNET_CHECKPOINT` to an existing verified file. See [model setup](../MODEL_RELEASE.md).
+**If the download fails** check your network connection or set `SSC_UNET_CHECKPOINT` to an existing verified file. See [Step 1: Download the U-Net model](../start/install.md#3-download-the-u-net-model).
 
 ## check_environment | Check the device and weights
 
@@ -34,7 +34,7 @@ check = ssc.check_environment(device="cpu")
 print(check["device"], check["blockers"])
 ```
 
-**If the device is unavailable** inspect `blockers`. Missing PyTorch and unavailable CUDA devices are reported here. A checkpoint marked `download required` still needs network access. See [model setup](../MODEL_RELEASE.md).
+**If the device is unavailable** inspect `blockers`. Missing PyTorch and unavailable CUDA devices are reported here. A checkpoint marked `download required` still needs network access. See [Step 1: Download the U-Net model](../start/install.md#3-download-the-u-net-model).
 
 ## self_test | Run verification and read the outcome
 
@@ -118,7 +118,7 @@ print(preview["slots"], preview["blockers"])
 
 ## run | Process a time series and save results
 
-**Returns** a [CatalogIndex](catalogues.md#ssc.CatalogIndex) in streaming mode or a [Catalog](catalogues.md#ssc.Catalog) with `streaming=False`. This example processes one local HMI slot with U-Net. Prepare the [checkpoint](../MODEL_RELEASE.md) first to avoid a model download.
+**Returns** a [CatalogIndex](catalogues.md#ssc.CatalogIndex) in streaming mode or a [Catalog](catalogues.md#ssc.Catalog) with `streaming=False`. This example processes one local HMI slot with U-Net. Prepare the [checkpoint](../start/install.md#3-download-the-u-net-model) first to avoid a model download.
 
 ```python
 import ssc
@@ -166,7 +166,7 @@ catalog = ssc.example("first-example", formats=("csv", "sqlite", "html"))
 print(len(catalog.spots()), len(catalog.umbrae()))
 ```
 
-**Expected result** is one spot and one umbra. If a changed request raises `ValueError` when resuming, choose a new output directory. See [your first catalogue](../start/index.md).
+**Expected result** is one spot and one umbra. If a changed request raises `ValueError` when resuming, choose a new output directory. See [3. Offline example](../start/offline.md).
 
 ## load_config | Reconstruct a saved run
 

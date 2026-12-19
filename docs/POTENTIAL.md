@@ -70,33 +70,7 @@ Stored atmospheric tables can be read and selected without raw images. Recomputi
 
 ## Data products
 
-Time is UTC. Each record includes NOAA and HARP identifiers, solver device and warnings. Exported CSV, SQLite and optional Parquet use the same three names. The HTML preview shows the first available model profile and limited table samples. The private index stores model rows by HARP. They are separate from the 13-column default catalogue. The run's `include_regions` switch controls the ordinary region summary. The `targets` option controls the model footprints.
-
-### magnetic_structure
-
-Calculated over the whole rectangular HARP footprint on the remapped photospheric grid, including quiet pixels. The polarity inversion line (PIL) is the zero contour after Gaussian smoothing with σ = 1 Mm. Its length is the sum of contour segment lengths. Strong segments have a smoothed horizontal gradient magnitude of at least 50 G/Mm. The near-PIL measurement sums unsigned radial flux within 15 Mm of rasterised strong segments in the footprint. These are operational definitions, not the Schrijver R parameter. The PIL search includes weak-field zero crossings. Inspect noise sensitivity before interpreting lengths.
-
-The bipolar axis connects opposite polarity centres weighted by absolute field. Separation is in Mm and tilt is the undirected angle from local west towards north in [−90°, 90°). Unipolar regions have no separation or tilt. Flux imbalance is signed divided by unsigned flux. The mean absolute horizontal gradient of the unsmoothed vertical component is in G/Mm. The table includes the grid centre in Stonyhurst degrees, resolution, fractions of usable grid samples inside the region and across the entire domain, and the full-domain imbalance.
-
-### potential_field
-
-Each region has spot ID zero. Other IDs match the original label map. Sampling uses vertical columns above each remapped mask. The photospheric reference in this table is the remapped boundary. Its area and flux may differ from the native spherical pixel measurements. Never sum the region, whole spots and their nested components.
-
-| Fields | Definition |
-|---|---|
-| mean_bz, mean_abs_bz, mean_bh, mean_b | Mean vertical, absolute vertical, horizontal magnitude and total magnitude in G |
-| max_b, std_b | Maximum and population standard deviation of total field magnitude in G |
-| positive_flux_mx, negative_flux_mx, signed_flux_mx, unsigned_flux_mx | Vertical flux through the selected horizontal footprint in Mx. The negative contribution retains its sign. |
-| flux_imbalance, polarity_separation_mm, mean_gradient_g_mm | Same definitions as on the photospheric grid, applied to each layer |
-| inclination_deg | Mean acute angle to the local vertical, excluding zero vectors |
-| energy_density, magnetic_pressure | Mean B²/(8π) in erg/cm³ or dyn/cm² in Gaussian cgs |
-| potential_energy_erg | Cumulative potential energy in the sampled vertical column, trapezoidal integration from zero to each height. Check convergence with denser sampling. |
-
-The basic preset selects mean_bz, mean_bh, mean_b, unsigned_flux_mx and energy_density. Choose `columns="all"` on the model for every metric, or specify a list. Energy here cannot estimate free energy or magnetic currents.
-
-### decay_index
-
-The solver samples the mean horizontal field over pixels nearest the midpoints of the photospheric PIL segments. The index is −d ln(mean Bh)/d ln(height). It uses three-point derivatives on the requested log-height grid, with one-sided endpoints. At least three consecutive positive heights with field above 10⁻¹⁰ G are required. The index at zero is undefined. Missing samples interrupt the derivative. The columns h10_mm, h15_mm and h20_mm repeat the first upward crossings of 1.0, 1.5 and 2.0, linearly interpolated in log height. Missing crossings are blank. These are model diagnostics. A fixed threshold cannot diagnose an eruption. For scientific context see [Baumgartner, Thalmann and Veronig](https://arxiv.org/abs/1712.05106).
+Time is UTC. Each record includes NOAA and HARP identifiers, solver device, and quality warnings. Exported CSV, SQLite, and optional Parquet use the three model table names (`magnetic_structure`, `potential_field`, and `decay_index`). See [Optional model tables](DATA_DICTIONARY.md#optional-model-tables) in the Data dictionary for all column definitions and numerical conventions.
 
 ## Numerical conventions and limitations
 

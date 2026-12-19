@@ -127,17 +127,37 @@ Warnings include near_limb (μ below 0.3 or unavailable), area_mismatch (fractio
 
 Regional totals use only whole-spot continuum areas and whole-spot magnetic fluxes, with counts of distinct local spots and cores from continuum rows. Any unavailable contribution makes the corresponding total unavailable. A quiet patch has zero detected spot area and flux, which says nothing about the magnetic field outside spots. Regional quality combines all feature warnings. Never add regional totals across overlapping HARPs without resolving shared pixels.
 
-For optional polarity separation, tilt and polarity inversion lines, see [magnetic structure](POTENTIAL.md#magnetic_structure). These diagnostics use the full rectangular patch, including quiet pixels.
+For optional polarity separation, tilt and polarity inversion lines, see [`magnetic_structure`](#magnetic_structure). These diagnostics use the full rectangular patch, including quiet pixels.
 
 ### Optional model tables
 
-| Table | What one row describes |
-| --- | --- |
-| [magnetic_structure](POTENTIAL.md#magnetic_structure) | Remapped photospheric patch, including non-spot pixels |
-| [potential_field](POTENTIAL.md#potential_field) | A region or feature footprint at one height |
-| [decay_index](POTENTIAL.md#decay_index) | Horizontal field decay above the polarity inversion line at one height |
+When `extrapolation` is enabled, SSC writes three experimental model tables (`height_mm` is in megametres, Mm). Check model `quality_flags` separately from feature flags. See [Magnetic structure and potential fields](POTENTIAL.md) for the underlying equations and solver assumptions.
 
-In these tables `height_mm` is in megametres (Mm). Check model flags separately from feature flags. See the [height profile example](gallery/modelling.md).
+#### `magnetic_structure`
+
+Calculated over the whole rectangular HARP footprint on the remapped photospheric grid, including quiet pixels.
+
+- **Polarity inversion line (PIL):** Zero contour after Gaussian smoothing with σ = 1 Mm; length is the sum of contour segment lengths. Strong segments have smoothed horizontal gradient magnitude ≥ 50 G/Mm. Near-PIL flux sums unsigned radial flux within 15 Mm of rasterised strong segments (operational definitions, not the Schrijver R parameter).
+- **Bipolar geometry:** `polarity_separation_mm` connects opposite polarity centres weighted by absolute field; `tilt_deg` is the undirected angle from local west towards north in [−90°, 90°) (undefined for unipolar regions).
+- **Field & coverage:** `flux_imbalance` (signed/unsigned flux), mean absolute horizontal gradient of unsmoothed vertical field (`G/Mm`), grid centre in Stonyhurst degrees, resolution, and usable sample fractions.
+
+#### `potential_field`
+
+Each region has `spot_id` zero; other IDs match the label map. Sampling uses vertical columns above each remapped mask (do not sum region, whole spots, and nested components). The `basic` model preset selects `mean_bz`, `mean_bh`, `mean_b`, `unsigned_flux_mx`, and `energy_density`.
+
+| Fields | Definition |
+| --- | --- |
+| mean_bz, mean_abs_bz, mean_bh, mean_b | Mean vertical, absolute vertical, horizontal magnitude and total magnitude in G |
+| max_b, std_b | Maximum and population standard deviation of total field magnitude in G |
+| positive_flux_mx, negative_flux_mx, signed_flux_mx, unsigned_flux_mx | Vertical flux through the selected horizontal footprint in Mx (negative contribution retains its sign) |
+| flux_imbalance, polarity_separation_mm, mean_gradient_g_mm | Same definitions as on the photospheric grid, applied to each layer |
+| inclination_deg | Mean acute angle to the local vertical, excluding zero vectors |
+| energy_density, magnetic_pressure | Mean B²/(8π) in erg/cm³ or dyn/cm² in Gaussian cgs |
+| potential_energy_erg | Cumulative potential energy in the sampled vertical column (trapezoidal integration from zero to each height; does not measure free energy or currents) |
+
+#### `decay_index`
+
+Samples mean horizontal field over pixels nearest the midpoints of photospheric PIL segments. The index is −d ln(mean Bh)/d ln(height) using three-point derivatives on the log-height grid (undefined at height 0; requires at least three consecutive positive heights with field above 10⁻¹⁰ G). `h10_mm`, `h15_mm`, and `h20_mm` record the first upward crossings of 1.0, 1.5, and 2.0, linearly interpolated in log height.
 
 ## Images and provenance
 

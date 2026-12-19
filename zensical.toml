@@ -45,14 +45,14 @@ nav = [
     { "Model provenance and checks" = "MODEL_RELEASE.md" }
   ] },
   { "Data products" = [
-    { "Choose outputs and formats" = "OUTPUTS.md" },
+    { "Catalogue structure and formats" = "OUTPUTS.md" },
     { "Data dictionary" = "DATA_DICTIONARY.md" }
   ] },
   { "API reference" = [
     { "Setup and verification" = "api/setup.md" },
     { "Observations and processing" = "api/data.md" },
     { "Catalogues and measurements" = "api/catalogues.md" },
-    { "Observations and options" = "api/types.md" },
+    { "Data classes and options" = "api/types.md" },
     { "Configuration reference" = "CONFIGURATION.md" },
     { "Parameters reference" = "PARAMETERS.md" }
   ] },

@@ -35,7 +35,7 @@ API = {
         "Catalogues and measurements",
         "open_catalog describe output_columns Catalog CatalogIndex SunspotGroup",
     ),
-    "types": ("Observations and options", "Observation HarpPatch PlotStyle PotentialField"),
+    "types": ("Data classes and options", "Observation HarpPatch PlotStyle PotentialField"),
 }
 
 
