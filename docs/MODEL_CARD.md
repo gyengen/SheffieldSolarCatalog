@@ -28,7 +28,7 @@ SSC retains eight-connected components of the darker cluster with at least two p
 
 [Chen et al. (2025)](https://doi.org/10.3847/1538-4357/adac5e) used MorphACWE to produce training pseudo-labels for the outer-mask model. [Wang et al. (2026), Section 3.3](https://doi.org/10.3847/1538-4357/ae22d6) motivated the two-cluster approach. The 15% criterion is an SSC adaptation. MorphACWE remains an explicit legacy comparison in `ssc.validation`.
 
-Through dev17, SSC required two histogram peaks with minimum height 10 pixels, prominence 2 counts and separation 90 bins. A small population could fail solely because too few pixels occupied one bin. The current relative criterion remove that dependence. The recorded disc maximum is diagnostic only for this step.
+Through dev17, SSC required two histogram peaks with minimum height 10 pixels, prominence 2 counts and separation 90 bins. A small population could fail solely because too few pixels occupied one bin. The current relative criterion removes that dependence. The alignment record retains the disc maximum for diagnostics and lists unsplit spot IDs.
 
 A continuous intensity gradient can still produce two distinct means. Noise can fragment cores, and spatial sampling can dilute contrast in small structures. The threshold was selected in an exploratory HMI pilot. Its performance on independent observations remains to be established. An unresolved parent does not establish a physical pore. [Inspect the example](gallery/quality.md) before using counts.
 

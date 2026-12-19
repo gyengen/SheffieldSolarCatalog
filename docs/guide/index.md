@@ -21,7 +21,7 @@ Skip the email prompt if already configured. The default device selects CUDA whe
 
 ### Start with one HMI observation
 
-Begin with the reference slot used throughout the gallery. For this date 11:59:23 UTC corresponds to 12:00 TAI. The continuum exposure began at 11:59:08.900 UTC. Use `local=True` if the FITS files are already available.
+Begin with the reference slot used throughout the gallery. For this date 11:59:23 UTC corresponds to 12:00 TAI. The continuum exposure began at 11:59:08.900 UTC. The catalogue records the actual exposure time rather than the nominal requested slot. Use `local=True` if the FITS files are already available.
 
 ```python
 first = ssc.plan(start="2023-07-01 11:59:23", data_dir="hmi",
@@ -40,7 +40,7 @@ print(region.spots().head())
 print(region.umbrae()[["spot_id", "parent_spot_id"]].head())
 ```
 
-Expect one requested slot and three fresh exports for uncached remote input, or zero for local input. Inspect `july/report.html` and check for detections, no failures and successful integrity verification. Dev18 with the archived inputs and released weights on CPU returned 28 whole spots and 26 umbrae for NOAA 13354; these counts illustrate the workflow, not accuracy. Keep `july/` and the original FITS files for the gallery. See [reference observation](../science/index.md#reference-observation).
+Expect one requested slot and three fresh exports for uncached remote input, or zero for local input. A clean preview does not guarantee successful remote acquisition. Inspect `july/report.html` and check for detections, no failures and successful integrity verification. Dev18 with the archived inputs and released weights on CPU returned 28 whole spots and 26 umbrae for NOAA 13354; these counts illustrate the workflow, not accuracy. Keep `july/` and the original FITS files for the gallery. See [reference observation](../science/index.md#reference-observation).
 
 ### Extend to a time series
 
