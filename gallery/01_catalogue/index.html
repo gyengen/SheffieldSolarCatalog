@@ -1095,10 +1095,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-inspect-the-exported-csv-and-sqlite-files" class="md-nav__link">
+  <a href="#2-inspect-saved-outputs" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. Inspect the exported CSV and SQLite files
+        2. Inspect saved outputs
       </span>
     </span>
   </a>
@@ -2445,10 +2445,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-inspect-the-exported-csv-and-sqlite-files" class="md-nav__link">
+  <a href="#2-inspect-saved-outputs" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. Inspect the exported CSV and SQLite files
+        2. Inspect saved outputs
       </span>
     </span>
   </a>
@@ -2969,18 +2969,18 @@
 <!-- End of mermaid configuration -->
 <div class="jupyter-wrapper" data-jp-theme-light="true" data-jupyter-dark-scheme="slate" data-jupyter-theme="">
 <div class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6aca2b6e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1178d225">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="6-example-workflow">6. Example workflow<a class="anchor-link headerlink" href="#6-example-workflow">¶</a></h1>
-<p>Run the Research workflow end to end in a single offline notebook. Using a built-in synthetic observation (no JSOC account or PyTorch required), this walkthrough shows the actual rendered CSV and SQLite tables, continuum and magnetogram plots, and <code>run_config.json</code> replay verification.</p>
+<p>Run the Research workflow end to end in a single offline notebook. Using a built-in synthetic observation (no JSOC account or PyTorch required), this walkthrough shows the actual rendered tables, continuum and magnetogram plots, and <code>run_config.json</code> replay verification.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b3c9e9e5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ccdbb398">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2991,7 +2991,7 @@
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=09b684c7">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=29c160ce">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2999,8 +2999,7 @@
 <div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[1]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
-<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -3015,7 +3014,7 @@
 <span class="c1"># Generate a synthetic sunspot catalogue and verify its integrity</span>
 <span class="n">catalog</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">example</span><span class="p">(</span><span class="n">destination</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="n">formats</span><span class="p">,</span> <span class="n">resume</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">folder</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">out_dir</span>
-<span class="k">assert</span> <span class="n">catalog</span><span class="o">.</span><span class="n">verify</span><span class="p">()[</span><span class="s2">"ok"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Verify:"</span><span class="p">,</span> <span class="n">catalog</span><span class="o">.</span><span class="n">verify</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Summary:"</span><span class="p">,</span> <span class="n">catalog</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
 <span class="n">display</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">spots</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">))</span>
 </code></pre></div>
@@ -3030,7 +3029,8 @@
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Summary: {'run_id': '87acf339d2da478cacfe79d185dccce5', 'source': 'synthetic', 'execution': 'finished', 'slots': 1, 'coverage': {'detections': 1}, 'gaps': 0, 'regions': 1, 'whole_spots': 1, 'umbrae': 1, 'measurements': 6}
+<pre>Verify: {'ok': True, 'checked': 15, 'errors': [], 'gaps': 0}
+Summary: {'run_id': '4b154d30ac15412db5cc39520f507fa0', 'source': 'synthetic', 'execution': 'finished', 'slots': 1, 'coverage': {'detections': 1}, 'gaps': 0, 'regions': 1, 'whole_spots': 1, 'umbrae': 1, 'measurements': 6}
 </pre>
 </div>
 </div>
@@ -3091,18 +3091,18 @@
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2d468032">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=784283d1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2-inspect-the-exported-csv-and-sqlite-files">2. Inspect the exported CSV and SQLite files<a class="anchor-link headerlink" href="#2-inspect-the-exported-csv-and-sqlite-files">¶</a></h2>
-<p>Read the exported <code>catalog.csv</code> and query the <code>metadata</code> and <code>features</code> views inside <code>catalog.sqlite</code>.</p>
+<h2 id="2-inspect-saved-outputs">2. Inspect saved outputs<a class="anchor-link headerlink" href="#2-inspect-saved-outputs">¶</a></h2>
+<p>Read the exported <code>catalog.csv</code> and reopen the saved catalogue with <code>ssc.open_catalog()</code> to view the umbra and region tables. (<code>catalog.sqlite</code> is also saved alongside <code>catalog.csv</code> for external SQL tools.)</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=96321ad0">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=87344ad2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3110,17 +3110,12 @@
 <div class="jp-InputPrompt jp-InputArea-prompt"><span class="md-visually-hidden">In </span>[2]</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
-<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="c1"># Read the exported CSV table and query the SQLite database</span>
+<div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="c1"># Read the exported CSV table and reopen the saved catalogue in Python</span>
 <span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">"catalog.csv"</span><span class="p">))</span>
-<span class="k">with</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">"catalog.sqlite"</span><span class="p">)</span> <span class="k">as</span> <span class="n">db</span><span class="p">:</span>
-    <span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">read_sql_query</span><span class="p">(</span><span class="s2">"SELECT * FROM metadata"</span><span class="p">,</span> <span class="n">db</span><span class="p">))</span>
-    <span class="n">display</span><span class="p">(</span>
-        <span class="n">pd</span><span class="o">.</span><span class="n">read_sql_query</span><span class="p">(</span>
-            <span class="s2">"SELECT feature, spot_id, lat_deg, lon_deg, area_msh, umbra_fraction "</span>
-            <span class="s2">"FROM features WHERE feature='whole_spot'"</span><span class="p">,</span>
-            <span class="n">db</span><span class="p">,</span>
-        <span class="p">)</span>
-    <span class="p">)</span>
+
+<span class="n">reopened</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">reopened</span><span class="o">.</span><span class="n">umbrae</span><span class="p">())</span>
+<span class="n">display</span><span class="p">(</span><span class="n">reopened</span><span class="o">.</span><span class="n">regions</span><span class="p">())</span>
 </code></pre></div>
 </div>
 </div>
@@ -3282,29 +3277,37 @@
 <thead>
 <tr style="text-align: right;">
 <th></th>
-<th>run_id</th>
-<th>schema_version</th>
-<th>software_version</th>
+<th>time</th>
+<th>noaa</th>
+<th>harpnum</th>
+<th>feature</th>
+<th>spot_id</th>
+<th>area_msh</th>
+<th>area_km2</th>
+<th>lat_deg</th>
+<th>lon_deg</th>
+<th>unsigned_flux_mx</th>
+<th>quality_flags</th>
 <th>area_method</th>
-<th>comparison_area_method</th>
-<th>solar_radius_km</th>
-<th>umbra_method</th>
-<th>magnetic_status</th>
-<th>potential_field_status</th>
+<th>parent_spot_id</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <th>0</th>
-<td>87acf339d2da478cacfe79d185dccce5</td>
-<td>2.4</td>
-<td>0.2.0.dev21</td>
+<td>2023-07-01 12:00:00</td>
+<td>19999</td>
+<td>9999</td>
+<td>umbra</td>
+<td>1</td>
+<td>4.66977</td>
+<td>1.420102e+07</td>
+<td>3.014863</td>
+<td>200.014884</td>
+<td>3.569809e+18</td>
+<td>ok</td>
 <td>spherical_jacobian_v1</td>
-<td>spherical_corners_v1</td>
-<td>695700.0</td>
-<td>K-means</td>
-<td>experimental</td>
-<td>experimental</td>
+<td>1</td>
 </tr>
 </tbody>
 </table>
@@ -3332,23 +3335,33 @@
 <thead>
 <tr style="text-align: right;">
 <th></th>
-<th>feature</th>
-<th>spot_id</th>
-<th>lat_deg</th>
-<th>lon_deg</th>
+<th>time</th>
+<th>noaa</th>
+<th>harpnum</th>
+<th>spots</th>
+<th>umbrae</th>
 <th>area_msh</th>
-<th>umbra_fraction</th>
+<th>positive_flux_mx</th>
+<th>negative_flux_mx</th>
+<th>signed_flux_mx</th>
+<th>unsigned_flux_mx</th>
+<th>quality_flags</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <th>0</th>
-<td>whole_spot</td>
+<td>2023-07-01 12:00:00</td>
+<td>19999</td>
+<td>9999</td>
 <td>1</td>
-<td>3.014863</td>
-<td>200.014884</td>
+<td>1</td>
 <td>29.861208</td>
-<td>0.156382</td>
+<td>2.875484e+19</td>
+<td>-2.875471e+19</td>
+<td>1.368809e+14</td>
+<td>5.750955e+19</td>
+<td>ok</td>
 </tr>
 </tbody>
 </table>
@@ -3358,7 +3371,7 @@
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1b224d6f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=15b97897">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3369,7 +3382,7 @@
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a1bc6c93">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bc1fb3a6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3407,7 +3420,7 @@
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bc5d43e3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a19b3148">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3418,7 +3431,7 @@
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=468b84b8">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4a971c97">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3429,10 +3442,11 @@
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="c1"># Replay the saved recipe and confirm identical measurement tables</span>
 <span class="n">recipe</span> <span class="o">=</span> <span class="n">folder</span> <span class="o">/</span> <span class="s2">"run_config.json"</span>
 <span class="n">plan</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">load_config</span><span class="p">(</span><span class="n">recipe</span><span class="p">,</span> <span class="n">out_dir</span><span class="o">=</span><span class="n">folder</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"tutorial-replay"</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="k">assert</span> <span class="ow">not</span> <span class="n">plan</span><span class="o">.</span><span class="n">summary</span><span class="p">()[</span><span class="s2">"blockers"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Blockers:"</span><span class="p">,</span> <span class="n">plan</span><span class="o">.</span><span class="n">summary</span><span class="p">()[</span><span class="s2">"blockers"</span><span class="p">])</span>
+
 <span class="n">repeated</span> <span class="o">=</span> <span class="n">plan</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
-<span class="n">pd</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_frame_equal</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">measure</span><span class="p">(),</span> <span class="n">repeated</span><span class="o">.</span><span class="n">measure</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Identical measurements in two verified runs"</span> <span class="k">if</span> <span class="n">repeated</span><span class="o">.</span><span class="n">verify</span><span class="p">()[</span><span class="s2">"ok"</span><span class="p">]</span> <span class="k">else</span> <span class="s2">"Verify replay"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Verify replay:"</span><span class="p">,</span> <span class="n">repeated</span><span class="o">.</span><span class="n">verify</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Measurements match:"</span><span class="p">,</span> <span class="n">catalog</span><span class="o">.</span><span class="n">measure</span><span class="p">()</span><span class="o">.</span><span class="n">equals</span><span class="p">(</span><span class="n">repeated</span><span class="o">.</span><span class="n">measure</span><span class="p">()))</span>
 </code></pre></div>
 </div>
 </div>
@@ -3445,7 +3459,9 @@
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Identical measurements in two verified runs
+<pre>Blockers: []
+Verify replay: {'ok': True, 'checked': 15, 'errors': [], 'gaps': 0}
+Measurements match: True
 </pre>
 </div>
 </div>
