@@ -300,11 +300,10 @@ def main():
         target = (base / path).resolve()
         if path.startswith("docs/") and source == ROOT:
             return "](" + match[1][5:] + ")"
-        if (
-            target.is_relative_to(ROOT / "docs")
-            or target.parent == ROOT
-            and target.name in ("TESTING.md", "VERIFICATION.md", "CHANGELOG.md")
-        ):
+        if target.parent == ROOT and target.name in ("TESTING.md", "VERIFICATION.md", "CHANGELOG.md"):
+            depth = len(page.parent.relative_to(DOCS).parts)
+            return "](" + "../" * depth + target.name + sep + fragment + ")"
+        if target.is_relative_to(ROOT / "docs"):
             return (
                 "](" + path.removeprefix("../") + sep + fragment + ")"
                 if page.parent == DOCS
