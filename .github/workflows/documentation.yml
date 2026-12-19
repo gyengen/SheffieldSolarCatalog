@@ -1,11 +1,15 @@
-name: Documentation preview
+name: Documentation build and publication
 on:
   push:
     branches: [master]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: ssc-documentation-publication
+  cancel-in-progress: false
 
 jobs:
   preview:
@@ -25,3 +29,11 @@ jobs:
           name: ssc-website-preview
           path: build/website/site/
           if-no-files-found: error
+      - name: Publish master documentation to gh-pages
+        if: github.ref == 'refs/heads/master'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: build/website/site
+          commit_message: Publish SSC documentation from ${{ github.sha }}
