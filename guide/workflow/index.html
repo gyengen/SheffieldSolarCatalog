@@ -17,10 +17,10 @@
       
       
       
-        <link rel="prev" href="../">
+        <link rel="prev" href="../setup/">
       
       
-        <link rel="next" href="../setup/">
+        <link rel="next" href="../analyse/">
       
       
         
@@ -31,7 +31,7 @@
     
     
       
-        <title>1. Plan and run a time series - Sheffield Solar Catalog</title>
+        <title>2. Plan and run a time series - Sheffield Solar Catalog</title>
       
     
     
@@ -126,7 +126,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              1. Plan and run a time series
+              2. Plan and run a time series
             
           </span>
         </div>
@@ -885,6 +885,33 @@
                   
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Typical setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
     
   
   
@@ -904,7 +931,7 @@
   <span class="md-ellipsis">
     
   
-  1. Plan and run a time series
+  2. Plan and run a time series
 
     
   </span>
@@ -921,7 +948,7 @@
   <span class="md-ellipsis">
     
   
-  1. Plan and run a time series
+  2. Plan and run a time series
 
     
   </span>
@@ -972,33 +999,6 @@
   
 </nav>
       
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../setup/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  2. Typical setup
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -2453,7 +2453,7 @@
   
 
 
-<h1 id="1-plan-and-run-a-time-series">1. Plan and run a time series<a class="headerlink" href="#1-plan-and-run-a-time-series" title="Permanent link">&para;</a></h1>
+<h1 id="2-plan-and-run-a-time-series">2. Plan and run a time series<a class="headerlink" href="#2-plan-and-run-a-time-series" title="Permanent link">&para;</a></h1>
 <p>A typical research study tracks an active region across multiple observations. In SSC, you first <strong>plan</strong> the request to check settings and storage estimates without starting downloads, and then <strong>run</strong> it to build a disk-backed catalogue.</p>
 <h2 id="1-define-and-preview-the-request">1. Define and preview the request<a class="headerlink" href="#1-define-and-preview-the-request" title="Permanent link">&para;</a></h2>
 <p>All timestamps in SSC are <strong>UTC</strong>, and the <code>end</code> time is <strong>exclusive</strong>. In the example below, we request three hourly observations on 1 July 2023 (11:59, 12:59, and 13:59 UTC) and ask for CSV, SQLite, PNG, and HTML outputs.</p>
@@ -2492,7 +2492,7 @@
 <p>SSC acquires the continuum images, magnetograms, and HARP bitmaps for each slot, runs U-Net whole-spot segmentation and K-means umbra separation, computes the requested measurements, and writes the outputs incrementally to <code>research-july/</code>.</p>
 <p>Wait until the run finishes, including final report generation. If a long run is interrupted, you can repeat the exact same request to resume from the last completed observation—see <a href="../../STREAMING/">Long runs and recovery</a>.</p>
 <hr />
-<p><a href="../setup/">Next: 2. Typical setup →</a></p>
+<p><a href="../analyse/">Next: 3. Inspect, analyse, and export →</a></p>
 
 
 

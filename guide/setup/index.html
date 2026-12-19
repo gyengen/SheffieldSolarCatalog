@@ -17,10 +17,10 @@
       
       
       
-        <link rel="prev" href="../workflow/">
+        <link rel="prev" href="../">
       
       
-        <link rel="next" href="../analyse/">
+        <link rel="next" href="../workflow/">
       
       
         
@@ -31,7 +31,7 @@
     
     
       
-        <title>2. Typical setup - Sheffield Solar Catalog</title>
+        <title>1. Typical setup - Sheffield Solar Catalog</title>
       
     
     
@@ -126,7 +126,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              2. Typical setup
+              1. Typical setup
             
           </span>
         </div>
@@ -885,33 +885,6 @@
                   
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../workflow/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  1. Plan and run a time series
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
     
   
   
@@ -931,7 +904,7 @@
   <span class="md-ellipsis">
     
   
-  2. Typical setup
+  1. Typical setup
 
     
   </span>
@@ -948,7 +921,7 @@
   <span class="md-ellipsis">
     
   
-  2. Typical setup
+  1. Typical setup
 
     
   </span>
@@ -985,10 +958,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-customise-a-run" class="md-nav__link">
+  <a href="#2-common-per-run-options" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. Customise a run
+        2. Common per-run options
       </span>
     </span>
   </a>
@@ -999,6 +972,33 @@
   
 </nav>
       
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. Plan and run a time series
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2423,10 +2423,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-customise-a-run" class="md-nav__link">
+  <a href="#2-common-per-run-options" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. Customise a run
+        2. Common per-run options
       </span>
     </span>
   </a>
@@ -2453,8 +2453,8 @@
   
 
 
-<h1 id="2-typical-setup">2. Typical setup<a class="headerlink" href="#2-typical-setup" title="Permanent link">&para;</a></h1>
-<p>In most studies, you save a few personal defaults once with <code>ssc.configure()</code> and pass run-specific options (like the date range and export formats) to <code>ssc.plan()</code>.</p>
+<h1 id="1-typical-setup">1. Typical setup<a class="headerlink" href="#1-typical-setup" title="Permanent link">&para;</a></h1>
+<p>In most studies, you save a few personal defaults once with <code>ssc.configure()</code> and pass run-specific options (like the date range and export formats) when planning a run in the next step.</p>
 <h2 id="1-save-your-personal-defaults">1. Save your personal defaults<a class="headerlink" href="#1-save-your-personal-defaults" title="Permanent link">&para;</a></h2>
 <p>Use <code>ssc.configure()</code> to store settings you want reused across sessions—for example, your registered JSOC email and compute device:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
@@ -2466,31 +2466,16 @@
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">ssc</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="n">email</span><span class="o">=</span><span class="s2">"you@example.com"</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">)</span>
 </span></code></pre></div>
 <p>If you are on a shared machine and do not want to save your email to disk, set <code>JSOC_EMAIL</code> in your terminal instead (<code>export JSOC_EMAIL="you@example.com"</code> on Linux/macOS, or <code>$env:JSOC_EMAIL="you@example.com"</code> in PowerShell).</p>
-<h2 id="2-customise-a-run">2. Customise a run<a class="headerlink" href="#2-customise-a-run" title="Permanent link">&para;</a></h2>
-<p>When planning a run with <code>ssc.plan()</code>, you can override any default or choose what to measure and export for that specific job. A typical setup selects:</p>
+<h2 id="2-common-per-run-options">2. Common per-run options<a class="headerlink" href="#2-common-per-run-options" title="Permanent link">&para;</a></h2>
+<p>When planning a time series in Step 2, a typical setup uses:</p>
 <ul>
 <li><strong><code>formats=("csv", "sqlite", "png", "html")</code></strong> — tabular exports, a queryable SQLite database, contour figures, and a summary report.</li>
 <li><strong><code>columns="basic"</code></strong> — the default measurement preset (or <code>"morphology"</code>, <code>"magnetic"</code>, <code>"quality"</code>, <code>"all"</code>).</li>
 <li><strong><code>quality="flag"</code></strong> — keeps observations with HMI quality flags and records them in <code>quality_flags</code> (use <code>"strict"</code> to skip flagged slots).</li>
 </ul>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">request</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-07-01 11:59:23"</span><span class="p">,</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-07-01 14:59:23"</span><span class="p">,</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">cadence</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">data_dir</span><span class="o">=</span><span class="s2">"hmi"</span><span class="p">,</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">out_dir</span><span class="o">=</span><span class="s2">"research-july"</span><span class="p">,</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">,</span> <span class="s2">"html"</span><span class="p">),</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">columns</span><span class="o">=</span><span class="s2">"basic"</span><span class="p">,</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">quality</span><span class="o">=</span><span class="s2">"flag"</span><span class="p">,</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="p">)</span>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="c1"># Execute the plan and save the catalogue into out_dir ("research-july/")</span>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
-</span></code></pre></div>
-<p>Calling <code>request.run()</code> processes the observations and saves the catalogue—tables, figures, HTML report, and internal index—into <code>research-july/</code>.</p>
 <p>For the complete list of all preferences, optional values, and parameters, see the <a href="../../CONFIGURATION/">Configuration reference</a> and <a href="../../PARAMETERS/">Parameters reference</a> in the <strong>Cookbook</strong>.</p>
 <hr />
-<p><a href="../analyse/">Next: 3. Inspect, analyse, and export →</a></p>
+<p><a href="../workflow/">Next: 2. Plan and run a time series →</a></p>
 
 
 

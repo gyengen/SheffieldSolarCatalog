@@ -20,7 +20,7 @@
         <link rel="prev" href="../start/troubleshooting/">
       
       
-        <link rel="next" href="./workflow/">
+        <link rel="next" href="./setup/">
       
       
         
@@ -888,14 +888,14 @@
   
   
     <li class="md-nav__item">
-      <a href="./workflow/" class="md-nav__link">
+      <a href="./setup/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  1. Plan and run a time series
+  1. Typical setup
 
     
   </span>
@@ -915,14 +915,14 @@
   
   
     <li class="md-nav__item">
-      <a href="./setup/" class="md-nav__link">
+      <a href="./workflow/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  2. Typical setup
+  2. Plan and run a time series
 
     
   </span>
@@ -2385,7 +2385,7 @@
 
 
 <h1 id="research-workflow">Research workflow<a class="headerlink" href="#research-workflow" title="Permanent link">&para;</a></h1>
-<p>Move from a single test observation to a complete scientific workflow: plan and run multi-observation time series, set up typical defaults, inspect and export results, recover interrupted jobs, and reproduce your study.</p>
+<p>Move from a single test observation to a complete scientific workflow: set up your personal defaults, plan and run a multi-observation time series, inspect and export results, recover interrupted jobs, and reproduce your study.</p>
 <h2 id="before-you-begin">Before you begin<a class="headerlink" href="#before-you-begin" title="Permanent link">&para;</a></h2>
 <p>Complete <a href="../start/">Getting started</a> so you have an active <code>ssc</code> Conda environment, the cached U-Net weights, and a registered JSOC email (or your own local HMI FITS files).</p>
 <h2 id="the-scientific-workflow">The scientific workflow<a class="headerlink" href="#the-scientific-workflow" title="Permanent link">&para;</a></h2>
@@ -2399,14 +2399,14 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="workflow/"><strong>1. Plan and run a time series</strong></a></td>
-<td>Generate a multi-observation catalogue.</td>
-<td>Define UTC time windows and cadences, preview storage and blockers with <code>ssc.plan()</code>, and run a catalogue.</td>
+<td><a href="setup/"><strong>1. Typical setup</strong></a></td>
+<td>Set personal defaults and common run options.</td>
+<td>Save defaults with <code>ssc.configure()</code>, review typical formats and presets, and link to the full references.</td>
 </tr>
 <tr>
-<td><a href="setup/"><strong>2. Typical setup</strong></a></td>
-<td>Set personal defaults and common run options.</td>
-<td>Save defaults with <code>ssc.configure()</code>, choose typical formats and column presets, and link to the full references.</td>
+<td><a href="workflow/"><strong>2. Plan and run a time series</strong></a></td>
+<td>Generate a multi-observation catalogue.</td>
+<td>Define UTC time windows and cadences, preview storage and blockers with <code>ssc.plan()</code>, and run <code>request.run()</code>.</td>
 </tr>
 <tr>
 <td><a href="analyse/"><strong>3. Inspect, analyse, and export</strong></a></td>
@@ -2425,7 +2425,7 @@
 </tr>
 </tbody>
 </table>
-<p><a href="workflow/">Start with Step 1: Plan and run a time series →</a></p>
+<p><a href="setup/">Start with Step 1: Typical setup →</a></p>
 
 
 
