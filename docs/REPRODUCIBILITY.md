@@ -1,4 +1,4 @@
-# 6. Reproduce and share
+# 5. Reproduce and share
 
 Every streamed SSC run records the software version, model digest, input checksums, and scientific options needed to reproduce or audit your results.
 

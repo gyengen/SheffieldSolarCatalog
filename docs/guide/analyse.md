@@ -1,4 +1,4 @@
-# 4. Inspect, analyse, and export
+# 3. Inspect, analyse, and export
 
 Once a run finishes, you can reopen the saved catalogue in any later Python session without repeating downloads or neural-network inference.
 
@@ -74,4 +74,4 @@ Always export into a fresh directory. When archiving or sharing results, keep th
 
 ---
 
-[Next: 5. Long runs and recovery →](../STREAMING.md)
+[Next: 4. Long runs and recovery →](../STREAMING.md)

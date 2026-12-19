@@ -1,4 +1,4 @@
-# 5. Long runs and recovery
+# 4. Long runs and recovery
 
 When you run a time series with `ssc.plan(...).run()` or `ssc.run(...)`, SSC processes **one observation at a time** and commits each completed slot immediately to an internal index (`.ssc/index.sqlite`). If your laptop sleeps, a network request drops, or a job hits a cluster time limit, completed work is preserved.
 
@@ -48,4 +48,4 @@ catalog.cleanup(dry_run=False)
 
 ---
 
-[Next: 6. Reproduce and share →](REPRODUCIBILITY.md)
+[Next: 5. Reproduce and share →](REPRODUCIBILITY.md)

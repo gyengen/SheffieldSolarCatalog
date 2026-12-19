@@ -50,4 +50,4 @@ Wait until the run finishes, including final report generation. If a long run is
 
 ---
 
-[Next: 2. Configure preferences →](../CONFIGURATION.md)
+[Next: 2. Typical setup →](setup.md)
