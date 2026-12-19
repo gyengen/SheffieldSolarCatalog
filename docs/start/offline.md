@@ -16,6 +16,10 @@ catalog = ssc.example("first-example", formats=("csv", "sqlite", "html"))
 print("Whole spots:", len(catalog.spots()))
 print("Umbrae:", len(catalog.umbrae()))
 print(catalog.verify())
+
+# Save a continuum plot with whole-spot and umbral contours
+fig = catalog[0].plot()
+fig.savefig("first-example/spot.png", bbox_inches="tight")
 ```
 
 Run the script from your activated `ssc` terminal:
@@ -30,7 +34,11 @@ SSC will create a synthetic continuum image and magnetogram, segment the test su
 
 In your terminal, you should see **1 whole spot**, **1 umbra**, and a verification dictionary with `ok: True` and `gaps: 0`, confirming that every exported file was written cleanly and matches its recorded checksums.
 
-Open `first-example/report.html` in your browser to see a visual summary of the run. Inside `first-example/`, you will also find:
+Open `first-example/spot.png` (or `first-example/report.html` in your browser) to visually check the segmented sunspot:
+
+![Synthetic sunspot with whole-spot and umbral contours](../assets/01_catalogue.png)
+
+Inside `first-example/`, you will also find:
 
 - **`catalog.csv`** — the main measurement table, containing one row per feature and image channel.
 - **`regions.csv`** — active-region counts and totals.

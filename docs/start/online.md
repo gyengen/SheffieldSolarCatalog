@@ -42,6 +42,10 @@ print(catalog.verify())
 region = catalog.select(noaa=13354)
 print(region.spots().head())
 print(region.umbrae()[["spot_id", "parent_spot_id"]].head())
+
+# Save a continuum plot of NOAA 13354 with whole-spot and umbral contours
+fig = region[0].plot()
+fig.savefig("july/noaa13354.png", bbox_inches="tight")
 ```
 
 Run the script from your activated `ssc` terminal:
@@ -54,6 +58,10 @@ Depending on JSOC server load, downloading the continuum image, magnetogram, and
 
 ## 3. Inspect the results
 
-When the script finishes, confirm that `catalog.verify()` reports `ok: True` and `gaps: 0`, then open `july/report.html` in your browser to inspect the detected sunspots, umbrae, and segmentation overlays.
+When the script finishes, confirm that `catalog.verify()` reports `ok: True` and `gaps: 0`, then open `july/noaa13354.png` or `july/report.html` in your browser to inspect the detected sunspots, umbrae, and segmentation overlays:
+
+![Whole-spot outlines in cyan and umbral outlines in pink for NOAA 13354](../assets/masks.png)
+
+*NOAA 13354 on 1 July 2023. SDO/HMI data courtesy of NASA/SDO and the HMI science team.*
 
 Keep the `hmi/` and `july/` folders—they are used directly in the [Real HMI examples](../gallery/index.md#real-hmi-observation). From here, you can also continue to the [User guide](../guide/index.md) to process multi-observation time series and customise outputs.
