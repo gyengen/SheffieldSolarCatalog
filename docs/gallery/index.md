@@ -1,16 +1,8 @@
-# Example gallery
+# Cookbook
 
-Start with [the real HMI examples](#real-hmi-observation) if you have a catalogue. The first two notebooks use generated data and run offline. The figures and tables below come from executing the notebooks during the documentation build. Use a clean copy in your own Jupyter environment with SSC installed.
+Start with [the real HMI examples](#real-hmi-observation) if you already have a catalogue from Getting started. The validation notebook below uses generated data and runs offline. The figures and tables come from executing the notebook during the documentation build. Use a clean copy in your own Jupyter environment with SSC installed.
 
-## 1. Build a catalogue
-
-[![Continuum view from the generated catalogue](../assets/01_catalogue.png)](01_catalogue.ipynb)
-
-Choose output columns, inspect the continuum and magnetic maps, and reproduce the measurement table from saved results. Finish by planning an HMI request without submitting it.
-
-[Read the walkthrough](01_catalogue.ipynb) · <a href="01_catalogue/01_catalogue.ipynb" download>Download the notebook</a>
-
-## 2. Check a measurement
+## Check a measurement
 
 [![Comparison of the masks used in the verification example](../assets/02_validation.png)](02_validation.ipynb)
 

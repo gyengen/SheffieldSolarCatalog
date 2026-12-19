@@ -56,4 +56,4 @@ When archiving a study or comparing two runs:
 
 ---
 
-Continue to the [Examples](gallery/index.md) to explore worked scientific analyses on the 1 July 2023 observation.
+[Next: Interactive notebook →](gallery/01_catalogue.ipynb) · Or continue to the [Cookbook](gallery/index.md) to explore worked scientific recipes on the 1 July 2023 observation.

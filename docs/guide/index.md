@@ -17,3 +17,5 @@ Complete [Getting started](../start/index.md) so you have an active `ssc` Conda 
 | [**5. Reproduce and share**](../REPRODUCIBILITY.md) | Archive and replay an exact study. | Inspect provenance files, replay a completed run, and save portable recipes. |
 
 [Start with Step 1: Typical setup →](setup.md)
+
+*(Prefer a runnable walkthrough with rendered tables and figures? Open the [Interactive notebook](../gallery/01_catalogue.ipynb).)*
