@@ -2425,8 +2425,7 @@
 <h1 id="1-plan-and-run-a-time-series">1. Plan and run a time series<a class="headerlink" href="#1-plan-and-run-a-time-series" title="Permanent link">&para;</a></h1>
 <p>A typical research study tracks an active region across multiple observations. In SSC, you first <strong>plan</strong> the request to check settings and storage estimates without starting downloads, and then <strong>run</strong> it to build a disk-backed catalogue.</p>
 <h2 id="1-define-and-preview-the-request">1. Define and preview the request<a class="headerlink" href="#1-define-and-preview-the-request" title="Permanent link">&para;</a></h2>
-<p>All timestamps in SSC are <strong>UTC</strong>, and the <code>end</code> time is <strong>exclusive</strong>. In the example below, we request three hourly observations on 1 July 2023 (11:59, 12:59, and 13:59 UTC), choose <code>columns="magnetic"</code>, and ask for CSV, SQLite, PNG, and HTML outputs.</p>
-<p>Setting <code>columns="magnetic"</code> selects the magnetic measurement preset instead of the default <code>"basic"</code> columns—in addition to spot position and area, SSC will export radial magnetic field statistics, signed and unsigned magnetic flux, and polarity imbalance.</p>
+<p>All timestamps in SSC are <strong>UTC</strong>, and the <code>end</code> time is <strong>exclusive</strong>. In the example below, we request three hourly observations on 1 July 2023 (11:59, 12:59, and 13:59 UTC) and ask for CSV, SQLite, PNG, and HTML outputs.</p>
 <p>Save this as <code>research_workflow.py</code> in your workspace (or run it interactively):</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
@@ -2438,14 +2437,13 @@
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">out_dir</span><span class="o">=</span><span class="s2">"research-july"</span><span class="p">,</span>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">local</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">,</span> <span class="s2">"html"</span><span class="p">),</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">columns</span><span class="o">=</span><span class="s2">"magnetic"</span><span class="p">,</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">progress</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="p">)</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">preview</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">preview</span><span class="p">)</span>
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="k">if</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"blockers"</span><span class="p">]:</span>
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">preview</span><span class="p">[</span><span class="s2">"blockers"</span><span class="p">])</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">progress</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="p">)</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="n">preview</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">preview</span><span class="p">)</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="k">if</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"blockers"</span><span class="p">]:</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">preview</span><span class="p">[</span><span class="s2">"blockers"</span><span class="p">])</span>
 </span></code></pre></div>
 <p>Calling <code>request.summary()</code> performs local checks only—it does not download FITS files or run inference. Inspect the printed dictionary before starting a long run:</p>
 <ul>
