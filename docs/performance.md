@@ -17,6 +17,6 @@ Inputs and model weights would be available locally before timing starts. JSOC q
 
 ## Planning work today
 
-The number and size of regions, spot complexity, optional field modelling and image exports can all change the cost. For a long study, time a small sample representative of your intended observations and output formats. Use that measured rate in [a processing plan](REPRODUCIBILITY.md#plan-record-and-replay). Treat the estimate as approximate.
+The number and size of regions, spot complexity, optional field modelling and image exports can all change the cost. For a long study, time a small sample representative of your intended observations and output formats. Use that measured rate in [a processing plan](REPRODUCIBILITY.md#1-save-and-replay-a-portable-recipe). Treat the estimate as approximate.
 
 The [verification report](../VERIFICATION.md) describes the checks performed on SSC. Its test durations include setup and checks and cannot predict the time required for a real observation.

@@ -4,7 +4,7 @@ How does the modelled horizontal field change with height? Reopen the catalogue 
 
 ## Run the example
 
-Use the single observation from [your first HMI run](../guide/index.md#start-with-one-hmi-observation). Run this code from the directory containing `july/`. The reference results use SSC 0.2.0.dev18 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.
+Use the single observation from [your first HMI run](../start/online.md). Run this code from the directory containing `july/`. The reference results use SSC 0.2.0.dev18 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.
 
 ```python
 import ssc

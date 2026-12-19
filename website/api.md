@@ -247,7 +247,7 @@ Check the group count before indexing. An empty catalogue has no first group. Us
 
 ## CatalogIndex | Select saved measurements
 
-Use [open_catalog](#ssc.open_catalog) to obtain a disk-backed index. Use `spots()` and `umbrae()` to count features once. This example selects NOAA 13354 from [the HMI walkthrough](../guide/index.md#start-with-one-hmi-observation).
+Use [open_catalog](#ssc.open_catalog) to obtain a disk-backed index. Use `spots()` and `umbrae()` to count features once. This example selects NOAA 13354 from [the HMI walkthrough](../start/online.md).
 
 ```python
 import ssc
@@ -283,7 +283,7 @@ for obs in ssc.load("hmi"):
     print(obs.time, len(obs.harps))
 ```
 
-The observation time is UTC. Check the [nominal slot and exposure time](../guide/index.md#start-with-one-hmi-observation) if a timestamp appears offset.
+The observation time is UTC. Check the [nominal slot and exposure time](../start/online.md) if a timestamp appears offset.
 
 ## HarpPatch | Identify numbered patches
 

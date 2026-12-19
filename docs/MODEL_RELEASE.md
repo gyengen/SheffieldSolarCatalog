@@ -56,7 +56,7 @@ If the weights are already local, run the environment suite to exercise the load
 ssc self-test --suite environment
 ```
 
-If the file is missing or a checksum fails, see [model troubleshooting](start/troubleshooting.md#model-and-device). For the normal workflow, continue to [your first HMI observation](guide/index.md#start-with-one-hmi-observation).
+If the file is missing or a checksum fails, see [model troubleshooting](start/troubleshooting.md#model-and-device). For the normal workflow, continue to [your first HMI observation](start/online.md).
 
 ## Model provenance and overrides
 
@@ -68,7 +68,7 @@ The [release tag](https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/
 
 The optional YOLO integration is subject to separate AGPL-3.0 terms. Review [licensing and reuse](about/licensing.md#models-and-third-party-code) before redistributing the integration or checkpoint.
 
-After the [HMI walkthrough](guide/index.md#start-with-one-hmi-observation), check that `hmi/` contains one `*.continuum.fits`, one `*.magnetogram.fits` and all corresponding `*.bitmap.fits` files. Keep the original filenames. Save [yolo_model.pt](https://github.com/gyengen/SheffieldSolarCatalog/releases/download/models-2026-12-15/yolo_model.pt) in `ssc-work`. Run this optional CPU diagnostic separately using either the terminal or Python. It recomputes the U-Net prediction and leaves all catalogue products untouched.
+After the [HMI walkthrough](start/online.md), check that `hmi/` contains one `*.continuum.fits`, one `*.magnetogram.fits` and all corresponding `*.bitmap.fits` files. Keep the original filenames. Save [yolo_model.pt](https://github.com/gyengen/SheffieldSolarCatalog/releases/download/models-2026-12-15/yolo_model.pt) in `ssc-work`. Run this optional CPU diagnostic separately using either the terminal or Python. It recomputes the U-Net prediction and leaves all catalogue products untouched.
 
 ```bash
 python -m ssc.yolo_check hmi --yolo yolo_model.pt --report check.json
