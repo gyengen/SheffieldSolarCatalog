@@ -1634,7 +1634,7 @@
   <span class="md-ellipsis">
     
   
-  Choose outputs and formats
+  Catalogue structure and formats
 
     
   </span>
@@ -1820,6 +1820,45 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Optional model tables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#magnetic_structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>magnetic_structure</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#potential_field" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>potential_field</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decay_index" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>decay_index</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -2016,7 +2055,7 @@
   <span class="md-ellipsis">
     
   
-  Observations and options
+  Data classes and options
 
     
   </span>
@@ -2575,6 +2614,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Optional model tables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#magnetic_structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>magnetic_structure</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#potential_field" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>potential_field</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decay_index" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>decay_index</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
       </ul>
@@ -2936,31 +3014,58 @@
 <p>Warnings include near_limb (μ below 0.3 or unavailable), area_mismatch (fraction above 0.01), missing_geometry, cutout_edge, missing_samples, no_background, unsplit, legacy no_umbra, flux_unavailable and overlapping_harp. These thresholds are screening choices, not instrument uncertainty estimates. All records in a HARP sharing any detected pixels receive the overlap flag. A mask touching only the interior bitmap boundary may still be truncated.</p>
 <h3 id="active-region-properties">Active-region properties<a class="headerlink" href="#active-region-properties" title="Permanent link">&para;</a></h3>
 <p>Regional totals use only whole-spot continuum areas and whole-spot magnetic fluxes, with counts of distinct local spots and cores from continuum rows. Any unavailable contribution makes the corresponding total unavailable. A quiet patch has zero detected spot area and flux, which says nothing about the magnetic field outside spots. Regional quality combines all feature warnings. Never add regional totals across overlapping HARPs without resolving shared pixels.</p>
-<p>For optional polarity separation, tilt and polarity inversion lines, see <a href="../POTENTIAL/#magnetic_structure">magnetic structure</a>. These diagnostics use the full rectangular patch, including quiet pixels.</p>
+<p>For optional polarity separation, tilt and polarity inversion lines, see <a href="#magnetic_structure"><code>magnetic_structure</code></a>. These diagnostics use the full rectangular patch, including quiet pixels.</p>
 <h3 id="optional-model-tables">Optional model tables<a class="headerlink" href="#optional-model-tables" title="Permanent link">&para;</a></h3>
+<p>When <code>extrapolation</code> is enabled, SSC writes three experimental model tables (<code>height_mm</code> is in megametres, Mm). Check model <code>quality_flags</code> separately from feature flags. See <a href="../POTENTIAL/">Magnetic structure and potential fields</a> for the underlying equations and solver assumptions.</p>
+<h4 id="magnetic_structure"><code>magnetic_structure</code><a class="headerlink" href="#magnetic_structure" title="Permanent link">&para;</a></h4>
+<p>Calculated over the whole rectangular HARP footprint on the remapped photospheric grid, including quiet pixels.</p>
+<ul>
+<li><strong>Polarity inversion line (PIL):</strong> Zero contour after Gaussian smoothing with σ = 1 Mm; length is the sum of contour segment lengths. Strong segments have smoothed horizontal gradient magnitude ≥ 50 G/Mm. Near-PIL flux sums unsigned radial flux within 15 Mm of rasterised strong segments (operational definitions, not the Schrijver R parameter).</li>
+<li><strong>Bipolar geometry:</strong> <code>polarity_separation_mm</code> connects opposite polarity centres weighted by absolute field; <code>tilt_deg</code> is the undirected angle from local west towards north in [−90°, 90°) (undefined for unipolar regions).</li>
+<li><strong>Field &amp; coverage:</strong> <code>flux_imbalance</code> (signed/unsigned flux), mean absolute horizontal gradient of unsmoothed vertical field (<code>G/Mm</code>), grid centre in Stonyhurst degrees, resolution, and usable sample fractions.</li>
+</ul>
+<h4 id="potential_field"><code>potential_field</code><a class="headerlink" href="#potential_field" title="Permanent link">&para;</a></h4>
+<p>Each region has <code>spot_id</code> zero; other IDs match the label map. Sampling uses vertical columns above each remapped mask (do not sum region, whole spots, and nested components). The <code>basic</code> model preset selects <code>mean_bz</code>, <code>mean_bh</code>, <code>mean_b</code>, <code>unsigned_flux_mx</code>, and <code>energy_density</code>.</p>
 <table>
 <thead>
 <tr>
-<th>Table</th>
-<th>What one row describes</th>
+<th>Fields</th>
+<th>Definition</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="../POTENTIAL/#magnetic_structure">magnetic_structure</a></td>
-<td>Remapped photospheric patch, including non-spot pixels</td>
+<td>mean_bz, mean_abs_bz, mean_bh, mean_b</td>
+<td>Mean vertical, absolute vertical, horizontal magnitude and total magnitude in G</td>
 </tr>
 <tr>
-<td><a href="../POTENTIAL/#potential_field">potential_field</a></td>
-<td>A region or feature footprint at one height</td>
+<td>max_b, std_b</td>
+<td>Maximum and population standard deviation of total field magnitude in G</td>
 </tr>
 <tr>
-<td><a href="../POTENTIAL/#decay_index">decay_index</a></td>
-<td>Horizontal field decay above the polarity inversion line at one height</td>
+<td>positive_flux_mx, negative_flux_mx, signed_flux_mx, unsigned_flux_mx</td>
+<td>Vertical flux through the selected horizontal footprint in Mx (negative contribution retains its sign)</td>
+</tr>
+<tr>
+<td>flux_imbalance, polarity_separation_mm, mean_gradient_g_mm</td>
+<td>Same definitions as on the photospheric grid, applied to each layer</td>
+</tr>
+<tr>
+<td>inclination_deg</td>
+<td>Mean acute angle to the local vertical, excluding zero vectors</td>
+</tr>
+<tr>
+<td>energy_density, magnetic_pressure</td>
+<td>Mean B²/(8π) in erg/cm³ or dyn/cm² in Gaussian cgs</td>
+</tr>
+<tr>
+<td>potential_energy_erg</td>
+<td>Cumulative potential energy in the sampled vertical column (trapezoidal integration from zero to each height; does not measure free energy or currents)</td>
 </tr>
 </tbody>
 </table>
-<p>In these tables <code>height_mm</code> is in megametres (Mm). Check model flags separately from feature flags. See the <a href="../gallery/modelling/">height profile example</a>.</p>
+<h4 id="decay_index"><code>decay_index</code><a class="headerlink" href="#decay_index" title="Permanent link">&para;</a></h4>
+<p>Samples mean horizontal field over pixels nearest the midpoints of photospheric PIL segments. The index is −d ln(mean Bh)/d ln(height) using three-point derivatives on the log-height grid (undefined at height 0; requires at least three consecutive positive heights with field above 10⁻¹⁰ G). <code>h10_mm</code>, <code>h15_mm</code>, and <code>h20_mm</code> record the first upward crossings of 1.0, 1.5, and 2.0, linearly interpolated in log height.</p>
 <h2 id="images-and-provenance">Images and provenance<a class="headerlink" href="#images-and-provenance" title="Permanent link">&para;</a></h2>
 <p><code>model.harp_member_codes</code> records the accepted HMI bitmap values.
 Each entry in <code>observations[].alignment.harps[]</code> reports <code>member_pixels</code> on

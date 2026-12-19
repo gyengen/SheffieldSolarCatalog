@@ -31,7 +31,7 @@
     
     
       
-        <title>Choose outputs and formats - Sheffield Solar Catalog</title>
+        <title>Catalogue structure and formats - Sheffield Solar Catalog</title>
       
     
     
@@ -126,7 +126,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Choose outputs and formats
+              Catalogue structure and formats
             
           </span>
         </div>
@@ -1643,7 +1643,7 @@
   <span class="md-ellipsis">
     
   
-  Choose outputs and formats
+  Catalogue structure and formats
 
     
   </span>
@@ -1660,7 +1660,7 @@
   <span class="md-ellipsis">
     
   
-  Choose outputs and formats
+  Catalogue structure and formats
 
     
   </span>
@@ -1686,10 +1686,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#choose-the-right-table" class="md-nav__link">
+  <a href="#1-table-levels" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Choose the right table
+        1. Table levels
       </span>
     </span>
   </a>
@@ -1697,10 +1697,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#try-a-complete-example-offline" class="md-nav__link">
+  <a href="#2-export-formats" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Try a complete example offline
+        2. Export formats
       </span>
     </span>
   </a>
@@ -1708,21 +1708,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#change-your-mind-without-repeating-inference" class="md-nav__link">
+  <a href="#3-directory-layout-and-provenance-files" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Change your mind without repeating inference
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#files-and-coverage" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Files and coverage
+        3. Directory layout and provenance files
       </span>
     </span>
   </a>
@@ -1933,7 +1922,7 @@
   <span class="md-ellipsis">
     
   
-  Observations and options
+  Data classes and options
 
     
   </span>
@@ -2384,10 +2373,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#choose-the-right-table" class="md-nav__link">
+  <a href="#1-table-levels" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Choose the right table
+        1. Table levels
       </span>
     </span>
   </a>
@@ -2395,10 +2384,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#try-a-complete-example-offline" class="md-nav__link">
+  <a href="#2-export-formats" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Try a complete example offline
+        2. Export formats
       </span>
     </span>
   </a>
@@ -2406,21 +2395,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#change-your-mind-without-repeating-inference" class="md-nav__link">
+  <a href="#3-directory-layout-and-provenance-files" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Change your mind without repeating inference
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#files-and-coverage" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Files and coverage
+        3. Directory layout and provenance files
       </span>
     </span>
   </a>
@@ -2447,117 +2425,74 @@
   
 
 
-<h1 id="choosing-your-results">Choosing your results<a class="headerlink" href="#choosing-your-results" title="Permanent link">&para;</a></h1>
-<p><code>formats</code> selects file types. <code>columns</code> selects the public measurements. <code>include_regions</code> switches the separate regional tables on or off. These options leave detection and scientific settings unchanged.</p>
-<p>The default <code>basic</code> view includes experimental unsigned flux. For a geometry-only table choose <code>columns=["lat_deg", "lon_deg", "area_msh", "quality_flags"]</code>. See the <a href="../DATA_DICTIONARY/">data dictionary</a> for units and definitions, the <a href="../POTENTIAL/#data-products">optional magnetic tables</a> for model outputs and the <a href="../VERIFICATION/">verification results</a> for the checks performed. A streamed run also saves <code>METHODS.md</code>, <code>CITATION.bib</code> and <code>run_config.json</code>. Distribute <code>catalog_metadata.json</code> with every CSV to retain definitions and scientific status.</p>
-<h2 id="choose-the-right-table">Choose the right table<a class="headerlink" href="#choose-the-right-table" title="Permanent link">&para;</a></h2>
+<h1 id="catalogue-structure-and-formats">Catalogue structure and formats<a class="headerlink" href="#catalogue-structure-and-formats" title="Permanent link">&para;</a></h1>
+<p>A saved SSC catalogue organises solar measurements, segmentation masks, and provenance into structured tables and export formats. Use the <a href="../DATA_DICTIONARY/">Data dictionary</a> for exact field definitions, units, and quality flags.</p>
+<h2 id="1-table-levels">1. Table levels<a class="headerlink" href="#1-table-levels" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>You want to inspect</th>
-<th>Start with</th>
-<th>What to keep in mind</th>
+<th>Table / view</th>
+<th>What one row represents</th>
+<th>Python access</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Requested times and failures</td>
+<td><strong>Coverage</strong></td>
+<td>One requested UTC time slot (<code>detections</code>, <code>no_spots</code>, <code>no_numbered_harp</code>, <code>missing_*</code>, <code>rejected_quality</code>, <code>failed</code>, or <code>pending</code>).</td>
 <td><code>catalog.coverage()</code></td>
-<td>A missing slot differs from a processed quiet patch</td>
 </tr>
 <tr>
-<td>Regional totals</td>
+<td><strong>Regions</strong></td>
+<td>Active-region totals per exposure, NOAA number, and HARP patch.</td>
 <td><code>catalog.regions()</code></td>
-<td>Check overlapping HARPs before adding regions</td>
 </tr>
 <tr>
-<td>One record per spot or core</td>
-<td><code>catalog.spots()</code> or <code>catalog.umbrae()</code></td>
-<td>For magnetic means use <code>columns="magnetic"</code></td>
+<td><strong>Whole spots / Umbrae</strong></td>
+<td>One detected feature per exposure (joining continuum geometry and magnetic flux).</td>
+<td><code>catalog.spots()</code>, <code>catalog.umbrae()</code></td>
 </tr>
 <tr>
-<td>Image-specific values</td>
+<td><strong>Image rows</strong></td>
+<td>One feature in one image channel (<code>continuum</code> or <code>magnetogram</code>) and mask (<code>whole_spot</code>, <code>umbra</code>, or <code>penumbra_only</code>).</td>
 <td><code>catalog.measure()</code></td>
-<td>Filter by <code>obs_type</code> and <code>feature</code> before aggregating</td>
 </tr>
 <tr>
-<td>Modelled profiles</td>
-<td><code>catalog.atmospheric_table("potential_field")</code></td>
-<td>Requires stored model results</td>
+<td><strong>Optional model tables</strong></td>
+<td>Experimental photospheric structure and potential-field height profiles (<code>magnetic_structure</code>, <code>potential_field</code>, <code>decay_index</code>).</td>
+<td><code>catalog.atmospheric_table(...)</code></td>
 </tr>
 </tbody>
 </table>
-<p><a href="../gallery/#real-hmi-observation">Explore the HMI examples</a> for worked selections from a real catalogue.</p>
-<h2 id="try-a-complete-example-offline">Try a complete example offline<a class="headerlink" href="#try-a-complete-example-offline" title="Permanent link">&para;</a></h2>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">example</span><span class="p">(</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="s2">"output-example"</span><span class="p">,</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"html"</span><span class="p">),</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"area_msh"</span><span class="p">,</span> <span class="s2">"unsigned_flux_mx"</span><span class="p">,</span> <span class="s2">"umbra_fraction"</span><span class="p">],</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">)</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">spots</span><span class="p">())</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">umbrae</span><span class="p">())</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">regions</span><span class="p">())</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">quality_report</span><span class="p">())</span>
-</span></code></pre></div>
-<p>Open <code>report.html</code> in a browser. The <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/examples/reference/report.html">bundled sample</a> runs without a server. It uses generated data and a deterministic mask. The same output options work with <code>ssc.run</code>, <code>ssc.plan</code>, <code>Catalog.save</code> and <code>CatalogIndex.export</code>.</p>
-<table>
-<thead>
-<tr>
-<th>Choice</th>
-<th>Intended use</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>"basic"</code></td>
-<td>Default table with identifiers, area, location, unsigned flux, flags and area method</td>
-</tr>
-<tr>
-<td><code>"magnetic"</code></td>
-<td>Field and intensity means with units, four fluxes, coverage and magnetic centroid</td>
-</tr>
-<tr>
-<td><code>"morphology"</code></td>
-<td>Shape, position, umbral structure and contrast</td>
-</tr>
-<tr>
-<td><code>"quality"</code></td>
-<td>Measurement coverage, geometry, segmentation scores and warnings</td>
-</tr>
-<tr>
-<td><code>"all"</code></td>
-<td>All available columns, including the independent area estimator</td>
-</tr>
-<tr>
-<td>List of exact names</td>
-<td>Only the measurements requested, plus essential identifiers and the area method</td>
-</tr>
-</tbody>
-</table>
-<p>Run <code>print(ssc.output_columns("all"))</code> to see the names. <code>ssc.output_columns(["area_msh"])</code> previews a minimal table. SSC retains time, NOAA number, HARP number, feature, local spot ID, observation type and area method. SQLite also retains the primary key. For umbral associations include <code>parent_spot_id</code> in a custom export. Add <code>unit</code> when selecting field or intensity statistics.</p>
-<h2 id="change-your-mind-without-repeating-inference">Change your mind without repeating inference<a class="headerlink" href="#change-your-mind-without-repeating-inference" title="Permanent link">&para;</a></h2>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="s2">"output-example"</span><span class="p">)</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">region</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">noaa</span><span class="o">=</span><span class="mi">19999</span><span class="p">)</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">region</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"field-study"</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"sqlite"</span><span class="p">),</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"magnetic"</span><span class="p">)</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">region</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"areas"</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="s2">"csv"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"area_msh"</span><span class="p">],</span> <span class="n">include_regions</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">region</span><span class="o">.</span><span class="n">report</span><span class="p">(</span><span class="s2">"selected.html"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"morphology"</span><span class="p">,</span> <span class="n">max_regions</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">fig</span> <span class="o">=</span> <span class="n">region</span><span class="o">.</span><span class="n">plot_evolution</span><span class="p">(</span><span class="s2">"unsigned_flux_mx"</span><span class="p">)</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"flux.png"</span><span class="p">)</span>
-</span></code></pre></div>
-<p>Use a fresh export directory each time. The default streamed run keeps every measurement in its private index. Preserve the complete run directory for future exports and keep the original FITS files to redraw images. Compact exports reduce public file size. They do not reduce the private index. Older runs can only supply measurements that were stored. Missing fields in a re-export of an older index remain blank. Start a fresh run for the new scientific measurements.</p>
-<p><code>catalog.measure()</code> returns all image rows. <code>spots()</code> and <code>umbrae()</code> return one record per feature, joining magnetic flux to continuum geometry. Use the magnetic preset for magnetic means. Other presets use continuum statistics. <code>regions()</code> returns one row per exposure, NOAA and HARP. <code>plot_evolution()</code> shows each patch separately. It does not track individual spots. These convenience methods load the selection into memory. Select a subset or use <code>iter_measurements()</code> and streamed exports on long runs.</p>
-<h2 id="files-and-coverage">Files and coverage<a class="headerlink" href="#files-and-coverage" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>Counting features:</strong> Always count whole spots or umbrae from <code>spots()</code> / <code>umbrae()</code> (or the <code>features</code> view in SQLite) rather than <code>catalog.measure()</code>, which includes separate rows for each image channel and mask.</p>
+</blockquote>
+<h2 id="2-export-formats">2. Export formats<a class="headerlink" href="#2-export-formats" title="Permanent link">&para;</a></h2>
+<p>SSC writes any combination of the following formats (selected via <code>formats</code> in <a href="../PARAMETERS/">Parameters reference</a>):</p>
 <ul>
-<li><code>csv</code> writes <code>catalog.csv</code> and optionally <code>regions.csv</code>. <code>sqlite</code> provides the <code>spots</code> table and optionally <code>regions</code>. Streamed SQLite snapshots also offer the continuum-only <code>features</code> view, run metadata and coverage.</li>
-<li><code>parquet</code> writes compressed tables with UTC timestamps. Install the extra with <code>python -m pip install ".[parquet]"</code>.</li>
-<li><code>png</code>, <code>pdf</code> and <code>fits</code> use the existing image settings. Column selection applies to table products. FITS files retain label maps and geometry.</li>
-<li><code>html</code> creates a self-contained preview with up to 500 regional records, 200 image measurement rows, 100 flagged or missing slots and 20 illustrated records. The first available exposure supplies the full-disc overview. The report shows selected area or unsigned flux trends when requested. Coverage, environment and stage times refer to the run. Stage timers can overlap. Use the tables for full analysis.</li>
-<li>Regional tables keep identification, counts and flags plus the requested area in MSH or magnetic fluxes. Summing overlapping HARPs can double count spots. Use <code>quality_flags</code> to inspect warnings. A missing slot has no region measurement. A processed empty numbered patch has zero detected spots.</li>
+<li><strong><code>csv</code></strong> — writes <code>catalog.csv</code> (feature rows) and optionally <code>regions.csv</code> (active-region summaries). Distribute <code>catalog_metadata.json</code> alongside CSV files to retain field definitions and provenance.</li>
+<li><strong><code>sqlite</code></strong> — writes <code>catalog.sqlite</code> containing the <code>spots</code>, <code>regions</code>, <code>coverage</code>, and <code>metadata</code> tables plus a continuum-only <code>features</code> view.</li>
+<li><strong><code>parquet</code></strong> — writes compressed <code>catalog.parquet</code> and <code>regions.parquet</code> tables with UTC timestamps (requires the optional <code>pyarrow</code> dependency: <code>pip install ".[parquet]"</code>).</li>
+<li><strong><code>fits</code></strong> — writes per-region prepared continuum and magnetogram FITS cutouts alongside <code>WHOLE_SPOT</code>, <code>UMBRA</code>, <code>PENUMBRA_ONLY</code>, <code>LAT</code>, and <code>LON</code> extensions, preserving WCS and ROI headers.</li>
+<li><strong><code>png</code> / <code>pdf</code></strong> — renders annotated region cutouts with whole-spot and umbral contours (and optional full-disc overviews when <code>full_disk=True</code>).</li>
+<li><strong><code>html</code></strong> — creates a self-contained <code>report.html</code> summary with coverage, plots, and sample tables (up to 500 regional records, 200 image rows, 100 flagged/missing slots, and 20 illustrated records).</li>
 </ul>
-<p>For command-line runs use <code>--formats csv sqlite html --columns magnetic</code> or <code>--columns area_msh,unsigned_flux_mx --no-regions</code>. See the <a href="../DATA_DICTIONARY/">data dictionary</a> for equations and units.</p>
-<p>For the July reference run, inspect <code>july/products/&lt;id&gt;/AR2023-07-01/png/</code> for the file containing <code>13354.H9729.continuum</code>. The corresponding <code>fits/</code> directory contains prepared cutouts and labelled masks when FITS output is selected. Keep the hidden <code>.ssc</code> index with the complete run directory.</p>
+<h2 id="3-directory-layout-and-provenance-files">3. Directory layout and provenance files<a class="headerlink" href="#3-directory-layout-and-provenance-files" title="Permanent link">&para;</a></h2>
+<p>A streamed run directory (such as <code>research-july/</code>) contains both public exports and internal state:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>research-july/
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── catalog.csv                 # Feature measurement table (when csv selected)
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── regions.csv                 # Regional summary table (when include_regions=True)
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>├── catalog.sqlite              # Queryable SQLite export (when sqlite selected)
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>├── report.html                 # Standalone HTML summary (when html selected)
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>├── catalog_metadata.json       # Full manifest: definitions, coverage, SHA-256 digests
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>├── run_config.json             # Portable recipe for ssc.load_config() / ssc replay
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>├── METHODS.md                  # Auto-generated plain-text methods summary
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>├── CITATION.bib                # BibTeX entries for SSC and segmentation methods
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>├── products/                   # Immutable per-attempt image/FITS outputs
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>└── .ssc/
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    └── index.sqlite            # Internal streaming index used by ssc.open_catalog() and resume
+</span></code></pre></div>
+<p>Keep the hidden <code>.ssc/</code> directory and raw FITS inputs (<code>data_dir</code>) with the run if you plan to reopen, resume, re-export, or verify the catalogue later.</p>
 
 
 

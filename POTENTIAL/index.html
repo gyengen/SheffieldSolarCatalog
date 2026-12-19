@@ -1625,45 +1625,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Data products">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#magnetic_structure" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        magnetic_structure
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#potential_field" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        potential_field
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#decay_index" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        decay_index
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -1792,7 +1753,7 @@
   <span class="md-ellipsis">
     
   
-  Choose outputs and formats
+  Catalogue structure and formats
 
     
   </span>
@@ -2000,7 +1961,7 @@
   <span class="md-ellipsis">
     
   
-  Observations and options
+  Data classes and options
 
     
   </span>
@@ -2509,45 +2470,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Data products">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#magnetic_structure" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        magnetic_structure
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#potential_field" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        potential_field
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#decay_index" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        decay_index
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -2634,53 +2556,7 @@
 </span></code></pre></div>
 <p>Stored atmospheric tables can be read and selected without raw images. Recomputing and plotting field layers require the original magnetograms and saved labels. Post-processing accepts eager catalogues too. It holds summary rows for the whole selection in memory. Select one region or interval for large studies. For many observations, use the default streamed run and <code>formats</code>. Set <code>save_cube=True</code> only when needed. It stores compressed, ordered NPZ layers with bx, by, bz in G, height, pixel spacing, centre latitude and longitude, boundary validity and region footprint. A post-processing cube requires a fresh output directory. <code>plot</code> takes a zero-based group index and any of bx, by, bz, bh or b. Use <code>plot_profile(..., feature="umbra", spot_id=1)</code> for a specific local ID. Identities are local to each exposure.</p>
 <h2 id="data-products">Data products<a class="headerlink" href="#data-products" title="Permanent link">&para;</a></h2>
-<p>Time is UTC. Each record includes NOAA and HARP identifiers, solver device and warnings. Exported CSV, SQLite and optional Parquet use the same three names. The HTML preview shows the first available model profile and limited table samples. The private index stores model rows by HARP. They are separate from the 13-column default catalogue. The run's <code>include_regions</code> switch controls the ordinary region summary. The <code>targets</code> option controls the model footprints.</p>
-<h3 id="magnetic_structure">magnetic_structure<a class="headerlink" href="#magnetic_structure" title="Permanent link">&para;</a></h3>
-<p>Calculated over the whole rectangular HARP footprint on the remapped photospheric grid, including quiet pixels. The polarity inversion line (PIL) is the zero contour after Gaussian smoothing with σ = 1 Mm. Its length is the sum of contour segment lengths. Strong segments have a smoothed horizontal gradient magnitude of at least 50 G/Mm. The near-PIL measurement sums unsigned radial flux within 15 Mm of rasterised strong segments in the footprint. These are operational definitions, not the Schrijver R parameter. The PIL search includes weak-field zero crossings. Inspect noise sensitivity before interpreting lengths.</p>
-<p>The bipolar axis connects opposite polarity centres weighted by absolute field. Separation is in Mm and tilt is the undirected angle from local west towards north in [−90°, 90°). Unipolar regions have no separation or tilt. Flux imbalance is signed divided by unsigned flux. The mean absolute horizontal gradient of the unsmoothed vertical component is in G/Mm. The table includes the grid centre in Stonyhurst degrees, resolution, fractions of usable grid samples inside the region and across the entire domain, and the full-domain imbalance.</p>
-<h3 id="potential_field">potential_field<a class="headerlink" href="#potential_field" title="Permanent link">&para;</a></h3>
-<p>Each region has spot ID zero. Other IDs match the original label map. Sampling uses vertical columns above each remapped mask. The photospheric reference in this table is the remapped boundary. Its area and flux may differ from the native spherical pixel measurements. Never sum the region, whole spots and their nested components.</p>
-<table>
-<thead>
-<tr>
-<th>Fields</th>
-<th>Definition</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>mean_bz, mean_abs_bz, mean_bh, mean_b</td>
-<td>Mean vertical, absolute vertical, horizontal magnitude and total magnitude in G</td>
-</tr>
-<tr>
-<td>max_b, std_b</td>
-<td>Maximum and population standard deviation of total field magnitude in G</td>
-</tr>
-<tr>
-<td>positive_flux_mx, negative_flux_mx, signed_flux_mx, unsigned_flux_mx</td>
-<td>Vertical flux through the selected horizontal footprint in Mx. The negative contribution retains its sign.</td>
-</tr>
-<tr>
-<td>flux_imbalance, polarity_separation_mm, mean_gradient_g_mm</td>
-<td>Same definitions as on the photospheric grid, applied to each layer</td>
-</tr>
-<tr>
-<td>inclination_deg</td>
-<td>Mean acute angle to the local vertical, excluding zero vectors</td>
-</tr>
-<tr>
-<td>energy_density, magnetic_pressure</td>
-<td>Mean B²/(8π) in erg/cm³ or dyn/cm² in Gaussian cgs</td>
-</tr>
-<tr>
-<td>potential_energy_erg</td>
-<td>Cumulative potential energy in the sampled vertical column, trapezoidal integration from zero to each height. Check convergence with denser sampling.</td>
-</tr>
-</tbody>
-</table>
-<p>The basic preset selects mean_bz, mean_bh, mean_b, unsigned_flux_mx and energy_density. Choose <code>columns="all"</code> on the model for every metric, or specify a list. Energy here cannot estimate free energy or magnetic currents.</p>
-<h3 id="decay_index">decay_index<a class="headerlink" href="#decay_index" title="Permanent link">&para;</a></h3>
-<p>The solver samples the mean horizontal field over pixels nearest the midpoints of the photospheric PIL segments. The index is −d ln(mean Bh)/d ln(height). It uses three-point derivatives on the requested log-height grid, with one-sided endpoints. At least three consecutive positive heights with field above 10⁻¹⁰ G are required. The index at zero is undefined. Missing samples interrupt the derivative. The columns h10_mm, h15_mm and h20_mm repeat the first upward crossings of 1.0, 1.5 and 2.0, linearly interpolated in log height. Missing crossings are blank. These are model diagnostics. A fixed threshold cannot diagnose an eruption. For scientific context see <a href="https://arxiv.org/abs/1712.05106">Baumgartner, Thalmann and Veronig</a>.</p>
+<p>Time is UTC. Each record includes NOAA and HARP identifiers, solver device, and quality warnings. Exported CSV, SQLite, and optional Parquet use the three model table names (<code>magnetic_structure</code>, <code>potential_field</code>, and <code>decay_index</code>). See <a href="../DATA_DICTIONARY/#optional-model-tables">Optional model tables</a> in the Data dictionary for all column definitions and numerical conventions.</p>
 <h2 id="numerical-conventions-and-limitations">Numerical conventions and limitations<a class="headerlink" href="#numerical-conventions-and-limitations" title="Permanent link">&para;</a></h2>
 <ul>
 <li>The local west–north orthographic grid uses 0.5 Mm pixels. The calculation uses the surrounding magnetogram, including both polarities outside spots, and requests a margin up to 100 Mm on each side. Nearest-neighbour labels preserve IDs. The field is bilinearly interpolated. In streaming regional mode the line-of-sight field is interpolated before radial conversion. Reopened prepared maps use the reverse order. Small interpolation differences are possible.</li>
