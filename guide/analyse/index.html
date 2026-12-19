@@ -2514,7 +2514,7 @@
 </span></code></pre></div>
 <p>Inspect evolution plots alongside <code>coverage()</code> and <code>quality_flags</code>. Note that magnetic measurements and potential-field products are experimental.</p>
 <h2 id="4-export-a-subset-or-standalone-report">4. Export a subset or standalone report<a class="headerlink" href="#4-export-a-subset-or-standalone-report" title="Permanent link">&para;</a></h2>
-<p>You can export a filtered selection (such as a single NOAA active region) to its own clean directory or standalone HTML report:</p>
+<p>You can export a filtered selection (such as a single NOAA active region) to its own clean directory or standalone HTML report using the same <code>formats</code> and <code>columns</code> options described in <a href="../../PARAMETERS/">Parameters and options</a>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">region</span><span class="o">.</span><span class="n">export</span><span class="p">(</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="s2">"noaa-13354-results"</span><span class="p">,</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"sqlite"</span><span class="p">),</span>

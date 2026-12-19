@@ -2599,12 +2599,11 @@
 <li><code>SSC_CONFIG_FILE</code> — uses a separate preferences JSON file for a project</li>
 </ul>
 <h3 id="local-fits-files">Local FITS files<a class="headerlink" href="#local-fits-files" title="Permanent link">&para;</a></h3>
-<p>If you already have HMI FITS files on disk, keep their original JSOC filenames in two subfolders under <code>data_dir</code>:</p>
+<p>If you already have HMI FITS files on disk, keep their original JSOC filenames in two subfolders under <code>data_dir</code> so <code>ssc.plan(..., local=True)</code> can match them automatically:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>hmi/
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>├── obs/    # *.continuum.fits and *.magnetogram.fits
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>└── harp/   # *.bitmap.fits
 </span></code></pre></div>
-<p>You can verify that SSC matches the pairs using <code>ssc.load("hmi")</code>, or pre-download a range with <code>ssc.download(start="2023-07-01 11:59:23", data_dir="hmi")</code> before running <code>ssc.plan(..., local=True)</code>.</p>
 <hr />
 <p><a href="../PARAMETERS/">Next: 3. Parameters and options →</a></p>
 

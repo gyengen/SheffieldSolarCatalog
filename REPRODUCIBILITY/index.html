@@ -1082,10 +1082,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-save-and-replay-a-portable-recipe" class="md-nav__link">
+  <a href="#1-provenance-files-included-in-every-run" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1. Save and replay a portable recipe
+        1. Provenance files included in every run
       </span>
     </span>
   </a>
@@ -1093,10 +1093,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-provenance-files-included-in-every-run" class="md-nav__link">
+  <a href="#2-replay-a-run-or-save-a-portable-recipe" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. Provenance files included in every run
+        2. Replay a run or save a portable recipe
       </span>
     </span>
   </a>
@@ -2392,10 +2392,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-save-and-replay-a-portable-recipe" class="md-nav__link">
+  <a href="#1-provenance-files-included-in-every-run" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1. Save and replay a portable recipe
+        1. Provenance files included in every run
       </span>
     </span>
   </a>
@@ -2403,10 +2403,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-provenance-files-included-in-every-run" class="md-nav__link">
+  <a href="#2-replay-a-run-or-save-a-portable-recipe" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. Provenance files included in every run
+        2. Replay a run or save a portable recipe
       </span>
     </span>
   </a>
@@ -2446,33 +2446,8 @@
 
 <h1 id="6-reproduce-and-share">6. Reproduce and share<a class="headerlink" href="#6-reproduce-and-share" title="Permanent link">&para;</a></h1>
 <p>Every streamed SSC run records the software version, model digest, input checksums, and scientific options needed to reproduce or audit your results.</p>
-<h2 id="1-save-and-replay-a-portable-recipe">1. Save and replay a portable recipe<a class="headerlink" href="#1-save-and-replay-a-portable-recipe" title="Permanent link">&para;</a></h2>
-<p>A portable plan (<code>run_config.json</code>) stores your scientific and output options—such as dates, cadence, columns, formats, and quality policy—while omitting private paths and credentials.</p>
-<p>Save a plan without running it, or load an existing <code>run_config.json</code> from any completed run directory to replay it on another machine:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># Save a portable recipe from a plan</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">request</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="s2">"2023-07-01 11:59:23"</span><span class="p">,</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="s2">"2023-07-01 14:59:23"</span><span class="p">,</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">cadence</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">),</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"lat_deg"</span><span class="p">,</span> <span class="s2">"lon_deg"</span><span class="p">,</span> <span class="s2">"area_msh"</span><span class="p">,</span> <span class="s2">"quality_flags"</span><span class="p">],</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">out_dir</span><span class="o">=</span><span class="s2">"sample"</span><span class="p">,</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p">)</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">request</span><span class="o">.</span><span class="n">save_config</span><span class="p">(</span><span class="s2">"sample-plan.json"</span><span class="p">)</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="c1"># Replay the recipe into a fresh directory</span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">restored</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">load_config</span><span class="p">(</span><span class="s2">"sample-plan.json"</span><span class="p">,</span> <span class="n">out_dir</span><span class="o">=</span><span class="s2">"second-run"</span><span class="p">,</span> <span class="n">data_dir</span><span class="o">=</span><span class="s2">"hmi"</span><span class="p">)</span>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="n">restored</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
-</span></code></pre></div>
-<p>You can also replay any saved <code>run_config.json</code> directly from the command line:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ssc<span class="w"> </span>replay<span class="w"> </span>sample/run_config.json<span class="w"> </span>--out-dir<span class="w"> </span>sample-repeat<span class="w"> </span>--data-dir<span class="w"> </span>hmi
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ssc<span class="w"> </span>verify<span class="w"> </span>sample-repeat
-</span></code></pre></div>
-<p>When replaying a run that used a specific U-Net checkpoint, <code>ssc.load_config()</code> checks that the SSC version, source digest, and <code>SSC_UNET_MODEL_SHA256</code> match the recorded run. For an exact local comparison, also point <code>data_dir</code> to the preserved raw FITS files so JSOC does not serve updated records.</p>
-<h2 id="2-provenance-files-included-in-every-run">2. Provenance files included in every run<a class="headerlink" href="#2-provenance-files-included-in-every-run" title="Permanent link">&para;</a></h2>
-<p>Each run directory includes four files to keep with your research records:</p>
+<h2 id="1-provenance-files-included-in-every-run">1. Provenance files included in every run<a class="headerlink" href="#1-provenance-files-included-in-every-run" title="Permanent link">&para;</a></h2>
+<p>When <code>request.run()</code> finishes (such as your <code>research-july/</code> run from Step 1), SSC writes four provenance files into the output directory:</p>
 <table>
 <thead>
 <tr>
@@ -2483,7 +2458,7 @@
 <tbody>
 <tr>
 <td><code>run_config.json</code></td>
-<td>Portable scientific and export configuration for <code>ssc.load_config()</code> / <code>ssc replay</code>.</td>
+<td>Portable scientific and export configuration for replaying the run.</td>
 </tr>
 <tr>
 <td><code>catalog_metadata.json</code></td>
@@ -2502,6 +2477,30 @@
 <blockquote>
 <p><strong>Before sharing:</strong> Review <code>catalog_metadata.json</code> and <code>.ssc/index.sqlite</code> if local filesystem paths are sensitive.</p>
 </blockquote>
+<h2 id="2-replay-a-run-or-save-a-portable-recipe">2. Replay a run or save a portable recipe<a class="headerlink" href="#2-replay-a-run-or-save-a-portable-recipe" title="Permanent link">&para;</a></h2>
+<p>You can replay any completed run into a fresh output directory from the command line using its <code>run_config.json</code>—for example, using <code>research-july/run_config.json</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ssc<span class="w"> </span>replay<span class="w"> </span>research-july/run_config.json<span class="w"> </span>--out-dir<span class="w"> </span>july-repeat<span class="w"> </span>--data-dir<span class="w"> </span>hmi
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>ssc<span class="w"> </span>verify<span class="w"> </span>july-repeat
+</span></code></pre></div>
+<p>You can also save a portable recipe <strong>before</strong> running a plan, and load it later in Python with <code>ssc.load_config()</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># Save a portable recipe without running it yet</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">request</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="s2">"2023-07-01 11:59:23"</span><span class="p">,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="s2">"2023-07-01 14:59:23"</span><span class="p">,</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">cadence</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">),</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"lat_deg"</span><span class="p">,</span> <span class="s2">"lon_deg"</span><span class="p">,</span> <span class="s2">"area_msh"</span><span class="p">,</span> <span class="s2">"quality_flags"</span><span class="p">],</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="n">out_dir</span><span class="o">=</span><span class="s2">"sample"</span><span class="p">,</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="p">)</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">request</span><span class="o">.</span><span class="n">save_config</span><span class="p">(</span><span class="s2">"sample-plan.json"</span><span class="p">)</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="c1"># Load and execute the recipe in a fresh directory</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="n">restored</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">load_config</span><span class="p">(</span><span class="s2">"sample-plan.json"</span><span class="p">,</span> <span class="n">out_dir</span><span class="o">=</span><span class="s2">"second-run"</span><span class="p">,</span> <span class="n">data_dir</span><span class="o">=</span><span class="s2">"hmi"</span><span class="p">)</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="n">restored</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</span></code></pre></div>
+<p>When replaying a run that used a specific U-Net checkpoint, <code>ssc.load_config()</code> checks that the SSC version, source digest, and <code>SSC_UNET_MODEL_SHA256</code> match the recorded run. For an exact local comparison, point <code>data_dir</code> to your preserved raw FITS files so JSOC does not serve updated records.</p>
 <h2 id="3-checklist-for-archiving-and-comparing-runs">3. Checklist for archiving and comparing runs<a class="headerlink" href="#3-checklist-for-archiving-and-comparing-runs" title="Permanent link">&para;</a></h2>
 <p>When archiving a study or comparing two runs:</p>
 <ol>
@@ -2510,7 +2509,7 @@
 <li><strong>Check method identifiers:</strong> Confirm <code>method.umbra</code> in <code>catalog_metadata.json</code> (current runs record <code>relative_contrast_v1</code> with <code>minimum_relative_contrast=0.15</code>) and <code>area_method</code> (<code>spherical_jacobian_v1</code>) match across runs.</li>
 </ol>
 <hr />
-<p>Continue to the <a href="../../gallery/">Examples</a> to explore worked scientific analyses on the 1 July 2023 observation.</p>
+<p>Continue to the <a href="../gallery/">Examples</a> to explore worked scientific analyses on the 1 July 2023 observation.</p>
 
 
 
