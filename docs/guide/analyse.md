@@ -1,6 +1,6 @@
 # 3. Inspect, analyse, and export
 
-Once a run finishes, you can reopen the saved catalogue in any later Python session without repeating downloads or neural-network inference.
+When `request.run()` finishes, SSC has already saved the catalogue to `research-july/`. In any later Python session, you can reopen that saved catalogue without repeating downloads or neural-network inference.
 
 ## 1. Reopen and verify completeness
 

@@ -37,7 +37,12 @@ request = ssc.plan(
     columns="basic",
     quality="flag",
 )
+
+# Execute the plan and save the catalogue into out_dir ("research-july/")
+catalog = request.run()
 ```
+
+Calling `request.run()` processes the observations and saves the catalogue—tables, figures, HTML report, and internal index—into `research-july/`.
 
 For the complete list of all preferences, optional values, and parameters, see the [Configuration reference](../CONFIGURATION.md) and [Parameters reference](../PARAMETERS.md) in the **Cookbook**.
 
