@@ -63,7 +63,7 @@ Inspect evolution plots alongside `coverage()` and `quality_flags`. Note that ma
 
 ## 4. Export a subset or standalone report
 
-You can export a filtered selection (such as a single NOAA active region) to its own clean directory or standalone HTML report:
+You can export a filtered selection (such as a single NOAA active region) to its own clean directory or standalone HTML report using the same `formats` and `columns` options described in [Parameters and options](../PARAMETERS.md):
 
 ```python
 region.export(

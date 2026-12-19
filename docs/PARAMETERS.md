@@ -24,7 +24,7 @@ While [Configure preferences](CONFIGURATION.md) sets your personal defaults acro
 
 ## 3. Outputs, columns, and figure styles
 
-Pass these options to `ssc.plan()`, `ssc.run()`, or `region.export()`:
+Pass these options to `ssc.plan()` or `ssc.run()`:
 
 - **`formats`** — choose any combination of `"csv"`, `"sqlite"`, `"parquet"`, `"fits"`, `"png"`, `"pdf"`, and `"html"`.
 - **`columns`** — choose a preset (`"basic"`, `"morphology"`, `"magnetic"`, `"quality"`, or `"all"`) or pass an explicit list of column names (see the [Data dictionary](DATA_DICTIONARY.md)).

@@ -54,15 +54,13 @@ You can override saved preferences for the current terminal session using enviro
 
 ### Local FITS files
 
-If you already have HMI FITS files on disk, keep their original JSOC filenames in two subfolders under `data_dir`:
+If you already have HMI FITS files on disk, keep their original JSOC filenames in two subfolders under `data_dir` so `ssc.plan(..., local=True)` can match them automatically:
 
 ```text
 hmi/
 ├── obs/    # *.continuum.fits and *.magnetogram.fits
 └── harp/   # *.bitmap.fits
 ```
-
-You can verify that SSC matches the pairs using `ssc.load("hmi")`, or pre-download a range with `ssc.download(start="2023-07-01 11:59:23", data_dir="hmi")` before running `ssc.plan(..., local=True)`.
 
 ---
 
