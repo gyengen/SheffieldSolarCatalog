@@ -49,6 +49,9 @@
         <loc>https://gyengen.github.io/SheffieldSolarCatalog/about/</loc>
       </url>
       <url>
+        <loc>https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/</loc>
+      </url>
+      <url>
         <loc>https://gyengen.github.io/SheffieldSolarCatalog/api/catalogues/</loc>
       </url>
       <url>
@@ -104,9 +107,6 @@
       </url>
       <url>
         <loc>https://gyengen.github.io/SheffieldSolarCatalog/start/</loc>
-      </url>
-      <url>
-        <loc>https://gyengen.github.io/SheffieldSolarCatalog/start/hmi/</loc>
       </url>
       <url>
         <loc>https://gyengen.github.io/SheffieldSolarCatalog/start/troubleshooting/</loc>

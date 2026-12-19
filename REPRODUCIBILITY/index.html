@@ -239,8 +239,6 @@
       
         
       
-        
-      
     
     
     
@@ -481,6 +479,8 @@
       
         
       
+        
+      
     
     
     
@@ -586,8 +586,6 @@
       
         
       
-        
-      
     
     
     
@@ -683,33 +681,6 @@
     
   
   Model installation
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../start/hmi/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  First HMI observation
 
     
   </span>
@@ -954,10 +925,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#install-and-verify" class="md-nav__link">
+  <a href="#record-the-environment" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Install and verify
+        Record the environment
       </span>
     </span>
   </a>
@@ -2077,6 +2048,8 @@
       
         
       
+        
+      
     
     
     
@@ -2128,6 +2101,33 @@
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
               
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Licensing and reuse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
                 
               
                 
@@ -2206,10 +2206,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#install-and-verify" class="md-nav__link">
+  <a href="#record-the-environment" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Install and verify
+        Record the environment
       </span>
     </span>
   </a>
@@ -2261,32 +2261,27 @@
 <h1 id="reproduce-a-run">Reproduce a run<a class="headerlink" href="#reproduce-a-run" title="Permanent link">&para;</a></h1>
 <p>The source distribution, trained weights and catalogue have distinct identities. Archive the full run directory, raw inputs, manifest, code and checksum-pinned weights. Protect the private index when sharing paths would disclose local details.</p>
 <p>Check <code>method.umbra</code> in <code>catalog_metadata.json</code> before pooling catalogues. Dev18 records <code>relative_contrast_v1</code> with a minimum contrast of 0.15. Older runs using the histogram rule record peak height, prominence and distance. Use the original version for replay or process all inputs again with the same version to compare core counts, penumbra-only areas and mask-dependent magnetic measurements.</p>
-<h2 id="install-and-verify">Install and verify<a class="headerlink" href="#install-and-verify" title="Permanent link">&para;</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uv<span class="w"> </span>sync<span class="w"> </span>--frozen<span class="w"> </span>--extra<span class="w"> </span>dev
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>uv<span class="w"> </span>run<span class="w"> </span>--frozen<span class="w"> </span>--extra<span class="w"> </span>dev<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-q
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>uv<span class="w"> </span>build
-</span></code></pre></div>
-<p>For Linux x86-64 Python 3.12, the <code>environments</code> directory includes resolved CPU and CUDA 13.0 inference specifications. Use the one appropriate to the machine with an isolated environment. For example, <code>uv pip install --torch-backend cpu -r environments/linux-py312-cpu.txt</code> followed by <code>uv pip install --no-deps .</code>. The CUDA list records a dependency solution. Driver compatibility, peak memory and numerical parity must still be checked on the target GPU. The general <code>uv.lock</code> covers the Python project and extras. Kept separately, a materialised run's <code>segments</code> identify the packages actually used.</p>
-<p>The <a href="../TESTING/">testing guide</a> includes the offline area comparisons and an inventory of the 19 raw files needed for the full-resolution tests. Set <code>SSC_TEST_DATA</code> to a folder holding the matched HMI image pair and its HARP bitmaps. Run <code>python -m pytest -m external_hmi -v</code> from the source checkout for the full-disk versus regional magnetic-field comparison. PyTorch enables the network and tile tests. CUDA parity requires a compatible GPU. The <code>.github/workflows/test.yml</code> workflow installs a wheel outside the checkout. It requires no secrets.</p>
+<h2 id="record-the-environment">Record the environment<a class="headerlink" href="#record-the-environment" title="Permanent link">&para;</a></h2>
+<p>Preserve the resolved environment and actual execution segment metadata. The repository provides Linux x86-64 Python 3.12 CPU and CUDA dependency specifications and a general <code>uv.lock</code>. See <a href="../TESTING/">Testing</a> for verification and <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md">Contributing</a> for developer setup.</p>
 <h2 id="plan-record-and-replay">Plan, record and replay<a class="headerlink" href="#plan-record-and-replay" title="Permanent link">&para;</a></h2>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">request</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span><span class="s2">"2023-07-01 11:59:23"</span><span class="p">,</span> <span class="s2">"2023-07-01 14:59:23"</span><span class="p">,</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>                   <span class="n">cadence</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">),</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>                   <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"lat_deg"</span><span class="p">,</span> <span class="s2">"lon_deg"</span><span class="p">,</span> <span class="s2">"area_msh"</span><span class="p">,</span> <span class="s2">"quality_flags"</span><span class="p">],</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>                   <span class="n">out_dir</span><span class="o">=</span><span class="s2">"sample"</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">request</span><span class="o">.</span><span class="n">save_config</span><span class="p">(</span><span class="s2">"sample-plan.json"</span><span class="p">)</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">restored</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">load_config</span><span class="p">(</span><span class="s2">"sample-plan.json"</span><span class="p">,</span> <span class="n">out_dir</span><span class="o">=</span><span class="s2">"second-run"</span><span class="p">,</span> <span class="n">data_dir</span><span class="o">=</span><span class="s2">"hmi"</span><span class="p">)</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">restored</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">request</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span><span class="s2">"2023-07-01 11:59:23"</span><span class="p">,</span> <span class="s2">"2023-07-01 14:59:23"</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>                   <span class="n">cadence</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">),</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>                   <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"lat_deg"</span><span class="p">,</span> <span class="s2">"lon_deg"</span><span class="p">,</span> <span class="s2">"area_msh"</span><span class="p">,</span> <span class="s2">"quality_flags"</span><span class="p">],</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>                   <span class="n">out_dir</span><span class="o">=</span><span class="s2">"sample"</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">request</span><span class="o">.</span><span class="n">save_config</span><span class="p">(</span><span class="s2">"sample-plan.json"</span><span class="p">)</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">restored</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">load_config</span><span class="p">(</span><span class="s2">"sample-plan.json"</span><span class="p">,</span> <span class="n">out_dir</span><span class="o">=</span><span class="s2">"second-run"</span><span class="p">,</span> <span class="n">data_dir</span><span class="o">=</span><span class="s2">"hmi"</span><span class="p">)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">restored</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
 </span></code></pre></div>
 <p>Planning performs local checks. Call <code>restored.run()</code> to execute. The plan estimates raw storage at 130 MiB per pending remote slot. Its estimated output size assumes five patches and two images per patch. It excludes HTML, optional field cubes and model summaries. For a new request, supply your own measured <code>seconds_per_slot</code> for an indicative time estimate. See <a href="../performance/">performance</a> for the limits of such estimates. A resume estimate uses up to 24 previously recorded observations and excludes acquisition and final export. The live progress indicator counts completed sampling slots and estimates remaining time as they finish. The final publication step can take additional time.</p>
 <p>Each streamed run includes three small files. <code>run_config.json</code> stores the science and product options. <code>CITATION.bib</code> contains the software entry and both method references. <code>METHODS.md</code> summarises that run, including incomplete coverage and experimental measurements. The manifest hashes all three. Check <code>catalog.verify()</code> and <code>catalog.failure_table()</code> before using them.</p>
 <p>The recipe omits credentials, machine-specific paths, retry policy and interface options. Supply the output and raw directories at replay, and for JSOC set <code>JSOC_EMAIL</code> separately. <code>ssc.load_config</code> checks the SSC version and source digest. A completed trained run records the actual checkpoint digest. Set <code>SSC_UNET_MODEL_SHA256</code> to that value before replay. A plan saved before any inference has no observed model identity. A recipe by itself cannot guarantee identical JSOC records or floating-point results. Compare input digests, environments, coverage, mask labels and numerical results. Use the same preserved raw files for a controlled local comparison.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ssc<span class="w"> </span>example<span class="w"> </span>offline
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>ssc<span class="w"> </span>replay<span class="w"> </span>offline/run_config.json<span class="w"> </span>--out-dir<span class="w"> </span>offline-repeat
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>ssc<span class="w"> </span>verify<span class="w"> </span>offline-repeat
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>ssc<span class="w"> </span>methods<span class="w"> </span>offline-repeat
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ssc<span class="w"> </span>example<span class="w"> </span>offline
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ssc<span class="w"> </span>replay<span class="w"> </span>offline/run_config.json<span class="w"> </span>--out-dir<span class="w"> </span>offline-repeat
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>ssc<span class="w"> </span>verify<span class="w"> </span>offline-repeat
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>ssc<span class="w"> </span>methods<span class="w"> </span>offline-repeat
 </span></code></pre></div>
 <p>An explicit replay creates a new run. Resume instead with <code>ssc resume offline</code> to recover the existing run. Preserve the private index and raw data for recovery. A shared selection carries <code>selection.json</code> and references the parent run.</p>
 <h2 id="compare-a-result">Compare a result<a class="headerlink" href="#compare-a-result" title="Permanent link">&para;</a></h2>
@@ -2328,7 +2323,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Sheffield Solar Catalog · Solar observations courtesy of NASA/SDO and the HMI science team
+      SSC core © 2026 Norbert G. Gyenge · <a href='https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/'>BSD-2-Clause and model terms</a> · Solar observations courtesy of NASA/SDO and the HMI science team
     </div>
   
   

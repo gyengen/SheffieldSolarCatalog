@@ -239,8 +239,6 @@
       
         
       
-        
-      
     
     
     
@@ -481,6 +479,8 @@
       
         
       
+        
+      
     
     
     
@@ -586,8 +586,6 @@
       
         
       
-        
-      
     
     
     
@@ -683,33 +681,6 @@
     
   
   Model installation
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../start/hmi/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  First HMI observation
 
     
   </span>
@@ -1997,6 +1968,8 @@
       
         
       
+        
+      
     
     
     
@@ -2048,6 +2021,33 @@
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
               
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Licensing and reuse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
                 
               
                 
@@ -2271,7 +2271,7 @@
 <p>J = cos(B) |L<sub>x</sub>B<sub>y</sub> − L<sub>y</sub>B<sub>x</sub>|</p>
 </blockquote>
 <p>Sum J over the mask to obtain solid angle Ω in steradians. The implementation uses degrees for the gradients and converts the sum by (π/180)². With R = 695,700 km, the surface area is <strong>R²Ω</strong> in km² or <strong>10⁶Ω / (2π)</strong> in millionths of a solar hemisphere (MSH). Applying another foreshortening factor would count the projection twice.</p>
-<p>The second estimator splits the four transformed corners of each pixel into two spherical triangles. Missing geometry makes the affected estimator unavailable. Both methods share the mask and WCS. In the <a href="../gallery/geometry/">worked example</a>, the same 7,235 pixels give 388.401141 and 388.401114 MSH. Their agreement tests numerical consistency for this spot. It cannot establish the accuracy of the mask or of the WCS itself.</p>
+<p>The second estimator splits the four transformed corners of each pixel into two spherical triangles. A missing central coordinate or an invalid neighbour required for a centred derivative makes the Jacobian pixel area undefined. Longitude is singular at an exact pole. The corner estimator requires four finite transformed corners. Any missing geometric contribution makes the total for the affected estimator undefined. Both methods share the mask and WCS. In the <a href="../gallery/geometry/">worked example</a>, the same 7,235 pixels give 388.401141 and 388.401114 MSH. Their agreement tests numerical consistency for this spot. It cannot establish the accuracy of the mask or of the WCS itself.</p>
 <h2 id="interpret-the-coordinates">Interpret the coordinates<a class="headerlink" href="#interpret-the-coordinates" title="Permanent link">&para;</a></h2>
 <p><code>lcm_deg</code> gives the Stonyhurst longitude. SSC computes <code>lon_deg</code> as <strong>(lcm_deg + CRLN_OBS) mod 360°</strong>. When comparing longitudes, wrap their difference into [−180°, 180°). Match the observation times and coordinate conventions before interpreting a residual. <code>lat_deg</code> is the Stonyhurst latitude, while <code>theta_deg</code> is an image-plane angle from positive x towards positive y.</p>
 <h2 id="from-the-los-magnetogram-to-flux">From the LOS magnetogram to flux<a class="headerlink" href="#from-the-los-magnetogram-to-flux" title="Permanent link">&para;</a></h2>
@@ -2339,7 +2339,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Sheffield Solar Catalog · Solar observations courtesy of NASA/SDO and the HMI science team
+      SSC core © 2026 Norbert G. Gyenge · <a href='https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/'>BSD-2-Clause and model terms</a> · Solar observations courtesy of NASA/SDO and the HMI science team
     </div>
   
   

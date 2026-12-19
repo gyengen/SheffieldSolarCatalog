@@ -31,7 +31,7 @@
     
     
       
-        <title>Work with a catalogue - Sheffield Solar Catalog</title>
+        <title>Conduct a research workflow - Sheffield Solar Catalog</title>
       
     
     
@@ -126,7 +126,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Work with a catalogue
+              Conduct a research workflow
             
           </span>
         </div>
@@ -231,8 +231,6 @@
       
         
           
-        
-      
         
       
         
@@ -481,6 +479,8 @@
       
         
       
+        
+      
     
     
     
@@ -586,8 +586,6 @@
       
         
       
-        
-      
     
     
     
@@ -683,33 +681,6 @@
     
   
   Model installation
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../start/hmi/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  First HMI observation
 
     
   </span>
@@ -1997,6 +1968,8 @@
       
         
       
+        
+      
     
     
     
@@ -2048,6 +2021,33 @@
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
               
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Licensing and reuse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
                 
               
                 
@@ -2126,10 +2126,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#count-once-per-feature" class="md-nav__link">
+  <a href="#1-configure-ssc" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Count once per feature
+        1. Configure SSC
       </span>
     </span>
   </a>
@@ -2137,10 +2137,93 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#decide-what-to-keep" class="md-nav__link">
+  <a href="#2-define-the-observations" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Decide what to keep
+        2. Define the observations
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Define the observations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#start-with-one-hmi-observation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Start with one HMI observation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#extend-to-a-time-series" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Extend to a time series
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-generate-the-catalogue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Generate the catalogue
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-verify-the-catalogue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Verify the catalogue
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-extract-scientific-measurements" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Extract scientific measurements
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-analyse-and-visualise" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Analyse and visualise
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-export-and-preserve" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. Export and preserve
       </span>
     </span>
   </a>
@@ -2167,55 +2250,107 @@
   
 
 
-<h1 id="work-with-a-catalogue">Work with a catalogue<a class="headerlink" href="#work-with-a-catalogue" title="Permanent link">&para;</a></h1>
-<p>A streamed run records three levels of information. <strong>Coverage</strong> describes each requested exposure. <strong>Regions</strong> group measurements by HARP and NOAA number. <strong>Features</strong> describe whole spots, umbrae and penumbra-only masks.</p>
-<h2 id="count-once-per-feature">Count once per feature<a class="headerlink" href="#count-once-per-feature" title="Permanent link">&para;</a></h2>
-<p>Open the output from <a href="../start/">your first example</a>. A single mask can produce both continuum and magnetic measurement rows. Use the feature views to count each spot once.</p>
+<h1 id="conduct-a-research-workflow">Conduct a research workflow<a class="headerlink" href="#conduct-a-research-workflow" title="Permanent link">&para;</a></h1>
+<p>This tutorial investigates the evolution of sunspot area and unsigned magnetic flux in NOAA 13354 over a short sequence of SDO/HMI observations. The same workflow can be adapted to other active regions, dates and measurements.</p>
+<p>Complete <a href="../start/">installation</a> and <a href="../MODEL_RELEASE/">model preparation</a> first. Run the Python blocks below in order in the same session, or combine them into a script named <code>research_workflow.py</code> in your workspace.</p>
+<h2 id="1-configure-ssc">1. Configure SSC<a class="headerlink" href="#1-configure-ssc" title="Permanent link">&para;</a></h2>
+<p>For remote observations, register your email with JSOC and configure it as described in <a href="../CONFIGURATION/">Configuration</a>. On a private computer you can save it interactively:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="s2">"first-example"</span><span class="p">)</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">coverage</span><span class="p">())</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">regions</span><span class="p">())</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">spots</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"area_msh"</span><span class="p">,</span> <span class="s2">"lat_deg"</span><span class="p">,</span> <span class="s2">"lon_deg"</span><span class="p">,</span> <span class="s2">"quality_flags"</span><span class="p">]))</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">umbrae</span><span class="p">())</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">ssc</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="n">email</span><span class="o">=</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Registered JSOC email: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">ssc</span><span class="o">.</span><span class="n">configure</span><span class="p">())</span>
 </span></code></pre></div>
-<p>Individual IDs belong to one exposure. A time series of detections does not track physical spots across frames.</p>
-<h2 id="decide-what-to-keep">Decide what to keep<a class="headerlink" href="#decide-what-to-keep" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Research task</th>
-<th>Where to start</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Select measurement columns or export another format</td>
-<td><a href="../OUTPUTS/">Choosing results</a></td>
-</tr>
-<tr>
-<td>Check a field's units or missing values</td>
-<td><a href="../DATA_DICTIONARY/">Data dictionary</a></td>
-</tr>
-<tr>
-<td>Understand which settings can change</td>
-<td><a href="../PARAMETERS/">Parameters</a></td>
-</tr>
-<tr>
-<td>Process a month or resume a stopped run</td>
-<td><a href="../STREAMING/">Streaming</a></td>
-</tr>
-<tr>
-<td>Archive a result for a paper</td>
-<td><a href="../REPRODUCIBILITY/">Reproducibility</a></td>
-</tr>
-<tr>
-<td>Explore experimental field estimates</td>
-<td><a href="../POTENTIAL/">Magnetic modelling</a></td>
-</tr>
-</tbody>
-</table>
-<p>Keep the full run directory if you intend to reopen the catalogue. Keep original FITS files to regenerate images. Share the manifest with exported tables so field definitions and scientific qualifications travel with them.</p>
+<p>Skip the email prompt if already configured. The default device selects CUDA when available and CPU otherwise. On a shared computer use the terminal-only email setting instead. For existing local FITS files, no JSOC registration is required; see the <a href="../CONFIGURATION/#local-fits-files">HMI input layout</a>.</p>
+<h2 id="2-define-the-observations">2. Define the observations<a class="headerlink" href="#2-define-the-observations" title="Permanent link">&para;</a></h2>
+<h3 id="start-with-one-hmi-observation">Start with one HMI observation<a class="headerlink" href="#start-with-one-hmi-observation" title="Permanent link">&para;</a></h3>
+<p>Begin with the reference slot used throughout the gallery. For this date 11:59:23 UTC corresponds to 12:00 TAI. The continuum exposure began at 11:59:08.900 UTC. The catalogue records the actual exposure time rather than the nominal requested slot. Use <code>local=True</code> if the FITS files are already available.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">first</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s2">"2023-07-01 11:59:23"</span><span class="p">,</span> <span class="n">data_dir</span><span class="o">=</span><span class="s2">"hmi"</span><span class="p">,</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>                 <span class="n">out_dir</span><span class="o">=</span><span class="s2">"july"</span><span class="p">,</span> <span class="n">local</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>                 <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">,</span> <span class="s2">"fits"</span><span class="p">,</span> <span class="s2">"html"</span><span class="p">))</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">preview</span> <span class="o">=</span> <span class="n">first</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">preview</span><span class="p">)</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">if</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"blockers"</span><span class="p">]:</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">preview</span><span class="p">[</span><span class="s2">"blockers"</span><span class="p">])</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">first_catalog</span> <span class="o">=</span> <span class="n">first</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">first_catalog</span><span class="o">.</span><span class="n">coverage</span><span class="p">())</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">first_catalog</span><span class="o">.</span><span class="n">failure_table</span><span class="p">())</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">first_catalog</span><span class="o">.</span><span class="n">verify</span><span class="p">())</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">region</span> <span class="o">=</span> <span class="n">first_catalog</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">noaa</span><span class="o">=</span><span class="mi">13354</span><span class="p">)</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">region</span><span class="o">.</span><span class="n">spots</span><span class="p">()</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">region</span><span class="o">.</span><span class="n">umbrae</span><span class="p">()[[</span><span class="s2">"spot_id"</span><span class="p">,</span> <span class="s2">"parent_spot_id"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</span></code></pre></div>
+<p>Expect one requested slot and three fresh exports for uncached remote input, or zero for local input. A clean preview does not guarantee successful remote acquisition. Inspect <code>july/report.html</code> and check for detections, no failures and successful integrity verification. Dev18 with the archived inputs and released weights on CPU returned 28 whole spots and 26 umbrae for NOAA 13354; these counts illustrate the workflow, not accuracy. Keep <code>july/</code> and the original FITS files for the gallery. See <a href="../science/#reference-observation">reference observation</a>.</p>
+<h3 id="extend-to-a-time-series">Extend to a time series<a class="headerlink" href="#extend-to-a-time-series" title="Permanent link">&para;</a></h3>
+<p>Choose the observation interval and sampling cadence. Here we request a three-hour interval at 60-minute cadence. Times are UTC; the end of the interval is exclusive.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">start</span> <span class="o">=</span> <span class="s2">"2023-07-01 11:59:23"</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">end</span> <span class="o">=</span> <span class="s2">"2023-07-01 14:59:23"</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">noaa</span> <span class="o">=</span> <span class="mi">13354</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">request</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">end</span><span class="o">=</span><span class="n">end</span><span class="p">,</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="n">cadence</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="n">data_dir</span><span class="o">=</span><span class="s2">"hmi"</span><span class="p">,</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="n">out_dir</span><span class="o">=</span><span class="s2">"research-july"</span><span class="p">,</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="n">local</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">,</span> <span class="s2">"html"</span><span class="p">),</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="n">columns</span><span class="o">=</span><span class="s2">"magnetic"</span><span class="p">,</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="n">progress</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="p">)</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="n">preview</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="nb">print</span><span class="p">(</span><span class="n">preview</span><span class="p">)</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="k">if</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"blockers"</span><span class="p">]:</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">preview</span><span class="p">[</span><span class="s2">"blockers"</span><span class="p">])</span>
+</span></code></pre></div>
+<p>Set <code>local=True</code> if all required observations are already available. The plan checks local readiness without starting inference or exports. For a longer study, change the dates and cadence; consult <a href="../PARAMETERS/">Parameters</a> for other controls.</p>
+<h2 id="3-generate-the-catalogue">3. Generate the catalogue<a class="headerlink" href="#3-generate-the-catalogue" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</span></code></pre></div>
+<p>SSC acquires the required continuum images, line-of-sight magnetograms and HARP bitmaps, identifies sunspots and umbrae, calculates measurements and writes the selected products. There is no need to download or segment the images separately.</p>
+<p>Wait until the run finishes, including final report generation. If interrupted, repeat the same request to resume compatible observations. See <a href="../STREAMING/">Streaming</a> for long runs and recovery.</p>
+<h2 id="4-verify-the-catalogue">4. Verify the catalogue<a class="headerlink" href="#4-verify-the-catalogue" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">coverage</span><span class="p">())</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">failure_table</span><span class="p">())</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">verify</span><span class="p">())</span>
+</span></code></pre></div>
+<p>Check that the requested slots have been processed and investigate missing or failed observations before drawing conclusions. A successful integrity check does not establish complete coverage or scientific accuracy. Open the generated <code>report.html</code> to inspect the results and segmentation images.</p>
+<p>A processed patch with no detections is not equivalent to a missing observation. See <a href="../VERIFICATION/">Verification</a> and <a href="../start/troubleshooting/">Troubleshooting</a>.</p>
+<h2 id="5-extract-scientific-measurements">5. Extract scientific measurements<a class="headerlink" href="#5-extract-scientific-measurements" title="Permanent link">&para;</a></h2>
+<p>You can reopen the saved catalogue in a later session without repeating inference.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="s2">"research-july"</span><span class="p">)</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">region</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">noaa</span><span class="o">=</span><span class="n">noaa</span><span class="p">)</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">spots</span> <span class="o">=</span> <span class="n">region</span><span class="o">.</span><span class="n">spots</span><span class="p">(</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"area_msh"</span><span class="p">,</span> <span class="s2">"unsigned_flux_mx"</span><span class="p">,</span> <span class="s2">"quality_flags"</span><span class="p">]</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="p">)</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">umbrae</span> <span class="o">=</span> <span class="n">region</span><span class="o">.</span><span class="n">umbrae</span><span class="p">()</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">regional</span> <span class="o">=</span> <span class="n">region</span><span class="o">.</span><span class="n">regions</span><span class="p">()</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">spots</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">umbrae</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="nb">print</span><span class="p">(</span><span class="n">regional</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</span></code></pre></div>
+<p>Coverage describes requested exposures; regional tables describe HARP and NOAA groups; feature tables describe individual whole spots and umbrae. Use <code>spots()</code> and <code>umbrae()</code> to count each feature once per exposure rather than counting separate continuum and magnetic measurement rows.</p>
+<p>Whole-spot area includes its umbrae. Feature identifiers are local to an exposure and do not track physical spots through time. See <a href="../OUTPUTS/">Choosing results</a> for other table views and the <a href="../DATA_DICTIONARY/">Data dictionary</a> for units, definitions and quality flags.</p>
+<h2 id="6-analyse-and-visualise">6. Analyse and visualise<a class="headerlink" href="#6-analyse-and-visualise" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">area_fig</span> <span class="o">=</span> <span class="n">region</span><span class="o">.</span><span class="n">plot_evolution</span><span class="p">(</span><span class="s2">"area_msh"</span><span class="p">)</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">area_fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"area-evolution.png"</span><span class="p">)</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">flux_fig</span> <span class="o">=</span> <span class="n">region</span><span class="o">.</span><span class="n">plot_evolution</span><span class="p">(</span><span class="s2">"unsigned_flux_mx"</span><span class="p">)</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">flux_fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"flux-evolution.png"</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Inspect the regional time series alongside coverage and quality flags. Each HARP is plotted separately; do not sum overlapping patches without checking for duplicate features. Area is expressed in millionths of a solar hemisphere. Magnetic outputs are experimental and require appropriate scientific interpretation.</p>
+<p>This short interval demonstrates the analysis workflow, not a statistically representative study or a validated physical trend. Extend the observation period and define suitable quality and scientific acceptance criteria for your investigation.</p>
+<h2 id="7-export-and-preserve">7. Export and preserve<a class="headerlink" href="#7-export-and-preserve" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">region</span><span class="o">.</span><span class="n">export</span><span class="p">(</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="s2">"noaa-13354-results"</span><span class="p">,</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"sqlite"</span><span class="p">),</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="n">columns</span><span class="o">=</span><span class="s2">"magnetic"</span><span class="p">,</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="p">)</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="n">region</span><span class="o">.</span><span class="n">report</span><span class="p">(</span><span class="s2">"noaa-13354.html"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="s2">"magnetic"</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Use a fresh export directory. Preserve the complete original run directory (including the hidden private index), original FITS inputs, model identity and software version. Keep the manifest, run configuration, methods summary and citation metadata with your research records. Review private paths before sharing.</p>
+<p>See <a href="../REPRODUCIBILITY/">Reproducibility</a> for exact replay and provenance, and <a href="../gallery/">Examples</a> for specialised scientific analyses.</p>
 
 
 
@@ -2253,7 +2388,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Sheffield Solar Catalog · Solar observations courtesy of NASA/SDO and the HMI science team
+      SSC core © 2026 Norbert G. Gyenge · <a href='https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/'>BSD-2-Clause and model terms</a> · Solar observations courtesy of NASA/SDO and the HMI science team
     </div>
   
   

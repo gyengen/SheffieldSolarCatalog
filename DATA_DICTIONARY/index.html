@@ -239,8 +239,6 @@
       
         
       
-        
-      
     
     
     
@@ -481,6 +479,8 @@
       
         
       
+        
+      
     
     
     
@@ -586,8 +586,6 @@
       
         
       
-        
-      
     
     
     
@@ -683,33 +681,6 @@
     
   
   Model installation
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../start/hmi/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  First HMI observation
 
     
   </span>
@@ -2171,6 +2142,8 @@
       
         
       
+        
+      
     
     
     
@@ -2222,6 +2195,33 @@
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
               
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Licensing and reuse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
                 
               
                 
@@ -2643,7 +2643,7 @@
 </tr>
 </tbody>
 </table>
-<p>The Jacobian uses both angular derivatives along both image axes and the cosine of heliographic latitude. SSC uses centred differences in degrees per pixel, so the determinant has units of square degrees. Multiplication by (π/180)² gives steradians. The area conversion uses a radius of 695,700 km. One millionth of a solar hemisphere is 2π/1,000,000 steradians. A missing central coordinate or an invalid neighbour required for a derivative gives an undefined pixel area. Longitude is singular at an exact pole. The corner calculation requires four finite corners. Any missing geometric contribution leaves the total for that estimator undefined. The SQLite metadata table records both method identifiers and the radius. FITS headers carry <code>AREAMETH</code>, <code>AREACOMP</code> and <code>AREARAD</code>. The public SQLite <code>features</code> view uses one continuum row per local feature. Select <code>whole_spot</code> when counting spots. Neither the two images nor the three masks are mutually exclusive partitions. IDs are local to an exposure and HARP. Overlapping HARPs can include shared detections, reported in the alignment metadata. No tracking across time is implied.</p>
+<p>See <a href="../science/#measure-the-surface-area">surface area methodology</a> for equations, radius and numerical assumptions. Missing required geometry makes the affected estimator undefined. The SQLite metadata table records both method identifiers and the radius. FITS headers carry <code>AREAMETH</code>, <code>AREACOMP</code> and <code>AREARAD</code>. The public SQLite <code>features</code> view uses one continuum row per local feature. Select <code>whole_spot</code> when counting spots. Neither the two images nor the three masks are mutually exclusive partitions. IDs are local to an exposure and HARP. Overlapping HARPs can include shared detections, reported in the alignment metadata. No tracking across time is implied.</p>
 <h3 id="morphology-and-structure">Morphology and structure<a class="headerlink" href="#morphology-and-structure" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2840,7 +2840,7 @@ quiet region. The YOLO report records the same codes in <code>harp_member_codes<
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Sheffield Solar Catalog · Solar observations courtesy of NASA/SDO and the HMI science team
+      SSC core © 2026 Norbert G. Gyenge · <a href='https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/'>BSD-2-Clause and model terms</a> · Solar observations courtesy of NASA/SDO and the HMI science team
     </div>
   
   

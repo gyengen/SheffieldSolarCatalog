@@ -239,8 +239,6 @@
       
         
       
-        
-      
     
     
     
@@ -481,6 +479,8 @@
       
         
       
+        
+      
     
     
     
@@ -586,8 +586,6 @@
       
         
       
-        
-      
     
     
     
@@ -683,33 +681,6 @@
     
   
   Model installation
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../start/hmi/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  First HMI observation
 
     
   </span>
@@ -933,32 +904,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#checkpoint" class="md-nav__link">
+  <a href="#model-and-fixed-segmentation-settings" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Checkpoint
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#fixed-u-net-inference" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Fixed U-Net inference
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#fixed-umbra-detection" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Fixed umbra detection
+        Model and fixed segmentation settings
       </span>
     </span>
   </a>
@@ -2121,6 +2070,8 @@
       
         
       
+        
+      
     
     
     
@@ -2172,6 +2123,33 @@
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
               
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Licensing and reuse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
                 
               
                 
@@ -2283,32 +2261,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#checkpoint" class="md-nav__link">
+  <a href="#model-and-fixed-segmentation-settings" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Checkpoint
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#fixed-u-net-inference" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Fixed U-Net inference
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#fixed-umbra-detection" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Fixed umbra detection
+        Model and fixed segmentation settings
       </span>
     </span>
   </a>
@@ -2464,120 +2420,8 @@ cached files without another download.</p>
 </tbody>
 </table>
 <p>Use <code>ssc.plan(...).summary()</code> to inspect a request. <code>streaming=False</code> returns an in-memory <code>Catalog</code>. The eager mode has no recovery or quality inventory. With streaming enabled, <code>resume=False</code> uses a new run directory when the destination is populated. See <a href="../STREAMING/">long runs</a> for migration and recovery.</p>
-<h2 id="checkpoint">Checkpoint<a class="headerlink" href="#checkpoint" title="Permanent link">&para;</a></h2>
-<p>The weights are not included. SSC caches <code>unet_model_epoch_9.pth</code> at
-<code>~/.cache/sheffield-solar-catalog/</code> by default and downloads it automatically
-when absent and a real URL is configured.</p>
-<table>
-<thead>
-<tr>
-<th>Environment variable</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>SSC_UNET_MODEL_URL</code></td>
-<td>Download URL when the checkpoint is not present</td>
-</tr>
-<tr>
-<td><code>SSC_UNET_CHECKPOINT</code></td>
-<td>Explicit local checkpoint path</td>
-</tr>
-<tr>
-<td><code>SSC_MODEL_CACHE_DIR</code></td>
-<td>Alternate cache directory</td>
-</tr>
-<tr>
-<td><code>SSC_UNET_MODEL_SHA256</code></td>
-<td>Explicit override of the registry SHA-256</td>
-</tr>
-</tbody>
-</table>
-<p>The <a href="../MODEL_RELEASE/">model registry</a> supplies the planned GitHub Releases address and pinned hash.</p>
-<h2 id="fixed-u-net-inference">Fixed U-Net inference<a class="headerlink" href="#fixed-u-net-inference" title="Permanent link">&para;</a></h2>
-<p>Internal constants in <code>ssc/neural.py</code>:</p>
-<table>
-<thead>
-<tr>
-<th>Setting</th>
-<th style="text-align: right;">Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Input</td>
-<td style="text-align: right;">Single-channel grayscale HMI continuum, 4096 × 4096</td>
-</tr>
-<tr>
-<td>Tile stride</td>
-<td style="text-align: right;">1024 pixels</td>
-</tr>
-<tr>
-<td>Overlap</td>
-<td style="text-align: right;">256 pixels; cosine-weighted probability averaging</td>
-</tr>
-<tr>
-<td>Probability cutoff</td>
-<td style="text-align: right;">0.5</td>
-</tr>
-<tr>
-<td>HARP handling</td>
-<td style="text-align: right;">Intersect predictions with finite continuum samples and bitmap codes 33 or 34 of each numbered HARP before labelling</td>
-</tr>
-<tr>
-<td>Preprocessing</td>
-<td style="text-align: right;">North-up, limb-darkening corrected, outer 1% trimmed</td>
-</tr>
-</tbody>
-</table>
-<p>Input scaling and vertical orientation follow the reference grayscale PNG path. SSC uses its own cosine-weighted merge.</p>
-<h2 id="fixed-umbra-detection">Fixed umbra detection<a class="headerlink" href="#fixed-umbra-detection" title="Permanent link">&para;</a></h2>
-<p>SSC uses two clusters following <a href="https://doi.org/10.3847/1538-4357/ae22d6">Wang et al. (2026), Section 3.3</a>. SSC fixes its own relative criterion in <code>ssc/detect.py</code> for consistent catalogue generation.</p>
-<table>
-<thead>
-<tr>
-<th>Setting</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Parent</td>
-<td>Retained eight-connected U-Net whole spot inside a numbered HARP</td>
-</tr>
-<tr>
-<td>Intensity</td>
-<td>Finite prepared continuum samples without binning, at least two distinct values</td>
-</tr>
-<tr>
-<td>Reference</td>
-<td>Positive mean B of the brighter cluster in this whole spot</td>
-</tr>
-<tr>
-<td>Relative contrast</td>
-<td>(B − D) / B ≥ 0.15, where D is the darker mean</td>
-</tr>
-<tr>
-<td>Split</td>
-<td>Exact one-dimensional K-means with two clusters, per component, foreground only</td>
-</tr>
-<tr>
-<td>Assignment</td>
-<td>Darker cluster forms candidate umbrae, with ties in cost resolved at the lowest threshold</td>
-</tr>
-<tr>
-<td>Retention</td>
-<td>Both pixel count and absolute outer-contour area must exceed one</td>
-</tr>
-<tr>
-<td>Unresolved parent</td>
-<td>Keep the whole spot, mark <code>unsplit</code> and withhold the inner and penumbra-only measurements</td>
-</tr>
-</tbody>
-</table>
-<p>See <code>method.umbra</code> in <code>catalog_metadata.json</code> for <code>screen="relative_contrast_v1"</code> and <code>minimum_relative_contrast=0.15</code>. The alignment record retains the disc maximum for diagnostics and lists unsplit IDs. See the <a href="../MODEL_CARD/">model card</a> for limitations.</p>
-<p>Each core carries its parent whole-spot ID. Difference masks inherit the whole-spot ID. See the <a href="../DATA_DICTIONARY/">data dictionary</a> for identity and units.</p>
+<h2 id="model-and-fixed-segmentation-settings">Model and fixed segmentation settings<a class="headerlink" href="#model-and-fixed-segmentation-settings" title="Permanent link">&para;</a></h2>
+<p>See <a href="../MODEL_RELEASE/">model preparation</a> for checkpoint paths and environment overrides. U-Net inference and the 15% relative umbral contrast criterion are fixed scientific settings, not user-adjustable arguments. See <a href="../MODEL_CARD/">segmentation methodology</a> for the full specification and limitations. The manifest records <code>method.umbra.screen="relative_contrast_v1"</code> and <code>minimum_relative_contrast=0.15</code>.</p>
 <h2 id="saving-and-figures">Saving and figures<a class="headerlink" href="#saving-and-figures" title="Permanent link">&para;</a></h2>
 <p><a href="../POTENTIAL/">Optional potential-field configuration</a> covers heights, footprints, magnetic columns, cube output and solver device. These outputs are experimental.</p>
 <p><code>Catalog.save()</code> / <code>ssc.run()</code> accept <code>out_dir="ssc_output"</code>,
@@ -2622,7 +2466,7 @@ figure size, grids, resolution, colours, colormaps, and watermark only. A
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Sheffield Solar Catalog · Solar observations courtesy of NASA/SDO and the HMI science team
+      SSC core © 2026 Norbert G. Gyenge · <a href='https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/'>BSD-2-Clause and model terms</a> · Solar observations courtesy of NASA/SDO and the HMI science team
     </div>
   
   

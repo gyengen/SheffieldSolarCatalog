@@ -239,8 +239,6 @@
       
         
       
-        
-      
     
     
     
@@ -481,6 +479,8 @@
       
         
       
+        
+      
     
     
     
@@ -586,8 +586,6 @@
       
         
       
-        
-      
     
     
     
@@ -683,33 +681,6 @@
     
   
   Model installation
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../start/hmi/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  First HMI observation
 
     
   </span>
@@ -2077,6 +2048,8 @@
       
         
       
+        
+      
     
     
     
@@ -2128,6 +2101,33 @@
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
               
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Licensing and reuse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
                 
               
                 
@@ -2260,7 +2260,7 @@
 
 <h1 id="sunspot-segmentation">Sunspot segmentation<a class="headerlink" href="#sunspot-segmentation" title="Permanent link">&para;</a></h1>
 <p>The <a href="https://github.com/cjing00923/Automated-Sunspot-Segmentation">reference U-Net</a> returns one whole-spot mask. The supplied unet_model.pth loaded strictly in the dev8 baseline and repeated CPU inference reproduced the whole-spot and umbra labels across ten numbered patches on 1 July 2023. Independent reference accuracy and checkpoint training identity remain unknown. See <a href="../MODEL_RELEASE/">the model guide</a>.</p>
-<p>SSC rotates the 4096 × 4096 continuum north-up, applies limb-darkening correction, masks beyond 0.99 solar radii, fills invalid samples only in the model input, scales to 8-bit grayscale levels and flips vertically. It merges 16 overlapping predictions by a cosine-weighted FP32 mean, flips back and retains probabilities strictly above 0.5. The upstream maximum merge can give different masks. The integration tests check the SSC blending arithmetic separately from trained-model accuracy.</p>
+<p>SSC rotates the 4096 × 4096 continuum north-up, applies limb-darkening correction, masks beyond 0.99 solar radii, fills invalid samples only in the model input, scales to 8-bit grayscale levels and flips vertically. It uses a 1024-pixel tile stride and 256-pixel overlap and merges 16 overlapping predictions by a cosine-weighted FP32 mean, flips back and retains probabilities strictly above 0.5. The upstream maximum merge can give different masks. The integration tests check the SSC blending arithmetic separately from trained-model accuracy.</p>
 <p>SSC intersects the result with finite continuum samples and the <a href="../ALIGNMENT/">member pixels</a> of each aligned, numbered HARP (bitmap codes 33 and 34). Connectivity is eight and the retained contour area must exceed one square pixel. Continuous outer masks can merge adjoining spots. The cutoff cannot eliminate all small islands. SSC flags any remaining shared detections.</p>
 <h2 id="umbra-separation">Umbra separation<a class="headerlink" href="#umbra-separation" title="Permanent link">&para;</a></h2>
 <p>Since 0.2.0.dev18, SSC fits two clusters to the finite, limb-darkening-corrected continuum intensities inside each whole spot. It uses the original prepared values without the U-Net’s 8-bit conversion. At least two distinct intensities are needed.</p>
@@ -2277,10 +2277,11 @@
 <p>SSC retains eight-connected components of the darker cluster with at least two pixels and contour area above one square pixel. A single whole spot can have several cores. If the fit or contrast check fails, or no component survives, SSC marks the spot <code>unsplit</code>. Whole-spot measurements remain available. Umbra and penumbra-only areas are unavailable.</p>
 <h2 id="relationship-to-published-methods">Relationship to published methods<a class="headerlink" href="#relationship-to-published-methods" title="Permanent link">&para;</a></h2>
 <p><a href="https://doi.org/10.3847/1538-4357/adac5e">Chen et al. (2025)</a> used MorphACWE to produce training pseudo-labels for the outer-mask model. <a href="https://doi.org/10.3847/1538-4357/ae22d6">Wang et al. (2026), Section 3.3</a> motivated the two-cluster approach. The 15% criterion is an SSC adaptation. MorphACWE remains an explicit legacy comparison in <code>ssc.validation</code>.</p>
-<p>Through dev17, SSC required two histogram peaks with minimum height 10 pixels, prominence 2 counts and separation 90 bins. A small population could fail solely because too few pixels occupied one bin. The <a href="../PARAMETERS/">current settings</a> remove that dependence. The recorded disc maximum is diagnostic only for this step.</p>
+<p>Through dev17, SSC required two histogram peaks with minimum height 10 pixels, prominence 2 counts and separation 90 bins. A small population could fail solely because too few pixels occupied one bin. The current relative criterion removes that dependence. The alignment record retains the disc maximum for diagnostics and lists unsplit spot IDs.</p>
 <p>A continuous intensity gradient can still produce two distinct means. Noise can fragment cores, and spatial sampling can dilute contrast in small structures. The threshold was selected in an exploratory HMI pilot. Its performance on independent observations remains to be established. An unresolved parent does not establish a physical pore. <a href="../gallery/quality/">Inspect the example</a> before using counts.</p>
 <p>Independent outer and inner mask validation is pending. No new training was performed. The <a href="../VERIFICATION/#interpretation">verification results</a> distinguish software checks from independent tests of segmentation accuracy.</p>
 <h2 id="checkpoint-procedure">Checkpoint procedure<a class="headerlink" href="#checkpoint-procedure" title="Permanent link">&para;</a></h2>
+<p>See <a href="../about/licensing/">licensing and reuse</a> for the rights holders and status of each checkpoint. The SSC core licence does not grant permission to redistribute model weights.</p>
 <p>Use <code>SSC_UNET_CHECKPOINT</code> for an existing file, or set <code>SSC_UNET_MODEL_URL</code> to a trusted HTTPS URL and <code>SSC_UNET_MODEL_SHA256</code> to an independently supplied checksum. SSC stages a missing file and checks a supplied digest before moving it into the cache. PyTorch uses <code>weights_only=True</code> and strict state loading. Keep the cache private. For scientific distribution archive a licence-cleared checkpoint with a persistent identifier, file size, exact SHA-256 and training/evaluation description. The model must be matched to this preprocessing and merger before recommending it for scientific use.</p>
 <p>The generated offline fixture deliberately bypasses inference. It has no connection to the original training data.</p>
 
@@ -2320,7 +2321,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Sheffield Solar Catalog · Solar observations courtesy of NASA/SDO and the HMI science team
+      SSC core © 2026 Norbert G. Gyenge · <a href='https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/'>BSD-2-Clause and model terms</a> · Solar observations courtesy of NASA/SDO and the HMI science team
     </div>
   
   

@@ -239,8 +239,6 @@
       
         
       
-        
-      
     
     
     
@@ -481,6 +479,8 @@
       
         
       
+        
+      
     
     
     
@@ -586,8 +586,6 @@
       
         
       
-        
-      
     
     
     
@@ -683,33 +681,6 @@
     
   
   Model installation
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../start/hmi/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  First HMI observation
 
     
   </span>
@@ -2121,6 +2092,8 @@
       
         
       
+        
+      
     
     
     
@@ -2172,6 +2145,33 @@
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
               
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Licensing and reuse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
                 
               
                 
@@ -2355,7 +2355,7 @@
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>ssc<span class="w"> </span>self-test<span class="w"> </span>--suite<span class="w"> </span>geometry<span class="w"> </span>--data-dir<span class="w"> </span>/path/to/one_slot
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>ssc<span class="w"> </span>self-test<span class="w"> </span>--suite<span class="w"> </span>environment
 </span></code></pre></div>
-<p>These are alternative commands. The first runs all <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/tests/README.md">164 cases across seven suites</a>. Acquisition follows the environment checks and can request 19 FITS files from JSOC. It needs a <a href="../CONFIGURATION/">registered email</a>, temporary disk space and network access. A fresh export can take several minutes. SSC saves successful reference exports under <code>working_dir/ssc_verification/reference</code>. Later runs verify the digests and skip live checks when the cache is valid. Use <code>ssc self-test --refresh</code> or <code>ssc.self_test(refresh=True)</code> to repeat the live checks. Older generations stay on disk. Remove the reference directory between runs to clear the cache. Acquisition has a fifteen-minute time limit. Other suites each have a thirty-minute limit.</p>
+<p>These are alternative commands. The first runs all available cases across the <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/tests/README.md">verification suites</a>. Acquisition follows the environment checks and can request 19 FITS files from JSOC. It needs a <a href="../CONFIGURATION/">registered email</a>, temporary disk space and network access. A fresh export can take several minutes. SSC saves successful reference exports under <code>working_dir/ssc_verification/reference</code>. Later runs verify the digests and skip live checks when the cache is valid. Use <code>ssc self-test --refresh</code> or <code>ssc.self_test(refresh=True)</code> to repeat the live checks. Older generations stay on disk. Remove the reference directory between runs to clear the cache. Acquisition has a fifteen-minute time limit. Other suites each have a thirty-minute limit.</p>
 <p>Offline mode skips the seven acquisition checks and cache and runs all available independent checks. Local mode uses one continuum image, magnetogram and associated HARP bitmaps under the supplied directory, skips the five online stages and checks input integrity plus pixel and header agreement for the July reference. <code>SSC_TEST_DATA</code> also selects local mode. A supplied directory takes precedence over online export. A single scientific suite never requests a download. Use <code>--suite acquisition</code> to diagnose JSOC alone.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
@@ -2405,7 +2405,7 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/geometry/test_hmi_reference_geometry.py<span class="w"> </span>-k<span class="w"> </span>B35<span class="w"> </span>-v
 </span></code></pre></div>
 <p>For a fresh machine-readable report, append <code>--junitxml=local-results.xml</code> to the pytest command. Keep the bundled reports as a record of the verified run. For the locked setup see <a href="../REPRODUCIBILITY/">Reproducibility</a>.</p>
-<p>Install the optional Parquet extra to test Parquet round trips. The <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/test-results/README.md">current results</a> distinguish optional dependencies from failures.</p>
+<p>Install the optional Parquet extra to test Parquet round trips. The <a href="../VERIFICATION/">recorded results</a> distinguish optional dependencies from failures.</p>
 <p>The <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/tests/magnetic_modelling/test_potential_field.py">potential-field tests</a> cover analytic solutions, boundary recovery, divergence and curl, PILs, critical heights, archive reuse and visualisation. The full HMI run adds a real magnetogram check for a central patch. See the <a href="../POTENTIAL/">field guide</a> for limitations.</p>
 <h2 id="offline-tutorials">Offline tutorials<a class="headerlink" href="#offline-tutorials" title="Permanent link">&para;</a></h2>
 <p>The two <a href="https://github.com/gyengen/SheffieldSolarCatalog/tree/master/examples">notebooks</a> are ordinary Python notebooks. Open them with a Jupyter kernel containing SSC and run all cells. For automated checks, install <code>ipython</code> and <code>nbformat</code> alongside SSC and run <code>python examples/check_notebooks.py</code>. This validates the notebook format and executes every code cell sequentially in IPython, using a fresh temporary working directory for each notebook.</p>
@@ -2531,6 +2531,14 @@
 <p>On PowerShell use <code>$env:SSC_TEST_DATA = "C:\path\to\ssc_data\data"</code> before pytest. The full-resolution tests use the original data for alignment, the five area checks, verification of the saved masks, and a comparison of global and regional radial fields. The full suite, standalone geometry and direct pytest compare the same pixel and metadata digests for the July reference. A changed scientific input fails. If only file identity differs, exact replay is skipped. The exact reference check requires the listed files. A different observation cannot be substituted for it.</p>
 <p>To rebuild the numerical geometry inputs for review, choose a new empty destination and run <code>python tests/build_hmi_fixture.py "$SSC_TEST_DATA" rebuilt-geometry</code>. This writes separate candidate files. Running tests never replaces the stored reference values.</p>
 <p>With a compatible PyTorch installation, run <code>python -m pytest -m torch -v</code>. A CUDA device enables the two <code>-m cuda</code> cases. The forward-pass test uses a reproducibly initialised model and the blending checks use a deterministic tile function. The environment suite additionally probes CUDA parity when available. Direct pytest never exports observations. Like the public runner, the environment module loads local weights after SHA-256 verification when PyTorch is installed.</p>
+<p>To reproduce the recorded installed-wheel runs, use CPU PyTorch and PyArrow, work outside the checkout, unset <code>SSC_TEST_DATA</code> and use an empty model cache. Set <code>WEIGHTS</code> to the absolute path of the recorded U-Net checkpoint and <code>HMI_ROOT</code> to the original FITS directory.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">unset</span><span class="w"> </span>SSC_TEST_DATA<span class="w"> </span>SSC_UNET_CHECKPOINT<span class="w"> </span>SSC_UNET_MODEL_SHA256
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">SSC_MODEL_CACHE_DIR</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>ssc<span class="w"> </span>self-test<span class="w"> </span>--offline<span class="w"> </span>--out-dir<span class="w"> </span>offline
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nb">export</span><span class="w"> </span><span class="nv">SSC_UNET_CHECKPOINT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$WEIGHTS</span><span class="s2">"</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>ssc<span class="w"> </span>self-test<span class="w"> </span>--data-dir<span class="w"> </span><span class="s2">"</span><span class="nv">$HMI_ROOT</span><span class="s2">"</span><span class="w"> </span>--out-dir<span class="w"> </span>local-hmi
+</span></code></pre></div>
+<p>For exact historical reproduction, use the recorded software version and <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/01b4c732b8b857da61ffe167bc7362d22e0b1ad1/test-results/verification.md">original acquisition notes</a>.</p>
 <h2 id="continuous-integration">Continuous integration<a class="headerlink" href="#continuous-integration" title="Permanent link">&para;</a></h2>
 <p>The <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/.github/workflows/test.yml">CI workflow</a> builds the package, tests the installed wheel outside the source checkout, runs the offline self-test and examples, and retains the JUnit and self-test reports per Python version.</p>
 <p>Windows and macOS smoke jobs run the installed environment and geometry suites with Python 3.12. The complete CI matrix runs on Linux.</p>
@@ -2571,7 +2579,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Sheffield Solar Catalog · Solar observations courtesy of NASA/SDO and the HMI science team
+      SSC core © 2026 Norbert G. Gyenge · <a href='https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/'>BSD-2-Clause and model terms</a> · Solar observations courtesy of NASA/SDO and the HMI science team
     </div>
   
   

@@ -239,8 +239,6 @@
       
         
       
-        
-      
     
     
     
@@ -481,6 +479,8 @@
       
         
       
+        
+      
     
     
     
@@ -586,8 +586,6 @@
       
         
       
-        
-      
     
     
     
@@ -683,33 +681,6 @@
     
   
   Model installation
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../start/hmi/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  First HMI observation
 
     
   </span>
@@ -953,17 +924,6 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Move and verify
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#replaying-a-configuration" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Replaying a configuration
       </span>
     </span>
   </a>
@@ -2099,6 +2059,8 @@
       
         
       
+        
+      
     
     
     
@@ -2150,6 +2112,33 @@
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
               
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Licensing and reuse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
                 
               
                 
@@ -2261,17 +2250,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#replaying-a-configuration" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Replaying a configuration
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#correcting-earlier-measurements" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2323,8 +2301,7 @@
 </span></code></pre></div>
 <p>Relinking matches SHA-256 values anywhere below the new directory and commits only after the full inventory matches. It changes local references. It does not move or delete the raw files. Keep the <code>obs/</code> and <code>harp/</code> layout for later acquisition. Ordinary resumes compare raw file sizes and modification times, and rehash saved masks and image products. Use full verification to catch same-size corruption. Integrity and completeness are separate, so also check the returned <code>gaps</code> count.</p>
 <p>For Slurm, allocate one process per GPU, give each independent half-open range a different results directory and preserve HARP context at edges. Compare boundary coverage before combining exported tables. SSC does not coordinate distributed workers.</p>
-<h2 id="replaying-a-configuration">Replaying a configuration<a class="headerlink" href="#replaying-a-configuration" title="Permanent link">&para;</a></h2>
-<p>The <a href="../REPRODUCIBILITY/">reproduction guide</a> explains the portable configuration, methods, citation, estimates and model digest. An analysis from dev7 or earlier retains its original inner labels. Reopening its archive never runs K-means. Start a fresh analysis to obtain the new split and its provenance.</p>
+<p>For a new analysis using recorded settings rather than recovery of an existing run, see <a href="../REPRODUCIBILITY/">Reproducibility</a>. An analysis from dev7 or earlier retains its original inner labels. Reopening its archive never runs K-means. Start a fresh analysis to obtain the new split and its provenance.</p>
 <h2 id="correcting-earlier-measurements">Correcting earlier measurements<a class="headerlink" href="#correcting-earlier-measurements" title="Permanent link">&para;</a></h2>
 <p>Saved dev4 tables retain their original numbers. SSC labels those primary areas
 with <code>gradient_product_v1</code> when reading the index. A new analysis uses
@@ -2383,7 +2360,7 @@ latitude cannot recover all the pixel-wise cross terms from an old CSV.</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Sheffield Solar Catalog · Solar observations courtesy of NASA/SDO and the HMI science team
+      SSC core © 2026 Norbert G. Gyenge · <a href='https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/'>BSD-2-Clause and model terms</a> · Solar observations courtesy of NASA/SDO and the HMI science team
     </div>
   
   

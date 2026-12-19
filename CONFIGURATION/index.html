@@ -241,8 +241,6 @@
       
         
       
-        
-      
     
     
     
@@ -481,6 +479,8 @@
       
         
       
+        
+      
     
     
     
@@ -580,8 +580,6 @@
       
         
           
-        
-      
         
       
         
@@ -745,6 +743,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#local-fits-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local FITS files
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -807,33 +816,6 @@
     
   
   Model installation
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../start/hmi/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  First HMI observation
 
     
   </span>
@@ -2116,6 +2098,8 @@
       
         
       
+        
+      
     
     
     
@@ -2167,6 +2151,33 @@
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
               
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Licensing and reuse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
                 
               
                 
@@ -2278,6 +2289,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#local-fits-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local FITS files
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2339,7 +2361,7 @@
 <h1 id="configure-data-access-and-processing">Configure data access and processing<a class="headerlink" href="#configure-data-access-and-processing" title="Permanent link">&para;</a></h1>
 <p>Start in the activated environment from <a href="../start/">Install SSC</a>. The basic example needs no saved configuration. For a real observation, choose how to obtain the FITS files.</p>
 <h2 id="1-choose-a-data-source">1. Choose a data source<a class="headerlink" href="#1-choose-a-data-source" title="Permanent link">&para;</a></h2>
-<p><strong>Already have the files?</strong> Skip registration and continue to the device settings. The <a href="../start/hmi/">HMI walkthrough</a> shows the required directory layout.</p>
+<p><strong>Already have the files?</strong> Skip registration and continue to the device settings. See <a href="#local-fits-files">local FITS files</a> for the directory layout.</p>
 <p><strong>Need a download?</strong> <a href="http://jsoc.stanford.edu/ajax/register_email.html">Register your email with JSOC</a> and complete the confirmation from Stanford. SSC cannot register the address for you. The address is sent to JSOC for registration checks and exports.</p>
 <p>Choose one of the following methods. Avoid putting an address in a shared script, notebook or repository.</p>
 <h3 id="use-this-terminal-only">Use this terminal only<a class="headerlink" href="#use-this-terminal-only" title="Permanent link">&para;</a></h3>
@@ -2358,6 +2380,8 @@
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">ssc</span><span class="o">.</span><span class="n">configure</span><span class="p">())</span>
 </span></code></pre></div>
 <p>The displayed address is masked. Use <code>exit()</code> to return to the terminal. If the address is already saved, you can skip this step on later runs.</p>
+<h3 id="local-fits-files">Local FITS files<a class="headerlink" href="#local-fits-files" title="Permanent link">&para;</a></h3>
+<p>Keep the original filenames in <code>hmi/obs/</code> (continuum and magnetogram) and <code>hmi/harp/</code> (bitmap files). The July reference has one image pair and 17 bitmaps, including HARP 9729. Check with <code>python -c "import ssc; print(len(ssc.load('hmi')))"</code>; expect one matched observation for the reference. For fully offline operation prepare the checkpoint locally and set <code>ssc.configure(offline=True)</code>. This preference persists. Alternatively download separately with <code>ssc.download(start="2023-07-01 11:59:23", data_dir="hmi")</code> before using <code>local=True</code> in the <a href="../guide/">User guide</a>.</p>
 <h2 id="2-choose-a-device-and-working-folder">2. Choose a device and working folder<a class="headerlink" href="#2-choose-a-device-and-working-folder" title="Permanent link">&para;</a></h2>
 <p>The default <code>auto</code> selects CUDA when available and otherwise uses the CPU. You can keep the defaults throughout this tutorial. To inspect them, run this in the terminal.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import ssc; print(ssc.configure())"</span>
@@ -2516,7 +2540,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Sheffield Solar Catalog · Solar observations courtesy of NASA/SDO and the HMI science team
+      SSC core © 2026 Norbert G. Gyenge · <a href='https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/'>BSD-2-Clause and model terms</a> · Solar observations courtesy of NASA/SDO and the HMI science team
     </div>
   
   

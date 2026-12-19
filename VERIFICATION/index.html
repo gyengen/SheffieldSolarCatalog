@@ -239,8 +239,6 @@
       
         
       
-        
-      
     
     
     
@@ -481,6 +479,8 @@
       
         
       
+        
+      
     
     
     
@@ -586,8 +586,6 @@
       
         
       
-        
-      
     
     
     
@@ -683,33 +681,6 @@
     
   
   Model installation
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../start/hmi/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  First HMI observation
 
     
   </span>
@@ -1965,6 +1936,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#historical-numerical-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Historical numerical evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2077,6 +2059,8 @@
       
         
       
+        
+      
     
     
     
@@ -2128,6 +2112,33 @@
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
               
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Licensing and reuse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
                 
               
                 
@@ -2238,6 +2249,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#historical-numerical-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Historical numerical evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2258,7 +2280,7 @@
   
 
 
-<h1 id="ssc-020dev14-verification">SSC 0.2.0.dev14 verification<a class="headerlink" href="#ssc-020dev14-verification" title="Permanent link">&para;</a></h1>
+<h1 id="ssc-verification">SSC Verification<a class="headerlink" href="#ssc-verification" title="Permanent link">&para;</a></h1>
 <p>Run <code>ssc self-test</code> to check your installation. Use <code>--offline</code> to skip acquisition or <code>--refresh</code> to request a new JSOC export. Open the reported HTML file to review capabilities and expand individual modules.</p>
 <h2 id="what-the-evidence-covers">What the evidence covers<a class="headerlink" href="#what-the-evidence-covers" title="Permanent link">&para;</a></h2>
 <table>
@@ -2294,7 +2316,7 @@
 </table>
 <p>The <a href="../gallery/#real-hmi-observation">worked HMI examples</a> process the archived exposure with the trained U-Net. They illustrate the resulting products separately from the counted cases below.</p>
 <h2 id="table-2-verification-by-objective">Table 2. Verification by objective<a class="headerlink" href="#table-2-verification-by-objective" title="Permanent link">&para;</a></h2>
-<p>Each column pair represents a separate installed-wheel run. Both used Python 3.12.16 on Linux with CPU PyTorch and PyArrow. Neither had failures, blocked cases or execution errors.</p>
+<p>The recorded results below are for SSC 0.2.0.dev14, not the current development version. Each column pair represents a separate installed-wheel run. Both used Python 3.12.16 on Linux with CPU PyTorch and PyArrow. Neither had failures, blocked cases or execution errors.</p>
 <table>
 <thead>
 <tr>
@@ -2376,9 +2398,11 @@
 <h2 id="interpretation">Interpretation<a class="headerlink" href="#interpretation" title="Permanent link">&para;</a></h2>
 <p>The seven objectives cover 14 modules. Each column pair describes the same 164 cases. A skip means that the case did not establish a result in that environment. The HTML and JSON reports state the acceptance criteria for each case. The local HMI run includes recorded values in 64 cases. Parameterised cases count separately.</p>
 <p>The second run used the original 1 July 2023 12:00 TAI continuum image, magnetogram and 17 HARP maps. All 50 geometry cases passed, including full-resolution registration within 0.5 pixel, area comparisons at five disc positions with absolute relative differences below 0.0001, and exact replay. The eight skips comprised five network stages and three CUDA checks. The published U-Net checkpoint passed SHA-256 verification, strict loading and a CPU forward pass on a controlled 64 × 64 intensity ramp. This probe exercised the network separately from the HMI geometry checks.</p>
-<p>A previously retrieved JSOC export reproduced all 19 arrays and selected headers. Its file hashes differed, so the exact replay was skipped. This run had 155 passes, 9 skips and no failures. The offline base installation without PyTorch and PyArrow had 142 passes, 22 skips and no failures.</p>
+<p>A previously retrieved JSOC export reproduced all 19 arrays and selected headers. Its file hashes differed, so the exact replay was skipped. This run had 155 passes, 9 skips and no failures. All 19 decoded arrays matched exactly, including NaN positions. A negative control changing CRLN_OBS by 0.25 degrees in a disposable HARP bitmap failed the metadata comparison while retaining its pixel digest. The offline base installation without PyTorch and PyArrow had 142 passes, 22 skips and no failures.</p>
 <p>These results establish reproducibility for the tested inputs. Segmentation checks use controlled examples. Observational completeness and the accuracy of trained weights require independent validation.</p>
-<p><a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/test-results/cases.md">All cases</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/test-results/README.md">Machine-readable evidence</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/test-results/verification.md">Acquisition and reproduction notes</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/tree/master/test-results/archive">Earlier verification reports</a></p>
+<h2 id="historical-numerical-evidence">Historical numerical evidence<a class="headerlink" href="#historical-numerical-evidence" title="Permanent link">&para;</a></h2>
+<p>The earlier Dev8 geometry study compared the local Jacobian and spherical-corner area estimators on five 32 × 32 HMI patches. Their relative differences were below 0.0005%; the earlier gradient-product estimator differed by +22.40% at latitude 35.21° and +199.39% at latitude 70.42°. On ten numbered HARP footprints the largest total-area difference between the two corrected estimators was 0.0141%. These are historical geometry checks, not independent segmentation validation or new Dev20 results. See the <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/ec0307afe2e93eb0370914c344f6f221621c9867/docs/VALIDATION.md">original evidence</a> for the formulae, inputs and reproduction links.</p>
+<p><a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/test-results/verification.json">Combined JSON</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/test-results/suites-offline.xml">Offline JUnit</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/test-results/suites-hmi.xml">Local HMI JUnit</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/01b4c732b8b857da61ffe167bc7362d22e0b1ad1/test-results/cases.md">Historical case index</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/01b4c732b8b857da61ffe167bc7362d22e0b1ad1/test-results/verification.md">Detailed acquisition evidence</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/tree/ec0307afe2e93eb0370914c344f6f221621c9867/test-results/archive/">Earlier verification reports</a></p>
 
 
 
@@ -2416,7 +2440,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Sheffield Solar Catalog · Solar observations courtesy of NASA/SDO and the HMI science team
+      SSC core © 2026 Norbert G. Gyenge · <a href='https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/'>BSD-2-Clause and model terms</a> · Solar observations courtesy of NASA/SDO and the HMI science team
     </div>
   
   

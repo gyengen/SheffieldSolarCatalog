@@ -239,8 +239,6 @@
       
         
       
-        
-      
     
     
     
@@ -481,6 +479,8 @@
       
         
       
+        
+      
     
     
     
@@ -586,8 +586,6 @@
       
         
       
-        
-      
     
     
     
@@ -683,33 +681,6 @@
     
   
   Model installation
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../start/hmi/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  First HMI observation
 
     
   </span>
@@ -2088,6 +2059,8 @@
       
         
       
+        
+      
     
     
     
@@ -2139,6 +2112,33 @@
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
               
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Licensing and reuse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
                 
               
                 
@@ -2320,7 +2320,7 @@
 </tr>
 </tbody>
 </table>
-<p><a href="../gallery/#real-hmi-observation">Explore the eight HMI examples</a> for worked selections from a real catalogue.</p>
+<p><a href="../gallery/#real-hmi-observation">Explore the HMI examples</a> for worked selections from a real catalogue.</p>
 <h2 id="try-a-complete-example-offline">Try a complete example offline<a class="headerlink" href="#try-a-complete-example-offline" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
@@ -2345,7 +2345,7 @@
 <tbody>
 <tr>
 <td><code>"basic"</code></td>
-<td>Default 13-column table with identifiers, area, location, unsigned flux, flags and area method</td>
+<td>Default table with identifiers, area, location, unsigned flux, flags and area method</td>
 </tr>
 <tr>
 <td><code>"magnetic"</code></td>
@@ -2361,7 +2361,7 @@
 </tr>
 <tr>
 <td><code>"all"</code></td>
-<td>All 70 columns, including the independent area estimator</td>
+<td>All available columns, including the independent area estimator</td>
 </tr>
 <tr>
 <td>List of exact names</td>
@@ -2390,6 +2390,7 @@
 <li>Regional tables keep identification, counts and flags plus the requested area in MSH or magnetic fluxes. Summing overlapping HARPs can double count spots. Use <code>quality_flags</code> to inspect warnings. A missing slot has no region measurement. A processed empty numbered patch has zero detected spots.</li>
 </ul>
 <p>For command-line runs use <code>--formats csv sqlite html --columns magnetic</code> or <code>--columns area_msh,unsigned_flux_mx --no-regions</code>. See the <a href="../DATA_DICTIONARY/">data dictionary</a> for equations and units.</p>
+<p>For the July reference run, inspect <code>july/products/&lt;id&gt;/AR2023-07-01/png/</code> for the file containing <code>13354.H9729.continuum</code>. The corresponding <code>fits/</code> directory contains prepared cutouts and labelled masks when FITS output is selected. Keep the hidden <code>.ssc</code> index with the complete run directory.</p>
 
 
 
@@ -2427,7 +2428,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Sheffield Solar Catalog · Solar observations courtesy of NASA/SDO and the HMI science team
+      SSC core © 2026 Norbert G. Gyenge · <a href='https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/'>BSD-2-Clause and model terms</a> · Solar observations courtesy of NASA/SDO and the HMI science team
     </div>
   
   

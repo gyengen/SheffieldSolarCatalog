@@ -17,7 +17,7 @@
       
       
       
-        <link rel="prev" href="../about/">
+        <link rel="prev" href="../about/licensing/">
       
       
       
@@ -229,8 +229,6 @@
       
         
           
-        
-      
         
       
         
@@ -479,6 +477,8 @@
       
         
       
+        
+      
     
     
     
@@ -584,8 +584,6 @@
       
         
       
-        
-      
     
     
     
@@ -681,33 +679,6 @@
     
   
   Model installation
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../start/hmi/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  First HMI observation
 
     
   </span>
@@ -1992,6 +1963,8 @@
       
         
       
+        
+      
     
     
     
@@ -2046,6 +2019,33 @@
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
               
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Licensing and reuse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
                 
               
                 
@@ -2112,6 +2112,17 @@
       On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#020dev19-18-december-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.2.0.dev19 · 18 December 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#020dev18-18-december-2026" class="md-nav__link">
@@ -2314,6 +2325,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#020dev19-18-december-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.2.0.dev19 · 18 December 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#020dev18-18-december-2026" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2477,6 +2499,12 @@
 
 
 <h1 id="changes">Changes<a class="headerlink" href="#changes" title="Permanent link">&para;</a></h1>
+<h2 id="020dev19-18-december-2026">0.2.0.dev19 · 18 December 2026<a class="headerlink" href="#020dev19-18-december-2026" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Adopt BSD-2-Clause for the SSC core. Document the separate status of the U-Net and YOLO checkpoints, retain the MorphSnakes notice and include the limb-darkening reference notice.</li>
+<li>Confirm U-Net BSD-2-Clause permissions, record YOLO checkpoint redistribution under AGPL-3.0, and remove the unrelated limb-darkening software attribution.</li>
+<li>Link the <a href="../about/licensing/">licensing guide</a> from the distribution and website. Scientific algorithms and checkpoint digests are unchanged.</li>
+</ul>
 <h2 id="020dev18-18-december-2026">0.2.0.dev18 · 18 December 2026<a class="headerlink" href="#020dev18-18-december-2026" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Fit two intensity clusters within each whole spot and retain candidate umbrae at a relative contrast of at least 15%. This replaces the 8-bit peak screen for umbrae. The U-Net and component filters are unchanged.</li>
@@ -2503,7 +2531,7 @@
 <li>Group 164 cases into seven objectives and 14 modules. Retain all 155 previous cases and their scientific thresholds.</li>
 <li>Check configured hardware, directories and local weights. Report progress, measurements, capability limits and interrupted cases.</li>
 <li>Compare decoded HMI inputs independently of exact archive replay. Cache verified reference exports and support <code>--refresh</code>.</li>
-<li>See <a href="../VERIFICATION/">installed-wheel verification</a> and <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/test-results/archive/dev13/verification.md">FITS comparison</a>. Scientific processing is unchanged.</li>
+<li>See <a href="../VERIFICATION/">installed-wheel verification</a> and <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/ec0307afe2e93eb0370914c344f6f221621c9867/test-results/archive/dev13/verification.md">FITS comparison</a>. Scientific processing is unchanged.</li>
 </ul>
 <h2 id="020dev12-17-december-2026">0.2.0.dev12 · 17 December 2026<a class="headerlink" href="#020dev12-17-december-2026" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2516,7 +2544,7 @@
 <h2 id="020dev11-17-december-2026">0.2.0.dev11 · 17 December 2026<a class="headerlink" href="#020dev11-17-december-2026" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Organise 139 cases into <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/tests/README.md">five verification suites</a> with independent execution instructions, reference inputs and acceptance criteria.</li>
-<li>Include <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/test-results/archive/dev11/verification.md">installed-wheel results</a>, per-case outcomes and input hashes in the source distribution.</li>
+<li>Include <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/ec0307afe2e93eb0370914c344f6f221621c9867/test-results/archive/dev11/verification.md">installed-wheel results</a>, per-case outcomes and input hashes in the source distribution.</li>
 <li>Scientific algorithms, model weights, measurement definitions and test tolerances are unchanged. Use dev10 for exact replay of dev10 runs.</li>
 </ul>
 <h2 id="020dev10-15-december-2026">0.2.0.dev10 · 15 December 2026<a class="headerlink" href="#020dev10-15-december-2026" title="Permanent link">&para;</a></h2>
@@ -2605,7 +2633,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Sheffield Solar Catalog · Solar observations courtesy of NASA/SDO and the HMI science team
+      SSC core © 2026 Norbert G. Gyenge · <a href='https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/'>BSD-2-Clause and model terms</a> · Solar observations courtesy of NASA/SDO and the HMI science team
     </div>
   
   
