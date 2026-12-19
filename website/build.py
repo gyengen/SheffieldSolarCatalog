@@ -306,6 +306,10 @@ def main():
     for name in ("VERIFICATION", "TESTING", "CHANGELOG"):
         shutil.copyfile(ROOT / (name + ".md"), DOCS / (name + ".md"))
 
+    # Render the same licence shipped in the source archive and wheel.
+    with (DOCS / "about/licensing.md").open("a", encoding="utf-8") as page:
+        page.write("\n## Full core licence\n\n" + (ROOT / "LICENSE").read_text(encoding="utf-8"))
+
     def resolve(match):
         path, sep, fragment = match[1].partition("#")
         if not path or ":" in path or path.startswith("/"):

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "inventory_date": "2026-12-15",
-  "purpose": "SSC model registry. Redistribution permissions pending.",
+  "purpose": "SSC model registry. See THIRD_PARTY_NOTICES.md for model-specific terms.",
   "models": {
     "unet": {
       "artifact_id": "unet-sha256-d4d03268110740b2",
@@ -11,7 +11,11 @@
       "upstream_version": null,
       "archive_doi": null,
       "download_url": "https://github.com/gyengen/SheffieldSolarCatalog/releases/download/models-2026-12-15/unet_model.pth",
-      "redistribution_permissions": "unconfirmed",
+      "rights_holders": [
+        "J. Chen",
+        "Y. Wang"
+      ],
+      "redistribution_permissions": "confirmed",
       "paper_checkpoint_identity": "unconfirmed",
       "architecture": "U-Net",
       "role": "Whole-spot probability map",
@@ -22,7 +26,8 @@
       "state_tensors": 76,
       "epoch": null,
       "ssc_usage": "default whole-spot segmentation",
-      "hosting_status": "published"
+      "hosting_status": "published",
+      "license": "BSD-2-Clause"
     },
     "yolo": {
       "artifact_id": "yolo-sha256-720f358650424865",
@@ -32,7 +37,9 @@
       "upstream_version": null,
       "archive_doi": null,
       "download_url": "https://github.com/gyengen/SheffieldSolarCatalog/releases/download/models-2026-12-15/yolo_model.pt",
-      "redistribution_permissions": "unconfirmed",
+      "reference_repository_license": "AGPL-3.0",
+      "reference_license_url": "https://github.com/cjing00923/cjing00923-sunspot_group_detection_yolov5/blob/d36c3d124bfee99c94b7a462aa4a6c357d419f6f/LICENSE",
+      "redistribution_permissions": "confirmed by model authors, subject to AGPL-3.0",
       "paper_checkpoint_identity": "unconfirmed",
       "architecture": "YOLOv5x",
       "role": "Group bounding boxes and class scores",
@@ -91,13 +98,6 @@
         "models/yolo.py": "4ead36d1ffc21c7c205c9f12807c287e75ff91009d93756a11efb8df67e90ccf"
       }
     },
-    "limb_correction": {
-      "repository": "https://github.com/AngelDMartinezC/Limb_darkening",
-      "commit": "7af4700a8382f109c841e768045593e83e83b25a",
-      "files_sha256": {
-        "darklimb.py": "901e3a968d2ce4ab2247c690c765bc81a08473125cea6d2beb6dd9bc0b824067"
-      }
-    },
     "hmi_example": {
       "repository": "https://github.com/cjing00923/Automated-Sunspot-Segmentation",
       "commit": "5e3658a389f2ac27c751eef303481dedc1645c8a",
@@ -125,7 +125,7 @@
     "yolo_command_line": {
       "input_size": 1024,
       "confidence_gt": 0.25,
-      "iou": 0.0,
+      "iou": 0,
       "max_det": 1000
     }
   },

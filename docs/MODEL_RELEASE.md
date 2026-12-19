@@ -15,6 +15,8 @@ If you installed a specific commit, use that same commit in place of `master`. D
 
 ## 2. Choose how to obtain the weights
 
+J. Chen and Y. Wang hold the rights to the U-Net implementation and weights. Redistribution of the implementation and weights under BSD-2-Clause is confirmed. Review the [model terms](about/licensing.md#models-and-third-party-code) before sharing the files.
+
 **Automatic download.** With network access, the first real inference can fetch [unet_model.pth](https://github.com/gyengen/SheffieldSolarCatalog/releases/download/models-2026-12-15/unet_model.pth) (about 128 MB). SSC checks its SHA-256 digest before adding it to the model cache. The default folder is `~/.cache/sheffield-solar-catalog`. You can continue to step 3 without downloading the file manually.
 
 **Existing file or offline processing.** Download the checkpoint in advance or copy the verified file to this computer. Put it in `ssc-work` and set the following variable in the terminal where you will run SSC.
@@ -58,11 +60,13 @@ If the file is missing or a checksum fails, see [model troubleshooting](start/tr
 
 ## Model provenance and overrides
 
-The [release tag](https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/models-2026-12-15) identifies the intake date. Both published assets were checked against the registered digests for dev14. The training dates, precise paper runs, evaluation splits and redistribution rights remain unconfirmed.
+The [release tag](https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/models-2026-12-15) identifies the intake date. Both published assets were checked against the registered digests for dev14. The training dates, precise paper runs, and evaluation splits remain unconfirmed.
 
 `SSC_MODEL_CACHE_DIR` selects a different cache folder. A trusted mirror can be configured with `SSC_UNET_MODEL_URL`. Maintainers can pin a different digest using `SSC_UNET_MODEL_SHA256`. Unset both overrides to restore the registry defaults. Record any changes when reporting results.
 
 ## Check for groups outside HARP coverage
+
+The YOLO reference repository uses AGPL-3.0; the model authors have confirmed checkpoint redistribution subject to that licence. Review the [separate terms for YOLO](about/licensing.md#models-and-third-party-code) before redistributing this optional integration or its checkpoint.
 
 After the [HMI walkthrough](start/hmi.md), check that `hmi/` contains one `*.continuum.fits`, one `*.magnetogram.fits` and all corresponding `*.bitmap.fits` files. Keep the original filenames. Save [yolo_model.pt](https://github.com/gyengen/SheffieldSolarCatalog/releases/download/models-2026-12-15/yolo_model.pt) in `ssc-work`. Run this optional CPU diagnostic separately using either the terminal or Python. It recomputes the U-Net prediction and leaves all catalogue products untouched.
 

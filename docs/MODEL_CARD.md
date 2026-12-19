@@ -36,6 +36,8 @@ Independent outer and inner mask validation is pending. No new training was perf
 
 ## Checkpoint procedure
 
+See [licensing and reuse](about/licensing.md) for the rights holders and status of each checkpoint. The SSC core licence does not grant permission to redistribute model weights.
+
 Use `SSC_UNET_CHECKPOINT` for an existing file, or set `SSC_UNET_MODEL_URL` to a trusted HTTPS URL and `SSC_UNET_MODEL_SHA256` to an independently supplied checksum. SSC stages a missing file and checks a supplied digest before moving it into the cache. PyTorch uses `weights_only=True` and strict state loading. Keep the cache private. For scientific distribution archive a licence-cleared checkpoint with a persistent identifier, file size, exact SHA-256 and training/evaluation description. The model must be matched to this preprocessing and merger before recommending it for scientific use.
 
 The generated offline fixture deliberately bypasses inference. It has no connection to the original training data.
