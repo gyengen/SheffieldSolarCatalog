@@ -239,6 +239,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -265,6 +269,8 @@
       
         
           
+        
+      
         
       
         
@@ -333,6 +339,8 @@
       
         
           
+        
+      
         
       
         
@@ -586,6 +594,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -646,14 +658,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../CONFIGURATION/" class="md-nav__link">
+      <a href="../../start/install/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Configuration
+  1. Install SSC and model
 
     
   </span>
@@ -673,14 +685,68 @@
   
   
     <li class="md-nav__item">
-      <a href="../../MODEL_RELEASE/" class="md-nav__link">
+      <a href="../../start/verify/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Model installation
+  2. Verify installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/offline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Offline example
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/online/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. Online example
 
     
   </span>
@@ -747,6 +813,8 @@
       
         
       
+        
+      
     
     
     
@@ -798,6 +866,33 @@
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
               
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONFIGURATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Configuration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
                 
               
                 
@@ -1336,6 +1431,8 @@
       
         
       
+        
+      
     
     
     
@@ -1458,6 +1555,33 @@
     
   
   Magnetic structure and potential fields
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MODEL_RELEASE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Model provenance and checks
 
     
   </span>
@@ -1733,6 +1857,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         ssc.configure
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ssc.download_model" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ssc.download_model
       </span>
     </span>
   </a>
@@ -2239,6 +2374,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ssc.download_model" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ssc.download_model
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#ssc.check_environment" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2306,6 +2452,7 @@
 <p>Choose a task to see its signature and example.</p>
 <ul>
 <li><a href="#ssc.configure">Inspect or change preferences</a> · <code>ssc.configure</code></li>
+<li><a href="#ssc.download_model">Download and verify the U-Net weights</a> · <code>ssc.download_model</code></li>
 <li><a href="#ssc.check_environment">Check the device and weights</a> · <code>ssc.check_environment</code></li>
 <li><a href="#ssc.self_test">Run verification and read the outcome</a> · <code>ssc.self_test</code></li>
 <li><a href="#ssc.enable_logging">Show progress messages</a> · <code>ssc.enable_logging</code></li>
@@ -2320,14 +2467,24 @@
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">ssc</span><span class="o">.</span><span class="n">configure</span><span class="p">())</span>
 </span></code></pre></div>
 <p><strong>If settings look wrong</strong> check <code>JSOC_EMAIL</code>, <code>SSC_DEVICE</code> and <code>SSC_MODEL_CACHE_DIR</code> first. They override saved values. Unknown preferences raise <code>ValueError</code>. Boolean settings such as <code>offline</code> require a real boolean or raise <code>TypeError</code>. See <a href="../../CONFIGURATION/">configuration</a>.</p>
+<h2 id="ssc.download_model">ssc.download_model<a class="headerlink" href="#ssc.download_model" title="Permanent link">&para;</a></h2>
+<p><strong>Download and verify the U-Net weights</strong></p>
+<p><code>ssc.download_model()</code></p>
+<p><strong>Returns</strong> the local <code>Path</code> to <code>unet_model.pth</code>. Checks if the checkpoint is already cached and passes SHA-256 verification before downloading.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">path</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">download_model</span><span class="p">()</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>If the download fails</strong> check your network connection or set <code>SSC_UNET_CHECKPOINT</code> to an existing verified file. See <a href="../../MODEL_RELEASE/">model setup</a>.</p>
 <h2 id="ssc.check_environment">ssc.check_environment<a class="headerlink" href="#ssc.check_environment" title="Permanent link">&para;</a></h2>
 <p><strong>Check the device and weights</strong></p>
 <p><code>ssc.check_environment(device='auto')</code></p>
 <p><strong>Returns</strong> a <code>dict</code> with <code>device</code>, <code>checkpoint</code>, <code>pinned</code> and <code>blockers</code>. This is a local check. It makes no JSOC requests and downloads no weights.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">check</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">check_environment</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">)</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">check</span><span class="p">[</span><span class="s2">"device"</span><span class="p">],</span> <span class="n">check</span><span class="p">[</span><span class="s2">"blockers"</span><span class="p">])</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">check</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">check_environment</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">)</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">check</span><span class="p">[</span><span class="s2">"device"</span><span class="p">],</span> <span class="n">check</span><span class="p">[</span><span class="s2">"blockers"</span><span class="p">])</span>
 </span></code></pre></div>
 <p><strong>If the device is unavailable</strong> inspect <code>blockers</code>. Missing PyTorch and unavailable CUDA devices are reported here. A checkpoint marked <code>download required</code> still needs network access. See <a href="../../MODEL_RELEASE/">model setup</a>.</p>
 <h2 id="ssc.self_test">ssc.self_test<a class="headerlink" href="#ssc.self_test" title="Permanent link">&para;</a></h2>
@@ -2346,29 +2503,29 @@
 </details>
 
 <p><strong>Returns</strong> a <code>Report</code> with a status, counts and an exit code. This example checks the environment offline. Omit <code>suite</code> for all suites. An online run can request reference observations.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">report</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">self_test</span><span class="p">(</span><span class="n">suite</span><span class="o">=</span><span class="s2">"environment"</span><span class="p">,</span> <span class="n">offline</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">exit_code</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">report</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">self_test</span><span class="p">(</span><span class="n">suite</span><span class="o">=</span><span class="s2">"environment"</span><span class="p">,</span> <span class="n">offline</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">exit_code</span><span class="p">)</span>
 </span></code></pre></div>
 <p><strong>If checks fail</strong> inspect the <a href="../../TESTING/">verification report</a>. Exit code 0 includes passes with skips, 1 indicates failure and 2 means incomplete. An unknown suite or <code>refresh=True</code> with offline acquisition raises <code>ValueError</code>.</p>
 <h2 id="ssc.enable_logging">ssc.enable_logging<a class="headerlink" href="#ssc.enable_logging" title="Permanent link">&para;</a></h2>
 <p><strong>Show progress messages</strong></p>
 <p><code>ssc.enable_logging(level='INFO')</code></p>
 <p><strong>Returns</strong> <code>None</code>. Enables the SSC logger in the current Python process. Use this before acquisition or processing to see additional diagnostic messages.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">ssc</span><span class="o">.</span><span class="n">enable_logging</span><span class="p">(</span><span class="s2">"INFO"</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">ssc</span><span class="o">.</span><span class="n">enable_logging</span><span class="p">(</span><span class="s2">"INFO"</span><span class="p">)</span>
 </span></code></pre></div>
 <p><strong>If the level is rejected</strong> use an uppercase logging level such as <code>"INFO"</code> or <code>"WARNING"</code>. An unknown level name raises <code>ValueError</code>.</p>
 <h2 id="ssc.cite">ssc.cite<a class="headerlink" href="#ssc.cite" title="Permanent link">&para;</a></h2>
 <p><strong>Get the software citation</strong></p>
 <p><code>ssc.cite(format='text', *, version=None)</code></p>
 <p><strong>Returns</strong> a <code>str</code> for the installed version, or the supplied <code>version</code>. Keep the citation with the run configuration.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">ssc</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">ssc</span><span class="o">.</span><span class="n">cite</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">"bibtex"</span><span class="p">))</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">ssc</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">ssc</span><span class="o">.</span><span class="n">cite</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">"bibtex"</span><span class="p">))</span>
 </span></code></pre></div>
 <p><strong>If formatting fails</strong> use <code>"text"</code> or <code>"bibtex"</code>. An unsupported format raises <code>ValueError</code>. See <a href="../../about/">project and citations</a> for data attribution.</p>
 

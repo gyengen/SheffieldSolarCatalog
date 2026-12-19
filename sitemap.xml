@@ -109,6 +109,18 @@
         <loc>https://gyengen.github.io/SheffieldSolarCatalog/start/</loc>
       </url>
       <url>
+        <loc>https://gyengen.github.io/SheffieldSolarCatalog/start/install/</loc>
+      </url>
+      <url>
+        <loc>https://gyengen.github.io/SheffieldSolarCatalog/start/offline/</loc>
+      </url>
+      <url>
+        <loc>https://gyengen.github.io/SheffieldSolarCatalog/start/online/</loc>
+      </url>
+      <url>
         <loc>https://gyengen.github.io/SheffieldSolarCatalog/start/troubleshooting/</loc>
+      </url>
+      <url>
+        <loc>https://gyengen.github.io/SheffieldSolarCatalog/start/verify/</loc>
       </url>
 </urlset>
