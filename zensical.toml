@@ -18,11 +18,13 @@ nav = [
     { "Troubleshooting" = "start/troubleshooting.md" }
   ] },
   { "User guide" = [
-    { "Conduct a research workflow" = "guide/index.md" },
-    { "Configuration" = "CONFIGURATION.md" },
-    { "Parameters" = "PARAMETERS.md" },
-    { "Long runs and recovery" = "STREAMING.md" },
-    { "Reproduce a run" = "REPRODUCIBILITY.md" }
+    { "Overview" = "guide/index.md" },
+    { "1. Plan and run a time series" = "guide/workflow.md" },
+    { "2. Configure preferences" = "CONFIGURATION.md" },
+    { "3. Parameters and options" = "PARAMETERS.md" },
+    { "4. Inspect, analyse, and export" = "guide/analyse.md" },
+    { "5. Long runs and recovery" = "STREAMING.md" },
+    { "6. Reproduce and share" = "REPRODUCIBILITY.md" }
   ] },
   { Examples = [
     { Gallery = "gallery/index.md" },

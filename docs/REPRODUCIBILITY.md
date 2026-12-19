@@ -1,44 +1,62 @@
-# Reproduce a run
+# 6. Reproduce and share
 
-The source distribution, trained weights and catalogue have distinct identities. Archive the full run directory, raw inputs, manifest, code and checksum-pinned weights. Protect the private index when sharing paths would disclose local details.
+Every streamed SSC run records the software version, model digest, input checksums, and scientific options needed to reproduce or audit your results.
 
-Check `method.umbra` in `catalog_metadata.json` before pooling catalogues. Dev18 records `relative_contrast_v1` with a minimum contrast of 0.15. Older runs using the histogram rule record peak height, prominence and distance. Use the original version for replay or process all inputs again with the same version to compare core counts, penumbra-only areas and mask-dependent magnetic measurements.
+## 1. Save and replay a portable recipe
 
-## Record the environment
+A portable plan (`run_config.json`) stores your scientific and output options—such as dates, cadence, columns, formats, and quality policy—while omitting private paths and credentials.
 
-Preserve the resolved environment and actual execution segment metadata. The repository provides Linux x86-64 Python 3.12 CPU and CUDA dependency specifications and a general `uv.lock`. See [Testing](../TESTING.md) for verification and [Contributing](../CONTRIBUTING.md) for developer setup.
-
-## Plan, record and replay
+Save a plan without running it, or load an existing `run_config.json` from any completed run directory to replay it on another machine:
 
 ```python
 import ssc
 
-request = ssc.plan("2023-07-01 11:59:23", "2023-07-01 14:59:23",
-                   cadence=60, formats=("sqlite", "png"),
-                   columns=["lat_deg", "lon_deg", "area_msh", "quality_flags"],
-                   out_dir="sample", progress=True)
-print(request.summary())
+# Save a portable recipe from a plan
+request = ssc.plan(
+    "2023-07-01 11:59:23",
+    "2023-07-01 14:59:23",
+    cadence=60,
+    formats=("sqlite", "png"),
+    columns=["lat_deg", "lon_deg", "area_msh", "quality_flags"],
+    out_dir="sample",
+)
 request.save_config("sample-plan.json")
+
+# Replay the recipe into a fresh directory
 restored = ssc.load_config("sample-plan.json", out_dir="second-run", data_dir="hmi")
-print(restored.summary())
+restored.run()
 ```
 
-Planning performs local checks. Call `restored.run()` to execute. The plan estimates raw storage at 130 MiB per pending remote slot. Its estimated output size assumes five patches and two images per patch. It excludes HTML, optional field cubes and model summaries. For a new request, supply your own measured `seconds_per_slot` for an indicative time estimate. See [performance](performance.md) for the limits of such estimates. A resume estimate uses up to 24 previously recorded observations and excludes acquisition and final export. The live progress indicator counts completed sampling slots and estimates remaining time as they finish. The final publication step can take additional time.
-
-Each streamed run includes three small files. `run_config.json` stores the science and product options. `CITATION.bib` contains the software entry and both method references. `METHODS.md` summarises that run, including incomplete coverage and experimental measurements. The manifest hashes all three. Check `catalog.verify()` and `catalog.failure_table()` before using them.
-
-The recipe omits credentials, machine-specific paths, retry policy and interface options. Supply the output and raw directories at replay, and for JSOC set `JSOC_EMAIL` separately. `ssc.load_config` checks the SSC version and source digest. A completed trained run records the actual checkpoint digest. Set `SSC_UNET_MODEL_SHA256` to that value before replay. A plan saved before any inference has no observed model identity. A recipe by itself cannot guarantee identical JSOC records or floating-point results. Compare input digests, environments, coverage, mask labels and numerical results. Use the same preserved raw files for a controlled local comparison.
+You can also replay any saved `run_config.json` directly from the command line:
 
 ```bash
-ssc example offline
-ssc replay offline/run_config.json --out-dir offline-repeat
-ssc verify offline-repeat
-ssc methods offline-repeat
+ssc replay sample/run_config.json --out-dir sample-repeat --data-dir hmi
+ssc verify sample-repeat
 ```
 
-An explicit replay creates a new run. Resume instead with `ssc resume offline` to recover the existing run. Preserve the private index and raw data for recovery. A shared selection carries `selection.json` and references the parent run.
+When replaying a run that used a specific U-Net checkpoint, `ssc.load_config()` checks that the SSC version, source digest, and `SSC_UNET_MODEL_SHA256` match the recorded run. For an exact local comparison, also point `data_dir` to the preserved raw FITS files so JSOC does not serve updated records.
 
-## Compare a result
+## 2. Provenance files included in every run
 
-Rehash files with `catalog.verify()`, compare coverage by requested slot, and match features by time, HARPNUM, NOAA and local labels. For repeated runs in one fixed environment the regression target is identical masks, IDs, parent links, valid counts and consistent measurement values. Inference checks require identical thresholded masks on fixed test tiles and a maximum absolute FP32 probability difference of 10⁻⁶. These are engineering checks. Define acceptance limits for real solar data and validate separately by limb position, area, crowding and instrument flags. Never treat synthetic timing or one observation as population-level evidence.
+Each run directory includes four files to keep with your research records:
 
+| File | Purpose |
+| --- | --- |
+| `run_config.json` | Portable scientific and export configuration for `ssc.load_config()` / `ssc replay`. |
+| `catalog_metadata.json` | Full manifest with field definitions, software/model versions, slot coverage, and SHA-256 digests of all inputs and outputs. |
+| `METHODS.md` | Auto-generated plain-text summary of the methods, coverage, and experimental labels for this run (also printable via `ssc methods <out_dir>`). |
+| `CITATION.bib` | BibTeX entries for SSC and the segmentation methods (also printable via `ssc cite --bibtex`). |
+
+> **Before sharing:** Review `catalog_metadata.json` and `.ssc/index.sqlite` if local filesystem paths are sensitive.
+
+## 3. Checklist for archiving and comparing runs
+
+When archiving a study or comparing two runs:
+
+1. **Preserve the essentials:** Keep the full run directory, raw FITS inputs, `catalog_metadata.json`, `run_config.json`, and the pinned `unet_model.pth` checksum.
+2. **Verify integrity and coverage:** Run `catalog.verify()` (`ok: True`) and inspect `catalog.coverage()` and `catalog.failure_table()` before pooling tables.
+3. **Check method identifiers:** Confirm `method.umbra` in `catalog_metadata.json` (current runs record `relative_contrast_v1` with `minimum_relative_contrast=0.15`) and `area_method` (`spherical_jacobian_v1`) match across runs.
+
+---
+
+Continue to the [Examples](../gallery/index.md) to explore worked scientific analyses on the 1 July 2023 observation.

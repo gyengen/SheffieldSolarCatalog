@@ -20,9 +20,9 @@ Check which umbra belongs to which spot. Change the reference boundary and see h
 
 ## Real HMI observation
 
-[![SSC contours on NOAA 13354](../assets/masks.png)](../guide/index.md#start-with-one-hmi-observation)
+[![SSC contours on NOAA 13354](../assets/masks.png)](../start/online.md)
 
-[Process one real observation](../guide/index.md#start-with-one-hmi-observation) first. Keep the resulting `july/` directory and the original FITS files. All eight examples share [one reference observation](../science/index.md#reference-observation). They can be run separately. Local IDs such as spot 3 apply only to this catalogue.
+[Process one real observation](../start/online.md) first. Keep the resulting `july/` directory and the original FITS files. All eight examples share [one reference observation](../science/index.md#reference-observation). They can be run separately. Local IDs such as spot 3 apply only to this catalogue.
 
 <a href="hmi_examples.ipynb" download>Download all eight examples as one notebook</a>
 

@@ -1,55 +1,45 @@
-# User controls and fixed segmentation settings
+# 3. Parameters and options
 
-Users control data selection, execution hardware, outputs, and figure style.
-The scientific segmentation settings are fixed and documented.
+While [Configure preferences](CONFIGURATION.md) sets your personal defaults across sessions, **parameters** are the arguments you pass to `ssc.plan()` or `ssc.run()` for a **specific run**. Any preference (such as `device`, `data_dir`, `out_dir`, `formats`, `columns`, `progress`, or `resume`) can also be overridden per run.
 
-## Data: `ssc.download()` and `ssc.run()`
+## 1. Time window and data source
 
-| Argument | Default | Meaning |
-|---|---|---|
-| `start` | required | Start time in UTC |
-| `end` | `None` | Exclusive end in UTC. Omit for one observation |
-| `cadence` | `60` | Positive whole minutes between observations |
-| `email` | `None` | Registered JSOC email; otherwise `JSOC_EMAIL` |
-| `data_dir` | `ssc_data` | Raw data cache directory |
-| `poll_seconds` | `10` | JSOC export polling interval |
-| `max_wait_polls` | `60` | Maximum JSOC export polls |
-| `harp_tolerance_minutes` | `12` | Maximum image-to-HARP time difference |
+| Parameter | Default | What it controls |
+| --- | --- | --- |
+| `start` | *required* | Start time in UTC (e.g. `"2023-07-01 11:59:23"`). |
+| `end` | `None` | Exclusive end time in UTC; omit for a single observation. |
+| `cadence` | `60` | Positive whole minutes between requested slots. |
+| `local` | `False` | When `True`, read FITS files from `data_dir` without contacting JSOC. |
+| `harp_tolerance_minutes` | `12` | Maximum time difference allowed when matching HARP bitmaps to an observation. |
+| `poll_seconds` | `10` | Seconds between JSOC export status polls. |
+| `max_wait_polls` | `60` | Maximum number of JSOC export polls before timing out. |
 
-`ssc.load(data_dir, start=None, end=None, harp_tolerance_minutes=12)` uses
-cached files without another download.
+## 2. Quality screening and error handling
 
-## Execution: `ssc.contour()` and `ssc.run()`
+| Parameter | Default | What it controls |
+| --- | --- | --- |
+| `streaming` | `True` | Process one observation at a time and return a disk-backed `CatalogIndex` (`False` keeps results in memory only). |
+| `quality` | `"flag"` | `"flag"` records HMI quality warnings in `quality_flags`; `"strict"` rejects flagged observations. |
+| `strict` | `False` | When `True`, stop immediately on the first observation or region error instead of logging and continuing. |
 
-| Argument | Default | Meaning |
-|---|---|---|
-| `device` | `"auto"` | CUDA when available, otherwise CPU; can be `"cpu"` or `"cuda"` |
-| `strict` | `False` | Raise on a region, observation, measurement or output error instead of logging and skipping |
+## 3. Outputs, columns, and figure styles
 
-These affect execution and error handling only.
+Pass these options to `ssc.plan()`, `ssc.run()`, or `region.export()`:
 
-## Long observations with `ssc.run()`
+- **`formats`** — choose any combination of `"csv"`, `"sqlite"`, `"parquet"`, `"fits"`, `"png"`, `"pdf"`, and `"html"`.
+- **`columns`** — choose a preset (`"basic"`, `"morphology"`, `"magnetic"`, `"quality"`, or `"all"`) or pass an explicit list of column names (see the [Data dictionary](DATA_DICTIONARY.md)).
+- **`include_regions`** (default `True`) — write active-region summary tables (`regions.csv` / `regions.parquet`) alongside spot rows.
+- **`full_disk`** (default `False`) — also render full-disc overview figures with all numbered regions outlined.
+- **`style`** (default `PlotStyle()`) — customise figure size, DPI, grid spacing, colours, colormaps, and watermarks.
 
-| Argument | Default | Meaning |
-|---|---|---|
-| `progress` | `None` | Automatic display in a terminal. Set `True` for a slot counter and estimated time remaining, or `False` to silence it |
-| `streaming` | `True` | Process one observation at a time and return a disk-backed `CatalogIndex` |
-| `resume` | `True` | Reuse matching completed observations in `out_dir` when streaming |
-| `local` | `False` | Use raw observations already in the data directory with the streaming workflow |
-| `quality` | `"flag"` | Record data quality warnings. Use `"strict"` to screen flagged observations |
+## 4. Optional potential-field modelling
 
-Use `ssc.plan(...).summary()` to inspect a request. `streaming=False` returns an in-memory `Catalog`. The eager mode has no recovery or quality inventory. With streaming enabled, `resume=False` uses a new run directory when the destination is populated. See [long runs](STREAMING.md) for migration and recovery.
+Pass `extrapolation=True` or a `PotentialField(...)` configuration to compute experimental potential-field extrapolations, magnetic energy, pressure, and decay-index profiles at multiple heights. See [Magnetic structure and potential fields](POTENTIAL.md) for parameters and scientific limitations.
 
-## Model and fixed segmentation settings
+## Fixed segmentation settings
 
-See [model preparation](MODEL_RELEASE.md) for checkpoint paths and environment overrides. U-Net inference and the 15% relative umbral contrast criterion are fixed scientific settings, not user-adjustable arguments. See [segmentation methodology](MODEL_CARD.md) for the full specification and limitations. The manifest records `method.umbra.screen="relative_contrast_v1"` and `minimum_relative_contrast=0.15`.
+U-Net whole-spot segmentation and the 15% relative umbral contrast check (`method.umbra.screen="relative_contrast_v1"`) are fixed and cannot be overridden per run. See [Sunspot segmentation](MODEL_CARD.md) for details.
 
-## Saving and figures
+---
 
-[Optional potential-field configuration](POTENTIAL.md) covers heights, footprints, magnetic columns, cube output and solver device. These outputs are experimental.
-
-`Catalog.save()` / `ssc.run()` accept `out_dir="ssc_output"`,
-`formats=("csv", "png")`, `full_disk=False`, and `style=PlotStyle()`.
-See [output selection](OUTPUTS.md) for the columns and include_regions options. Formats include HTML, Parquet, `csv`, `sqlite`, `png`, `pdf`, and `fits`. `PlotStyle` changes
-figure size, grids, resolution, colours, colormaps, and watermark only. A
-`catalog_metadata.json` file records model and fixed refinement settings.
+[Next: 4. Inspect, analyse, and export →](guide/analyse.md)
