@@ -17,10 +17,10 @@
       
       
       
-        <link rel="prev" href="../gallery/02_validation/">
+        <link rel="prev" href="../VERIFICATION/">
       
       
-        <link rel="next" href="../KNOWN_ISSUES/">
+        <link rel="next" href="../gallery/02_validation/">
       
       
         
@@ -31,7 +31,7 @@
     
     
       
-        <title>Verify your installation - Sheffield Solar Catalog</title>
+        <title>2. Running the test suite - Sheffield Solar Catalog</title>
       
     
     
@@ -126,7 +126,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Verify your installation
+              2. Running the test suite
             
           </span>
         </div>
@@ -458,6 +458,10 @@
       
       
         
+          
+        
+      
+        
       
         
       
@@ -470,7 +474,7 @@
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="../VERIFICATION/" class="md-tabs__link">
+        <a href="../verification/" class="md-tabs__link">
           
   
   Verification
@@ -1941,6 +1945,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -1967,8 +1975,9 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../verification/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -1981,8 +1990,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         
           <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
@@ -1994,6 +2009,8 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
               
                 
                   
@@ -2009,34 +2026,7 @@
   <span class="md-ellipsis">
     
   
-  Verification results
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../gallery/02_validation/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Checking measurements
+  1. Verification results
 
     
   </span>
@@ -2072,7 +2062,7 @@
   <span class="md-ellipsis">
     
   
-  Verify your installation
+  2. Running the test suite
 
     
   </span>
@@ -2089,7 +2079,7 @@
   <span class="md-ellipsis">
     
   
-  Verify your installation
+  2. Running the test suite
 
     
   </span>
@@ -2207,6 +2197,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../gallery/02_validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Checking measurements
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../KNOWN_ISSUES/" class="md-nav__link">
         
   
@@ -2214,7 +2231,7 @@
   <span class="md-ellipsis">
     
   
-  Known limitations
+  4. Known limitations
 
     
   </span>
@@ -2530,7 +2547,8 @@
   
 
 
-<h1 id="testing-the-sheffield-solar-catalog">Testing the Sheffield Solar Catalog<a class="headerlink" href="#testing-the-sheffield-solar-catalog" title="Permanent link">&para;</a></h1>
+<h1 id="running-the-test-suite">Running the test suite<a class="headerlink" href="#running-the-test-suite" title="Permanent link">&para;</a></h1>
+<p>For a quick check right after installing SSC, see <a href="../start/verify/">2. Verify installation</a>. This page covers all <code>ssc self-test</code> modes, developer <code>pytest</code> suites, and optional raw-HMI or CUDA checks.</p>
 <h2 id="verify-an-installed-package">Verify an installed package<a class="headerlink" href="#verify-an-installed-package" title="Permanent link">&para;</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ssc<span class="w"> </span>self-test
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>ssc<span class="w"> </span>self-test<span class="w"> </span>--offline

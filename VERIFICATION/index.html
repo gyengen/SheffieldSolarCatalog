@@ -17,10 +17,10 @@
       
       
       
-        <link rel="prev" href="../DATA_DICTIONARY/">
+        <link rel="prev" href="../verification/">
       
       
-        <link rel="next" href="../gallery/02_validation/">
+        <link rel="next" href="../TESTING/">
       
       
         
@@ -31,7 +31,7 @@
     
     
       
-        <title>Verification results - Sheffield Solar Catalog</title>
+        <title>1. Verification results - Sheffield Solar Catalog</title>
       
     
     
@@ -126,7 +126,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Verification results
+              1. Verification results
             
           </span>
         </div>
@@ -458,6 +458,10 @@
       
       
         
+          
+        
+      
+        
       
         
       
@@ -470,7 +474,7 @@
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="././" class="md-tabs__link">
+        <a href="../verification/" class="md-tabs__link">
           
   
   Verification
@@ -1941,6 +1945,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -1967,8 +1975,9 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../verification/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -1981,8 +1990,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         
           <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
@@ -1994,6 +2009,8 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
               
                 
                   
@@ -2018,7 +2035,7 @@
   <span class="md-ellipsis">
     
   
-  Verification results
+  1. Verification results
 
     
   </span>
@@ -2035,7 +2052,7 @@
   <span class="md-ellipsis">
     
   
-  Verification results
+  1. Verification results
 
     
   </span>
@@ -2061,21 +2078,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-the-evidence-covers" class="md-nav__link">
+  <a href="#verification-by-objective" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What the evidence covers
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#table-2-verification-by-objective" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Table 2. Verification by objective
+        Verification by objective
       </span>
     </span>
   </a>
@@ -2120,14 +2126,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../gallery/02_validation/" class="md-nav__link">
+      <a href="../TESTING/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Checking measurements
+  2. Running the test suite
 
     
   </span>
@@ -2147,14 +2153,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../TESTING/" class="md-nav__link">
+      <a href="../gallery/02_validation/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Verify your installation
+  3. Checking measurements
 
     
   </span>
@@ -2181,7 +2187,7 @@
   <span class="md-ellipsis">
     
   
-  Known limitations
+  4. Known limitations
 
     
   </span>
@@ -2401,21 +2407,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-the-evidence-covers" class="md-nav__link">
+  <a href="#verification-by-objective" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What the evidence covers
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#table-2-verification-by-objective" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Table 2. Verification by objective
+        Verification by objective
       </span>
     </span>
   </a>
@@ -2465,41 +2460,8 @@
 
 
 <h1 id="ssc-verification">SSC Verification<a class="headerlink" href="#ssc-verification" title="Permanent link">&para;</a></h1>
-<p>Run <code>ssc self-test</code> to check your installation. Use <code>--offline</code> to skip acquisition or <code>--refresh</code> to request a new JSOC export. Open the reported HTML file to review capabilities and expand individual modules.</p>
-<h2 id="what-the-evidence-covers">What the evidence covers<a class="headerlink" href="#what-the-evidence-covers" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Evidence</th>
-<th>What was checked</th>
-<th>What remains open</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Controlled inputs</td>
-<td>Known geometries, split thresholds, parent assignment, catalogue arithmetic and analytic magnetic fields</td>
-<td>Detection accuracy and physical realism on the Sun</td>
-</tr>
-<tr>
-<td>Archived HMI data</td>
-<td>File identity, registration, geometry, area estimators and replay on one exposure</td>
-<td>Behaviour across different dates, disc positions and levels of activity</td>
-</tr>
-<tr>
-<td>Released checkpoint</td>
-<td>Digest, strict loading and finite output on a controlled ramp</td>
-<td>Training provenance, calibration and performance against independent masks</td>
-</tr>
-<tr>
-<td>Operational checks</td>
-<td>Configuration, acquisition paths, interruption and recovery</td>
-<td>Remote service availability and hardware-specific checks skipped in each run</td>
-</tr>
-</tbody>
-</table>
-<p>The <a href="../gallery/#real-hmi-observation">worked HMI examples</a> process the archived exposure with the trained U-Net. They illustrate the resulting products separately from the counted cases below.</p>
-<h2 id="table-2-verification-by-objective">Table 2. Verification by objective<a class="headerlink" href="#table-2-verification-by-objective" title="Permanent link">&para;</a></h2>
+<p>Run <code>ssc self-test</code> to check your installation. Use <code>--offline</code> to skip acquisition or <code>--refresh</code> to request a new JSOC export. Open the reported HTML file to review capabilities and expand individual modules. See the <a href="../verification/">verification overview</a> for what the evidence covers and its limits.</p>
+<h2 id="verification-by-objective">Verification by objective<a class="headerlink" href="#verification-by-objective" title="Permanent link">&para;</a></h2>
 <p>The recorded results below are for SSC 0.2.0.dev14, not the current development version. Each column pair represents a separate installed-wheel run. Both used Python 3.12.16 on Linux with CPU PyTorch and PyArrow. Neither had failures, blocked cases or execution errors.</p>
 <table>
 <thead>
