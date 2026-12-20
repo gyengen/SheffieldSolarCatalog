@@ -197,3 +197,28 @@ def test_science_fingerprint(tmp_path):
     assert signature()["metadata"] != original["metadata"]
     hdu.data[0, 0] = 1.0
     assert signature()["pixels"] != original["pixels"]
+
+
+def test_resume_respects_saved_mode_and_preferences(tmp_path):
+    from ssc.cli import resume
+
+    run_dir = tmp_path / "run"
+    c = ssc.example(run_dir, formats=("csv",))
+    ssc.configure(resume=False)
+    resumed = resume(run_dir)
+    assert resumed.out_dir == c.out_dir
+    assert not list(run_dir.glob("run-*"))
+    assert resumed.verify()["ok"]
+
+    ssc.configure(offline=True)
+    assert resume(run_dir).out_dir == c.out_dir
+
+    import sqlite3
+
+    with sqlite3.connect(run_dir / ".ssc/index.sqlite") as db:
+        cfg = json.loads(db.execute("SELECT settings FROM run").fetchone()[0])
+        cfg["source"] = "JSOC"
+        db.execute("UPDATE run SET settings = ?", (json.dumps(cfg),))
+    with pytest.raises(RuntimeError, match="Offline mode is enabled"):
+        resume(run_dir)
+

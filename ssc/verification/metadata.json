@@ -135,11 +135,12 @@
     "title": "Scientific measurements and catalogue generation",
     "method": "Use known shapes and signed fields, then save and reopen the resulting measurements.",
     "criterion": "The expected values, identifiers or product structure were preserved.",
-    "count": 21,
+    "count": 22,
     "cases": {
       "test_flux_and_weighted_centre": "Recover signed and unsigned magnetic flux and the weighted centre",
       "test_preset": "Verify exported columns for the selected preset",
       "test_parquet": "Reopen Parquet measurements",
+      "test_magnetic_column_selection": "Use magnetogram statistics consistently for magnetic column views",
       "test_parent_ids": "Associate each umbra with its parent spot",
       "test_disk_edge_hole_and_noise": "Distinguish a spot boundary from holes and noise",
       "test_refinement": "Refine the spot mask while preserving its structure",
@@ -159,6 +160,7 @@
       "test_flux_and_weighted_centre": "Signed and unsigned flux must be −1e11 and 1.4e11 Mx. Invalid field coverage must suppress signed flux.",
       "test_preset": "Every preset column must exist and unknown column names must be rejected.",
       "test_parquet": "Reopened magnetic columns must match the preset and the region must have one spot.",
+      "test_magnetic_column_selection": "Magnetic presets and explicit magnetic column lists must report magnetogram quantity, unit and statistics while continuum and mixed views retain continuum statistics.",
       "test_parent_ids": "Core parent identifiers must equal 1, 1 and 2 in order.",
       "test_disk_edge_hole_and_noise": "Retain one contour with 52 labelled pixels and exclude the hole and isolated noise.",
       "test_refinement": "Keep one outline inside the outer mask and reject a uniform field.",
@@ -179,11 +181,12 @@
     "title": "Magnetic field modelling",
     "method": "Compare the potential-field solver with uniform and harmonic fields and inspect exported layers.",
     "criterion": "The solver, configuration or saved layer met its analytical or structural checks.",
-    "count": 15,
+    "count": 16,
     "cases": {
       "test_harmonic_and_dc": "Compare the uniform and sinusoidal field components at three heights",
       "test_settings": "Reject invalid potential-field settings",
       "test_gpu": "Compare CUDA and CPU potential fields",
+      "test_cuda_device_routing": "Accept and route indexed CUDA devices in potential-field solving",
       "test_pil": "Locate the polarity inversion line",
       "test_boundary_divergence_and_curl": "Recover the boundary and check field divergence and curl",
       "test_reference_heights": "Recover analytical decay indices and critical heights",
@@ -195,6 +198,7 @@
       "test_harmonic_and_dc": "Compare all three components at heights 0, 1 and 4 with the harmonic solution using atol 2e-13 and rtol 1e-7.",
       "test_settings": "Invalid model settings must be rejected.",
       "test_gpu": "CPU and CUDA fields at 2 Mm must agree within atol 1e-10 and rtol 1e-7.",
+      "test_cuda_device_routing": "PotentialField and solve() must validate and pass indexed cuda:N devices through to the FFT solver without failing on auto-resolved CUDA indices.",
       "test_pil": "Both inversion line lengths must equal 63 Mm. Tilt magnitude must be below 1e-8 degrees with zero flux imbalance.",
       "test_boundary_divergence_and_curl": "The boundary must agree within atol 1e-13 and rtol 1e-7. Each divergence and curl residual must be below 3e-5.",
       "test_reference_heights": "Critical heights must reproduce exp(t) for t = 1, 1.5 and 2. Invalid profiles must yield NaN.",
@@ -207,7 +211,7 @@
     "title": "Reproducibility and operational reliability",
     "method": "Exercise replay, invalid settings, interruption, recovery and model integrity using isolated temporary files.",
     "criterion": "The expected result was preserved or the unsafe operation was rejected.",
-    "count": 46,
+    "count": 47,
     "cases": {
       "test_bad_options": "Reject invalid processing options before processing",
       "test_plan": "Check the processing plan before acquisition",
@@ -245,7 +249,8 @@
       "test_worker_failure_is_incomplete": "Report interrupted workers as incomplete",
       "test_all_skipped_cannot_pass": "Prevent an entirely skipped run from passing",
       "test_cache_integrity": "Detect missing or modified cached files",
-      "test_science_fingerprint": "Distinguish a changed pixel or pointing from a changed comment"
+      "test_science_fingerprint": "Distinguish a changed pixel or pointing from a changed comment",
+      "test_resume_respects_saved_mode_and_preferences": "Resume in place despite resume=False and block offline JSOC resume"
     },
     "criteria": {
       "test_bad_options": "Invalid processing options must be rejected before starting a run.",
@@ -284,7 +289,8 @@
       "test_worker_failure_is_incomplete": "An interrupted geometry worker must account for 49 cases and return exit code 2 without exposing the address.",
       "test_all_skipped_cannot_pass": "A run with only skips must be incomplete.",
       "test_cache_integrity": "Reject partial replacement, retain the previous generation and reject modified cache contents.",
-      "test_science_fingerprint": "Comments must preserve the signatures. A pointing change must alter the metadata digest and a pixel change the data digest."
+      "test_science_fingerprint": "Comments must preserve the signatures. A pointing change must alter the metadata digest and a pixel change the data digest.",
+      "test_resume_respects_saved_mode_and_preferences": "resume() must resume in place even when saved resume=False and raise a clear RuntimeError when resuming a JSOC run in offline mode."
     }
   }
 }

@@ -183,3 +183,44 @@ def test_gpu():
     np.testing.assert_allclose(
         next(layers(a, 0.5, [2], "cpu")), next(layers(a, 0.5, [2], "cuda")), atol=1e-10
     )
+
+
+def test_cuda_device_routing(tmp_path, monkeypatch):
+    from ssc import atmosphere, planning
+
+    assert ssc.PotentialField(device="cuda:0").device == "cuda:0"
+    assert ssc.PotentialField(device="cuda:12").device == "cuda:12"
+    with pytest.raises(ValueError):
+        ssc.PotentialField(device="cuda:bad")
+    with pytest.raises(ValueError, match="cuda:N"):
+        next(layers(np.zeros((4, 4)), 1.0, [0], "cuda:bad"))
+
+    seen_hardware = []
+    seen_layers = []
+
+    def fake_hardware(device):
+        seen_hardware.append(device)
+        return "cuda:0" if device in ("auto", "cuda") else device
+
+    def fake_layers(boundary, step, heights, device="cpu", pad=True):
+        seen_layers.append(device)
+        return layers(boundary, step, heights, device="cpu", pad=pad)
+
+    monkeypatch.setattr(planning, "hardware", fake_hardware)
+    monkeypatch.setattr(atmosphere, "layers", fake_layers)
+
+    ssc.plan(
+        "2023-07-01 11:59:23",
+        local=True,
+        out_dir=tmp_path / "plan",
+        extrapolation=ssc.PotentialField(device="cuda:0"),
+    )
+    assert seen_hardware == ["cuda:0"]
+
+    c = ssc.example(tmp_path / "run", formats=("csv",))
+    auto_profiles = c.extrapolate(heights_mm=[2], targets=["region"], device="auto")
+    assert auto_profiles.measure()["device"].eq("cuda:0").all()
+    indexed_profiles = c.extrapolate(heights_mm=[2], targets=["region"], device="cuda:1")
+    assert indexed_profiles.measure()["device"].eq("cuda:1").all()
+    assert seen_layers == ["cuda:0", "cuda:1"]
+

@@ -186,7 +186,7 @@ Calculated over the full rectangular HARP footprint on the remapped photospheric
 | `mean_gradient_g_mm` | Mean horizontal gradient magnitude of the unsmoothed vertical field in G/Mm. |
 | `valid_fraction`, `context_fraction` | Usable boundary pixel fraction inside the region footprint and in the surrounding context margin. |
 | `latitude_deg`, `longitude_deg`, `step_mm` | Remapped grid centre (Stonyhurst degrees) and pixel spacing (0.5 Mm). |
-| `device`, `quality_flags` | Solver device (`"cpu"` or `"cuda"`) and pipe-separated model warnings. |
+| `device`, `quality_flags` | Solver device (`"cpu"` or `"cuda:N"`) and pipe-separated model warnings. |
 
 #### `potential_field`
 

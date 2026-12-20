@@ -321,4 +321,4 @@ field = ssc.PotentialField(heights_mm=(0, 1, 5), targets=("region",))
 request = ssc.plan("2023-07-01 11:59:23", local=True, extrapolation=field)
 ```
 
-Non-finite, negative, or non-increasing heights, unknown `targets`/`columns`, non-boolean `save_cube`, or an invalid `device` (`"auto"`, `"cpu"`, or `"cuda"` only) raise `ValueError`. Creating a plan does not compute the field.
+Non-finite, negative, or non-increasing heights, unknown `targets`/`columns`, non-boolean `save_cube`, or an invalid `device` (`"auto"`, `"cpu"`, `"cuda"`, or `"cuda:N"` only) raise `ValueError`. Creating a plan does not compute the field.

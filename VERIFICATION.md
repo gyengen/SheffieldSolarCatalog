@@ -4,7 +4,7 @@ Run `ssc self-test` to check your own installation (`--offline` skips acquisitio
 
 ## Verification by objective
 
-> **Snapshot note:** The recorded installed-wheel results below are from **SSC `0.2.0.dev14`** (164 cases across 7 objectives and 14 modules). Subsequent updates refined umbral separation to 15% relative contrast (`0.2.0.dev18`), added `ssc.download_model()` verification (`0.2.0.dev20`), and removed the optional AGPL-3.0 YOLO check (`0.2.0.dev22`, bringing the current suite to **162 cases**: 49 geometry and 46 reliability cases). Run `ssc self-test` on your machine to verify the installed version directly.
+> **Snapshot note:** The recorded installed-wheel results below are from **SSC `0.2.0.dev14`** (164 cases across 7 objectives and 14 modules). Subsequent updates refined umbral separation to 15% relative contrast (`0.2.0.dev18`), added `ssc.download_model()` verification (`0.2.0.dev20`), removed the optional AGPL-3.0 YOLO check (`0.2.0.dev22`), and added regression checks for indexed CUDA potential-field routing, magnetic column selection, and `resume()` preference handling (`0.2.0.dev23`, bringing the current suite to **165 cases**: 49 geometry, 22 measurements, 16 magnetic modelling, and 47 reliability cases). Run `ssc self-test` on your machine to verify the installed version directly.
 
 Both recorded runs used Python 3.12.16 on Linux with CPU PyTorch and PyArrow. Neither had failures, blocked cases, or execution errors.
 
@@ -14,10 +14,10 @@ Both recorded runs used Python 3.12.16 on Linux with CPU PyTorch and PyArrow. Ne
 | [Data acquisition and connectivity](tests/acquisition/) | 7 | 0 | 7 | 2 | 5 |
 | [Geometrical and spatial consistency](tests/geometry/) | 50 *(now 49)* | 46 | 4 | 50 | 0 |
 | [Feature identification and segmentation](tests/segmentation/) | 18 | 17 | 1 | 17 | 1 |
-| [Scientific measurements and catalogue generation](tests/measurements/) | 21 | 21 | 0 | 21 | 0 |
-| [Magnetic field modelling](tests/magnetic_modelling/) | 15 | 14 | 1 | 14 | 1 |
-| [Reproducibility and operational reliability](tests/reliability/) | 47 *(now 46)* | 47 | 0 | 47 | 0 |
-| **Total** | **164** *(now 162)* | **149** | **15** | **156** | **8** |
+| [Scientific measurements and catalogue generation](tests/measurements/) | 21 *(now 22)* | 21 | 0 | 21 | 0 |
+| [Magnetic field modelling](tests/magnetic_modelling/) | 15 *(now 16)* | 14 | 1 | 14 | 1 |
+| [Reproducibility and operational reliability](tests/reliability/) | 47 | 47 | 0 | 47 | 0 |
+| **Total** | **164** *(now 165)* | **149** | **15** | **156** | **8** |
 
 ## Interpretation
 
@@ -28,7 +28,7 @@ Both recorded runs used Python 3.12.16 on Linux with CPU PyTorch and PyArrow. Ne
 
 ## Historical numerical evidence
 
-The earlier `dev8` geometry study compared the local spherical Jacobian and spherical-corner area estimators on five 32 × 32 HMI patches. Their relative differences were below 0.0005%, whereas the retired gradient-product estimator differed by +22.40% at latitude 35.21° and +199.39% at latitude 70.42°. Across ten numbered HARP footprints, the largest total-area difference between the two corrected estimators was 0.0141%. These are historical geometry checks, not independent segmentation validation or new `dev22` results. See the [original geometry evidence](https://github.com/gyengen/SheffieldSolarCatalog/blob/ec0307afe2e93eb0370914c344f6f221621c9867/docs/VALIDATION.md) for the formulae and inputs.
+The earlier `dev8` geometry study compared the local spherical Jacobian and spherical-corner area estimators on five 32 × 32 HMI patches. Their relative differences were below 0.0005%, whereas the retired gradient-product estimator differed by +22.40% at latitude 35.21° and +199.39% at latitude 70.42°. Across ten numbered HARP footprints, the largest total-area difference between the two corrected estimators was 0.0141%. These are historical geometry checks, not independent segmentation validation or new `dev23` results. See the [original geometry evidence](https://github.com/gyengen/SheffieldSolarCatalog/blob/ec0307afe2e93eb0370914c344f6f221621c9867/docs/VALIDATION.md) for the formulae and inputs.
 
 ## Verification artefacts
 

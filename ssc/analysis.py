@@ -25,6 +25,29 @@ PRESETS = {
     ],
     "quality": ["valid_fraction", *QUALITY],
 }
+_INTENSITY_ONLY = frozenset(
+    {
+        "background_intensity",
+        "intensity_contrast",
+        "boundary_intensity",
+        "intensity_skewness",
+        "intensity_excess_kurtosis",
+    }
+)
+_CHANNEL_STATS = ["quantity", "unit", "sum", "mean", "min", "max", "std"]
+
+
+def _use_magnetic_stats(columns, fields):
+    if columns == "magnetic":
+        return True
+    if columns == "all":
+        return False
+    requested = set(fields)
+    return bool(
+        requested & set(FIELD)
+        and requested & set(_CHANNEL_STATS)
+        and not (requested & _INTENSITY_ONLY)
+    )
 
 
 def output_columns(columns="basic"):
@@ -164,14 +187,18 @@ class Analysis:
     def _features(self, feature, columns):
         import pandas as pd
 
+        fields = [f for f in output_columns(columns) if f != "obs_type"]
+        if feature == "umbra" and "parent_spot_id" not in fields:
+            fields.append("parent_spot_id")
         data = self.measure()
         if feature:
             data = data[data.feature == feature]
         light = data[data.obs_type == "continuum"].copy()
         mag = data[data.obs_type == "magnetogram"].set_index("feature_id")
-        # A magnetic preset uses magnetic statistics. Other presets use
-        # continuum statistics and join flux by the shared feature ID.
-        detail = ["mean", "unit"] if columns == "magnetic" else []
+        # Magnetic presets and purely magnetic column lists use magnetogram
+        # statistics and quantity; other views keep continuum statistics and
+        # join magnetic flux diagnostics by the shared feature ID.
+        detail = _CHANNEL_STATS if _use_magnetic_stats(columns, fields) else []
         for field in FIELD + detail:
             if field in mag:
                 light[field] = light.feature_id.map(mag[field])
@@ -182,9 +209,6 @@ class Analysis:
                     light.quality_flags, light.feature_id.map(mag.quality_flags), strict=True
                 )
             ]
-        fields = [f for f in output_columns(columns) if f != "obs_type"]
-        if feature == "umbra" and "parent_spot_id" not in fields:
-            fields.append("parent_spot_id")
         return pd.DataFrame(light.reindex(columns=fields)).reset_index(drop=True)
 
     def spots(self, columns="basic"):

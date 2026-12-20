@@ -64,8 +64,15 @@ class PotentialField:
             ):
                 raise ValueError(f"Choose {key} from {allowed}")
             object.__setattr__(self, key, tuple(dict.fromkeys(values)))
-        if type(self.save_cube) is not bool or self.device not in ("auto", "cuda", "cpu"):
+        if type(self.save_cube) is not bool or not _valid_device(self.device, allow_auto=True):
             raise ValueError("Check save_cube and device")
+
+
+def _valid_device(device, *, allow_auto=False):
+    import re
+
+    pattern = r"auto|cpu|cuda(?::[0-9]+)?" if allow_auto else r"cpu|cuda(?::[0-9]+)?"
+    return isinstance(device, str) and bool(re.fullmatch(pattern, device))
 
 
 def config(value):
@@ -82,8 +89,8 @@ def layers(boundary, step, heights, device="cpu", pad=True):
     """Periodic FFT on a zero-padded domain. The DC mode is a uniform vertical field."""
     from scipy import fft
 
-    if device not in ("cpu", "cuda"):
-        raise ValueError("Choose cpu or cuda")
+    if not _valid_device(device, allow_auto=False):
+        raise ValueError("Choose cpu, cuda or cuda:N")
     if not np.isfinite(boundary).all() or step <= 0:
         raise ValueError("Invalid boundary or spacing")
     ny, nx = boundary.shape
@@ -100,11 +107,11 @@ def layers(boundary, step, heights, device="cpu", pad=True):
         ky[y // 2, 0] = 0
     inv = np.divide(1, k, out=np.zeros_like(k), where=k > 0)
     fx, fy = -1j * kx * inv, -1j * ky * inv
-    if device == "cuda":
+    if device.startswith("cuda"):
         import torch
 
-        k, fx, fy = [torch.as_tensor(t, device="cuda") for t in (k, fx, fy)]
-        base = torch.fft.rfft2(torch.as_tensor(a, device="cuda"))
+        k, fx, fy = [torch.as_tensor(t, device=device) for t in (k, fx, fy)]
+        base = torch.fft.rfft2(torch.as_tensor(a, device=device))
         exp = torch.exp
 
         def inverse(t):

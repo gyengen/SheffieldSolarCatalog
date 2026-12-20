@@ -58,8 +58,8 @@ def solve(g, cfg, directory=None, show=None):
             device = hardware("auto")
         except ImportError:
             device = "cpu"
-    if device == "cuda":
-        hardware(device)
+    elif device.startswith("cuda"):
+        device = hardware(device)
     raw, roi, xy, d, center = remap(g)
     valid = np.isfinite(raw)
     fraction = valid[roi].mean()

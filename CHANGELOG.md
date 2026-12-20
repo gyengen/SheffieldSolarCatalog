@@ -1,5 +1,12 @@
 # Changes
 
+## 0.2.0.dev23 · 20 December 2026
+
+- Fix CUDA potential-field extrapolation (`PotentialField(device="auto")` and indexed `"cuda:N"` devices): `PotentialField`, `layers()`, `solve()`, and `planning.validate()` now validate and route indexed CUDA device strings (`"cuda:N"`) cleanly instead of failing when `hardware("auto")` resolves to `"cuda:0"`.
+- Fix `ssc resume` / `ssc.cli.resume()` interaction with saved user preferences: pass `resume=True` explicitly so resuming does not silently create a new `run-<uuid>` folder when `ssc.configure(resume=False)` is saved, and raise an actionable `RuntimeError` when resuming a saved JSOC run while `ssc.configure(offline=True)` is active.
+- Fix `Analysis.spots()` and `Analysis.umbrae()` magnetic column views so `columns=ssc.output_columns("magnetic")` and custom magnetic column lists overlay magnetogram `quantity`, `unit`, and channel statistics (`sum`, `mean`, `min`, `max`, `std`) consistently with `columns="magnetic"`, while continuum and mixed intensity views keep continuum statistics.
+- Add regression tests for all three fixes (verification suite updated to 165 cases).
+
 ## 0.2.0.dev22 · 20 December 2026
 
 - Remove the unused optional AGPL-3.0 YOLOv5x coverage check (`ssc/yolo_check.py`, `ssc/_yolo.py`, `ssc/_yolo_weights.py`) and `yolo_model.pt` release asset so `sheffield-solar-catalog` distributes cleanly under `BSD-2-Clause AND BSD-3-Clause` (declared via PEP 639 `license` in `pyproject.toml` and `CITATION.cff`).

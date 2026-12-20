@@ -130,3 +130,42 @@ def test_parquet(tmp_path):
     assert pd.read_parquet(tmp_path / "regions.parquet").spots.tolist() == [1]
     c.export(tmp_path / "selected", formats="parquet", columns=["area_msh"])
     assert "sum" not in pd.read_parquet(tmp_path / "selected/catalog.parquet")
+
+
+def test_magnetic_column_selection(demo):
+    raw = demo.measure()
+    mag_spot = raw[(raw.feature == "whole_spot") & (raw.obs_type == "magnetogram")].iloc[0]
+    cont_spot = raw[(raw.feature == "whole_spot") & (raw.obs_type == "continuum")].iloc[0]
+    mag_umbra = raw[(raw.feature == "umbra") & (raw.obs_type == "magnetogram")].iloc[0]
+
+    preset_df = demo.spots("magnetic")
+    expanded_df = demo.spots(ssc.output_columns("magnetic"))
+    pd.testing.assert_frame_equal(preset_df, expanded_df)
+    assert preset_df.iloc[0]["unit"] == mag_spot["unit"] == "G"
+    assert preset_df.iloc[0]["mean"] == pytest.approx(mag_spot["mean"])
+
+    custom_spot = demo.spots(["quantity", "mean", "min", "max", "unit", "unsigned_flux_mx"]).iloc[0]
+    assert custom_spot["quantity"] == "radial_field_estimate"
+    assert custom_spot["unit"] == "G"
+    assert custom_spot["mean"] == pytest.approx(mag_spot["mean"])
+    assert custom_spot["max"] == pytest.approx(mag_spot["max"])
+
+    custom_umbra = demo.umbrae(["quantity", "mean", "unit", "unsigned_flux_mx"]).iloc[0]
+    assert custom_umbra["quantity"] == "radial_field_estimate"
+    assert custom_umbra["unit"] == "G"
+    assert custom_umbra["mean"] == pytest.approx(mag_umbra["mean"])
+
+    continuum_only = demo.spots(["quantity", "mean", "unit", "area_msh"]).iloc[0]
+    assert continuum_only["quantity"] == "corrected_continuum"
+    assert continuum_only["mean"] == pytest.approx(cont_spot["mean"])
+
+    mixed = demo.spots(["quantity", "mean", "unsigned_flux_mx", "intensity_contrast"]).iloc[0]
+    assert mixed["quantity"] == "corrected_continuum"
+    assert mixed["mean"] == pytest.approx(cont_spot["mean"])
+
+    all_preset = demo.spots("all").iloc[0]
+    all_expanded = demo.spots(ssc.output_columns("all")).iloc[0]
+    assert all_preset["quantity"] == all_expanded["quantity"] == "corrected_continuum"
+    assert all_preset["mean"] == pytest.approx(cont_spot["mean"])
+    assert all_expanded["mean"] == pytest.approx(cont_spot["mean"])
+

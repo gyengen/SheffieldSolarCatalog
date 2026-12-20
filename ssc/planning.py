@@ -121,8 +121,8 @@ def validate(options):
     model_config = config(p["extrapolation"])
     if model_config and not p["streaming"]:
         raise ValueError("Use streaming or call catalog.extrapolate() on the in-memory result")
-    if model_config and model_config.device == "cuda":
-        hardware("cuda")
+    if model_config and model_config.device.startswith("cuda"):
+        hardware(model_config.device)
     output_columns(p["columns"])
     if type(p["include_regions"]) is not bool:
         raise TypeError("include_regions must be boolean")

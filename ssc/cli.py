@@ -20,11 +20,17 @@ from .params import PlotStyle
 
 def resume(out_dir, *, strict=False):
     """Reconstruct a saved streaming request, including the original source mode."""
+    from .configuration import settings
     from .potential import PotentialField
 
     index = open_catalog(out_dir)
     with index._connect() as db:
         cfg = json.loads(db.execute("SELECT settings FROM run").fetchone()[0])
+    if cfg["source"] == "JSOC" and settings()["offline"]:
+        raise RuntimeError(
+            "Offline mode is enabled; disable it with ssc.configure(offline=False) "
+            "to resume a JSOC run, or relink local FITS files."
+        )
     style = PlotStyle(**cfg["style"]) if cfg["style"] else None
     p = plan(
         cfg["start_utc"],
@@ -42,6 +48,7 @@ def resume(out_dir, *, strict=False):
         harp_tolerance_minutes=cfg["harp_tolerance_minutes"],
         full_disk=cfg["full_disk"],
         local=cfg["source"] != "JSOC",
+        resume=True,
         strict=strict,
     )
     if cfg["source"] == "synthetic":

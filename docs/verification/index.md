@@ -6,7 +6,7 @@ Check your installation, inspect recorded test-suite results, verify measurement
 
 | Step | Topic | What it covers |
 | --- | --- | --- |
-| [**1. Verification results**](../VERIFICATION.md) | Recorded suite outcomes | Recorded test outcomes across the 7 verification objectives (current suite: `162` cases), interpretation, and historical geometry checks. |
+| [**1. Verification results**](../VERIFICATION.md) | Recorded suite outcomes | Recorded test outcomes across the 7 verification objectives (current suite: `165` cases), interpretation, and historical geometry checks. |
 | [**2. Running the test suite**](../TESTING.md) | `ssc self-test` and `pytest` | Self-test modes (`--offline`, `--data-dir`, `--refresh`, `--suite`), report files, developer `pytest` suites, and optional raw-HMI or CUDA checks. |
 | [**3. Checking measurements**](../gallery/02_validation.ipynb) | Controlled-input notebook | Worked checks for mask overlap, shift sensitivity, and surface-area calculations. |
 | [**4. Known limitations**](../KNOWN_ISSUES.md) | Scope and caveats | Readiness summary, checkpoint constraints, pending scientific validation, preprocessing sensitivity, and untested regimes. |
