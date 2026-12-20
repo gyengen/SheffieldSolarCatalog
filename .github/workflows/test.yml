@@ -32,14 +32,13 @@ jobs:
           python - <<'PY'
           import re, tomllib
           from pathlib import Path
-          import yaml
 
           pyproject = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
           version = pyproject["project"]["version"]
           init_match = re.search(r'^__version__\s*=\s*"([^"]+)"', Path("ssc/__init__.py").read_text(encoding="utf-8"), re.M)
           assert init_match and init_match.group(1) == version, "ssc/__init__.py version mismatch"
-          cff = yaml.safe_load(Path("CITATION.cff").read_text(encoding="utf-8"))
-          assert str(cff["version"]) == version, "CITATION.cff version mismatch"
+          cff_match = re.search(r'^version:\s*["\']?([^\s"\']+)["\']?', Path("CITATION.cff").read_text(encoding="utf-8"), re.M)
+          assert cff_match and cff_match.group(1) == version, "CITATION.cff version mismatch"
           bib = Path("CITATION.bib").read_text(encoding="utf-8")
           assert f"version = {{{version}}}" in bib, "CITATION.bib version mismatch"
           print(f"Version metadata consistent: {version}")
