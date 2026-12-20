@@ -31,6 +31,6 @@ The largest whole spot has local ID **3**. Its 7,235 pixels are centred at latit
 
 The absolute fractional difference is 6.95 × 10⁻⁸. Both calculations share the same segmentation. If your result differs, check the pixel count and the WCS before comparing surface areas.
 
-[How the two estimators work](../science/index.md#measure-the-surface-area)
+[How the two estimators work](../science/measurements.md#measure-the-surface-area)
 
 [All HMI examples](index.md#real-hmi-observation) · <a href="hmi_examples.ipynb" download>Download all eight examples</a>

@@ -33,6 +33,6 @@ The mean radial estimate is **−574.88 G**. The field covers the entire mask. P
 
 The signed total is −6.74 × 10²¹ Mx. The unsigned total is 8.50 × 10²¹ Mx. Compute flux by integrating the field over individual pixel surface areas. A signed pixel mean alone does not give either total.
 
-[Why the catalogue mean differs from a LOS mean](../science/index.md#from-the-los-magnetogram-to-flux)
+[Why the catalogue mean differs from a LOS mean](../science/measurements.md#from-the-los-magnetogram-to-flux)
 
 [All HMI examples](index.md#real-hmi-observation) · <a href="hmi_examples.ipynb" download>Download all eight examples</a>

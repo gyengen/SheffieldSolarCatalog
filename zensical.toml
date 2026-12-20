@@ -38,11 +38,12 @@ nav = [
     { "8. Images and segmentation" = "gallery/images.md" }
   ] },
   { "Scientific methods" = [
-    { "From pixels to measurements" = "science/index.md" },
-    { "Image alignment and HARP membership" = "ALIGNMENT.md" },
-    { "Sunspot segmentation" = "MODEL_CARD.md" },
-    { "Magnetic structure and potential fields" = "POTENTIAL.md" },
-    { "Model provenance and checks" = "MODEL_RELEASE.md" }
+    { "Overview" = "science/index.md" },
+    { "1. Image alignment and HARP membership" = "ALIGNMENT.md" },
+    { "2. Sunspot segmentation" = "MODEL_CARD.md" },
+    { "3. Area, coordinates, and magnetic flux" = "science/measurements.md" },
+    { "4. Magnetic structure and potential fields" = "POTENTIAL.md" },
+    { "5. Model provenance and checks" = "MODEL_RELEASE.md" }
   ] },
   { "Python API" = "api/index.md" },
   { Reference = [

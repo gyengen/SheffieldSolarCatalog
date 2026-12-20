@@ -1,6 +1,6 @@
 # Registration and HARP membership
 
-The continuum is the reference grid. See [the measurement sequence](science/index.md) for the coordinate conventions and area equations. After north-up rotation SSC removes
+The continuum is the reference grid. See [the measurement sequence](science/measurements.md) for the coordinate conventions and area equations. After north-up rotation SSC removes
 symmetric padding to preserve the original HMI sampling and dimensions.
 Before inference it transforms nine continuum points into magnetogram
 pixel coordinates. A mismatch over 0.5 pixel or a different image shape

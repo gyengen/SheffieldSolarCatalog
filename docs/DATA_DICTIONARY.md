@@ -76,7 +76,7 @@ For a channel-specific mean, filter `catalog.measure()` by `obs_type`. The conve
 | `mu`, `limb_distance_arcsec` | Cosine of the centroid viewing angle from the observer distance and apparent separation, and observed angular radius minus centroid distance. |
 | `area_disagreement` | Absolute fractional difference relative to the independent spherical-corner area. |
 
-See [surface area methodology](science/index.md#measure-the-surface-area) for equations, radius and numerical assumptions. Missing required geometry makes the affected estimator undefined. The SQLite metadata table records both method identifiers and the radius. FITS headers carry `AREAMETH`, `AREACOMP` and `AREARAD`. The public SQLite `features` view uses one continuum row per local feature. Select `whole_spot` when counting spots. Neither the two images nor the three masks are mutually exclusive partitions. IDs are local to an exposure and HARP. Overlapping HARPs can include shared detections, reported in the alignment metadata. No tracking across time is implied.
+See [surface area methodology](science/measurements.md#measure-the-surface-area) for equations, radius and numerical assumptions. Missing required geometry makes the affected estimator undefined. The SQLite metadata table records both method identifiers and the radius. FITS headers carry `AREAMETH`, `AREACOMP` and `AREARAD`. The public SQLite `features` view uses one continuum row per local feature. Select `whole_spot` when counting spots. Neither the two images nor the three masks are mutually exclusive partitions. IDs are local to an exposure and HARP. Overlapping HARPs can include shared detections, reported in the alignment metadata. No tracking across time is implied.
 
 ### Morphology and structure
 
@@ -101,7 +101,7 @@ The reported `intensity_contrast` uses the background of the patch. The [15% seg
 
 ### Magnetic properties
 
-The [projection and flux equations](science/index.md#from-the-los-magnetogram-to-flux) apply to the estimated radial field. A mean has units of gauss and an integrated flux has units of maxwells.
+The [projection and flux equations](science/measurements.md#from-the-los-magnetogram-to-flux) apply to the estimated radial field. A mean has units of gauss and an integrated flux has units of maxwells.
 
 | Fields | Definition |
 | --- | --- |

@@ -4,7 +4,7 @@
 
 ## What we plan to measure
 
-The proposed comparison uses the [1 July 2023 SDO/HMI reference observation](science/index.md#reference-observation). It contains a 4096 × 4096 continuum image, a line-of-sight magnetogram and 17 HARP bitmaps, including ten numbered patches. Keeping these files and the processing settings fixed lets researchers compare computers on the same task.
+The proposed comparison uses the [1 July 2023 SDO/HMI reference observation](science/measurements.md#reference-observation). It contains a 4096 × 4096 continuum image, a line-of-sight magnetogram and 17 HARP bitmaps, including ten numbered patches. Keeping these files and the processing settings fixed lets researchers compare computers on the same task.
 
 | Question | Planned measurement |
 | --- | --- |

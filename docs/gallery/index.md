@@ -4,7 +4,7 @@
 
 [![SSC contours on NOAA 13354](../assets/masks.png)](../start/online.md)
 
-The eight case studies below use the `july/` catalogue and FITS files from [Getting started: 4. Online example](../start/online.md). All eight share [one reference observation](../science/index.md#reference-observation) (1 July 2023, NOAA 13354, HARP 9729) and can be run independently.
+The eight case studies below use the `july/` catalogue and FITS files from [Getting started: 4. Online example](../start/online.md). All eight share [one reference observation](../science/measurements.md#reference-observation) (1 July 2023, NOAA 13354, HARP 9729) and can be run independently.
 
 <a href="hmi_examples.ipynb" download>Download all eight case studies as one notebook</a>
 

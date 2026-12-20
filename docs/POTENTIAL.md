@@ -8,7 +8,7 @@ This research preview estimates a local current-free field from the radial appro
 
 SSC uses an experimental current-free field above a plane. Writing **B = −∇ψ** and requiring zero divergence gives **∇²ψ = 0**. Each non-uniform horizontal Fourier mode of the vertical field decreases with height h by **exp(−|k|h)**. Shorter spatial scales therefore decay faster. The retained uniform vertical mode makes the result sensitive to net flux in the padded domain.
 
-The boundary comes from the [estimated radial field](science/index.md#from-the-los-magnetogram-to-flux). Horizontal components and height profiles are model predictions. The [worked HMI example](gallery/modelling.md) shows how to keep domain warnings with the profile. A potential field cannot measure electric currents or free magnetic energy.
+The boundary comes from the [estimated radial field](science/measurements.md#from-the-los-magnetogram-to-flux). Horizontal components and height profiles are model predictions. The [worked HMI example](gallery/modelling.md) shows how to keep domain warnings with the profile. A potential field cannot measure electric currents or free magnetic energy.
 
 ## Try it without a network or credentials
 

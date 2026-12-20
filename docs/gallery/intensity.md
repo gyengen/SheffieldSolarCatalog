@@ -30,6 +30,6 @@ The mean intensity of whole spot 3 is **32,043.72 DN/s**. The local background i
 
 The two cores have contrasts of −0.509 and −0.679. These values compare each core with the patch background. The 15% segmentation test compares the two cluster means within the parent. Only umbral rows carry an inner-edge intensity. Other activity inside the patch can affect the background, so compare contrasts with the same background convention.
 
-[Continuum preparation](../science/index.md#prepare-a-common-image-grid)
+[Continuum preparation](../science/measurements.md#prepare-a-common-image-grid)
 
 [All HMI examples](index.md#real-hmi-observation) · <a href="hmi_examples.ipynb" download>Download all eight examples</a>

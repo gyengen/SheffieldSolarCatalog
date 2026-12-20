@@ -44,7 +44,7 @@ hide: [navigation, toc]
 </div>
 <a href="science/">How SSC measures a spot &nbsp;→</a>
 </div></div>
-<p class="credit">Continuum shown in false colour. Images courtesy of NASA/SDO and the HMI science team. <a href="science/#reference-observation">Data and processing details</a></p>
+<p class="credit">Continuum shown in false colour. Images courtesy of NASA/SDO and the HMI science team. <a href="science/measurements/#reference-observation">Data and processing details</a></p>
 </div>
 <div id="output" class="outputs" hidden>
 <h3>From observations to scientific measurements</h3>
