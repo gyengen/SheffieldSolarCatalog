@@ -1,29 +1,34 @@
-# Active-region properties
+# 5. Active-region properties
 
-How many detections belong to a region? Start with the region table and reproduce the whole-spot total from the feature view. Keep the exposure and patch identifiers together.
+How many detections belong to an active region, and how do regional totals relate to individual feature rows? Compare the active-region summary (`regions()`) against the summed whole-spot rows (`spots()`), keeping exposure and HARP identifiers together.
 
 ## Run the example
 
-Use the single observation from [your first HMI run](../start/online.md). Run this code from the directory containing `july/`. The reference results use SSC 0.2.0.dev18 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.
+Run from the workspace containing `july/` (created in [4. Online example](../start/online.md)).
 
 ```python
 import ssc
 
+# Inspect run-wide coverage, then reconcile regional and feature totals for NOAA 13354
 catalog = ssc.open_catalog("july")
 print(catalog.coverage()[["status", "regions"]])
+
 region = catalog.select(noaa=13354)
 print(region.regions().to_string(index=False))
+
 spots = region.spots()
-print(len(spots), len(region.umbrae()))
-print(spots.area_msh.sum(skipna=False))
+print("Whole spots:", len(spots), "Umbrae:", len(region.umbrae()))
+print("Summed whole-spot area (MSH):", spots.area_msh.sum(skipna=False))
 ```
 
 ## Read the result
 
-Ten numbered patches were processed in this slot. NOAA 13354 has **28 whole spots and 26 cores**. Its whole spots cover **975.4453 MSH** with an estimated unsigned flux of **2.452 × 10²² Mx**.
+Ten NOAA-numbered HARPs were processed in this slot. NOAA 13354 contains **28 whole spots and 26 umbral cores**, covering **975.4453 MSH** with an experimental unsigned radial flux of **$2.452 \times 10^{22}\,\text{Mx}$**.
 
-The area includes the cores and the unsplit parents. Adding either the umbral rows or the second image channel would count some area twice. The regional flux covers the retained spots. The [field model](modelling.md) uses a wider footprint, including non-spot pixels.
+Whole-spot totals already include umbral cores and `unsplit` spots—adding umbral rows or the second image channel (`magnetogram`) would double-count area. Note that regional flux covers retained spots only, whereas the [potential-field model](modelling.md) uses the wider rectangular HARP footprint including quiet pixels.
 
-[Check shared pixels between HARPs](../ALIGNMENT.md#membership-check)
+---
 
-[All HMI examples](index.md#real-hmi-observation) · <a href="hmi_examples.ipynb" download>Download all eight examples</a>
+**See also:** [Active-region properties schema](../DATA_DICTIONARY.md#active-region-properties) · [HARP membership check](../ALIGNMENT.md#membership-check)
+
+[All case studies](index.md#real-hmi-observation) · <a href="hmi_examples.ipynb" download>Download all eight case studies</a> · [Next: 6. Magnetic field modelling →](modelling.md)

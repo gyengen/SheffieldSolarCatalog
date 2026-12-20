@@ -1,6 +1,6 @@
 # 4. Long runs and recovery
 
-When you run a time series with `ssc.plan(...).run()` or `ssc.run(...)`, SSC processes **one observation at a time** and commits each completed slot immediately to an internal index (`.ssc/index.sqlite`). If your laptop sleeps, a network request drops, or a job hits a cluster time limit, completed work is preserved.
+By default (`streaming=True`), `ssc.plan(...).run()` and `ssc.run(...)` run in **streaming mode**: SSC processes **one observation slot at a time** and commits each completed slot immediately to an internal index (`.ssc/index.sqlite`) rather than holding every image in memory (`streaming=False` or `ssc.download()` + `ssc.contour()`). If your laptop sleeps, a network request drops, or a cluster job hits a wall-time limit, all completed work is preserved.
 
 ## 1. Resume an interrupted run
 
@@ -10,17 +10,17 @@ To continue an interrupted run, either re-run the exact same Python script (with
 ssc resume research-july
 ```
 
-SSC skips observations that are already committed, re-requests only missing or incomplete slots, and rebuilds the public `catalog.csv`, `catalog.sqlite`, and `report.html` snapshots once finished.
+SSC skips observations that are already committed, re-requests only missing or incomplete slots, and rebuilds the public `catalog.csv`, `catalog.sqlite`, and `report.html` snapshots once finished. Call `ssc.enable_logging("INFO")` in Python scripts if you want detailed per-slot progress logs during long runs.
 
-> **Starting fresh in a populated folder?** Pass `resume=False` to write a new run into a separate `run-...` subfolder inside `out_dir` without overwriting earlier results. If you change scientific settings (such as time range, `quality`, or model weights), use a new `out_dir`.
+> **Starting fresh in a populated folder?** Pass `resume=False` to write a new run into a separate `run-<id>` subfolder inside `out_dir` without overwriting earlier results. If you change scientific settings (such as time range, cadence, `quality`, or model weights), use a new `out_dir`.
 
 ## 2. Handle failed or missing slots
 
-By default (`strict=False`), SSC logs individual slot errors and continues processing the rest of the time series, recording any gaps in `catalog.failure_table()` (see [Inspect, analyse, and export](guide/analyse.md#1-reopen-and-verify-completeness)). If you prefer a run to stop immediately on the first error, pass `strict=True` (or `--strict` on the CLI).
+By default (`strict=False`), SSC logs individual slot errors and continues processing the rest of the time series, recording any gaps in `catalog.failure_table()` (see [3. Inspect, analyse, and export](guide/analyse.md#1-reopen-and-verify-completeness)). If you prefer a run to stop immediately on the first error, pass `strict=True` (or `--strict` on the CLI).
 
 ## 3. Move raw data or clean up temporary files
 
-For example, if you move your raw `hmi/` FITS archive to another folder such as `/archive/hmi`, update the catalogue's internal file paths by SHA-256 checksum without re-running inference:
+If you move your raw `hmi/` FITS archive to another folder such as `/archive/hmi`, update the catalogue's internal file paths by SHA-256 checksum without re-running inference:
 
 ```python
 import ssc
@@ -44,7 +44,7 @@ catalog.cleanup(dry_run=False)
 
 - Use `catalog.iter_measurements()` instead of `catalog.measure()` to stream measurement tables in chunks without loading everything into memory.
 - Use `catalog.iter_files()` instead of `catalog.files` to iterate over exported product paths lazily.
-- On HPC clusters (e.g. Slurm), give each worker a distinct time range and a separate `out_dir`, then combine exported tables after verifying coverage.
+- On HPC clusters (e.g. Slurm), give each worker a distinct time range, a separate `out_dir`, and either a separate `data_dir` per worker or pre-downloaded FITS files read with `local=True` (avoid pointing concurrent JSOC-downloading workers at the same writable `data_dir`). Combine exported tables after verifying coverage.
 
 ---
 

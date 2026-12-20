@@ -68,19 +68,17 @@ def feature_key(time, harpnum, noaa, feature, spot_id):
 class SunspotGroup:
     """One numbered active region at one moment.
 
-    Attributes
-    ----------
-    noaa : NOAA active-region number (the group's name).
-    time : observation time.
-    roi : ``(bottom_left, top_right)`` pixel corners of the region in the
-        prepared full-disk image.
-    penumbra, umbra : lists of ``(N, 2)`` ``(x, y)`` contours in cutout pixel
-        coordinates, one per spot. "Penumbra" is the outline of the whole spot.
-    umbra_parent_ids : one-based penumbra outline ID for each umbra contour.
-        This is the explicit association between independently extracted masks.
-    penumbra_mask, umbra_mask : boolean masks of the region cutout.
-    pixel_ids : retained component labels, with zero for background.
-    images : ``{"continuum": Map, "magnetogram": Map}`` (prepared, full disk).
+    Attributes:
+        noaa: NOAA active-region number (the group's name).
+        time: Observation time (UTC `datetime`).
+        roi: `(bottom_left, top_right)` pixel corners of the region in the prepared full-disc image.
+        penumbra: List of `(N, 2)` `(x, y)` whole-spot contours in cutout pixel coordinates.
+        umbra: List of `(N, 2)` `(x, y)` umbral contours in cutout pixel coordinates.
+        umbra_parent_ids: One-based whole-spot outline ID for each umbra contour.
+        penumbra_mask: Boolean whole-spot mask of the region cutout (retained for backwards compatibility; prefer `whole_spot_mask`).
+        umbra_mask: Boolean umbral mask of the region cutout.
+        pixel_ids: Retained integer component labels, with zero for background.
+        images: `{"continuum": Map, "magnetogram": Map}` prepared full-disc maps.
     """
 
     noaa: int
@@ -105,10 +103,12 @@ class SunspotGroup:
 
     @property
     def whole_spot_mask(self):
+        """Boolean mask of all whole-spot pixels (including umbral cores)."""
         return self.penumbra_mask
 
     @property
     def penumbra_only_mask(self):
+        """Boolean mask of penumbra pixels in resolved spots (excludes umbrae and unsplit spots)."""
         return self.label_mask("penumbra_only") > 0
 
     def __repr__(self):
@@ -120,10 +120,11 @@ class SunspotGroup:
 
     @property
     def shape(self):
+        """`(rows, cols)` shape of the region cutout."""
         return self.penumbra_mask.shape
 
     def cutout(self, obs_type="continuum"):
-        """The region cutout of ``obs_type`` as a ``sunpy.map.Map``."""
+        """Return the region cutout of `obs_type` as a `sunpy.map.Map`."""
         from astropy import units as u
 
         bl, tr = self.roi
@@ -138,6 +139,7 @@ class SunspotGroup:
         return sub
 
     def grid(self, obs_type):
+        """Compute and return the heliographic coordinate and area grid for `obs_type`."""
         from .measure import heliographic_grid
 
         if obs_type in self._grids:
@@ -148,7 +150,7 @@ class SunspotGroup:
         return result
 
     def label_mask(self, feature):
-        """Integer mask where each spot of ``feature`` has its own id (1, 2...)."""
+        """Return an integer mask where each component of `feature` (`"whole_spot"`, `"umbra"`, or `"penumbra_only"`) has a one-based ID."""
         if feature == "whole_spot":
             feature = "penumbra"
         if feature == "penumbra_only":
@@ -166,7 +168,7 @@ class SunspotGroup:
         return out
 
     def measure(self):
-        """Measurements of this group as a ``pandas.DataFrame``."""
+        """Measure all features in this group and return a `pandas.DataFrame`."""
         import pandas as pd
 
         from .measure import measure_group
@@ -179,25 +181,19 @@ class SunspotGroup:
         return df.reindex(columns=COLUMNS)
 
     def plot(self, obs_type="continuum", style=None, ax=None):
-        """Plot the region with its contours; returns the matplotlib figure."""
+        """Plot the region with its contours and return the Matplotlib figure."""
         from .plotting import plot_group
 
         return plot_group(self, obs_type, style or PlotStyle(), ax=ax)
 
 
 class Catalog(Analysis):
-    """A collection of :class:`SunspotGroup` objects plus the settings used.
+    """In-memory collection of `SunspotGroup` objects with analysis and export methods.
 
-    Behaves like a read-only list of groups::
-
-        len(catalog); catalog[0]; for group in catalog: ...
-        catalog.noaa_numbers; catalog.times
-        catalog.select(noaa=12192)
-
-    and can measure and save itself::
-
-        df = catalog.measure()                 # pandas DataFrame
-        catalog.save("out/", formats=["csv", "png", "fits"])
+    Behaves like a read-only sequence of groups (`len(catalog)`, `catalog[0]`,
+    `for group in catalog: ...`) and inherits analysis helpers (`spots()`,
+    `umbrae()`, `regions()`, `quality_report()`, `plot_evolution()`,
+    `report()`, `extrapolate()`).
     """
 
     def __init__(self, groups, model_info=None, *, strict=False):
@@ -221,14 +217,16 @@ class Catalog(Analysis):
 
     @property
     def noaa_numbers(self):
+        """Sorted list of distinct NOAA active-region numbers in this catalogue."""
         return sorted({g.noaa for g in self.groups})
 
     @property
     def times(self):
+        """Sorted list of distinct observation timestamps (UTC) in this catalogue."""
         return sorted({g.time for g in self.groups})
 
     def select(self, noaa=None, time=None) -> Catalog:
-        """A new catalogue with only the matching groups."""
+        """Return a new `Catalog` filtered to matching NOAA number and/or UTC time."""
         groups = [
             g
             for g in self.groups
@@ -238,7 +236,7 @@ class Catalog(Analysis):
 
     # -- measuring ---------------------------------------------------------
     def measure(self, force=False):
-        """Measure all groups. Returns a ``pandas.DataFrame`` (cached)."""
+        """Measure all groups and return a cached `pandas.DataFrame`."""
         import pandas as pd
 
         if self._table is None or force:
@@ -269,15 +267,15 @@ class Catalog(Analysis):
         columns="basic",
         include_regions=True,
     ):
-        """Write results to ``out_dir`` and return the list of files written.
+        """Write results to `out_dir` and return the list of files written.
 
-        Parameters
-        ----------
-        formats : any of ``"csv"``, ``"sqlite"`` (tables) and ``"png"``,
-            ``"pdf"``, ``"fits"`` (one file per region and image type).
-        style : :class:`PlotStyle` for the figures.
-        full_disk : also write a full-disk overview figure per time (png/pdf
-            only).
+        Args:
+            out_dir (str | Path): Output directory path.
+            formats (tuple[str, ...] | str): Any of `"csv"`, `"sqlite"`, `"parquet"`, `"html"`, `"png"`, `"pdf"`, `"fits"`.
+            style (PlotStyle | None): `PlotStyle` for rendered figures.
+            full_disk (bool): Also write a full-disc overview figure per exposure (`"png"`/`"pdf"` only).
+            columns (str | list[str]): Column preset or explicit list of column names.
+            include_regions (bool): Also write active-region summary tables.
         """
         from . import io
 
@@ -294,7 +292,7 @@ class Catalog(Analysis):
         )
 
     def plot_full_disk(self, time=None, obs_type="continuum", style=None):
-        """Full-disk overview with every region outlined."""
+        """Plot a full-disc overview with every active region outlined."""
         from .plotting import plot_full_disk
 
         if not self.groups:

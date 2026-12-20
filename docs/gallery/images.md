@@ -1,27 +1,35 @@
-# Images and segmentation
+# 8. Images and segmentation
 
-Where do the pixels go when a whole spot has no detected core? Read integer labels directly from the saved group. In each map, zero denotes background. Compare nonzero pixels rather than summing the numeric IDs.
+Where do the pixels belong when a whole spot has no detected umbral core? Read integer label masks directly from a saved `SunspotGroup` (`0` = background; compare nonzero masks rather than summing numeric IDs) and partition whole-spot pixels into umbra, penumbra-only, and unresolved (`unsplit`) pixels.
 
 ## Run the example
 
-Use the single observation from [your first HMI run](../start/online.md). Run this code from the directory containing `july/`. The reference results use SSC 0.2.0.dev18 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.
+Run from the workspace containing `july/` (created in [4. Online example](../start/online.md)).
 
 ```python
 import numpy as np
-
 import ssc
 
+# Reopen NOAA 13354 and read integer label masks directly
 region = ssc.open_catalog("july").select(noaa=13354)
-
 group = region[0]
+
 whole = group.label_mask("whole_spot") > 0
 cores = group.label_mask("umbra") > 0
 outer = group.label_mask("penumbra_only") > 0
 unresolved = whole & ~(cores | outer)
-print("overlap:", (cores & outer).any(), "outside whole:", ((cores | outer) & ~whole).any())
-print(whole.shape)
-for mask in (whole, cores, outer, unresolved):
-    print(np.count_nonzero(mask))
+
+# Confirm cores and penumbra_only are disjoint and stay inside whole_spot
+print("Core/penumbra overlap:", bool((cores & outer).any()))
+print("Pixels outside whole_spot:", bool(((cores | outer) & ~whole).any()))
+print("Cutout shape:", whole.shape)
+for label, mask in (
+    ("whole_spot", whole),
+    ("umbra", cores),
+    ("penumbra_only", outer),
+    ("unresolved", unresolved),
+):
+    print(f"{label}: {np.count_nonzero(mask)}")
 ```
 
 ## Read the result
@@ -30,10 +38,16 @@ for mask in (whole, cores, outer, unresolved):
 
 *NOAA 13354 on 1 July 2023. SDO/HMI data courtesy of NASA/SDO and the HMI science team.*
 
-The cutout has 560 rows and 891 columns. Of 17,197 whole-spot pixels, 3,972 are umbral, 12,520 are penumbra only and 705 belong to unresolved spots.
+The cutout has **560 rows × 891 columns**. Out of **17,197 whole-spot pixels**:
 
-For an external analysis, read the `WHOLE_SPOT`, `UMBRA` and `PENUMBRA_ONLY` FITS extensions. Keep the WCS and the original row order. The PNG outlines are intended for visual checks.
+- **3,972** belong to `umbra`
+- **12,520** belong to `penumbra_only`
+- **705** belong to unresolved (`unsplit`) spots
 
-[FITS labels and coordinate grids](../DATA_DICTIONARY.md#images-and-provenance)
+For external analysis in other tools, read the `WHOLE_SPOT`, `UMBRA`, and `PENUMBRA_ONLY` FITS extensions directly while preserving the FITS World Coordinate System (WCS) and array orientation (PNG exports are for visual inspection only).
 
-[All HMI examples](index.md#real-hmi-observation) · <a href="hmi_examples.ipynb" download>Download all eight examples</a>
+---
+
+**See also:** [FITS labels and coordinate grids](../DATA_DICTIONARY.md#images-and-provenance)
+
+[All case studies](index.md#real-hmi-observation) · <a href="hmi_examples.ipynb" download>Download all eight case studies</a> · [Next: Scientific methods →](../science/index.md)

@@ -96,6 +96,7 @@ show_root_heading = true
 show_root_full_path = true
 show_source = false
 show_signature_annotations = true
+inherited_members = true
 members_order = "source"
 [project.plugins.mkdocs-jupyter]
 include_source = true

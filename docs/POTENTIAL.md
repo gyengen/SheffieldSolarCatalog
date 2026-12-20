@@ -1,25 +1,60 @@
 # 4. Magnetic structure and potential fields
 
-**Experimental.** All photospheric magnetic diagnostics and modelled fields are subject to the limitations in [4. Known limitations](KNOWN_ISSUES.md#scientific-validation).
+**Experimental.** All photospheric magnetic diagnostics and modelled coronal fields are subject to the caveats in [4. Known limitations](KNOWN_ISSUES.md#scientific-validation).
 
-This research preview estimates a local current-free field from the radial approximation to HMI line-of-sight data. Every elevated field value is a model prediction. Geometric heights do not identify particular emission layers, and fixed footprints do not follow field lines.
+This optional research preview estimates a local current-free (potential) magnetic field above an active region from the radial approximation to HMI line-of-sight magnetograms. Every elevated field value is a model prediction—geometric heights do not correspond to specific spectral emission layers, and fixed footprints do not trace magnetic field lines.
 
-## What the model predicts
+## Planar potential-field equations
 
-SSC uses an experimental current-free field above a plane. Writing **B = −∇ψ** and requiring zero divergence gives **∇²ψ = 0**. Each non-uniform horizontal Fourier mode of the vertical field decreases with height *h* by **exp(−|k|h)**. Shorter spatial scales therefore decay faster. The retained uniform vertical mode makes the result sensitive to net flux in the padded domain.
+In a current-free half-space above a plane, writing $\mathbf{B} = -\nabla \psi$ with $\nabla \cdot \mathbf{B} = 0$ yields Laplace's equation $\nabla^2 \psi = 0$. Taking the 2D horizontal Fast Fourier Transform (FFT) of the lower-boundary vertical field $B_z(x, y, 0)$ with horizontal wavevector $\mathbf{k} = (k_x, k_y)$ and $k = |\mathbf{k}|$:
 
-The boundary comes from the [estimated radial field](science/measurements.md#from-the-los-magnetogram-to-flux). Horizontal components and height profiles are model predictions. A potential field cannot measure electric currents or free magnetic energy.
+$$
+\hat{B}_z(\mathbf{k}, h) = \hat{B}_z(\mathbf{k}, 0)\, e^{-k h}, \qquad
+\hat{B}_x(\mathbf{k}, h) = -i\,\frac{k_x}{k}\,\hat{B}_z(\mathbf{k}, h), \qquad
+\hat{B}_y(\mathbf{k}, h) = -i\,\frac{k_y}{k}\,\hat{B}_z(\mathbf{k}, h)
+$$
 
-For worked examples and Python usage, see [6. Magnetic field modelling](gallery/modelling.md) and [`ssc.PotentialField`](api/types.md#ssc.PotentialField).
+Shorter spatial scales decay exponentially faster with height $h$ (in megametres, Mm). The uniform ($k = 0$) vertical mode is retained and persists aloft, making results sensitive to net flux in the padded domain; self-conjugate Nyquist derivative terms are zeroed. A potential field cannot measure electric currents or free magnetic energy.
 
-## Data products
+For worked Python examples and options, see [6. Magnetic field modelling](gallery/modelling.md) and [`ssc.PotentialField`](api/types.md#ssc.PotentialField).
 
-Time is UTC. Each record includes NOAA and HARP identifiers, solver device, and quality warnings. Exported CSV, SQLite, and optional Parquet use the three model table names (`magnetic_structure`, `potential_field`, and `decay_index`). See [Optional model tables](DATA_DICTIONARY.md#optional-model-tables) in the Data dictionary for all column definitions and numerical conventions.
+## Local orthographic grid and boundary conditions
 
-## Numerical conventions and limitations
+- **Grid & context margin:** SSC remaps the HARP and surrounding magnetogram onto a local west–north orthographic grid with `0.5 Mm` pixels, requesting up to a `100 Mm` margin on each side (including both polarities outside spots). Mask labels use nearest-neighbour interpolation; magnetic field values use bilinear interpolation. *(In streaming regional mode, $B_{\text{LOS}}$ is interpolated before radial conversion, whereas reopened prepared maps reverse that order—small interpolation differences are possible.)*
+- **Zero padding & projection cutoff:** The boundary array is zero-padded to at least twice each dimension before the FFT. Pixels on the back orthographic hemisphere ($z \le 0$), pixels with parallel-ray projection cosine $p \le 0.2$ (see [3. Area, coordinates, and magnetic flux](science/measurements.md#from-the-los-magnetogram-to-flux)), and non-finite pixels are excluded (filled with zero for the FFT). Any footprint with less than 99% usable boundary coverage is withheld.
 
-- The local west–north orthographic grid uses 0.5 Mm pixels. The calculation uses the surrounding magnetogram, including both polarities outside spots, and requests a margin up to 100 Mm on each side. Nearest-neighbour labels preserve IDs. The field is bilinearly interpolated. In streaming regional mode the line-of-sight field is interpolated before radial conversion. Reopened prepared maps use the reverse order. Small interpolation differences are possible.
-- The boundary is zero padded to at least twice each dimension. For horizontal wavevector k, the FFT solution multiplies Bz by exp(−|k|h). The horizontal multipliers are −i kx/|k| and −i ky/|k|. The uniform vertical mode of the padded domain is retained. Self-conjugate Nyquist derivative terms vanish. The resulting periodic solution can be sensitive to the margin, net flux and exterior field. The uniform mode persists aloft. Only finite-height energy is reported.
-- Directions with projection cosine ≤0.2 and missing data are excluded. Invalid boundary pixels are filled with zero for the FFT. A footprint under 99% coverage is withheld. `incomplete_boundary`, `partial_context`, `model_withheld` and `unresolved_footprint` distinguish missing inputs and masks too small to resolve.
-- `limited_context` means the height exceeds the smallest available surrounding margin. `crossing_limited` means at least one crossing exceeds that margin or the curvature limit. `curvature` starts at 0.1 solar radii and `wide_planar_domain` flags a domain over 300 Mm. `flux_imbalance` flags absolute domain imbalance above 0.1. `no_pil` and `undefined_index` identify undefined diagnostics. Overlapping HARPs remain separate.
-- These thresholds are screening choices. Check sensitivity to spatial domain, projection, PIL definition and height spacing before publication. Analytic tests check individual Fourier modes, the uniform mode, recovery of the lower boundary, divergence and curl, PIL length and decay-index crossings. The real HMI check exercises one region. It supplies no independent atmospheric ground truth.
+## PIL diagnostics and decay index
+
+- **Polarity inversion lines (PILs):** Identified as the zero contour of $B_z(x, y, 0)$ after Gaussian smoothing with $\sigma = 1\,\text{Mm}$. Strong PIL segments satisfy smoothed horizontal gradient $|\nabla_h B_z| \ge 50\,\text{G/Mm}$, and `near_strong_pil_flux_mx` sums unsigned radial flux within `15 Mm` of rasterised strong segments (an operational metric, not the Schrijver $R$ parameter).
+- **Decay index $n(h)$:** Evaluates the mean horizontal field $\overline{B}_h(h)$ along photospheric PIL midpoints and computes three-point derivatives on the log-height grid:
+
+$$
+n(h) = -\frac{\mathrm{d}\ln \overline{B}_h(h)}{\mathrm{d}\ln h}
+$$
+
+Requires at least three consecutive positive heights with $\overline{B}_h > 10^{-10}\,\text{G}$ (undefined at $h = 0$). Critical heights `h10_mm`, `h15_mm`, and `h20_mm` record the first upward crossings of $n = 1.0, 1.5, 2.0$ linearly interpolated in $\ln h$.
+
+## Data products and model quality flags
+
+When `extrapolation` is enabled, SSC writes three model tables—`magnetic_structure`, `potential_field`, and `decay_index`—in CSV, SQLite, and/or Parquet (see [Optional model tables](DATA_DICTIONARY.md#optional-model-tables) for every column definition). Every row records pipe-separated model `quality_flags`:
+
+| Model quality flag | Meaning |
+| --- | --- |
+| `incomplete_boundary` | Missing or invalid pixels inside the boundary footprint. |
+| `partial_context` | Less than the full `100 Mm` surrounding margin was available. |
+| `model_withheld` | Footprint coverage fell below 99%, so modelled values were withheld. |
+| `unresolved_footprint` | Target mask was too small to resolve on the `0.5 Mm` orthographic grid. |
+| `limited_context` | Requested height $h$ exceeds the smallest available surrounding margin. |
+| `crossing_limited` | At least one decay-index critical height exceeds the margin or curvature limit. |
+| `curvature` | Height $h \ge 0.1\,R_\odot$ ($\approx 69.6\,\text{Mm}$), where planar geometry breaks down. |
+| `wide_planar_domain` | Remapped planar domain spans more than `300 Mm`. |
+| `flux_imbalance` | Absolute domain flux imbalance exceeds `0.1`. |
+| `overlapping_harp` | HARP shares detected spot pixels with a neighbouring numbered HARP (overlapping HARPs are modelled separately). |
+| `no_pil` | No polarity inversion line segments were found on the smoothed photospheric boundary. |
+| `undefined_index` | Too few valid positive heights to compute the log-height decay-index derivative. |
+
+These flags are screening thresholds—test sensitivity to domain margin, projection, PIL definition, and height grid before publication. Analytic unit tests verify Fourier modes, the uniform mode, boundary recovery, divergence/curl, PIL length, and decay-index crossings; the real HMI check exercises one region and provides no independent coronal ground truth.
+
+---
+
+[Next: 5. Model provenance and checks →](MODEL_RELEASE.md)

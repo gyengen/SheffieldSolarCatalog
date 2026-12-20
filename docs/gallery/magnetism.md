@@ -1,20 +1,25 @@
-# Magnetic properties
+# 4. Magnetic properties
 
-Does a negative mean imply that every pixel has negative polarity? Inspect the signed field and both flux contributions for the same whole spot. These are experimental estimates.
+Does a negative mean magnetic field imply that every pixel inside a spot has negative polarity? Inspect the signed estimated radial field and separate positive/negative flux contributions for the largest whole spot. **All magnetic measurements are experimental.**
 
 ## Run the example
 
-Use the single observation from [your first HMI run](../start/online.md). Run this code from the directory containing `july/`. The reference results use SSC 0.2.0.dev18 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.
+Run from the workspace containing `july/` (created in [4. Online example](../start/online.md)). We read directly from `region.measure()` filtered to `obs_type == "magnetogram"` so `quantity` (`radial_field_estimate`) and `mean` reflect the magnetogram channel directly.
 
 ```python
 import ssc
 
+# Reopen NOAA 13354 and find the largest whole spot
 region = ssc.open_catalog("july").select(noaa=13354)
+spots = region.spots(columns="all")
+largest_id = int(spots.loc[spots.n_pixels.idxmax(), "spot_id"])
+
+# Extract the magnetogram measurement row for that whole spot
 rows = region.measure()
 field = rows[
     (rows.obs_type == "magnetogram")
     & (rows.feature == "whole_spot")
-    & (rows.spot_id == 3)
+    & (rows.spot_id == largest_id)
 ].iloc[0]
 print(field[[
     "quantity", "mean", "unit", "flux_valid_fraction",
@@ -27,12 +32,18 @@ print(field[[
 
 ![Negative radial field estimates in blue and positive estimates in red](../assets/field.png)
 
-*Estimated radial field with display limits of ±1,500 G. SDO/HMI data courtesy of NASA/SDO and the HMI science team.*
+*Estimated radial magnetic field for NOAA 13354 (display saturated at ±1,500 G). SDO/HMI data courtesy of NASA/SDO and the HMI science team.*
 
-The mean radial estimate is **−574.88 G**. The field covers the entire mask. Positive flux contributes +8.81 × 10²⁰ Mx and negative flux contributes −7.62 × 10²¹ Mx. Both polarities occur even though the net flux is negative.
+For whole spot **3**, the pixel-averaged estimated radial field is **−574.88 G** across 100% usable samples (`flux_valid_fraction = 1.0`):
 
-The signed total is −6.74 × 10²¹ Mx. The unsigned total is 8.50 × 10²¹ Mx. Compute flux by integrating the field over individual pixel surface areas. A signed pixel mean alone does not give either total.
+- **Positive flux:** $+8.81 \times 10^{20}\,\text{Mx}$
+- **Negative flux:** $-7.62 \times 10^{21}\,\text{Mx}$
+- **Signed total:** $-6.74 \times 10^{21}\,\text{Mx}$ · **Unsigned total:** $8.50 \times 10^{21}\,\text{Mx}$
 
-[Why the catalogue mean differs from a LOS mean](../science/measurements.md#from-the-los-magnetogram-to-flux)
+Both polarities appear inside the spot even though the net flux is strongly negative. Because flux weights every pixel by its individual spherical surface area before summing, an unweighted pixel mean cannot reproduce either flux total.
 
-[All HMI examples](index.md#real-hmi-observation) · <a href="hmi_examples.ipynb" download>Download all eight examples</a>
+---
+
+**See also:** [From the LOS magnetogram to flux](../science/measurements.md#from-the-los-magnetogram-to-flux)
+
+[All case studies](index.md#real-hmi-observation) · <a href="hmi_examples.ipynb" download>Download all eight case studies</a> · [Next: 5. Active-region properties →](regions.md)

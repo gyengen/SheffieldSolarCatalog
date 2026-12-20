@@ -10,8 +10,8 @@ Run `ssc self-test` from an installed wheel or use `ssc self-test --offline` wit
 | [Feature identification and segmentation](segmentation/) | Does SSC construct the intended masks and preserve unresolved spots? | 18 |
 | [Scientific measurements and catalogue generation](measurements/) | Can a user trace a measurement back to the correct feature and recover it after export? | 21 |
 | [Magnetic field modelling](magnetic_modelling/) | Does the optional potential-field solver reproduce known mathematical solutions? | 15 |
-| [Reproducibility and operational reliability](reliability/) | Can a run be verified, resumed and replayed without silently changing its inputs or results? | 47 |
-| **Total** | **Seven objectives across 14 modules** | **164** |
+| [Reproducibility and operational reliability](reliability/) | Can a run be verified, resumed and replayed without silently changing its inputs or results? | 48 |
+| **Total** | **Seven objectives across 14 modules** | **165** |
 
 One registration check has three cases because a translation, a rotation and a change of pixel scale can each misalign the images. These cases isolate different causes of failure. The [case index](https://github.com/gyengen/SheffieldSolarCatalog/blob/01b4c732b8b857da61ffe167bc7362d22e0b1ad1/test-results/cases.md) lists the results for each case.
 

@@ -1,14 +1,15 @@
 ## configure | Inspect or change preferences
 
-**Returns** a `dict` of effective settings with the email masked. Calling without arguments only reads settings. Use `None` to remove one override. Use `reset=True` alone to delete the preferences file.
+**Returns** a `dict` of effective settings with resolved paths and the email masked. Calling without arguments only reads settings. Pass values to persist overrides, `None` to remove a single override, or `reset=True` alone to delete the preferences file.
 
 ```python
 import ssc
 
 print(ssc.configure())
+ssc.configure(device="cpu", formats=("csv", "sqlite", "png"))
 ```
 
-**If settings look wrong** check `JSOC_EMAIL`, `SSC_DEVICE` and `SSC_MODEL_CACHE_DIR` first. They override saved values. Unknown preferences raise `ValueError`. Boolean settings such as `offline` require a real boolean or raise `TypeError`. See [configuration](../CONFIGURATION.md).
+**If settings look wrong** check `JSOC_EMAIL`, `SSC_DEVICE`, `SSC_MODEL_CACHE_DIR`, and `SSC_CONFIG_FILE` first—environment variables override saved values. Unknown preferences, invalid emails or devices, empty `formats`, or combining `reset=True` with other options raise `ValueError`. Boolean settings such as `offline` require a real boolean or raise `TypeError`. See [1. Configuration reference](../CONFIGURATION.md).
 
 ## download_model | Download and verify the U-Net weights
 
@@ -21,11 +22,11 @@ path = ssc.download_model()
 print(path)
 ```
 
-**If the download fails** check your network connection or set `SSC_UNET_CHECKPOINT` to an existing verified file. See [Step 1: Download the U-Net model](../start/install.md#3-download-the-u-net-model).
+**If the download fails** check your network connection, disable offline mode (`offline=True` raises `RuntimeError`), or set `SSC_UNET_CHECKPOINT` to an existing verified file. A SHA-256 mismatch, non-HTTPS URL, or empty download raises `ValueError`; transfer or disk errors raise `OSError`. See [1. Install SSC and model](../start/install.md#3-download-the-u-net-model).
 
 ## check_environment | Check the device and weights
 
-**Returns** a `dict` with `device`, `checkpoint`, `pinned` and `blockers`. This is a local check. It makes no JSOC requests and downloads no weights.
+**Returns** a `dict` with `device`, `checkpoint` (`"local"`, `"download required"`, or `"unconfigured"`), `pinned`, and `blockers`. This is a local check: it makes no JSOC requests and downloads no weights. Omitting `device` uses your configured `device` or `SSC_DEVICE`.
 
 ```python
 import ssc
@@ -34,24 +35,24 @@ check = ssc.check_environment(device="cpu")
 print(check["device"], check["blockers"])
 ```
 
-**If the device is unavailable** inspect `blockers`. Missing PyTorch and unavailable CUDA devices are reported here. A checkpoint marked `download required` still needs network access. See [Step 1: Download the U-Net model](../start/install.md#3-download-the-u-net-model).
+**If the device is unavailable** inspect `blockers`. Missing PyTorch and unavailable CUDA devices are reported here. A checkpoint marked `download required` still needs network access or `ssc.download_model()`. See [1. Install SSC and model](../start/install.md#3-download-the-u-net-model).
 
 ## self_test | Run verification and read the outcome
 
-**Returns** a `Report` with a status, counts and an exit code. This example checks the environment offline. Omit `suite` for all suites. An online run can request reference observations.
+**Returns** a `Report` object (`status`, `passed`, `failed`, `blocked`, `skipped`, `exit_code`, `html_path`, `capabilities`, and `report.summary(suite)`). Omit `suite` to run all suites, or choose one of `"environment"`, `"acquisition"`, `"geometry"`, `"segmentation"`, `"measurements"`, `"magnetic_modelling"`, or `"reliability"`.
 
 ```python
 import ssc
 
 report = ssc.self_test(suite="environment", offline=True)
-print(report.status, report.exit_code)
+print(report.status, report.exit_code, report.html_path)
 ```
 
-**If checks fail** inspect the [verification report](../TESTING.md). Exit code 0 includes passes with skips, 1 indicates failure and 2 means incomplete. An unknown suite or `refresh=True` with offline acquisition raises `ValueError`.
+**If checks fail** open `report.html_path` or see [2. Running the test suite](../TESTING.md). Exit code `0` means passed (with or without skips), `1` means failed, and `2` means incomplete (including all-skipped runs). An unknown suite or `refresh=True` combined with `offline=True`, `data_dir`, or a non-acquisition suite raises `ValueError`; non-boolean flags raise `TypeError`.
 
 ## enable_logging | Show progress messages
 
-**Returns** `None`. Enables the SSC logger in the current Python process. Use this before acquisition or processing to see additional diagnostic messages.
+**Returns** `None`. Enables the SSC logger in the current Python process. Call this before acquisition or processing to see diagnostic and progress messages.
 
 ```python
 import ssc
@@ -63,7 +64,7 @@ ssc.enable_logging("INFO")
 
 ## cite | Get the software citation
 
-**Returns** a `str` for the installed version, or the supplied `version`. Keep the citation with the run configuration.
+**Returns** a `str` for the installed version, or the supplied `version`. Keep the citation alongside the run configuration.
 
 ```python
 import ssc
@@ -72,11 +73,11 @@ print(ssc.__version__)
 print(ssc.cite(format="bibtex"))
 ```
 
-**If formatting fails** use `"text"` or `"bibtex"`. An unsupported format raises `ValueError`. See [project and citations](../about/index.md) for data attribution.
+**If formatting fails** use `"text"` or `"bibtex"`. An unsupported format or invalid `version` string raises `ValueError`. See [Project and citations](../about/index.md) for method and data attribution.
 
 ## download | Request observations from JSOC
 
-**Returns** a time-ordered `list[Observation]` and saves FITS files in `data_dir`. This example **requests a real download**. Complete [JSOC registration](../CONFIGURATION.md) first.
+**Returns** a time-ordered `list[Observation]` and saves FITS files in `data_dir`. This example **requests a real download**. Complete [JSOC registration](../start/online.md#1-register-your-jsoc-email) first.
 
 ```python
 import ssc
@@ -85,13 +86,13 @@ observations = ssc.download("2023-07-01 11:59:23", data_dir="hmi")
 print(len(observations))
 ```
 
-Give times in UTC. Omit `end` for one slot. Both `cadence` and the HARP matching tolerance are in minutes. Observations without a matching patch are skipped.
+Give times in UTC with whole seconds. Omit `end` for one slot; when supplied, `end` is exclusive and must follow `start` by a whole number of minutes. Both `cadence` and `harp_tolerance_minutes` are in minutes. Observations without a matching HARP patch are skipped.
 
-**If acquisition fails** a missing address raises `ValueError` and offline mode raises `RuntimeError`. A `TimeoutError` means the export exceeded the polling limit. Check JSOC availability before changing `poll_seconds` or `max_wait_polls`. An incomplete transfer can raise `OSError`.
+**If acquisition fails** a missing address or invalid time range raises `ValueError`, and offline mode raises `RuntimeError`. A `TimeoutError` means the export exceeded the polling limit—check JSOC availability before changing `poll_seconds` or `max_wait_polls`. An incomplete transfer can raise `OSError`.
 
 ## load | Read local HMI files
 
-**Returns** a `list[Observation]` matched from existing FITS files. Use the [HMI directory layout](../CONFIGURATION.md#local-fits-files). No model or network is required.
+**Returns** a `list[Observation]` matched from existing FITS files using the [local FITS layout](../CONFIGURATION.md#local-fits-files). No model or network is required. Unlike `download`, `plan`, and `run`, optional `start` and `end` filters in `load()` are both **inclusive**.
 
 ```python
 import ssc
@@ -100,11 +101,11 @@ observations = ssc.load("hmi")
 print([obs.time for obs in observations])
 ```
 
-**If files are missing** a `FileNotFoundError` means one or more required file types are absent. For an empty list check the UTC filters, observation times and HARP matching tolerance.
+**If files are missing** a `FileNotFoundError` means one or more required file types are absent. For an empty list check the UTC filters, observation times, and `harp_tolerance_minutes`.
 
 ## plan | Check a request before running it
 
-**Returns** a `Plan`. Pass the same options as [run](#ssc.run). Calling `summary()` previews the request without submitting exports or running inference.
+**Returns** a `Plan` object with `summary(seconds_per_slot=None)`, `save_config(path)`, and `run()`. Pass the same keyword options as [run](#ssc.run). Calling `summary()` previews slot counts, estimated download size, runtime estimates, and blockers without submitting exports or running inference.
 
 ```python
 import ssc
@@ -114,11 +115,11 @@ preview = request.summary()
 print(preview["slots"], preview["blockers"])
 ```
 
-**If planning fails** unknown keywords raise `TypeError` and incompatible combinations such as `local=True` with `streaming=False` raise `ValueError`. Resolve blockers before calling `request.run()`.
+**If planning fails** unknown keywords raise `TypeError`, and incompatible combinations (`streaming=False` with `local=True`, `quality="strict"`, or `extrapolation=True`) raise `ValueError`. Resolve all `blockers` before calling `request.run()`.
 
 ## run | Process a time series and save results
 
-**Returns** a [CatalogIndex](#ssc.CatalogIndex) in streaming mode or a [Catalog](#ssc.Catalog) with `streaming=False`. This example processes one local HMI slot with U-Net. Prepare the [checkpoint](../start/install.md#3-download-the-u-net-model) first to avoid a model download.
+**Returns** a [CatalogIndex](#ssc.CatalogIndex) in streaming mode or a [Catalog](#ssc.Catalog) with `streaming=False`. This example processes one local HMI slot with U-Net. Download the [model weights](../start/install.md#3-download-the-u-net-model) first to avoid downloading during the run.
 
 ```python
 import ssc
@@ -128,22 +129,19 @@ catalog = ssc.run(
     local=True,
     data_dir="hmi",
     out_dir="july",
-    formats=(
-        "csv", "sqlite", "png",
-        "fits", "html",
-    ),
+    formats=("csv", "sqlite", "png", "fits", "html"),
 )
 print(catalog.coverage())
 print(catalog.failure_table())
 ```
 
-Streaming keeps one observation in memory. By default, matching completed slots in the same folder can be reused. For local in-memory analysis use [load](#ssc.load) and [contour](#ssc.contour). Use `formats` for files and `columns` for measurements.
+Streaming keeps one observation in memory at a time and reuses matching completed slots when `resume=True`. Use `formats` for output files, `columns` for measurements, `quality` for HMI header screening, and `extrapolation` for experimental potential-field modelling. See [2. Parameters reference](../PARAMETERS.md).
 
-**If a slot fails** check coverage even when the call returns normally. With `strict=True` processing errors can propagate. A conflicting saved configuration can raise `ValueError`. Use a fresh directory or [resume the original request](../STREAMING.md).
+**If a slot fails** SSC emits a `RuntimeWarning` when gaps remain; always inspect `coverage()` and `failure_table()`. With `strict=True` errors propagate immediately. Conflicting saved settings raise `ValueError`—use a fresh `out_dir` or [resume the original request](../STREAMING.md).
 
 ## contour | Segment observations in memory
 
-**Returns** a [Catalog](#ssc.Catalog) of numbered active regions. U-Net identifies whole spots. K-means separates eligible cores. This performs inference without saving a catalogue.
+**Returns** a [Catalog](#ssc.Catalog) of numbered active regions. U-Net identifies whole spots and K-means separates eligible umbral cores without saving a catalogue to disk.
 
 ```python
 import ssc
@@ -153,11 +151,11 @@ catalog = ssc.contour(observations, device="cpu", strict=True)
 print(catalog.noaa_numbers)
 ```
 
-**If inference fails** use [check_environment](#ssc.check_environment). A missing offline checkpoint can raise `RuntimeError`. An unexpected input shape or checksum mismatch can raise `ValueError`. Use `strict=True` when diagnosing skipped regions.
+**If inference fails** use [check_environment](#ssc.check_environment). Missing PyTorch raises `ImportError`, an unavailable CUDA device or missing offline checkpoint raises `RuntimeError`, and an unexpected input shape or checksum mismatch raises `ValueError`. Use `strict=True` when diagnosing skipped regions.
 
 ## example | Create an offline practice catalogue
 
-**Returns** a [CatalogIndex](#ssc.CatalogIndex). Generated FITS data and a fixed mask exercise catalogue handling independently of JSOC and U-Net.
+**Returns** a [CatalogIndex](#ssc.CatalogIndex). Generated FITS data and a synthetic intensity mask exercise catalogue handling independently of JSOC and U-Net. Default `formats` is `("csv", "sqlite", "png")`.
 
 ```python
 import ssc
@@ -166,11 +164,11 @@ catalog = ssc.example("first-example", formats=("csv", "sqlite", "html"))
 print(len(catalog.spots()), len(catalog.umbrae()))
 ```
 
-**Expected result** is one spot and one umbra. If a changed request raises `ValueError` when resuming, choose a new output directory. See [3. Offline example](../start/offline.md).
+**Expected result** is one whole spot and one umbra. If a changed request raises `ValueError` when resuming, choose a new output directory. See [3. Offline example](../start/offline.md).
 
 ## load_config | Reconstruct a saved run
 
-**Returns** a `Plan` without executing it. Use the configuration saved by [example](#ssc.example) here. For real data, retain the original inputs and model digest.
+**Returns** a `Plan` without executing it. Use the `run_config.json` saved by [example](#ssc.example) or a previous run. For real HMI replays, also pass `data_dir="hmi"` (and set `ssc.configure(offline=True)` if replaying a JSOC-sourced recipe strictly offline).
 
 ```python
 import ssc
@@ -179,11 +177,11 @@ replay = ssc.load_config("first-example/run_config.json", out_dir="replay")
 print(replay.summary()["slots"])
 ```
 
-**If replay is rejected** check that you have the original SSC version and sources. A missing file raises `FileNotFoundError` and incompatible recipes raise `ValueError`. See [reproducibility](../REPRODUCIBILITY.md).
+**If replay is rejected** check that your SSC version, source digest, and model checkpoint match the saved run. A missing file raises `FileNotFoundError` and incompatible recipes raise `ValueError`. See [5. Reproduce and share](../REPRODUCIBILITY.md).
 
 ## clear_model_cache | Release in-memory model references
 
-**Returns** `None`. Clears SSC's model, blending-plan and checksum caches in the current process. The checkpoint remains on disk.
+**Returns** `None`. Clears SSC's in-memory model, tile-blending, and checksum caches in the current process. The downloaded checkpoint remains on disk.
 
 ```python
 import ssc
@@ -191,11 +189,11 @@ import ssc
 ssc.clear_model_cache()
 ```
 
-**If memory stays allocated** check whether your application still holds tensor or model references. This call has no required setup and can run with an empty cache.
+**If memory stays allocated** check whether your own code still holds tensor or model references. This call requires no prior setup and is safe on an empty cache.
 
 ## open_catalog | Reopen a streaming run
 
-**Returns** a [CatalogIndex](#ssc.CatalogIndex) that includes committed slots from interrupted runs. Create the [offline example](#ssc.example) first.
+**Returns** a [CatalogIndex](#ssc.CatalogIndex) that includes committed slots from completed or interrupted runs. Create the [offline example](#ssc.example) first.
 
 ```python
 import ssc
@@ -205,11 +203,11 @@ print(catalog.coverage())
 print(catalog.spots(columns=["area_msh"]))
 ```
 
-**If reopening fails** point to the run directory, including its hidden `.ssc` folder. A missing streaming index raises `FileNotFoundError`. A standalone CSV or SQLite export does not contain the full run state.
+**If reopening fails** point to the run directory containing its hidden `.ssc` folder. A missing streaming index raises `FileNotFoundError`, and a legacy or empty index lacking the `coverage` table raises `ValueError`. Standalone CSV, SQLite, or `region.export()` directories cannot be reopened with `open_catalog()`.
 
 ## describe | Look up a measurement definition
 
-**Returns** a `str` for one field, or a `dict` of definitions when called without arguments.
+**Returns** a `str` for one field, or a `dict` of all field definitions when called without arguments.
 
 ```python
 import ssc
@@ -217,11 +215,11 @@ import ssc
 print(ssc.describe("area_msh"))
 ```
 
-**If a field is unknown** check the spelling suggested by `ValueError` or list available fields with `ssc.describe().keys()`. Consult the [data dictionary](../DATA_DICTIONARY.md) for units and interpretation.
+**If a field is unknown** check the spelling suggested by `ValueError` or list available keys with `ssc.describe().keys()`. Consult [3. Data dictionary](../DATA_DICTIONARY.md) for units and interpretation.
 
 ## output_columns | Preview exported columns
 
-**Returns** an ordered `list[str]`. Choose `basic`, `magnetic`, `morphology`, `quality`, `all` or supply field names. Identifiers and the area method are retained.
+**Returns** an ordered `list[str]`. Choose `"basic"`, `"magnetic"`, `"morphology"`, `"quality"`, `"all"`, or supply explicit field names. Identifiers and `area_method` are always included.
 
 ```python
 import ssc
@@ -229,11 +227,11 @@ import ssc
 print(ssc.output_columns(["area_msh", "lat_deg"]))
 ```
 
-**If selection fails** an unknown preset, empty list or invalid field raises `ValueError`. Inspect `ssc.output_columns("all")` for available measurement fields.
+**If selection fails** an unknown preset, empty list, or invalid field name raises `ValueError`. Inspect `ssc.output_columns("all")` for all 70 feature columns.
 
 ## Catalog | Work with groups in memory
 
-Use [contour](#ssc.contour) for in-memory analysis. Here a group from the offline example is placed into a small catalogue. The result of `measure()` is a pandas DataFrame. One feature can have several measurement rows.
+Use [contour](#ssc.contour) (or `run(..., streaming=False)`) for in-memory analysis. `Catalog` supports indexing, iteration, `spots()`, `umbrae()`, `regions()`, `measure()`, `plot_evolution()`, `extrapolate()`, and `save()`.
 
 ```python
 import ssc
@@ -241,13 +239,14 @@ import ssc
 saved = ssc.open_catalog("first-example")
 catalog = ssc.Catalog([saved[0]])
 print(catalog.noaa_numbers)
+print(catalog.spots()[["noaa", "area_msh"]])
 ```
 
-Check the group count before indexing. An empty catalogue has no first group. Use `strict=True` to propagate measurement exceptions while diagnosing a problem.
+Check `len(catalog)` before indexing. Use `strict=True` to propagate measurement exceptions while diagnosing an issue.
 
 ## CatalogIndex | Select saved measurements
 
-Use [open_catalog](#ssc.open_catalog) to obtain a disk-backed index. Use `spots()` and `umbrae()` to count features once. This example selects NOAA 13354 from [the HMI walkthrough](../start/online.md).
+Use [open_catalog](#ssc.open_catalog) (or `run()`) to obtain a disk-backed index. Filter with `select(noaa=..., time=...)` before calling `spots()`, `umbrae()`, `regions()`, `measure()`, `export()`, or `extrapolate()`. This example selects NOAA 13354 from [4. Online example](../start/online.md).
 
 ```python
 import ssc
@@ -256,11 +255,11 @@ region = ssc.open_catalog("july").select(noaa=13354)
 print(len(region.spots()), len(region.umbrae()))
 ```
 
-An empty selection can mean missing coverage. Inspect the full run with `coverage()` and `failure_table()` before drawing conclusions.
+An empty selection can indicate missing coverage. Inspect the full run with `coverage()` and `failure_table()` before drawing conclusions.
 
 ## SunspotGroup | Inspect one region and its masks
 
-An indexed group represents one region at one time. The whole-spot mask includes umbral pixels. The penumbra-only mask excludes them.
+An indexed group represents one numbered active region at one exposure. `whole_spot_mask` includes umbral pixels; `penumbra_only_mask` covers resolved spots only (excluding both umbral cores and unsplit whole spots).
 
 ```python
 import ssc
@@ -270,11 +269,11 @@ print(group.noaa, group.harpnum)
 print(group.whole_spot_mask.sum(), group.penumbra_only_mask.sum())
 ```
 
-An out-of-range index raises `IndexError`. Keep the original FITS files if you need to reload image data.
+An out-of-range index raises `IndexError`. Keep the original FITS files in `data_dir` if you need to plot cutouts or recompute grids and potential fields.
 
 ## Observation | Inspect one exposure
 
-An observation joins the continuum, magnetogram and patches by time. [Load local HMI files](#ssc.load) to inspect the available regions before processing.
+An observation joins one continuum image, one magnetogram, and matched HARP patches by UTC time. [Load local HMI files](#ssc.load) to inspect the available regions before processing.
 
 ```python
 import ssc
@@ -283,11 +282,11 @@ for obs in ssc.load("hmi"):
     print(obs.time, len(obs.harps))
 ```
 
-The observation time is UTC. Check the [nominal slot and exposure time](../start/online.md) if a timestamp appears offset.
+The observation time is UTC (`DATE-OBS`). See [3. Data dictionary](../DATA_DICTIONARY.md) for the distinction between nominal `T_REC` slots and `DATE-OBS` exposure times.
 
 ## HarpPatch | Identify numbered patches
 
-A HARP number identifies a patch. Its NOAA assignment can be absent. Use the boolean `is_numbered` before selecting an active region.
+A HARP number identifies an HMI Active Region Patch; its NOAA assignment may be absent (`0`). Check `is_numbered` before selecting active regions for SSC processing.
 
 ```python
 import ssc
@@ -296,11 +295,11 @@ for obs in ssc.load("hmi"):
     print([(p.harpnum, p.noaa) for p in obs.harps if p.is_numbered])
 ```
 
-A missing bitmap image can raise `ValueError` when reading a patch. Check the [alignment requirements](../ALIGNMENT.md) before interpreting membership.
+A missing bitmap image raises `ValueError` when reading a patch. See [1. Image alignment and HARP membership](../ALIGNMENT.md) for alignment and bitmap-code rules.
 
 ## PlotStyle | Change the appearance of figures
 
-Pass a `PlotStyle` to a plan to change image size, resolution and contour colours. These settings affect rendering only.
+Pass a `PlotStyle` to `plan()`, `run()`, `example()`, `Catalog.save()`, `CatalogIndex.export()`, `SunspotGroup.plot()`, or `plot_full_disk()` to customise figure size, DPI, grid spacing, colours, colormaps, and watermarks. Use `style.replace(...)` to derive modified copies.
 
 ```python
 import ssc
@@ -309,11 +308,11 @@ style = ssc.PlotStyle(figsize=(7, 5), png_dpi=150)
 request = ssc.plan("2023-07-01 11:59:23", local=True, style=style)
 ```
 
-During planning an invalid figure size raises `ValueError`. A dictionary in place of a `PlotStyle` raises `TypeError`.
+During planning an invalid figure size raises `ValueError`, and passing a plain `dict` instead of a `PlotStyle` raises `TypeError`.
 
 ## PotentialField | Request experimental field profiles
 
-Pass this option as `extrapolation` on a streaming request. Heights are in megametres. Height zero is included for integration. The model estimates fields above fixed footprints. See [magnetic modelling](../POTENTIAL.md) for assumptions.
+Pass this options dataclass as `extrapolation` to `plan()` or `run()`, or pass its keyword fields directly to `region.extrapolate(...)`. Calling `region.extrapolate(...)` returns a `Profiles` object with `measure()`, `plot(height_mm=..., component=...)`, `plot_profile(metric)`, and `plot_decay_index()`. Heights are in megametres (Mm) and height `0` is always included for integration. See [4. Magnetic structure and potential fields](../POTENTIAL.md).
 
 ```python
 import ssc
@@ -322,4 +321,4 @@ field = ssc.PotentialField(heights_mm=(0, 1, 5), targets=("region",))
 request = ssc.plan("2023-07-01 11:59:23", local=True, extrapolation=field)
 ```
 
-Non-finite, negative or non-increasing heights raise `ValueError`. Creating a plan does not compute the field.
+Non-finite, negative, or non-increasing heights, unknown `targets`/`columns`, non-boolean `save_cube`, or an invalid `device` (`"auto"`, `"cpu"`, or `"cuda"` only) raise `ValueError`. Creating a plan does not compute the field.

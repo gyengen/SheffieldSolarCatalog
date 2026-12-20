@@ -1,9 +1,15 @@
 # Changes
 
+## 0.2.0.dev22 · 20 December 2026
+
+- Fix Python API documentation rendering: expose inherited `Analysis` methods and public properties on `Catalog`, `CatalogIndex`, `SunspotGroup`, `Observation`, `HarpPatch`, and `PlotStyle`; clean up class docstrings; hide private `Observation._prepared` from `__init__`; and update `CITATION.cff` / `CITATION.bib`.
+- Fix documentation accuracy against the codebase across `PARAMETERS.md`, `CONFIGURATION.md`, `DATA_DICTIONARY.md`, `workflow.md`, `REPRODUCIBILITY.md`, `POTENTIAL.md`, `MODEL_CARD.md`, `MODEL_RELEASE.md`, `TESTING.md`, `VERIFICATION.md`, and `performance.md`.
+- Enable MathJax rendering for LaTeX equations across Scientific methods, upgrade `examples/01_catalogue.ipynb` and `examples/02_validation.ipynb` (clean HTML tables, no `assert` statements), and polish onboarding, Research workflow, and Case studies for consistent flow and navigation.
+
 ## 0.2.0.dev21 · 20 December 2026
 
 - Restructure documentation across Getting started, Research workflow, Case studies, Scientific methods, Python API, Reference, and Verification with consistent Overview pages and numbered subpages.
-- Embed verification figures in the offline and online Getting started examples, remove SQL and `assert` statements from user-facing examples, and unify Conda setup instructions.
+- Embed verification figures in the offline and online Getting started examples and unify Conda setup instructions.
 
 ## 0.2.0.dev20 · 19 December 2026
 
@@ -12,8 +18,7 @@
 
 ## 0.2.0.dev19 · 18 December 2026
 
-- Adopt BSD-2-Clause for the SSC core. Document the separate status of the U-Net and YOLO checkpoints, retain the MorphSnakes notice and include the limb-darkening reference notice.
-- Confirm U-Net BSD-2-Clause permissions, record YOLO checkpoint redistribution under AGPL-3.0, and remove the unrelated limb-darkening software attribution.
+- Adopt BSD-2-Clause for the SSC core, confirm BSD-2-Clause permissions for the U-Net implementation and weights, record YOLOv5x checkpoint redistribution under AGPL-3.0, and retain the MorphSnakes notice.
 - Link the [licensing guide](docs/about/licensing.md) from the distribution and website. Scientific algorithms and checkpoint digests are unchanged.
 
 ## 0.2.0.dev18 · 18 December 2026
@@ -87,7 +92,7 @@
 
 - Added flux, morphology, contrast, quality flags and HARP summaries. Schema 2.2 records the new methods.
 - Public tables default to 13 columns plus a SQLite primary key. Use the all preset for complete tables. The streamed index keeps every measurement.
-- Added catalogue views, evolution plots, Parquet export and a self-contained HTML report. See [output selection](docs/DATA_DICTIONARY.md#export-formats-and-directory-layout).
+- Added catalogue views, evolution plots, Parquet export and a self-contained HTML report. See [column presets and export formats](docs/DATA_DICTIONARY.md#column-presets).
 
 ## 0.2.0.dev5
 
@@ -103,8 +108,7 @@
 - Made fresh runs non-destructive and added per-attempt product directories, recoverable snapshots, integrity verification, raw-file relinking and a cleanup preview.
 - Preserved invalid pixels through rotation and added quality flags, valid counts, physical units and HARP-aware feature keys with fractional timestamps.
 - Introduced schema 2.0 and an independent spherical area comparison. Table feature `penumbra` is now `whole_spot`. Use `penumbra_only` for the remaining pixels after removing umbrae. Revisit downstream queries and FITS readers.
-- Added device-side FP32 blending, a low-memory fallback, bounded model caching, label slices, batched centroid transforms and regional field conversion in streaming runs without full-disk figures.
+- Added device-side FP32 blending, a low-memory fallback, bounded model caching, label slices, batched centroid transforms and regional field conversion in streaming runs without full-disc figures.
 - Added execution records, machine-readable schemas, tests, benchmark scripts and release documentation.
-
-Preserve earlier catalogues in their original directories. Schema 2.0 uses a fresh streaming index. Legacy `group.penumbra` remains the outer outline.
+- Preserve earlier catalogues in their original directories. Schema 2.0 uses a fresh streaming index; legacy `group.penumbra` remains the outer outline.
 

@@ -1,50 +1,53 @@
 # 1. Image alignment and HARP membership
 
-Before running segmentation or measuring active regions, SSC rotates each HMI continuum image and magnetogram north up and verifies that every HARP bitmap aligns onto the same pixel grid.
+Before running segmentation or measuring active regions, SSC rotates each Solar Dynamics Observatory / Helioseismic and Magnetic Imager (SDO/HMI) continuum image and line-of-sight magnetogram north up and verifies that every HMI Active Region Patch (HARP) bitmap aligns onto the same pixel grid.
 
 ## Continuum-to-magnetogram registration
 
-The continuum image is the reference grid (see [3. Area, coordinates, and magnetic flux](science/measurements.md) for the coordinate conventions and area equations). After north-up rotation, SSC removes symmetric padding to preserve the original HMI sampling and dimensions. Before inference it transforms nine continuum points into magnetogram pixel coordinates. A mismatch over 0.5 pixel or a different image shape rejects the pair. This engineering tolerance needs calibration over more observations. The registration check adds no further interpolation after north-up rotation.
+The continuum image is the reference grid (see [3. Area, coordinates, and magnetic flux](science/measurements.md) for coordinate conventions and area equations). After north-up rotation, SSC removes symmetric padding to preserve the original 4096 × 4096 HMI sampling and dimensions.
 
-For Mharp files, SSC converts the parent CCD reference pixel, patch offset, plate scale and roll into a local TAN projection. It checks the patch origin against `CRVAL` within 0.5 pixel. It projects the patch edges, then maps each target pixel centre back to the nearest source class.
+Before inference, SSC transforms nine continuum control points into magnetogram pixel coordinates via their World Coordinate Systems (WCS). A mismatch exceeding 0.5 pixel or a different image shape rejects the pair. This engineering tolerance requires broader multi-observation calibration. No further resampling is performed after north-up rotation.
 
-SSC retains codes 33 and 34, the weak-field and strong-field members of the patch. Code 2 denotes strong field outside the patch (see [Bobra et al. (2014), Table A.2](https://doi.org/10.1007/s11207-014-0529-3)). SSC intersects the full-disk prediction with these members and finite continuum samples before labelling connected components. The YOLO coverage check uses the same membership rule, including for unnumbered patches. The independent overlap diagnostic still flags pixels shared by retained spot masks.
+These checks compare angular coordinates at each file's recorded pointing—they do not compensate for solar rotation between exposures, and HARP record times (`T_REC`) can differ from HMI exposure times (`DATE-OBS`) even at the same nominal slot.
 
-With `strict=True`, alignment or patch errors propagate. In eager mode a bad pair can skip its observation and an invalid patch can skip its region. In streaming mode an invalid numbered patch fails the entire observation for retry (see [4. Long runs and recovery](STREAMING.md)).
+## HARP TAN projection and bitmap membership
 
-These checks compare angular coordinates at the recorded pointings. They do not compensate for solar rotation between exposures. The HARP record time and HMI exposure time can differ even at the same nominal slot.
+For `hmi.Mharp_720s` bitmap files, SSC converts the parent CCD reference pixel, patch offset, plate scale, and roll into a local gnomonic (TAN) projection and checks the patch origin against the FITS reference coordinate (`CRVAL`) within 0.5 pixel. It projects the patch corners onto the prepared continuum grid and maps each target pixel centre back to the nearest source bitmap class.
 
-## Reproduction
+| HMI bitmap code | Meaning ([Bobra et al. 2014, Table A.2](https://doi.org/10.1007/s11207-014-0529-3)) | Retained by SSC? |
+| ---: | --- | --- |
+| `1` | Weak-field pixel outside the HARP | No |
+| `2` | Strong-field pixel outside the HARP | No |
+| `33` | Weak-field member of this HARP | **Yes** |
+| `34` | Strong-field member of this HARP | **Yes** |
 
-Follow [2. Running the test suite](../TESTING.md#optional-raw-image-and-hardware-checks) to repeat the area and full-resolution alignment checks offline or with `SSC_TEST_DATA`.
+SSC intersects the full-disc U-Net prediction with finite continuum samples and member pixels (`33` and `34`) of each **NOAA-numbered** HARP before labelling connected components. The optional YOLOv5x coverage check uses the same membership rule (including unnumbered HARPs). An independent overlap diagnostic still flags any remaining pixels shared between numbered regions (`overlapping_harp` in `quality_flags` and `alignment.shared_spot_pixels` in `catalog_metadata.json`).
 
-## Results for the reference case
+## Error handling
 
-Nine map control points gave at most 3.21e-10 pixel offset. All 17 bitmap
-origins agreed within 0.000055 pixel. For a separate plausibility check,
-nearest-sample active codes (2, 34) and quiet codes (1, 33) independently,
-then compare the median absolute prepared radial field over each set,
-ignoring non-finite values. Active exceeded quiet in all 10 numbered regions.
-This single observation cannot establish general or subpixel accuracy.
+- With `strict=True`, any registration or patch error raises immediately.
+- In streaming runs (`streaming=True`, the default), an invalid numbered patch fails the entire observation slot so it can be diagnosed and retried (see [4. Long runs and recovery](STREAMING.md)).
+- In in-memory runs (`streaming=False` or `ssc.contour()`), a bad pair skips its observation and an invalid patch skips only its region.
 
-## Membership check
+## Reference alignment and membership checks
 
-For the 1 July 2023 12:00 TAI reference slot, the 10 numbered HARP boxes
-included four pairs with shared pixels under the historical filter. With
-membership enforced, the aligned masks have 441,163 member pixels before
-the continuum validity check and no shared pixels.
+On the 1 July 2023 12:00:00 TAI reference observation (`tests/data/hmi-20230701.json`):
 
-The following comparison uses the same full-disk U-Net prediction and
-component filters under both rules.
+- **Registration accuracy:** Nine continuum-to-magnetogram control points agreed within $3.21 \times 10^{-10}$ pixels, and all 17 HARP bitmap origins agreed within $5.5 \times 10^{-5}$ pixels. As an independent plausibility check, median absolute radial field over active bitmap codes (`2`, `34`) exceeded quiet codes (`1`, `33`) in all 10 numbered regions.
+
+### Membership check
+
+Across the 10 numbered HARP bounding boxes, restricting masks to member codes `33` and `34` retained 441,163 aligned pixels (before continuum filtering) with **zero shared member pixels** between regions. Comparing the same full-disc U-Net prediction under unfiltered (`bitmap > 1`) versus member-only selection:
 
 | Bitmap selection | Whole-spot entries | Pixel assignments | Distinct spot pixels |
-|---|---:|---:|---:|
-| dev9, values greater than one | 49 | 19,050 | 18,971 |
-| dev10, codes 33 and 34 | 46 | 18,971 | 18,971 |
+| --- | ---: | ---: | ---: |
+| Unfiltered (`bitmap > 1`) | 49 | 19,050 | 18,971 |
+| HARP members (`codes 33 and 34`, SSC) | 46 | 18,971 | 18,971 |
 
-The 79 spot pixels previously attributed to HARP 9762 had code 2 there.
-They remain part of one detection in HARP 9752. This checks attribution
-on one observation. It does not establish the physical number of sunspots.
-Use the original data and a fresh output directory to regenerate labels,
-local feature IDs and regional totals. The coordinate frame, pixel-area
-calculation, magnetic polarity convention and measurement units are unchanged.
+The 79 pixels previously double-counted in HARP 9762 had code `2` (strong field belonging to neighbour HARP 9752). Enforcing member codes removes those 3 duplicate entries while preserving all 18,971 distinct spot pixels.
+
+To repeat the offline geometry and optional full-resolution alignment checks (`SSC_TEST_DATA`), see [2. Running the test suite](../TESTING.md#optional-raw-image-and-hardware-checks).
+
+---
+
+[Next: 2. Sunspot segmentation →](MODEL_CARD.md)

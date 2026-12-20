@@ -1,6 +1,6 @@
 # 4. Online example
 
-In this final step, you will download and process a real solar observation from NASA's Solar Dynamics Observatory (SDO/HMI). We use the **1 July 2023** observation featuring active region **NOAA 13354**, which is the same observation shown on the [homepage](../index.md#observation).
+In this final step, you will download and process a real solar observation from the Helioseismic and Magnetic Imager (HMI) aboard NASA's Solar Dynamics Observatory (SDO). We use the **1 July 2023** observation featuring active region **NOAA 13354**, the same observation shown on the [homepage](../index.md#observation).
 
 ## 1. Register your JSOC email
 
@@ -15,10 +15,13 @@ In your `ssc-work` folder, create a Python script named `first_hmi.py` and paste
 ```python
 import ssc
 
+# Optional: print download and segmentation progress messages
+ssc.enable_logging("INFO")
+
 # Save your registered JSOC email so SSC can request data exports
 ssc.configure(email="you@example.com")
 
-# Plan a single-observation run for 1 July 2023 (12:00 TAI = 11:59:23 UTC)
+# Plan a single-observation run for 1 July 2023 (12:00:00 TAI = 11:59:23 UTC)
 request = ssc.plan(
     start="2023-07-01 11:59:23",
     data_dir="hmi",
@@ -45,8 +48,12 @@ print(region.umbrae()[["spot_id", "parent_spot_id"]].head())
 
 # Save a continuum plot of NOAA 13354 with whole-spot and umbral contours
 fig = region[0].plot()
-fig.savefig("july/noaa13354.png", bbox_inches="tight")
+fig.savefig("noaa13354.png", bbox_inches="tight")
 ```
+
+> **Note on timestamps and active regions:**
+> - **TAI vs. UTC:** JSOC indexes HMI observations on International Atomic Time (TAI), which was 37 seconds ahead of UTC in 2023—so the `12:00:00 TAI` slot is requested in UTC as `"2023-07-01 11:59:23"`. Output tables record the actual continuum exposure start (`DATE-OBS`: `11:59:08.900 UTC`).
+> - **HARP scoping:** SSC processes **NOAA-numbered HMI Active Region Patches (HARPs)** only; unnumbered patches are skipped.
 
 Run the script from your activated `ssc` terminal:
 
@@ -54,14 +61,20 @@ Run the script from your activated `ssc` terminal:
 python first_hmi.py
 ```
 
-Depending on JSOC server load, downloading the continuum image, magnetogram, and active-region (HARP) bitmaps into `hmi/` can take a couple of minutes. SSC then runs the U-Net model to outline whole sunspots, separates darker umbrae using K-means clustering, and writes the resulting catalogue to `july/`.
+JSOC downloads 19 FITS files (~130 MiB: one continuum image, one magnetogram, and 17 HARP bitmaps) into `hmi/`. SSC then runs 16-tile full-disc U-Net inference (typically 1–2 minutes on CPU, a few seconds on GPU), separates darker umbral cores with K-means clustering, and saves the catalogue into `july/`.
 
 ## 3. Inspect the results
 
-When the script finishes, confirm that `catalog.verify()` reports `ok: True` and `gaps: 0`, then open `july/noaa13354.png` or `july/report.html` in your browser to inspect the detected sunspots, umbrae, and segmentation overlays:
+When the script finishes, confirm that `catalog.verify()` reports `'ok': True` and `'gaps': 0`. For this observation, SSC processes **10 numbered active regions** across the disc, finding **28 whole spots** in NOAA 13354:
 
-![Whole-spot outlines in cyan and umbral outlines in pink for NOAA 13354](../assets/masks.png)
+- Some smaller or low-contrast spots show `quality_flags = "unsplit"`—they did not meet the 15% relative umbral contrast threshold, so they have whole-spot measurements only.
+- In `region.umbrae()`, `parent_spot_id` links each umbral core back to its enclosing `spot_id` in `region.spots()`.
+- Note that `unsigned_flux_mx` (included in the default `"basic"` columns) and all other magnetic measurements are **experimental**.
 
-*NOAA 13354 on 1 July 2023. SDO/HMI data courtesy of NASA/SDO and the HMI science team.*
+Open `noaa13354.png` (which renders blue whole-spot and white umbral outlines on SunPy's continuum colormap with solar coordinates and colorbar) or `july/report.html` in your browser. Below is a reference contour overlay of NOAA 13354 for comparison:
 
-Keep the `hmi/` and `july/` folders—they are used directly in the [Case studies](../gallery/index.md). From here, you can also continue to the [Research workflow](../guide/index.md) to process multi-observation time series and customise outputs.
+![Stylised reference overlay of whole-spot outlines in cyan and umbral outlines in pink for NOAA 13354](../assets/masks.png)
+
+*Stylised reference contour overlay for NOAA 13354 on 1 July 2023 (whole spots in cyan, umbrae in pink). `region[0].plot()` uses blue and white outlines with axes and colorbar. SDO/HMI data courtesy of NASA/SDO and the HMI science team.*
+
+Keep the `hmi/` and `july/` folders—they are used directly in the [Case studies](../gallery/index.md). From here, continue to the [Research workflow](../guide/index.md) to process multi-observation time series and customise outputs.

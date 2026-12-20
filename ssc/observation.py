@@ -88,15 +88,15 @@ class HarpPatch:
     Only patches with a NOAA number are used by SSC, which is what gives every
     sunspot group its name.
 
-    Attributes
-    ----------
-    noaa, harpnum : NOAA active-region number and HARP number.
-    time : HARP record time.
-    bottom_left, top_right : bounding box ``(x, y)`` in the *raw* HMI pixel
-        frame, as stored in the HARP header.
-    bitmap : the HMI bitmap. Codes 33 and 34 identify members of this HARP.
-    crota2 : orientation of the bitmap (degrees); 180 means the raw image is
-        upside down relative to the prepared (north-up) images.
+    Attributes:
+        noaa: NOAA active-region number (`0` when unnumbered).
+        harpnum: HMI Active Region Patch number.
+        time: HARP record time (UTC `datetime`).
+        bottom_left: Bounding-box lower-left `(x, y)` corner in raw HMI pixels.
+        top_right: Bounding-box upper-right `(x, y)` corner in raw HMI pixels.
+        bitmap: HMI bitmap array. Codes `33` and `34` identify members of this HARP.
+        crota2: Orientation of the bitmap in degrees (`180` means inverted relative to north-up).
+        geometry: Header metadata used for TAN projection alignment.
     """
 
     noaa: int
@@ -110,6 +110,7 @@ class HarpPatch:
 
     @classmethod
     def from_file(cls, path):
+        """Read a HARP bitmap FITS file and return a `HarpPatch`."""
         from astropy.io import fits
 
         with fits.open(path, do_not_scale_image_data=True) as hdul:
@@ -158,6 +159,7 @@ class HarpPatch:
 
     @property
     def is_numbered(self) -> bool:
+        """Return `True` if the HARP has a non-zero NOAA active-region number."""
         return self.noaa != 0
 
     def roi_and_mask(self, continuum):
@@ -170,28 +172,23 @@ class HarpPatch:
 # --------------------------------------------------------------- Observation
 @dataclass
 class Observation:
-    """Continuum + magnetogram + HARP patches for one moment in time.
+    """Continuum image, magnetogram, and HARP patches for one moment in time.
 
-    Build one with :func:`ssc.download`, :func:`ssc.load`, or directly from
-    files::
+    Build one with `ssc.download()`, `ssc.load()`, or directly from FITS files
+    using `Observation.from_files()`.
 
-        obs = ssc.Observation.from_files(
-            continuum="hmi.ic_45s....continuum.fits",
-            magnetogram="hmi.m_45s....magnetogram.fits",
-            harp=["hmi.Mharp_720s.1234....bitmap.fits", ...])
-
-    Attributes
-    ----------
-    time : observation time (UTC datetime).
-    continuum, magnetogram : ``sunpy.map.Map`` objects (raw, unprepared).
-    harps : list of :class:`HarpPatch`.
+    Attributes:
+        time: Observation time (UTC `datetime`).
+        continuum: Raw `sunpy.map.Map` continuum image.
+        magnetogram: Raw `sunpy.map.Map` line-of-sight magnetogram.
+        harps: List of `HarpPatch` objects matched to this exposure.
     """
 
     time: datetime
     continuum: object = field(repr=False)
     magnetogram: object = field(repr=False)
     harps: list = field(default_factory=list)
-    _prepared: dict = field(default_factory=dict, repr=False, compare=False)
+    _prepared: dict = field(default_factory=dict, init=False, repr=False, compare=False)
 
     def __repr__(self):
         numbered = [h.noaa for h in self.harps if h.is_numbered]
@@ -199,6 +196,7 @@ class Observation:
 
     @classmethod
     def from_files(cls, continuum, magnetogram, harp=()):
+        """Build an `Observation` from continuum, magnetogram, and HARP FITS paths."""
         import sunpy.map
 
         c = sunpy.map.Map(str(continuum))
@@ -207,7 +205,7 @@ class Observation:
         return cls(time=_map_time(c), continuum=c, magnetogram=m, harps=harps)
 
     def prepared(self):
-        """``(continuum, magnetogram)`` ready for detection (cached)."""
+        """Return `(continuum, magnetogram)` maps rotated and calibrated for detection (cached)."""
         key = "ssc-u-net-preprocessing-v2"
         if key not in self._prepared:
             from .preprocess import prepare_pair

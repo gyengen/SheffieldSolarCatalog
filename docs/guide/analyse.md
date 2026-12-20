@@ -19,11 +19,11 @@ print(catalog.failure_table())
 print(catalog.verify())
 ```
 
-A successful `verify()` (`ok: True`) confirms file integrity, while `coverage()` and `failure_table()` tell you whether any requested slots were missing or rejected. Remember that a processed patch with no detected spots (`no_spots`) is different from a missing observation (`missing_continuum`, `missing_magnetogram`, or `missing_harp`).
+Confirm both `'ok': True` **and** `'gaps': 0` in `catalog.verify()`—`verify()` can return `'ok': True` when existing files are intact even if some slots failed or were missing (`'gaps' > 0`). Also remember that a processed patch with no detected spots (`no_spots`) differs from a missing observation (`missing_continuum`, `missing_magnetogram`, or `missing_harp`).
 
 ## 2. Filter and extract measurement tables
 
-Filter the catalogue to a specific active region (or time) with `select()`, then extract DataFrames at the level you need:
+Filter the catalogue to a specific NOAA active region (or time) with `select()`, then extract DataFrames at the level you need:
 
 ```python
 region = catalog.select(noaa=13354)
@@ -38,16 +38,16 @@ print(umbrae.head())
 print(regional.head())
 ```
 
-Use `spots()` and `umbrae()` when counting features—each returns one row per feature per exposure. By contrast, `catalog.measure()` returns the raw table where each feature can have separate `continuum` and `magnetogram` rows. For very large catalogues, use `catalog.iter_measurements()` to stream chunks instead of loading everything into memory at once.
+Use `spots()` and `umbrae()` when counting features—each returns one row per feature per exposure (with magnetic flux joined from the magnetogram; note that all magnetic quantities are **experimental**). By contrast, `catalog.measure()` returns the full raw table containing `whole_spot`, `umbra`, and `penumbra_only` rows across both `continuum` and `magnetogram` channels. For very large catalogues, use `catalog.iter_measurements()` to stream chunks from disk.
 
-> **Important:** Whole-spot area includes its umbrae, and `spot_id` values are local to each exposure (they do not track physical spots across frames). See the [Data dictionary](../DATA_DICTIONARY.md) for all column definitions and units.
+> **Important:** Whole-spot area (`area_msh`, in millionths of a solar hemisphere) includes its umbrae. Spots marked `unsplit` in `quality_flags` have whole-spot rows only. `spot_id` values are local to each exposure and do not track physical spots across frames. See [3. Data dictionary](../DATA_DICTIONARY.md) for all column definitions.
 
 ## 3. Plot time-series evolution and cutouts
 
-SSC provides built-in plotting helpers for both time-series trends and individual region cutouts:
+SSC provides built-in plotting helpers for both regional time-series trends and individual cutouts:
 
 ```python
-# Plot sunspot area evolution for NOAA 13354
+# Plot total active-region whole-spot area evolution for NOAA 13354
 area_fig = region.plot_evolution("area_msh")
 area_fig.savefig("area-evolution.png", bbox_inches="tight")
 
@@ -56,11 +56,11 @@ cutout_fig = region[0].plot()
 cutout_fig.savefig("region-cutout.png", bbox_inches="tight")
 ```
 
-Inspect evolution plots alongside `coverage()` and `quality_flags`.
+Table queries (`spots()`, `regions()`, `plot_evolution()`) read only `.ssc/index.sqlite`, whereas `region[0].plot()` reads the raw FITS files from `data_dir` on demand (so keep `hmi/` intact, or use `catalog.relink()` if you move it). Always interpret evolution plots alongside `catalog.coverage()["flags"]` and per-feature `quality_flags`.
 
 ## 4. Export a subset or standalone report
 
-You can export a filtered selection (such as a single NOAA active region) to its own clean directory or standalone HTML report using the same `formats` and `columns` options described in [Parameters and options](../PARAMETERS.md):
+You can export a filtered selection (such as a single NOAA active region) to its own clean directory or standalone HTML report using the same `formats` and `columns` options described in [2. Parameters reference](../PARAMETERS.md):
 
 ```python
 region.export(
@@ -70,7 +70,7 @@ region.export(
 region.report("noaa-13354.html")
 ```
 
-Always export into a fresh directory. When archiving or sharing results, keep the original run directory, input FITS files, `catalog_metadata.json`, `run_config.json`, `METHODS.md`, and `CITATION.bib` together—and review local paths before sharing.
+Always export into a fresh directory. Note that `region.export()` creates a standalone snapshot (`selection.json`, CSV/SQLite tables)—it does **not** write `.ssc/index.sqlite` and cannot be reopened with `ssc.open_catalog()`. When archiving a study, keep the full original run directory (which already contains `catalog_metadata.json`, `run_config.json`, `METHODS.md`, and `CITATION.bib`) together with your raw FITS archive (`data_dir`), and review local paths before sharing.
 
 ---
 

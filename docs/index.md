@@ -67,7 +67,7 @@ hide: [navigation, toc]
 <section class="pathways"><div class="frame">
 <div class="eyebrow">Documentation</div><h2>Explore SSC</h2>
 <div class="routes">
-<a href="start/"><strong>Getting started</strong>Install SSC, configure data access and prepare the model.</a>
+<a href="start/"><strong>Getting started</strong>Install SSC and the model, verify your setup, and run your first examples.</a>
 <a href="guide/"><strong>Research workflow</strong>Process HMI observations, analyse a time series and reproduce your research.</a>
 <a href="gallery/"><strong>Case studies</strong>Explore eight worked studies from one real solar observation.</a>
 <a href="science/"><strong>Scientific methods</strong>Follow the image alignment, segmentation and measurement calculations.</a>

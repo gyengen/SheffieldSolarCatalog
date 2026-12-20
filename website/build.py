@@ -72,27 +72,37 @@ def notebooks():
             print("Executed", name, flush=True)
 
 
+def _format_param(param):
+    """Format a parameter cleanly without string-quoting postponed annotations."""
+    text = str(param)
+    if isinstance(param.annotation, str):
+        text = text.replace(f": '{param.annotation}'", f": {param.annotation}", 1)
+    return text
+
+
 def signature(name, obj):
     """Show the installed public callable, even when a module shares its name."""
     sig = inspect.signature(obj).replace(return_annotation=inspect.Signature.empty)
     prefix = f"ssc.{name}"
-    if len(prefix + str(sig)) <= 72:
-        return prefix + str(sig)
-    lines = [prefix + "("]
-    keyword_only = False
     params = list(sig.parameters.values())
+    parts = []
+    keyword_only = False
     for i, param in enumerate(params):
         if param.kind == inspect.Parameter.VAR_POSITIONAL:
             keyword_only = True
         if param.kind == inspect.Parameter.KEYWORD_ONLY and not keyword_only:
-            lines.append("    *,")
+            parts.append("*")
             keyword_only = True
-        lines.append(f"    {param},")
+        parts.append(_format_param(param))
         if param.kind == inspect.Parameter.POSITIONAL_ONLY and (
             i + 1 == len(params) or params[i + 1].kind != param.kind
         ):
-            lines.append("    /,")
-    return "\n".join([*lines, ")"])
+            parts.append("/")
+    inline = f"{prefix}({', '.join(parts)})"
+    if len(inline) <= 72:
+        return inline
+    lines = [prefix + "(", *(f"    {part}," for part in parts), ")"]
+    return "\n".join(lines)
 
 
 def api():
@@ -115,21 +125,17 @@ def api():
     symbol_slug = {name: slug for slug, (_, group) in API.items() for name in group.split()}
 
     for idx, (slug, (title, group)) in enumerate(API.items(), 1):
-        page = [f"# {idx}. {title}", ""]
-        if slug == "types":
-            page.extend(
-                [
-                    "In a constructor signature, `<factory>` creates a fresh default for each instance.",
-                    "",
-                ]
-            )
+        body_lines = []
+        has_factory = False
         for name in group.split():
             task, body = entries[name]
             obj = getattr(ssc, name)
-            page.extend([f"## ssc.{name} {{#ssc.{name}}}", "", f"**{task}**", ""])
+            body_lines.extend([f"## ssc.{name} {{#ssc.{name}}}", "", f"**{task}**", ""])
             call = signature(name, obj)
+            if "<factory>" in call:
+                has_factory = True
             if "\n" in call or inspect.isclass(obj):
-                page.extend(
+                body_lines.extend(
                     [
                         '<details class="ssc-signature"><summary>Full signature</summary>',
                         f"<pre><code>{escape(call)}</code></pre>",
@@ -138,7 +144,7 @@ def api():
                     ]
                 )
             else:
-                page.extend([f"`{call}`", ""])
+                body_lines.extend([f"`{call}`", ""])
             examples = re.findall(r"^```python\n(.*?)^```", body, re.MULTILINE | re.DOTALL)
             if not examples:
                 raise ValueError(f"Missing example for {name}")
@@ -163,18 +169,28 @@ def api():
                 ),
                 body,
             )
-            page.extend([rewritten, ""])
+            body_lines.extend([rewritten, ""])
             if inspect.isclass(obj):
-                page.extend(
+                body_lines.extend(
                     [
                         f"::: ssc.{name}",
                         "    options:",
                         "      show_root_heading: false",
                         "      show_root_toc_entry: false",
+                        "      inherited_members: true",
                         "      heading_level: 3",
                         "",
                     ]
                 )
+        page = [f"# {idx}. {title}", ""]
+        if has_factory:
+            page.extend(
+                [
+                    "In a constructor signature, `<factory>` creates a fresh default container for each instance.",
+                    "",
+                ]
+            )
+        page.extend(body_lines)
         (DOCS / "api" / f"{slug}.md").write_text("\n".join(page), encoding="utf-8")
 
     overview = [
@@ -189,13 +205,13 @@ def api():
         "| [**1. Setup and verification**](setup.md) | `configure`, `download_model`, `check_environment`, `self_test`, `enable_logging`, `cite` | Configure preferences, download and verify U-Net weights, check devices, and run self-tests. |",
         "| [**2. Observations and processing**](data.md) | `download`, `load`, `plan`, `run`, `contour`, `example`, `load_config`, `clear_model_cache` | Request or load HMI data, preview and run time-series catalogues, segment in memory, and replay saved runs. |",
         "| [**3. Catalogues and measurements**](catalogues.md) | `open_catalog`, `describe`, `output_columns`, `Catalog`, `CatalogIndex`, `SunspotGroup` | Reopen saved runs, inspect coverage and schemas, and filter spot, umbra, or active-region tables. |",
-        "| [**4. Data classes and options**](types.md) | `Observation`, `HarpPatch`, `PlotStyle`, `PotentialField` | Structured observation inputs, plotting options, and potential-field outputs. |",
+        "| [**4. Data classes and options**](types.md) | `Observation`, `HarpPatch`, `PlotStyle`, `PotentialField` | Structured observation inputs, plotting options, and potential-field options. |",
         "",
         "## Related reference",
         "",
-        "- [Configuration reference](../CONFIGURATION.md) — persistent preferences, environment variables, and local FITS layout.",
-        "- [Parameters reference](../PARAMETERS.md) — shared keyword arguments for `plan`, `run`, and `contour`.",
-        "- [Data dictionary](../DATA_DICTIONARY.md) — measurement columns and output schemas.",
+        "- [1. Configuration reference](../CONFIGURATION.md) — persistent preferences, environment variables, and local FITS layout.",
+        "- [2. Parameters reference](../PARAMETERS.md) — per-run keyword arguments for `plan` and `run`.",
+        "- [3. Data dictionary](../DATA_DICTIONARY.md) — measurement columns, presets, and output schemas.",
         "",
     ]
     (DOCS / "api" / "index.md").write_text("\n".join(overview), encoding="utf-8")
@@ -205,13 +221,13 @@ def check_dictionary():
     """Require each public measurement column in exactly one dictionary row."""
     import ssc
 
-    fields = re.findall(
-        r"^\| ([^|]+) \|",
+    section = (
         (DOCS / "DATA_DICTIONARY.md")
         .read_text(encoding="utf-8")
-        .split("## Measurement rows\n", 1)[1],
-        re.MULTILINE,
+        .split("## Measurement rows\n", 1)[1]
+        .split("### Active-region properties\n", 1)[0]
     )
+    fields = re.findall(r"^\| ([^|]+) \|", section, re.MULTILINE)
     documented = [key for cell in fields for key in re.findall(r"`(\w+)`", cell)]
     if sorted(documented) != sorted(ssc.output_columns("all")):
         raise ValueError("Check feature column coverage in DATA_DICTIONARY.md")
@@ -220,7 +236,9 @@ def check_dictionary():
 def observation_notebook():
     """Package the gallery code without requiring network or HMI data in CI."""
     text = (DOCS / "gallery/index.md").read_text(encoding="utf-8")
-    slugs = re.findall(r"^\d+\. \[.*?\]\((\w+)\.md\)", text, re.MULTILINE)
+    slugs = re.findall(r"\[\*\*\d+\. [^\]]+\*\*\]\((\w+)\.md\)", text)
+    if not slugs:
+        slugs = re.findall(r"^\d+\. \[.*?\]\((\w+)\.md\)", text, re.MULTILINE)
     if len(set(slugs)) != 8 or len(slugs) != 8:
         raise ValueError("Expected eight distinct HMI examples")
     cells = []
@@ -234,10 +252,10 @@ def observation_notebook():
         nbformat.v4.new_markdown_cell,
         """# Sheffield Solar Catalog · One HMI observation
 
-Run the [first HMI walkthrough](https://gyengen.github.io/SheffieldSolarCatalog/start/online/) before starting.
-Open this notebook in the directory containing `july/` and retain the original FITS files.
-Each section runs independently. The stored examples use 1 July 2023, NOAA 13354, HARP 9729 and SSC 0.2.0.dev18.
-The text after each cell describes that reference run. Magnetic products are experimental.
+Run [4. Online example](https://gyengen.github.io/SheffieldSolarCatalog/start/online/) before starting.
+Open this notebook in the directory containing `july/` and keep the original `hmi/` FITS files for Case studies 6 and 7.
+Each section runs independently. Reference numbers come from the 1 July 2023 observation (NOAA 13354, HARP 9729, CPU U-Net run).
+Magnetic products are experimental.
 """,
     )
     for number, slug in enumerate(slugs, 1):
@@ -245,9 +263,11 @@ The text after each cell describes that reference run. Magnetic products are exp
         intro, example = source.split("## Run the example", 1)
         (code,) = re.findall(r"^```python\n(.*?)^```", example, re.MULTILINE | re.DOTALL)
         ast.parse(code)
-        add(nbformat.v4.new_markdown_cell, f"## {number}. " + intro.removeprefix("# "))
+        heading_and_intro = re.sub(r"^#\s+(?:\d+\.\s+)?", "", intro.strip(), count=1)
+        add(nbformat.v4.new_markdown_cell, f"## {number}. " + heading_and_intro)
         add(nbformat.v4.new_code_cell, code)
-        result = source.split("## Read the result", 1)[1].split("\n\n[", 1)[0]
+        result = source.split("## Read the result", 1)[1]
+        result = re.split(r"\n\n(?:---|\*\*See also|\s*\[)", result, maxsplit=1)[0]
         result = re.sub(r"^!\[.*?\]\(.*?\)\n\n(?:\*.*?\*\n\n)?", "", result.strip())
         result = re.sub(r"\[([^]]+)\]\(\w+\.md\)", r"\1", result)
         add(nbformat.v4.new_markdown_cell, "**Reference run**\n\n" + result)
@@ -319,7 +339,8 @@ def main():
 
     # Render the same licence shipped in the source archive and wheel.
     with (DOCS / "about/licensing.md").open("a", encoding="utf-8") as page:
-        page.write("\n## Full core licence\n\n" + (ROOT / "LICENSE").read_text(encoding="utf-8"))
+        license_text = (ROOT / "LICENSE").read_text(encoding="utf-8").strip()
+        page.write(f"\n## Full core licence\n\n```text\n{license_text}\n```\n")
 
     def resolve(match):
         path, sep, fragment = match[1].partition("#")

@@ -142,10 +142,12 @@ class CatalogIndex(Analysis):
 
     @property
     def times(self):
+        """Sorted list of distinct observation timestamps (UTC) in this selection."""
         return [datetime.fromisoformat(t) for t in self._values("DISTINCT time", "ORDER BY time")]
 
     @property
     def noaa_numbers(self):
+        """Sorted list of distinct NOAA active-region numbers in this selection."""
         return self._values("DISTINCT noaa", "ORDER BY noaa")
 
     @property
@@ -189,11 +191,13 @@ class CatalogIndex(Analysis):
         return cfg
 
     def describe(self, name=None):
+        """Return the definition for one field name or all available fields."""
         from .dictionary import describe
 
         return describe(name)
 
     def cite(self, format="text"):
+        """Return the software citation (`"text"` or `"bibtex"`) for the version that created this catalogue."""
         from .publication import cite
 
         return cite(format, version=self.parameters()["version"])
@@ -206,6 +210,7 @@ class CatalogIndex(Analysis):
         return path.read_text(encoding="utf-8").split("\n\n", 1)[-1].strip()
 
     def save_config(self, path):
+        """Write a portable copy of this run's `run_config.json` to `path`."""
         from .publication import save_json
 
         return save_json(
@@ -252,6 +257,7 @@ class CatalogIndex(Analysis):
 
     @property
     def model_info(self):
+        """Return the recorded segmentation model metadata and checkpoint digest."""
         with self._connect() as db:
             return json.loads(db.execute("SELECT model FROM run").fetchone()[0])
 
@@ -350,6 +356,7 @@ class CatalogIndex(Analysis):
             )
 
     def failure_table(self):
+        """Return a DataFrame of non-succeeded slots with suggested recovery actions and candidate NOAA/HARP pairs."""
         from .records import GOOD
 
         df = self.coverage()
@@ -673,6 +680,7 @@ class CatalogIndex(Analysis):
         return paths
 
     def plot_full_disk(self, time=None, obs_type="continuum", style=None):
+        """Plot a full-disc overview with every active region outlined."""
         if time is None:
             time = self._values("MIN(time)")[0]
         if time is None:

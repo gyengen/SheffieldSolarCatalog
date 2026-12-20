@@ -1,22 +1,28 @@
-# Morphology and structure
+# 2. Morphology and structure
 
-Which umbrae share a whole spot? Group the cores by their parent within this one exposure and patch. Compare the sum of their surface areas with the area of that parent.
+Which umbral cores belong to each whole sunspot? Group umbrae by `parent_spot_id` within a single exposure and HARP, compute each parent's umbral area fraction, and inspect projected shape metrics on the largest spot.
 
 ## Run the example
 
-Use the single observation from [your first HMI run](../start/online.md). Run this code from the directory containing `july/`. The reference results use SSC 0.2.0.dev18 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.
+Run from the workspace containing `july/` (created in [4. Online example](../start/online.md)).
 
 ```python
 import ssc
 
+# Reopen NOAA 13354 and index whole spots by their local spot_id
 region = ssc.open_catalog("july").select(noaa=13354)
 parents = region.spots(columns="all").set_index("spot_id")
 cores = region.umbrae()
+
+# Aggregate umbral count and area per parent spot, then inspect the largest parent
 by_parent = cores.groupby("parent_spot_id")
 summary = by_parent.area_msh.agg(["size", "sum"])
 summary["fraction"] = summary["sum"] / parents.area_msh
 print(summary)
-print(parents.loc[3, [
+
+largest_id = parents.n_pixels.idxmax()
+print(parents.loc[largest_id, [
+    "umbra_count", "umbra_fraction",
     "diameter_km", "eccentricity", "circularity",
 ]])
 ```
@@ -38,10 +44,14 @@ print(parents.loc[3, [
 | 27 | 1 | 5.07 | 35.06% |
 | 28 | 2 | 11.55 | 30.56% |
 
-Twelve of the 28 whole spots have a resolved partition. The other 16 have no measured umbral fraction. Treating them as zero would change the question.
+*(The printed `fraction` values are decimals—e.g. `0.2401` = 24.01%—and match the precomputed `umbra_fraction` column on `parents`.)*
 
-Parent 3 has an equivalent surface diameter of 38,780 km. Its eccentricity (0.759) and circularity (0.316) describe the projected mask. The equivalent diameter is the diameter of a circle with the same corrected area.
+Twelve of the 28 whole spots are resolved into umbra and penumbra; the other 16 are marked `unsplit` and have no measured umbral fraction (treating missing fractions as zero would change the physical question).
 
-[Inspect the unresolved spots](quality.md) · [Shape definitions](../DATA_DICTIONARY.md#morphology-and-structure)
+The largest parent (ID **3**) has an equivalent surface diameter of **38,780 km** (the diameter of a circle with the same corrected surface area), while its eccentricity (**0.759**) and circularity (**0.316**) describe the projected image-plane mask.
 
-[All HMI examples](index.md#real-hmi-observation) · <a href="hmi_examples.ipynb" download>Download all eight examples</a>
+---
+
+**See also:** [7. Quality and reproducibility](quality.md) · [Morphology definitions](../DATA_DICTIONARY.md#morphology-and-structure)
+
+[All case studies](index.md#real-hmi-observation) · <a href="hmi_examples.ipynb" download>Download all eight case studies</a> · [Next: 3. Intensity and contrast →](intensity.md)

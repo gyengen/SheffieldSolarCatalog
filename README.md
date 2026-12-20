@@ -2,34 +2,57 @@
 
 **[Project website and documentation](https://gyengen.github.io/SheffieldSolarCatalog/)**
 
-The Sheffield Solar Catalog (SSC) is an open-source Python package for the automated identification, segmentation and characterisation of sunspots in solar observations.
+> **Under development (`0.2.0.dev22`):** Interfaces and schemas may still evolve before `1.0`. All magnetic measurements and potential-field products are experimental.
 
-SSC processes Solar Dynamics Observatory (SDO/HMI) observations to generate reproducible scientific catalogues, combining machine learning, image processing and solar physics methodologies.
+The Sheffield Solar Catalog (SSC) is an open-source Python library (Python 3.10+) for the automated identification, segmentation, and characterisation of sunspots in observations from the Helioseismic and Magnetic Imager (HMI) aboard NASA's Solar Dynamics Observatory (SDO).
+
+SSC combines deep-learning whole-spot segmentation (U-Net), deterministic intensity clustering for umbral cores, spherical surface-area geometry, and reproducible streaming catalogues.
 
 ## Key features
 
-- Automated sunspot and umbra segmentation.
-- Geometrical, morphological, intensity and magnetic measurements.
-- Active-region analysis.
-- Configurable scientific data products and visualisations.
-- CPU and GPU processing.
-- Reproducible and resumable research workflows.
-- Integrated software verification.
+- Automated whole-spot and umbra segmentation on SDO/HMI observations.
+- Geometrical, morphological, intensity, and experimental magnetic measurements.
+- Active-region summaries and optional experimental potential-field modelling.
+- Configurable data products (`CSV`, `SQLite`, `Parquet`, `FITS`, `PNG`, `PDF`, and `HTML`).
+- CPU and CUDA GPU processing.
+- Reproducible, checksum-verified, and resumable streaming workflows.
+- Integrated verification suites (`ssc self-test`).
+
+## Quick start
+
+```bash
+conda create -n ssc python=3.12 -y
+conda activate ssc
+python -m pip install "sheffield-solar-catalog[nn] @ git+https://github.com/gyengen/SheffieldSolarCatalog.git@master"
+ssc download-model
+ssc doctor
+```
+
+Build an offline synthetic practice catalogue in Python:
+
+```python
+import ssc
+
+catalog = ssc.example("first-example", formats=("csv", "sqlite", "html"))
+print(len(catalog.spots()), len(catalog.umbrae()), catalog.verify())
+```
+
+See the [Getting started guide](https://gyengen.github.io/SheffieldSolarCatalog/start/) for full installation, verification, and real SDO/HMI walkthroughs.
 
 ## Documentation
 
-The [SSC website](https://gyengen.github.io/SheffieldSolarCatalog/) provides installation instructions, user guides, scientific methodology, worked examples, API documentation, verification results and known limitations.
+The [SSC website](https://gyengen.github.io/SheffieldSolarCatalog/) provides Getting started, Research workflow, Case studies, Scientific methods, Python API, Reference, and Verification documentation.
 
 ## Citation
 
-If you use SSC in your research, please cite the software using the [citation metadata](CITATION.cff).
+If you use SSC in your research, please cite the software using [CITATION.cff](CITATION.cff) or `ssc.cite(format="bibtex")`.
 
 ## Contributing
 
-Contributions, bug reports and scientific feedback are welcome. See the [contribution guidelines](CONTRIBUTING.md).
+Contributions, bug reports, and scientific feedback are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
 The SSC core is licensed under the [BSD 2-Clause Licence](LICENSE).
 
-Model implementations, trained weights and third-party components may have separate licensing terms. See the [third-party notices](THIRD_PARTY_NOTICES.md) for details.
+Model implementations, trained weights, and third-party components have separate licensing terms. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [Licensing and reuse](https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/) for details.

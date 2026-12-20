@@ -28,7 +28,7 @@ Now install the `sheffield-solar-catalog` package from GitHub. Including `[nn]` 
 python -m pip install "sheffield-solar-catalog[nn] @ git+https://github.com/gyengen/SheffieldSolarCatalog.git@master"
 ```
 
-This may take a few minutes while `pip` downloads and installs PyTorch and SSC's astronomy dependencies (`astropy`, `sunpy`, `numpy`, and `pandas`). When it finishes, you will have both the `ssc` Python library and the `ssc` command-line tool available in your environment.
+This download can be ~1–2.5 GB (mostly PyTorch) and may take several minutes while `pip` installs PyTorch alongside `astropy`, `sunpy`, `numpy`, and `pandas`. *(On Windows, PyPI installs a CPU-only PyTorch build by default; if you want NVIDIA GPU acceleration on Windows, install a CUDA-enabled PyTorch build from [pytorch.org](https://pytorch.org/get-started/locally/) in the same `ssc` environment.)*
 
 ## 3. Download the U-Net model
 
@@ -38,7 +38,7 @@ SSC uses a trained U-Net neural network (`unet_model.pth`, about 128 MB) to iden
 ssc download-model
 ```
 
-This command checks whether the weights are already cached on your machine, downloads them if needed, verifies their SHA-256 checksum to ensure the file is intact, and prints the local path where the model is stored.
+This checks whether the weights are already cached, downloads them if needed (there is no progress bar, so expect a brief pause on a first download), verifies their SHA-256 checksum, and prints the local path where the file is stored.
 
 ---
 

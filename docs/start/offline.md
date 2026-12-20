@@ -1,6 +1,6 @@
 # 3. Offline example
 
-Now that your installation is verified, build your first sunspot catalogue using a built-in synthetic observation. Because this example generates a small test image locally, it lets you see how SSC measures spots and structures its output files without needing an internet connection or a JSOC account.
+Now that your installation is verified, build your first sunspot catalogue using a built-in synthetic observation. Because this example generates a small synthetic image locally (using a fixed intensity threshold rather than the U-Net model), it lets you see how SSC measures spots and structures its output files without an internet connection or a JSOC account.
 
 ## 1. Run the example
 
@@ -19,7 +19,7 @@ print(catalog.verify())
 
 # Save a continuum plot with whole-spot and umbral contours
 fig = catalog[0].plot()
-fig.savefig("first-example/spot.png", bbox_inches="tight")
+fig.savefig("spot.png", bbox_inches="tight")
 ```
 
 Run the script from your activated `ssc` terminal:
@@ -28,19 +28,19 @@ Run the script from your activated `ssc` terminal:
 python first_catalogue.py
 ```
 
-SSC will create a synthetic continuum image and magnetogram, segment the test sunspot, compute its area and position, and save all results into a new `first-example/` folder.
+SSC creates a synthetic continuum image and magnetogram, segments the test sunspot, computes its area and position, and saves the catalogue into `first-example/`.
 
 ## 2. Inspect the outputs
 
-In your terminal, you should see **1 whole spot**, **1 umbra**, and a verification dictionary with `ok: True` and `gaps: 0`, confirming that every exported file was written cleanly and matches its recorded checksums.
+In your terminal, you should see **1 whole spot**, **1 umbra**, and a verification dictionary with `'ok': True` and `'gaps': 0`, confirming that every exported file was written cleanly and matches its recorded checksums.
 
-Open `first-example/spot.png` (or `first-example/report.html` in your browser) to visually check the segmented sunspot:
+Open `spot.png` (or `first-example/report.html` in your browser—the report notes that this is a synthetic demonstration run without U-Net) to visually check the segmented sunspot:
 
 ![Synthetic sunspot with whole-spot and umbral contours](../assets/01_catalogue.png)
 
 Inside `first-example/`, you will also find:
 
-- **`catalog.csv`** — the main measurement table, containing one row per feature and image channel.
+- **`catalog.csv`** — the main measurement table with 6 rows: one row for each of the three mask types (`whole_spot`, `umbra`, and `penumbra_only`) across both image channels (`continuum` and `magnetogram`).
 - **`regions.csv`** — active-region counts and totals.
 - **`catalog.sqlite`** — a SQLite database containing the measurement tables, coverage log, and metadata.
 - **`catalog_metadata.json`** — a provenance record describing the exact measurements, inputs, and settings used.
