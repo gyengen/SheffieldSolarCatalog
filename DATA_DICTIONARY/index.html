@@ -2764,8 +2764,8 @@
   
 
 
-<h1 id="data-dictionary">Data dictionary<a class="headerlink" href="#data-dictionary" title="Permanent link">&para;</a></h1>
-<p>Schema 2.4 contains <strong>70 feature columns</strong>. Use <a href="../PARAMETERS/#3-outputs-columns-and-figure-styles">Parameters reference</a> to choose which to export. The coverage table, region summaries, optional model tables and FITS extensions are separate products.</p>
+<h1 id="3-data-dictionary">3. Data dictionary<a class="headerlink" href="#3-data-dictionary" title="Permanent link">&para;</a></h1>
+<p>Schema 2.4 contains <strong>70 feature columns</strong>. Use <a href="../PARAMETERS/#3-outputs-columns-and-figure-styles">2. Parameters reference</a> to choose which to export. The coverage table, region summaries, optional model tables and FITS extensions are separate products.</p>
 <table>
 <thead>
 <tr>
@@ -2852,7 +2852,13 @@
 </tr>
 </tbody>
 </table>
-<p><code>coverage.slot</code> is the requested UTC timestamp. <code>actual</code> is the matched continuum exposure. <code>flags</code> is a JSON list of raw quality warnings. <code>stale=1</code> preserves a previous result privately after an unsuccessful retry. <code>stage</code> and <code>reason</code> describe failures. A finished execution can have incomplete coverage. The default <code>flag</code> policy records nonzero and unknown QUALITY and available nonzero ARM_QUAL. <code>strict</code> quality rejects those warnings. This is conservative screening, without an instrument-specific interpretation of each bit. Missing ARM_QUAL alone is allowed. Partial HARP lists can be indistinguishable from complete downloads without an independent JSOC record census.</p>
+<p>Coverage rows record these diagnostic fields:</p>
+<ul>
+<li><strong><code>coverage.slot</code> / <code>actual</code></strong> — requested UTC timestamp vs. matched continuum exposure.</li>
+<li><strong><code>flags</code></strong> — JSON list of quality warnings. The default <code>flag</code> policy records nonzero or unknown <code>QUALITY</code> and nonzero <code>ARM_QUAL</code>; <code>strict</code> quality rejects those warnings (missing <code>ARM_QUAL</code> alone is allowed).</li>
+<li><strong><code>stage</code> / <code>reason</code> / <code>stale</code></strong> — failure stage and reason when a slot fails (<code>stale=1</code> preserves a previous result after an unsuccessful retry).</li>
+<li><strong>HARP completeness</strong> — partial HARP lists can be indistinguishable from complete downloads without an independent JSOC record census.</li>
+</ul>
 <h2 id="measurement-rows">Measurement rows<a class="headerlink" href="#measurement-rows" title="Permanent link">&para;</a></h2>
 <p>The full index holds every field. Public tables follow the <a href="../PARAMETERS/#3-outputs-columns-and-figure-styles">selected columns</a>. Empty CSV fields and SQL NULL mean unavailable. An actual measured zero remains zero.</p>
 <table>
@@ -3140,14 +3146,11 @@
 <h4 id="decay_index"><code>decay_index</code><a class="headerlink" href="#decay_index" title="Permanent link">&para;</a></h4>
 <p>Samples mean horizontal field over pixels nearest the midpoints of photospheric PIL segments. The index is −d ln(mean Bh)/d ln(height) using three-point derivatives on the log-height grid (undefined at height 0; requires at least three consecutive positive heights with field above 10⁻¹⁰ G). <code>h10_mm</code>, <code>h15_mm</code>, and <code>h20_mm</code> record the first upward crossings of 1.0, 1.5, and 2.0, linearly interpolated in log height.</p>
 <h2 id="images-and-provenance">Images and provenance<a class="headerlink" href="#images-and-provenance" title="Permanent link">&para;</a></h2>
-<p><code>model.harp_member_codes</code> records the accepted HMI bitmap values.
-Each entry in <code>observations[].alignment.harps[]</code> reports <code>member_pixels</code> on
-the aligned grid before continuum filtering. A <code>no_members</code> status means
-the patch has no member pixels at this time. Its regional row still records
-zero detections. Check this status before interpreting a zero as an observed
-quiet region. The YOLO report records the same codes in <code>harp_member_codes</code>.</p>
-<p>Regional FITS primary data contain the prepared cutout, units, WCS, time, NOAA, HARPNUM, inclusive zero-based ROI corners in the parent image and a processing history. Label extensions <code>WHOLE_SPOT</code>, <code>UMBRA</code> and <code>PENUMBRA_ONLY</code> use zero for background. <code>LAT</code> and <code>LON</code> store Stonyhurst degrees. The historical group attributes <code>penumbra</code> and <code>penumbra_mask</code> retain their whole-spot meaning. Prefer <code>group.label_mask("whole_spot")</code> or <code>group.penumbra_only_mask</code>.</p>
-<p>The manifest records settings, source digest, method, checkpoint identity, query strings, FITS inventory, execution segments, flags, offsets, staged timings, output hashes and one entry per requested slot. The segment records Python, libraries, platform, thread settings, device information when available and numerical options. A file SHA-256 covers the original bytes. The source SHA-256 combines each installed SSC Python filename, a zero byte, the file bytes and a zero byte in sorted filename order. Timing fields are seconds. <code>segmentation</code> includes <code>prepare_and_align</code> and <code>inference</code>. Do not add a parent timer to its children.</p>
+<ul>
+<li><strong>FITS cutouts and labels:</strong> Regional FITS primary data contain the prepared cutout, units, WCS, time, NOAA, <code>HARPNUM</code>, inclusive zero-based ROI corners in the parent image, and a processing history. Label extensions <code>WHOLE_SPOT</code>, <code>UMBRA</code>, and <code>PENUMBRA_ONLY</code> use zero for background; <code>LAT</code> and <code>LON</code> store Stonyhurst degrees. (Historical attributes <code>penumbra</code> and <code>penumbra_mask</code> retain their whole-spot meaning—prefer <code>group.label_mask("whole_spot")</code> or <code>group.penumbra_only_mask</code>.)</li>
+<li><strong>HARP membership in the manifest:</strong> <code>model.harp_member_codes</code> records accepted HMI bitmap values (also recorded by the optional YOLO report), and <code>observations[].alignment.harps[]</code> reports <code>member_pixels</code> on the aligned grid. A <code>no_members</code> status means the patch has no member pixels at that time (its regional row still records zero detections—check this before interpreting zero as a quiet region).</li>
+<li><strong>Run manifest (<code>catalog_metadata.json</code>):</strong> Records settings, source SHA-256 digest, method, checkpoint identity, query strings, FITS inventory, execution environment, flags, offsets, staged timings (in seconds; <code>segmentation</code> already includes <code>prepare_and_align</code> and <code>inference</code>), output hashes, and one entry per requested slot.</li>
+</ul>
 <h2 id="export-formats-and-directory-layout">Export formats and directory layout<a class="headerlink" href="#export-formats-and-directory-layout" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong><code>csv</code></strong> — writes <code>catalog.csv</code> (feature rows) and optionally <code>regions.csv</code> (active-region summaries). Distribute <code>catalog_metadata.json</code> alongside CSV files to retain field definitions and provenance.</li>
