@@ -28,7 +28,8 @@ The U-Net uses per-image min/max scaling and can be sensitive to extreme pixel v
 
 ## Geometry and magnetic field conventions
 
-- **Carrington longitude:** SSC adds the FITS observer Carrington longitude (`CRLN_OBS`) to Stonyhurst longitude. An earlier [coordinate comparison](https://github.com/gyengen/SheffieldSolarCatalog/blob/ec0307afe2e93eb0370914c344f6f221621c9867/docs/VALIDATION.md) measured a ~0.0134° difference at tested centroids on that sample; do not apply a constant offset to other observations—record the observer and time convention when comparing catalogues.
+- **Carrington longitude:** SSC corrects SDO's observer-longitude parallax (`HGLN_OBS`) via $(\text{lcm\_deg} - \text{HGLN\_OBS} + \text{CRLN\_OBS}) \bmod 360^\circ$, matching SunPy's `HeliographicCarrington` frame (see [3. Area, coordinates, and magnetic flux](science/measurements.md#interpret-the-coordinates)). Record the observation timestamp and coordinate convention when comparing external catalogues.
+- **Solar radius convention:** Physical areas (`area_km2`), magnetic fluxes, and orthographic potential-field grids all use the IAU 2015 nominal solar radius ($695{,}700\,\text{km}$, recorded in `AREARAD` and `solar_radius_km`), while WCS pixel-to-sky transforms use each FITS header's `RSUN_REF` (`696,000 km` for HMI). Expect a `0.086%` difference in `area_km2` and flux compared with `696,000 km` catalogues such as HMI SHARP (`area_msh` and `area_deg2` are radius-independent).
 - **Magnetic projection:** Line-of-sight-to-radial conversion uses a parallel-ray approximation ($p$) at each pixel, while the finite-distance centroid cosine ($\mu$) is stored separately (see [3. Area, coordinates, and magnetic flux](science/measurements.md#from-the-los-magnetogram-to-flux)). Magnetic accuracy remains unverified, particularly near the limb and in strongly inclined fields.
 
 ## What remains to be tested

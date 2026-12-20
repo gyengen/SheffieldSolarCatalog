@@ -134,6 +134,8 @@ def remap(g):
     from astropy.coordinates import SkyCoord
     from sunpy.coordinates.frames import HeliographicStonyhurst
 
+    from .measure import SOLAR_RADIUS_KM
+
     m = g.images["magnetogram"]
     if str(m.meta.get("bunit", "")).strip().lower() not in ("g", "gauss", "mx/cm2", "mx/cm^2"):
         raise ValueError("Potential field requires a magnetogram in gauss")
@@ -141,7 +143,9 @@ def remap(g):
     cx, cy = (lo + hi) / 2
     center = m.pixel_to_world(cx * u.pix, cy * u.pix).heliographic_stonyhurst
     lat, lon = center.lat.rad, center.lon.rad
-    radius = m.rsun_meters.to_value(u.Mm)
+    # Use the IAU 2015 nominal solar radius for physical Mm scaling (matching
+    # photospheric areas and fluxes), keeping m.rsun_meters for WCS projection.
+    radius = SOLAR_RADIUS_KM / 1000.0
     if not np.isfinite(lat + lon):
         raise ValueError("Off-disc HARP centre")
     # Plane x points west, y north. Project sampled edges to bound the ROI.

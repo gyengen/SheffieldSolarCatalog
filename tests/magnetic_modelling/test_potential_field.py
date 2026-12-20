@@ -154,7 +154,10 @@ def test_model_roundtrip(tmp_path, request):
         plt.close(fig)
 
 
-def test_optional_and_custom(tmp_path):
+def test_optional_and_custom(tmp_path, monkeypatch):
+    from ssc import measure
+    from ssc.potential import remap
+
     c = ssc.example(tmp_path, formats=["csv"])
     assert not (tmp_path / "potential_field.csv").exists()
     with pytest.raises(ValueError):
@@ -163,6 +166,15 @@ def test_optional_and_custom(tmp_path):
         out_dir=tmp_path / "post", heights_mm=[2], columns=["mean_bz"], targets=["region"]
     )
     assert len(p.measure()) == 2 and "mean_b" not in p.measure()
+
+    curv = c.extrapolate(heights_mm=[69.5, 69.6], targets=["region"], device="cpu").measure()
+    flags = dict(zip(curv["height_mm"], curv["quality_flags"], strict=True))
+    assert "curvature" not in flags[69.5] and "curvature" in flags[69.6]
+
+    _, roi_base, _, _, _ = remap(c[0])
+    monkeypatch.setattr(measure, "SOLAR_RADIUS_KM", measure.SOLAR_RADIUS_KM * 2)
+    _, roi_scaled, _, _, _ = remap(c[0])
+    assert roi_scaled.sum() > 3 * roi_base.sum()
 
 
 def test_parquet_model(tmp_path):

@@ -24,13 +24,13 @@ $$
 J = \cos(B)\,\left|\frac{\partial L}{\partial x}\frac{\partial B}{\partial y} - \frac{\partial L}{\partial y}\frac{\partial B}{\partial x}\right|
 $$
 
-Summing $J$ over all mask pixels yields the solid angle $\Omega$ in steradians (the implementation differentiates in degrees and converts by $(\pi/180)^2$). With nominal solar radius $R_\odot = 695{,}700\,\text{km}$, the surface area is:
+Summing $J$ over all mask pixels yields the solid angle $\Omega$ in steradians (the implementation differentiates in degrees and converts by $(\pi/180)^2$). With the IAU 2015 nominal solar radius $R_\odot = 695{,}700\,\text{km}$, the surface area is:
 
 $$
 A_{\text{km}^2} = R_\odot^2\,\Omega, \qquad A_{\text{MSH}} = \frac{10^6\,\Omega}{2\pi}
 $$
 
-where MSH denotes millionths of a solar hemisphere. Applying an additional $1/\mu$ foreshortening factor would double-count the projection.
+where MSH denotes millionths of a solar hemisphere. Applying an additional $1/\mu$ foreshortening factor would double-count the projection. *(WCS pixel-to-sky projection uses each FITS header's `RSUN_REF`—`696,000 km` for HMI—whereas physical `area_km2`, magnetic flux, and orthographic potential-field grids all use the IAU 2015 radius `695,700 km`; expect a `0.086%` difference in `area_km2` and flux when comparing against `696,000 km` catalogues such as HMI SHARP, while `area_msh` and `area_deg2` are radius-independent.)*
 
 An independent secondary estimator (`spherical_area_*`) splits the four WCS-transformed corners of each pixel into two spherical triangles:
 
@@ -39,8 +39,8 @@ An independent secondary estimator (`spherical_area_*`) splits the four WCS-tran
 
 ## Interpret the coordinates
 
-- `lat_deg` and `lcm_deg` give Stonyhurst heliographic latitude and longitude (central meridian distance).
-- `lon_deg` gives Carrington longitude: $(\text{lcm\_deg} + \text{CRLN\_OBS}) \bmod 360^\circ$. Wrap longitude differences into $[-180^\circ, 180^\circ)$ when comparing catalogues, and match observation timestamps and conventions.
+- `lat_deg` and `lcm_deg` give Stonyhurst heliographic latitude and longitude (central meridian distance from the Sun–Earth line).
+- `lon_deg` gives observer-corrected Carrington longitude: $(\text{lcm\_deg} - \text{HGLN\_OBS} + \text{CRLN\_OBS}) \bmod 360^\circ$, removing SDO's geosynchronous longitude parallax (`HGLN_OBS`, up to $\pm 0.015^\circ$) and matching SunPy's `HeliographicCarrington` frame. Wrap longitude differences into $[-180^\circ, 180^\circ)$ when comparing catalogues, and match observation timestamps and conventions.
 - `theta_deg` is the image-plane position angle measured from $+x$ towards $+y$.
 
 ## From the LOS magnetogram to flux

@@ -120,6 +120,8 @@ def _coordinates(image, centres):
     x, y = points.Tx.to_value(u.arcsec), points.Ty.to_value(u.arcsec)
     helio = points.heliographic_stonyhurst
     lcm = helio.lon.to_value(u.deg)
+    hgln_obs = image.heliographic_longitude.to_value(u.deg)
+    crln_obs = float(image.meta.get("crln_obs", image.carrington_longitude.to_value(u.deg)))
     # Cosine of the angle between the surface normal and sightline at finite observer distance.
     distance = image.dsun.to_value(u.m)
     radius = image.rsun_meters.to_value(u.m)
@@ -131,7 +133,7 @@ def _coordinates(image, centres):
         "r_arcsec": np.hypot(x, y),
         "theta_deg": np.degrees(np.arctan2(y, x)),
         "lat_deg": helio.lat.to_value(u.deg),
-        "lon_deg": (lcm + image.meta["crln_obs"]) % 360.0,
+        "lon_deg": (lcm - hgln_obs + crln_obs) % 360.0,
         "lcm_deg": lcm,
     }
     return [{key: float(arr[i]) for key, arr in columns.items()} for i in range(len(centres))]

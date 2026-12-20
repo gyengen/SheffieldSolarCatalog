@@ -114,6 +114,9 @@ def solve(g, cfg, directory=None, show=None):
     previous = np.zeros_like(energy)
     files = []
     preview = None
+    from .measure import SOLAR_RADIUS_KM
+
+    curvature_limit = 0.1 * (SOLAR_RADIUS_KM / 1000.0)
     margin = ndi.distance_transform_edt(np.pad(valid, 1))[1:-1, 1:-1][roi].min() * d
     previous_height = 0
     profile = []
@@ -123,7 +126,7 @@ def solve(g, cfg, directory=None, show=None):
         warnings = flags.copy()
         if h > margin:
             warnings.append("limited_context")
-        if h >= 0.1 * 695.7:
+        if h >= curvature_limit:
             warnings.append("curvature")
         grad = np.hypot(*np.gradient(z, d))
         if h == show:
@@ -162,7 +165,7 @@ def solve(g, cfg, directory=None, show=None):
         previous_height = h
         profile.append((np.hypot(x[pil], y[pil]).mean() if pil.any() else np.nan, warnings))
     n, crossings = decay(cfg.heights_mm, [p[0] for p in profile])
-    suspect = any(v > margin or v >= 69.57 for v in crossings.values())
+    suspect = any(v > margin or v >= curvature_limit for v in crossings.values())
     for h, (bh, warnings), value in zip(cfg.heights_mm, profile, n, strict=True):
         if suspect:
             warnings = warnings + ["crossing_limited"]

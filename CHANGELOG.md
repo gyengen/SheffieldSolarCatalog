@@ -1,5 +1,11 @@
 # Changes
 
+## 0.2.0.dev25 · 20 December 2026
+
+- Fix Carrington longitude (`lon_deg`) observer-parallax offset in `ssc/measure.py`: subtract the observer's Stonyhurst longitude (`HGLN_OBS`) before adding `CRLN_OBS` (`(lcm_deg - HGLN_OBS + CRLN_OBS) mod 360°`, with fallback to `image.carrington_longitude`), eliminating the ~0.013°–0.015° SDO geosynchronous parallax offset and matching SunPy's `HeliographicCarrington` frame to machine precision.
+- Harmonise physical solar radius scaling on the IAU 2015 nominal solar radius (`SOLAR_RADIUS_KM = 695,700 km`) across `ssc/measure.py`, `ssc/potential.py` (orthographic Mm grid), and `ssc/atmosphere.py` (`0.1 R_sun = 69.57 Mm` curvature threshold), while keeping FITS `RSUN_REF` strictly for WCS sky projection.
+- Update documentation (`docs/science/measurements.md`, `docs/KNOWN_ISSUES.md`, `docs/POTENTIAL.md`, `docs/gallery/geometry.md`) and add regression checks for nonzero `HGLN_OBS`, real 1 July 2023 HMI Carrington parity, and IAU 2015 potential-field scaling.
+
 ## 0.2.0.dev24 · 20 December 2026
 
 - Clean up repository and source-distribution packaging: remove tracked `.DS_Store` and obsolete `dev8` `examples/reference/` outputs, and prune `MANIFEST.in` to omit `uv.lock`, historical `test-results/`, and CI files from source tarballs.

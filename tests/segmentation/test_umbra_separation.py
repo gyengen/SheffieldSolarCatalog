@@ -156,3 +156,32 @@ def test_reference_pixel_and_longitude_wrap(tmp_path, request):
     assert off["y_arcsec"] == pytest.approx(0, abs=1e-8)
     assert 0 < off["lon_deg"] < 0.1
     assert off["lcm_deg"] == pytest.approx(off["lon_deg"] + 0.01, abs=1e-8)
+
+    # Nonzero observer Stonyhurst longitude (SDO parallax): disc centre sits at
+    # Stonyhurst longitude HGLN_OBS, so its Carrington longitude remains CRLN_OBS.
+    image.meta["hgln_obs"] = 0.015
+    parallax = spot_coordinates(image, (47, 47), np.ones((2, 2), bool))
+    assert parallax["lcm_deg"] == pytest.approx(0.015, abs=1e-7)
+    assert parallax["lon_deg"] == pytest.approx(359.99, abs=1e-7)
+
+    # Verify agreement with SunPy's HeliographicCarrington on the real 1 July 2023 HMI WCS.
+    import json
+    from pathlib import Path
+
+    import sunpy.map
+    from astropy import units as u
+    from sunpy.coordinates import HeliographicCarrington
+
+    hmi_meta = json.loads(
+        (Path(__file__).resolve().parents[1] / "data/hmi-20230701.json").read_text(encoding="utf-8")
+    )
+    hmi = sunpy.map.Map(
+        np.broadcast_to(np.uint8(0), tuple(hmi_meta["shape"])), hmi_meta["continuum_wcs"].copy()
+    )
+    hmi_spot = spot_coordinates(hmi, (2500, 2200), np.ones((1, 1), bool))
+    expected_lon = (
+        hmi.pixel_to_world(2500 * u.pix, 2200 * u.pix)
+        .transform_to(HeliographicCarrington(observer=hmi.observer_coordinate))
+        .lon.to_value(u.deg)
+    )
+    assert hmi_spot["lon_deg"] == pytest.approx(expected_lon, abs=1e-10)
