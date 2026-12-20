@@ -52,7 +52,16 @@
         <loc>https://gyengen.github.io/SheffieldSolarCatalog/api/</loc>
       </url>
       <url>
-        <loc>https://gyengen.github.io/SheffieldSolarCatalog/api/reference/</loc>
+        <loc>https://gyengen.github.io/SheffieldSolarCatalog/api/catalogues/</loc>
+      </url>
+      <url>
+        <loc>https://gyengen.github.io/SheffieldSolarCatalog/api/data/</loc>
+      </url>
+      <url>
+        <loc>https://gyengen.github.io/SheffieldSolarCatalog/api/setup/</loc>
+      </url>
+      <url>
+        <loc>https://gyengen.github.io/SheffieldSolarCatalog/api/types/</loc>
       </url>
       <url>
         <loc>https://gyengen.github.io/SheffieldSolarCatalog/gallery/</loc>
