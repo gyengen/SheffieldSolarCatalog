@@ -2332,6 +2332,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#020dev26-20-december-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.2.0.dev26 · 20 December 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#020dev25-20-december-2026" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2609,6 +2620,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#020dev26-20-december-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.2.0.dev26 · 20 December 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#020dev25-20-december-2026" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2849,6 +2871,11 @@
 
 
 <h1 id="changes">Changes<a class="headerlink" href="#changes" title="Permanent link">&para;</a></h1>
+<h2 id="020dev26-20-december-2026">0.2.0.dev26 · 20 December 2026<a class="headerlink" href="#020dev26-20-december-2026" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Populate named authors, affiliations, and ORCIDs across <code>CITATION.cff</code>, <code>CITATION.bib</code>, <code>pyproject.toml</code>, <code>ssc.cite()</code>, <code>docs/about/index.md</code>, and <code>.zenodo.json</code> (matching the authors of Chen et al. 2025 and Wang et al. 2026).</li>
+<li>Add community and governance files (<code>CODE_OF_CONDUCT.md</code> and <code>.github/</code> issue and pull-request templates) ahead of public beta release and Zenodo/JOSS archiving.</li>
+</ul>
 <h2 id="020dev25-20-december-2026">0.2.0.dev25 · 20 December 2026<a class="headerlink" href="#020dev25-20-december-2026" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Fix Carrington longitude (<code>lon_deg</code>) observer-parallax offset in <code>ssc/measure.py</code>: subtract the observer's Stonyhurst longitude (<code>HGLN_OBS</code>) before adding <code>CRLN_OBS</code> (<code>(lcm_deg - HGLN_OBS + CRLN_OBS) mod 360°</code>, with fallback to <code>image.carrington_longitude</code>), eliminating the ~0.013°–0.015° SDO geosynchronous parallax offset and matching SunPy's <code>HeliographicCarrington</code> frame to machine precision.</li>
