@@ -1,74 +1,27 @@
-# Prepare the U-Net model
+# 5. Model provenance and checks
 
-The [offline example](start/index.md) uses a generated image. To find whole spots on real HMI images, SSC needs PyTorch and a file containing the trained U-Net weights. The standard workflow uses K-means for the darker cores. It needs only the U-Net checkpoint.
-
-## 1. Install the neural dependencies
-
-In the same activated terminal, install the neural extra. This works from the tutorial folder without a local Git checkout.
-
-```bash
-python -m pip install "sheffield-solar-catalog[nn] @ git+https://github.com/gyengen/SheffieldSolarCatalog.git@master"
-python -c "import torch; print(torch.__version__)"
-```
-
-If you installed a specific commit, use that same commit in place of `master`. Developers working from the repository root can use `python -m pip install ".[nn]"` instead.
-
-## 2. Choose how to obtain the weights
-
-Review the [U-Net licensing and redistribution terms](about/licensing.md#models-and-third-party-code) before sharing the files.
-
-**Automatic download.** With network access, the first real inference can fetch [unet_model.pth](https://github.com/gyengen/SheffieldSolarCatalog/releases/download/models-2026-12-15/unet_model.pth) (about 128 MB). SSC checks its SHA-256 digest before adding it to the model cache. The default folder is `~/.cache/sheffield-solar-catalog`. You can continue to step 3 without downloading the file manually.
-
-**Existing file or offline processing.** Download the checkpoint in advance or copy the verified file to this computer. Put it in `ssc-work` and set the following variable in the terminal where you will run SSC.
-
-**Linux or macOS**
-
-```bash
-export SSC_UNET_CHECKPOINT="$PWD/unet_model.pth"
-```
-
-**Windows PowerShell**
-
-```powershell
-$env:SSC_UNET_CHECKPOINT = (Resolve-Path .\unet_model.pth).Path
-```
-
-The variable selects a specific file and lasts for the current terminal session. To reuse the default cache instead, remove the override. The [model registry](../ssc/models.json) supplies the expected filename, download URL and checksum.
-
-## 3. Check readiness
-
-```bash
-ssc doctor
-```
-
-Read these fields near the end of the report.
-
-| Field | How to interpret it |
-| --- | --- |
-| `device` | `cpu` is supported. A CUDA device can accelerate inference when available. |
-| `checkpoint` | `local` means SSC found a file. `download required` means it still needs the weights. |
-| `pinned` | SSC has an expected digest. Check `blockers` as well to detect a mismatch. |
-| `blockers` | An empty list means the local checks found no blocking problem. The doctor does not contact the model host or JSOC. |
-
-If the weights are already local, run the environment suite to exercise the loader and a small forward pass.
-
-```bash
-ssc self-test --suite environment
-```
-
-If the file is missing or a checksum fails, see [model troubleshooting](start/troubleshooting.md#model-and-device). For the normal workflow, continue to [your first HMI observation](start/online.md).
+This page documents the provenance of the published U-Net weights, environment overrides for offline caches or mirrors, and the optional YOLOv5x HARP coverage check. For installing PyTorch, downloading `unet_model.pth`, and running `ssc doctor`, see [1. Install SSC and model](start/install.md) and [2. Verify installation](start/verify.md).
 
 ## Model provenance and overrides
 
-The [release tag](https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/models-2026-12-15) identifies the intake date. Both published assets were checked against the registered digests for dev14. The training dates, precise paper runs, and evaluation splits remain unconfirmed.
+The [release tag](https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/models-2026-12-15) identifies the intake date for [unet_model.pth](https://github.com/gyengen/SheffieldSolarCatalog/releases/download/models-2026-12-15/unet_model.pth) (about 128 MB). Both published assets were checked against the registered digests in the [model registry](../ssc/models.json). The training dates, precise paper runs, and evaluation splits remain unconfirmed.
 
-`SSC_MODEL_CACHE_DIR` selects a different cache folder. A trusted mirror can be configured with `SSC_UNET_MODEL_URL`. Maintainers can pin a different digest using `SSC_UNET_MODEL_SHA256`. Unset both overrides to restore the registry defaults. Record any changes when reporting results.
+Review the [U-Net licensing and redistribution terms](about/licensing.md#models-and-third-party-code) before sharing the weights.
+
+You can override the default cache and registry using environment variables:
+
+- `SSC_UNET_CHECKPOINT` — point directly to a local `.pth` weights file (for offline or air-gapped machines).
+- `SSC_MODEL_CACHE_DIR` — select a different cache directory (default `~/.cache/sheffield-solar-catalog`).
+- `SSC_UNET_MODEL_URL` — download from a trusted mirror.
+- `SSC_UNET_MODEL_SHA256` — pin a different expected SHA-256 digest (maintainers only).
+
+Unset `SSC_UNET_MODEL_URL` and `SSC_UNET_MODEL_SHA256` to restore the registry defaults, and record any overrides when reporting results.
 
 ## Check for groups outside HARP coverage
 
 The optional YOLO integration is subject to separate AGPL-3.0 terms. Review [licensing and reuse](about/licensing.md#models-and-third-party-code) before redistributing the integration or checkpoint.
 
-After the [HMI walkthrough](start/online.md), check that `hmi/` contains one `*.continuum.fits`, one `*.magnetogram.fits` and all corresponding `*.bitmap.fits` files. Keep the original filenames. Save [yolo_model.pt](https://github.com/gyengen/SheffieldSolarCatalog/releases/download/models-2026-12-15/yolo_model.pt) in `ssc-work`. Run this optional CPU diagnostic separately using either the terminal or Python. It recomputes the U-Net prediction and leaves all catalogue products untouched.
+After running on an observation (for example, `hmi/` from [4. Online example](start/online.md)), verify that `hmi/` contains one `*.continuum.fits`, one `*.magnetogram.fits`, and all corresponding `*.bitmap.fits` files with their original filenames. Save [yolo_model.pt](https://github.com/gyengen/SheffieldSolarCatalog/releases/download/models-2026-12-15/yolo_model.pt) in `ssc-work` and run this optional CPU diagnostic separately using either the terminal or Python. It recomputes the U-Net prediction and leaves all catalogue products untouched.
 
 ```bash
 python -m ssc.yolo_check hmi --yolo yolo_model.pt --report check.json
@@ -87,7 +40,7 @@ except MissingHarpError as error:
     raise
 ```
 
-Here `obs` is an existing `ssc.Observation`. A mismatch saves the JSON report before raising `MissingHarpError`. The command exits with status 2. A successful check returns status 0. Input and alignment failures also require attention. Use a distinct report path per exposure.
+Here `obs` is an existing `ssc.Observation`. A mismatch saves the JSON report before raising `MissingHarpError`. The command exits with status 2; a successful check returns status 0. Input and alignment failures also require attention. Use a distinct report path per exposure.
 
 1. The detector sees the SSC blended whole-spot mask on the corrected continuum. Pixels outside the mask take the mean intensity of finite non-spot disk pixels. The pinned YOLOv5x diagnostic uses 1024-square input, confidence above 0.25 and suppression at IoU above zero.
 2. Each detection box uses top-left image coordinates, with exclusive right and bottom bounds. Convert to the north-up array and check for any overlap with aligned HARP members (bitmap codes 33 and 34 in dev10). Unnumbered HARPs count as coverage even though the catalogue processes only numbered HARPs. A box touching even one member pixel passes. Partial misses can therefore go undetected.

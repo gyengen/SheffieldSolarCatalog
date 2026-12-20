@@ -9,21 +9,21 @@ First identify which step failed. Installation, model loading, JSOC access and c
 | `python` or `ssc` is missing | Return to `ssc-work` and activate the Conda environment from [Step 1](install.md#1-create-a-workspace-and-conda-environment). Run `python -m pip show sheffield-solar-catalog` to check which environment contains SSC. |
 | Git cannot be found | Install Git and reopen the terminal. Check `git --version` before retrying the GitHub installation. |
 | Python or a build dependency is too old | Check `python --version`. Create a fresh Python 3.12 Conda environment and update pip with `python -m pip install --upgrade pip`. |
-| Import works but SSC functions are missing | Run `python -c "import ssc; print(ssc.__file__)"`. Rename any local `ssc.py` or `ssc` folder that shadows the package. |
+| Import works but SSC functions are missing | Check `ssc.__file__` in Python (`import ssc; print(ssc.__file__)`). Rename any local `ssc.py` or `ssc` folder that shadows the package. |
 | `Passed with limitations` | Open the HTML verification report. Check whether the skipped capabilities matter for your planned run. |
-
-If PowerShell blocks activation, you can use `.\.venv\Scripts\python.exe` and `.\.venv\Scripts\ssc.exe` directly from `ssc-work` in place of `python` and `ssc`.
 
 ## JSOC access
 
-A JSOC export needs a registered address and a working connection to Stanford. The following command shows the effective configuration with the address masked.
+A JSOC export needs a registered address and a working connection to Stanford. Check your effective configuration (with the address masked) in Python:
 
-```bash
-python -c "import ssc; print(ssc.configure())"
+```python
+import ssc
+
+print(ssc.configure())
 ```
 
 - **Missing or unregistered email.** Complete [registration and configuration](../CONFIGURATION.md#3-environment-variables-and-local-fits-layout) in the same terminal. An environment variable overrides a saved address.
-- **Offline mode is enabled.** To resume network access, run `python -c "import ssc; ssc.configure(offline=False)"`. This changes your saved settings. Leave offline mode enabled if you intend to use only local data.
+- **Offline mode is enabled.** To resume network access, run `ssc.configure(offline=False)` in Python. This changes your saved settings. Leave offline mode enabled if you intend to use only local data.
 - **DNS error, timeout or incomplete export.** Check connectivity and JSOC availability before requesting another export. If you already have matched FITS files, use the [local route](../CONFIGURATION.md#local-fits-files).
 - **Acquisition checks skipped.** An offline test skips acquisition. A verified cache can also avoid a new request. To test a fresh export, run `ssc self-test --suite acquisition --refresh` with network access and no local test directory selected.
 

@@ -18,8 +18,7 @@ whole = group.label_mask("whole_spot") > 0
 cores = group.label_mask("umbra") > 0
 outer = group.label_mask("penumbra_only") > 0
 unresolved = whole & ~(cores | outer)
-assert not (cores & outer).any()
-assert not ((cores | outer) & ~whole).any()
+print("overlap:", (cores & outer).any(), "outside whole:", ((cores | outer) & ~whole).any())
 print(whole.shape)
 for mask in (whole, cores, outer, unresolved):
     print(np.count_nonzero(mask))

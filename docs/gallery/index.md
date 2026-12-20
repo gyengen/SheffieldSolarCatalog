@@ -1,5 +1,7 @@
 # Case studies
 
+Explore worked analyses on a real SDO/HMI active-region observation to see how SSC measures geometry, morphology, intensity, magnetic flux, and data quality.
+
 ## Real HMI observation
 
 [![SSC contours on NOAA 13354](../assets/masks.png)](../start/online.md)

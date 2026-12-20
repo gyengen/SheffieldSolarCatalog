@@ -1,5 +1,15 @@
 # Changes
 
+## 0.2.0.dev21 · 20 December 2026
+
+- Restructure documentation across Getting started, Research workflow, Case studies, Scientific methods, Python API, Reference, and Verification with consistent Overview pages and numbered subpages.
+- Embed verification figures in the offline and online Getting started examples, remove SQL and `assert` statements from user-facing examples, and unify Conda setup instructions.
+
+## 0.2.0.dev20 · 19 December 2026
+
+- Add `ssc.download_model()` and `ssc download-model` to download and SHA-256-verify the U-Net weights from Python or the command line.
+- Reorganise Getting started around a Conda workflow (`1. Install SSC and model`, `2. Verify installation`, `3. Offline example`, `4. Online example`).
+
 ## 0.2.0.dev19 · 18 December 2026
 
 - Adopt BSD-2-Clause for the SSC core. Document the separate status of the U-Net and YOLO checkpoints, retain the MorphSnakes notice and include the limb-darkening reference notice.

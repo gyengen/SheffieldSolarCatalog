@@ -53,9 +53,10 @@ nav = [
     { "4. Data classes and options" = "api/types.md" }
   ] },
   { Reference = [
-    { "Configuration reference" = "CONFIGURATION.md" },
-    { "Parameters reference" = "PARAMETERS.md" },
-    { "Data dictionary" = "DATA_DICTIONARY.md" }
+    { "Overview" = "reference/index.md" },
+    { "1. Configuration reference" = "CONFIGURATION.md" },
+    { "2. Parameters reference" = "PARAMETERS.md" },
+    { "3. Data dictionary" = "DATA_DICTIONARY.md" }
   ] },
   { Verification = [
     { "Overview" = "verification/index.md" },

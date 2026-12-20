@@ -38,7 +38,7 @@ The build executes both trusted notebooks in `examples/` with the installed pack
 
 ### Reproducing the homepage figures
 
-The checked-in solar images are derived from the [July 2023 SDO/HMI reference observation](docs/science/index.md#reference-observation). To regenerate them, install the neural dependencies with `python -m pip install ".[nn]"`, set `SSC_UNET_CHECKPOINT` to the verified [U-Net checkpoint](docs/MODEL_RELEASE.md) and prepare a directory containing only that slot, with observations under `obs/` and bitmaps under `harp/`.
+The checked-in solar images are derived from the [July 2023 SDO/HMI reference observation](docs/science/measurements.md#reference-observation). To regenerate them, install the neural dependencies with `python -m pip install ".[nn]"`, set `SSC_UNET_CHECKPOINT` to the verified [U-Net checkpoint](docs/MODEL_RELEASE.md) and prepare a directory containing only that slot, with observations under `obs/` and bitmaps under `harp/`.
 
 ```bash
 python website/figures.py /path/to/one_slot
