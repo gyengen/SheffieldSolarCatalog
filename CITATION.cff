@@ -8,7 +8,7 @@ license-url: https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/
 title: Sheffield Solar Catalog
 authors:
   - name: Sheffield Solar Catalog contributors
-version: 0.2.0.dev23
+version: 0.2.0.dev24
 abstract: "Generate HMI active-region cutouts, whole-spot and umbral masks, intensity statistics and estimated radial-field measurements with reproducible run metadata."
 keywords:
   - solar physics

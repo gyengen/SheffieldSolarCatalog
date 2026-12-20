@@ -182,6 +182,16 @@ def test_doctor_and_citation_cli_redaction(tmp_path, capsys, monkeypatch):
     assert capsys.readouterr().out.strip() == ssc.cite("bibtex")
     assert main(["describe", "signed_flux_mx"]) == 0
     assert "experimental" in capsys.readouterr().out.lower()
+    with pytest.raises(SystemExit) as exited:
+        main(["--version"])
+    assert exited.value.code == 0
+    assert capsys.readouterr().out.strip() == f"ssc {ssc.__version__}"
+    from importlib import metadata
+
+    try:
+        assert metadata.version("sheffield-solar-catalog") == ssc.__version__
+    except metadata.PackageNotFoundError:
+        pass
     with pytest.raises(ValueError):
         ssc.cite("unknown")
 

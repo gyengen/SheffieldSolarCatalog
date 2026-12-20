@@ -127,7 +127,9 @@ def _torch_model_class():
         from torch import nn
         from torch.nn import functional as F
     except ImportError as exc:  # pragma: no cover
-        raise ImportError("U-Net needs PyTorch; install with 'pip install .[nn]'.") from exc
+        raise ImportError(
+            'U-Net needs PyTorch; install with python -m pip install "sheffield-solar-catalog[nn]".'
+        ) from exc
 
     class ConvBlock(nn.Module):
         def __init__(self, in_channel, out_channel):

@@ -5075,7 +5075,7 @@ wheels = [
 
 [[package]]
 name = "sheffield-solar-catalog"
-version = "0.2.0.dev19"
+version = "0.2.0.dev24"
 source = { editable = "." }
 dependencies = [
     { name = "astropy", version = "6.1.7", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
@@ -5129,8 +5129,8 @@ requires-dist = [
     { name = "pyarrow", marker = "extra == 'parquet'", specifier = ">=14" },
     { name = "pytest", specifier = ">=7" },
     { name = "ruff", marker = "extra == 'dev'" },
-    { name = "scikit-image" },
-    { name = "scipy" },
+    { name = "scikit-image", specifier = ">=0.20" },
+    { name = "scipy", specifier = ">=1.10" },
     { name = "sunpy", extras = ["map"], specifier = ">=5.0" },
     { name = "torch", marker = "extra == 'nn'", specifier = ">=2.6" },
     { name = "tqdm", specifier = ">=4.64" },

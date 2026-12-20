@@ -2,7 +2,7 @@
 
 **[Project website and documentation](https://gyengen.github.io/SheffieldSolarCatalog/)**
 
-> **Under development (`0.2.0.dev23`):** Interfaces and schemas may still evolve before `1.0`. All magnetic measurements and potential-field products are experimental.
+> **Under development (`0.2.0.dev24`):** Interfaces and schemas may still evolve before `1.0`. All magnetic measurements and potential-field products are experimental.
 
 The Sheffield Solar Catalog (SSC) is an open-source Python library (Python 3.10+) for the automated identification, segmentation, and characterisation of sunspots in observations from the Helioseismic and Magnetic Imager (HMI) aboard NASA's Solar Dynamics Observatory (SDO).
 
@@ -45,14 +45,14 @@ The [SSC website](https://gyengen.github.io/SheffieldSolarCatalog/) provides Get
 
 ## Citation
 
-If you use SSC in your research, please cite the software using [CITATION.cff](CITATION.cff) or `ssc.cite(format="bibtex")`.
+If you use SSC in your research, please cite the software using [CITATION.cff](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CITATION.cff) or `ssc.cite(format="bibtex")`.
 
 ## Contributing
 
-Contributions, bug reports, and scientific feedback are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Contributions, bug reports, and scientific feedback are welcome. See [CONTRIBUTING.md](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md).
 
 ## Licence
 
-The SSC core is licensed under the [BSD 2-Clause Licence](LICENSE).
+The SSC core is licensed under the [BSD 2-Clause Licence](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/LICENSE).
 
-Model implementations, trained weights, and third-party components have separate licensing terms. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [Licensing and reuse](https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/) for details.
+Model implementations, trained weights, and third-party components have separate licensing terms. See [THIRD_PARTY_NOTICES.md](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/THIRD_PARTY_NOTICES.md) and [Licensing and reuse](https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/) for details.

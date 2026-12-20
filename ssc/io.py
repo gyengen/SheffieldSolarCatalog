@@ -233,7 +233,9 @@ def normalize_formats(formats):
         from importlib.util import find_spec
 
         if find_spec("pyarrow") is None:
-            raise ImportError('Install Parquet support with python -m pip install ".[parquet]"')
+            raise ImportError(
+                'Install Parquet support with python -m pip install "sheffield-solar-catalog[parquet]"'
+            )
     unknown = set(formats) - ALL_FORMATS
     if unknown:
         raise ValueError(f"unknown format(s) {sorted(unknown)}; choose from {sorted(ALL_FORMATS)}")

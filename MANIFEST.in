@@ -1,8 +1,11 @@
-include TESTING.md VERIFICATION.md README.md CITATION.cff CITATION.bib CHANGELOG.md CONTRIBUTING.md THIRD_PARTY_NOTICES.md LICENSE uv.lock
+include TESTING.md VERIFICATION.md README.md CITATION.cff CITATION.bib CHANGELOG.md CONTRIBUTING.md THIRD_PARTY_NOTICES.md LICENSE
 recursive-include docs *.md *.svg
 recursive-include tests *.py *.json *.npz *.md
-recursive-include test-results *.xml *.md *.json
-recursive-include examples *.ipynb *.md *.bib *.py *.csv *.png *.fits *.json *.sqlite *.html
+recursive-include examples *.ipynb *.py
 recursive-include environments *.txt
-include .github/workflows/test.yml
-global-exclude *.py[cod]
+exclude uv.lock zensical.toml
+prune test-results
+prune .github
+prune website
+prune build
+global-exclude *.py[cod] .DS_Store

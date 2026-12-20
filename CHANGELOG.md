@@ -1,5 +1,12 @@
 # Changes
 
+## 0.2.0.dev24 · 20 December 2026
+
+- Clean up repository and source-distribution packaging: remove tracked `.DS_Store` and obsolete `dev8` `examples/reference/` outputs, and prune `MANIFEST.in` to omit `uv.lock`, historical `test-results/`, and CI files from source tarballs.
+- Improve package metadata in `pyproject.toml` (`scipy>=1.10`, `scikit-image>=0.20`, Python 3.10–3.13 and Beta classifiers, and `Changelog` URL), convert `README.md` links to absolute URLs for PyPI, and update missing-extra install messages in `ssc/neural.py` and `ssc/io.py` to reference `sheffield-solar-catalog[nn]` and `sheffield-solar-catalog[parquet]`.
+- Add `ssc --version` / `-V` to the command-line interface and verify version metadata alignment with installed distribution metadata.
+- Regenerate `uv.lock` and `environments/linux-py312-{cpu,cu130}.txt` so locked installs include `platformdirs` and match the current package metadata.
+
 ## 0.2.0.dev23 · 20 December 2026
 
 - Fix CUDA potential-field extrapolation (`PotentialField(device="auto")` and indexed `"cuda:N"` devices): `PotentialField`, `layers()`, `solve()`, and `planning.validate()` now validate and route indexed CUDA device strings (`"cuda:N"`) cleanly instead of failing when `hardware("auto")` resolves to `"cuda:0"`.

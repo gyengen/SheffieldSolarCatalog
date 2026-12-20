@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "sheffield-solar-catalog"
 authors = [{name = "Sheffield Solar Catalog contributors"}]
-version = "0.2.0.dev23"
+version = "0.2.0.dev24"
 description = "Automatic sunspot detection and contouring for SDO/HMI, as a local Python library"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -13,14 +13,19 @@ license = "BSD-2-Clause AND BSD-3-Clause"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
 keywords = ["solar physics", "sunspots", "SDO", "HMI", "SunPy"]
 classifiers = [
+    "Development Status :: 4 - Beta",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Intended Audience :: Science/Research",
     "Topic :: Scientific/Engineering :: Astronomy",
 ]
 dependencies = [
     "numpy>=1.23",
-    "scipy",
-    "scikit-image",
+    "scipy>=1.10",
+    "scikit-image>=0.20",
     "pandas>=2",
     "matplotlib>=3.6",
     "astropy>=5.0",
@@ -42,9 +47,10 @@ ssc = "ssc.cli:main"
 
 
 [project.urls]
-"Licensing" = "https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/"
 Homepage = "https://gyengen.github.io/SheffieldSolarCatalog/"
 Documentation = "https://gyengen.github.io/SheffieldSolarCatalog/start/"
+Changelog = "https://gyengen.github.io/SheffieldSolarCatalog/CHANGELOG/"
+Licensing = "https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/"
 Repository = "https://github.com/gyengen/SheffieldSolarCatalog"
 Issues = "https://github.com/gyengen/SheffieldSolarCatalog/issues"
 

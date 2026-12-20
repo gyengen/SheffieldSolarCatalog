@@ -61,6 +61,7 @@ def resume(out_dir, *, strict=False):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="ssc", description="Sheffield Solar Catalog")
+    parser.add_argument("-V", "--version", action="version", version=f"ssc {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
     doctor = commands.add_parser("doctor")
     doctor.add_argument("--device", default=argparse.SUPPRESS)
