@@ -2500,14 +2500,14 @@
 
 <h1 id="licensing-and-reuse">Licensing and reuse<a class="headerlink" href="#licensing-and-reuse" title="Permanent link">&para;</a></h1>
 <h2 id="ssc-core">SSC core<a class="headerlink" href="#ssc-core" title="Permanent link">&para;</a></h2>
-<p>Copyright © 2026 Norbert G. Gyenge. The <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/LICENSE">BSD-2-Clause licence</a> permits use, modification and redistribution of the SSC core for research, teaching and commercial purposes.</p>
+<p>Copyright © 2026 Norbert G. Gyenge. The <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/LICENSE">BSD-2-Clause licence</a> permits use, modification, and redistribution of the SSC core for research, teaching, and commercial purposes.</p>
 <ul>
-<li><strong>Source distributions</strong> must retain the copyright notice, both conditions and the disclaimer.</li>
+<li><strong>Source distributions</strong> must retain the copyright notice, both conditions, and the disclaimer.</li>
 <li><strong>Binary distributions</strong> must reproduce those same items in the documentation or other materials supplied with the distribution.</li>
 </ul>
 <p>Keep the <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/THIRD_PARTY_NOTICES.md">third-party notices</a> with the software. The wheel includes both files in its <code>.dist-info/licenses/</code> directory. These obligations apply independently of the <a href="../#cite-your-analysis">request to cite SSC</a> in research publications.</p>
 <h2 id="models-and-third-party-code">Models and third-party code<a class="headerlink" href="#models-and-third-party-code" title="Permanent link">&para;</a></h2>
-<p>The core licence does not cover every file used by an SSC workflow. Neither trained checkpoint is included in the Python package.</p>
+<p>The trained U-Net checkpoint (<code>unet_model.pth</code>) is downloaded separately and is not bundled inside the Python package.</p>
 <table>
 <thead>
 <tr>
@@ -2521,11 +2521,7 @@
 <td>J. Chen and Y. Wang. BSD-2-Clause confirmed for both implementation and weights.</td>
 </tr>
 <tr>
-<td>Optional YOLOv5x check and <code>yolo_model.pt</code></td>
-<td>The <a href="https://github.com/cjing00923/cjing00923-sunspot_group_detection_yolov5/blob/d36c3d124bfee99c94b7a462aa4a6c357d419f6f/LICENSE">reference repository</a> uses AGPL-3.0. Checkpoint redistribution confirmed by the model authors subject to AGPL-3.0; integration licensing boundary has not been independently audited. See <a href="https://www.ultralytics.com/license">Ultralytics licensing</a>.</td>
-</tr>
-<tr>
-<td>MorphSnakes comparison</td>
+<td>MorphSnakes comparison (<code>ssc/_morphsnakes.py</code>)</td>
 <td>P. M. Neila, BSD-3-Clause. Retain the notice and observe the non-endorsement condition.</td>
 </tr>
 </tbody>

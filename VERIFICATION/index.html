@@ -2502,7 +2502,7 @@
 <p>Run <code>ssc self-test</code> to check your own installation (<code>--offline</code> skips acquisition; <code>--refresh</code> requests a fresh JSOC export) and open the generated <code>report.html</code>. See the <a href="../verification/">Verification overview</a> for what the evidence covers and its limits.</p>
 <h2 id="verification-by-objective">Verification by objective<a class="headerlink" href="#verification-by-objective" title="Permanent link">&para;</a></h2>
 <blockquote>
-<p><strong>Snapshot note:</strong> The recorded installed-wheel results below are from <strong>SSC <code>0.2.0.dev14</code></strong> (164 cases across 7 objectives and 14 modules). Subsequent development updates refined umbral separation to 15% relative contrast (<code>0.2.0.dev18</code>) and added <code>ssc.download_model()</code> verification (<code>0.2.0.dev20</code>, bringing the current <strong><code>0.2.0.dev22</code></strong> suite to <strong>165 cases</strong>: 48 reliability cases). Run <code>ssc self-test</code> on your machine to verify the installed version directly.</p>
+<p><strong>Snapshot note:</strong> The recorded installed-wheel results below are from <strong>SSC <code>0.2.0.dev14</code></strong> (164 cases across 7 objectives and 14 modules). Subsequent updates refined umbral separation to 15% relative contrast (<code>0.2.0.dev18</code>), added <code>ssc.download_model()</code> verification (<code>0.2.0.dev20</code>), and removed the optional AGPL-3.0 YOLO check (<code>0.2.0.dev22</code>, bringing the current suite to <strong>162 cases</strong>: 49 geometry and 46 reliability cases). Run <code>ssc self-test</code> on your machine to verify the installed version directly.</p>
 </blockquote>
 <p>Both recorded runs used Python 3.12.16 on Linux with CPU PyTorch and PyArrow. Neither had failures, blocked cases, or execution errors.</p>
 <table>
@@ -2535,7 +2535,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/gyengen/SheffieldSolarCatalog/tree/master/tests/geometry">Geometrical and spatial consistency</a></td>
-<td style="text-align: right;">50</td>
+<td style="text-align: right;">50 <em>(now 49)</em></td>
 <td style="text-align: right;">46</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">50</td>
@@ -2567,7 +2567,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/gyengen/SheffieldSolarCatalog/tree/master/tests/reliability">Reproducibility and operational reliability</a></td>
-<td style="text-align: right;">47 <em>(now 48)</em></td>
+<td style="text-align: right;">47 <em>(now 46)</em></td>
 <td style="text-align: right;">47</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">47</td>
@@ -2575,7 +2575,7 @@
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td style="text-align: right;"><strong>164</strong> <em>(now 165)</em></td>
+<td style="text-align: right;"><strong>164</strong> <em>(now 162)</em></td>
 <td style="text-align: right;"><strong>149</strong></td>
 <td style="text-align: right;"><strong>15</strong></td>
 <td style="text-align: right;"><strong>156</strong></td>
