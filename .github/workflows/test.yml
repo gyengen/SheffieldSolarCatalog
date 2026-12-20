@@ -1,13 +1,77 @@
 name: test-installed-package
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
+
 jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build twine ruff uv cffconvert
+      - name: Lint, format, lockfile, citation, and version metadata
+        run: |
+          ruff check ssc tests examples
+          ruff format --check ssc tests examples
+          uv lock --check
+          cffconvert --validate
+          python - <<'PY'
+          import re, tomllib
+          from pathlib import Path
+          import yaml
+
+          pyproject = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
+          version = pyproject["project"]["version"]
+          init_match = re.search(r'^__version__\s*=\s*"([^"]+)"', Path("ssc/__init__.py").read_text(encoding="utf-8"), re.M)
+          assert init_match and init_match.group(1) == version, "ssc/__init__.py version mismatch"
+          cff = yaml.safe_load(Path("CITATION.cff").read_text(encoding="utf-8"))
+          assert str(cff["version"]) == version, "CITATION.cff version mismatch"
+          bib = Path("CITATION.bib").read_text(encoding="utf-8")
+          assert f"version = {{{version}}}" in bib, "CITATION.bib version mismatch"
+          print(f"Version metadata consistent: {version}")
+          PY
+      - name: Build distributions and validate sdist install
+        run: |
+          python -m build
+          twine check --strict dist/*
+          python - <<'PY'
+          import glob, tarfile
+
+          sdist = glob.glob("dist/*.tar.gz")[0]
+          with tarfile.open(sdist) as tf:
+              names = tf.getnames()
+          for forbidden in (".DS_Store", "uv.lock", "test-results/", ".github/", "website/"):
+              hits = [n for n in names if forbidden in n]
+              assert not hits, f"Unexpected entries in sdist: {hits}"
+          print(f"sdist clean ({len(names)} entries)")
+          PY
+          python -m venv "$RUNNER_TEMP/sdist-venv"
+          "$RUNNER_TEMP/sdist-venv/bin/python" -m pip install dist/*.tar.gz
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/sdist-venv/bin/ssc" --version
+          "$RUNNER_TEMP/sdist-venv/bin/ssc" example sdist-smoke
+          "$RUNNER_TEMP/sdist-venv/bin/ssc" verify sdist-smoke
+
   wheel:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     strategy:
       matrix:
-        python: ["3.10", "3.12", "3.13"]
+        python: ["3.10", "3.11", "3.12", "3.13"]
     env:
       MPLBACKEND: Agg
     steps:
@@ -19,12 +83,13 @@ jobs:
       - run: python -m build
       - run: |
           wheel=$(realpath dist/*.whl)
-          python -m pip install "${wheel}[dev]"
           if [ "${{ matrix.python }}" = "3.12" ]; then
-            python -m pip install pyarrow nbformat ipython
+            python -m pip install "${wheel}[dev,parquet]" nbformat ipython
             python -m pip install 'torch>=2.6' --index-url https://download.pytorch.org/whl/cpu
+          else
+            python -m pip install "${wheel}[dev]"
           fi
-          ruff check ssc tests examples
+          ssc --version
           cp -R tests examples pyproject.toml "$RUNNER_TEMP/"
           cd "$RUNNER_TEMP"
           python -m pytest tests -q -ra --junitxml="$RUNNER_TEMP/tests.xml"
@@ -49,6 +114,7 @@ jobs:
           if-no-files-found: warn
 
   portability:
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -60,11 +126,14 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install .
-      - name: Check installed environment and packaged geometry
+      - name: Check installed environment, geometry, and example workflow
         shell: bash
         run: |
           cd "$RUNNER_TEMP"
+          ssc --version
           ssc self-test --offline --suite environment
           ssc self-test --offline --suite geometry
+          ssc example smoke
+          ssc verify smoke
         env:
           PYTHONUTF8: "1"

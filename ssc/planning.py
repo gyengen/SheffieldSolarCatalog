@@ -383,6 +383,6 @@ def plan(start, end=None, **kwargs):
     from .pipeline import run
 
     args = inspect.signature(run).bind(start, end, **kwargs)
-    resolve(args.arguments,RUN_KEYS)
+    resolve(args.arguments, RUN_KEYS)
     args.apply_defaults()
     return Plan(MappingProxyType(validate(args.arguments)))

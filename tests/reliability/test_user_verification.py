@@ -221,4 +221,3 @@ def test_resume_respects_saved_mode_and_preferences(tmp_path):
         db.execute("UPDATE run SET settings = ?", (json.dumps(cfg),))
     with pytest.raises(RuntimeError, match="Offline mode is enabled"):
         resume(run_dir)
-

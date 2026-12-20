@@ -223,4 +223,3 @@ def test_cuda_device_routing(tmp_path, monkeypatch):
     indexed_profiles = c.extrapolate(heights_mm=[2], targets=["region"], device="cuda:1")
     assert indexed_profiles.measure()["device"].eq("cuda:1").all()
     assert seen_layers == ["cuda:0", "cuda:1"]
-

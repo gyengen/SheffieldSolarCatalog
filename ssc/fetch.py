@@ -88,7 +88,7 @@ def jsoc_time_spec(start: datetime, end: datetime | None, cadence_min: int, sing
     return f"{tai:%Y.%m.%d_%H:%M:%S}_TAI/{duration}m@{query_cadence}m"
 
 
-@preferences("email","data_dir")
+@preferences("email", "data_dir")
 def download(
     start,
     end=None,
@@ -152,7 +152,9 @@ def download(
 def _download_files(start, end, *, cadence, email, data_dir, poll_seconds, max_wait_polls):
     """Export raw paths only. The caller decides when to decode the images."""
     if settings()["offline"]:
-        raise RuntimeError("Offline mode prevents JSOC downloads. Use ssc.load() or configure offline=False.")
+        raise RuntimeError(
+            "Offline mode prevents JSOC downloads. Use ssc.load() or configure offline=False."
+        )
     email = email or os.environ.get("JSOC_EMAIL")
     if not email:
         raise ValueError(

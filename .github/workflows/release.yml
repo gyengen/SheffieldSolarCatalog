@@ -1,0 +1,147 @@
+name: Release
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      prerelease: ${{ steps.meta.outputs.prerelease }}
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build twine cffconvert
+      - name: Verify release version and metadata
+        id: meta
+        run: |
+          cffconvert --validate
+          python - <<'PY'
+          import os, re, tomllib
+          from pathlib import Path
+          import yaml
+
+          version = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+          init_match = re.search(r'^__version__\s*=\s*"([^"]+)"', Path("ssc/__init__.py").read_text(encoding="utf-8"), re.M)
+          assert init_match and init_match.group(1) == version, "ssc/__init__.py version mismatch"
+          cff = yaml.safe_load(Path("CITATION.cff").read_text(encoding="utf-8"))
+          assert str(cff["version"]) == version, "CITATION.cff version mismatch"
+          bib = Path("CITATION.bib").read_text(encoding="utf-8")
+          assert f"version = {{{version}}}" in bib, "CITATION.bib version mismatch"
+
+          ref = os.environ.get("GITHUB_REF", "")
+          if ref.startswith("refs/tags/v"):
+              tag_version = ref.removeprefix("refs/tags/v")
+              assert tag_version == version, f"Tag v{tag_version} does not match package version {version}"
+
+          prerelease = bool(re.search(r"(dev|a|b|rc)[0-9]*$", version))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"version={version}\n")
+              fh.write(f"prerelease={'true' if prerelease else 'false'}\n")
+          print(f"Verified version {version} (prerelease={prerelease})")
+          PY
+      - name: Build sdist and wheel
+        run: |
+          python -m build
+          twine check --strict dist/*
+          sha256sum dist/*.whl dist/*.tar.gz
+      - name: Smoke-test both wheel and sdist installs
+        run: |
+          for kind in wheel sdist; do
+            venv="$RUNNER_TEMP/verify-$kind"
+            python -m venv "$venv"
+            if [ "$kind" = "wheel" ]; then
+              "$venv/bin/python" -m pip install dist/*.whl
+            else
+              "$venv/bin/python" -m pip install dist/*.tar.gz
+            fi
+            (
+              cd "$RUNNER_TEMP"
+              "$venv/bin/ssc" --version
+              "$venv/bin/ssc" self-test --offline --suite environment
+              "$venv/bin/ssc" self-test --offline --suite geometry
+              "$venv/bin/ssc" example "smoke-$kind"
+              "$venv/bin/ssc" verify "smoke-$kind"
+            )
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-distributions
+          path: dist/
+          if-no-files-found: error
+
+  github-release:
+    needs: build-and-verify
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-distributions
+          path: dist
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd dist && sha256sum *.whl *.tar.gz > ../SHA256SUMS.txt)
+          args=(--title "Sheffield Solar Catalog ${{ github.ref_name }}" --generate-notes)
+          if [ "${{ needs.build-and-verify.outputs.prerelease }}" = "true" ]; then
+            args+=(--prerelease)
+          fi
+          gh release create "${GITHUB_REF_NAME}" dist/* SHA256SUMS.txt "${args[@]}"
+
+  publish-testpypi:
+    needs: build-and-verify
+    if: startsWith(github.ref, 'refs/tags/v') && needs.build-and-verify.outputs.prerelease == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/p/sheffield-solar-catalog
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-distributions
+          path: dist
+      - name: Publish prerelease to TestPyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          packages-dir: dist/
+
+  publish-pypi:
+    needs: build-and-verify
+    if: startsWith(github.ref, 'refs/tags/v') && needs.build-and-verify.outputs.prerelease == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/p/sheffield-solar-catalog
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-distributions
+          path: dist
+      - name: Publish stable release to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/

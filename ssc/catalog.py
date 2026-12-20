@@ -257,7 +257,7 @@ class Catalog(Analysis):
     to_dataframe = measure
 
     # -- saving ------------------------------------------------------------
-    @preferences("out_dir","formats","columns")
+    @preferences("out_dir", "formats", "columns")
     def save(
         self,
         out_dir="ssc_output",

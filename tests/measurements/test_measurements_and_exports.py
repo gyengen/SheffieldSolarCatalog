@@ -168,4 +168,3 @@ def test_magnetic_column_selection(demo):
     assert all_preset["quantity"] == all_expanded["quantity"] == "corrected_continuum"
     assert all_preset["mean"] == pytest.approx(cont_spot["mean"])
     assert all_expanded["mean"] == pytest.approx(cont_spot["mean"])
-

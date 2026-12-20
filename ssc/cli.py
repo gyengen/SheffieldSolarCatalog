@@ -65,14 +65,16 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     doctor = commands.add_parser("doctor")
     doctor.add_argument("--device", default=argparse.SUPPRESS)
-    commands.add_parser(
-        "download-model", help="Download and verify the U-Net segmentation weights"
-    )
+    commands.add_parser("download-model", help="Download and verify the U-Net segmentation weights")
     check = commands.add_parser(
         "self-test", help="Verify this installation and write an HTML report"
     )
     check.add_argument("--offline", action=argparse.BooleanOptionalAction, default=None)
-    check.add_argument("--refresh",action="store_true",help="Request a fresh JSOC slot instead of using verified cached files")
+    check.add_argument(
+        "--refresh",
+        action="store_true",
+        help="Request a fresh JSOC slot instead of using verified cached files",
+    )
     check.add_argument("--suite", default="all")
     check.add_argument("--out-dir")
     check.add_argument("--data-dir")
