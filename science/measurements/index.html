@@ -2569,11 +2569,11 @@ I_{\text{corrected}} = \frac{I_{\text{observed}}}{1 - u - v + u q + v q^2}
 <div class="arithmatex">\[
 J = \cos(B)\,\left|\frac{\partial L}{\partial x}\frac{\partial B}{\partial y} - \frac{\partial L}{\partial y}\frac{\partial B}{\partial x}\right|
 \]</div>
-<p>Summing <span class="arithmatex">\(J\)</span> over all mask pixels yields the solid angle <span class="arithmatex">\(\Omega\)</span> in steradians (the implementation differentiates in degrees and converts by <span class="arithmatex">\((\pi/180)^2\)</span>). With nominal solar radius <span class="arithmatex">\(R_\odot = 695{,}700\,\text{km}\)</span>, the surface area is:</p>
+<p>Summing <span class="arithmatex">\(J\)</span> over all mask pixels yields the solid angle <span class="arithmatex">\(\Omega\)</span> in steradians (the implementation differentiates in degrees and converts by <span class="arithmatex">\((\pi/180)^2\)</span>). With the IAU 2015 nominal solar radius <span class="arithmatex">\(R_\odot = 695{,}700\,\text{km}\)</span>, the surface area is:</p>
 <div class="arithmatex">\[
 A_{\text{km}^2} = R_\odot^2\,\Omega, \qquad A_{\text{MSH}} = \frac{10^6\,\Omega}{2\pi}
 \]</div>
-<p>where MSH denotes millionths of a solar hemisphere. Applying an additional <span class="arithmatex">\(1/\mu\)</span> foreshortening factor would double-count the projection.</p>
+<p>where MSH denotes millionths of a solar hemisphere. Applying an additional <span class="arithmatex">\(1/\mu\)</span> foreshortening factor would double-count the projection. <em>(WCS pixel-to-sky projection uses each FITS header's <code>RSUN_REF</code>—<code>696,000 km</code> for HMI—whereas physical <code>area_km2</code>, magnetic flux, and orthographic potential-field grids all use the IAU 2015 radius <code>695,700 km</code>; expect a <code>0.086%</code> difference in <code>area_km2</code> and flux when comparing against <code>696,000 km</code> catalogues such as HMI SHARP, while <code>area_msh</code> and <code>area_deg2</code> are radius-independent.)</em></p>
 <p>An independent secondary estimator (<code>spherical_area_*</code>) splits the four WCS-transformed corners of each pixel into two spherical triangles:</p>
 <ul>
 <li>Missing central coordinates or invalid neighbours required for a centred derivative make the Jacobian pixel area undefined (longitude is singular at exact poles); the corner estimator requires four finite transformed corners. Any missing pixel contribution makes the affected estimator's total undefined.</li>
@@ -2581,8 +2581,8 @@ A_{\text{km}^2} = R_\odot^2\,\Omega, \qquad A_{\text{MSH}} = \frac{10^6\,\Omega}
 </ul>
 <h2 id="interpret-the-coordinates">Interpret the coordinates<a class="headerlink" href="#interpret-the-coordinates" title="Permanent link">&para;</a></h2>
 <ul>
-<li><code>lat_deg</code> and <code>lcm_deg</code> give Stonyhurst heliographic latitude and longitude (central meridian distance).</li>
-<li><code>lon_deg</code> gives Carrington longitude: <span class="arithmatex">\((\text{lcm\_deg} + \text{CRLN\_OBS}) \bmod 360^\circ\)</span>. Wrap longitude differences into <span class="arithmatex">\([-180^\circ, 180^\circ)\)</span> when comparing catalogues, and match observation timestamps and conventions.</li>
+<li><code>lat_deg</code> and <code>lcm_deg</code> give Stonyhurst heliographic latitude and longitude (central meridian distance from the Sun–Earth line).</li>
+<li><code>lon_deg</code> gives observer-corrected Carrington longitude: <span class="arithmatex">\((\text{lcm\_deg} - \text{HGLN\_OBS} + \text{CRLN\_OBS}) \bmod 360^\circ\)</span>, removing SDO's geosynchronous longitude parallax (<code>HGLN_OBS</code>, up to <span class="arithmatex">\(\pm 0.015^\circ\)</span>) and matching SunPy's <code>HeliographicCarrington</code> frame. Wrap longitude differences into <span class="arithmatex">\([-180^\circ, 180^\circ)\)</span> when comparing catalogues, and match observation timestamps and conventions.</li>
 <li><code>theta_deg</code> is the image-plane position angle measured from <span class="arithmatex">\(+x\)</span> towards <span class="arithmatex">\(+y\)</span>.</li>
 </ul>
 <h2 id="from-the-los-magnetogram-to-flux">From the LOS magnetogram to flux<a class="headerlink" href="#from-the-los-magnetogram-to-flux" title="Permanent link">&para;</a></h2>

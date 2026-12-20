@@ -2332,6 +2332,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#020dev25-20-december-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.2.0.dev25 · 20 December 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#020dev24-20-december-2026" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2598,6 +2609,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#020dev25-20-december-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.2.0.dev25 · 20 December 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#020dev24-20-december-2026" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2827,6 +2849,12 @@
 
 
 <h1 id="changes">Changes<a class="headerlink" href="#changes" title="Permanent link">&para;</a></h1>
+<h2 id="020dev25-20-december-2026">0.2.0.dev25 · 20 December 2026<a class="headerlink" href="#020dev25-20-december-2026" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Fix Carrington longitude (<code>lon_deg</code>) observer-parallax offset in <code>ssc/measure.py</code>: subtract the observer's Stonyhurst longitude (<code>HGLN_OBS</code>) before adding <code>CRLN_OBS</code> (<code>(lcm_deg - HGLN_OBS + CRLN_OBS) mod 360°</code>, with fallback to <code>image.carrington_longitude</code>), eliminating the ~0.013°–0.015° SDO geosynchronous parallax offset and matching SunPy's <code>HeliographicCarrington</code> frame to machine precision.</li>
+<li>Harmonise physical solar radius scaling on the IAU 2015 nominal solar radius (<code>SOLAR_RADIUS_KM = 695,700 km</code>) across <code>ssc/measure.py</code>, <code>ssc/potential.py</code> (orthographic Mm grid), and <code>ssc/atmosphere.py</code> (<code>0.1 R_sun = 69.57 Mm</code> curvature threshold), while keeping FITS <code>RSUN_REF</code> strictly for WCS sky projection.</li>
+<li>Update documentation (<code>docs/science/measurements.md</code>, <code>docs/KNOWN_ISSUES.md</code>, <code>docs/POTENTIAL.md</code>, <code>docs/gallery/geometry.md</code>) and add regression checks for nonzero <code>HGLN_OBS</code>, real 1 July 2023 HMI Carrington parity, and IAU 2015 potential-field scaling.</li>
+</ul>
 <h2 id="020dev24-20-december-2026">0.2.0.dev24 · 20 December 2026<a class="headerlink" href="#020dev24-20-december-2026" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Clean up repository and source-distribution packaging: remove tracked <code>.DS_Store</code> and obsolete <code>dev8</code> <code>examples/reference/</code> outputs, and prune <code>MANIFEST.in</code> to omit <code>uv.lock</code>, historical <code>test-results/</code>, and CI files from source tarballs.</li>
