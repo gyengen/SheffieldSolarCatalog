@@ -4,7 +4,7 @@ Run `ssc self-test` to check your own installation (`--offline` skips acquisitio
 
 ## Verification by objective
 
-> **Snapshot note:** The recorded installed-wheel results below are from **SSC `0.2.0.dev14`** (164 cases across 7 objectives and 14 modules). Subsequent development updates refined umbral separation to 15% relative contrast (`0.2.0.dev18`) and added `ssc.download_model()` verification (`0.2.0.dev20`, bringing the current **`0.2.0.dev22`** suite to **165 cases**: 48 reliability cases). Run `ssc self-test` on your machine to verify the installed version directly.
+> **Snapshot note:** The recorded installed-wheel results below are from **SSC `0.2.0.dev14`** (164 cases across 7 objectives and 14 modules). Subsequent updates refined umbral separation to 15% relative contrast (`0.2.0.dev18`), added `ssc.download_model()` verification (`0.2.0.dev20`), and removed the optional AGPL-3.0 YOLO check (`0.2.0.dev22`, bringing the current suite to **162 cases**: 49 geometry and 46 reliability cases). Run `ssc self-test` on your machine to verify the installed version directly.
 
 Both recorded runs used Python 3.12.16 on Linux with CPU PyTorch and PyArrow. Neither had failures, blocked cases, or execution errors.
 
@@ -12,12 +12,12 @@ Both recorded runs used Python 3.12.16 on Linux with CPU PyTorch and PyArrow. Ne
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Installation and computational environment](tests/environment/) | 6 | 4 | 2 | 5 | 1 |
 | [Data acquisition and connectivity](tests/acquisition/) | 7 | 0 | 7 | 2 | 5 |
-| [Geometrical and spatial consistency](tests/geometry/) | 50 | 46 | 4 | 50 | 0 |
+| [Geometrical and spatial consistency](tests/geometry/) | 50 *(now 49)* | 46 | 4 | 50 | 0 |
 | [Feature identification and segmentation](tests/segmentation/) | 18 | 17 | 1 | 17 | 1 |
 | [Scientific measurements and catalogue generation](tests/measurements/) | 21 | 21 | 0 | 21 | 0 |
 | [Magnetic field modelling](tests/magnetic_modelling/) | 15 | 14 | 1 | 14 | 1 |
-| [Reproducibility and operational reliability](tests/reliability/) | 47 *(now 48)* | 47 | 0 | 47 | 0 |
-| **Total** | **164** *(now 165)* | **149** | **15** | **156** | **8** |
+| [Reproducibility and operational reliability](tests/reliability/) | 47 *(now 46)* | 47 | 0 | 47 | 0 |
+| **Total** | **164** *(now 162)* | **149** | **15** | **156** | **8** |
 
 ## Interpretation
 

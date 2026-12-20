@@ -141,17 +141,6 @@ def test_external_field_does_not_duplicate_a_neighbouring_spot():
     assert [record["member_pixels"] for record in alignment["harps"]] == [2, 0]
 
 
-def test_yolo_coverage_uses_membership_after_rotation():
-    from ssc.yolo_check import match_groups
-
-    h, c = patch(), image()
-    lo, _, mask, _ = align_harp(h, c)
-    # One-pixel detector boxes on codes 2, 33 and 34, using top-down PNG rows.
-    boxes = [[x, y, x + 1, y + 1, "A", 0.9] for x, y in ((8, 1), (8, 2), (7, 2))]
-    report = match_groups(boxes, [(h.noaa, *lo, mask)], c.data.shape)
-    assert [r["box_xyxy"] for r in report["missing"]] == [boxes[0][:4]]
-
-
 @pytest.fixture(scope="module")
 def full_hmi():
     """Set SSC_TEST_DATA to the directory with one matched HMI triplet."""

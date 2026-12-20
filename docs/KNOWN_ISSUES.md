@@ -14,7 +14,7 @@ Before using SSC outputs in a scientific publication, review what has been verif
 
 ## Checkpoint provenance and licensing
 
-The [checkpoint registry](../ssc/models.json) pins the SHA-256 digests of the published weights, but the original training dates, exact paper runs, and evaluation splits remain unconfirmed (`paper_checkpoint_identity: unconfirmed`). See [5. Model provenance and checks](MODEL_RELEASE.md) for mirror/override options and [Licensing and reuse](about/licensing.md#models-and-third-party-code) for the BSD-2-Clause (U-Net) and AGPL-3.0 (optional YOLO check) terms.
+The [checkpoint registry](../ssc/models.json) pins the SHA-256 digest of the published U-Net weights, but the original training dates, exact paper runs, and evaluation splits remain unconfirmed (`paper_checkpoint_identity: unconfirmed`). See [5. Model provenance and checks](MODEL_RELEASE.md) for mirror/override options and [Licensing and reuse](about/licensing.md#models-and-third-party-code) for the BSD-2-Clause terms.
 
 ## Scientific validation
 

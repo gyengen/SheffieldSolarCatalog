@@ -144,8 +144,8 @@ def test_worker_failure_is_incomplete(tmp_path, monkeypatch):
     ssc.configure(email="private@example.org")
     report = ssc.self_test(suite="geometry", offline=True, out_dir=tmp_path / "check")
     assert report.status == "incomplete" and report.exit_code == 2
-    assert report.incomplete == 50
-    assert len(ET.parse(report.directory / "results.xml").findall(".//testcase")) == 50
+    assert report.incomplete == 49
+    assert len(ET.parse(report.directory / "results.xml").findall(".//testcase")) == 49
     assert all(
         "private@example.org" not in p.read_text(encoding="utf-8")
         for p in report.directory.iterdir()

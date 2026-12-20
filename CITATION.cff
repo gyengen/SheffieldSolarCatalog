@@ -1,6 +1,9 @@
 cff-version: 1.2.0
 message: "Please cite the precise SSC version and record the model digest and catalogue run ID separately."
 type: software
+license:
+  - BSD-2-Clause
+  - BSD-3-Clause
 license-url: https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/
 title: Sheffield Solar Catalog
 authors:

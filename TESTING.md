@@ -116,7 +116,7 @@ The [seven verification objectives](tests/README.md) span 14 modules:
 | `reliability` | [test_user_verification.py](tests/reliability/test_user_verification.py) | Private settings, precedence, failure isolation, and report consistency |
 | `reliability` | [test_provenance_and_replay.py](tests/reliability/test_provenance_and_replay.py) | Citation, methods, dictionary, replay, diagnostics, time estimates, progress, and experimental status |
 | `reliability` | [test_streaming_and_recovery.py](tests/reliability/test_streaming_and_recovery.py) | Request validation, coverage, quality flags, missing samples, incomplete downloads, restarts, failed writes, corruption, relinking, selection, exports, and manifests |
-| `reliability` | [test_model_integrity_and_coverage.py](tests/reliability/test_model_integrity_and_coverage.py) | Model digest, `download_model()` API/CLI, registry, HARP coverage, and preserved diagnostic reports |
+| `reliability` | [test_model_integrity_and_coverage.py](tests/reliability/test_model_integrity_and_coverage.py) | U-Net SHA-256 pinning, `download_model()` API/CLI caching, and model registry download target |
 
 ### Offline area benchmark fixtures
 

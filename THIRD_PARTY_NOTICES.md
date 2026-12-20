@@ -4,9 +4,8 @@ The [BSD-2-Clause licence](LICENSE) covers the SSC core © 2026 Norbert G. Gyeng
 
 ## Model code and weights
 
-- **U-Net**. J. Chen and Y. Wang hold the rights to the U-Net implementation and weights identified by SSC. The network in `ssc/neural.py` follows [Automated Sunspot Segmentation](https://github.com/cjing00923/Automated-Sunspot-Segmentation). The rights holders have confirmed redistribution of the implementation and `unet_model.pth` under BSD-2-Clause.
-- **YOLOv5x**. The optional group check in `ssc/_yolo.py` and `ssc/_yolo_weights.py` references the [detector at the pinned revision](https://github.com/cjing00923/cjing00923-sunspot_group_detection_yolov5/blob/d36c3d124bfee99c94b7a462aa4a6c357d419f6f/LICENSE). That repository uses AGPL-3.0. The model authors have confirmed redistribution of `yolo_model.pt` subject to AGPL-3.0. The SSC integration licensing boundary remains subject to pre-merge audit. See [Ultralytics licensing](https://www.ultralytics.com/license).
-- Neither checkpoint is bundled in the wheel or source distribution. The [registry](ssc/models.json) identifies the files by SHA-256. A download link or verified digest confers no additional rights.
+- **U-Net**. J. Chen and Y. Wang hold the rights to the U-Net implementation and weights identified by SSC. The network in `ssc/neural.py` follows [Automated Sunspot Segmentation](https://github.com/cjing00923/Automated-Sunspot-Segmentation). The rights holders have confirmed redistribution of both the implementation and `unet_model.pth` under BSD-2-Clause.
+- The trained checkpoint is not bundled in the wheel or source distribution. The [registry](ssc/models.json) identifies `unet_model.pth` by SHA-256. A download link or verified digest confers no additional rights.
 
 ## Scientific references and data
 

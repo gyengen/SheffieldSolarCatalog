@@ -28,46 +28,6 @@
       "ssc_usage": "default whole-spot segmentation",
       "hosting_status": "published",
       "license": "BSD-2-Clause"
-    },
-    "yolo": {
-      "artifact_id": "yolo-sha256-720f358650424865",
-      "filename": "yolo_model.pt",
-      "size_bytes": 173554924,
-      "sha256": "720f3586504248653681b5146213493442ee00487b07e8aaba20c7d21f10d8ee",
-      "upstream_version": null,
-      "archive_doi": null,
-      "download_url": "https://github.com/gyengen/SheffieldSolarCatalog/releases/download/models-2026-12-15/yolo_model.pt",
-      "reference_repository_license": "AGPL-3.0",
-      "reference_license_url": "https://github.com/cjing00923/cjing00923-sunspot_group_detection_yolov5/blob/d36c3d124bfee99c94b7a462aa4a6c357d419f6f/LICENSE",
-      "redistribution_permissions": "confirmed by model authors, subject to AGPL-3.0",
-      "paper_checkpoint_identity": "unconfirmed",
-      "architecture": "YOLOv5x",
-      "role": "Group bounding boxes and class scores",
-      "format": "PyTorch checkpoint with serialized DetectionModel",
-      "channels_in": 3,
-      "class_order": [
-        "A",
-        "B",
-        "C",
-        "D",
-        "E",
-        "F",
-        "G",
-        "H",
-        "J"
-      ],
-      "parameters": 86271646,
-      "state_tensors": 745,
-      "epoch": null,
-      "stored_epoch_field": -1,
-      "stored_timestamp": "2025-04-27T02:32:36.844592",
-      "training_configuration": {
-        "epochs": 30,
-        "batch_size": 9,
-        "image_size": 1024
-      },
-      "ssc_usage": "optional HARP coverage check only",
-      "hosting_status": "published"
     }
   },
   "inference_note": {
@@ -82,20 +42,10 @@
       "files_sha256": {
         "predict_all.py": "bea244e4f73de57676531d08576fedf72269f45d8f3e6c9a9898095b56f22b7e",
         "Umbra_and_Penumbra/peak_all.py": "921f054ef9d0412050c5af734374c63a3d89aa5288b412d2afa1981c6095243a",
-        "Umbra_and_Penumbra/k_all.py": "b59d01962a3f2b62b1866c5692f703941a863e2183582bc3836ca3c9f0f90fbd",
+        "Umbra_and_Penumbra/k_all.py": "b59d01962a3f2b62b1866c5692f73941a863e2183582bc3836ca3c9f0f0fbd",
         "image_processing/mask.py": "1f9530c617406be51b18c52c41b251d8085df06fb0aa57712df618cf5eff55b2",
         "dataset/data/hmi.ssc.gray.continuum.20100701_120041.png": "033be45605e2b909bb46efb7b65a1d45cc9277329828b8c0fded7357c6c9f827",
         "dataset/label/hmi.ssc.mask.continuum.20100701_120041.png": "60570a036705a53b6b0c1627689b566c9514ed687c22391b251336e393a52f55"
-      }
-    },
-    "group_detector": {
-      "repository": "https://github.com/cjing00923/cjing00923-sunspot_group_detection_yolov5",
-      "commit": "d36c3d124bfee99c94b7a462aa4a6c357d419f6f",
-      "files_sha256": {
-        "dectet_sunspotgroup.py": "7b11b84798d4b6bd61c47121094e021a9928aa9400782fa125c12914ff0a5ea8",
-        "dataset/yolov5x.yaml": "be0ab09ce10969bddfc79312510c43983c3339bff6f159ccd6d8643b15c223b7",
-        "models/common.py": "58a7e9646943f2ec98358e5eab138dbc461d401288b65a91ffdbaa6ba2f6a403",
-        "models/yolo.py": "4ead36d1ffc21c7c205c9f12807c287e75ff91009d93756a11efb8df67e90ccf"
       }
     },
     "hmi_example": {
@@ -121,12 +71,6 @@
       "tile_stride": 1024,
       "overlap": 0,
       "threshold_gt": 0.5
-    },
-    "yolo_command_line": {
-      "input_size": 1024,
-      "confidence_gt": 0.25,
-      "iou": 0,
-      "max_det": 1000
     }
   },
   "verified_baseline": {

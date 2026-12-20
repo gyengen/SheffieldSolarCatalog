@@ -10,7 +10,7 @@ Follow how SSC transforms raw observations from the Helioseismic and Magnetic Im
 | [**2. Sunspot segmentation**](../MODEL_CARD.md) | Whole spots and umbrae | U-Net whole-spot probability blending, 15% relative-contrast K-means umbra separation, and limitations. |
 | [**3. Area, coordinates, and magnetic flux**](measurements.md) | Calibrated measurements | Limb-darkening correction, spherical Jacobian surface area, heliographic coordinates, LOS-to-radial flux, and the 1 July 2023 reference observation. |
 | [**4. Magnetic structure and potential fields**](../POTENTIAL.md) | Experimental coronal modelling | Current-free planar FFT solver, polarity inversion line (PIL) diagnostics, decay index, and quality flags. |
-| [**5. Model provenance and checks**](../MODEL_RELEASE.md) | Weights and diagnostics | Checkpoint provenance, mirror/checksum overrides, and the optional YOLOv5x HARP coverage check. |
+| [**5. Model provenance and checks**](../MODEL_RELEASE.md) | Weights and overrides | Checkpoint provenance, SHA-256 verification, and cache/mirror environment overrides. |
 
 [Start with Stage 1: Image alignment and HARP membership →](../ALIGNMENT.md)
 

@@ -2,6 +2,7 @@
 
 ## 0.2.0.dev22 · 20 December 2026
 
+- Remove the unused optional AGPL-3.0 YOLOv5x coverage check (`ssc/yolo_check.py`, `ssc/_yolo.py`, `ssc/_yolo_weights.py`) and `yolo_model.pt` release asset so `sheffield-solar-catalog` distributes cleanly under `BSD-2-Clause AND BSD-3-Clause` (declared via PEP 639 `license` in `pyproject.toml` and `CITATION.cff`).
 - Fix Python API documentation rendering: expose inherited `Analysis` methods and public properties on `Catalog`, `CatalogIndex`, `SunspotGroup`, `Observation`, `HarpPatch`, and `PlotStyle`; clean up class docstrings; hide private `Observation._prepared` from `__init__`; and update `CITATION.cff` / `CITATION.bib`.
 - Fix documentation accuracy against the codebase across `PARAMETERS.md`, `CONFIGURATION.md`, `DATA_DICTIONARY.md`, `workflow.md`, `REPRODUCIBILITY.md`, `POTENTIAL.md`, `MODEL_CARD.md`, `MODEL_RELEASE.md`, `TESTING.md`, `VERIFICATION.md`, and `performance.md`.
 - Enable MathJax rendering for LaTeX equations across Scientific methods, upgrade `examples/01_catalogue.ipynb` and `examples/02_validation.ipynb` (clean HTML tables, no `assert` statements), and polish onboarding, Research workflow, and Case studies for consistent flow and navigation.

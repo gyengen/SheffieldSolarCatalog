@@ -21,7 +21,7 @@ For `hmi.Mharp_720s` bitmap files, SSC converts the parent CCD reference pixel, 
 | `33` | Weak-field member of this HARP | **Yes** |
 | `34` | Strong-field member of this HARP | **Yes** |
 
-SSC intersects the full-disc U-Net prediction with finite continuum samples and member pixels (`33` and `34`) of each **NOAA-numbered** HARP before labelling connected components. The optional YOLOv5x coverage check uses the same membership rule (including unnumbered HARPs). An independent overlap diagnostic still flags any remaining pixels shared between numbered regions (`overlapping_harp` in `quality_flags` and `alignment.shared_spot_pixels` in `catalog_metadata.json`).
+SSC intersects the full-disc U-Net prediction with finite continuum samples and member pixels (`33` and `34`) of each **NOAA-numbered** HARP before labelling connected components. An independent overlap diagnostic still flags any remaining pixels shared between numbered regions (`overlapping_harp` in `quality_flags` and `alignment.shared_spot_pixels` in `catalog_metadata.json`).
 
 ## Error handling
 
