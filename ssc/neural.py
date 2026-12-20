@@ -1,3 +1,7 @@
+# SPDX-License-Identifier: BSD-2-Clause
+# Copyright (c) 2026, Norbert G. Gyenge
+# U-Net architecture adapted from Automated Sunspot Segmentation (J. Chen and Y. Wang, BSD-2-Clause).
+# See LICENSE and THIRD_PARTY_NOTICES.md for full licence terms.
 """Reference U-Net inference and automatic checkpoint retrieval."""
 
 from __future__ import annotations

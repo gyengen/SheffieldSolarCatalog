@@ -1,3 +1,7 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2013-2015, P. M. Neila (upstream MorphSnakes)
+# SSC adaptations Copyright (c) 2026, Norbert G. Gyenge
+# See THIRD_PARTY_NOTICES.md for the full BSD-3-Clause notice.
 """Morphological Chan-Vese active contours (2D).
 
 Reduced from the ``morphsnakes`` module by P. Marquez Neila
