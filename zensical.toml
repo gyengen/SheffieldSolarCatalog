@@ -58,10 +58,11 @@ nav = [
     { "Data dictionary" = "DATA_DICTIONARY.md" }
   ] },
   { Verification = [
-    { "Verification results" = "VERIFICATION.md" },
-    { "Checking measurements" = "gallery/02_validation.ipynb" },
-    { "Verify your installation" = "TESTING.md" },
-    { "Known limitations" = "KNOWN_ISSUES.md" }
+    { "Overview" = "verification/index.md" },
+    { "1. Verification results" = "VERIFICATION.md" },
+    { "2. Running the test suite" = "TESTING.md" },
+    { "3. Checking measurements" = "gallery/02_validation.ipynb" },
+    { "4. Known limitations" = "KNOWN_ISSUES.md" }
   ] },
   { Performance = "performance.md" },
   { About = [

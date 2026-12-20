@@ -1,19 +1,8 @@
 # SSC Verification
 
-Run `ssc self-test` to check your installation. Use `--offline` to skip acquisition or `--refresh` to request a new JSOC export. Open the reported HTML file to review capabilities and expand individual modules.
+Run `ssc self-test` to check your installation. Use `--offline` to skip acquisition or `--refresh` to request a new JSOC export. Open the reported HTML file to review capabilities and expand individual modules. See the [verification overview](docs/verification/index.md) for what the evidence covers and its limits.
 
-## What the evidence covers
-
-| Evidence | What was checked | What remains open |
-| --- | --- | --- |
-| Controlled inputs | Known geometries, split thresholds, parent assignment, catalogue arithmetic and analytic magnetic fields | Detection accuracy and physical realism on the Sun |
-| Archived HMI data | File identity, registration, geometry, area estimators and replay on one exposure | Behaviour across different dates, disc positions and levels of activity |
-| Released checkpoint | Digest, strict loading and finite output on a controlled ramp | Training provenance, calibration and performance against independent masks |
-| Operational checks | Configuration, acquisition paths, interruption and recovery | Remote service availability and hardware-specific checks skipped in each run |
-
-The [worked HMI examples](docs/gallery/index.md#real-hmi-observation) process the archived exposure with the trained U-Net. They illustrate the resulting products separately from the counted cases below.
-
-## Table 2. Verification by objective
+## Verification by objective
 
 The recorded results below are for SSC 0.2.0.dev14, not the current development version. Each column pair represents a separate installed-wheel run. Both used Python 3.12.16 on Linux with CPU PyTorch and PyArrow. Neither had failures, blocked cases or execution errors.
 
