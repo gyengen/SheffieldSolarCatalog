@@ -1837,10 +1837,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#ssc.Observation--attributes" class="md-nav__link">
+  <a href="#ssc.Observation.from_files" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Attributes
+        from_files
       </span>
     </span>
   </a>
@@ -1876,10 +1876,21 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#ssc.HarpPatch--attributes" class="md-nav__link">
+  <a href="#ssc.HarpPatch.is_numbered" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Attributes
+        is_numbered
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ssc.HarpPatch.from_file" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        from_file
       </span>
     </span>
   </a>
@@ -1910,6 +1921,23 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="ssc.PlotStyle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ssc.PlotStyle.replace" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        replace
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2503,10 +2531,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#ssc.Observation--attributes" class="md-nav__link">
+  <a href="#ssc.Observation.from_files" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Attributes
+        from_files
       </span>
     </span>
   </a>
@@ -2542,10 +2570,21 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#ssc.HarpPatch--attributes" class="md-nav__link">
+  <a href="#ssc.HarpPatch.is_numbered" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Attributes
+        is_numbered
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ssc.HarpPatch.from_file" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        from_file
       </span>
     </span>
   </a>
@@ -2576,6 +2615,23 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="ssc.PlotStyle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ssc.PlotStyle.replace" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        replace
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2611,26 +2667,25 @@
 
 
 <h1 id="4-data-classes-and-options">4. Data classes and options<a class="headerlink" href="#4-data-classes-and-options" title="Permanent link">&para;</a></h1>
-<p>In a constructor signature, <code>&lt;factory&gt;</code> creates a fresh default for each instance.</p>
+<p>In a constructor signature, <code>&lt;factory&gt;</code> creates a fresh default container for each instance.</p>
 <h2 id="ssc.Observation">ssc.Observation<a class="headerlink" href="#ssc.Observation" title="Permanent link">&para;</a></h2>
 <p><strong>Inspect one exposure</strong></p>
 <details class="ssc-signature"><summary>Full signature</summary>
 <pre><code>ssc.Observation(
-    time: &#x27;datetime&#x27;,
-    continuum: &#x27;object&#x27;,
-    magnetogram: &#x27;object&#x27;,
-    harps: &#x27;list&#x27; = &lt;factory&gt;,
-    _prepared: &#x27;dict&#x27; = &lt;factory&gt;,
+    time: datetime,
+    continuum: object,
+    magnetogram: object,
+    harps: list = &lt;factory&gt;,
 )</code></pre>
 </details>
 
-<p>An observation joins the continuum, magnetogram and patches by time. <a href="../data/#ssc.load">Load local HMI files</a> to inspect the available regions before processing.</p>
+<p>An observation joins one continuum image, one magnetogram, and matched HARP patches by UTC time. <a href="../data/#ssc.load">Load local HMI files</a> to inspect the available regions before processing.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">for</span> <span class="n">obs</span> <span class="ow">in</span> <span class="n">ssc</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"hmi"</span><span class="p">):</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">obs</span><span class="o">.</span><span class="n">time</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">obs</span><span class="o">.</span><span class="n">harps</span><span class="p">))</span>
 </span></code></pre></div>
-<p>The observation time is UTC. Check the <a href="../../start/online/">nominal slot and exposure time</a> if a timestamp appears offset.</p>
+<p>The observation time is UTC (<code>DATE-OBS</code>). See <a href="../../DATA_DICTIONARY/">3. Data dictionary</a> for the distinction between nominal <code>T_REC</code> slots and <code>DATE-OBS</code> exposure times.</p>
 
 
 <div class="doc doc-object doc-class">
@@ -2642,18 +2697,67 @@
 
 
 
-        <p>Continuum + magnetogram + HARP patches for one moment in time.</p>
-<p>Build one with :func:<code>ssc.download</code>, :func:<code>ssc.load</code>, or directly from
-files::</p>
-<div class="language-text highlight"><pre><span></span><code>obs = ssc.Observation.from_files(
-    continuum="hmi.ic_45s....continuum.fits",
-    magnetogram="hmi.m_45s....magnetogram.fits",
-    harp=["hmi.Mharp_720s.1234....bitmap.fits", ...])
-</code></pre></div>
-<h4 id="ssc.Observation--attributes">Attributes<a class="headerlink" href="#ssc.Observation--attributes" title="Permanent link">&para;</a></h4>
-<p>time : observation time (UTC datetime).
-continuum, magnetogram : <code>sunpy.map.Map</code> objects (raw, unprepared).
-harps : list of :class:<code>HarpPatch</code>.</p>
+        <p>Continuum image, magnetogram, and HARP patches for one moment in time.</p>
+<p>Build one with <code>ssc.download()</code>, <code>ssc.load()</code>, or directly from FITS files
+using <code>Observation.from_files()</code>.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="ssc.Observation.time">time</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Observation time (UTC <code>datetime</code>).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="ssc.Observation.continuum">continuum</span></code></td>
+            <td>
+                  <code><span title="object">object</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Raw <code>sunpy.map.Map</code> continuum image.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="ssc.Observation.magnetogram">magnetogram</span></code></td>
+            <td>
+                  <code><span title="object">object</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Raw <code>sunpy.map.Map</code> line-of-sight magnetogram.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="ssc.Observation.harps">harps</span></code></td>
+            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>List of <code>HarpPatch</code> objects matched to this exposure.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -2679,6 +2783,28 @@ harps : list of :class:<code>HarpPatch</code>.</p>
 <div class="doc doc-object doc-function">
 
 
+<h3 id="ssc.Observation.from_files" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">from_files</span><span class="p">(</span><span class="n">continuum</span><span class="p">,</span> <span class="n">magnetogram</span><span class="p">,</span> <span class="n">harp</span><span class="o">=</span><span class="p">())</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+<a href="#ssc.Observation.from_files" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Build an <code>Observation</code> from continuum, magnetogram, and HARP FITS paths.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
 <h3 id="ssc.Observation.prepared" class="doc doc-heading">
             <code class="highlight language-python"><span class="n">prepared</span><span class="p">()</span></code>
 
@@ -2687,7 +2813,7 @@ harps : list of :class:<code>HarpPatch</code>.</p>
 
     <div class="doc doc-contents ">
 
-        <p><code>(continuum, magnetogram)</code> ready for detection (cached).</p>
+        <p>Return <code>(continuum, magnetogram)</code> maps rotated and calibrated for detection (cached).</p>
 
 
     </div>
@@ -2704,24 +2830,24 @@ harps : list of :class:<code>HarpPatch</code>.</p>
 <p><strong>Identify numbered patches</strong></p>
 <details class="ssc-signature"><summary>Full signature</summary>
 <pre><code>ssc.HarpPatch(
-    noaa: &#x27;int&#x27;,
-    harpnum: &#x27;int&#x27;,
-    time: &#x27;datetime&#x27;,
-    bottom_left: &#x27;tuple&#x27;,
-    top_right: &#x27;tuple&#x27;,
-    bitmap: &#x27;np.ndarray&#x27;,
-    crota2: &#x27;float&#x27; = 0.0,
-    geometry: &#x27;dict&#x27; = &lt;factory&gt;,
+    noaa: int,
+    harpnum: int,
+    time: datetime,
+    bottom_left: tuple,
+    top_right: tuple,
+    bitmap: np.ndarray,
+    crota2: float = 0.0,
+    geometry: dict = &lt;factory&gt;,
 )</code></pre>
 </details>
 
-<p>A HARP number identifies a patch. Its NOAA assignment can be absent. Use the boolean <code>is_numbered</code> before selecting an active region.</p>
+<p>A HARP number identifies an HMI Active Region Patch; its NOAA assignment may be absent (<code>0</code>). Check <code>is_numbered</code> before selecting active regions for SSC processing.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">for</span> <span class="n">obs</span> <span class="ow">in</span> <span class="n">ssc</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"hmi"</span><span class="p">):</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="nb">print</span><span class="p">([(</span><span class="n">p</span><span class="o">.</span><span class="n">harpnum</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">noaa</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">obs</span><span class="o">.</span><span class="n">harps</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">is_numbered</span><span class="p">])</span>
 </span></code></pre></div>
-<p>A missing bitmap image can raise <code>ValueError</code> when reading a patch. Check the <a href="../../ALIGNMENT/">alignment requirements</a> before interpreting membership.</p>
+<p>A missing bitmap image raises <code>ValueError</code> when reading a patch. See <a href="../../ALIGNMENT/">1. Image alignment and HARP membership</a> for alignment and bitmap-code rules.</p>
 
 
 <div class="doc doc-object doc-class">
@@ -2736,14 +2862,108 @@ harps : list of :class:<code>HarpPatch</code>.</p>
         <p>One HARP (HMI Active Region Patch) at one time.</p>
 <p>Only patches with a NOAA number are used by SSC, which is what gives every
 sunspot group its name.</p>
-<h4 id="ssc.HarpPatch--attributes">Attributes<a class="headerlink" href="#ssc.HarpPatch--attributes" title="Permanent link">&para;</a></h4>
-<p>noaa, harpnum : NOAA active-region number and HARP number.
-time : HARP record time.
-bottom_left, top_right : bounding box <code>(x, y)</code> in the <em>raw</em> HMI pixel
-    frame, as stored in the HARP header.
-bitmap : the HMI bitmap. Codes 33 and 34 identify members of this HARP.
-crota2 : orientation of the bitmap (degrees); 180 means the raw image is
-    upside down relative to the prepared (north-up) images.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="ssc.HarpPatch.noaa">noaa</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>NOAA active-region number (<code>0</code> when unnumbered).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="ssc.HarpPatch.harpnum">harpnum</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>HMI Active Region Patch number.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="ssc.HarpPatch.time">time</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>HARP record time (UTC <code>datetime</code>).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="ssc.HarpPatch.bottom_left">bottom_left</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Bounding-box lower-left <code>(x, y)</code> corner in raw HMI pixels.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="ssc.HarpPatch.top_right">top_right</span></code></td>
+            <td>
+                  <code><span title="tuple">tuple</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Bounding-box upper-right <code>(x, y)</code> corner in raw HMI pixels.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="ssc.HarpPatch.bitmap">bitmap</span></code></td>
+            <td>
+                  <code><span title="numpy.ndarray">ndarray</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>HMI bitmap array. Codes <code>33</code> and <code>34</code> identify members of this HARP.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="ssc.HarpPatch.crota2">crota2</span></code></td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Orientation of the bitmap in degrees (<code>180</code> means inverted relative to north-up).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="ssc.HarpPatch.geometry">geometry</span></code></td>
+            <td>
+                  <code><span title="dict">dict</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Header metadata used for TAN projection alignment.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
 
 
 
@@ -2763,8 +2983,52 @@ crota2 : orientation of the bitmap (degrees); 180 means the raw image is
 
 
 
+<div class="doc doc-object doc-attribute">
 
 
+
+<h3 id="ssc.HarpPatch.is_numbered" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">is_numbered</span><span class="p">:</span> <span class="nb">bool</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+<a href="#ssc.HarpPatch.is_numbered" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return <code>True</code> if the HARP has a non-zero NOAA active-region number.</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ssc.HarpPatch.from_file" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">from_file</span><span class="p">(</span><span class="n">path</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+<a href="#ssc.HarpPatch.from_file" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Read a HARP bitmap FITS file and return a <code>HarpPatch</code>.</p>
+
+
+    </div>
+
+</div>
 
 <div class="doc doc-object doc-function">
 
@@ -2809,13 +3073,13 @@ crota2 : orientation of the bitmap (degrees); 180 means the raw image is
 )</code></pre>
 </details>
 
-<p>Pass a <code>PlotStyle</code> to a plan to change image size, resolution and contour colours. These settings affect rendering only.</p>
+<p>Pass a <code>PlotStyle</code> to <code>plan()</code>, <code>run()</code>, <code>example()</code>, <code>Catalog.save()</code>, <code>CatalogIndex.export()</code>, <code>SunspotGroup.plot()</code>, or <code>plot_full_disk()</code> to customise figure size, DPI, grid spacing, colours, colormaps, and watermarks. Use <code>style.replace(...)</code> to derive modified copies.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">style</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">PlotStyle</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">png_dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">request</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span><span class="s2">"2023-07-01 11:59:23"</span><span class="p">,</span> <span class="n">local</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">style</span><span class="p">)</span>
 </span></code></pre></div>
-<p>During planning an invalid figure size raises <code>ValueError</code>. A dictionary in place of a <code>PlotStyle</code> raises <code>TypeError</code>.</p>
+<p>During planning an invalid figure size raises <code>ValueError</code>, and passing a plain <code>dict</code> instead of a <code>PlotStyle</code> raises <code>TypeError</code>.</p>
 
 
 <div class="doc doc-object doc-class">
@@ -2826,6 +3090,8 @@ crota2 : orientation of the bitmap (degrees); 180 means the raw image is
     <div class="doc doc-contents first">
 
 
+
+        <p>Figure layout, resolution, colour, and watermark settings.</p>
 
 
 
@@ -2848,6 +3114,24 @@ crota2 : orientation of the bitmap (degrees); 180 means the raw image is
 
 
 
+<div class="doc doc-object doc-function">
+
+
+<h3 id="ssc.PlotStyle.replace" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">replace</span><span class="p">(</span><span class="o">**</span><span class="n">changes</span><span class="p">)</span></code>
+
+<a href="#ssc.PlotStyle.replace" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return a new <code>PlotStyle</code> with the specified fields overridden.</p>
+
+
+    </div>
+
+</div>
+
 
 
   </div>
@@ -2866,13 +3150,13 @@ crota2 : orientation of the bitmap (degrees); 180 means the raw image is
 )</code></pre>
 </details>
 
-<p>Pass this option as <code>extrapolation</code> on a streaming request. Heights are in megametres. Height zero is included for integration. The model estimates fields above fixed footprints. See <a href="../../POTENTIAL/">magnetic modelling</a> for assumptions.</p>
+<p>Pass this options dataclass as <code>extrapolation</code> to <code>plan()</code> or <code>run()</code>, or pass its keyword fields directly to <code>region.extrapolate(...)</code>. Calling <code>region.extrapolate(...)</code> returns a <code>Profiles</code> object with <code>measure()</code>, <code>plot(height_mm=..., component=...)</code>, <code>plot_profile(metric)</code>, and <code>plot_decay_index()</code>. Heights are in megametres (Mm) and height <code>0</code> is always included for integration. See <a href="../../POTENTIAL/">4. Magnetic structure and potential fields</a>.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">field</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">PotentialField</span><span class="p">(</span><span class="n">heights_mm</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">targets</span><span class="o">=</span><span class="p">(</span><span class="s2">"region"</span><span class="p">,))</span>
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">request</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span><span class="s2">"2023-07-01 11:59:23"</span><span class="p">,</span> <span class="n">local</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">extrapolation</span><span class="o">=</span><span class="n">field</span><span class="p">)</span>
 </span></code></pre></div>
-<p>Non-finite, negative or non-increasing heights raise <code>ValueError</code>. Creating a plan does not compute the field.</p>
+<p>Non-finite, negative, or non-increasing heights, unknown <code>targets</code>/<code>columns</code>, non-boolean <code>save_cube</code>, or an invalid <code>device</code> (<code>"auto"</code>, <code>"cpu"</code>, or <code>"cuda"</code> only) raise <code>ValueError</code>. Creating a plan does not compute the field.</p>
 
 
 <div class="doc doc-object doc-class">

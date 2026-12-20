@@ -2499,19 +2499,19 @@
 
 
 <h1 id="4-long-runs-and-recovery">4. Long runs and recovery<a class="headerlink" href="#4-long-runs-and-recovery" title="Permanent link">&para;</a></h1>
-<p>When you run a time series with <code>ssc.plan(...).run()</code> or <code>ssc.run(...)</code>, SSC processes <strong>one observation at a time</strong> and commits each completed slot immediately to an internal index (<code>.ssc/index.sqlite</code>). If your laptop sleeps, a network request drops, or a job hits a cluster time limit, completed work is preserved.</p>
+<p>By default (<code>streaming=True</code>), <code>ssc.plan(...).run()</code> and <code>ssc.run(...)</code> run in <strong>streaming mode</strong>: SSC processes <strong>one observation slot at a time</strong> and commits each completed slot immediately to an internal index (<code>.ssc/index.sqlite</code>) rather than holding every image in memory (<code>streaming=False</code> or <code>ssc.download()</code> + <code>ssc.contour()</code>). If your laptop sleeps, a network request drops, or a cluster job hits a wall-time limit, all completed work is preserved.</p>
 <h2 id="1-resume-an-interrupted-run">1. Resume an interrupted run<a class="headerlink" href="#1-resume-an-interrupted-run" title="Permanent link">&para;</a></h2>
 <p>To continue an interrupted run, either re-run the exact same Python script (with <code>resume=True</code>, the default) or run <code>ssc resume</code> from the terminal:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ssc<span class="w"> </span>resume<span class="w"> </span>research-july
 </span></code></pre></div>
-<p>SSC skips observations that are already committed, re-requests only missing or incomplete slots, and rebuilds the public <code>catalog.csv</code>, <code>catalog.sqlite</code>, and <code>report.html</code> snapshots once finished.</p>
+<p>SSC skips observations that are already committed, re-requests only missing or incomplete slots, and rebuilds the public <code>catalog.csv</code>, <code>catalog.sqlite</code>, and <code>report.html</code> snapshots once finished. Call <code>ssc.enable_logging("INFO")</code> in Python scripts if you want detailed per-slot progress logs during long runs.</p>
 <blockquote>
-<p><strong>Starting fresh in a populated folder?</strong> Pass <code>resume=False</code> to write a new run into a separate <code>run-...</code> subfolder inside <code>out_dir</code> without overwriting earlier results. If you change scientific settings (such as time range, <code>quality</code>, or model weights), use a new <code>out_dir</code>.</p>
+<p><strong>Starting fresh in a populated folder?</strong> Pass <code>resume=False</code> to write a new run into a separate <code>run-&lt;id&gt;</code> subfolder inside <code>out_dir</code> without overwriting earlier results. If you change scientific settings (such as time range, cadence, <code>quality</code>, or model weights), use a new <code>out_dir</code>.</p>
 </blockquote>
 <h2 id="2-handle-failed-or-missing-slots">2. Handle failed or missing slots<a class="headerlink" href="#2-handle-failed-or-missing-slots" title="Permanent link">&para;</a></h2>
-<p>By default (<code>strict=False</code>), SSC logs individual slot errors and continues processing the rest of the time series, recording any gaps in <code>catalog.failure_table()</code> (see <a href="../guide/analyse/#1-reopen-and-verify-completeness">Inspect, analyse, and export</a>). If you prefer a run to stop immediately on the first error, pass <code>strict=True</code> (or <code>--strict</code> on the CLI).</p>
+<p>By default (<code>strict=False</code>), SSC logs individual slot errors and continues processing the rest of the time series, recording any gaps in <code>catalog.failure_table()</code> (see <a href="../guide/analyse/#1-reopen-and-verify-completeness">3. Inspect, analyse, and export</a>). If you prefer a run to stop immediately on the first error, pass <code>strict=True</code> (or <code>--strict</code> on the CLI).</p>
 <h2 id="3-move-raw-data-or-clean-up-temporary-files">3. Move raw data or clean up temporary files<a class="headerlink" href="#3-move-raw-data-or-clean-up-temporary-files" title="Permanent link">&para;</a></h2>
-<p>For example, if you move your raw <code>hmi/</code> FITS archive to another folder such as <code>/archive/hmi</code>, update the catalogue's internal file paths by SHA-256 checksum without re-running inference:</p>
+<p>If you move your raw <code>hmi/</code> FITS archive to another folder such as <code>/archive/hmi</code>, update the catalogue's internal file paths by SHA-256 checksum without re-running inference:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="s2">"research-july"</span><span class="p">)</span>
@@ -2529,7 +2529,7 @@
 <ul>
 <li>Use <code>catalog.iter_measurements()</code> instead of <code>catalog.measure()</code> to stream measurement tables in chunks without loading everything into memory.</li>
 <li>Use <code>catalog.iter_files()</code> instead of <code>catalog.files</code> to iterate over exported product paths lazily.</li>
-<li>On HPC clusters (e.g. Slurm), give each worker a distinct time range and a separate <code>out_dir</code>, then combine exported tables after verifying coverage.</li>
+<li>On HPC clusters (e.g. Slurm), give each worker a distinct time range, a separate <code>out_dir</code>, and either a separate <code>data_dir</code> per worker or pre-downloaded FITS files read with <code>local=True</code> (avoid pointing concurrent JSOC-downloading workers at the same writable <code>data_dir</code>). Combine exported tables after verifying coverage.</li>
 </ul>
 <hr />
 <p><a href="../REPRODUCIBILITY/">Next: 5. Reproduce and share →</a></p>

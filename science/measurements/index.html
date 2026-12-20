@@ -1589,6 +1589,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Prepare a common image grid">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#correct-limb-darkening" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Correct limb darkening
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2454,6 +2471,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Prepare a common image grid">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#correct-limb-darkening" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Correct limb darkening
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2521,44 +2555,57 @@
 
 
 <h1 id="3-area-coordinates-and-magnetic-flux">3. Area, coordinates, and magnetic flux<a class="headerlink" href="#3-area-coordinates-and-magnetic-flux" title="Permanent link">&para;</a></h1>
-<p>Once the continuum, magnetogram, and HARP bitmaps are aligned and segmented, SSC corrects continuum limb darkening and computes heliographic coordinates, surface areas, and radial magnetic field estimates.</p>
+<p>Once the continuum image, magnetogram, and HARP bitmaps are aligned and segmented, SSC corrects continuum limb darkening and computes heliographic coordinates, surface areas, and radial magnetic field estimates.</p>
 <h2 id="prepare-a-common-image-grid">Prepare a common image grid<a class="headerlink" href="#prepare-a-common-image-grid" title="Permanent link">&para;</a></h2>
-<p>SSC rotates each image north up and checks grid alignment (see <a href="../../ALIGNMENT/">Image alignment and HARP membership</a>). Use array indices <code>[y, x]</code> for row and column; the world coordinate system (WCS) expects pixel coordinates in <code>(x, y)</code> order. SSC transforms the unweighted centroid of each mask to helioprojective coordinates, then to Stonyhurst latitude and longitude.</p>
-<p>For the continuum, let ρ be distance from the apparent disc centre divided by the apparent solar radius in pixels. With <strong>q = √(1 − ρ²)</strong>, SSC corrects limb darkening using wavelength-dependent coefficients u and v:</p>
-<blockquote>
-<p>I<sub>corrected</sub> = I<sub>observed</sub> / (1 − u − v + uq + vq²)</p>
-</blockquote>
-<p>SSC excludes continuum pixels beyond 0.99 solar radii. The alignment checks do not correct for solar rotation between exposures.</p>
+<p>SSC rotates each image north up and checks grid alignment (see <a href="../../ALIGNMENT/">1. Image alignment and HARP membership</a>). Array indices use <code>[y, x]</code> (row, column), whereas the World Coordinate System (WCS) expects pixel coordinates in <code>(x, y)</code> order. SSC transforms each mask's unweighted pixel centroid to helioprojective coordinates and then to Stonyhurst heliographic latitude and longitude. Alignment checks do not compensate for solar rotation between exposures.</p>
+<h3 id="correct-limb-darkening">Correct limb darkening<a class="headerlink" href="#correct-limb-darkening" title="Permanent link">&para;</a></h3>
+<p>For the continuum image, let <span class="arithmatex">\(\rho = r / R_{\odot,\text{px}}\)</span> be radial distance from apparent disc centre divided by the apparent solar radius in pixels, and let <span class="arithmatex">\(q = \sqrt{1 - \rho^2}\)</span>. SSC divides out solar limb darkening using wavelength-dependent quadratic coefficients <span class="arithmatex">\(u\)</span> and <span class="arithmatex">\(v\)</span> (Cox 2000, <em>Allen's Astrophysical Quantities</em>):</p>
+<div class="arithmatex">\[
+I_{\text{corrected}} = \frac{I_{\text{observed}}}{1 - u - v + u q + v q^2}
+\]</div>
+<p>SSC masks continuum pixels beyond <span class="arithmatex">\(0.99\,R_\odot\)</span> (and magnetogram pixels beyond <span class="arithmatex">\(1.0\,R_\odot\)</span>).</p>
 <h2 id="measure-the-surface-area">Measure the surface area<a class="headerlink" href="#measure-the-surface-area" title="Permanent link">&para;</a></h2>
-<p>The projected footprint <code>n_pixels</code> counts image pixels. For surface area, let B and L be heliographic latitude and longitude in radians. A subscript x or y denotes a centred derivative per image pixel. SSC wraps each local longitude difference to the shortest angle before differentiation:</p>
-<blockquote>
-<p>J = cos(B) |L<sub>x</sub>B<sub>y</sub> − L<sub>y</sub>B<sub>x</sub>|</p>
-</blockquote>
-<p>Sum J over the mask to obtain solid angle Ω in steradians. The implementation uses degrees for the gradients and converts the sum by (π/180)². With R = 695,700 km, the surface area is <strong>R²Ω</strong> in km² or <strong>10⁶Ω / (2π)</strong> in millionths of a solar hemisphere (MSH). Applying another foreshortening factor would count the projection twice.</p>
-<p>The second estimator splits the four transformed corners of each pixel into two spherical triangles. A missing central coordinate or an invalid neighbour required for a centred derivative makes the Jacobian pixel area undefined. Longitude is singular at an exact pole. The corner estimator requires four finite transformed corners. Any missing geometric contribution makes the total for the affected estimator undefined. Both methods share the mask and WCS. In the <a href="../../gallery/geometry/">worked example</a>, the same 7,235 pixels give 388.401141 and 388.401114 MSH. Their agreement tests numerical consistency for this spot; it cannot establish the accuracy of the mask or of the WCS itself.</p>
+<p>The projected footprint <code>n_pixels</code> counts image pixels. For solar surface area, let <span class="arithmatex">\(B\)</span> and <span class="arithmatex">\(L\)</span> be heliographic latitude and longitude in radians, with subscripts <span class="arithmatex">\(x\)</span> and <span class="arithmatex">\(y\)</span> denoting centred finite differences per pixel (wrapping each local longitude difference to the shortest angle across <span class="arithmatex">\(0^\circ / 360^\circ\)</span>):</p>
+<div class="arithmatex">\[
+J = \cos(B)\,\left|\frac{\partial L}{\partial x}\frac{\partial B}{\partial y} - \frac{\partial L}{\partial y}\frac{\partial B}{\partial x}\right|
+\]</div>
+<p>Summing <span class="arithmatex">\(J\)</span> over all mask pixels yields the solid angle <span class="arithmatex">\(\Omega\)</span> in steradians (the implementation differentiates in degrees and converts by <span class="arithmatex">\((\pi/180)^2\)</span>). With nominal solar radius <span class="arithmatex">\(R_\odot = 695{,}700\,\text{km}\)</span>, the surface area is:</p>
+<div class="arithmatex">\[
+A_{\text{km}^2} = R_\odot^2\,\Omega, \qquad A_{\text{MSH}} = \frac{10^6\,\Omega}{2\pi}
+\]</div>
+<p>where MSH denotes millionths of a solar hemisphere. Applying an additional <span class="arithmatex">\(1/\mu\)</span> foreshortening factor would double-count the projection.</p>
+<p>An independent secondary estimator (<code>spherical_area_*</code>) splits the four WCS-transformed corners of each pixel into two spherical triangles:</p>
+<ul>
+<li>Missing central coordinates or invalid neighbours required for a centred derivative make the Jacobian pixel area undefined (longitude is singular at exact poles); the corner estimator requires four finite transformed corners. Any missing pixel contribution makes the affected estimator's total undefined.</li>
+<li>Both estimators share the same mask and WCS. In <a href="../../gallery/geometry/">1. Position and geometry</a>, the same 7,235 pixels yield <code>388.401141 MSH</code> (Jacobian) and <code>388.401114 MSH</code> (spherical corners)—confirming numerical consistency conditional on the mask and WCS, not mask accuracy.</li>
+</ul>
 <h2 id="interpret-the-coordinates">Interpret the coordinates<a class="headerlink" href="#interpret-the-coordinates" title="Permanent link">&para;</a></h2>
-<p><code>lcm_deg</code> gives the Stonyhurst longitude. SSC computes <code>lon_deg</code> as <strong>(lcm_deg + CRLN_OBS) mod 360°</strong>. When comparing longitudes, wrap their difference into [−180°, 180°). Match the observation times and coordinate conventions before interpreting a residual. <code>lat_deg</code> is the Stonyhurst latitude, while <code>theta_deg</code> is an image-plane angle from positive x towards positive y.</p>
+<ul>
+<li><code>lat_deg</code> and <code>lcm_deg</code> give Stonyhurst heliographic latitude and longitude (central meridian distance).</li>
+<li><code>lon_deg</code> gives Carrington longitude: <span class="arithmatex">\((\text{lcm\_deg} + \text{CRLN\_OBS}) \bmod 360^\circ\)</span>. Wrap longitude differences into <span class="arithmatex">\([-180^\circ, 180^\circ)\)</span> when comparing catalogues, and match observation timestamps and conventions.</li>
+<li><code>theta_deg</code> is the image-plane position angle measured from <span class="arithmatex">\(+x\)</span> towards <span class="arithmatex">\(+y\)</span>.</li>
+</ul>
 <h2 id="from-the-los-magnetogram-to-flux">From the LOS magnetogram to flux<a class="headerlink" href="#from-the-los-magnetogram-to-flux" title="Permanent link">&para;</a></h2>
-<p>HMI supplies the signed line-of-sight (LOS) field. SSC assumes a locally radial field and uses a parallel-ray approximation at each pixel. Let B₀ and L₀ be the observer latitude and Stonyhurst longitude, and B and L the pixel latitude and longitude in the same frame:</p>
-<blockquote>
-<p>p = sin(B₀) sin(B) + cos(B₀) cos(B) cos(L − L₀)</p>
-<p>B<sub>r,est</sub> = B<sub>LOS</sub> / p, for p &gt; 0</p>
-</blockquote>
-<p>Samples with p ≤ 0 remain undefined. Small p amplifies noise and sensitivity to inclined fields. The separate <code>mu</code> diagnostic uses the observer distance and the apparent separation of the <strong>centroid</strong>; it cannot undo a pixel-by-pixel conversion. Retain the original magnetogram for comparison with a catalogue reporting LOS measurements.</p>
-<p>On magnetogram rows, <code>mean</code> averages finite signed radial estimates with equal pixel weights. Magnetic flux weights each pixel by its surface area A in km². For field in gauss and flux in maxwells:</p>
-<blockquote>
-<p>Φ = 10¹⁰ Σ B<sub>r,est</sub> A</p>
-<p>Φ<sub>unsigned</sub> = 10¹⁰ Σ |B<sub>r,est</sub>| A</p>
-</blockquote>
-<p>SSC withholds flux when the mask lacks complete usable field or area samples, though a mean may still be available. Compare the <a href="../../gallery/magnetism/">magnetic example</a> with the optional <a href="../../POTENTIAL/">potential-field calculation</a>, which uses a separate remapped grid. All magnetic products are experimental.</p>
+<p>HMI supplies the signed line-of-sight (LOS) magnetic field <span class="arithmatex">\(B_{\text{LOS}}\)</span>. Under a locally radial-field assumption and parallel-ray projection at each pixel—with observer Stonyhurst latitude and longitude <span class="arithmatex">\((B_0, L_0)\)</span> and pixel coordinates <span class="arithmatex">\((B, L)\)</span>—SSC computes:</p>
+<div class="arithmatex">\[
+p = \sin(B_0)\sin(B) + \cos(B_0)\cos(B)\cos(L - L_0), \qquad B_{r,\text{est}} = \frac{B_{\text{LOS}}}{p} \quad (p &gt; 0)
+\]</div>
+<p>Pixels with <span class="arithmatex">\(p \le 0\)</span> are left undefined. Small <span class="arithmatex">\(p\)</span> near the limb amplifies noise and errors from inclined fields. The separate <code>mu</code> column records the finite-distance viewing cosine at the feature <strong>centroid</strong> and cannot invert the pixel-by-pixel conversion. Retain the raw magnetogram when comparing against LOS catalogues.</p>
+<p>On magnetogram rows, <code>mean</code> averages finite signed <span class="arithmatex">\(B_{r,\text{est}}\)</span> with equal pixel weights, whereas integrated magnetic flux weights each pixel by its surface area <span class="arithmatex">\(A_i\)</span> in <span class="arithmatex">\(\text{km}^2\)</span> (<span class="arithmatex">\(1\,\text{km}^2 = 10^{10}\,\text{cm}^2\)</span>, with <span class="arithmatex">\(B\)</span> in G and <span class="arithmatex">\(\Phi\)</span> in Mx):</p>
+<div class="arithmatex">\[
+\Phi = 10^{10} \sum_i B_{r,\text{est},i}\, A_i, \qquad \Phi_{\text{unsigned}} = 10^{10} \sum_i \left|B_{r,\text{est},i}\right| A_i
+\]</div>
+<p>SSC withholds flux if a mask lacks complete usable field or area samples, though <code>mean</code> may still be reported. Compare <a href="../../gallery/magnetism/">4. Magnetic properties</a> with <a href="../../POTENTIAL/">4. Magnetic structure and potential fields</a>, which remaps onto a local orthographic grid. <strong>All magnetic products are experimental.</strong></p>
 <h2 id="reference-observation">Reference observation<a class="headerlink" href="#reference-observation" title="Permanent link">&para;</a></h2>
-<p>The homepage shows the <strong>1 July 2023, 12:00:00 TAI</strong> SDO/HMI record. This slot corresponds to 11:59:23 UTC, and the continuum exposure began at 11:59:08.9 UTC. The full disc uses false colour and enhanced contrast for display. The outlined region is NOAA 13354, HARP 9729.</p>
+<p>The worked case studies and figures use the <strong>1 July 2023, 12:00:00 TAI</strong> SDO/HMI observation (<code>11:59:23 UTC</code> nominal slot; continuum exposure start <code>DATE-OBS</code> = <code>11:59:08.900 UTC</code>; TAI was 37 s ahead of UTC in 2023). The highlighted active region is <strong>NOAA 13354 (HARP 9729)</strong>.</p>
 <p><img alt="Whole spots in cyan and umbrae in pink on the HMI continuum" src="../../assets/masks.png" /></p>
-<p>SSC 0.2.0.dev18 processed this observation on CPU using the released U-Net. The cyan boundaries enclose 17,197 whole-spot pixels in this patch, including 3,972 umbral pixels outlined in pink. These counts describe one observation at its original sampling.</p>
+<p>Processed on CPU with the published U-Net weights, the cyan boundaries enclose <strong>17,197 whole-spot pixels</strong>, including <strong>3,972 umbral pixels</strong> outlined in pink.</p>
 <p><img alt="Estimated radial field in NOAA 13354" src="../../assets/field.png" /></p>
-<p>The magnetic view shows the radial field estimated from a line-of-sight measurement under a radial-field assumption. Blue represents negative values and red positive values, with the display saturated at ±1,500 G. The assumption becomes particularly sensitive to viewing geometry near the limb. Magnetic outputs remain experimental.</p>
-<p>The <a href="https://github.com/cjing00923/Automated-Sunspot-Segmentation/tree/5e3658a389f2ac27c751eef303481dedc1645c8a/ssc_data/data">archived inputs</a> are identified by the <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/tests/data/hmi-20230701.json">reference file checksums</a>. Images courtesy of NASA/SDO and the HMI science team.</p>
-<p>See <a href="../../VERIFICATION/">verification results</a> and <a href="../../KNOWN_ISSUES/">known limitations</a> before using these measurements in a study.</p>
+<p>The magnetic panel shows the estimated radial field (blue negative, red positive, saturated at ±1,500 G). Magnetic outputs remain experimental.</p>
+<p>The <a href="https://github.com/cjing00923/Automated-Sunspot-Segmentation/tree/5e3658a389f2ac27c751eef303481dedc1645c8a/ssc_data/data">archived inputs</a> match the <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/tests/data/hmi-20230701.json">reference file checksums</a>. SDO/HMI images courtesy of NASA/SDO and the HMI science team.</p>
+<p>See <a href="../../VERIFICATION/">1. Verification results</a> and <a href="../../KNOWN_ISSUES/">4. Known limitations</a> before using these measurements in a study.</p>
+<hr />
+<p><a href="../../POTENTIAL/">Next: 4. Magnetic structure and potential fields →</a></p>
 
 
 

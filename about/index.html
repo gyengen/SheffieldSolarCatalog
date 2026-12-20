@@ -2386,22 +2386,23 @@
 
 
 <h1 id="about-the-sheffield-solar-catalog">About the Sheffield Solar Catalog<a class="headerlink" href="#about-the-sheffield-solar-catalog" title="Permanent link">&para;</a></h1>
-<p>SSC is a research Python library for building sunspot catalogues from observations made by the Helioseismic and Magnetic Imager (HMI) aboard NASA’s Solar Dynamics Observatory (SDO).</p>
-<p>A count alone cannot show where a spot boundary was drawn, which umbrae share a parent or how an incomplete observation affected a result. SSC keeps the masks, observation identifiers and measurement definitions together so researchers can revisit those decisions.</p>
+<p>The Sheffield Solar Catalog (SSC) is an open-source research Python library developed at the University of Sheffield for building reproducible sunspot catalogues from observations made by the Helioseismic and Magnetic Imager (HMI) aboard NASA's Solar Dynamics Observatory (SDO).</p>
+<p>A spot count alone cannot show where a boundary was drawn, which umbrae share a parent, or how an incomplete observation affected a result. SSC keeps masks, observation identifiers, and measurement definitions together so researchers can inspect and reproduce every step.</p>
 <h2 id="cite-your-analysis">Cite your analysis<a class="headerlink" href="#cite-your-analysis" title="Permanent link">&para;</a></h2>
-<p>Record the package version, commit, model SHA-256 and run ID. A catalogue citation identifies the run separately from the software. To obtain the citation for your installed version, run</p>
+<p>Record the package version, <code>source_sha256</code>, checkpoint SHA-256 (<code>model.checkpoint_sha256</code>), and <code>run_id</code> from <code>catalog_metadata.json</code>. A catalogue citation identifies the run separately from the software. To obtain the software citation for your installed version, run:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">ssc</span><span class="o">.</span><span class="n">cite</span><span class="p">())</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">ssc</span><span class="o">.</span><span class="n">cite</span><span class="p">())</span>
 </span></code></pre></div>
 <ul>
-<li><a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CITATION.cff">Software citation</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CITATION.bib">BibTeX</a></li>
+<li><a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CITATION.cff">Software citation (CFF)</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CITATION.bib">BibTeX</a></li>
 <li>Chen et al. (2025), <a href="https://doi.org/10.3847/1538-4357/adac5e">A Bias-free Deep Learning Approach for Automated Sunspot Segmentation</a>.</li>
 <li>Wang et al. (2026), <a href="https://doi.org/10.3847/1538-4357/ae22d6">A Deep Learning Approach for Automated Total Sunspot Number Estimation</a>.</li>
 </ul>
 <h2 id="data-and-contributions">Data and contributions<a class="headerlink" href="#data-and-contributions" title="Permanent link">&para;</a></h2>
 <p>Solar observations courtesy of NASA/SDO and the HMI science team. The project uses <a href="https://jsoc.stanford.edu/">JSOC</a> data and a <a href="https://github.com/cjing00923/Automated-Sunspot-Segmentation">reference implementation and observation archive</a>. Follow the applicable data acknowledgement requirements when publishing your results.</p>
-<p>See <a href="licensing/">licensing and reuse</a> for copyright, core and model licences, third-party notices and redistribution terms.</p>
-<p><a href="https://github.com/gyengen/SheffieldSolarCatalog/issues">Report an issue</a> with your version, platform, input time and a minimal reproducer. Remove personal addresses, private paths and credentials first.</p>
+<p>See <a href="licensing/">Licensing and reuse</a> for copyright, core and model licences, third-party notices, and redistribution terms.</p>
+<p><a href="https://github.com/gyengen/SheffieldSolarCatalog/issues">Report an issue</a> with your SSC version, platform, observation time, and a minimal reproducer. Remove personal email addresses, private filesystem paths, and credentials before posting.</p>
 
 
 

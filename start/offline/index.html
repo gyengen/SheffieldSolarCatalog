@@ -2455,7 +2455,7 @@
 
 
 <h1 id="3-offline-example">3. Offline example<a class="headerlink" href="#3-offline-example" title="Permanent link">&para;</a></h1>
-<p>Now that your installation is verified, build your first sunspot catalogue using a built-in synthetic observation. Because this example generates a small test image locally, it lets you see how SSC measures spots and structures its output files without needing an internet connection or a JSOC account.</p>
+<p>Now that your installation is verified, build your first sunspot catalogue using a built-in synthetic observation. Because this example generates a small synthetic image locally (using a fixed intensity threshold rather than the U-Net model), it lets you see how SSC measures spots and structures its output files without an internet connection or a JSOC account.</p>
 <h2 id="1-run-the-example">1. Run the example<a class="headerlink" href="#1-run-the-example" title="Permanent link">&para;</a></h2>
 <p>In your <code>ssc-work</code> folder, create a Python file named <code>first_catalogue.py</code> and paste in the code below. <em>(Avoid naming the file <code>ssc.py</code>, as Python would import your script instead of the installed <code>ssc</code> library.)</em></p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
@@ -2470,19 +2470,19 @@
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="c1"># Save a continuum plot with whole-spot and umbral contours</span>
 </span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">fig</span> <span class="o">=</span> <span class="n">catalog</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"first-example/spot.png"</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">)</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"spot.png"</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Run the script from your activated <code>ssc</code> terminal:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>first_catalogue.py
 </span></code></pre></div>
-<p>SSC will create a synthetic continuum image and magnetogram, segment the test sunspot, compute its area and position, and save all results into a new <code>first-example/</code> folder.</p>
+<p>SSC creates a synthetic continuum image and magnetogram, segments the test sunspot, computes its area and position, and saves the catalogue into <code>first-example/</code>.</p>
 <h2 id="2-inspect-the-outputs">2. Inspect the outputs<a class="headerlink" href="#2-inspect-the-outputs" title="Permanent link">&para;</a></h2>
-<p>In your terminal, you should see <strong>1 whole spot</strong>, <strong>1 umbra</strong>, and a verification dictionary with <code>ok: True</code> and <code>gaps: 0</code>, confirming that every exported file was written cleanly and matches its recorded checksums.</p>
-<p>Open <code>first-example/spot.png</code> (or <code>first-example/report.html</code> in your browser) to visually check the segmented sunspot:</p>
+<p>In your terminal, you should see <strong>1 whole spot</strong>, <strong>1 umbra</strong>, and a verification dictionary with <code>'ok': True</code> and <code>'gaps': 0</code>, confirming that every exported file was written cleanly and matches its recorded checksums.</p>
+<p>Open <code>spot.png</code> (or <code>first-example/report.html</code> in your browser—the report notes that this is a synthetic demonstration run without U-Net) to visually check the segmented sunspot:</p>
 <p><img alt="Synthetic sunspot with whole-spot and umbral contours" src="../../assets/01_catalogue.png" /></p>
 <p>Inside <code>first-example/</code>, you will also find:</p>
 <ul>
-<li><strong><code>catalog.csv</code></strong> — the main measurement table, containing one row per feature and image channel.</li>
+<li><strong><code>catalog.csv</code></strong> — the main measurement table with 6 rows: one row for each of the three mask types (<code>whole_spot</code>, <code>umbra</code>, and <code>penumbra_only</code>) across both image channels (<code>continuum</code> and <code>magnetogram</code>).</li>
 <li><strong><code>regions.csv</code></strong> — active-region counts and totals.</li>
 <li><strong><code>catalog.sqlite</code></strong> — a SQLite database containing the measurement tables, coverage log, and metadata.</li>
 <li><strong><code>catalog_metadata.json</code></strong> — a provenance record describing the exact measurements, inputs, and settings used.</li>

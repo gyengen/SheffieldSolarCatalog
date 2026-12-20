@@ -2603,14 +2603,14 @@
 )</code></pre>
 </details>
 
-<p><strong>Returns</strong> a time-ordered <code>list[Observation]</code> and saves FITS files in <code>data_dir</code>. This example <strong>requests a real download</strong>. Complete <a href="../../CONFIGURATION/">JSOC registration</a> first.</p>
+<p><strong>Returns</strong> a time-ordered <code>list[Observation]</code> and saves FITS files in <code>data_dir</code>. This example <strong>requests a real download</strong>. Complete <a href="../../start/online/#1-register-your-jsoc-email">JSOC registration</a> first.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">observations</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s2">"2023-07-01 11:59:23"</span><span class="p">,</span> <span class="n">data_dir</span><span class="o">=</span><span class="s2">"hmi"</span><span class="p">)</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">observations</span><span class="p">))</span>
 </span></code></pre></div>
-<p>Give times in UTC. Omit <code>end</code> for one slot. Both <code>cadence</code> and the HARP matching tolerance are in minutes. Observations without a matching patch are skipped.</p>
-<p><strong>If acquisition fails</strong> a missing address raises <code>ValueError</code> and offline mode raises <code>RuntimeError</code>. A <code>TimeoutError</code> means the export exceeded the polling limit. Check JSOC availability before changing <code>poll_seconds</code> or <code>max_wait_polls</code>. An incomplete transfer can raise <code>OSError</code>.</p>
+<p>Give times in UTC with whole seconds. Omit <code>end</code> for one slot; when supplied, <code>end</code> is exclusive and must follow <code>start</code> by a whole number of minutes. Both <code>cadence</code> and <code>harp_tolerance_minutes</code> are in minutes. Observations without a matching HARP patch are skipped.</p>
+<p><strong>If acquisition fails</strong> a missing address or invalid time range raises <code>ValueError</code>, and offline mode raises <code>RuntimeError</code>. A <code>TimeoutError</code> means the export exceeded the polling limit—check JSOC availability before changing <code>poll_seconds</code> or <code>max_wait_polls</code>. An incomplete transfer can raise <code>OSError</code>.</p>
 <h2 id="ssc.load">ssc.load<a class="headerlink" href="#ssc.load" title="Permanent link">&para;</a></h2>
 <p><strong>Read local HMI files</strong></p>
 <details class="ssc-signature"><summary>Full signature</summary>
@@ -2623,24 +2623,24 @@
 )</code></pre>
 </details>
 
-<p><strong>Returns</strong> a <code>list[Observation]</code> matched from existing FITS files. Use the <a href="../../CONFIGURATION/#local-fits-files">HMI directory layout</a>. No model or network is required.</p>
+<p><strong>Returns</strong> a <code>list[Observation]</code> matched from existing FITS files using the <a href="../../CONFIGURATION/#local-fits-files">local FITS layout</a>. No model or network is required. Unlike <code>download</code>, <code>plan</code>, and <code>run</code>, optional <code>start</code> and <code>end</code> filters in <code>load()</code> are both <strong>inclusive</strong>.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">observations</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"hmi"</span><span class="p">)</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nb">print</span><span class="p">([</span><span class="n">obs</span><span class="o">.</span><span class="n">time</span> <span class="k">for</span> <span class="n">obs</span> <span class="ow">in</span> <span class="n">observations</span><span class="p">])</span>
 </span></code></pre></div>
-<p><strong>If files are missing</strong> a <code>FileNotFoundError</code> means one or more required file types are absent. For an empty list check the UTC filters, observation times and HARP matching tolerance.</p>
+<p><strong>If files are missing</strong> a <code>FileNotFoundError</code> means one or more required file types are absent. For an empty list check the UTC filters, observation times, and <code>harp_tolerance_minutes</code>.</p>
 <h2 id="ssc.plan">ssc.plan<a class="headerlink" href="#ssc.plan" title="Permanent link">&para;</a></h2>
 <p><strong>Check a request before running it</strong></p>
 <p><code>ssc.plan(start, end=None, **kwargs)</code></p>
-<p><strong>Returns</strong> a <code>Plan</code>. Pass the same options as <a href="#ssc.run">run</a>. Calling <code>summary()</code> previews the request without submitting exports or running inference.</p>
+<p><strong>Returns</strong> a <code>Plan</code> object with <code>summary(seconds_per_slot=None)</code>, <code>save_config(path)</code>, and <code>run()</code>. Pass the same keyword options as <a href="#ssc.run">run</a>. Calling <code>summary()</code> previews slot counts, estimated download size, runtime estimates, and blockers without submitting exports or running inference.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">request</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span><span class="s2">"2023-07-01 11:59:23"</span><span class="p">,</span> <span class="n">local</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">data_dir</span><span class="o">=</span><span class="s2">"hmi"</span><span class="p">)</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">preview</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
 </span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">preview</span><span class="p">[</span><span class="s2">"slots"</span><span class="p">],</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"blockers"</span><span class="p">])</span>
 </span></code></pre></div>
-<p><strong>If planning fails</strong> unknown keywords raise <code>TypeError</code> and incompatible combinations such as <code>local=True</code> with <code>streaming=False</code> raise <code>ValueError</code>. Resolve blockers before calling <code>request.run()</code>.</p>
+<p><strong>If planning fails</strong> unknown keywords raise <code>TypeError</code>, and incompatible combinations (<code>streaming=False</code> with <code>local=True</code>, <code>quality="strict"</code>, or <code>extrapolation=True</code>) raise <code>ValueError</code>. Resolve all <code>blockers</code> before calling <code>request.run()</code>.</p>
 <h2 id="ssc.run">ssc.run<a class="headerlink" href="#ssc.run" title="Permanent link">&para;</a></h2>
 <p><strong>Process a time series and save results</strong></p>
 <details class="ssc-signature"><summary>Full signature</summary>
@@ -2671,7 +2671,7 @@
 )</code></pre>
 </details>
 
-<p><strong>Returns</strong> a <a href="../catalogues/#ssc.CatalogIndex">CatalogIndex</a> in streaming mode or a <a href="../catalogues/#ssc.Catalog">Catalog</a> with <code>streaming=False</code>. This example processes one local HMI slot with U-Net. Prepare the <a href="../../start/install/#3-download-the-u-net-model">checkpoint</a> first to avoid a model download.</p>
+<p><strong>Returns</strong> a <a href="../catalogues/#ssc.CatalogIndex">CatalogIndex</a> in streaming mode or a <a href="../catalogues/#ssc.Catalog">Catalog</a> with <code>streaming=False</code>. This example processes one local HMI slot with U-Net. Download the <a href="../../start/install/#3-download-the-u-net-model">model weights</a> first to avoid downloading during the run.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
@@ -2679,27 +2679,24 @@
 </span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">local</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 </span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">data_dir</span><span class="o">=</span><span class="s2">"hmi"</span><span class="p">,</span>
 </span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">out_dir</span><span class="o">=</span><span class="s2">"july"</span><span class="p">,</span>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="n">formats</span><span class="o">=</span><span class="p">(</span>
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>        <span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">,</span>
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>        <span class="s2">"fits"</span><span class="p">,</span> <span class="s2">"html"</span><span class="p">,</span>
-</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    <span class="p">),</span>
-</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="p">)</span>
-</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">coverage</span><span class="p">())</span>
-</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">failure_table</span><span class="p">())</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">,</span> <span class="s2">"fits"</span><span class="p">,</span> <span class="s2">"html"</span><span class="p">),</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="p">)</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">coverage</span><span class="p">())</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">failure_table</span><span class="p">())</span>
 </span></code></pre></div>
-<p>Streaming keeps one observation in memory. By default, matching completed slots in the same folder can be reused. For local in-memory analysis use <a href="#ssc.load">load</a> and <a href="#ssc.contour">contour</a>. Use <code>formats</code> for files and <code>columns</code> for measurements.</p>
-<p><strong>If a slot fails</strong> check coverage even when the call returns normally. With <code>strict=True</code> processing errors can propagate. A conflicting saved configuration can raise <code>ValueError</code>. Use a fresh directory or <a href="../../STREAMING/">resume the original request</a>.</p>
+<p>Streaming keeps one observation in memory at a time and reuses matching completed slots when <code>resume=True</code>. Use <code>formats</code> for output files, <code>columns</code> for measurements, <code>quality</code> for HMI header screening, and <code>extrapolation</code> for experimental potential-field modelling. See <a href="../../PARAMETERS/">2. Parameters reference</a>.</p>
+<p><strong>If a slot fails</strong> SSC emits a <code>RuntimeWarning</code> when gaps remain; always inspect <code>coverage()</code> and <code>failure_table()</code>. With <code>strict=True</code> errors propagate immediately. Conflicting saved settings raise <code>ValueError</code>—use a fresh <code>out_dir</code> or <a href="../../STREAMING/">resume the original request</a>.</p>
 <h2 id="ssc.contour">ssc.contour<a class="headerlink" href="#ssc.contour" title="Permanent link">&para;</a></h2>
 <p><strong>Segment observations in memory</strong></p>
 <p><code>ssc.contour(observations, *, strict=False, device='auto')</code></p>
-<p><strong>Returns</strong> a <a href="../catalogues/#ssc.Catalog">Catalog</a> of numbered active regions. U-Net identifies whole spots. K-means separates eligible cores. This performs inference without saving a catalogue.</p>
+<p><strong>Returns</strong> a <a href="../catalogues/#ssc.Catalog">Catalog</a> of numbered active regions. U-Net identifies whole spots and K-means separates eligible umbral cores without saving a catalogue to disk.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">observations</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"hmi"</span><span class="p">)</span>
 </span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">contour</span><span class="p">(</span><span class="n">observations</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">noaa_numbers</span><span class="p">)</span>
 </span></code></pre></div>
-<p><strong>If inference fails</strong> use <a href="../setup/#ssc.check_environment">check_environment</a>. A missing offline checkpoint can raise <code>RuntimeError</code>. An unexpected input shape or checksum mismatch can raise <code>ValueError</code>. Use <code>strict=True</code> when diagnosing skipped regions.</p>
+<p><strong>If inference fails</strong> use <a href="../setup/#ssc.check_environment">check_environment</a>. Missing PyTorch raises <code>ImportError</code>, an unavailable CUDA device or missing offline checkpoint raises <code>RuntimeError</code>, and an unexpected input shape or checksum mismatch raises <code>ValueError</code>. Use <code>strict=True</code> when diagnosing skipped regions.</p>
 <h2 id="ssc.example">ssc.example<a class="headerlink" href="#ssc.example" title="Permanent link">&para;</a></h2>
 <p><strong>Create an offline practice catalogue</strong></p>
 <details class="ssc-signature"><summary>Full signature</summary>
@@ -2716,13 +2713,13 @@
 )</code></pre>
 </details>
 
-<p><strong>Returns</strong> a <a href="../catalogues/#ssc.CatalogIndex">CatalogIndex</a>. Generated FITS data and a fixed mask exercise catalogue handling independently of JSOC and U-Net.</p>
+<p><strong>Returns</strong> a <a href="../catalogues/#ssc.CatalogIndex">CatalogIndex</a>. Generated FITS data and a synthetic intensity mask exercise catalogue handling independently of JSOC and U-Net. Default <code>formats</code> is <code>("csv", "sqlite", "png")</code>.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">example</span><span class="p">(</span><span class="s2">"first-example"</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"html"</span><span class="p">))</span>
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">spots</span><span class="p">()),</span> <span class="nb">len</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">umbrae</span><span class="p">()))</span>
 </span></code></pre></div>
-<p><strong>Expected result</strong> is one spot and one umbra. If a changed request raises <code>ValueError</code> when resuming, choose a new output directory. See <a href="../../start/offline/">3. Offline example</a>.</p>
+<p><strong>Expected result</strong> is one whole spot and one umbra. If a changed request raises <code>ValueError</code> when resuming, choose a new output directory. See <a href="../../start/offline/">3. Offline example</a>.</p>
 <h2 id="ssc.load_config">ssc.load_config<a class="headerlink" href="#ssc.load_config" title="Permanent link">&para;</a></h2>
 <p><strong>Reconstruct a saved run</strong></p>
 <details class="ssc-signature"><summary>Full signature</summary>
@@ -2736,22 +2733,22 @@
 )</code></pre>
 </details>
 
-<p><strong>Returns</strong> a <code>Plan</code> without executing it. Use the configuration saved by <a href="#ssc.example">example</a> here. For real data, retain the original inputs and model digest.</p>
+<p><strong>Returns</strong> a <code>Plan</code> without executing it. Use the <code>run_config.json</code> saved by <a href="#ssc.example">example</a> or a previous run. For real HMI replays, also pass <code>data_dir="hmi"</code> (and set <code>ssc.configure(offline=True)</code> if replaying a JSOC-sourced recipe strictly offline).</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">replay</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">load_config</span><span class="p">(</span><span class="s2">"first-example/run_config.json"</span><span class="p">,</span> <span class="n">out_dir</span><span class="o">=</span><span class="s2">"replay"</span><span class="p">)</span>
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">replay</span><span class="o">.</span><span class="n">summary</span><span class="p">()[</span><span class="s2">"slots"</span><span class="p">])</span>
 </span></code></pre></div>
-<p><strong>If replay is rejected</strong> check that you have the original SSC version and sources. A missing file raises <code>FileNotFoundError</code> and incompatible recipes raise <code>ValueError</code>. See <a href="../../REPRODUCIBILITY/">reproducibility</a>.</p>
+<p><strong>If replay is rejected</strong> check that your SSC version, source digest, and model checkpoint match the saved run. A missing file raises <code>FileNotFoundError</code> and incompatible recipes raise <code>ValueError</code>. See <a href="../../REPRODUCIBILITY/">5. Reproduce and share</a>.</p>
 <h2 id="ssc.clear_model_cache">ssc.clear_model_cache<a class="headerlink" href="#ssc.clear_model_cache" title="Permanent link">&para;</a></h2>
 <p><strong>Release in-memory model references</strong></p>
 <p><code>ssc.clear_model_cache()</code></p>
-<p><strong>Returns</strong> <code>None</code>. Clears SSC's model, blending-plan and checksum caches in the current process. The checkpoint remains on disk.</p>
+<p><strong>Returns</strong> <code>None</code>. Clears SSC's in-memory model, tile-blending, and checksum caches in the current process. The downloaded checkpoint remains on disk.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">ssc</span><span class="o">.</span><span class="n">clear_model_cache</span><span class="p">()</span>
 </span></code></pre></div>
-<p><strong>If memory stays allocated</strong> check whether your application still holds tensor or model references. This call has no required setup and can run with an empty cache.</p>
+<p><strong>If memory stays allocated</strong> check whether your own code still holds tensor or model references. This call requires no prior setup and is safe on an empty cache.</p>
 
 
 

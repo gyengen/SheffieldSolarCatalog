@@ -1970,10 +1970,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-quality-screening-and-error-handling" class="md-nav__link">
+  <a href="#2-execution-quality-screening-and-error-handling" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. Quality screening and error handling
+        2. Execution, quality screening, and error handling
       </span>
     </span>
   </a>
@@ -1981,10 +1981,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-outputs-columns-and-figure-styles" class="md-nav__link">
+  <a href="#3-outputs-columns-figures-and-modelling" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        3. Outputs, columns, and figure styles
+        3. Outputs, columns, figures, and modelling
       </span>
     </span>
   </a>
@@ -2446,10 +2446,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-quality-screening-and-error-handling" class="md-nav__link">
+  <a href="#2-execution-quality-screening-and-error-handling" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. Quality screening and error handling
+        2. Execution, quality screening, and error handling
       </span>
     </span>
   </a>
@@ -2457,10 +2457,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-outputs-columns-and-figure-styles" class="md-nav__link">
+  <a href="#3-outputs-columns-figures-and-modelling" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        3. Outputs, columns, and figure styles
+        3. Outputs, columns, figures, and modelling
       </span>
     </span>
   </a>
@@ -2499,7 +2499,7 @@
 
 
 <h1 id="2-parameters-reference">2. Parameters reference<a class="headerlink" href="#2-parameters-reference" title="Permanent link">&para;</a></h1>
-<p>While <a href="../CONFIGURATION/">Configuration reference</a> covers persistent defaults saved across sessions, <strong>parameters</strong> are the arguments you pass to <code>ssc.plan()</code> or <code>ssc.run()</code> for a <strong>specific run</strong>. Any preference (<code>device</code>, <code>data_dir</code>, <code>out_dir</code>, <code>formats</code>, <code>columns</code>, <code>progress</code>, <code>resume</code>, <code>email</code>) can also be overridden per run.</p>
+<p>While <a href="../CONFIGURATION/">1. Configuration reference</a> covers persistent defaults saved across sessions, <strong>parameters</strong> are the keyword arguments passed to <code>ssc.plan()</code> or <code>ssc.run()</code> for a <strong>specific run</strong>. Any preference (<code>email</code>, <code>device</code>, <code>data_dir</code>, <code>out_dir</code>, <code>formats</code>, <code>columns</code>, <code>progress</code>, <code>resume</code>) can also be overridden per run.</p>
 <h2 id="1-time-window-and-data-source">1. Time window and data source<a class="headerlink" href="#1-time-window-and-data-source" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2515,31 +2515,31 @@
 <td><code>start</code></td>
 <td><em>required</em></td>
 <td>UTC string or <code>datetime</code></td>
-<td>Start time in UTC (e.g. <code>"2023-07-01 11:59:23"</code>).</td>
+<td>Start time in UTC with whole seconds (no microseconds; e.g. <code>"2023-07-01 11:59:23"</code>).</td>
 </tr>
 <tr>
 <td><code>end</code></td>
 <td><code>None</code></td>
 <td>UTC string, <code>datetime</code>, or <code>None</code></td>
-<td>Exclusive end time in UTC; omit for a single observation.</td>
+<td>Exclusive end time in UTC; omit for a single slot. When supplied, <code>end - start</code> must be a whole number of minutes.</td>
 </tr>
 <tr>
 <td><code>cadence</code></td>
 <td><code>60</code></td>
 <td>Positive integer (minutes)</td>
-<td>Minutes between requested slots.</td>
+<td>Spacing in minutes between requested slots (<code>start + i × cadence</code>).</td>
 </tr>
 <tr>
 <td><code>local</code></td>
 <td><code>False</code></td>
 <td><code>True</code> or <code>False</code></td>
-<td>When <code>True</code>, read FITS files from <code>data_dir</code> without contacting JSOC.</td>
+<td>Read FITS files from <code>data_dir</code> without contacting JSOC. Overridden to <code>True</code> when <code>offline=True</code> is configured.</td>
 </tr>
 <tr>
 <td><code>harp_tolerance_minutes</code></td>
 <td><code>12</code></td>
 <td>Non-negative number</td>
-<td>Maximum time difference allowed when matching HARP bitmaps to an observation.</td>
+<td>Maximum time difference allowed when matching HARP bitmaps to a continuum exposure.</td>
 </tr>
 <tr>
 <td><code>poll_seconds</code></td>
@@ -2551,11 +2551,11 @@
 <td><code>max_wait_polls</code></td>
 <td><code>60</code></td>
 <td>Positive integer</td>
-<td>Maximum number of JSOC export polls before timing out.</td>
+<td>Maximum number of JSOC export polls before raising <code>TimeoutError</code>.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="2-quality-screening-and-error-handling">2. Quality screening and error handling<a class="headerlink" href="#2-quality-screening-and-error-handling" title="Permanent link">&para;</a></h2>
+<h2 id="2-execution-quality-screening-and-error-handling">2. Execution, quality screening, and error handling<a class="headerlink" href="#2-execution-quality-screening-and-error-handling" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -2570,13 +2570,25 @@
 <td><code>streaming</code></td>
 <td><code>True</code></td>
 <td><code>True</code> or <code>False</code></td>
-<td>Process one observation at a time and return a disk-backed <code>CatalogIndex</code> (<code>False</code> keeps results in memory only).</td>
+<td>When <code>True</code>, process one observation at a time and return a disk-backed <code>CatalogIndex</code>. Setting <code>streaming=False</code> runs in memory and returns a <code>Catalog</code>, but <strong>cannot</strong> be combined with <code>local=True</code>, <code>quality="strict"</code>, or <code>extrapolation</code> (raises <code>ValueError</code>), and ignores <code>resume</code> and <code>progress</code>.</td>
+</tr>
+<tr>
+<td><code>resume</code></td>
+<td>configured (<code>True</code>)</td>
+<td><code>True</code> or <code>False</code></td>
+<td>When <code>True</code>, reuse completed slots in <code>out_dir</code> if settings match (conflicting settings raise <code>ValueError</code>). When <code>False</code> and <code>out_dir</code> already exists, write to a fresh <code>run-&lt;id&gt;</code> subdirectory.</td>
+</tr>
+<tr>
+<td><code>progress</code></td>
+<td>configured (<code>True</code>)</td>
+<td><code>True</code>, <code>False</code>, or <code>None</code></td>
+<td>Show or hide the streaming progress bar (<code>None</code> auto-detects interactive terminals).</td>
 </tr>
 <tr>
 <td><code>quality</code></td>
 <td><code>"flag"</code></td>
 <td><code>"flag"</code> or <code>"strict"</code></td>
-<td><code>"flag"</code> records HMI quality warnings in <code>quality_flags</code>; <code>"strict"</code> rejects flagged observations.</td>
+<td><code>"flag"</code> keeps observations with nonzero HMI <code>QUALITY</code> or <code>ARM_QUAL</code> headers and records those warnings in <code>catalog.coverage()["flags"]</code>; <code>"strict"</code> rejects flagged observations as <code>rejected_quality</code>. <em>(Distinct from per-feature <code>quality_flags</code> in spot tables.)</em></td>
 </tr>
 <tr>
 <td><code>strict</code></td>
@@ -2586,19 +2598,59 @@
 </tr>
 </tbody>
 </table>
-<h2 id="3-outputs-columns-and-figure-styles">3. Outputs, columns, and figure styles<a class="headerlink" href="#3-outputs-columns-and-figure-styles" title="Permanent link">&para;</a></h2>
-<p>Pass these options to <code>ssc.plan()</code> or <code>ssc.run()</code>:</p>
-<ul>
-<li><strong><code>formats</code></strong> (default <code>("csv", "png")</code>) — any non-empty combination of <code>"csv"</code>, <code>"sqlite"</code>, <code>"parquet"</code>, <code>"fits"</code>, <code>"png"</code>, <code>"pdf"</code>, and <code>"html"</code>.</li>
-<li><strong><code>columns</code></strong> (default <code>"basic"</code>) — <code>"basic"</code>, <code>"morphology"</code>, <code>"magnetic"</code>, <code>"quality"</code>, <code>"all"</code>, or a custom list of column names (see the <a href="../DATA_DICTIONARY/">Data dictionary</a>).</li>
-<li><strong><code>include_regions</code></strong> (default <code>True</code>) — <code>True</code> or <code>False</code>; write active-region summary tables (<code>regions.csv</code> / <code>regions.parquet</code>) alongside spot rows.</li>
-<li><strong><code>full_disk</code></strong> (default <code>False</code>) — <code>True</code> or <code>False</code>; also render full-disc overview figures with all numbered regions outlined.</li>
-<li><strong><code>style</code></strong> (default <code>PlotStyle()</code>) — a <code>PlotStyle</code> instance to customise figure size, DPI, grid spacing, colours, colormaps, and watermarks.</li>
-</ul>
+<h2 id="3-outputs-columns-figures-and-modelling">3. Outputs, columns, figures, and modelling<a class="headerlink" href="#3-outputs-columns-figures-and-modelling" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Allowed values</th>
+<th>What it controls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>formats</code></td>
+<td>configured (<code>("csv", "png")</code>)</td>
+<td>Subset of <code>"csv"</code>, <code>"sqlite"</code>, <code>"parquet"</code>, <code>"fits"</code>, <code>"png"</code>, <code>"pdf"</code>, <code>"html"</code> (or <code>()</code>)</td>
+<td>Output products to write alongside the streaming index. Passing <code>()</code> writes only <code>.ssc/index.sqlite</code> and metadata files.</td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td>configured (<code>"basic"</code>)</td>
+<td><code>"basic"</code>, <code>"morphology"</code>, <code>"magnetic"</code>, <code>"quality"</code>, <code>"all"</code>, or list of column names</td>
+<td>Measurement columns exported to CSV, SQLite, Parquet, and HTML (the streaming index always stores all 70 columns). See <a href="../DATA_DICTIONARY/#column-presets">3. Data dictionary</a>.</td>
+</tr>
+<tr>
+<td><code>include_regions</code></td>
+<td><code>True</code></td>
+<td><code>True</code> or <code>False</code></td>
+<td>Write active-region summary tables (<code>regions.csv</code>, <code>regions.parquet</code>, and the SQLite <code>regions</code> table) alongside feature tables.</td>
+</tr>
+<tr>
+<td><code>full_disk</code></td>
+<td><code>False</code></td>
+<td><code>True</code> or <code>False</code></td>
+<td>Render full-disc overview figures with all numbered active regions outlined (when <code>"png"</code> or <code>"pdf"</code> is in <code>formats</code>) and switch magnetogram radial conversion to full-disc mode.</td>
+</tr>
+<tr>
+<td><code>style</code></td>
+<td><code>None</code></td>
+<td><code>ssc.PlotStyle</code> or <code>None</code></td>
+<td>Customise figure size, DPI, grid spacing, colours, colormaps, and watermarks (<code>None</code> uses default <code>PlotStyle()</code> when figures are generated).</td>
+</tr>
+<tr>
+<td><code>extrapolation</code></td>
+<td><code>False</code></td>
+<td><code>False</code>, <code>True</code>, or <code>ssc.PotentialField</code></td>
+<td>Enable experimental local potential-field extrapolation (<code>True</code> uses default <code>PotentialField()</code> heights and targets). Requires <code>streaming=True</code>. See <a href="../POTENTIAL/">4. Magnetic structure and potential fields</a>.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="fixed-segmentation-settings">Fixed segmentation settings<a class="headerlink" href="#fixed-segmentation-settings" title="Permanent link">&para;</a></h2>
-<p>U-Net whole-spot segmentation and the 15% relative umbral contrast check (<code>method.umbra.screen="relative_contrast_v1"</code>) are fixed and cannot be overridden per run. See <a href="../MODEL_CARD/">Sunspot segmentation</a> for details.</p>
+<p>U-Net whole-spot segmentation and the 15% relative umbral contrast check (<code>method.umbra.screen="relative_contrast_v1"</code>) are fixed and cannot be overridden per run. See <a href="../MODEL_CARD/">2. Sunspot segmentation</a> for details.</p>
 <hr />
-<p>See also: <a href="../CONFIGURATION/">Configuration reference</a> · <a href="../guide/setup/">Typical setup</a></p>
+<p>See also: <a href="../CONFIGURATION/">1. Configuration reference</a> · <a href="../DATA_DICTIONARY/">3. Data dictionary</a> · <a href="../guide/setup/">1. Typical setup</a></p>
 
 
 

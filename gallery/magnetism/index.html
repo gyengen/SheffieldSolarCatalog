@@ -2454,32 +2454,43 @@
   
 
 
-<h1 id="magnetic-properties">Magnetic properties<a class="headerlink" href="#magnetic-properties" title="Permanent link">&para;</a></h1>
-<p>Does a negative mean imply that every pixel has negative polarity? Inspect the signed field and both flux contributions for the same whole spot. These are experimental estimates.</p>
+<h1 id="4-magnetic-properties">4. Magnetic properties<a class="headerlink" href="#4-magnetic-properties" title="Permanent link">&para;</a></h1>
+<p>Does a negative mean magnetic field imply that every pixel inside a spot has negative polarity? Inspect the signed estimated radial field and separate positive/negative flux contributions for the largest whole spot. <strong>All magnetic measurements are experimental.</strong></p>
 <h2 id="run-the-example">Run the example<a class="headerlink" href="#run-the-example" title="Permanent link">&para;</a></h2>
-<p>Use the single observation from <a href="../../start/online/">your first HMI run</a>. Run this code from the directory containing <code>july/</code>. The reference results use SSC 0.2.0.dev18 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.</p>
+<p>Run from the workspace containing <code>july/</code> (created in <a href="../../start/online/">4. Online example</a>). We read directly from <code>region.measure()</code> filtered to <code>obs_type == "magnetogram"</code> so <code>quantity</code> (<code>radial_field_estimate</code>) and <code>mean</code> reflect the magnetogram channel directly.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">region</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="s2">"july"</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">noaa</span><span class="o">=</span><span class="mi">13354</span><span class="p">)</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">rows</span> <span class="o">=</span> <span class="n">region</span><span class="o">.</span><span class="n">measure</span><span class="p">()</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">field</span> <span class="o">=</span> <span class="n">rows</span><span class="p">[</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="p">(</span><span class="n">rows</span><span class="o">.</span><span class="n">obs_type</span> <span class="o">==</span> <span class="s2">"magnetogram"</span><span class="p">)</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="o">&amp;</span> <span class="p">(</span><span class="n">rows</span><span class="o">.</span><span class="n">feature</span> <span class="o">==</span> <span class="s2">"whole_spot"</span><span class="p">)</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="o">&amp;</span> <span class="p">(</span><span class="n">rows</span><span class="o">.</span><span class="n">spot_id</span> <span class="o">==</span> <span class="mi">3</span><span class="p">)</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">field</span><span class="p">[[</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="s2">"quantity"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"unit"</span><span class="p">,</span> <span class="s2">"flux_valid_fraction"</span><span class="p">,</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="s2">"positive_flux_mx"</span><span class="p">,</span> <span class="s2">"negative_flux_mx"</span><span class="p">,</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="s2">"signed_flux_mx"</span><span class="p">,</span> <span class="s2">"unsigned_flux_mx"</span><span class="p">,</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="p">]])</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># Reopen NOAA 13354 and find the largest whole spot</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">region</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="s2">"july"</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">noaa</span><span class="o">=</span><span class="mi">13354</span><span class="p">)</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">spots</span> <span class="o">=</span> <span class="n">region</span><span class="o">.</span><span class="n">spots</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"all"</span><span class="p">)</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">largest_id</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">spots</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">spots</span><span class="o">.</span><span class="n">n_pixels</span><span class="o">.</span><span class="n">idxmax</span><span class="p">(),</span> <span class="s2">"spot_id"</span><span class="p">])</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c1"># Extract the magnetogram measurement row for that whole spot</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">rows</span> <span class="o">=</span> <span class="n">region</span><span class="o">.</span><span class="n">measure</span><span class="p">()</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">field</span> <span class="o">=</span> <span class="n">rows</span><span class="p">[</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="p">(</span><span class="n">rows</span><span class="o">.</span><span class="n">obs_type</span> <span class="o">==</span> <span class="s2">"magnetogram"</span><span class="p">)</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="o">&amp;</span> <span class="p">(</span><span class="n">rows</span><span class="o">.</span><span class="n">feature</span> <span class="o">==</span> <span class="s2">"whole_spot"</span><span class="p">)</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="o">&amp;</span> <span class="p">(</span><span class="n">rows</span><span class="o">.</span><span class="n">spot_id</span> <span class="o">==</span> <span class="n">largest_id</span><span class="p">)</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">field</span><span class="p">[[</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="s2">"quantity"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"unit"</span><span class="p">,</span> <span class="s2">"flux_valid_fraction"</span><span class="p">,</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="s2">"positive_flux_mx"</span><span class="p">,</span> <span class="s2">"negative_flux_mx"</span><span class="p">,</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="s2">"signed_flux_mx"</span><span class="p">,</span> <span class="s2">"unsigned_flux_mx"</span><span class="p">,</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="p">]])</span>
 </span></code></pre></div>
 <h2 id="read-the-result">Read the result<a class="headerlink" href="#read-the-result" title="Permanent link">&para;</a></h2>
 <p><img alt="Negative radial field estimates in blue and positive estimates in red" src="../../assets/field.png" /></p>
-<p><em>Estimated radial field with display limits of ±1,500 G. SDO/HMI data courtesy of NASA/SDO and the HMI science team.</em></p>
-<p>The mean radial estimate is <strong>−574.88 G</strong>. The field covers the entire mask. Positive flux contributes +8.81 × 10²⁰ Mx and negative flux contributes −7.62 × 10²¹ Mx. Both polarities occur even though the net flux is negative.</p>
-<p>The signed total is −6.74 × 10²¹ Mx. The unsigned total is 8.50 × 10²¹ Mx. Compute flux by integrating the field over individual pixel surface areas. A signed pixel mean alone does not give either total.</p>
-<p><a href="../../science/measurements/#from-the-los-magnetogram-to-flux">Why the catalogue mean differs from a LOS mean</a></p>
-<p><a href="../#real-hmi-observation">All HMI examples</a> · <a href="../hmi_examples.ipynb" download>Download all eight examples</a></p>
+<p><em>Estimated radial magnetic field for NOAA 13354 (display saturated at ±1,500 G). SDO/HMI data courtesy of NASA/SDO and the HMI science team.</em></p>
+<p>For whole spot <strong>3</strong>, the pixel-averaged estimated radial field is <strong>−574.88 G</strong> across 100% usable samples (<code>flux_valid_fraction = 1.0</code>):</p>
+<ul>
+<li><strong>Positive flux:</strong> <span class="arithmatex">\(+8.81 \times 10^{20}\,\text{Mx}\)</span></li>
+<li><strong>Negative flux:</strong> <span class="arithmatex">\(-7.62 \times 10^{21}\,\text{Mx}\)</span></li>
+<li><strong>Signed total:</strong> <span class="arithmatex">\(-6.74 \times 10^{21}\,\text{Mx}\)</span> · <strong>Unsigned total:</strong> <span class="arithmatex">\(8.50 \times 10^{21}\,\text{Mx}\)</span></li>
+</ul>
+<p>Both polarities appear inside the spot even though the net flux is strongly negative. Because flux weights every pixel by its individual spherical surface area before summing, an unweighted pixel mean cannot reproduce either flux total.</p>
+<hr />
+<p><strong>See also:</strong> <a href="../../science/measurements/#from-the-los-magnetogram-to-flux">From the LOS magnetogram to flux</a></p>
+<p><a href="../#real-hmi-observation">All case studies</a> · <a href="../hmi_examples.ipynb" download>Download all eight case studies</a> · <a href="../regions/">Next: 5. Active-region properties →</a></p>
 
 
 

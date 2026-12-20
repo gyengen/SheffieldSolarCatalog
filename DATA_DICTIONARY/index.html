@@ -1986,6 +1986,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#column-presets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Column presets
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#sampling-and-coverage" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2568,6 +2579,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#column-presets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Column presets
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#sampling-and-coverage" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2765,7 +2787,7 @@
 
 
 <h1 id="3-data-dictionary">3. Data dictionary<a class="headerlink" href="#3-data-dictionary" title="Permanent link">&para;</a></h1>
-<p>Schema 2.4 contains <strong>70 feature columns</strong>. Use <a href="../PARAMETERS/#3-outputs-columns-and-figure-styles">2. Parameters reference</a> to choose which to export. The coverage table, region summaries, optional model tables and FITS extensions are separate products.</p>
+<p>Schema 2.4 defines <strong>70 feature columns</strong>, active-region summaries, coverage diagnostics, optional potential-field model tables, and FITS image extensions. Use <code>ssc.describe("area_msh")</code> for one definition or <code>ssc.describe()</code> for all fields in Python.</p>
 <table>
 <thead>
 <tr>
@@ -2775,8 +2797,16 @@
 </thead>
 <tbody>
 <tr>
-<td>Which exposure, region and feature?</td>
-<td><a href="#measurement-rows">Identifiers</a> and <a href="#sampling-and-coverage">sampling</a></td>
+<td>Which preset should I pass to <code>columns=</code>?</td>
+<td><a href="#column-presets">Column presets</a></td>
+</tr>
+<tr>
+<td>Which slots succeeded, skipped, or failed?</td>
+<td><a href="#sampling-and-coverage">Sampling and coverage</a></td>
+</tr>
+<tr>
+<td>Which exposure, region, and feature?</td>
+<td><a href="#measurement-rows">Identifiers</a></td>
 </tr>
 <tr>
 <td>Where is the spot and how large is it?</td>
@@ -2799,21 +2829,54 @@
 <td><a href="#measurement-quality">Measurement quality</a></td>
 </tr>
 <tr>
-<td>Which quantities describe the entire region?</td>
-<td><a href="#active-region-properties">Regional and model tables</a></td>
+<td>What summarises an entire active region or field model?</td>
+<td><a href="#active-region-properties">Active-region properties</a> and <a href="#optional-model-tables">Optional model tables</a></td>
 </tr>
 <tr>
-<td>Where are the masks and inputs?</td>
-<td><a href="#images-and-provenance">Images and provenance</a></td>
+<td>Where are masks, FITS headers, and exported files?</td>
+<td><a href="#images-and-provenance">Images and provenance</a> and <a href="#export-formats-and-directory-layout">Export formats and directory layout</a></td>
 </tr>
 </tbody>
 </table>
-<p>Use <code>ssc.describe("area_msh")</code> for one definition or <code>ssc.describe()</code> for all available fields. Streamed manifests include <code>field_definitions</code> for the selected table columns and <code>method.measurement_status</code> for their evidence. Magnetic measurements, including all magnetogram statistics, fluxes, modelled fields and their derivatives, are experimental. Position and area have numerical tests conditional on the mask and WCS. Independent umbral boundary validation remains open.</p>
-<p>An <code>unsplit</code> parent has only whole-spot measurements. Its <code>umbra_count</code> and <code>has_umbra</code> describe detected cores. A zero count cannot establish physical absence. Its <code>umbra_fraction</code> is missing. In FITS, <code>NUNSPLIT</code> gives the number of such parents, <code>UMBMETH</code> records K-means and <code>MAGSTAT</code> marks experimental magnetic data. An unsplit ID occurs in <code>WHOLE_SPOT</code> and neither subregion extension.</p>
-<p>Each streamed catalogue has a run ID and a portable <code>catalog_metadata.json</code> matching <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/ssc/run.schema.json">run.schema.json</a>. All date/time values in the tables represent UTC. A bare timestamp is UTC. The manifest preserves original FITS time strings and records their scale conventions. A FITS <code>T_REC</code> with suffix <code>_TAI</code> denotes the nominal slot. <code>DATE-OBS</code> usually denotes exposure start. For the 1 July 2023 test, 12:00 TAI corresponds to 11:59:23 UTC and exposure began at 11:59:08.900 UTC. The difference was 14.1 seconds.</p>
-<p>The <code>detections</code> section counts whole spots, unsplit parents and umbral components from the committed continuum rows only. Counts are per exposure and HARP. Repeated observations of one physical spot contribute repeatedly.</p>
+<blockquote>
+<p><strong>Evidence status:</strong> Position and area have numerical tests conditional on the mask and WCS. Independent umbral boundary validation remains open. <strong>All magnetic quantities</strong> (magnetogram statistics, fluxes, and potential-field products) are <strong>experimental</strong>.</p>
+</blockquote>
+<h2 id="column-presets">Column presets<a class="headerlink" href="#column-presets" title="Permanent link">&para;</a></h2>
+<p>The streaming index (<code>.ssc/index.sqlite</code>) always stores all 70 feature columns. Passing <code>columns=</code> selects which columns are written to <code>catalog.csv</code>, <code>catalog.sqlite</code>, <code>catalog.parquet</code>, and <code>report.html</code> (identifiers and <code>area_method</code> are always retained; pass <code>"all"</code> for all 70 columns, or pass an explicit list of column names).</p>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th style="text-align: right;">Count</th>
+<th>Included columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"basic"</code> <em>(default)</em></td>
+<td style="text-align: right;">13</td>
+<td><code>time</code>, <code>noaa</code>, <code>harpnum</code>, <code>feature</code>, <code>spot_id</code>, <code>obs_type</code>, <code>area_msh</code>, <code>area_km2</code>, <code>lat_deg</code>, <code>lon_deg</code>, <code>unsigned_flux_mx</code>, <code>quality_flags</code>, <code>area_method</code></td>
+</tr>
+<tr>
+<td><code>"morphology"</code></td>
+<td style="text-align: right;">25</td>
+<td>Identifiers + <code>area_msh</code>, <code>diameter_km</code>, <code>perimeter_px</code>, <code>circularity</code>, <code>eccentricity</code>, <code>orientation_deg</code>, <code>x_px</code>, <code>y_px</code>, <code>umbra_count</code>, <code>umbra_fraction</code>, <code>solidity</code>, <code>convexity</code>, <code>boundary_box_dimension</code>, <code>intensity_contrast</code>, <code>boundary_intensity</code>, <code>intensity_skewness</code>, <code>intensity_excess_kurtosis</code>, <code>quality_flags</code>, <code>area_method</code></td>
+</tr>
+<tr>
+<td><code>"magnetic"</code></td>
+<td style="text-align: right;">23</td>
+<td>Identifiers + <code>area_msh</code>, <code>mean</code>, <code>unit</code>, <code>positive_flux_mx</code>, <code>negative_flux_mx</code>, <code>signed_flux_mx</code>, <code>unsigned_flux_mx</code>, <code>flux_valid_fraction</code>, <code>magnetic_x_px</code>, <code>magnetic_y_px</code>, <code>flux_imbalance</code>, <code>centroid_offset_px</code>, <code>boundary_field_g</code>, <code>field_skewness</code>, <code>field_excess_kurtosis</code>, <code>quality_flags</code>, <code>area_method</code></td>
+</tr>
+<tr>
+<td><code>"quality"</code></td>
+<td style="text-align: right;">16</td>
+<td>Identifiers + <code>valid_fraction</code>, <code>mu</code>, <code>limb_distance_arcsec</code>, <code>touches_boundary</code>, <code>has_umbra</code>, <code>area_disagreement</code>, <code>nn_mean_probability</code>, <code>nn_boundary_probability</code>, <code>quality_flags</code>, <code>area_method</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="sampling-and-coverage">Sampling and coverage<a class="headerlink" href="#sampling-and-coverage" title="Permanent link">&para;</a></h2>
-<p>Requested slots are <code>start + i × cadence</code> before the exclusive end. SSC matches the nearest unused continuum record time within the lesser of 45 s and half the requested cadence. It pairs the nearest unused magnetogram by exposure time within the lesser of 60 s and half the cadence. Ties prefer earlier times. All bitmaps with the nearest HARP record time within <code>harp_tolerance_minutes</code> are eligible. A HARP can serve several observations. Only one record per HARPNUM per HARP time is used.</p>
+<p>All date/time values in SSC tables are <strong>UTC</strong> (a bare timestamp is UTC). In HMI FITS headers, <code>T_REC</code> (with suffix <code>_TAI</code>) marks the nominal cadence slot, whereas <code>DATE-OBS</code> marks exposure start—for the 1 July 2023 reference slot, <code>12:00:00 TAI</code> equals <code>11:59:23 UTC</code> and exposure started at <code>11:59:08.900 UTC</code> (14.1 seconds earlier).</p>
+<p>Requested slots are <code>start + i × cadence</code> before the exclusive <code>end</code>. SSC matches the nearest unused continuum record within <code>min(45 s, cadence / 2)</code>, pairs the nearest unused magnetogram within <code>min(60 s, cadence / 2)</code> (ties prefer earlier times), and selects all HARP bitmaps at the nearest HARP time within <code>harp_tolerance_minutes</code> (one record per <code>HARPNUM</code>).</p>
 <table>
 <thead>
 <tr>
@@ -2832,7 +2895,7 @@
 </tr>
 <tr>
 <td><code>no_numbered_harp</code></td>
-<td>HARP files available but none has a NOAA number</td>
+<td>HARP files available, but none has a NOAA number</td>
 </tr>
 <tr>
 <td><code>missing_continuum</code>, <code>missing_magnetogram</code>, <code>missing_harp</code></td>
@@ -2840,7 +2903,7 @@
 </tr>
 <tr>
 <td><code>rejected_quality</code></td>
-<td>Conservative screening excluded one or more files</td>
+<td>Conservative header screening excluded one or more files</td>
 </tr>
 <tr>
 <td><code>failed</code></td>
@@ -2854,13 +2917,13 @@
 </table>
 <p>Coverage rows record these diagnostic fields:</p>
 <ul>
-<li><strong><code>coverage.slot</code> / <code>actual</code></strong> — requested UTC timestamp vs. matched continuum exposure.</li>
-<li><strong><code>flags</code></strong> — JSON list of quality warnings. The default <code>flag</code> policy records nonzero or unknown <code>QUALITY</code> and nonzero <code>ARM_QUAL</code>; <code>strict</code> quality rejects those warnings (missing <code>ARM_QUAL</code> alone is allowed).</li>
-<li><strong><code>stage</code> / <code>reason</code> / <code>stale</code></strong> — failure stage and reason when a slot fails (<code>stale=1</code> preserves a previous result after an unsuccessful retry).</li>
-<li><strong>HARP completeness</strong> — partial HARP lists can be indistinguishable from complete downloads without an independent JSOC record census.</li>
+<li><strong>Timestamp columns:</strong> In SQLite <code>coverage</code> and exported <code>coverage.csv</code>, the columns are named <code>slot</code> (requested UTC) and <code>actual</code> (matched continuum exposure). In Python, <code>catalog.coverage()</code> renames them to <code>requested_utc</code> and <code>time_utc</code> and appends <code>regions</code>, <code>measurements</code>, and <code>device</code>.</li>
+<li><strong><code>flags</code>:</strong> JSON list of HMI FITS header warnings. The default <code>quality="flag"</code> policy records nonzero or unknown <code>QUALITY</code> and nonzero <code>ARM_QUAL</code>; <code>quality="strict"</code> rejects those slots as <code>rejected_quality</code> (missing <code>ARM_QUAL</code> alone is allowed).</li>
+<li><strong><code>stage</code> / <code>reason</code> / <code>stale</code>:</strong> Failure stage and message (<code>catalog_metadata.json</code> stores <code>reason</code> as <code>error</code>). <code>stale=1</code> preserves a prior result after an unsuccessful retry.</li>
+<li><strong>HARP completeness:</strong> Partial HARP lists can be indistinguishable from complete downloads without an independent JSOC record census.</li>
 </ul>
 <h2 id="measurement-rows">Measurement rows<a class="headerlink" href="#measurement-rows" title="Permanent link">&para;</a></h2>
-<p>The full index holds every field. Public tables follow the <a href="../PARAMETERS/#3-outputs-columns-and-figure-styles">selected columns</a>. Empty CSV fields and SQL NULL mean unavailable. An actual measured zero remains zero.</p>
+<p>Public tables follow the selected <code>columns</code> preset (see <a href="../PARAMETERS/#3-outputs-columns-figures-and-modelling">2. Parameters reference</a>). Empty CSV fields and SQL <code>NULL</code> mean unavailable; an actual measured zero remains <code>0</code>.</p>
 <table>
 <thead>
 <tr>
@@ -2871,35 +2934,35 @@
 <tbody>
 <tr>
 <td><code>spot_key</code></td>
-<td>Primary key made from feature_id and obs_type</td>
+<td>Primary key made from <code>feature_id</code> and <code>obs_type</code>.</td>
 </tr>
 <tr>
 <td><code>feature_id</code></td>
-<td>UTC exposure to microseconds, HARPNUM, NOAA, feature name and local spot_id, separated by slashes</td>
+<td>UTC exposure to microseconds with trailing <code>Z</code>, <code>HARPNUM</code>, <code>NOAA</code>, feature name, and local <code>spot_id</code>, separated by slashes (e.g. <code>2023-07-01T11:59:08.900000Z/9729/13354/whole_spot/1</code>).</td>
 </tr>
 <tr>
 <td><code>time</code>, <code>noaa</code>, <code>harpnum</code></td>
-<td>Continuum exposure UTC, NOAA region and HMI patch number</td>
+<td>Continuum exposure UTC (<code>DATE-OBS</code>), NOAA active-region number, and HMI HARP number.</td>
 </tr>
 <tr>
 <td><code>obs_type</code></td>
-<td><code>continuum</code> or <code>magnetogram</code></td>
+<td><code>"continuum"</code> or <code>"magnetogram"</code>.</td>
 </tr>
 <tr>
 <td><code>quantity</code>, <code>unit</code></td>
-<td>Limb-corrected continuum intensity, normally DN/s, or radial field estimated from line-of-sight data, normally G. Units come from BUNIT. Missing units read <code>unknown</code></td>
+<td><code>"corrected_continuum"</code> (normally <code>DN/s</code>) or <code>"radial_field_estimate"</code> (normally <code>G</code>). Units come from FITS <code>BUNIT</code> (<code>"unknown"</code> when absent).</td>
 </tr>
 <tr>
 <td><code>feature</code></td>
-<td><code>whole_spot</code> includes all cores. <code>umbra</code> identifies one connected core. For resolved parents <code>penumbra_only</code> subtracts every core from its parent, including when the remaining pixels are disconnected</td>
+<td><code>"whole_spot"</code> includes all cores; <code>"umbra"</code> identifies one connected core; for resolved parents, <code>"penumbra_only"</code> subtracts every core from its parent (even if remaining pixels are disconnected).</td>
 </tr>
 <tr>
 <td><code>spot_id</code>, <code>parent_spot_id</code></td>
-<td>One-based local component ID and enclosing whole-spot ID. A penumbra-only row shares its parent ID. An empty difference mask has no row.</td>
+<td>One-based local component ID and enclosing whole-spot ID. A <code>penumbra_only</code> row shares its parent ID; an empty difference mask has no row.</td>
 </tr>
 </tbody>
 </table>
-<p>Use <code>feature_id</code> to pair channels. A feature can have both a continuum and a magnetogram row. Use <code>spot_key</code> for one row, and include the run ID when combining catalogues. IDs do not track features between observations.</p>
+<p>Use <code>feature_id</code> to pair channels (each feature can have both a continuum and a magnetogram row). Use <code>spot_key</code> for one row, and include <code>run_id</code> when merging separate catalogues. IDs are local to one exposure and HARP and do not track features across time.</p>
 <h3 id="sampling-within-a-mask">Sampling within a mask<a class="headerlink" href="#sampling-within-a-mask" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2911,15 +2974,15 @@
 <tbody>
 <tr>
 <td><code>n_pixels</code>, <code>n_valid</code>, <code>valid_fraction</code></td>
-<td>Mask size, finite image samples and their ratio. The two observation types can have different valid counts</td>
+<td>Mask pixel count, finite image samples, and their ratio. Continuum and magnetogram rows can have different valid counts.</td>
 </tr>
 <tr>
 <td><code>sum</code>, <code>mean</code>, <code>min</code>, <code>max</code>, <code>std</code></td>
-<td>Finite pixel sum, arithmetic mean, minimum, maximum and population standard deviation in the row unit. A sum of field samples lacks the area factor required for flux.</td>
+<td>Finite pixel sum, arithmetic mean, minimum, maximum, and population standard deviation in the row unit. A sum of magnetic field samples lacks the area factor required for flux.</td>
 </tr>
 </tbody>
 </table>
-<p>For a channel-specific mean, filter <code>catalog.measure()</code> by <code>obs_type</code>. The convenience call <code>catalog.spots(columns="all")</code> uses continuum statistics and joins magnetic diagnostics. Select <code>columns="magnetic"</code> for magnetic means.</p>
+<p>For a channel-specific mean, filter <code>catalog.measure()</code> by <code>obs_type</code>. The convenience method <code>catalog.spots(columns="all")</code> uses continuum statistics and joins magnetic flux diagnostics; pass <code>columns="magnetic"</code> to read magnetogram <code>mean</code> and <code>unit</code>.</p>
 <h3 id="position-and-geometry">Position and geometry<a class="headerlink" href="#position-and-geometry" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2931,43 +2994,49 @@
 <tbody>
 <tr>
 <td><code>x_px</code>, <code>y_px</code></td>
-<td>Unweighted centroid in zero-based full-disc pixels after rotation, x along columns and y along rows.</td>
+<td>Unweighted centroid in zero-based full-disc pixels after north-up rotation (<code>x</code> along columns, <code>y</code> along rows).</td>
 </tr>
 <tr>
 <td><code>x_arcsec</code>, <code>y_arcsec</code>, <code>r_arcsec</code></td>
-<td>Unweighted pixel centroid transformed to helioprojective coordinates and distance from map origin in arcseconds</td>
+<td>Unweighted pixel centroid in helioprojective coordinates and radial distance from disc centre in arcseconds.</td>
 </tr>
 <tr>
 <td><code>theta_deg</code></td>
-<td>Position angle from positive map x toward positive y, in degrees</td>
+<td>Position angle from positive map <code>x</code> towards positive <code>y</code>, in degrees.</td>
 </tr>
 <tr>
 <td><code>lat_deg</code>, <code>lcm_deg</code>, <code>lon_deg</code></td>
-<td>Stonyhurst latitude and longitude, then Carrington longitude modulo 360°, all in degrees</td>
+<td>Stonyhurst latitude, Stonyhurst longitude (relative to central meridian), and Carrington longitude modulo 360°, in degrees.</td>
 </tr>
 <tr>
 <td><code>area_deg2</code>, <code>area_msh</code>, <code>area_km2</code></td>
-<td>Full spherical Jacobian at pixel centres, expressed in square degrees, millionths of a solar hemisphere and square kilometres</td>
+<td>Full spherical Jacobian area at pixel centres in square degrees, millionths of a solar hemisphere (MSH), and km².</td>
 </tr>
 <tr>
 <td><code>spherical_area_deg2</code>, <code>spherical_area_msh</code>, <code>spherical_area_km2</code></td>
-<td>Comparison <code>spherical_corners_v1</code> using two spherical triangles per pixel. Same units as the primary columns</td>
+<td>Comparison <code>spherical_corners_v1</code> area using two spherical triangles per pixel (same units).</td>
 </tr>
 <tr>
 <td><code>area_method</code></td>
-<td>Primary estimator identifier. New rows use <code>spherical_jacobian_v1</code>. Reading previously saved dev4 measurements adds the label <code>gradient_product_v1</code> without recalculating the values</td>
+<td>Primary area estimator identifier (<code>"spherical_jacobian_v1"</code> for current runs; legacy pre-Jacobian runs are labelled <code>"gradient_product_v1"</code> without recalculating values).</td>
 </tr>
 <tr>
 <td><code>mu</code>, <code>limb_distance_arcsec</code></td>
-<td>Cosine of the centroid viewing angle from the observer distance and apparent separation, and observed angular radius minus centroid distance.</td>
+<td>Cosine of the centroid viewing angle from observer distance and apparent separation, and observed angular solar radius minus centroid distance.</td>
 </tr>
 <tr>
 <td><code>area_disagreement</code></td>
-<td>Absolute fractional difference relative to the independent spherical-corner area.</td>
+<td>Absolute fractional difference between <code>area_msh</code> and <code>spherical_area_msh</code>.</td>
 </tr>
 </tbody>
 </table>
-<p>See <a href="../science/measurements/#measure-the-surface-area">surface area methodology</a> for equations, radius and numerical assumptions. Missing required geometry makes the affected estimator undefined. The SQLite metadata table records both method identifiers and the radius. FITS headers carry <code>AREAMETH</code>, <code>AREACOMP</code> and <code>AREARAD</code>. The public SQLite <code>features</code> view uses one continuum row per local feature. Select <code>whole_spot</code> when counting spots. Neither the two images nor the three masks are mutually exclusive partitions. IDs are local to an exposure and HARP. Overlapping HARPs can include shared detections, reported in the alignment metadata. No tracking across time is implied.</p>
+<p>Key geometry conventions:</p>
+<ul>
+<li><strong>Equations and radius:</strong> See <a href="../science/measurements/#measure-the-surface-area">3. Area, coordinates, and magnetic flux</a>. Missing geometry makes the affected estimator undefined.</li>
+<li><strong>Metadata headers:</strong> SQLite <code>metadata</code> stores both estimator identifiers and solar radius; FITS headers carry <code>AREAMETH</code>, <code>AREACOMP</code>, and <code>AREARAD</code>.</li>
+<li><strong>Counting features without double counting:</strong> Neither the two channels (<code>continuum</code>, <code>magnetogram</code>) nor the three masks (<code>whole_spot</code>, <code>umbra</code>, <code>penumbra_only</code>) are mutually exclusive. Filter to <code>feature == "whole_spot"</code> on continuum rows (or use <code>catalog.spots()</code> / the SQLite <code>features</code> view) when counting spots.</li>
+<li><strong>No cross-time tracking:</strong> <code>spot_id</code> is local to one exposure and HARP. Overlapping HARPs can share detections (flagged in alignment metadata and <code>quality_flags</code>).</li>
+</ul>
 <h3 id="morphology-and-structure">Morphology and structure<a class="headerlink" href="#morphology-and-structure" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2979,32 +3048,32 @@
 <tbody>
 <tr>
 <td><code>diameter_km</code></td>
-<td>Equivalent diameter of a circle of the same surface area, 2√(area_km2/π).</td>
+<td>Equivalent diameter of a circle with the same surface area: <span class="arithmatex">\(2\sqrt{\text{area\_km2}/\pi}\)</span>.</td>
 </tr>
 <tr>
 <td><code>perimeter_px</code>, <code>circularity</code></td>
-<td>Image-plane four-direction Crofton perimeter P including hole edges, and 4π times the pixel count divided by P². Digitisation can give values above one.</td>
+<td>Image-plane four-direction Crofton perimeter <span class="arithmatex">\(P\)</span> (including hole edges) and <span class="arithmatex">\(4\pi N / P^2\)</span> (pixel digitisation can yield values above 1).</td>
 </tr>
 <tr>
 <td><code>eccentricity</code>, <code>orientation_deg</code></td>
-<td>Derived from the eigenvalues and principal axis of the image-plane pixel covariance. Angle increases from +x towards +y modulo 180°. An isotropic mask has undefined orientation.</td>
+<td>Derived from the eigenvalues and principal axis of image-plane pixel covariance (<code>orientation_deg</code> increases from <code>+x</code> towards <code>+y</code> modulo 180°; undefined for isotropic masks).</td>
 </tr>
 <tr>
 <td><code>solidity</code>, <code>convexity</code></td>
-<td>Image-plane mask area divided by convex hull area, and hull perimeter divided by mask perimeter. Both perimeters use four-direction Crofton estimates.</td>
+<td>Image-plane mask area divided by convex hull area, and convex hull perimeter divided by mask perimeter (four-direction Crofton perimeters).</td>
 </tr>
 <tr>
 <td><code>boundary_box_dimension</code></td>
-<td>Exploratory box-counting slope of the inner mask boundary on a dyadic pixel grid anchored at the local bounding box. Requires at least 16 pixels on the shorter side. This is a finite-resolution descriptor.</td>
+<td>Exploratory box-counting slope of the inner mask boundary on a dyadic grid anchored at the bounding box (requires at least 16 pixels on the shorter side).</td>
 </tr>
 <tr>
 <td><code>umbra_count</code>, <code>has_umbra</code>, <code>umbra_fraction</code></td>
-<td>Number and presence of cores in the parent. The ratio of core surface area to whole-spot area is defined on resolved whole spots only.</td>
+<td>Number and presence of detected cores in the parent, and ratio of umbral surface area to whole-spot area. An <code>unsplit</code> parent has only whole-spot rows, <code>umbra_count == 0</code>, and missing <code>umbra_fraction</code> (zero count does not prove physical absence).</td>
 </tr>
 </tbody>
 </table>
 <h3 id="intensity-and-contrast">Intensity and contrast<a class="headerlink" href="#intensity-and-contrast" title="Permanent link">&para;</a></h3>
-<p>The reported <code>intensity_contrast</code> uses the background of the patch. The <a href="../MODEL_CARD/#umbra-separation">15% segmentation criterion</a> uses the brighter cluster within one whole spot. Applying a cut to the catalogue column will therefore give a different selection.</p>
+<p><code>intensity_contrast</code> is measured relative to the local quiet-Sun background of the HARP cutout, whereas the <a href="../MODEL_CARD/#umbra-separation">15% umbral separation criterion</a> compares clusters <em>inside</em> each individual whole spot. Thresholding <code>intensity_contrast</code> therefore gives a different selection.</p>
 <table>
 <thead>
 <tr>
@@ -3015,20 +3084,20 @@
 <tbody>
 <tr>
 <td><code>background_intensity</code>, <code>intensity_contrast</code></td>
-<td>Local quiet-Sun proxy using the median positive finite continuum outside retained spots in the rectangular HARP cutout. Contrast is mean intensity divided by that median minus one. Other activity in the cutout can bias this proxy.</td>
+<td>Local quiet-Sun proxy (median positive finite continuum outside retained spots in the HARP cutout) and <code>(mean / background_intensity) - 1</code>. Nearby activity in the cutout can bias this proxy.</td>
 </tr>
 <tr>
 <td><code>boundary_intensity</code></td>
-<td>Mean corrected intensity over umbral pixels with a four-connected penumbral neighbour, in the continuum image unit.</td>
+<td>Mean corrected continuum intensity over umbral pixels with a four-connected penumbral neighbour.</td>
 </tr>
 <tr>
 <td><code>intensity_skewness</code>, <code>intensity_excess_kurtosis</code></td>
-<td>Standardised third and fourth population moments of corrected continuum intensity, subtracting three from the fourth. Requires at least four finite samples and nonzero variance.</td>
+<td>Standardised third and fourth population moments of corrected continuum intensity (excess kurtosis subtracts 3; requires ≥ 4 finite samples and nonzero variance).</td>
 </tr>
 </tbody>
 </table>
 <h3 id="magnetic-properties">Magnetic properties<a class="headerlink" href="#magnetic-properties" title="Permanent link">&para;</a></h3>
-<p>The <a href="../science/measurements/#from-the-los-magnetogram-to-flux">projection and flux equations</a> apply to the estimated radial field. A mean has units of gauss and an integrated flux has units of maxwells.</p>
+<p>All magnetic measurements are <strong>experimental</strong> and apply to the estimated radial field (see <a href="../science/measurements/#from-the-los-magnetogram-to-flux">3. Area, coordinates, and magnetic flux</a>). Means are in gauss (G) and integrated fluxes are in maxwells (Mx).</p>
 <table>
 <thead>
 <tr>
@@ -3039,31 +3108,31 @@
 <tbody>
 <tr>
 <td><code>positive_flux_mx</code>, <code>negative_flux_mx</code></td>
-<td>Sum positive and negative radial field contributions separately. Negative flux retains its sign. Each sample in gauss is multiplied by its magnetogram surface area in km² and by 10¹⁰ cm²/km².</td>
+<td>Integrated positive and negative radial magnetic flux separately (negative flux retains its negative sign; each pixel in G is multiplied by area in km² and <span class="arithmatex">\(10^{10}\,\text{cm}^2/\text{km}^2\)</span>).</td>
 </tr>
 <tr>
 <td><code>signed_flux_mx</code>, <code>unsigned_flux_mx</code></td>
-<td>Positive plus negative, and positive minus negative, respectively. Only complete masks with recognised field units yield flux. These are radial estimates from line-of-sight observations.</td>
+<td>Positive plus negative flux, and positive minus negative flux, respectively. Only complete masks with recognised units yield flux.</td>
 </tr>
 <tr>
 <td><code>flux_valid_fraction</code></td>
-<td>Fraction of the mask's surface area with usable magnetic samples. Unknown geometry or units give a missing value.</td>
+<td>Fraction of the mask's surface area with usable magnetic samples.</td>
 </tr>
 <tr>
 <td><code>magnetic_x_px</code>, <code>magnetic_y_px</code></td>
-<td>Centroid weighted by absolute magnetic flux in the same full-disc pixels. Undefined for zero unsigned flux.</td>
+<td>Centroid weighted by absolute magnetic flux in full-disc pixels (undefined when unsigned flux is zero).</td>
 </tr>
 <tr>
 <td><code>flux_imbalance</code>, <code>centroid_offset_px</code></td>
-<td>Signed divided by unsigned magnetic flux, and image-plane distance between the geometric and absolute-flux centroids. Both require nonzero unsigned flux.</td>
+<td>Signed divided by unsigned magnetic flux, and image-plane distance between geometric and absolute-flux centroids (both require nonzero unsigned flux).</td>
 </tr>
 <tr>
 <td><code>boundary_field_g</code></td>
-<td>Mean absolute estimated radial field in G over umbral pixels with a four-connected penumbral neighbour. Excludes edges against quiet Sun.</td>
+<td>Mean absolute estimated radial field (G) over umbral pixels with a four-connected penumbral neighbour (excludes edges against quiet Sun).</td>
 </tr>
 <tr>
 <td><code>field_skewness</code>, <code>field_excess_kurtosis</code></td>
-<td>Standardised third and fourth population moments of signed estimated radial field, subtracting three from the fourth. Requires at least four finite samples and nonzero variance.</td>
+<td>Standardised third and fourth population moments of signed estimated radial field (requires ≥ 4 finite samples and nonzero variance).</td>
 </tr>
 </tbody>
 </table>
@@ -3078,33 +3147,34 @@
 <tbody>
 <tr>
 <td><code>touches_boundary</code></td>
-<td>1 when the mask reaches any edge of the rectangular cutout, otherwise 0. An internal HARP membership boundary can truncate a mask without triggering this flag.</td>
+<td><code>1</code> when the mask reaches any edge of the rectangular HARP cutout, otherwise <code>0</code>. An internal HARP bitmap boundary can truncate a mask without setting this flag.</td>
 </tr>
 <tr>
 <td><code>nn_mean_probability</code>, <code>nn_boundary_probability</code></td>
-<td>Outer U-Net score averaged over the mask and over the inner pixel boundary using a four-connected erosion. These are uncalibrated whole-spot diagnostics even on umbral rows. Synthetic runs have no scores. Read persisted scores from the measurement table. Recomputing from saved labels alone cannot recover the network output.</td>
+<td>Mean U-Net probability over the mask and over its four-connected inner boundary. Uncalibrated whole-spot diagnostics (absent on synthetic runs; must be read from the saved table rather than recomputed from labels).</td>
 </tr>
 <tr>
 <td><code>quality_flags</code></td>
-<td>Pipe-separated feature warnings or ok. Flags retain the measurement.</td>
+<td>Pipe-separated feature warnings or <code>"ok"</code>. Flags retain the measurement.</td>
 </tr>
 </tbody>
 </table>
-<p>Warnings include near_limb (μ below 0.3 or unavailable), area_mismatch (fraction above 0.01), missing_geometry, cutout_edge, missing_samples, no_background, unsplit, legacy no_umbra, flux_unavailable and overlapping_harp. These thresholds are screening choices, not instrument uncertainty estimates. All records in a HARP sharing any detected pixels receive the overlap flag. A mask touching only the interior bitmap boundary may still be truncated.</p>
-<h3 id="active-region-properties">Active-region properties<a class="headerlink" href="#active-region-properties" title="Permanent link">&para;</a></h3>
-<p>Regional totals use only whole-spot continuum areas and whole-spot magnetic fluxes, with counts of distinct local spots and cores from continuum rows. Any unavailable contribution makes the corresponding total unavailable. A quiet patch has zero detected spot area and flux, which says nothing about the magnetic field outside spots. Regional quality combines all feature warnings. Never add regional totals across overlapping HARPs without resolving shared pixels.</p>
-<p>For optional polarity separation, tilt and polarity inversion lines, see <a href="#magnetic_structure"><code>magnetic_structure</code></a>. These diagnostics use the full rectangular patch, including quiet pixels.</p>
-<h3 id="optional-model-tables">Optional model tables<a class="headerlink" href="#optional-model-tables" title="Permanent link">&para;</a></h3>
-<p>When <code>extrapolation</code> is enabled, SSC writes three experimental model tables (<code>height_mm</code> is in megametres, Mm). Check model <code>quality_flags</code> separately from feature flags. See <a href="../POTENTIAL/">Magnetic structure and potential fields</a> for the underlying equations and solver assumptions.</p>
-<h4 id="magnetic_structure"><code>magnetic_structure</code><a class="headerlink" href="#magnetic_structure" title="Permanent link">&para;</a></h4>
-<p>Calculated over the whole rectangular HARP footprint on the remapped photospheric grid, including quiet pixels.</p>
+<p>Possible feature <code>quality_flags</code> values (all are screening choices, not instrument uncertainty estimates):</p>
 <ul>
-<li><strong>Polarity inversion line (PIL):</strong> Zero contour after Gaussian smoothing with σ = 1 Mm; length is the sum of contour segment lengths. Strong segments have smoothed horizontal gradient magnitude ≥ 50 G/Mm. Near-PIL flux sums unsigned radial flux within 15 Mm of rasterised strong segments (operational definitions, not the Schrijver R parameter).</li>
-<li><strong>Bipolar geometry:</strong> <code>polarity_separation_mm</code> connects opposite polarity centres weighted by absolute field; <code>tilt_deg</code> is the undirected angle from local west towards north in [−90°, 90°) (undefined for unipolar regions).</li>
-<li><strong>Field &amp; coverage:</strong> <code>flux_imbalance</code> (signed/unsigned flux), mean absolute horizontal gradient of unsmoothed vertical field (<code>G/Mm</code>), grid centre in Stonyhurst degrees, resolution, and usable sample fractions.</li>
+<li><code>ok</code> — no feature-level warnings triggered.</li>
+<li><code>near_limb</code> — centroid <span class="arithmatex">\(\mu &lt; 0.3\)</span> or unavailable.</li>
+<li><code>area_mismatch</code> — <code>area_disagreement &gt; 0.01</code>.</li>
+<li><code>missing_geometry</code> — WCS/area coordinates unavailable for part or all of the mask.</li>
+<li><code>cutout_edge</code> — mask touches the rectangular cutout edge.</li>
+<li><code>missing_samples</code> — non-finite image pixels inside the mask.</li>
+<li><code>no_background</code> — quiet-Sun background proxy could not be estimated.</li>
+<li><code>unsplit</code> — whole spot did not meet the 15% relative umbral contrast criterion (only whole-spot rows exist).</li>
+<li><code>no_umbra</code> — legacy flag retained for older catalogues.</li>
+<li><code>flux_unavailable</code> — incomplete magnetic samples or unknown field units prevented flux integration.</li>
+<li><code>overlapping_harp</code> — HARP shares detected pixels with another numbered HARP.</li>
 </ul>
-<h4 id="potential_field"><code>potential_field</code><a class="headerlink" href="#potential_field" title="Permanent link">&para;</a></h4>
-<p>Each region has <code>spot_id</code> zero; other IDs match the label map. Sampling uses vertical columns above each remapped mask (do not sum region, whole spots, and nested components). The <code>basic</code> model preset selects <code>mean_bz</code>, <code>mean_bh</code>, <code>mean_b</code>, <code>unsigned_flux_mx</code>, and <code>energy_density</code>.</p>
+<h3 id="active-region-properties">Active-region properties<a class="headerlink" href="#active-region-properties" title="Permanent link">&para;</a></h3>
+<p>The <code>regions</code> table (<code>catalog.regions()</code>, <code>regions.csv</code>, <code>regions.parquet</code>, and SQLite <code>regions</code>) stores one row per exposure, NOAA number, and HARP, including quiet patches with zero detected spots. Totals sum <strong>whole-spot</strong> continuum areas and magnetic fluxes only; any unavailable contribution makes the total unavailable. Exported <code>regions.csv</code>/<code>regions.parquet</code> subset area and flux columns according to your <code>columns</code> selection.</p>
 <table>
 <thead>
 <tr>
@@ -3114,67 +3184,191 @@
 </thead>
 <tbody>
 <tr>
-<td>mean_bz, mean_abs_bz, mean_bh, mean_b</td>
-<td>Mean vertical, absolute vertical, horizontal magnitude and total magnitude in G</td>
+<td><code>time</code>, <code>noaa</code>, <code>harpnum</code></td>
+<td>Continuum exposure UTC, NOAA active-region number, and HARP number.</td>
 </tr>
 <tr>
-<td>max_b, std_b</td>
-<td>Maximum and population standard deviation of total field magnitude in G</td>
+<td><code>spots</code>, <code>umbrae</code></td>
+<td>Count of retained whole spots and umbral cores from continuum rows (<code>0</code> on quiet regions).</td>
 </tr>
 <tr>
-<td>positive_flux_mx, negative_flux_mx, signed_flux_mx, unsigned_flux_mx</td>
-<td>Vertical flux through the selected horizontal footprint in Mx (negative contribution retains its sign)</td>
+<td><code>area_msh</code></td>
+<td>Total whole-spot surface area in MSH.</td>
 </tr>
 <tr>
-<td>flux_imbalance, polarity_separation_mm, mean_gradient_g_mm</td>
-<td>Same definitions as on the photospheric grid, applied to each layer</td>
+<td><code>positive_flux_mx</code>, <code>negative_flux_mx</code>, <code>signed_flux_mx</code>, <code>unsigned_flux_mx</code></td>
+<td>Summed whole-spot radial magnetic fluxes in Mx (experimental).</td>
 </tr>
 <tr>
-<td>inclination_deg</td>
-<td>Mean acute angle to the local vertical, excluding zero vectors</td>
+<td><code>quality_flags</code></td>
+<td>Combined feature warnings across the region, plus <code>"no_spots"</code> (quiet patch) or <code>"unassessed"</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Never sum regional totals across overlapping HARPs without resolving shared pixels. For optional polarity separation, tilt, and polarity inversion lines across the full rectangular patch, see <a href="#magnetic_structure"><code>magnetic_structure</code></a>.</p>
+<h3 id="optional-model-tables">Optional model tables<a class="headerlink" href="#optional-model-tables" title="Permanent link">&para;</a></h3>
+<p>When <code>extrapolation</code> is enabled, SSC writes three <strong>experimental</strong> model tables (<code>height_mm</code> is in megametres, Mm). Inspect model <code>quality_flags</code> separately from feature flags. See <a href="../POTENTIAL/">4. Magnetic structure and potential fields</a> for the equations, solver assumptions, and all 12 model <code>quality_flags</code> (<code>overlapping_harp</code>, <code>incomplete_boundary</code>, <code>partial_context</code>, <code>wide_planar_domain</code>, <code>flux_imbalance</code>, <code>model_withheld</code>, <code>limited_context</code>, <code>curvature</code>, <code>unresolved_footprint</code>, <code>crossing_limited</code>, <code>no_pil</code>, <code>undefined_index</code>).</p>
+<h4 id="magnetic_structure"><code>magnetic_structure</code><a class="headerlink" href="#magnetic_structure" title="Permanent link">&para;</a></h4>
+<p>Calculated over the full rectangular HARP footprint on the remapped photospheric grid, including quiet pixels.</p>
+<table>
+<thead>
+<tr>
+<th>Fields</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>time</code>, <code>noaa</code>, <code>harpnum</code></td>
+<td>Exposure UTC, NOAA active-region number, and HARP number.</td>
 </tr>
 <tr>
-<td>energy_density, magnetic_pressure</td>
-<td>Mean B²/(8π) in erg/cm³ or dyn/cm² in Gaussian cgs</td>
+<td><code>pil_length_mm</code>, <code>strong_pil_length_mm</code></td>
+<td>Total polarity inversion line (PIL) contour length (zero contour after Gaussian smoothing with <span class="arithmatex">\(\sigma = 1\,\text{Mm}\)</span>) and length of strong segments (<span class="arithmatex">\(\lvert\nabla_h B_z\rvert \ge 50\,\text{G/Mm}\)</span>).</td>
 </tr>
 <tr>
-<td>potential_energy_erg</td>
-<td>Cumulative potential energy in the sampled vertical column (trapezoidal integration from zero to each height; does not measure free energy or currents)</td>
+<td><code>near_strong_pil_flux_mx</code></td>
+<td>Unsigned radial flux within 15 Mm of rasterised strong PIL segments (operational metric, not the Schrijver <span class="arithmatex">\(R\)</span> parameter).</td>
+</tr>
+<tr>
+<td><code>tilt_deg</code>, <code>polarity_separation_mm</code></td>
+<td>Undirected bipolar tilt from local west towards north in <span class="arithmatex">\([-90^\circ, 90^\circ)\)</span> and distance between opposite-polarity flux-weighted centroids (undefined for unipolar regions).</td>
+</tr>
+<tr>
+<td><code>flux_imbalance</code>, <code>domain_imbalance</code></td>
+<td>Signed/unsigned flux imbalance over the region footprint and over the full padded model domain.</td>
+</tr>
+<tr>
+<td><code>mean_gradient_g_mm</code></td>
+<td>Mean horizontal gradient magnitude of the unsmoothed vertical field in G/Mm.</td>
+</tr>
+<tr>
+<td><code>valid_fraction</code>, <code>context_fraction</code></td>
+<td>Usable boundary pixel fraction inside the region footprint and in the surrounding context margin.</td>
+</tr>
+<tr>
+<td><code>latitude_deg</code>, <code>longitude_deg</code>, <code>step_mm</code></td>
+<td>Remapped grid centre (Stonyhurst degrees) and pixel spacing (0.5 Mm).</td>
+</tr>
+<tr>
+<td><code>device</code>, <code>quality_flags</code></td>
+<td>Solver device (<code>"cpu"</code> or <code>"cuda"</code>) and pipe-separated model warnings.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="potential_field"><code>potential_field</code><a class="headerlink" href="#potential_field" title="Permanent link">&para;</a></h4>
+<p>Each region has <code>spot_id == 0</code>; feature IDs match the label map. Sampling uses vertical columns above each remapped mask (do not sum region, whole spots, and nested components). The <code>"basic"</code> model preset selects <code>mean_bz</code>, <code>mean_bh</code>, <code>mean_b</code>, <code>unsigned_flux_mx</code>, and <code>energy_density</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Fields</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>time</code>, <code>noaa</code>, <code>harpnum</code>, <code>feature</code>, <code>spot_id</code></td>
+<td>Exposure UTC, active-region IDs, target (<code>"region"</code>, <code>"whole_spot"</code>, <code>"umbra"</code>, <code>"penumbra_only"</code>), and local ID (<code>0</code> for region).</td>
+</tr>
+<tr>
+<td><code>height_mm</code>, <code>n_pixels</code></td>
+<td>Extrapolation height in Mm and number of remapped pixels in the target footprint.</td>
+</tr>
+<tr>
+<td><code>mean_bz</code>, <code>mean_abs_bz</code>, <code>mean_bh</code>, <code>mean_b</code></td>
+<td>Mean vertical, absolute vertical, horizontal magnitude, and total field magnitude in G.</td>
+</tr>
+<tr>
+<td><code>max_b</code>, <code>std_b</code></td>
+<td>Maximum and population standard deviation of total field magnitude in G.</td>
+</tr>
+<tr>
+<td><code>positive_flux_mx</code>, <code>negative_flux_mx</code>, <code>signed_flux_mx</code>, <code>unsigned_flux_mx</code></td>
+<td>Vertical flux through the horizontal footprint in Mx (negative contribution retains its sign).</td>
+</tr>
+<tr>
+<td><code>flux_imbalance</code>, <code>polarity_separation_mm</code>, <code>mean_gradient_g_mm</code></td>
+<td>Same definitions as on the photospheric grid, evaluated at each height.</td>
+</tr>
+<tr>
+<td><code>inclination_deg</code></td>
+<td>Mean acute angle to the local vertical, excluding zero vectors.</td>
+</tr>
+<tr>
+<td><code>energy_density</code>, <code>magnetic_pressure</code></td>
+<td>Mean <span class="arithmatex">\(B^2/(8\pi)\)</span> in <span class="arithmatex">\(\text{erg/cm}^3\)</span> or <span class="arithmatex">\(\text{dyn/cm}^2\)</span> (Gaussian cgs).</td>
+</tr>
+<tr>
+<td><code>potential_energy_erg</code></td>
+<td>Cumulative potential energy in the vertical column (trapezoidal integral from height <code>0</code>; does not measure free energy or electric currents).</td>
+</tr>
+<tr>
+<td><code>device</code>, <code>quality_flags</code></td>
+<td>Solver device and pipe-separated model warnings.</td>
 </tr>
 </tbody>
 </table>
 <h4 id="decay_index"><code>decay_index</code><a class="headerlink" href="#decay_index" title="Permanent link">&para;</a></h4>
-<p>Samples mean horizontal field over pixels nearest the midpoints of photospheric PIL segments. The index is −d ln(mean Bh)/d ln(height) using three-point derivatives on the log-height grid (undefined at height 0; requires at least three consecutive positive heights with field above 10⁻¹⁰ G). <code>h10_mm</code>, <code>h15_mm</code>, and <code>h20_mm</code> record the first upward crossings of 1.0, 1.5, and 2.0, linearly interpolated in log height.</p>
+<p>Samples mean horizontal field over pixels nearest the midpoints of photospheric PIL segments. The decay index is <span class="arithmatex">\(n(h) = -\mathrm{d}\ln(\overline{B}_h)/\mathrm{d}\ln h\)</span> using three-point derivatives on the log-height grid (undefined at <span class="arithmatex">\(h = 0\)</span>; requires at least three consecutive positive heights with <span class="arithmatex">\(\overline{B}_h &gt; 10^{-10}\,\text{G}\)</span>).</p>
+<table>
+<thead>
+<tr>
+<th>Fields</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>time</code>, <code>noaa</code>, <code>harpnum</code>, <code>height_mm</code></td>
+<td>Exposure UTC, active-region IDs, and extrapolation height in Mm.</td>
+</tr>
+<tr>
+<td><code>pil_mean_bh</code>, <code>decay_index</code></td>
+<td>Mean horizontal field (G) along photospheric PIL midpoints and local decay index <span class="arithmatex">\(n(h)\)</span>.</td>
+</tr>
+<tr>
+<td><code>h10_mm</code>, <code>h15_mm</code>, <code>h20_mm</code></td>
+<td>First upward heights (Mm) where <span class="arithmatex">\(n(h)\)</span> crosses 1.0, 1.5, and 2.0 (linearly interpolated in log height).</td>
+</tr>
+<tr>
+<td><code>device</code>, <code>quality_flags</code></td>
+<td>Solver device and pipe-separated model warnings.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="images-and-provenance">Images and provenance<a class="headerlink" href="#images-and-provenance" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>FITS cutouts and labels:</strong> Regional FITS primary data contain the prepared cutout, units, WCS, time, NOAA, <code>HARPNUM</code>, inclusive zero-based ROI corners in the parent image, and a processing history. Label extensions <code>WHOLE_SPOT</code>, <code>UMBRA</code>, and <code>PENUMBRA_ONLY</code> use zero for background; <code>LAT</code> and <code>LON</code> store Stonyhurst degrees. (Historical attributes <code>penumbra</code> and <code>penumbra_mask</code> retain their whole-spot meaning—prefer <code>group.label_mask("whole_spot")</code> or <code>group.penumbra_only_mask</code>.)</li>
-<li><strong>HARP membership in the manifest:</strong> <code>model.harp_member_codes</code> records accepted HMI bitmap values (also recorded by the optional YOLO report), and <code>observations[].alignment.harps[]</code> reports <code>member_pixels</code> on the aligned grid. A <code>no_members</code> status means the patch has no member pixels at that time (its regional row still records zero detections—check this before interpreting zero as a quiet region).</li>
-<li><strong>Run manifest (<code>catalog_metadata.json</code>):</strong> Records settings, source SHA-256 digest, method, checkpoint identity, query strings, FITS inventory, execution environment, flags, offsets, staged timings (in seconds; <code>segmentation</code> already includes <code>prepare_and_align</code> and <code>inference</code>), output hashes, and one entry per requested slot.</li>
+<li><strong>FITS cutouts and labels:</strong> Regional FITS primary data contain the prepared cutout, units, WCS, time, NOAA, <code>HARPNUM</code>, inclusive zero-based ROI corners, and processing headers (<code>NUNSPLIT</code>, <code>UMBMETH</code>, <code>AREAMETH</code>, <code>AREACOMP</code>, <code>AREARAD</code>; magnetogram FITS also include <code>MAGSTAT="experimental"</code>). Extensions are stored in order: <code>UMBRA</code>, <code>WHOLE_SPOT</code>, <code>PENUMBRA_ONLY</code> (zero for background; unsplit spots appear only in <code>WHOLE_SPOT</code>), <code>LAT</code>, and <code>LON</code> (Stonyhurst degrees). Prefer <code>group.label_mask("whole_spot")</code> or <code>group.penumbra_only_mask</code> over legacy <code>penumbra</code> / <code>penumbra_mask</code> attributes.</li>
+<li><strong>HARP membership in the manifest:</strong> <code>model.harp_member_codes</code> records accepted HMI bitmap codes (also stored in the optional YOLO report), and <code>observations[].alignment.harps[]</code> records <code>member_pixels</code> on the aligned grid. A <code>no_members</code> status means the patch had no member pixels at that time (its regional row still records zero detections—check this before interpreting zero as a quiet region).</li>
+<li><strong>Run manifest (<code>catalog_metadata.json</code>):</strong> Matches <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/ssc/run.schema.json">run.schema.json</a> and records settings, <code>run_id</code>, <code>source_sha256</code>, <code>field_definitions</code>, <code>method.measurement_status</code>, checkpoint digest, query strings, FITS inventory, execution environment, flags, alignment offsets, staged timings (in seconds; <code>segmentation</code> already includes <code>prepare_and_align</code> and <code>inference</code>), output SHA-256 hashes, and per-slot coverage. The <code>detections</code> summary counts committed continuum rows per exposure and HARP.</li>
 </ul>
 <h2 id="export-formats-and-directory-layout">Export formats and directory layout<a class="headerlink" href="#export-formats-and-directory-layout" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong><code>csv</code></strong> — writes <code>catalog.csv</code> (feature rows) and optionally <code>regions.csv</code> (active-region summaries). Distribute <code>catalog_metadata.json</code> alongside CSV files to retain field definitions and provenance.</li>
-<li><strong><code>sqlite</code></strong> — writes <code>catalog.sqlite</code> containing the <code>spots</code>, <code>regions</code>, <code>coverage</code>, and <code>metadata</code> tables plus a continuum-only <code>features</code> view.</li>
-<li><strong><code>parquet</code></strong> — writes compressed <code>catalog.parquet</code> and <code>regions.parquet</code> tables with UTC timestamps (requires the optional <code>pyarrow</code> dependency: <code>pip install ".[parquet]"</code>).</li>
-<li><strong><code>fits</code></strong> — writes per-region prepared continuum and magnetogram FITS cutouts alongside <code>WHOLE_SPOT</code>, <code>UMBRA</code>, <code>PENUMBRA_ONLY</code>, <code>LAT</code>, and <code>LON</code> extensions, preserving WCS and ROI headers.</li>
-<li><strong><code>png</code> / <code>pdf</code></strong> — renders annotated region cutouts with whole-spot and umbral contours (and optional full-disc overviews when <code>full_disk=True</code>).</li>
-<li><strong><code>html</code></strong> — creates a self-contained <code>report.html</code> summary with coverage, plots, and sample tables (up to 500 regional records, 200 image rows, 100 flagged/missing slots, and 20 illustrated records).</li>
+<li><strong><code>csv</code></strong> — writes <code>catalog.csv</code> (feature rows), <code>regions.csv</code> (when <code>include_regions=True</code>), and <code>magnetic_structure.csv</code>, <code>potential_field.csv</code>, <code>decay_index.csv</code> (when <code>extrapolation</code> is enabled). Distribute <code>catalog_metadata.json</code> alongside CSV files to retain field definitions and provenance.</li>
+<li><strong><code>sqlite</code></strong> — writes <code>catalog.sqlite</code> containing <code>spots</code>, <code>coverage</code>, <code>metadata</code>, a continuum-only <code>features</code> view, <code>regions</code> (when <code>include_regions=True</code>), and the three model tables (when <code>extrapolation</code> is enabled). <em>(Non-streaming <code>Catalog.save()</code> writes only <code>spots</code> and <code>regions</code>.)</em></li>
+<li><strong><code>parquet</code></strong> — writes compressed <code>catalog.parquet</code>, <code>regions.parquet</code>, and optional model Parquet tables with UTC timestamps (requires <code>pyarrow</code>: <code>pip install pyarrow</code>).</li>
+<li><strong><code>fits</code></strong> — writes per-region prepared continuum and magnetogram FITS cutouts with <code>UMBRA</code>, <code>WHOLE_SPOT</code>, <code>PENUMBRA_ONLY</code>, <code>LAT</code>, and <code>LON</code> extensions.</li>
+<li><strong><code>png</code> / <code>pdf</code></strong> — renders annotated region cutouts with whole-spot and umbral contours (plus full-disc overviews when <code>full_disk=True</code>).</li>
+<li><strong><code>html</code></strong> — creates a self-contained <code>report.html</code> summary with coverage, plots, and bounded preview tables (up to 500 regional records, 200 measurement rows, 100 flagged/missing slots, and 20 illustrated regions).</li>
 </ul>
 <p>A streamed run directory (such as <code>research-july/</code>) contains both public exports and internal state:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>research-july/
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── catalog.csv                 # Feature measurement table (when csv selected)
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── regions.csv                 # Regional summary table (when include_regions=True)
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>├── catalog.sqlite              # Queryable SQLite export (when sqlite selected)
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>├── report.html                 # Standalone HTML summary (when html selected)
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>├── catalog_metadata.json       # Full manifest: definitions, coverage, SHA-256 digests
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>├── run_config.json             # Portable recipe for ssc.load_config() / ssc replay
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>├── METHODS.md                  # Auto-generated plain-text methods summary
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>├── CITATION.bib                # BibTeX entries for SSC and segmentation methods
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>├── products/                   # Immutable per-attempt image/FITS outputs
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>└── .ssc/
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    └── index.sqlite            # Internal streaming index used by ssc.open_catalog() and resume
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── catalog.csv / catalog.parquet # Feature table (according to selected formats)
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── regions.csv / regions.parquet # Regional summary table (when include_regions=True)
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>├── catalog.sqlite                # Queryable SQLite export (when sqlite selected)
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>├── report.html                   # Standalone HTML summary (when html selected)
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>├── magnetic_structure.csv        # Optional model tables (when extrapolation enabled)
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>├── potential_field.csv
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>├── decay_index.csv
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>├── catalog_metadata.json         # Full manifest: definitions, coverage, SHA-256 digests
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>├── run_config.json               # Portable recipe for ssc.load_config() / ssc replay
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>├── METHODS.md                    # Auto-generated plain-text methods summary
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>├── CITATION.bib                  # BibTeX entries for SSC and segmentation methods
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>├── products/                     # Immutable per-attempt image/FITS outputs
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>└── .ssc/
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    └── index.sqlite              # Internal streaming index used by ssc.open_catalog() and resume
 </span></code></pre></div>
-<p>Keep the hidden <code>.ssc/</code> directory and raw FITS inputs (<code>data_dir</code>) with the run if you plan to reopen, resume, re-export, or verify the catalogue later.</p>
+<p>Keep the hidden <code>.ssc/</code> directory and raw FITS inputs (<code>data_dir</code>) with the run if you plan to reopen, resume, re-export, plot cutouts, or verify the catalogue later.</p>
 
 
 

@@ -1943,10 +1943,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-all-configurable-preferences" class="md-nav__link">
+  <a href="#2-precedence-rules" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. All configurable preferences
+        2. Precedence rules
       </span>
     </span>
   </a>
@@ -1954,15 +1954,26 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-environment-variables-and-local-fits-layout" class="md-nav__link">
+  <a href="#3-all-configurable-preferences" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        3. Environment variables and local FITS layout
+        3. All configurable preferences
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3. Environment variables and local FITS layout">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-environment-variables-and-local-fits-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Environment variables and local FITS layout
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Environment variables and local FITS layout">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2463,10 +2474,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-all-configurable-preferences" class="md-nav__link">
+  <a href="#2-precedence-rules" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. All configurable preferences
+        2. Precedence rules
       </span>
     </span>
   </a>
@@ -2474,15 +2485,26 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-environment-variables-and-local-fits-layout" class="md-nav__link">
+  <a href="#3-all-configurable-preferences" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        3. Environment variables and local FITS layout
+        3. All configurable preferences
       </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3. Environment variables and local FITS layout">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-environment-variables-and-local-fits-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Environment variables and local FITS layout
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Environment variables and local FITS layout">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2533,11 +2555,11 @@
 
 
 <h1 id="1-configuration-reference">1. Configuration reference<a class="headerlink" href="#1-configuration-reference" title="Permanent link">&para;</a></h1>
-<p>Use <code>ssc.configure()</code> to save <strong>your personal defaults across sessions</strong>—such as your JSOC email, compute device, or working directory—so you do not have to pass them to every run. (For per-run job options, see <a href="../PARAMETERS/">Parameters reference</a>.)</p>
+<p>Use <code>ssc.configure()</code> to save <strong>your personal defaults across sessions</strong>—such as your JSOC email, compute device, or working directory—so you do not have to pass them to every run. For per-run job options, see <a href="../PARAMETERS/">2. Parameters reference</a>.</p>
 <h2 id="1-view-set-and-reset-preferences">1. View, set, and reset preferences<a class="headerlink" href="#1-view-set-and-reset-preferences" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># View your current settings (email is masked)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># View your effective settings (paths are resolved; email is masked)</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">ssc</span><span class="o">.</span><span class="n">configure</span><span class="p">())</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1"># Save persistent defaults</span>
@@ -2545,14 +2567,26 @@
 </span></code></pre></div>
 <p>To clear a single setting or reset everything back to defaults:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">ssc</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>   <span class="c1"># remove one saved override</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">ssc</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="n">reset</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>    <span class="c1"># delete all saved preferences</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">ssc</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="n">reset</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>    <span class="c1"># delete the saved preferences file</span>
 </span></code></pre></div>
-<h2 id="2-all-configurable-preferences">2. All configurable preferences<a class="headerlink" href="#2-all-configurable-preferences" title="Permanent link">&para;</a></h2>
+<p>Saved preferences are stored in your user configuration directory (<code>config.json</code> under the platform config path returned by <code>platformdirs.user_config_path("ssc")</code>, or the path set in <code>SSC_CONFIG_FILE</code>). Setting <code>formats</code> to include <code>"parquet"</code> requires <code>pyarrow</code> to be installed (<code>pip install pyarrow</code>).</p>
+<h2 id="2-precedence-rules">2. Precedence rules<a class="headerlink" href="#2-precedence-rules" title="Permanent link">&para;</a></h2>
+<p>When SSC resolves a setting, higher-priority sources override lower ones:</p>
+<ol>
+<li><strong>Explicit function argument</strong> passed to <code>ssc.plan()</code>, <code>ssc.run()</code>, or <code>ssc.download()</code></li>
+<li><strong>Environment variable</strong> (listed in Section 4)</li>
+<li><strong>Saved preference</strong> in <code>config.json</code></li>
+<li><strong>Built-in default</strong></li>
+</ol>
+<blockquote>
+<p><strong>Exception (<code>offline=True</code>):</strong> When <code>offline=True</code> is saved in preferences, SSC forces <code>local=True</code> even if <code>local=False</code> is passed explicitly, and blocks all JSOC and model downloads. Reset with <code>ssc.configure(offline=False)</code> to resume network access.</p>
+</blockquote>
+<h2 id="3-all-configurable-preferences">3. All configurable preferences<a class="headerlink" href="#3-all-configurable-preferences" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
 <th>Preference</th>
-<th>Default</th>
+<th>Built-in default</th>
 <th>Allowed values</th>
 <th>What it does</th>
 </tr>
@@ -2574,7 +2608,7 @@
 <td><code>working_dir</code></td>
 <td><code>"."</code></td>
 <td>Directory path</td>
-<td>Base folder for relative saved paths (<code>data_dir</code>, <code>out_dir</code>) and verification reports.</td>
+<td>Base folder for resolving relative <code>data_dir</code>, <code>out_dir</code>, and verification report paths.</td>
 </tr>
 <tr>
 <td><code>data_dir</code></td>
@@ -2622,7 +2656,7 @@
 <td><code>offline</code></td>
 <td><code>False</code></td>
 <td><code>True</code> or <code>False</code></td>
-<td>Use local data only and block all network downloads (observations and models).</td>
+<td>Force local-only execution and block all network downloads (observations and models).</td>
 </tr>
 <tr>
 <td><code>verbose</code></td>
@@ -2632,24 +2666,59 @@
 </tr>
 </tbody>
 </table>
-<h2 id="3-environment-variables-and-local-fits-layout">3. Environment variables and local FITS layout<a class="headerlink" href="#3-environment-variables-and-local-fits-layout" title="Permanent link">&para;</a></h2>
+<h2 id="4-environment-variables-and-local-fits-layout">4. Environment variables and local FITS layout<a class="headerlink" href="#4-environment-variables-and-local-fits-layout" title="Permanent link">&para;</a></h2>
 <h3 id="environment-variables">Environment variables<a class="headerlink" href="#environment-variables" title="Permanent link">&para;</a></h3>
-<p>You can override saved preferences for the current terminal session using environment variables (useful on shared machines so your email is not saved to disk):</p>
-<ul>
-<li><code>JSOC_EMAIL</code> — overrides <code>email</code></li>
-<li><code>SSC_DEVICE</code> — overrides <code>device</code></li>
-<li><code>SSC_MODEL_CACHE_DIR</code> — overrides <code>model_dir</code></li>
-<li><code>SSC_UNET_CHECKPOINT</code> — points directly to a local <code>.pth</code> weights file</li>
-<li><code>SSC_CONFIG_FILE</code> — uses a separate preferences JSON file for a project</li>
-</ul>
+<p>Override preferences or model settings for the current terminal session (useful on shared machines or HPC clusters so your email is not written to disk):</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What it controls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>JSOC_EMAIL</code></td>
+<td>Overrides <code>email</code> for JSOC queries.</td>
+</tr>
+<tr>
+<td><code>SSC_DEVICE</code></td>
+<td>Overrides <code>device</code> (<code>"auto"</code>, <code>"cpu"</code>, <code>"cuda"</code>, <code>"cuda:N"</code>).</td>
+</tr>
+<tr>
+<td><code>SSC_MODEL_CACHE_DIR</code></td>
+<td>Overrides <code>model_dir</code> (U-Net weight cache folder).</td>
+</tr>
+<tr>
+<td><code>SSC_UNET_CHECKPOINT</code></td>
+<td>Points directly to a local <code>.pth</code> weights file (still SHA-256 verified against <code>ssc/models.json</code> unless <code>SSC_UNET_MODEL_SHA256</code> is also set).</td>
+</tr>
+<tr>
+<td><code>SSC_UNET_MODEL_URL</code></td>
+<td>Overrides the download URL for <code>unet_model.pth</code> (for trusted HTTPS mirrors).</td>
+</tr>
+<tr>
+<td><code>SSC_UNET_MODEL_SHA256</code></td>
+<td>Overrides the expected SHA-256 digest when using a custom or mirrored checkpoint.</td>
+</tr>
+<tr>
+<td><code>SSC_CONFIG_FILE</code></td>
+<td>Selects a separate preferences JSON file for a project or isolated run.</td>
+</tr>
+<tr>
+<td><code>SSC_TEST_DATA</code></td>
+<td>Points <code>ssc self-test</code> and <code>pytest -m external_hmi</code> to a local single-slot HMI FITS directory.</td>
+</tr>
+</tbody>
+</table>
 <h3 id="local-fits-files">Local FITS files<a class="headerlink" href="#local-fits-files" title="Permanent link">&para;</a></h3>
-<p>If you already have HMI FITS files on disk, keep their original JSOC filenames in two subfolders under <code>data_dir</code> so <code>ssc.plan(..., local=True)</code> can match them automatically:</p>
+<p>If you already have HMI FITS files on disk, keep their original JSOC filenames in two subfolders under <code>data_dir</code> so <code>ssc.plan(..., local=True)</code>, <code>ssc.run(..., local=True)</code>, and <code>ssc.load(data_dir)</code> can match them automatically:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>hmi/
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>├── obs/    # *.continuum.fits and *.magnetogram.fits
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>└── harp/   # *.bitmap.fits
 </span></code></pre></div>
 <hr />
-<p>See also: <a href="../PARAMETERS/">Parameters reference</a> · <a href="../guide/setup/">Typical setup</a></p>
+<p>See also: <a href="../PARAMETERS/">2. Parameters reference</a> · <a href="../guide/setup/">1. Typical setup</a></p>
 
 
 

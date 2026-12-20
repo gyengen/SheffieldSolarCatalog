@@ -2460,20 +2460,21 @@
 <p>Run <code>ssc doctor</code> to inspect your local setup without making any network requests:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ssc<span class="w"> </span>doctor
 </span></code></pre></div>
-<p>This prints a short JSON summary showing your SSC version, Python environment, and model status. Look for three fields near the end of the output:</p>
+<p>This prints a short JSON summary showing your SSC version, Python environment, and model status. Check these four fields near the end of the output:</p>
 <ul>
-<li><strong><code>device</code></strong> shows whether SSC will run on <code>"cpu"</code> or an NVIDIA GPU (<code>"cuda:0"</code>).</li>
-<li><strong><code>checkpoint</code></strong> should read <code>"local"</code>, confirming that <code>unet_model.pth</code> was found in your cache, with <strong><code>pinned</code></strong> set to <code>true</code>.</li>
-<li><strong><code>blockers</code></strong> should be an empty list (<code>[]</code>). If anything is listed here, it tells you what is missing before you continue.</li>
+<li><strong><code>device</code></strong> — shows whether SSC will run on <code>"cpu"</code> or an NVIDIA GPU (<code>"cuda:0"</code>).</li>
+<li><strong><code>checkpoint</code></strong> — should read <code>"local"</code>, confirming that <code>unet_model.pth</code> was found in your cache.</li>
+<li><strong><code>pinned</code></strong> — should read <code>true</code>, confirming that SHA-256 verification is active.</li>
+<li><strong><code>blockers</code></strong> — should be an empty list (<code>[]</code>). If anything is listed here, it tells you what is missing before you continue.</li>
 </ul>
 <h2 id="2-run-the-offline-self-test">2. Run the offline self-test<a class="headerlink" href="#2-run-the-offline-self-test" title="Permanent link">&para;</a></h2>
 <p>Next, run SSC's built-in verification suite in offline mode:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ssc<span class="w"> </span>self-test<span class="w"> </span>--offline
 </span></code></pre></div>
-<p>This executes a series of automated checks covering numerical accuracy, coordinate geometry, catalogue exports, and loading the U-Net model on a small test input. Running with <code>--offline</code> skips checks that require downloading real observations from Stanford's JSOC server.</p>
+<p>This runs ~150 automated checks covering numerical accuracy, coordinate geometry, catalogue exports, and loading the U-Net model on a small test input (expect ~1–3 minutes on CPU). Running with <code>--offline</code> skips checks that require contacting Stanford's JSOC server.</p>
 <p>When the command finishes, it prints the path to an HTML report (saved inside <code>ssc_verification/</code>). Open <code>report.html</code> in your web browser:</p>
 <ul>
-<li>Seeing <strong>Passed with limitations</strong> is expected here, because online JSOC acquisition checks (and CUDA checks if you are on a CPU-only machine) are skipped in offline mode.</li>
+<li>Seeing <strong>Passed with limitations</strong> is expected here: offline mode skips live JSOC acquisition checks, optional Parquet checks (if <code>pyarrow</code> is not installed), external full-resolution HMI checks, and CUDA checks on CPU-only machines.</li>
 <li>If you see <strong>Failed</strong> or <strong>Incomplete</strong>, expand the affected section in the report to see what went wrong and check <a href="../troubleshooting/">Troubleshooting</a>.</li>
 </ul>
 <hr />

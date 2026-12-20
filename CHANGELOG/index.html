@@ -2332,6 +2332,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#020dev22-20-december-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.2.0.dev22 · 20 December 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#020dev21-20-december-2026" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2565,6 +2576,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#020dev22-20-december-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.2.0.dev22 · 20 December 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#020dev21-20-december-2026" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2761,10 +2783,16 @@
 
 
 <h1 id="changes">Changes<a class="headerlink" href="#changes" title="Permanent link">&para;</a></h1>
+<h2 id="020dev22-20-december-2026">0.2.0.dev22 · 20 December 2026<a class="headerlink" href="#020dev22-20-december-2026" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Fix Python API documentation rendering: expose inherited <code>Analysis</code> methods and public properties on <code>Catalog</code>, <code>CatalogIndex</code>, <code>SunspotGroup</code>, <code>Observation</code>, <code>HarpPatch</code>, and <code>PlotStyle</code>; clean up class docstrings; hide private <code>Observation._prepared</code> from <code>__init__</code>; and update <code>CITATION.cff</code> / <code>CITATION.bib</code>.</li>
+<li>Fix documentation accuracy against the codebase across <code>PARAMETERS.md</code>, <code>CONFIGURATION.md</code>, <code>DATA_DICTIONARY.md</code>, <code>workflow.md</code>, <code>REPRODUCIBILITY.md</code>, <code>POTENTIAL.md</code>, <code>MODEL_CARD.md</code>, <code>MODEL_RELEASE.md</code>, <code>TESTING.md</code>, <code>VERIFICATION.md</code>, and <code>performance.md</code>.</li>
+<li>Enable MathJax rendering for LaTeX equations across Scientific methods, upgrade <code>examples/01_catalogue.ipynb</code> and <code>examples/02_validation.ipynb</code> (clean HTML tables, no <code>assert</code> statements), and polish onboarding, Research workflow, and Case studies for consistent flow and navigation.</li>
+</ul>
 <h2 id="020dev21-20-december-2026">0.2.0.dev21 · 20 December 2026<a class="headerlink" href="#020dev21-20-december-2026" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Restructure documentation across Getting started, Research workflow, Case studies, Scientific methods, Python API, Reference, and Verification with consistent Overview pages and numbered subpages.</li>
-<li>Embed verification figures in the offline and online Getting started examples, remove SQL and <code>assert</code> statements from user-facing examples, and unify Conda setup instructions.</li>
+<li>Embed verification figures in the offline and online Getting started examples and unify Conda setup instructions.</li>
 </ul>
 <h2 id="020dev20-19-december-2026">0.2.0.dev20 · 19 December 2026<a class="headerlink" href="#020dev20-19-december-2026" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2773,8 +2801,7 @@
 </ul>
 <h2 id="020dev19-18-december-2026">0.2.0.dev19 · 18 December 2026<a class="headerlink" href="#020dev19-18-december-2026" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Adopt BSD-2-Clause for the SSC core. Document the separate status of the U-Net and YOLO checkpoints, retain the MorphSnakes notice and include the limb-darkening reference notice.</li>
-<li>Confirm U-Net BSD-2-Clause permissions, record YOLO checkpoint redistribution under AGPL-3.0, and remove the unrelated limb-darkening software attribution.</li>
+<li>Adopt BSD-2-Clause for the SSC core, confirm BSD-2-Clause permissions for the U-Net implementation and weights, record YOLOv5x checkpoint redistribution under AGPL-3.0, and retain the MorphSnakes notice.</li>
 <li>Link the <a href="../about/licensing/">licensing guide</a> from the distribution and website. Scientific algorithms and checkpoint digests are unchanged.</li>
 </ul>
 <h2 id="020dev18-18-december-2026">0.2.0.dev18 · 18 December 2026<a class="headerlink" href="#020dev18-18-december-2026" title="Permanent link">&para;</a></h2>
@@ -2848,7 +2875,7 @@
 <ul>
 <li>Added flux, morphology, contrast, quality flags and HARP summaries. Schema 2.2 records the new methods.</li>
 <li>Public tables default to 13 columns plus a SQLite primary key. Use the all preset for complete tables. The streamed index keeps every measurement.</li>
-<li>Added catalogue views, evolution plots, Parquet export and a self-contained HTML report. See <a href="../DATA_DICTIONARY/#export-formats-and-directory-layout">output selection</a>.</li>
+<li>Added catalogue views, evolution plots, Parquet export and a self-contained HTML report. See <a href="../DATA_DICTIONARY/#column-presets">column presets and export formats</a>.</li>
 </ul>
 <h2 id="020dev5">0.2.0.dev5<a class="headerlink" href="#020dev5" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2864,10 +2891,10 @@
 <li>Made fresh runs non-destructive and added per-attempt product directories, recoverable snapshots, integrity verification, raw-file relinking and a cleanup preview.</li>
 <li>Preserved invalid pixels through rotation and added quality flags, valid counts, physical units and HARP-aware feature keys with fractional timestamps.</li>
 <li>Introduced schema 2.0 and an independent spherical area comparison. Table feature <code>penumbra</code> is now <code>whole_spot</code>. Use <code>penumbra_only</code> for the remaining pixels after removing umbrae. Revisit downstream queries and FITS readers.</li>
-<li>Added device-side FP32 blending, a low-memory fallback, bounded model caching, label slices, batched centroid transforms and regional field conversion in streaming runs without full-disk figures.</li>
+<li>Added device-side FP32 blending, a low-memory fallback, bounded model caching, label slices, batched centroid transforms and regional field conversion in streaming runs without full-disc figures.</li>
 <li>Added execution records, machine-readable schemas, tests, benchmark scripts and release documentation.</li>
+<li>Preserve earlier catalogues in their original directories. Schema 2.0 uses a fresh streaming index; legacy <code>group.penumbra</code> remains the outer outline.</li>
 </ul>
-<p>Preserve earlier catalogues in their original directories. Schema 2.0 uses a fresh streaming index. Legacy <code>group.penumbra</code> remains the outer outline.</p>
 
 
 

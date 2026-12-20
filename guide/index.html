@@ -2401,13 +2401,13 @@
 <tbody>
 <tr>
 <td><a href="setup/"><strong>1. Typical setup</strong></a></td>
-<td>Set personal defaults and common run options.</td>
-<td>Save defaults with <code>ssc.configure()</code>, review typical formats and presets, and link to the full references.</td>
+<td>Set personal defaults and environment overrides.</td>
+<td>Save reusable preferences with <code>ssc.configure()</code>, understand precedence rules, and configure shared machines via environment variables.</td>
 </tr>
 <tr>
 <td><a href="workflow/"><strong>2. Plan and run a time series</strong></a></td>
 <td>Generate a multi-observation catalogue.</td>
-<td>Define UTC time windows and cadences, preview storage and blockers with <code>ssc.plan()</code>, and run <code>request.run()</code>.</td>
+<td>Define UTC time windows and cadences, preview storage and blockers with <code>ssc.plan()</code>, and execute <code>request.run()</code>.</td>
 </tr>
 <tr>
 <td><a href="analyse/"><strong>3. Inspect, analyse, and export</strong></a></td>
@@ -2417,17 +2417,17 @@
 <tr>
 <td><a href="../STREAMING/"><strong>4. Long runs and recovery</strong></a></td>
 <td>Keep large runs safe and resumable.</td>
-<td>Resume interrupted jobs, handle failed slots, relink moved FITS files, and clean up temporary attempts.</td>
+<td>Understand streaming vs. in-memory runs, resume interrupted jobs, handle failed slots, relink moved FITS files, and clean up temporary attempts.</td>
 </tr>
 <tr>
 <td><a href="../REPRODUCIBILITY/"><strong>5. Reproduce and share</strong></a></td>
 <td>Archive and replay an exact study.</td>
-<td>Inspect provenance files, replay a completed run, and save portable recipes.</td>
+<td>Inspect provenance files, replay a completed run (online or strictly offline), and save portable recipes.</td>
 </tr>
 <tr>
 <td><a href="../gallery/01_catalogue/"><strong>6. Example workflow</strong></a></td>
 <td>Run a complete worked notebook.</td>
-<td>See rendered tables, continuum and magnetogram plots, magnetic data, potential-field extrapolation, and replay in one notebook.</td>
+<td>See coverage checks, rendered tables, continuum and magnetogram cutouts, and <code>run_config.json</code> replay in one offline notebook.</td>
 </tr>
 </tbody>
 </table>

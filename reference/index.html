@@ -2355,6 +2355,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#command-line-interface-ssc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Command-line interface (<code>ssc</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#related-sections" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2386,7 +2397,7 @@
 
 
 <h1 id="reference">Reference<a class="headerlink" href="#reference" title="Permanent link">&para;</a></h1>
-<p>Look up persistent configuration options, per-run parameters, and every column and image extension produced by SSC.</p>
+<p>Look up persistent configuration options, per-run parameters, output schemas, and command-line tools.</p>
 <h2 id="reference-pages">Reference pages<a class="headerlink" href="#reference-pages" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2398,21 +2409,65 @@
 <tbody>
 <tr>
 <td><a href="../CONFIGURATION/"><strong>1. Configuration reference</strong></a></td>
-<td>Persistent defaults saved with <code>ssc.configure()</code>, environment variable overrides, and the local FITS folder layout.</td>
+<td>Persistent defaults saved with <code>ssc.configure()</code>, environment variable overrides, precedence rules, and the local FITS folder layout.</td>
 </tr>
 <tr>
 <td><a href="../PARAMETERS/"><strong>2. Parameters reference</strong></a></td>
-<td>Per-run arguments for <code>ssc.plan()</code> and <code>ssc.run()</code>, quality screening, error handling, output formats, and plot styles.</td>
+<td>Per-run arguments for <code>ssc.plan()</code> and <code>ssc.run()</code>, time-range rules, quality screening, output formats, and optional potential-field extrapolation.</td>
 </tr>
 <tr>
 <td><a href="../DATA_DICTIONARY/"><strong>3. Data dictionary</strong></a></td>
-<td>Table schemas, measurement column definitions, units, coverage statuses, and FITS image extensions.</td>
+<td>Column presets, all 70 feature columns, active-region and model tables, coverage statuses, FITS extensions, and run directory layout.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="command-line-interface-ssc">Command-line interface (<code>ssc</code>)<a class="headerlink" href="#command-line-interface-ssc" title="Permanent link">&para;</a></h2>
+<p>SSC installs the <code>ssc</code> command for terminal workflows. Run <code>ssc &lt;command&gt; --help</code> for full options.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ssc doctor</code></td>
+<td>Check Python, PyTorch, compute device, and U-Net checkpoint status.</td>
+</tr>
+<tr>
+<td><code>ssc download-model</code></td>
+<td>Download and SHA-256-verify <code>unet_model.pth</code>.</td>
+</tr>
+<tr>
+<td><code>ssc self-test</code></td>
+<td>Run the bundled verification suites and write an HTML/JSON report.</td>
+</tr>
+<tr>
+<td><code>ssc example</code></td>
+<td>Generate an offline synthetic practice catalogue.</td>
+</tr>
+<tr>
+<td><code>ssc plan</code> / <code>ssc run</code> / <code>ssc resume</code></td>
+<td>Preview, execute, or resume a streaming HMI run.</td>
+</tr>
+<tr>
+<td><code>ssc inspect</code> / <code>ssc verify</code> / <code>ssc methods</code></td>
+<td>Inspect coverage, verify SHA-256 hashes, or print a run's methods summary.</td>
+</tr>
+<tr>
+<td><code>ssc replay</code></td>
+<td>Re-run a saved <code>run_config.json</code> recipe.</td>
+</tr>
+<tr>
+<td><code>ssc describe</code> / <code>ssc cite</code></td>
+<td>Print column definitions or software citations.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="related-sections">Related sections<a class="headerlink" href="#related-sections" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../guide/setup/">Research workflow</a> — worked setup and end-to-end catalogue runs.</li>
+<li><a href="../guide/">Research workflow</a> — step-by-step setup, time-series runs, analysis, and reproducibility.</li>
 <li><a href="../api/">Python API</a> — full function signatures, classes, and code examples.</li>
 </ul>
 

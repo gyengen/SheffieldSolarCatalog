@@ -2976,7 +2976,7 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="6-example-workflow">6. Example workflow<a class="anchor-link headerlink" href="#6-example-workflow">¶</a></h1>
-<p>Run the Research workflow end to end in a single offline notebook. Using a built-in synthetic observation (no JSOC account or PyTorch required), this walkthrough shows the actual rendered tables, continuum and magnetogram plots, and <code>run_config.json</code> replay verification.</p>
+<p>Run the Research workflow end to end in a single offline notebook. Using a built-in synthetic observation (no JSOC account or PyTorch required), this walkthrough shows coverage checks, rendered tables, continuum and magnetogram cutouts, and <code>run_config.json</code> replay verification.</p>
 </div>
 </div>
 </div>
@@ -2987,7 +2987,7 @@
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="1-generate-and-verify-a-catalogue">1. Generate and verify a catalogue<a class="anchor-link headerlink" href="#1-generate-and-verify-a-catalogue">¶</a></h2>
-<p>Choose the columns and export formats, run <code>ssc.example()</code>, and verify file integrity and summary counts.</p>
+<p>Choose custom exported columns and output formats, run <code>ssc.example()</code>, and check integrity, coverage, and any failed slots before inspecting measurements.</p>
 </div>
 </div>
 </div>
@@ -3017,6 +3017,8 @@
 <span class="n">folder</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">out_dir</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Verify:"</span><span class="p">,</span> <span class="n">catalog</span><span class="o">.</span><span class="n">verify</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Summary:"</span><span class="p">,</span> <span class="n">catalog</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Failed slots:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">failure_table</span><span class="p">()))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">coverage</span><span class="p">())</span>
 <span class="n">display</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">spots</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">))</span>
 </code></pre></div>
 </div>
@@ -3031,8 +3033,61 @@
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Verify: {'ok': True, 'checked': 15, 'errors': [], 'gaps': 0}
-Summary: {'run_id': '1baedb577f7348f2b924cf0e4c369e6f', 'source': 'synthetic', 'execution': 'finished', 'slots': 1, 'coverage': {'detections': 1}, 'gaps': 0, 'regions': 1, 'whole_spots': 1, 'umbrae': 1, 'measurements': 6}
+Summary: {'run_id': '8e6e98a5711148c2850b360593ee8a5e', 'source': 'synthetic', 'execution': 'finished', 'slots': 1, 'coverage': {'detections': 1}, 'gaps': 0, 'regions': 1, 'whole_spots': 1, 'umbrae': 1, 'measurements': 6}
+Failed slots: 0
 </pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>requested_utc</th>
+<th>time_utc</th>
+<th>status</th>
+<th>stage</th>
+<th>reason</th>
+<th>flags</th>
+<th>stale</th>
+<th>regions</th>
+<th>measurements</th>
+<th>device</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>2023-07-01T12:00:00</td>
+<td>2023-07-01 12:00:00</td>
+<td>detections</td>
+<td>None</td>
+<td>None</td>
+<td>[]</td>
+<td>0</td>
+<td>1</td>
+<td>6</td>
+<td>cpu</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 <div class="jp-OutputArea-child">
@@ -3098,7 +3153,7 @@ Summary: {'run_id': '1baedb577f7348f2b924cf0e4c369e6f', 'source': 'synthetic', '
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="2-inspect-saved-outputs">2. Inspect saved outputs<a class="anchor-link headerlink" href="#2-inspect-saved-outputs">¶</a></h2>
-<p>Read the exported <code>catalog.csv</code> and reopen the saved catalogue with <code>ssc.open_catalog()</code> to view the umbra and region tables. (<code>catalog.sqlite</code> is also saved alongside <code>catalog.csv</code> for external SQL tools.)</p>
+<p>Read the exported <code>catalog.csv</code> (which contains only your selected <code>columns</code>) and reopen the run with <code>ssc.open_catalog()</code>. Because <code>.ssc/index.sqlite</code> always stores all 70 feature columns internally, <code>reopened.umbrae()</code> and <code>reopened.regions()</code> can read the default <code>"basic"</code> columns (including <code>area_km2</code> and experimental <code>unsigned_flux_mx</code>) or any other preset later.</p>
 </div>
 </div>
 </div>
@@ -3378,7 +3433,7 @@ Summary: {'run_id': '1baedb577f7348f2b924cf0e4c369e6f', 'source': 'synthetic', '
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="3-visualise-the-continuum-and-magnetogram-cutouts">3. Visualise the continuum and magnetogram cutouts<a class="anchor-link headerlink" href="#3-visualise-the-continuum-and-magnetogram-cutouts">¶</a></h2>
-<p>Plot both image channels for the detected region using the same whole-spot and umbral contours.</p>
+<p>Plot both image channels for the reopened region using the same whole-spot and umbral contours. (Experimental magnetic measurements are included on the magnetogram channel; for potential-field modelling on real HMI data, see Case study 6.)</p>
 </div>
 </div>
 </div>
@@ -3392,7 +3447,7 @@ Summary: {'run_id': '1baedb577f7348f2b924cf0e4c369e6f', 'source': 'synthetic', '
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="c1"># Plot continuum and magnetogram cutouts for the first region</span>
-<span class="n">group</span> <span class="o">=</span> <span class="n">catalog</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">group</span> <span class="o">=</span> <span class="n">reopened</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 <span class="k">for</span> <span class="n">channel</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"continuum"</span><span class="p">,</span> <span class="s2">"magnetogram"</span><span class="p">):</span>
     <span class="n">figure</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">channel</span><span class="p">)</span>
     <span class="n">display</span><span class="p">(</span><span class="n">figure</span><span class="p">)</span>
@@ -3427,7 +3482,7 @@ Summary: {'run_id': '1baedb577f7348f2b924cf0e4c369e6f', 'source': 'synthetic', '
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="4-replay-and-verify-reproducibility">4. Replay and verify reproducibility<a class="anchor-link headerlink" href="#4-replay-and-verify-reproducibility">¶</a></h2>
-<p>Load <code>run_config.json</code> with <code>ssc.load_config()</code>, execute the replay in a fresh directory, and confirm that the measurement tables are identical.</p>
+<p>Load <code>run_config.json</code> with <code>ssc.load_config()</code>, confirm there are no blockers, execute the replay in a fresh sibling directory, and verify that the measurement tables match exactly.</p>
 </div>
 </div>
 </div>
@@ -3442,12 +3497,12 @@ Summary: {'run_id': '1baedb577f7348f2b924cf0e4c369e6f', 'source': 'synthetic', '
 <div class="CodeMirror cm-s-jupyter">
 <div class="highlight highlight-ipynb hl-python copy"><pre><span></span><code><span class="c1"># Replay the saved recipe and confirm identical measurement tables</span>
 <span class="n">recipe</span> <span class="o">=</span> <span class="n">folder</span> <span class="o">/</span> <span class="s2">"run_config.json"</span>
-<span class="n">plan</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">load_config</span><span class="p">(</span><span class="n">recipe</span><span class="p">,</span> <span class="n">out_dir</span><span class="o">=</span><span class="n">folder</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"tutorial-replay"</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">plan</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">load_config</span><span class="p">(</span><span class="n">recipe</span><span class="p">,</span> <span class="n">out_dir</span><span class="o">=</span><span class="n">destination</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"tutorial-replay"</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Blockers:"</span><span class="p">,</span> <span class="n">plan</span><span class="o">.</span><span class="n">summary</span><span class="p">()[</span><span class="s2">"blockers"</span><span class="p">])</span>
 
 <span class="n">repeated</span> <span class="o">=</span> <span class="n">plan</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Verify replay:"</span><span class="p">,</span> <span class="n">repeated</span><span class="o">.</span><span class="n">verify</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Measurements match:"</span><span class="p">,</span> <span class="n">catalog</span><span class="o">.</span><span class="n">measure</span><span class="p">()</span><span class="o">.</span><span class="n">equals</span><span class="p">(</span><span class="n">repeated</span><span class="o">.</span><span class="n">measure</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Measurements match:"</span><span class="p">,</span> <span class="n">reopened</span><span class="o">.</span><span class="n">measure</span><span class="p">()</span><span class="o">.</span><span class="n">equals</span><span class="p">(</span><span class="n">repeated</span><span class="o">.</span><span class="n">measure</span><span class="p">()))</span>
 </code></pre></div>
 </div>
 </div>

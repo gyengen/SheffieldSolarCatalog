@@ -2546,12 +2546,13 @@
 <h2 id="ssc.configure">ssc.configure<a class="headerlink" href="#ssc.configure" title="Permanent link">&para;</a></h2>
 <p><strong>Inspect or change preferences</strong></p>
 <p><code>ssc.configure(*, reset=False, **changes)</code></p>
-<p><strong>Returns</strong> a <code>dict</code> of effective settings with the email masked. Calling without arguments only reads settings. Use <code>None</code> to remove one override. Use <code>reset=True</code> alone to delete the preferences file.</p>
+<p><strong>Returns</strong> a <code>dict</code> of effective settings with resolved paths and the email masked. Calling without arguments only reads settings. Pass values to persist overrides, <code>None</code> to remove a single override, or <code>reset=True</code> alone to delete the preferences file.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">ssc</span><span class="o">.</span><span class="n">configure</span><span class="p">())</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">ssc</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">))</span>
 </span></code></pre></div>
-<p><strong>If settings look wrong</strong> check <code>JSOC_EMAIL</code>, <code>SSC_DEVICE</code> and <code>SSC_MODEL_CACHE_DIR</code> first. They override saved values. Unknown preferences raise <code>ValueError</code>. Boolean settings such as <code>offline</code> require a real boolean or raise <code>TypeError</code>. See <a href="../../CONFIGURATION/">configuration</a>.</p>
+<p><strong>If settings look wrong</strong> check <code>JSOC_EMAIL</code>, <code>SSC_DEVICE</code>, <code>SSC_MODEL_CACHE_DIR</code>, and <code>SSC_CONFIG_FILE</code> first—environment variables override saved values. Unknown preferences, invalid emails or devices, empty <code>formats</code>, or combining <code>reset=True</code> with other options raise <code>ValueError</code>. Boolean settings such as <code>offline</code> require a real boolean or raise <code>TypeError</code>. See <a href="../../CONFIGURATION/">1. Configuration reference</a>.</p>
 <h2 id="ssc.download_model">ssc.download_model<a class="headerlink" href="#ssc.download_model" title="Permanent link">&para;</a></h2>
 <p><strong>Download and verify the U-Net weights</strong></p>
 <p><code>ssc.download_model()</code></p>
@@ -2561,17 +2562,17 @@
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">path</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">download_model</span><span class="p">()</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
 </span></code></pre></div>
-<p><strong>If the download fails</strong> check your network connection or set <code>SSC_UNET_CHECKPOINT</code> to an existing verified file. See <a href="../../start/install/#3-download-the-u-net-model">Step 1: Download the U-Net model</a>.</p>
+<p><strong>If the download fails</strong> check your network connection, disable offline mode (<code>offline=True</code> raises <code>RuntimeError</code>), or set <code>SSC_UNET_CHECKPOINT</code> to an existing verified file. A SHA-256 mismatch, non-HTTPS URL, or empty download raises <code>ValueError</code>; transfer or disk errors raise <code>OSError</code>. See <a href="../../start/install/#3-download-the-u-net-model">1. Install SSC and model</a>.</p>
 <h2 id="ssc.check_environment">ssc.check_environment<a class="headerlink" href="#ssc.check_environment" title="Permanent link">&para;</a></h2>
 <p><strong>Check the device and weights</strong></p>
 <p><code>ssc.check_environment(device='auto')</code></p>
-<p><strong>Returns</strong> a <code>dict</code> with <code>device</code>, <code>checkpoint</code>, <code>pinned</code> and <code>blockers</code>. This is a local check. It makes no JSOC requests and downloads no weights.</p>
+<p><strong>Returns</strong> a <code>dict</code> with <code>device</code>, <code>checkpoint</code> (<code>"local"</code>, <code>"download required"</code>, or <code>"unconfigured"</code>), <code>pinned</code>, and <code>blockers</code>. This is a local check: it makes no JSOC requests and downloads no weights. Omitting <code>device</code> uses your configured <code>device</code> or <code>SSC_DEVICE</code>.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">check</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">check_environment</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">)</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">check</span><span class="p">[</span><span class="s2">"device"</span><span class="p">],</span> <span class="n">check</span><span class="p">[</span><span class="s2">"blockers"</span><span class="p">])</span>
 </span></code></pre></div>
-<p><strong>If the device is unavailable</strong> inspect <code>blockers</code>. Missing PyTorch and unavailable CUDA devices are reported here. A checkpoint marked <code>download required</code> still needs network access. See <a href="../../start/install/#3-download-the-u-net-model">Step 1: Download the U-Net model</a>.</p>
+<p><strong>If the device is unavailable</strong> inspect <code>blockers</code>. Missing PyTorch and unavailable CUDA devices are reported here. A checkpoint marked <code>download required</code> still needs network access or <code>ssc.download_model()</code>. See <a href="../../start/install/#3-download-the-u-net-model">1. Install SSC and model</a>.</p>
 <h2 id="ssc.self_test">ssc.self_test<a class="headerlink" href="#ssc.self_test" title="Permanent link">&para;</a></h2>
 <p><strong>Run verification and read the outcome</strong></p>
 <details class="ssc-signature"><summary>Full signature</summary>
@@ -2587,17 +2588,17 @@
 )</code></pre>
 </details>
 
-<p><strong>Returns</strong> a <code>Report</code> with a status, counts and an exit code. This example checks the environment offline. Omit <code>suite</code> for all suites. An online run can request reference observations.</p>
+<p><strong>Returns</strong> a <code>Report</code> object (<code>status</code>, <code>passed</code>, <code>failed</code>, <code>blocked</code>, <code>skipped</code>, <code>exit_code</code>, <code>html_path</code>, <code>capabilities</code>, and <code>report.summary(suite)</code>). Omit <code>suite</code> to run all suites, or choose one of <code>"environment"</code>, <code>"acquisition"</code>, <code>"geometry"</code>, <code>"segmentation"</code>, <code>"measurements"</code>, <code>"magnetic_modelling"</code>, or <code>"reliability"</code>.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">report</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">self_test</span><span class="p">(</span><span class="n">suite</span><span class="o">=</span><span class="s2">"environment"</span><span class="p">,</span> <span class="n">offline</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">exit_code</span><span class="p">)</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">exit_code</span><span class="p">,</span> <span class="n">report</span><span class="o">.</span><span class="n">html_path</span><span class="p">)</span>
 </span></code></pre></div>
-<p><strong>If checks fail</strong> inspect the <a href="../../TESTING/">verification report</a>. Exit code 0 includes passes with skips, 1 indicates failure and 2 means incomplete. An unknown suite or <code>refresh=True</code> with offline acquisition raises <code>ValueError</code>.</p>
+<p><strong>If checks fail</strong> open <code>report.html_path</code> or see <a href="../../TESTING/">2. Running the test suite</a>. Exit code <code>0</code> means passed (with or without skips), <code>1</code> means failed, and <code>2</code> means incomplete (including all-skipped runs). An unknown suite or <code>refresh=True</code> combined with <code>offline=True</code>, <code>data_dir</code>, or a non-acquisition suite raises <code>ValueError</code>; non-boolean flags raise <code>TypeError</code>.</p>
 <h2 id="ssc.enable_logging">ssc.enable_logging<a class="headerlink" href="#ssc.enable_logging" title="Permanent link">&para;</a></h2>
 <p><strong>Show progress messages</strong></p>
 <p><code>ssc.enable_logging(level='INFO')</code></p>
-<p><strong>Returns</strong> <code>None</code>. Enables the SSC logger in the current Python process. Use this before acquisition or processing to see additional diagnostic messages.</p>
+<p><strong>Returns</strong> <code>None</code>. Enables the SSC logger in the current Python process. Call this before acquisition or processing to see diagnostic and progress messages.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">ssc</span><span class="o">.</span><span class="n">enable_logging</span><span class="p">(</span><span class="s2">"INFO"</span><span class="p">)</span>
@@ -2606,13 +2607,13 @@
 <h2 id="ssc.cite">ssc.cite<a class="headerlink" href="#ssc.cite" title="Permanent link">&para;</a></h2>
 <p><strong>Get the software citation</strong></p>
 <p><code>ssc.cite(format='text', *, version=None)</code></p>
-<p><strong>Returns</strong> a <code>str</code> for the installed version, or the supplied <code>version</code>. Keep the citation with the run configuration.</p>
+<p><strong>Returns</strong> a <code>str</code> for the installed version, or the supplied <code>version</code>. Keep the citation alongside the run configuration.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">ssc</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">ssc</span><span class="o">.</span><span class="n">cite</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">"bibtex"</span><span class="p">))</span>
 </span></code></pre></div>
-<p><strong>If formatting fails</strong> use <code>"text"</code> or <code>"bibtex"</code>. An unsupported format raises <code>ValueError</code>. See <a href="../../about/">project and citations</a> for data attribution.</p>
+<p><strong>If formatting fails</strong> use <code>"text"</code> or <code>"bibtex"</code>. An unsupported format or invalid <code>version</code> string raises <code>ValueError</code>. See <a href="../../about/">Project and citations</a> for method and data attribution.</p>
 
 
 

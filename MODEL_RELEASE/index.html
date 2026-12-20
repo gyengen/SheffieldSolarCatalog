@@ -1646,13 +1646,30 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#check-for-groups-outside-harp-coverage" class="md-nav__link">
+  <a href="#optional-yolov5x-harp-coverage-check" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Check for groups outside HARP coverage
+        Optional YOLOv5x HARP coverage check
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Optional YOLOv5x HARP coverage check">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-the-diagnostic-matches-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How the diagnostic matches groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2424,13 +2441,30 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#check-for-groups-outside-harp-coverage" class="md-nav__link">
+  <a href="#optional-yolov5x-harp-coverage-check" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Check for groups outside HARP coverage
+        Optional YOLOv5x HARP coverage check
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Optional YOLOv5x HARP coverage check">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-the-diagnostic-matches-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How the diagnostic matches groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2455,25 +2489,48 @@
 
 
 <h1 id="5-model-provenance-and-checks">5. Model provenance and checks<a class="headerlink" href="#5-model-provenance-and-checks" title="Permanent link">&para;</a></h1>
-<p>This page documents the provenance of the published U-Net weights, environment overrides for offline caches or mirrors, and the optional YOLOv5x HARP coverage check. For installing PyTorch, downloading <code>unet_model.pth</code>, and running <code>ssc doctor</code>, see <a href="../start/install/">1. Install SSC and model</a> and <a href="../start/verify/">2. Verify installation</a>.</p>
+<p>This page documents the provenance of the published U-Net weights, environment overrides for offline caches or custom checkpoints, and the optional YOLOv5x HARP coverage diagnostic. For installing PyTorch, downloading <code>unet_model.pth</code>, and running <code>ssc doctor</code>, see <a href="../start/install/">1. Install SSC and model</a> and <a href="../start/verify/">2. Verify installation</a>.</p>
 <h2 id="model-provenance-and-overrides">Model provenance and overrides<a class="headerlink" href="#model-provenance-and-overrides" title="Permanent link">&para;</a></h2>
-<p>The <a href="https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/models-2026-12-15">release tag</a> identifies the intake date for <a href="https://github.com/gyengen/SheffieldSolarCatalog/releases/download/models-2026-12-15/unet_model.pth">unet_model.pth</a> (about 128 MB). Both published assets were checked against the registered digests in the <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/ssc/models.json">model registry</a>. The training dates, precise paper runs, and evaluation splits remain unconfirmed.</p>
-<p>Review the <a href="../about/licensing/#models-and-third-party-code">U-Net licensing and redistribution terms</a> before sharing the weights.</p>
-<p>You can override the default cache and registry using environment variables:</p>
-<ul>
-<li><code>SSC_UNET_CHECKPOINT</code> — point directly to a local <code>.pth</code> weights file (for offline or air-gapped machines).</li>
-<li><code>SSC_MODEL_CACHE_DIR</code> — select a different cache directory (default <code>~/.cache/sheffield-solar-catalog</code>).</li>
-<li><code>SSC_UNET_MODEL_URL</code> — download from a trusted mirror.</li>
-<li><code>SSC_UNET_MODEL_SHA256</code> — pin a different expected SHA-256 digest (maintainers only).</li>
-</ul>
-<p>Unset <code>SSC_UNET_MODEL_URL</code> and <code>SSC_UNET_MODEL_SHA256</code> to restore the registry defaults, and record any overrides when reporting results.</p>
-<h2 id="check-for-groups-outside-harp-coverage">Check for groups outside HARP coverage<a class="headerlink" href="#check-for-groups-outside-harp-coverage" title="Permanent link">&para;</a></h2>
-<p>The optional YOLO integration is subject to separate AGPL-3.0 terms. Review <a href="../about/licensing/#models-and-third-party-code">licensing and reuse</a> before redistributing the integration or checkpoint.</p>
-<p>After running on an observation (for example, <code>hmi/</code> from <a href="../start/online/">4. Online example</a>), verify that <code>hmi/</code> contains one <code>*.continuum.fits</code>, one <code>*.magnetogram.fits</code>, and all corresponding <code>*.bitmap.fits</code> files with their original filenames. Save <a href="https://github.com/gyengen/SheffieldSolarCatalog/releases/download/models-2026-12-15/yolo_model.pt">yolo_model.pt</a> in <code>ssc-work</code> and run this optional CPU diagnostic separately using either the terminal or Python. It recomputes the U-Net prediction and leaves all catalogue products untouched.</p>
+<p>The <a href="https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/models-2026-12-15">models-2026-12-15 release</a> hosts both the default U-Net segmentation weights (<a href="https://github.com/gyengen/SheffieldSolarCatalog/releases/download/models-2026-12-15/unet_model.pth">unet_model.pth</a>, ~128 MB, BSD-2-Clause) and the optional YOLOv5x HARP-coverage weights (<a href="https://github.com/gyengen/SheffieldSolarCatalog/releases/download/models-2026-12-15/yolo_model.pt">yolo_model.pt</a>, AGPL-3.0). The release tag marks the intake date; both files match their SHA-256 digests pinned in <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/ssc/models.json">ssc/models.json</a>. The original training dates, exact paper runs, and evaluation splits remain unconfirmed.</p>
+<p>Review <a href="../about/licensing/#models-and-third-party-code">Licensing and reuse</a> before redistributing model files.</p>
+<p>You can override the default U-Net cache, mirror, or checkpoint via environment variables:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SSC_UNET_CHECKPOINT</code></td>
+<td>Point directly to a local <code>.pth</code> file (for offline or air-gapped machines). SSC <strong>always</strong> verifies its SHA-256 digest against <code>ssc/models.json</code>, so custom or retrained weights also require setting <code>SSC_UNET_MODEL_SHA256</code>.</td>
+</tr>
+<tr>
+<td><code>SSC_MODEL_CACHE_DIR</code></td>
+<td>Change the local model cache directory (default <code>~/.cache/sheffield-solar-catalog</code>).</td>
+</tr>
+<tr>
+<td><code>SSC_UNET_MODEL_URL</code></td>
+<td>Download <code>unet_model.pth</code> from a trusted HTTPS mirror.</td>
+</tr>
+<tr>
+<td><code>SSC_UNET_MODEL_SHA256</code></td>
+<td>Override the expected SHA-256 digest for a custom or mirrored U-Net checkpoint.</td>
+</tr>
+</tbody>
+</table>
+<p>Unset <code>SSC_UNET_MODEL_URL</code> and <code>SSC_UNET_MODEL_SHA256</code> to restore the registry defaults, and record any overrides when publishing results.</p>
+<h2 id="optional-yolov5x-harp-coverage-check">Optional YOLOv5x HARP coverage check<a class="headerlink" href="#optional-yolov5x-harp-coverage-check" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>Separate licence:</strong> The optional YOLO integration and <code>yolo_model.pt</code> are subject to <strong>AGPL-3.0</strong> terms. Review <a href="../about/licensing/#models-and-third-party-code">Licensing and reuse</a> before redistributing either component.</p>
+</blockquote>
+<p>This experimental CPU diagnostic checks whether sunspot groups detected by YOLOv5x fall outside the aligned HMI HARP bitmaps. It recomputes the U-Net whole-spot prediction and leaves all catalogue outputs untouched.</p>
+<p>Ensure your local observation directory (for example <code>hmi/</code> from <a href="../start/online/">4. Online example</a>) contains one <code>*.continuum.fits</code>, one <code>*.magnetogram.fits</code>, and all matching <code>*.bitmap.fits</code> files with their original JSOC filenames (matched within a fixed 12-minute HARP tolerance). Save <code>yolo_model.pt</code> in your working directory (for example <code>ssc-work</code>—SSC verifies its pinned SHA-256 digest strictly against <code>ssc/models.json</code>) and run from the terminal or Python:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-m<span class="w"> </span>ssc.yolo_check<span class="w"> </span>hmi<span class="w"> </span>--yolo<span class="w"> </span>yolo_model.pt<span class="w"> </span>--report<span class="w"> </span>check.json
 </span></code></pre></div>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ssc.yolo_check</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_observation</span><span class="p">,</span> <span class="n">MissingHarpError</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ssc.yolo_check</span><span class="w"> </span><span class="kn">import</span> <span class="n">MissingHarpError</span><span class="p">,</span> <span class="n">check_observation</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">(</span><span class="n">obs</span><span class="p">,)</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"hmi"</span><span class="p">)</span>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">try</span><span class="p">:</span>
@@ -2483,14 +2540,22 @@
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">group</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span> <span class="n">group</span><span class="p">[</span><span class="s2">"box_xyxy"</span><span class="p">],</span> <span class="n">group</span><span class="p">[</span><span class="s2">"confidence"</span><span class="p">])</span>
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="k">raise</span>
 </span></code></pre></div>
-<p>Here <code>obs</code> is an existing <code>ssc.Observation</code>. A mismatch saves the JSON report before raising <code>MissingHarpError</code>. The command exits with status 2; a successful check returns status 0. Input and alignment failures also require attention. Use a distinct report path per exposure.</p>
+<p>Exit codes and errors:</p>
+<ul>
+<li><strong><code>0</code></strong> — every detected group overlaps an aligned HARP bitmap.</li>
+<li><strong><code>2</code></strong> — one or more detections fall outside HARP coverage (writes <code>check.json</code> and raises <code>MissingHarpError</code>).</li>
+<li><strong><code>1</code></strong> — input, alignment, or SHA-256 verification error.</li>
+</ul>
+<p>Use a distinct <code>--report</code> path per exposure.</p>
+<h3 id="how-the-diagnostic-matches-groups">How the diagnostic matches groups<a class="headerlink" href="#how-the-diagnostic-matches-groups" title="Permanent link">&para;</a></h3>
 <ol>
-<li>The detector sees the SSC blended whole-spot mask on the corrected continuum. Pixels outside the mask take the mean intensity of finite non-spot disk pixels. The pinned YOLOv5x diagnostic uses 1024-square input, confidence above 0.25 and suppression at IoU above zero.</li>
-<li>Each detection box uses top-left image coordinates, with exclusive right and bottom bounds. Convert to the north-up array and check for any overlap with aligned HARP members (bitmap codes 33 and 34 in dev10). Unnumbered HARPs count as coverage even though the catalogue processes only numbered HARPs. A box touching even one member pixel passes. Partial misses can therefore go undetected.</li>
-<li>For a missing group, use the shortest image-plane distance from the box centre to a numbered HARP member pixel. Lower NOAA numbers break exact ties. Sort boxes left to right, then top to bottom. Restart numbering per neighbour and observation. <code>NOAA1335_yolo_1</code> means the first unmatched group nearest NOAA 1335. The number is a proximity label only. With no numbered neighbour use <code>UNKNOWN_yolo_1</code>.</li>
-<li>Review the source observation and bitmap completeness before interpreting an alert. An empty HARP set flags every detection. The check cannot reveal spots already lost by the U-Net mask. It neither revises NOAA assignments nor contributes to any total sunspot number.</li>
+<li><strong>Input &amp; thresholds:</strong> The detector receives the blended U-Net whole-spot mask on the corrected continuum, filling pixels outside the mask with the rounded mean of the 8-bit quantized non-spot disc pixels. The pinned YOLOv5x model runs at 1024 × 1024 resolution with confidence <span class="arithmatex">\(&gt; 0.25\)</span> and non-maximum suppression at Intersection over Union (<span class="arithmatex">\(\text{IoU}) &gt; 0\)</span>.</li>
+<li><strong>HARP overlap check:</strong> Each bounding box (top-left image coordinates, exclusive right/bottom bounds) is checked in north-up coordinates against aligned HARP member pixels (<code>codes 33 and 34</code>). Unnumbered HARPs count as coverage even though SSC catalogues only numbered HARPs. Any single overlapping member pixel passes, so partial misses can go undetected.</li>
+<li><strong>Proximity labelling:</strong> Unmatched boxes are assigned to the nearest numbered HARP member pixel by image-plane distance from box centre (lower NOAA numbers break exact ties), sorted left to right then top to bottom (for example <code>NOAA13354_yolo_1</code> for the first unmatched group nearest NOAA 13354, or <code>UNKNOWN_yolo_1</code> if no numbered HARP exists). This is a proximity label only, not an official NOAA assignment.</li>
+<li><strong>Interpretation:</strong> Inspect bitmap completeness before interpreting an alert—an empty HARP set flags every detection. The check cannot recover spots already missed by U-Net and does not modify NOAA assignments or sunspot counts. Independent group annotations and equivalence checks against the upstream runtime remain open.</li>
 </ol>
-<p>The HARP check is experimental. Its PyTorch implementation is specific to the supplied YOLOv5x checkpoint. Independent group annotations and equivalence checks against the providers’ runtime are still needed.</p>
+<hr />
+<p><a href="../api/">Explore the Python API →</a></p>
 
 
 

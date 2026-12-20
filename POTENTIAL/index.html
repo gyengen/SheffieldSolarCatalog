@@ -1608,10 +1608,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-the-model-predicts" class="md-nav__link">
+  <a href="#planar-potential-field-equations" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What the model predicts
+        Planar potential-field equations
       </span>
     </span>
   </a>
@@ -1619,10 +1619,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#data-products" class="md-nav__link">
+  <a href="#local-orthographic-grid-and-boundary-conditions" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Data products
+        Local orthographic grid and boundary conditions
       </span>
     </span>
   </a>
@@ -1630,10 +1630,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#numerical-conventions-and-limitations" class="md-nav__link">
+  <a href="#pil-diagnostics-and-decay-index" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Numerical conventions and limitations
+        PIL diagnostics and decay index
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-products-and-model-quality-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Data products and model quality flags
       </span>
     </span>
   </a>
@@ -2424,10 +2435,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-the-model-predicts" class="md-nav__link">
+  <a href="#planar-potential-field-equations" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What the model predicts
+        Planar potential-field equations
       </span>
     </span>
   </a>
@@ -2435,10 +2446,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#data-products" class="md-nav__link">
+  <a href="#local-orthographic-grid-and-boundary-conditions" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Data products
+        Local orthographic grid and boundary conditions
       </span>
     </span>
   </a>
@@ -2446,10 +2457,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#numerical-conventions-and-limitations" class="md-nav__link">
+  <a href="#pil-diagnostics-and-decay-index" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Numerical conventions and limitations
+        PIL diagnostics and decay index
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-products-and-model-quality-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Data products and model quality flags
       </span>
     </span>
   </a>
@@ -2477,22 +2499,94 @@
 
 
 <h1 id="4-magnetic-structure-and-potential-fields">4. Magnetic structure and potential fields<a class="headerlink" href="#4-magnetic-structure-and-potential-fields" title="Permanent link">&para;</a></h1>
-<p><strong>Experimental.</strong> All photospheric magnetic diagnostics and modelled fields are subject to the limitations in <a href="../KNOWN_ISSUES/#scientific-validation">4. Known limitations</a>.</p>
-<p>This research preview estimates a local current-free field from the radial approximation to HMI line-of-sight data. Every elevated field value is a model prediction. Geometric heights do not identify particular emission layers, and fixed footprints do not follow field lines.</p>
-<h2 id="what-the-model-predicts">What the model predicts<a class="headerlink" href="#what-the-model-predicts" title="Permanent link">&para;</a></h2>
-<p>SSC uses an experimental current-free field above a plane. Writing <strong>B = −∇ψ</strong> and requiring zero divergence gives <strong>∇²ψ = 0</strong>. Each non-uniform horizontal Fourier mode of the vertical field decreases with height <em>h</em> by <strong>exp(−|k|h)</strong>. Shorter spatial scales therefore decay faster. The retained uniform vertical mode makes the result sensitive to net flux in the padded domain.</p>
-<p>The boundary comes from the <a href="../science/measurements/#from-the-los-magnetogram-to-flux">estimated radial field</a>. Horizontal components and height profiles are model predictions. A potential field cannot measure electric currents or free magnetic energy.</p>
-<p>For worked examples and Python usage, see <a href="../gallery/modelling/">6. Magnetic field modelling</a> and <a href="../api/types/#ssc.PotentialField"><code>ssc.PotentialField</code></a>.</p>
-<h2 id="data-products">Data products<a class="headerlink" href="#data-products" title="Permanent link">&para;</a></h2>
-<p>Time is UTC. Each record includes NOAA and HARP identifiers, solver device, and quality warnings. Exported CSV, SQLite, and optional Parquet use the three model table names (<code>magnetic_structure</code>, <code>potential_field</code>, and <code>decay_index</code>). See <a href="../DATA_DICTIONARY/#optional-model-tables">Optional model tables</a> in the Data dictionary for all column definitions and numerical conventions.</p>
-<h2 id="numerical-conventions-and-limitations">Numerical conventions and limitations<a class="headerlink" href="#numerical-conventions-and-limitations" title="Permanent link">&para;</a></h2>
+<p><strong>Experimental.</strong> All photospheric magnetic diagnostics and modelled coronal fields are subject to the caveats in <a href="../KNOWN_ISSUES/#scientific-validation">4. Known limitations</a>.</p>
+<p>This optional research preview estimates a local current-free (potential) magnetic field above an active region from the radial approximation to HMI line-of-sight magnetograms. Every elevated field value is a model prediction—geometric heights do not correspond to specific spectral emission layers, and fixed footprints do not trace magnetic field lines.</p>
+<h2 id="planar-potential-field-equations">Planar potential-field equations<a class="headerlink" href="#planar-potential-field-equations" title="Permanent link">&para;</a></h2>
+<p>In a current-free half-space above a plane, writing <span class="arithmatex">\(\mathbf{B} = -\nabla \psi\)</span> with <span class="arithmatex">\(\nabla \cdot \mathbf{B} = 0\)</span> yields Laplace's equation <span class="arithmatex">\(\nabla^2 \psi = 0\)</span>. Taking the 2D horizontal Fast Fourier Transform (FFT) of the lower-boundary vertical field <span class="arithmatex">\(B_z(x, y, 0)\)</span> with horizontal wavevector <span class="arithmatex">\(\mathbf{k} = (k_x, k_y)\)</span> and <span class="arithmatex">\(k = |\mathbf{k}|\)</span>:</p>
+<div class="arithmatex">\[
+\hat{B}_z(\mathbf{k}, h) = \hat{B}_z(\mathbf{k}, 0)\, e^{-k h}, \qquad
+\hat{B}_x(\mathbf{k}, h) = -i\,\frac{k_x}{k}\,\hat{B}_z(\mathbf{k}, h), \qquad
+\hat{B}_y(\mathbf{k}, h) = -i\,\frac{k_y}{k}\,\hat{B}_z(\mathbf{k}, h)
+\]</div>
+<p>Shorter spatial scales decay exponentially faster with height <span class="arithmatex">\(h\)</span> (in megametres, Mm). The uniform (<span class="arithmatex">\(k = 0\)</span>) vertical mode is retained and persists aloft, making results sensitive to net flux in the padded domain; self-conjugate Nyquist derivative terms are zeroed. A potential field cannot measure electric currents or free magnetic energy.</p>
+<p>For worked Python examples and options, see <a href="../gallery/modelling/">6. Magnetic field modelling</a> and <a href="../api/types/#ssc.PotentialField"><code>ssc.PotentialField</code></a>.</p>
+<h2 id="local-orthographic-grid-and-boundary-conditions">Local orthographic grid and boundary conditions<a class="headerlink" href="#local-orthographic-grid-and-boundary-conditions" title="Permanent link">&para;</a></h2>
 <ul>
-<li>The local west–north orthographic grid uses 0.5 Mm pixels. The calculation uses the surrounding magnetogram, including both polarities outside spots, and requests a margin up to 100 Mm on each side. Nearest-neighbour labels preserve IDs. The field is bilinearly interpolated. In streaming regional mode the line-of-sight field is interpolated before radial conversion. Reopened prepared maps use the reverse order. Small interpolation differences are possible.</li>
-<li>The boundary is zero padded to at least twice each dimension. For horizontal wavevector k, the FFT solution multiplies Bz by exp(−|k|h). The horizontal multipliers are −i kx/|k| and −i ky/|k|. The uniform vertical mode of the padded domain is retained. Self-conjugate Nyquist derivative terms vanish. The resulting periodic solution can be sensitive to the margin, net flux and exterior field. The uniform mode persists aloft. Only finite-height energy is reported.</li>
-<li>Directions with projection cosine ≤0.2 and missing data are excluded. Invalid boundary pixels are filled with zero for the FFT. A footprint under 99% coverage is withheld. <code>incomplete_boundary</code>, <code>partial_context</code>, <code>model_withheld</code> and <code>unresolved_footprint</code> distinguish missing inputs and masks too small to resolve.</li>
-<li><code>limited_context</code> means the height exceeds the smallest available surrounding margin. <code>crossing_limited</code> means at least one crossing exceeds that margin or the curvature limit. <code>curvature</code> starts at 0.1 solar radii and <code>wide_planar_domain</code> flags a domain over 300 Mm. <code>flux_imbalance</code> flags absolute domain imbalance above 0.1. <code>no_pil</code> and <code>undefined_index</code> identify undefined diagnostics. Overlapping HARPs remain separate.</li>
-<li>These thresholds are screening choices. Check sensitivity to spatial domain, projection, PIL definition and height spacing before publication. Analytic tests check individual Fourier modes, the uniform mode, recovery of the lower boundary, divergence and curl, PIL length and decay-index crossings. The real HMI check exercises one region. It supplies no independent atmospheric ground truth.</li>
+<li><strong>Grid &amp; context margin:</strong> SSC remaps the HARP and surrounding magnetogram onto a local west–north orthographic grid with <code>0.5 Mm</code> pixels, requesting up to a <code>100 Mm</code> margin on each side (including both polarities outside spots). Mask labels use nearest-neighbour interpolation; magnetic field values use bilinear interpolation. <em>(In streaming regional mode, <span class="arithmatex">\(B_{\text{LOS}}\)</span> is interpolated before radial conversion, whereas reopened prepared maps reverse that order—small interpolation differences are possible.)</em></li>
+<li><strong>Zero padding &amp; projection cutoff:</strong> The boundary array is zero-padded to at least twice each dimension before the FFT. Pixels on the back orthographic hemisphere (<span class="arithmatex">\(z \le 0\)</span>), pixels with parallel-ray projection cosine <span class="arithmatex">\(p \le 0.2\)</span> (see <a href="../science/measurements/#from-the-los-magnetogram-to-flux">3. Area, coordinates, and magnetic flux</a>), and non-finite pixels are excluded (filled with zero for the FFT). Any footprint with less than 99% usable boundary coverage is withheld.</li>
 </ul>
+<h2 id="pil-diagnostics-and-decay-index">PIL diagnostics and decay index<a class="headerlink" href="#pil-diagnostics-and-decay-index" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Polarity inversion lines (PILs):</strong> Identified as the zero contour of <span class="arithmatex">\(B_z(x, y, 0)\)</span> after Gaussian smoothing with <span class="arithmatex">\(\sigma = 1\,\text{Mm}\)</span>. Strong PIL segments satisfy smoothed horizontal gradient <span class="arithmatex">\(|\nabla_h B_z| \ge 50\,\text{G/Mm}\)</span>, and <code>near_strong_pil_flux_mx</code> sums unsigned radial flux within <code>15 Mm</code> of rasterised strong segments (an operational metric, not the Schrijver <span class="arithmatex">\(R\)</span> parameter).</li>
+<li><strong>Decay index <span class="arithmatex">\(n(h)\)</span>:</strong> Evaluates the mean horizontal field <span class="arithmatex">\(\overline{B}_h(h)\)</span> along photospheric PIL midpoints and computes three-point derivatives on the log-height grid:</li>
+</ul>
+<div class="arithmatex">\[
+n(h) = -\frac{\mathrm{d}\ln \overline{B}_h(h)}{\mathrm{d}\ln h}
+\]</div>
+<p>Requires at least three consecutive positive heights with <span class="arithmatex">\(\overline{B}_h &gt; 10^{-10}\,\text{G}\)</span> (undefined at <span class="arithmatex">\(h = 0\)</span>). Critical heights <code>h10_mm</code>, <code>h15_mm</code>, and <code>h20_mm</code> record the first upward crossings of <span class="arithmatex">\(n = 1.0, 1.5, 2.0\)</span> linearly interpolated in <span class="arithmatex">\(\ln h\)</span>.</p>
+<h2 id="data-products-and-model-quality-flags">Data products and model quality flags<a class="headerlink" href="#data-products-and-model-quality-flags" title="Permanent link">&para;</a></h2>
+<p>When <code>extrapolation</code> is enabled, SSC writes three model tables—<code>magnetic_structure</code>, <code>potential_field</code>, and <code>decay_index</code>—in CSV, SQLite, and/or Parquet (see <a href="../DATA_DICTIONARY/#optional-model-tables">Optional model tables</a> for every column definition). Every row records pipe-separated model <code>quality_flags</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Model quality flag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>incomplete_boundary</code></td>
+<td>Missing or invalid pixels inside the boundary footprint.</td>
+</tr>
+<tr>
+<td><code>partial_context</code></td>
+<td>Less than the full <code>100 Mm</code> surrounding margin was available.</td>
+</tr>
+<tr>
+<td><code>model_withheld</code></td>
+<td>Footprint coverage fell below 99%, so modelled values were withheld.</td>
+</tr>
+<tr>
+<td><code>unresolved_footprint</code></td>
+<td>Target mask was too small to resolve on the <code>0.5 Mm</code> orthographic grid.</td>
+</tr>
+<tr>
+<td><code>limited_context</code></td>
+<td>Requested height <span class="arithmatex">\(h\)</span> exceeds the smallest available surrounding margin.</td>
+</tr>
+<tr>
+<td><code>crossing_limited</code></td>
+<td>At least one decay-index critical height exceeds the margin or curvature limit.</td>
+</tr>
+<tr>
+<td><code>curvature</code></td>
+<td>Height <span class="arithmatex">\(h \ge 0.1\,R_\odot\)</span> (<span class="arithmatex">\(\approx 69.6\,\text{Mm}\)</span>), where planar geometry breaks down.</td>
+</tr>
+<tr>
+<td><code>wide_planar_domain</code></td>
+<td>Remapped planar domain spans more than <code>300 Mm</code>.</td>
+</tr>
+<tr>
+<td><code>flux_imbalance</code></td>
+<td>Absolute domain flux imbalance exceeds <code>0.1</code>.</td>
+</tr>
+<tr>
+<td><code>overlapping_harp</code></td>
+<td>HARP shares detected spot pixels with a neighbouring numbered HARP (overlapping HARPs are modelled separately).</td>
+</tr>
+<tr>
+<td><code>no_pil</code></td>
+<td>No polarity inversion line segments were found on the smoothed photospheric boundary.</td>
+</tr>
+<tr>
+<td><code>undefined_index</code></td>
+<td>Too few valid positive heights to compute the log-height decay-index derivative.</td>
+</tr>
+</tbody>
+</table>
+<p>These flags are screening thresholds—test sensitivity to domain margin, projection, PIL definition, and height grid before publication. Analytic unit tests verify Fourier modes, the uniform mode, boundary recovery, divergence/curl, PIL length, and decay-index crossings; the real HMI check exercises one region and provides no independent coronal ground truth.</p>
+<hr />
+<p><a href="../MODEL_RELEASE/">Next: 5. Model provenance and checks →</a></p>
 
 
 

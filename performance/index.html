@@ -2206,10 +2206,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-we-plan-to-measure" class="md-nav__link">
+  <a href="#estimating-runtime-for-a-study-today" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What we plan to measure
+        Estimating runtime for a study today
       </span>
     </span>
   </a>
@@ -2217,10 +2217,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#planning-work-today" class="md-nav__link">
+  <a href="#practical-levers-for-faster-runs" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Planning work today
+        Practical levers for faster runs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#planned-fixed-observation-benchmark" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Planned fixed-observation benchmark
       </span>
     </span>
   </a>
@@ -2408,10 +2419,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-we-plan-to-measure" class="md-nav__link">
+  <a href="#estimating-runtime-for-a-study-today" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What we plan to measure
+        Estimating runtime for a study today
       </span>
     </span>
   </a>
@@ -2419,10 +2430,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#planning-work-today" class="md-nav__link">
+  <a href="#practical-levers-for-faster-runs" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Planning work today
+        Practical levers for faster runs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#planned-fixed-observation-benchmark" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Planned fixed-observation benchmark
       </span>
     </span>
   </a>
@@ -2450,9 +2472,31 @@
 
 
 <h1 id="performance">Performance<a class="headerlink" href="#performance" title="Permanent link">&para;</a></h1>
-<p><strong>Benchmarking is planned.</strong> SSC currently records timings for individual runs. The previous benchmark runner has been retired. There is no standard performance score or supported benchmark command in this release.</p>
-<h2 id="what-we-plan-to-measure">What we plan to measure<a class="headerlink" href="#what-we-plan-to-measure" title="Permanent link">&para;</a></h2>
-<p>The proposed comparison uses the <a href="../science/measurements/#reference-observation">1 July 2023 SDO/HMI reference observation</a>. It contains a 4096 × 4096 continuum image, a line-of-sight magnetogram and 17 HARP bitmaps, including ten numbered patches. Keeping these files and the processing settings fixed lets researchers compare computers on the same task.</p>
+<p><strong>Standard cross-machine benchmarking is planned.</strong> SSC already records per-stage timings for every streamed run and supports runtime estimation inside <code>ssc.plan()</code> and <code>ssc plan</code>.</p>
+<h2 id="estimating-runtime-for-a-study-today">Estimating runtime for a study today<a class="headerlink" href="#estimating-runtime-for-a-study-today" title="Permanent link">&para;</a></h2>
+<p>Processing time depends on active-region count, spot complexity, compute device (CPU vs. CUDA), optional potential-field modelling, and figure exports. For a long time series, run a short representative sample first, read its elapsed time per slot from <code>catalog_metadata.json</code> (<code>observations[].seconds</code>) or <code>report.html</code>, and pass that rate into <code>summary(seconds_per_slot=...)</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">request</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-07-01 11:59:23"</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-07-03 11:59:23"</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">cadence</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">out_dir</span><span class="o">=</span><span class="s2">"study-run"</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">)</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c1"># Estimate total runtime using a measured rate (for example, 18 seconds per slot)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">preview</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">summary</span><span class="p">(</span><span class="n">seconds_per_slot</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Slots:"</span><span class="p">,</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"slots"</span><span class="p">],</span> <span class="s2">"Estimated seconds:"</span><span class="p">,</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"estimated_remaining_seconds"</span><span class="p">])</span>
+</span></code></pre></div>
+<p>From the command line, pass <code>--seconds-per-slot 18</code> to <code>ssc plan</code>. When resuming an existing run directory, <code>request.summary()</code> automatically estimates the rate from up to 24 previously completed observations.</p>
+<h2 id="practical-levers-for-faster-runs">Practical levers for faster runs<a class="headerlink" href="#practical-levers-for-faster-runs" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>GPU inference:</strong> Set <code>device="cuda"</code> (or <code>"auto"</code> on a CUDA-enabled PyTorch install) to accelerate 16-tile full-disc U-Net inference.</li>
+<li><strong>Regional magnetogram conversion:</strong> Keep <code>full_disk=False</code> (the default) so radial field conversion runs only on numbered HARP cutouts rather than the entire 4096 × 4096 magnetogram.</li>
+<li><strong>Lighter output formats:</strong> For large multi-day runs, prefer <code>"csv"</code>, <code>"parquet"</code>, or <code>"sqlite"</code> over per-region <code>"png"</code>, <code>"pdf"</code>, and <code>"fits"</code> exports unless images are needed.</li>
+<li><strong>Memory &amp; thread control:</strong> Use <code>OMP_NUM_THREADS</code> / <code>OPENBLAS_NUM_THREADS</code> on shared HPC nodes, and call <code>ssc.clear_model_cache()</code> to release in-memory PyTorch model references when switching workloads.</li>
+</ul>
+<h2 id="planned-fixed-observation-benchmark">Planned fixed-observation benchmark<a class="headerlink" href="#planned-fixed-observation-benchmark" title="Permanent link">&para;</a></h2>
+<p>A standardised benchmark using the <a href="../science/measurements/#reference-observation">1 July 2023 SDO/HMI reference observation</a> (one 4096 × 4096 continuum image, one magnetogram, and 17 HARP bitmaps including 10 numbered patches) is planned to report comparable numbers across hardware:</p>
 <table>
 <thead>
 <tr>
@@ -2463,26 +2507,24 @@
 <tbody>
 <tr>
 <td>How long does processing take?</td>
-<td>Elapsed time and a breakdown by processing stage</td>
+<td>Elapsed time and per-stage breakdown (<code>prepare_and_align</code>, <code>inference</code>, measurement, export)</td>
 </tr>
 <tr>
 <td>How much memory is needed?</td>
-<td>Peak process RAM and, where available, GPU memory</td>
+<td>Peak process RAM and GPU memory</td>
 </tr>
 <tr>
 <td>How much does CUDA help?</td>
-<td>CPU and CUDA timings on identical inputs, with output agreement checked</td>
+<td>CPU vs. CUDA timings on identical local inputs, with output agreement checked</td>
 </tr>
 <tr>
 <td>How much storage is needed?</td>
-<td>Bytes written for an agreed set of catalogue and image products</td>
+<td>Disk usage for a standard set of table and image outputs</td>
 </tr>
 </tbody>
 </table>
-<p>Inputs and model weights would be available locally before timing starts. JSOC queue delays and transfer speeds depend on the service and network. Model loading and first-run overhead would be reported separately from repeated processing.</p>
-<h2 id="planning-work-today">Planning work today<a class="headerlink" href="#planning-work-today" title="Permanent link">&para;</a></h2>
-<p>The number and size of regions, spot complexity, optional field modelling and image exports can all change the cost. For a long study, time a small sample representative of your intended observations and output formats. Use that measured rate in <a href="../REPRODUCIBILITY/#2-replay-a-run-or-save-a-portable-recipe">a processing plan</a>. Treat the estimate as approximate.</p>
-<p>The <a href="../VERIFICATION/">verification report</a> describes the checks performed on SSC. Its test durations include setup and checks and cannot predict the time required for a real observation.</p>
+<p>Inputs and weights will be staged locally before timing starts so JSOC queue delays and network speed are excluded, and one-time model loading will be reported separately from repeated processing.</p>
+<p>Note that durations in <a href="../VERIFICATION/">1. Verification results</a> include test setup and assertions and do not predict real-observation throughput.</p>
 
 
 

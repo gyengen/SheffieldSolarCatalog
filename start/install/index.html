@@ -2492,12 +2492,12 @@
 <p>Now install the <code>sheffield-solar-catalog</code> package from GitHub. Including <code>[nn]</code> tells <code>pip</code> to also install PyTorch, which SSC needs to run the U-Net segmentation model on real solar images:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"sheffield-solar-catalog[nn] @ git+https://github.com/gyengen/SheffieldSolarCatalog.git@master"</span>
 </span></code></pre></div>
-<p>This may take a few minutes while <code>pip</code> downloads and installs PyTorch and SSC's astronomy dependencies (<code>astropy</code>, <code>sunpy</code>, <code>numpy</code>, and <code>pandas</code>). When it finishes, you will have both the <code>ssc</code> Python library and the <code>ssc</code> command-line tool available in your environment.</p>
+<p>This download can be ~1–2.5 GB (mostly PyTorch) and may take several minutes while <code>pip</code> installs PyTorch alongside <code>astropy</code>, <code>sunpy</code>, <code>numpy</code>, and <code>pandas</code>. <em>(On Windows, PyPI installs a CPU-only PyTorch build by default; if you want NVIDIA GPU acceleration on Windows, install a CUDA-enabled PyTorch build from <a href="https://pytorch.org/get-started/locally/">pytorch.org</a> in the same <code>ssc</code> environment.)</em></p>
 <h2 id="3-download-the-u-net-model">3. Download the U-Net model<a class="headerlink" href="#3-download-the-u-net-model" title="Permanent link">&para;</a></h2>
 <p>SSC uses a trained U-Net neural network (<code>unet_model.pth</code>, about 128 MB) to identify whole sunspots on SDO/HMI continuum images. Run the following command to download the model weights into your local cache:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ssc<span class="w"> </span>download-model
 </span></code></pre></div>
-<p>This command checks whether the weights are already cached on your machine, downloads them if needed, verifies their SHA-256 checksum to ensure the file is intact, and prints the local path where the model is stored.</p>
+<p>This checks whether the weights are already cached, downloads them if needed (there is no progress bar, so expect a brief pause on a first download), verifies their SHA-256 checksum, and prints the local path where the file is stored.</p>
 <hr />
 <p><a href="../verify/">Next: 2. Verify installation →</a></p>
 

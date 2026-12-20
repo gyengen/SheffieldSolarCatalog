@@ -2400,12 +2400,12 @@
 <tr>
 <td><a href="../VERIFICATION/"><strong>1. Verification results</strong></a></td>
 <td>Recorded suite outcomes</td>
-<td>Results across the 7 verification objectives (<code>164</code> cases), interpretation, and historical geometry checks.</td>
+<td>Recorded test outcomes across the 7 verification objectives (current suite: <code>165</code> cases), interpretation, and historical geometry checks.</td>
 </tr>
 <tr>
 <td><a href="../TESTING/"><strong>2. Running the test suite</strong></a></td>
 <td><code>ssc self-test</code> and <code>pytest</code></td>
-<td>Self-test modes (<code>--offline</code>, <code>--data-dir</code>, <code>--refresh</code>), developer <code>pytest</code> suites, and optional raw-HMI or CUDA checks.</td>
+<td>Self-test modes (<code>--offline</code>, <code>--data-dir</code>, <code>--refresh</code>, <code>--suite</code>), report files, developer <code>pytest</code> suites, and optional raw-HMI or CUDA checks.</td>
 </tr>
 <tr>
 <td><a href="../gallery/02_validation/"><strong>3. Checking measurements</strong></a></td>
@@ -2415,7 +2415,7 @@
 <tr>
 <td><a href="../KNOWN_ISSUES/"><strong>4. Known limitations</strong></a></td>
 <td>Scope and caveats</td>
-<td>Checkpoint constraints, pending scientific validation, preprocessing sensitivity, and untested regimes.</td>
+<td>Readiness summary, checkpoint constraints, pending scientific validation, preprocessing sensitivity, and untested regimes.</td>
 </tr>
 </tbody>
 </table>
@@ -2431,27 +2431,27 @@
 <tbody>
 <tr>
 <td>Controlled inputs</td>
-<td>Known geometries, split thresholds, parent assignment, catalogue arithmetic and analytic magnetic fields</td>
+<td>Known geometries, split thresholds, parent assignment, catalogue arithmetic, and analytic magnetic fields</td>
 <td>Detection accuracy and physical realism on the Sun</td>
 </tr>
 <tr>
 <td>Archived HMI data</td>
-<td>File identity, registration, geometry, area estimators and replay on one exposure</td>
-<td>Behaviour across different dates, disc positions and levels of activity</td>
+<td>File identity, registration, geometry, area estimators, and replay on one exposure</td>
+<td>Behaviour across different dates, disc positions, and levels of activity</td>
 </tr>
 <tr>
 <td>Released checkpoint</td>
-<td>Digest, strict loading and finite output on a controlled ramp</td>
-<td>Training provenance, calibration and performance against independent masks</td>
+<td>Digest, strict loading, and finite output on a controlled ramp</td>
+<td>Training provenance, calibration, and performance against independent masks</td>
 </tr>
 <tr>
 <td>Operational checks</td>
-<td>Configuration, acquisition paths, interruption and recovery</td>
+<td>Configuration, acquisition paths, interruption, and recovery</td>
 <td>Remote service availability and hardware-specific checks skipped in each run</td>
 </tr>
 </tbody>
 </table>
-<p>The <a href="../gallery/#real-hmi-observation">worked HMI examples</a> process the archived exposure with the trained U-Net. They illustrate the resulting products separately from the counted cases in <a href="../VERIFICATION/">1. Verification results</a>.</p>
+<p>The <a href="../gallery/#real-hmi-observation">Case studies</a> process the archived exposure with the trained U-Net and illustrate the resulting products separately from the counted cases in <a href="../VERIFICATION/">1. Verification results</a>.</p>
 
 
 

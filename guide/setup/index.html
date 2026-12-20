@@ -985,6 +985,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#2-shared-machines-and-environment-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Shared machines and environment variables
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2412,6 +2423,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#2-shared-machines-and-environment-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Shared machines and environment variables
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2433,19 +2455,35 @@
 
 
 <h1 id="1-typical-setup">1. Typical setup<a class="headerlink" href="#1-typical-setup" title="Permanent link">&para;</a></h1>
-<p>In most studies, you save your personal defaults once with <code>ssc.configure()</code> so you do not have to repeat them in every script.</p>
+<p>In most studies, you save your personal defaults once with <code>ssc.configure()</code> so you do not have to repeat your JSOC email, folders, or default export formats in every script.</p>
 <h2 id="1-save-your-personal-defaults">1. Save your personal defaults<a class="headerlink" href="#1-save-your-personal-defaults" title="Permanent link">&para;</a></h2>
-<p>Use <code>ssc.configure()</code> to store settings you want reused across sessions—for example, your registered JSOC email and compute device:</p>
+<p>Call <code>ssc.configure()</code> without arguments to inspect your current effective settings (resolved paths with your email masked), or pass keyword arguments to save persistent overrides across sessions:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># Inspect your current defaults (email is masked)</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">ssc</span><span class="o">.</span><span class="n">configure</span><span class="p">())</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1"># Save your JSOC email and let SSC pick CUDA if available, otherwise CPU</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">ssc</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="n">email</span><span class="o">=</span><span class="s2">"you@example.com"</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">)</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1"># Save typical study defaults</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">ssc</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">email</span><span class="o">=</span><span class="s2">"you@example.com"</span><span class="p">,</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">device</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">data_dir</span><span class="o">=</span><span class="s2">"hmi"</span><span class="p">,</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">,</span> <span class="s2">"html"</span><span class="p">),</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">columns</span><span class="o">=</span><span class="s2">"basic"</span><span class="p">,</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="p">)</span>
 </span></code></pre></div>
-<p>If you are on a shared machine and do not want to save your email to disk, set <code>JSOC_EMAIL</code> in your terminal instead (<code>export JSOC_EMAIL="you@example.com"</code> on Linux/macOS, or <code>$env:JSOC_EMAIL="you@example.com"</code> in PowerShell).</p>
-<p>For the full list of all configurable preferences and environment overrides, see the <a href="../../CONFIGURATION/">Configuration reference</a> in <strong>Reference</strong>.</p>
+<p>Settings resolve in order of precedence: <strong>explicit function arguments &gt; environment variables &gt; saved preferences &gt; built-in defaults</strong> <em>(except saved <code>offline=True</code>, which forces local-only runs)</em>. To clear a single setting or reset everything back to defaults:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">ssc</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>   <span class="c1"># remove one saved override</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">ssc</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="n">reset</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>    <span class="c1"># delete all saved preferences</span>
+</span></code></pre></div>
+<h2 id="2-shared-machines-and-environment-variables">2. Shared machines and environment variables<a class="headerlink" href="#2-shared-machines-and-environment-variables" title="Permanent link">&para;</a></h2>
+<p>On shared workstations or HPC clusters where you do not want your email saved to disk, set <code>JSOC_EMAIL</code> for the current terminal session instead:</p>
+<ul>
+<li><strong>Linux / macOS (<code>bash</code> / <code>zsh</code>):</strong> <code>export JSOC_EMAIL="you@example.com"</code></li>
+<li><strong>Windows Anaconda Prompt (<code>cmd.exe</code>):</strong> <code>set JSOC_EMAIL=you@example.com</code></li>
+<li><strong>Windows PowerShell:</strong> <code>$env:JSOC_EMAIL="you@example.com"</code></li>
+</ul>
+<p>For the complete table of all 12 preferences, environment variables, and per-run options, see <a href="../../CONFIGURATION/">1. Configuration reference</a> and <a href="../../PARAMETERS/">2. Parameters reference</a> in <strong>Reference</strong>.</p>
 <hr />
 <p><a href="../workflow/">Next: 2. Plan and run a time series →</a></p>
 

@@ -2454,24 +2454,27 @@
   
 
 
-<h1 id="position-and-geometry">Position and geometry<a class="headerlink" href="#position-and-geometry" title="Permanent link">&para;</a></h1>
-<p>How much solar surface does a spot cover? Compare two estimators using the same whole spot. Pick the largest continuum mask by pixel count so the selection also works if IDs change.</p>
+<h1 id="1-position-and-geometry">1. Position and geometry<a class="headerlink" href="#1-position-and-geometry" title="Permanent link">&para;</a></h1>
+<p>How much solar surface does a sunspot cover? Compare SSC's two surface-area estimators (in millionths of a solar hemisphere, MSH) on the largest whole spot in NOAA 13354, selecting dynamically by pixel count so the query works even if local IDs change.</p>
 <h2 id="run-the-example">Run the example<a class="headerlink" href="#run-the-example" title="Permanent link">&para;</a></h2>
-<p>Use the single observation from <a href="../../start/online/">your first HMI run</a>. Run this code from the directory containing <code>july/</code>. The reference results use SSC 0.2.0.dev18 on CPU, NOAA 13354, HARP 9729, on 1 July 2023 at 11:59:08.900 UTC.</p>
+<p>Run from the workspace containing <code>july/</code> (created in <a href="../../start/online/">4. Online example</a>).</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">region</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="s2">"july"</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">noaa</span><span class="o">=</span><span class="mi">13354</span><span class="p">)</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">spots</span> <span class="o">=</span> <span class="n">region</span><span class="o">.</span><span class="n">spots</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"all"</span><span class="p">)</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">spot</span> <span class="o">=</span> <span class="n">spots</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">spots</span><span class="o">.</span><span class="n">n_pixels</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()]</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">spot</span><span class="p">[[</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="s2">"spot_id"</span><span class="p">,</span> <span class="s2">"n_pixels"</span><span class="p">,</span> <span class="s2">"lat_deg"</span><span class="p">,</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="s2">"lon_deg"</span><span class="p">,</span> <span class="s2">"lcm_deg"</span><span class="p">,</span> <span class="s2">"mu"</span><span class="p">,</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="s2">"area_msh"</span><span class="p">,</span> <span class="s2">"spherical_area_msh"</span><span class="p">,</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="s2">"area_disagreement"</span><span class="p">,</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p">]])</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># Reopen the saved catalogue and filter to active region NOAA 13354</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">region</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="s2">"july"</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">noaa</span><span class="o">=</span><span class="mi">13354</span><span class="p">)</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">spots</span> <span class="o">=</span> <span class="n">region</span><span class="o">.</span><span class="n">spots</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"all"</span><span class="p">)</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># Select the largest whole spot by pixel count</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">spot</span> <span class="o">=</span> <span class="n">spots</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">spots</span><span class="o">.</span><span class="n">n_pixels</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()]</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">spot</span><span class="p">[[</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="s2">"spot_id"</span><span class="p">,</span> <span class="s2">"n_pixels"</span><span class="p">,</span> <span class="s2">"lat_deg"</span><span class="p">,</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="s2">"lon_deg"</span><span class="p">,</span> <span class="s2">"lcm_deg"</span><span class="p">,</span> <span class="s2">"mu"</span><span class="p">,</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="s2">"area_msh"</span><span class="p">,</span> <span class="s2">"spherical_area_msh"</span><span class="p">,</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="s2">"area_disagreement"</span><span class="p">,</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="p">]])</span>
 </span></code></pre></div>
 <h2 id="read-the-result">Read the result<a class="headerlink" href="#read-the-result" title="Permanent link">&para;</a></h2>
-<p>The largest whole spot has local ID <strong>3</strong>. Its 7,235 pixels are centred at latitude 15.0281°, Carrington longitude 160.5595° and central meridian distance +30.8997°. The centroid viewing cosine is 0.8394.</p>
+<p>On the <a href="../../science/measurements/#reference-observation">1 July 2023 reference run</a>, the largest whole spot has local ID <strong>3</strong>. Its 7,235 pixels are centred at Stonyhurst latitude 15.0281°, Carrington longitude 160.5595°, and central meridian distance +30.8997°, with centroid viewing cosine <span class="arithmatex">\(\mu = 0.8394\)</span>.</p>
 <table>
 <thead>
 <tr>
@@ -2481,18 +2484,19 @@
 </thead>
 <tbody>
 <tr>
-<td>Pixel-centre Jacobian</td>
+<td>Pixel-centre spherical Jacobian (<code>area_msh</code>)</td>
 <td style="text-align: right;">388.401141</td>
 </tr>
 <tr>
-<td>Spherical corners</td>
+<td>Spherical corners (<code>spherical_area_msh</code>)</td>
 <td style="text-align: right;">388.401114</td>
 </tr>
 </tbody>
 </table>
-<p>The absolute fractional difference is 6.95 × 10⁻⁸. Both calculations share the same segmentation. If your result differs, check the pixel count and the WCS before comparing surface areas.</p>
-<p><a href="../../science/measurements/#measure-the-surface-area">How the two estimators work</a></p>
-<p><a href="../#real-hmi-observation">All HMI examples</a> · <a href="../hmi_examples.ipynb" download>Download all eight examples</a></p>
+<p>The absolute fractional difference (<code>area_disagreement</code>) is <span class="arithmatex">\(6.95 \times 10^{-8}\)</span>. Both estimators share the same segmentation mask and World Coordinate System (WCS)—if your result differs, check <code>n_pixels</code> and the input FITS WCS before comparing surface areas.</p>
+<hr />
+<p><strong>See also:</strong> <a href="../../science/measurements/#measure-the-surface-area">3. Area, coordinates, and magnetic flux</a></p>
+<p><a href="../#real-hmi-observation">All case studies</a> · <a href="../hmi_examples.ipynb" download>Download all eight case studies</a> · <a href="../morphology/">Next: 2. Morphology and structure →</a></p>
 
 
 

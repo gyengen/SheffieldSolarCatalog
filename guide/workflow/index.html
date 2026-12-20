@@ -2455,46 +2455,59 @@
 
 
 <h1 id="2-plan-and-run-a-time-series">2. Plan and run a time series<a class="headerlink" href="#2-plan-and-run-a-time-series" title="Permanent link">&para;</a></h1>
-<p>A typical research study tracks an active region across multiple observations. In SSC, you first <strong>plan</strong> the request to check settings and storage estimates without starting downloads, and then <strong>run</strong> it to build a disk-backed catalogue.</p>
+<p>A typical research study tracks an active region across multiple observations. In SSC, you first <strong>plan</strong> the request to check settings and storage estimates without starting downloads, and then <strong>run</strong> it to build a disk-backed streaming catalogue.</p>
 <h2 id="1-define-and-preview-the-request">1. Define and preview the request<a class="headerlink" href="#1-define-and-preview-the-request" title="Permanent link">&para;</a></h2>
-<p>All timestamps in SSC are <strong>UTC</strong>, and the <code>end</code> time is <strong>exclusive</strong>. In the example below, we request three hourly observations on 1 July 2023 (11:59, 12:59, and 13:59 UTC) and ask for CSV, SQLite, PNG, and HTML outputs.</p>
-<p>Save this as <code>research_workflow.py</code> in your workspace (or run it interactively):</p>
+<p>All timestamps in SSC are <strong>UTC</strong> with whole seconds, <code>end</code> is <strong>exclusive</strong>, and <code>end - start</code> must be a whole number of minutes. Because JSOC indexes HMI on TAI (37 seconds ahead of UTC in 2023), the <code>12:00</code>, <code>13:00</code>, and <code>14:00 TAI</code> slots on 1 July 2023 correspond to <code>11:59:23</code>, <code>12:59:23</code>, and <code>13:59:23 UTC</code>.</p>
+<p>Create <code>research_workflow.py</code> in your workspace:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">request</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-07-01 11:59:23"</span><span class="p">,</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-07-01 14:59:23"</span><span class="p">,</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">cadence</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">data_dir</span><span class="o">=</span><span class="s2">"hmi"</span><span class="p">,</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">out_dir</span><span class="o">=</span><span class="s2">"research-july"</span><span class="p">,</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">local</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">,</span> <span class="s2">"html"</span><span class="p">),</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">columns</span><span class="o">=</span><span class="s2">"basic"</span><span class="p">,</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">quality</span><span class="o">=</span><span class="s2">"flag"</span><span class="p">,</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">progress</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="p">)</span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="n">preview</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="nb">print</span><span class="p">(</span><span class="n">preview</span><span class="p">)</span>
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="k">if</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"blockers"</span><span class="p">]:</span>
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">preview</span><span class="p">[</span><span class="s2">"blockers"</span><span class="p">])</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># Optional: print download and segmentation progress messages</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">ssc</span><span class="o">.</span><span class="n">enable_logging</span><span class="p">(</span><span class="s2">"INFO"</span><span class="p">)</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">request</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-07-01 11:59:23"</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-07-01 14:59:23"</span><span class="p">,</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">cadence</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">data_dir</span><span class="o">=</span><span class="s2">"hmi"</span><span class="p">,</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">out_dir</span><span class="o">=</span><span class="s2">"research-july"</span><span class="p">,</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">local</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">,</span> <span class="s2">"html"</span><span class="p">),</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">columns</span><span class="o">=</span><span class="s2">"basic"</span><span class="p">,</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="n">quality</span><span class="o">=</span><span class="s2">"flag"</span><span class="p">,</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="n">progress</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="p">)</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="n">preview</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Slots:"</span><span class="p">,</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"slots"</span><span class="p">])</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Estimated raw MiB:"</span><span class="p">,</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"estimated_new_raw_MiB"</span><span class="p">])</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Estimated output MiB:"</span><span class="p">,</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"estimated_new_output_MiB"</span><span class="p">])</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Blockers:"</span><span class="p">,</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"blockers"</span><span class="p">])</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="k">if</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"blockers"</span><span class="p">]:</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">preview</span><span class="p">[</span><span class="s2">"blockers"</span><span class="p">])</span>
 </span></code></pre></div>
-<p>Here, <code>formats</code> selects the exported files (tables, SQLite database, contour figures, and HTML report), <code>columns="basic"</code> selects the default measurement preset, and <code>quality="flag"</code> retains observations with HMI quality warnings while recording them in <code>quality_flags</code> (for all other run options, see the <a href="../../PARAMETERS/">Parameters reference</a> in <strong>Reference</strong>).</p>
-<p>Calling <code>request.summary()</code> performs local checks only—it does not download FITS files or run inference. Inspect the printed dictionary before starting a long run:</p>
+<p>Key options in this request:</p>
 <ul>
-<li><strong><code>slots</code></strong> — the number of observations that will be requested (<code>3</code> here).</li>
+<li><strong><code>formats</code></strong> selects the exported files (tables, SQLite database, contour figures, and HTML report).</li>
+<li><strong><code>columns="basic"</code></strong> selects the 13-column default preset (including experimental <code>unsigned_flux_mx</code>; the streaming index still stores all 70 columns internally).</li>
+<li><strong><code>quality="flag"</code></strong> retains observations with nonzero HMI <code>QUALITY</code> or <code>ARM_QUAL</code> FITS headers and records those warnings in <code>catalog.coverage()["flags"]</code> <em>(distinct from per-feature <code>quality_flags</code> in spot tables; pass <code>quality="strict"</code> to reject flagged exposures)</em>.</li>
+</ul>
+<p>For all run options (including optional potential-field extrapolation), see <a href="../../PARAMETERS/">2. Parameters reference</a>.</p>
+<p>Calling <code>request.summary()</code> performs local checks only—it does not download FITS files or run inference. Inspect the printed fields before starting a long run:</p>
+<ul>
+<li><strong><code>slots</code></strong> — the number of requested timestamps (<code>start + i × cadence</code>, <code>3</code> here).</li>
 <li><strong><code>estimated_new_raw_MiB</code></strong> and <strong><code>estimated_new_output_MiB</code></strong> — approximate disk space needed for FITS inputs and exported products.</li>
-<li><strong><code>blockers</code></strong> — a list of any missing prerequisites (such as a missing JSOC email or local data directory). An empty list (<code>[]</code>) means you are ready to run.</li>
+<li><strong><code>blockers</code></strong> — any missing prerequisites (such as a missing JSOC email or local data directory). An empty list (<code>[]</code>) means you are ready to run.</li>
 </ul>
 <blockquote>
-<p><strong>Already have FITS files on disk?</strong> Set <code>local=True</code> and point <code>data_dir</code> to the folder containing your <code>obs/</code> and <code>harp/</code> subdirectories. See <a href="../../CONFIGURATION/#local-fits-files">Configure preferences</a> for the exact layout.</p>
+<p><strong>Already have FITS files on disk?</strong> Set <code>local=True</code> and point <code>data_dir</code> to the folder containing your <code>obs/</code> and <code>harp/</code> subdirectories. See <a href="../../CONFIGURATION/#local-fits-files">1. Configuration reference</a> for the exact layout.</p>
 </blockquote>
 <h2 id="2-run-the-catalogue">2. Run the catalogue<a class="headerlink" href="#2-run-the-catalogue" title="Permanent link">&para;</a></h2>
-<p>Once <code>preview["blockers"]</code> is empty, execute the plan:</p>
+<p>Once <code>preview["blockers"]</code> is empty, append the following lines to <code>research_workflow.py</code> and run <code>python research_workflow.py</code>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
 </span></code></pre></div>
-<p>SSC acquires the continuum images, magnetograms, and HARP bitmaps for each slot, runs U-Net whole-spot segmentation and K-means umbra separation, computes the requested measurements, and writes the outputs incrementally to <code>research-july/</code>.</p>
-<p>Wait until the run finishes, including final report generation. If a long run is interrupted, you can repeat the exact same request to resume from the last completed observation—see <a href="../../STREAMING/">Long runs and recovery</a>.</p>
+<p>SSC acquires the continuum images, magnetograms, and HARP bitmaps for each slot, segments all NOAA-numbered active regions using U-Net and 15% relative-contrast K-means, computes the measurements, and commits each slot incrementally to <code>research-july/</code>.</p>
+<p>Wait until the run finishes, including final report generation. If a long run is interrupted, repeat the exact same request to resume from the last completed observation—see <a href="../../STREAMING/">4. Long runs and recovery</a>.</p>
 <hr />
 <p><a href="../analyse/">Next: 3. Inspect, analyse, and export →</a></p>
 

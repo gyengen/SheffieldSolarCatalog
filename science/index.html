@@ -2386,7 +2386,7 @@
 
 
 <h1 id="scientific-methods">Scientific methods<a class="headerlink" href="#scientific-methods" title="Permanent link">&para;</a></h1>
-<p>Follow how SSC transforms raw SDO/HMI observations into aligned active-region cutouts, whole-spot and umbral masks, calibrated solar measurements, and optional potential-field models.</p>
+<p>Follow how SSC transforms raw observations from the Helioseismic and Magnetic Imager (HMI) aboard NASA's Solar Dynamics Observatory (SDO) into aligned active-region cutouts, whole-spot and umbral masks, calibrated solar measurements, and optional potential-field models.</p>
 <h2 id="processing-pipeline">Processing pipeline<a class="headerlink" href="#processing-pipeline" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2415,7 +2415,7 @@
 <tr>
 <td><a href="../POTENTIAL/"><strong>4. Magnetic structure and potential fields</strong></a></td>
 <td>Experimental coronal modelling</td>
-<td>Current-free potential-field solver, PIL diagnostics, decay index, and numerical assumptions.</td>
+<td>Current-free planar FFT solver, polarity inversion line (PIL) diagnostics, decay index, and quality flags.</td>
 </tr>
 <tr>
 <td><a href="../MODEL_RELEASE/"><strong>5. Model provenance and checks</strong></a></td>
@@ -2424,12 +2424,13 @@
 </tr>
 </tbody>
 </table>
+<p><a href="../ALIGNMENT/">Start with Stage 1: Image alignment and HARP membership →</a></p>
 <h2 id="method-references">Method references<a class="headerlink" href="#method-references" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="https://doi.org/10.1007/s11207-011-9834-2">Scherrer et al. (2012)</a> describe the HMI instrument and observing programme.</li>
 <li><a href="https://doi.org/10.1051/0004-6361:20054262">Thompson (2006)</a> defines solar image coordinate systems. <a href="https://arxiv.org/abs/1309.2392">Sun's technical note</a> explains HMI patch coordinates and equal-area geometry.</li>
-<li><a href="https://doi.org/10.1007/s11207-014-0529-3">Bobra et al. (2014)</a> document HMI active-region patches and bitmap classes.</li>
-<li><a href="https://doi.org/10.3847/1538-4357/adac5e">Chen et al. (2025)</a> describe whole-spot segmentation. <a href="https://doi.org/10.3847/1538-4357/ae22d6">Wang et al. (2026)</a> describe the count procedure that informed the two-cluster fit. The <a href="../MODEL_CARD/">segmentation notes</a> explain where SSC differs.</li>
+<li><a href="https://doi.org/10.1007/s11207-014-0529-3">Bobra et al. (2014)</a> document HMI Active Region Patches (HARPs) and bitmap classes.</li>
+<li><a href="https://doi.org/10.3847/1538-4357/adac5e">Chen et al. (2025)</a> describe whole-spot segmentation. <a href="https://doi.org/10.3847/1538-4357/ae22d6">Wang et al. (2026)</a> describe the count procedure that informed the two-cluster fit. See <a href="../MODEL_CARD/">2. Sunspot segmentation</a> for where SSC differs.</li>
 </ul>
 
 

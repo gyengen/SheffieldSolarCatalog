@@ -1538,10 +1538,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#reproduction" class="md-nav__link">
+  <a href="#harp-tan-projection-and-bitmap-membership" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Reproduction
+        HARP TAN projection and bitmap membership
       </span>
     </span>
   </a>
@@ -1549,10 +1549,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#results-for-the-reference-case" class="md-nav__link">
+  <a href="#error-handling" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Results for the reference case
+        Error handling
       </span>
     </span>
   </a>
@@ -1560,6 +1560,18 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#reference-alignment-and-membership-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reference alignment and membership checks
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reference alignment and membership checks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#membership-check" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1567,6 +1579,11 @@
       </span>
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2446,10 +2463,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#reproduction" class="md-nav__link">
+  <a href="#harp-tan-projection-and-bitmap-membership" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Reproduction
+        HARP TAN projection and bitmap membership
       </span>
     </span>
   </a>
@@ -2457,10 +2474,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#results-for-the-reference-case" class="md-nav__link">
+  <a href="#error-handling" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Results for the reference case
+        Error handling
       </span>
     </span>
   </a>
@@ -2468,6 +2485,18 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#reference-alignment-and-membership-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reference alignment and membership checks
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reference alignment and membership checks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#membership-check" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2475,6 +2504,11 @@
       </span>
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2499,29 +2533,58 @@
 
 
 <h1 id="1-image-alignment-and-harp-membership">1. Image alignment and HARP membership<a class="headerlink" href="#1-image-alignment-and-harp-membership" title="Permanent link">&para;</a></h1>
-<p>Before running segmentation or measuring active regions, SSC rotates each HMI continuum image and magnetogram north up and verifies that every HARP bitmap aligns onto the same pixel grid.</p>
+<p>Before running segmentation or measuring active regions, SSC rotates each Solar Dynamics Observatory / Helioseismic and Magnetic Imager (SDO/HMI) continuum image and line-of-sight magnetogram north up and verifies that every HMI Active Region Patch (HARP) bitmap aligns onto the same pixel grid.</p>
 <h2 id="continuum-to-magnetogram-registration">Continuum-to-magnetogram registration<a class="headerlink" href="#continuum-to-magnetogram-registration" title="Permanent link">&para;</a></h2>
-<p>The continuum image is the reference grid (see <a href="../science/measurements/">3. Area, coordinates, and magnetic flux</a> for the coordinate conventions and area equations). After north-up rotation, SSC removes symmetric padding to preserve the original HMI sampling and dimensions. Before inference it transforms nine continuum points into magnetogram pixel coordinates. A mismatch over 0.5 pixel or a different image shape rejects the pair. This engineering tolerance needs calibration over more observations. The registration check adds no further interpolation after north-up rotation.</p>
-<p>For Mharp files, SSC converts the parent CCD reference pixel, patch offset, plate scale and roll into a local TAN projection. It checks the patch origin against <code>CRVAL</code> within 0.5 pixel. It projects the patch edges, then maps each target pixel centre back to the nearest source class.</p>
-<p>SSC retains codes 33 and 34, the weak-field and strong-field members of the patch. Code 2 denotes strong field outside the patch (see <a href="https://doi.org/10.1007/s11207-014-0529-3">Bobra et al. (2014), Table A.2</a>). SSC intersects the full-disk prediction with these members and finite continuum samples before labelling connected components. The YOLO coverage check uses the same membership rule, including for unnumbered patches. The independent overlap diagnostic still flags pixels shared by retained spot masks.</p>
-<p>With <code>strict=True</code>, alignment or patch errors propagate. In eager mode a bad pair can skip its observation and an invalid patch can skip its region. In streaming mode an invalid numbered patch fails the entire observation for retry (see <a href="../STREAMING/">4. Long runs and recovery</a>).</p>
-<p>These checks compare angular coordinates at the recorded pointings. They do not compensate for solar rotation between exposures. The HARP record time and HMI exposure time can differ even at the same nominal slot.</p>
-<h2 id="reproduction">Reproduction<a class="headerlink" href="#reproduction" title="Permanent link">&para;</a></h2>
-<p>Follow <a href="../TESTING/#optional-raw-image-and-hardware-checks">2. Running the test suite</a> to repeat the area and full-resolution alignment checks offline or with <code>SSC_TEST_DATA</code>.</p>
-<h2 id="results-for-the-reference-case">Results for the reference case<a class="headerlink" href="#results-for-the-reference-case" title="Permanent link">&para;</a></h2>
-<p>Nine map control points gave at most 3.21e-10 pixel offset. All 17 bitmap
-origins agreed within 0.000055 pixel. For a separate plausibility check,
-nearest-sample active codes (2, 34) and quiet codes (1, 33) independently,
-then compare the median absolute prepared radial field over each set,
-ignoring non-finite values. Active exceeded quiet in all 10 numbered regions.
-This single observation cannot establish general or subpixel accuracy.</p>
-<h2 id="membership-check">Membership check<a class="headerlink" href="#membership-check" title="Permanent link">&para;</a></h2>
-<p>For the 1 July 2023 12:00 TAI reference slot, the 10 numbered HARP boxes
-included four pairs with shared pixels under the historical filter. With
-membership enforced, the aligned masks have 441,163 member pixels before
-the continuum validity check and no shared pixels.</p>
-<p>The following comparison uses the same full-disk U-Net prediction and
-component filters under both rules.</p>
+<p>The continuum image is the reference grid (see <a href="../science/measurements/">3. Area, coordinates, and magnetic flux</a> for coordinate conventions and area equations). After north-up rotation, SSC removes symmetric padding to preserve the original 4096 × 4096 HMI sampling and dimensions.</p>
+<p>Before inference, SSC transforms nine continuum control points into magnetogram pixel coordinates via their World Coordinate Systems (WCS). A mismatch exceeding 0.5 pixel or a different image shape rejects the pair. This engineering tolerance requires broader multi-observation calibration. No further resampling is performed after north-up rotation.</p>
+<p>These checks compare angular coordinates at each file's recorded pointing—they do not compensate for solar rotation between exposures, and HARP record times (<code>T_REC</code>) can differ from HMI exposure times (<code>DATE-OBS</code>) even at the same nominal slot.</p>
+<h2 id="harp-tan-projection-and-bitmap-membership">HARP TAN projection and bitmap membership<a class="headerlink" href="#harp-tan-projection-and-bitmap-membership" title="Permanent link">&para;</a></h2>
+<p>For <code>hmi.Mharp_720s</code> bitmap files, SSC converts the parent CCD reference pixel, patch offset, plate scale, and roll into a local gnomonic (TAN) projection and checks the patch origin against the FITS reference coordinate (<code>CRVAL</code>) within 0.5 pixel. It projects the patch corners onto the prepared continuum grid and maps each target pixel centre back to the nearest source bitmap class.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">HMI bitmap code</th>
+<th>Meaning (<a href="https://doi.org/10.1007/s11207-014-0529-3">Bobra et al. 2014, Table A.2</a>)</th>
+<th>Retained by SSC?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><code>1</code></td>
+<td>Weak-field pixel outside the HARP</td>
+<td>No</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>2</code></td>
+<td>Strong-field pixel outside the HARP</td>
+<td>No</td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>33</code></td>
+<td>Weak-field member of this HARP</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;"><code>34</code></td>
+<td>Strong-field member of this HARP</td>
+<td><strong>Yes</strong></td>
+</tr>
+</tbody>
+</table>
+<p>SSC intersects the full-disc U-Net prediction with finite continuum samples and member pixels (<code>33</code> and <code>34</code>) of each <strong>NOAA-numbered</strong> HARP before labelling connected components. The optional YOLOv5x coverage check uses the same membership rule (including unnumbered HARPs). An independent overlap diagnostic still flags any remaining pixels shared between numbered regions (<code>overlapping_harp</code> in <code>quality_flags</code> and <code>alignment.shared_spot_pixels</code> in <code>catalog_metadata.json</code>).</p>
+<h2 id="error-handling">Error handling<a class="headerlink" href="#error-handling" title="Permanent link">&para;</a></h2>
+<ul>
+<li>With <code>strict=True</code>, any registration or patch error raises immediately.</li>
+<li>In streaming runs (<code>streaming=True</code>, the default), an invalid numbered patch fails the entire observation slot so it can be diagnosed and retried (see <a href="../STREAMING/">4. Long runs and recovery</a>).</li>
+<li>In in-memory runs (<code>streaming=False</code> or <code>ssc.contour()</code>), a bad pair skips its observation and an invalid patch skips only its region.</li>
+</ul>
+<h2 id="reference-alignment-and-membership-checks">Reference alignment and membership checks<a class="headerlink" href="#reference-alignment-and-membership-checks" title="Permanent link">&para;</a></h2>
+<p>On the 1 July 2023 12:00:00 TAI reference observation (<code>tests/data/hmi-20230701.json</code>):</p>
+<ul>
+<li><strong>Registration accuracy:</strong> Nine continuum-to-magnetogram control points agreed within <span class="arithmatex">\(3.21 \times 10^{-10}\)</span> pixels, and all 17 HARP bitmap origins agreed within <span class="arithmatex">\(5.5 \times 10^{-5}\)</span> pixels. As an independent plausibility check, median absolute radial field over active bitmap codes (<code>2</code>, <code>34</code>) exceeded quiet codes (<code>1</code>, <code>33</code>) in all 10 numbered regions.</li>
+</ul>
+<h3 id="membership-check">Membership check<a class="headerlink" href="#membership-check" title="Permanent link">&para;</a></h3>
+<p>Across the 10 numbered HARP bounding boxes, restricting masks to member codes <code>33</code> and <code>34</code> retained 441,163 aligned pixels (before continuum filtering) with <strong>zero shared member pixels</strong> between regions. Comparing the same full-disc U-Net prediction under unfiltered (<code>bitmap &gt; 1</code>) versus member-only selection:</p>
 <table>
 <thead>
 <tr>
@@ -2533,25 +2596,23 @@ component filters under both rules.</p>
 </thead>
 <tbody>
 <tr>
-<td>dev9, values greater than one</td>
+<td>Unfiltered (<code>bitmap &gt; 1</code>)</td>
 <td style="text-align: right;">49</td>
 <td style="text-align: right;">19,050</td>
 <td style="text-align: right;">18,971</td>
 </tr>
 <tr>
-<td>dev10, codes 33 and 34</td>
+<td>HARP members (<code>codes 33 and 34</code>, SSC)</td>
 <td style="text-align: right;">46</td>
 <td style="text-align: right;">18,971</td>
 <td style="text-align: right;">18,971</td>
 </tr>
 </tbody>
 </table>
-<p>The 79 spot pixels previously attributed to HARP 9762 had code 2 there.
-They remain part of one detection in HARP 9752. This checks attribution
-on one observation. It does not establish the physical number of sunspots.
-Use the original data and a fresh output directory to regenerate labels,
-local feature IDs and regional totals. The coordinate frame, pixel-area
-calculation, magnetic polarity convention and measurement units are unchanged.</p>
+<p>The 79 pixels previously double-counted in HARP 9762 had code <code>2</code> (strong field belonging to neighbour HARP 9752). Enforcing member codes removes those 3 duplicate entries while preserving all 18,971 distinct spot pixels.</p>
+<p>To repeat the offline geometry and optional full-resolution alignment checks (<code>SSC_TEST_DATA</code>), see <a href="../TESTING/#optional-raw-image-and-hardware-checks">2. Running the test suite</a>.</p>
+<hr />
+<p><a href="../MODEL_CARD/">Next: 2. Sunspot segmentation →</a></p>
 
 
 

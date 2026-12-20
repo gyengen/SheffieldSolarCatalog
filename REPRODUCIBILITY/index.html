@@ -2477,7 +2477,7 @@
 
 
 <h1 id="5-reproduce-and-share">5. Reproduce and share<a class="headerlink" href="#5-reproduce-and-share" title="Permanent link">&para;</a></h1>
-<p>Every streamed SSC run records the software version, model digest, input checksums, and scientific options needed to reproduce or audit your results.</p>
+<p>Every streamed SSC run (<code>streaming=True</code>, the default) records the software version, model digest, input checksums, and scientific options needed to reproduce or audit your results.</p>
 <h2 id="1-provenance-files-included-in-every-run">1. Provenance files included in every run<a class="headerlink" href="#1-provenance-files-included-in-every-run" title="Permanent link">&para;</a></h2>
 <p>When <code>request.run()</code> finishes (such as your <code>research-july/</code> run from Step 2), SSC writes four provenance files into the output directory:</p>
 <table>
@@ -2502,42 +2502,50 @@
 </tr>
 <tr>
 <td><code>CITATION.bib</code></td>
-<td>BibTeX entries for SSC and the segmentation methods (also printable via <code>ssc cite --bibtex</code>).</td>
+<td>BibTeX entries for SSC and the segmentation method papers (<code>ssc cite --bibtex</code> prints the SSC software entry).</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p><strong>Before sharing:</strong> Review <code>catalog_metadata.json</code> and <code>.ssc/index.sqlite</code> if local filesystem paths are sensitive.</p>
+<p><strong>Before sharing:</strong> <code>catalog_metadata.json</code> already omits your JSOC email and local FITS/checkpoint paths (review OS/package environment details if sensitive). By contrast, <code>.ssc/index.sqlite</code> stores full local filesystem paths, so share exported tables and <code>catalog_metadata.json</code> rather than <code>.ssc/</code>.</p>
 </blockquote>
 <h2 id="2-replay-a-run-or-save-a-portable-recipe">2. Replay a run or save a portable recipe<a class="headerlink" href="#2-replay-a-run-or-save-a-portable-recipe" title="Permanent link">&para;</a></h2>
-<p>You can replay any completed run into a fresh output directory from the command line using its <code>run_config.json</code>—for example, using <code>research-july/run_config.json</code>:</p>
+<p>You can replay any completed run into a fresh output directory from the command line using its <code>run_config.json</code>:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ssc<span class="w"> </span>replay<span class="w"> </span>research-july/run_config.json<span class="w"> </span>--out-dir<span class="w"> </span>july-repeat<span class="w"> </span>--data-dir<span class="w"> </span>hmi
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>ssc<span class="w"> </span>verify<span class="w"> </span>july-repeat
 </span></code></pre></div>
+<blockquote>
+<p><strong>Replaying strictly offline against preserved FITS files:</strong> If <code>run_config.json</code> records <code>"source": "JSOC"</code>, replaying into a fresh <code>out_dir</code> will still query JSOC unless you either save the recipe with <code>local=True</code> (<code>"source": "local"</code>) or enable offline mode (<code>ssc.configure(offline=True)</code>) before replaying.</p>
+</blockquote>
 <p>You can also save a portable recipe <strong>before</strong> running a plan, and load it later in Python with <code>ssc.load_config()</code>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># Save a portable recipe without running it yet</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># Save a portable local recipe without running it yet (raises FileExistsError if file exists)</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">request</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="s2">"2023-07-01 11:59:23"</span><span class="p">,</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="s2">"2023-07-01 14:59:23"</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-07-01 11:59:23"</span><span class="p">,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-07-01 14:59:23"</span><span class="p">,</span>
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">cadence</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">),</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"lat_deg"</span><span class="p">,</span> <span class="s2">"lon_deg"</span><span class="p">,</span> <span class="s2">"area_msh"</span><span class="p">,</span> <span class="s2">"quality_flags"</span><span class="p">],</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="p">)</span>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="n">request</span><span class="o">.</span><span class="n">save_config</span><span class="p">(</span><span class="s2">"sample-plan.json"</span><span class="p">)</span>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="c1"># Load and execute the recipe in a fresh directory</span>
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="n">restored</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">load_config</span><span class="p">(</span><span class="s2">"sample-plan.json"</span><span class="p">,</span> <span class="n">out_dir</span><span class="o">=</span><span class="s2">"second-run"</span><span class="p">,</span> <span class="n">data_dir</span><span class="o">=</span><span class="s2">"hmi"</span><span class="p">)</span>
-</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="n">restored</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">local</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">data_dir</span><span class="o">=</span><span class="s2">"hmi"</span><span class="p">,</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">),</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"lat_deg"</span><span class="p">,</span> <span class="s2">"lon_deg"</span><span class="p">,</span> <span class="s2">"area_msh"</span><span class="p">,</span> <span class="s2">"quality_flags"</span><span class="p">],</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="p">)</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="n">request</span><span class="o">.</span><span class="n">save_config</span><span class="p">(</span><span class="s2">"sample-plan.json"</span><span class="p">)</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="c1"># Load, check blockers, and execute the recipe in a fresh directory</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="n">restored</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">load_config</span><span class="p">(</span><span class="s2">"sample-plan.json"</span><span class="p">,</span> <span class="n">out_dir</span><span class="o">=</span><span class="s2">"second-run"</span><span class="p">,</span> <span class="n">data_dir</span><span class="o">=</span><span class="s2">"hmi"</span><span class="p">)</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="n">preview</span> <span class="o">=</span> <span class="n">restored</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="k">if</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"blockers"</span><span class="p">]:</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">preview</span><span class="p">[</span><span class="s2">"blockers"</span><span class="p">])</span>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="n">restored</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 </span></code></pre></div>
-<p>When replaying a run that used a specific U-Net checkpoint, <code>ssc.load_config()</code> checks that the SSC version, source digest, and <code>SSC_UNET_MODEL_SHA256</code> match the recorded run. For an exact local comparison, point <code>data_dir</code> to your preserved raw FITS files so JSOC does not serve updated records.</p>
+<p><code>ssc.load_config()</code> checks that your installed SSC version and <code>source_sha256</code> match the recorded recipe immediately, and <code>restored.summary()</code> / <code>restored.run()</code> verify that the active U-Net checkpoint matches the recorded <code>checkpoint_sha256</code> (using <code>ssc/models.json</code>, or <code>SSC_UNET_MODEL_SHA256</code> when overriding weights).</p>
 <h2 id="3-checklist-for-archiving-and-comparing-runs">3. Checklist for archiving and comparing runs<a class="headerlink" href="#3-checklist-for-archiving-and-comparing-runs" title="Permanent link">&para;</a></h2>
 <p>When archiving a study or comparing two runs:</p>
 <ol>
-<li><strong>Preserve the essentials:</strong> Keep the full run directory, raw FITS inputs, <code>catalog_metadata.json</code>, <code>run_config.json</code>, and the pinned <code>unet_model.pth</code> checksum.</li>
-<li><strong>Verify integrity and coverage:</strong> Run <code>catalog.verify()</code> (<code>ok: True</code>) and inspect <code>catalog.coverage()</code> and <code>catalog.failure_table()</code> before pooling tables.</li>
-<li><strong>Check method identifiers:</strong> Confirm <code>method.umbra</code> in <code>catalog_metadata.json</code> (current runs record <code>relative_contrast_v1</code> with <code>minimum_relative_contrast=0.15</code>) and <code>area_method</code> (<code>spherical_jacobian_v1</code>) match across runs.</li>
+<li><strong>Preserve the essentials:</strong> Keep the full run directory (which includes <code>catalog_metadata.json</code>, <code>run_config.json</code>, <code>METHODS.md</code>, and <code>CITATION.bib</code>), your raw FITS archive (<code>data_dir</code>), and the pinned <code>unet_model.pth</code> checksum.</li>
+<li><strong>Verify integrity and coverage:</strong> Confirm <code>'ok': True</code> and <code>'gaps': 0</code> in <code>catalog.verify()</code> and inspect <code>catalog.coverage()</code> and <code>catalog.failure_table()</code> before pooling tables.</li>
+<li><strong>Check method identifiers:</strong> Confirm <code>method.umbra.screen</code> (<code>"relative_contrast_v1"</code> with <code>method.umbra.minimum_relative_contrast == 0.15</code>) and <code>method.area</code> (<code>"spherical_jacobian_v1"</code>, matching the <code>area_method</code> table column) agree across runs in <code>catalog_metadata.json</code>.</li>
 </ol>
 <hr />
 <p><a href="../gallery/01_catalogue/">Next: 6. Example workflow →</a> · Or continue to the <a href="../gallery/">Case studies</a> to explore worked scientific recipes on the 1 July 2023 observation.</p>

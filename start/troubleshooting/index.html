@@ -895,10 +895,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#missing-data-or-empty-results" class="md-nav__link">
+  <a href="#missing-data-locks-or-resume-errors" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Missing data or empty results
+        Missing data, locks, or resume errors
       </span>
     </span>
   </a>
@@ -2479,10 +2479,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#missing-data-or-empty-results" class="md-nav__link">
+  <a href="#missing-data-locks-or-resume-errors" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Missing data or empty results
+        Missing data, locks, or resume errors
       </span>
     </span>
   </a>
@@ -2521,7 +2521,7 @@
 
 
 <h1 id="troubleshooting-your-first-run">Troubleshooting your first run<a class="headerlink" href="#troubleshooting-your-first-run" title="Permanent link">&para;</a></h1>
-<p>First identify which step failed. Installation, model loading, JSOC access and catalogue verification have separate checks. Use the one that matches your symptom.</p>
+<p>First identify which step failed. Installation, model loading, JSOC access, and catalogue verification have separate checks. Use the section below that matches your symptom.</p>
 <h2 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2541,32 +2541,33 @@
 </tr>
 <tr>
 <td>Python or a build dependency is too old</td>
-<td>Check <code>python --version</code>. Create a fresh Python 3.12 Conda environment and update pip with <code>python -m pip install --upgrade pip</code>.</td>
+<td>Check <code>python --version</code> (Python 3.10+ required). Create a fresh Python 3.12 Conda environment and update pip with <code>python -m pip install --upgrade pip</code>.</td>
 </tr>
 <tr>
-<td>Import works but SSC functions are missing</td>
-<td>Check <code>ssc.__file__</code> in Python (<code>import ssc; print(ssc.__file__)</code>). Rename any local <code>ssc.py</code> or <code>ssc</code> folder that shadows the package.</td>
+<td>Import works, but SSC functions are missing</td>
+<td>Check <code>ssc.__file__</code> in Python (<code>import ssc; print(ssc.__file__)</code>). Rename any local <code>ssc.py</code> or <code>ssc/</code> folder that shadows the installed package.</td>
 </tr>
 <tr>
 <td><code>Passed with limitations</code></td>
-<td>Open the HTML verification report. Check whether the skipped capabilities matter for your planned run.</td>
+<td>Open <code>report.html</code> in <code>ssc_verification/</code>. Check whether the skipped capabilities (JSOC, CUDA, Parquet, or external HMI) matter for your planned run.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="jsoc-access">JSOC access<a class="headerlink" href="#jsoc-access" title="Permanent link">&para;</a></h2>
-<p>A JSOC export needs a registered address and a working connection to Stanford. Check your effective configuration (with the address masked) in Python:</p>
+<p>A JSOC export needs a registered, confirmed email address and a working connection to Stanford. Check your effective configuration (with the address masked) in Python:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">ssc</span><span class="o">.</span><span class="n">configure</span><span class="p">())</span>
 </span></code></pre></div>
 <ul>
-<li><strong>Missing or unregistered email.</strong> Complete <a href="../../CONFIGURATION/#3-environment-variables-and-local-fits-layout">registration and configuration</a> in the same terminal. An environment variable overrides a saved address.</li>
-<li><strong>Offline mode is enabled.</strong> To resume network access, run <code>ssc.configure(offline=False)</code> in Python. This changes your saved settings. Leave offline mode enabled if you intend to use only local data.</li>
-<li><strong>DNS error, timeout or incomplete export.</strong> Check connectivity and JSOC availability before requesting another export. If you already have matched FITS files, use the <a href="../../CONFIGURATION/#local-fits-files">local route</a>.</li>
-<li><strong>Acquisition checks skipped.</strong> An offline test skips acquisition. A verified cache can also avoid a new request. To test a fresh export, run <code>ssc self-test --suite acquisition --refresh</code> with network access and no local test directory selected.</li>
+<li><strong>Missing, placeholder, or unconfirmed email.</strong> Register your real email at <a href="http://jsoc.stanford.edu/ajax/register_email.html">jsoc.stanford.edu</a> and click the confirmation link (see <a href="../online/#1-register-your-jsoc-email">Step 4: Register your JSOC email</a>), then save it with <code>ssc.configure(email="...")</code> or set <code>JSOC_EMAIL</code>. Note that an unconfirmed email passes <code>request.summary()</code> and only fails when <code>request.run()</code> submits the export.</li>
+<li><strong>Offline mode is enabled.</strong> To resume network access, run <code>ssc.configure(offline=False)</code> in Python. Saved <code>offline=True</code> blocks JSOC even when <code>local=False</code> is passed explicitly.</li>
+<li><strong>Invalid time range (<code>end must follow start by a whole number of minutes</code> or <code>whole seconds</code>).</strong> Give <code>start</code> and <code>end</code> in UTC with whole seconds (no microseconds) and ensure <code>end - start</code> is an exact whole number of minutes (for example, <code>"11:59:23"</code> to <code>"14:59:23"</code>).</li>
+<li><strong>DNS error, timeout, or incomplete export.</strong> Check connectivity and JSOC availability before retrying. If you already have matched FITS files on disk, use the <a href="../../CONFIGURATION/#local-fits-files">local FITS layout</a>.</li>
+<li><strong>Acquisition checks skipped.</strong> An offline test or a valid local reference cache skips live downloads. To test a fresh export, run <code>ssc self-test --suite acquisition --refresh</code> with network access and no <code>--data-dir</code> / <code>SSC_TEST_DATA</code> set.</li>
 </ul>
 <h2 id="model-and-device">Model and device<a class="headerlink" href="#model-and-device" title="Permanent link">&para;</a></h2>
-<p>Run <code>ssc doctor</code> from the activated terminal.</p>
+<p>Run <code>ssc doctor</code> from the activated terminal:</p>
 <table>
 <thead>
 <tr>
@@ -2577,29 +2578,29 @@
 <tbody>
 <tr>
 <td><code>Install SSC with the nn extra</code></td>
-<td>Follow <a href="../install/#2-install-ssc">Step 1: Install SSC</a>. Verify that <code>import torch</code> works in this environment.</td>
+<td>Follow <a href="../install/#2-install-ssc">Step 1: Install SSC</a> and verify <code>import torch</code> works in this Conda environment.</td>
 </tr>
 <tr>
 <td>No compatible PyTorch distribution</td>
-<td>Check the Python version, operating system and processor architecture. The base example can run without PyTorch. Real HMI segmentation requires a compatible PyTorch build even on CPU.</td>
+<td>Check your Python version, OS, and CPU architecture. The offline synthetic example runs without PyTorch, but real HMI segmentation requires PyTorch even on CPU.</td>
 </tr>
 <tr>
 <td><code>Requested PyTorch device unavailable</code></td>
-<td>Try <code>ssc doctor --device cpu</code>. If that succeeds, add <code>device="cpu"</code> to <code>ssc.plan()</code> for this run.</td>
+<td>Try <code>ssc doctor --device cpu</code>. If that succeeds, pass <code>device="cpu"</code> to <code>ssc.plan()</code> or <code>ssc.configure(device="cpu")</code>.</td>
 </tr>
 <tr>
 <td><code>download required</code></td>
-<td>Run <code>ssc download-model</code> from <a href="../install/#3-download-the-u-net-model">Step 1</a> (or set <code>SSC_UNET_CHECKPOINT</code> for a local file).</td>
+<td>Run <code>ssc download-model</code> from <a href="../install/#3-download-the-u-net-model">Step 1</a> (or set <code>SSC_UNET_CHECKPOINT</code> to an existing local file).</td>
 </tr>
 <tr>
-<td>SHA-256 mismatch</td>
-<td>Check which file <code>SSC_UNET_CHECKPOINT</code> selects. Obtain a fresh copy of the registered weights and check the digest again. Keep checksum verification enabled.</td>
+<td><code>SHA-256 mismatch</code></td>
+<td>If <code>SSC_UNET_CHECKPOINT</code> is set, verify which file it points to (custom checkpoints also require <code>SSC_UNET_MODEL_SHA256</code>). If using the default cache (<code>~/.cache/sheffield-solar-catalog/unet_model.pth</code>), delete the corrupted file and re-run <code>ssc download-model</code>.</td>
 </tr>
 </tbody>
 </table>
-<p>A successful local environment check does not test a remote download. If a GPU runs out of memory, try the CPU on a machine with enough system memory for full-resolution processing.</p>
-<h2 id="missing-data-or-empty-results">Missing data or empty results<a class="headerlink" href="#missing-data-or-empty-results" title="Permanent link">&para;</a></h2>
-<p>If you supplied files, check that <code>hmi/obs/</code> and <code>hmi/harp/</code> contain the original filenames and matching times. Verify that you entered the requested time in UTC. Use <code>catalog.coverage()</code> and <code>catalog.failure_table()</code> before interpreting an empty spot table.</p>
+<p>A successful <code>ssc doctor</code> check is local only and does not test remote downloads. If a GPU runs out of memory during inference, switch to <code>device="cpu"</code> on a machine with sufficient system RAM.</p>
+<h2 id="missing-data-locks-or-resume-errors">Missing data, locks, or resume errors<a class="headerlink" href="#missing-data-locks-or-resume-errors" title="Permanent link">&para;</a></h2>
+<p>If you supplied local files, check that <code>hmi/obs/</code> and <code>hmi/harp/</code> keep their original JSOC filenames and matching UTC times. Always inspect <code>catalog.coverage()</code> and <code>catalog.failure_table()</code> before interpreting an empty spot table:</p>
 <table>
 <thead>
 <tr>
@@ -2609,12 +2610,12 @@
 </thead>
 <tbody>
 <tr>
-<td><code>missing_continuum</code>, <code>missing_magnetogram</code> or <code>missing_harp</code></td>
+<td><code>missing_continuum</code>, <code>missing_magnetogram</code>, or <code>missing_harp</code></td>
 <td>SSC could not match the required inputs to the requested slot.</td>
 </tr>
 <tr>
 <td><code>no_numbered_harp</code></td>
-<td>The available patches have no NOAA number for SSC to process.</td>
+<td>Available HARP patches had no NOAA active-region number for SSC to process.</td>
 </tr>
 <tr>
 <td><code>no_spots</code></td>
@@ -2622,14 +2623,17 @@
 </tr>
 <tr>
 <td><code>rejected_quality</code> or <code>failed</code></td>
-<td>Read the stage, reason and flags before retrying.</td>
+<td>Inspect <code>stage</code>, <code>reason</code>, and <code>flags</code> before retrying.</td>
 </tr>
 </tbody>
 </table>
-<p>If you see <code>cannot lock ... for writing</code>, check whether another run is still saving results in that folder. Wait for it to exit before retrying. Use separate output folders for simultaneous runs.</p>
-<p>If your settings differ from an existing catalogue, use a new output folder for the changed run. See <a href="../../STREAMING/">recovery and resume</a> for interrupted runs and the <a href="../../DATA_DICTIONARY/#sampling-and-coverage">data dictionary</a> for all statuses.</p>
+<ul>
+<li><strong><code>cannot lock ... for writing</code>:</strong> Another SSC process is currently writing to that output directory. Wait for it to exit, or use separate <code>out_dir</code> folders for concurrent runs.</li>
+<li><strong><code>Cannot resume with different ...</code> / <code>Resume settings differ in ...</code>:</strong> Scientific settings (such as time range, cadence, <code>quality</code>, or model weights) differ from the existing catalogue in <code>out_dir</code>. Use a new <code>out_dir</code>, pass <code>resume=False</code> to write a separate <code>run-&lt;id&gt;</code> subfolder, or resume with the original settings (see <a href="../../STREAMING/">4. Long runs and recovery</a>).</li>
+</ul>
+<p>See <a href="../../DATA_DICTIONARY/#sampling-and-coverage">3. Data dictionary</a> for all coverage statuses.</p>
 <h2 id="get-help">Get help<a class="headerlink" href="#get-help" title="Permanent link">&para;</a></h2>
-<p>When <a href="https://github.com/gyengen/SheffieldSolarCatalog/issues">reporting an issue</a>, include your SSC and Python versions, operating system, the failing step and a minimal example. Remove addresses, private paths and credentials from diagnostic output.</p>
+<p>When <a href="https://github.com/gyengen/SheffieldSolarCatalog/issues">reporting an issue</a>, include your SSC and Python versions, operating system, the failing step, and a minimal reproducer. Remove personal email addresses, private paths, and credentials from diagnostic output.</p>
 
 
 

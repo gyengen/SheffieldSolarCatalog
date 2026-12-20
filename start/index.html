@@ -2390,11 +2390,11 @@
 <h2 id="before-you-begin">Before you begin<a class="headerlink" href="#before-you-begin" title="Permanent link">&para;</a></h2>
 <p>You need:</p>
 <ul>
-<li><strong>Conda</strong> (Miniconda or Anaconda) and <strong>Git</strong>.</li>
-<li><strong>Internet access</strong> to install Python packages and download the U-Net segmentation weights (~128 MB).</li>
-<li><strong>A free JSOC email address</strong> (registered at <a href="http://jsoc.stanford.edu/ajax/register_email.html">jsoc.stanford.edu</a>)—only needed in <strong>Step 4</strong> to download real SDO/HMI data.</li>
+<li><strong>Conda</strong> (Miniconda or Anaconda) and <strong>Git</strong> (SSC requires Python 3.10+; we use Python 3.12 below).</li>
+<li><strong>Internet access</strong> to install Python packages (including PyTorch, ~1–2.5 GB) and download the U-Net segmentation weights (~128 MB).</li>
+<li><strong>An email address registered with Stanford's Joint Science Operations Center (JSOC)</strong> at <a href="http://jsoc.stanford.edu/ajax/register_email.html">jsoc.stanford.edu</a>—only needed in <strong>Step 4</strong> to download real SDO/HMI observations.</li>
 </ul>
-<p>A standard CPU is enough for all steps; an NVIDIA GPU is optional and used automatically if available.</p>
+<p>A standard CPU is enough for all steps; an NVIDIA GPU is optional and used automatically if CUDA-enabled PyTorch is available.</p>
 <h2 id="what-you-will-do">What you will do<a class="headerlink" href="#what-you-will-do" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2423,7 +2423,7 @@
 <tr>
 <td><a href="online/"><strong>4. Online example</strong></a></td>
 <td>Configure your JSOC email and process a real SDO/HMI observation (1 July 2023, NOAA 13354).</td>
-<td>A real solar catalogue (<code>july/</code>) ready for the <a href="../guide/">Research workflow</a> and <a href="../gallery/">Case studies</a>.</td>
+<td>A real solar catalogue (<code>july/</code>) and raw FITS archive (<code>hmi/</code>) used directly in the <a href="../gallery/">Case studies</a>.</td>
 </tr>
 </tbody>
 </table>

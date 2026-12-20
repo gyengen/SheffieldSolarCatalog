@@ -2375,21 +2375,64 @@
 
 
 <h1 id="case-studies">Case studies<a class="headerlink" href="#case-studies" title="Permanent link">&para;</a></h1>
-<p>Explore worked analyses on a real SDO/HMI active-region observation to see how SSC measures geometry, morphology, intensity, magnetic flux, and data quality.</p>
+<p>Explore eight worked analyses on a real Solar Dynamics Observatory / Helioseismic and Magnetic Imager (SDO/HMI) active-region observation to see how SSC measures geometry, morphology, intensity, magnetic flux, potential fields, and data quality.</p>
 <h2 id="real-hmi-observation">Real HMI observation<a class="headerlink" href="#real-hmi-observation" title="Permanent link">&para;</a></h2>
-<p><a href="../start/online/"><img alt="SSC contours on NOAA 13354" src="../assets/masks.png" /></a></p>
-<p>The eight case studies below use the <code>july/</code> catalogue and FITS files from <a href="../start/online/">Getting started: 4. Online example</a>. All eight share <a href="../science/measurements/#reference-observation">one reference observation</a> (1 July 2023, NOAA 13354, HARP 9729) and can be run independently.</p>
+<p><img alt="Stylised whole-spot and umbral contours on NOAA 13354" src="../assets/masks.png" /></p>
+<p><em>NOAA 13354 (HARP 9729) on 1 July 2023. SDO/HMI data courtesy of NASA/SDO and the HMI science team.</em></p>
+<p>All eight case studies below use the <code>july/</code> catalogue generated in <a href="../start/online/">4. Online example</a> on the <a href="../science/measurements/#reference-observation">1 July 2023 reference observation</a> (<code>11:59:08.900 UTC</code>, NOAA 13354, HARP 9729). Each script runs independently from the folder containing <code>july/</code>; <strong>Case studies 6 and 7</strong> also require the original <code>hmi/</code> FITS directory on disk.</p>
 <p><a href="hmi_examples.ipynb" download>Download all eight case studies as one notebook</a></p>
-<ol>
-<li><a href="geometry/">Position and geometry</a> — compare surface area estimators and heliographic coordinates.</li>
-<li><a href="morphology/">Morphology and structure</a> — link umbrae to parent spots and inspect shape metrics.</li>
-<li><a href="intensity/">Intensity and contrast</a> — measure continuum brightness and umbral contrast.</li>
-<li><a href="magnetism/">Magnetic properties</a> — inspect signed/unsigned radial flux and polarity contributions.</li>
-<li><a href="regions/">Active-region properties</a> — reconcile region-level totals with feature rows.</li>
-<li><a href="modelling/">Magnetic field modelling</a> — run experimental potential-field extrapolation (<code>region.extrapolate()</code>).</li>
-<li><a href="quality/">Quality and reproducibility</a> — inspect <code>quality_flags</code>, unsplit spots, and file verification.</li>
-<li><a href="images/">Images and segmentation</a> — read <code>whole_spot</code>, <code>umbra</code>, and <code>penumbra_only</code> pixel masks directly.</li>
-</ol>
+<table>
+<thead>
+<tr>
+<th>Case study</th>
+<th>Focus</th>
+<th>What you will explore</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="geometry/"><strong>1. Position and geometry</strong></a></td>
+<td>Area &amp; coordinates</td>
+<td>Compare the spherical Jacobian and spherical-corner surface-area estimators and inspect heliographic coordinates.</td>
+</tr>
+<tr>
+<td><a href="morphology/"><strong>2. Morphology and structure</strong></a></td>
+<td>Parent–core links</td>
+<td>Group umbrae by parent whole spot, compute umbral area fractions, and inspect shape metrics.</td>
+</tr>
+<tr>
+<td><a href="intensity/"><strong>3. Intensity and contrast</strong></a></td>
+<td>Brightness &amp; contrast</td>
+<td>Measure limb-corrected continuum intensity, quiet-Sun contrast, and umbral boundary brightness.</td>
+</tr>
+<tr>
+<td><a href="magnetism/"><strong>4. Magnetic properties</strong></a></td>
+<td>Experimental radial flux</td>
+<td>Inspect signed/unsigned radial flux and positive vs. negative polarity contributions.</td>
+</tr>
+<tr>
+<td><a href="regions/"><strong>5. Active-region properties</strong></a></td>
+<td>Regional aggregation</td>
+<td>Reconcile active-region totals in <code>regions()</code> with whole-spot feature rows.</td>
+</tr>
+<tr>
+<td><a href="modelling/"><strong>6. Magnetic field modelling</strong></a></td>
+<td>Experimental extrapolation</td>
+<td>Compute height profiles with <code>region.extrapolate()</code> and inspect domain quality flags <em>(needs <code>hmi/</code>)</em>.</td>
+</tr>
+<tr>
+<td><a href="quality/"><strong>7. Quality and reproducibility</strong></a></td>
+<td>Audit &amp; unsplit spots</td>
+<td>Verify SHA-256 integrity and inspect <code>unsplit</code> whole spots by pixel count <em>(needs <code>hmi/</code>)</em>.</td>
+</tr>
+<tr>
+<td><a href="images/"><strong>8. Images and segmentation</strong></a></td>
+<td>Pixel label masks</td>
+<td>Read integer <code>whole_spot</code>, <code>umbra</code>, and <code>penumbra_only</code> masks directly from saved groups.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="geometry/">Start with 1. Position and geometry →</a></p>
 
 
 
