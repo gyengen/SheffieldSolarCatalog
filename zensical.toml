@@ -45,7 +45,10 @@ nav = [
     { "4. Magnetic structure and potential fields" = "POTENTIAL.md" },
     { "5. Model provenance and checks" = "MODEL_RELEASE.md" }
   ] },
-  { "Python API" = "api/index.md" },
+  { "Python API" = [
+    { "Overview" = "api/index.md" },
+    { "Public functions and classes" = "api/reference.md" }
+  ] },
   { Reference = [
     { "Configuration reference" = "CONFIGURATION.md" },
     { "Parameters reference" = "PARAMETERS.md" },

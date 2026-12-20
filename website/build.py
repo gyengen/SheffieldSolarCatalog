@@ -113,7 +113,7 @@ def api():
         raise ValueError("Keep website/api.md and API groups in sync with ssc.__all__")
 
     page = [
-        "# Python API",
+        "# Public functions and classes",
         "",
         "Public functions and classes exported by `ssc`. Select a category or symbol from the table of contents.",
         "",
@@ -170,7 +170,30 @@ def api():
                         "",
                     ]
                 )
-    (DOCS / "api" / "index.md").write_text("\n".join(page), encoding="utf-8")
+    (DOCS / "api" / "reference.md").write_text("\n".join(page), encoding="utf-8")
+
+    overview = [
+        "# Python API",
+        "",
+        "Public functions and classes exported by `ssc`. Select a group below to jump to signatures, arguments, and worked examples.",
+        "",
+        "## API groups",
+        "",
+        "| Group | Symbols | What it covers |",
+        "| --- | --- | --- |",
+        "| [**Setup and verification**](reference.md#setup) | `configure`, `download_model`, `check_environment`, `self_test`, `enable_logging`, `cite` | Configure preferences, download and verify U-Net weights, check devices, and run self-tests. |",
+        "| [**Observations and processing**](reference.md#data) | `download`, `load`, `plan`, `run`, `contour`, `example`, `load_config`, `clear_model_cache` | Request or load HMI data, preview and run time-series catalogues, segment in memory, and replay saved runs. |",
+        "| [**Catalogues and measurements**](reference.md#catalogues) | `open_catalog`, `describe`, `output_columns`, `Catalog`, `CatalogIndex`, `SunspotGroup` | Reopen saved runs, inspect coverage and schemas, and filter spot, umbra, or active-region tables. |",
+        "| [**Data classes and options**](reference.md#types) | `Observation`, `HarpPatch`, `PlotStyle`, `PotentialField` | Structured observation inputs, plotting options, and potential-field outputs. |",
+        "",
+        "## Related reference",
+        "",
+        "- [Configuration reference](../CONFIGURATION.md) — persistent preferences, environment variables, and local FITS layout.",
+        "- [Parameters reference](../PARAMETERS.md) — shared keyword arguments for `plan`, `run`, and `contour`.",
+        "- [Data dictionary](../DATA_DICTIONARY.md) — measurement columns and output schemas.",
+        "",
+    ]
+    (DOCS / "api" / "index.md").write_text("\n".join(overview), encoding="utf-8")
 
 
 def check_dictionary():
