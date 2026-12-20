@@ -112,14 +112,10 @@ def api():
     if sorted(names) != sorted(entries) or set(names) != set(ssc.__all__) - {"__version__"}:
         raise ValueError("Keep website/api.md and API groups in sync with ssc.__all__")
 
-    page = [
-        "# Public functions and classes",
-        "",
-        "Public functions and classes exported by `ssc`. Select a category or symbol from the table of contents.",
-        "",
-    ]
-    for slug, (title, group) in API.items():
-        page.extend([f"## {title} {{#{slug}}}", ""])
+    symbol_slug = {name: slug for slug, (_, group) in API.items() for name in group.split()}
+
+    for idx, (slug, (title, group)) in enumerate(API.items(), 1):
+        page = [f"# {idx}. {title}", ""]
         if slug == "types":
             page.extend(
                 [
@@ -130,7 +126,7 @@ def api():
         for name in group.split():
             task, body = entries[name]
             obj = getattr(ssc, name)
-            page.extend([f"### ssc.{name} {{#ssc.{name}}}", "", f"**{task}**", ""])
+            page.extend([f"## ssc.{name} {{#ssc.{name}}}", "", f"**{task}**", ""])
             call = signature(name, obj)
             if "\n" in call or inspect.isclass(obj):
                 page.extend(
@@ -158,7 +154,16 @@ def api():
                             inspect.signature(target).bind(
                                 *node.args, **{k.arg: k.value for k in node.keywords}
                             )
-            page.extend([body, ""])
+            rewritten = re.sub(
+                r"\(#ssc\.([A-Za-z0-9_]+)\)",
+                lambda m: (
+                    f"(#ssc.{m[1]})"
+                    if symbol_slug[m[1]] == slug
+                    else f"({symbol_slug[m[1]]}.md#ssc.{m[1]})"
+                ),
+                body,
+            )
+            page.extend([rewritten, ""])
             if inspect.isclass(obj):
                 page.extend(
                     [
@@ -166,25 +171,25 @@ def api():
                         "    options:",
                         "      show_root_heading: false",
                         "      show_root_toc_entry: false",
-                        "      heading_level: 4",
+                        "      heading_level: 3",
                         "",
                     ]
                 )
-    (DOCS / "api" / "reference.md").write_text("\n".join(page), encoding="utf-8")
+        (DOCS / "api" / f"{slug}.md").write_text("\n".join(page), encoding="utf-8")
 
     overview = [
         "# Python API",
         "",
-        "Public functions and classes exported by `ssc`. Select a group below to jump to signatures, arguments, and worked examples.",
+        "Public functions and classes exported by `ssc`. Select a group below to inspect signatures, arguments, and worked examples.",
         "",
         "## API groups",
         "",
         "| Group | Symbols | What it covers |",
         "| --- | --- | --- |",
-        "| [**Setup and verification**](reference.md#setup) | `configure`, `download_model`, `check_environment`, `self_test`, `enable_logging`, `cite` | Configure preferences, download and verify U-Net weights, check devices, and run self-tests. |",
-        "| [**Observations and processing**](reference.md#data) | `download`, `load`, `plan`, `run`, `contour`, `example`, `load_config`, `clear_model_cache` | Request or load HMI data, preview and run time-series catalogues, segment in memory, and replay saved runs. |",
-        "| [**Catalogues and measurements**](reference.md#catalogues) | `open_catalog`, `describe`, `output_columns`, `Catalog`, `CatalogIndex`, `SunspotGroup` | Reopen saved runs, inspect coverage and schemas, and filter spot, umbra, or active-region tables. |",
-        "| [**Data classes and options**](reference.md#types) | `Observation`, `HarpPatch`, `PlotStyle`, `PotentialField` | Structured observation inputs, plotting options, and potential-field outputs. |",
+        "| [**1. Setup and verification**](setup.md) | `configure`, `download_model`, `check_environment`, `self_test`, `enable_logging`, `cite` | Configure preferences, download and verify U-Net weights, check devices, and run self-tests. |",
+        "| [**2. Observations and processing**](data.md) | `download`, `load`, `plan`, `run`, `contour`, `example`, `load_config`, `clear_model_cache` | Request or load HMI data, preview and run time-series catalogues, segment in memory, and replay saved runs. |",
+        "| [**3. Catalogues and measurements**](catalogues.md) | `open_catalog`, `describe`, `output_columns`, `Catalog`, `CatalogIndex`, `SunspotGroup` | Reopen saved runs, inspect coverage and schemas, and filter spot, umbra, or active-region tables. |",
+        "| [**4. Data classes and options**](types.md) | `Observation`, `HarpPatch`, `PlotStyle`, `PotentialField` | Structured observation inputs, plotting options, and potential-field outputs. |",
         "",
         "## Related reference",
         "",

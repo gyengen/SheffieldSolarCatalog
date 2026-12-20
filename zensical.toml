@@ -47,7 +47,10 @@ nav = [
   ] },
   { "Python API" = [
     { "Overview" = "api/index.md" },
-    { "Public functions and classes" = "api/reference.md" }
+    { "1. Setup and verification" = "api/setup.md" },
+    { "2. Observations and processing" = "api/data.md" },
+    { "3. Catalogues and measurements" = "api/catalogues.md" },
+    { "4. Data classes and options" = "api/types.md" }
   ] },
   { Reference = [
     { "Configuration reference" = "CONFIGURATION.md" },
