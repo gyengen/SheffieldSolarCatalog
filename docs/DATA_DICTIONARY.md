@@ -1,6 +1,6 @@
-# Data dictionary
+# 3. Data dictionary
 
-Schema 2.4 contains **70 feature columns**. Use [Parameters reference](PARAMETERS.md#3-outputs-columns-and-figure-styles) to choose which to export. The coverage table, region summaries, optional model tables and FITS extensions are separate products.
+Schema 2.4 contains **70 feature columns**. Use [2. Parameters reference](PARAMETERS.md#3-outputs-columns-and-figure-styles) to choose which to export. The coverage table, region summaries, optional model tables and FITS extensions are separate products.
 
 | Question | Where to look |
 | --- | --- |
@@ -35,7 +35,12 @@ Requested slots are `start + i × cadence` before the exclusive end. SSC matches
 | `failed` | Processing failed at the recorded stage |
 | `pending` | Processing did not reach a final decision |
 
-`coverage.slot` is the requested UTC timestamp. `actual` is the matched continuum exposure. `flags` is a JSON list of raw quality warnings. `stale=1` preserves a previous result privately after an unsuccessful retry. `stage` and `reason` describe failures. A finished execution can have incomplete coverage. The default `flag` policy records nonzero and unknown QUALITY and available nonzero ARM_QUAL. `strict` quality rejects those warnings. This is conservative screening, without an instrument-specific interpretation of each bit. Missing ARM_QUAL alone is allowed. Partial HARP lists can be indistinguishable from complete downloads without an independent JSOC record census.
+Coverage rows record these diagnostic fields:
+
+- **`coverage.slot` / `actual`** — requested UTC timestamp vs. matched continuum exposure.
+- **`flags`** — JSON list of quality warnings. The default `flag` policy records nonzero or unknown `QUALITY` and nonzero `ARM_QUAL`; `strict` quality rejects those warnings (missing `ARM_QUAL` alone is allowed).
+- **`stage` / `reason` / `stale`** — failure stage and reason when a slot fails (`stale=1` preserves a previous result after an unsuccessful retry).
+- **HARP completeness** — partial HARP lists can be indistinguishable from complete downloads without an independent JSOC record census.
 
 ## Measurement rows
 
@@ -161,16 +166,9 @@ Samples mean horizontal field over pixels nearest the midpoints of photospheric 
 
 ## Images and provenance
 
-`model.harp_member_codes` records the accepted HMI bitmap values.
-Each entry in `observations[].alignment.harps[]` reports `member_pixels` on
-the aligned grid before continuum filtering. A `no_members` status means
-the patch has no member pixels at this time. Its regional row still records
-zero detections. Check this status before interpreting a zero as an observed
-quiet region. The YOLO report records the same codes in `harp_member_codes`.
-
-Regional FITS primary data contain the prepared cutout, units, WCS, time, NOAA, HARPNUM, inclusive zero-based ROI corners in the parent image and a processing history. Label extensions `WHOLE_SPOT`, `UMBRA` and `PENUMBRA_ONLY` use zero for background. `LAT` and `LON` store Stonyhurst degrees. The historical group attributes `penumbra` and `penumbra_mask` retain their whole-spot meaning. Prefer `group.label_mask("whole_spot")` or `group.penumbra_only_mask`.
-
-The manifest records settings, source digest, method, checkpoint identity, query strings, FITS inventory, execution segments, flags, offsets, staged timings, output hashes and one entry per requested slot. The segment records Python, libraries, platform, thread settings, device information when available and numerical options. A file SHA-256 covers the original bytes. The source SHA-256 combines each installed SSC Python filename, a zero byte, the file bytes and a zero byte in sorted filename order. Timing fields are seconds. `segmentation` includes `prepare_and_align` and `inference`. Do not add a parent timer to its children.
+- **FITS cutouts and labels:** Regional FITS primary data contain the prepared cutout, units, WCS, time, NOAA, `HARPNUM`, inclusive zero-based ROI corners in the parent image, and a processing history. Label extensions `WHOLE_SPOT`, `UMBRA`, and `PENUMBRA_ONLY` use zero for background; `LAT` and `LON` store Stonyhurst degrees. (Historical attributes `penumbra` and `penumbra_mask` retain their whole-spot meaning—prefer `group.label_mask("whole_spot")` or `group.penumbra_only_mask`.)
+- **HARP membership in the manifest:** `model.harp_member_codes` records accepted HMI bitmap values (also recorded by the optional YOLO report), and `observations[].alignment.harps[]` reports `member_pixels` on the aligned grid. A `no_members` status means the patch has no member pixels at that time (its regional row still records zero detections—check this before interpreting zero as a quiet region).
+- **Run manifest (`catalog_metadata.json`):** Records settings, source SHA-256 digest, method, checkpoint identity, query strings, FITS inventory, execution environment, flags, offsets, staged timings (in seconds; `segmentation` already includes `prepare_and_align` and `inference`), output hashes, and one entry per requested slot.
 
 ## Export formats and directory layout
 

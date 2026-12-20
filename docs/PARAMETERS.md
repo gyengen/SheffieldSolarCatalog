@@ -1,4 +1,4 @@
-# Parameters reference
+# 2. Parameters reference
 
 While [Configuration reference](CONFIGURATION.md) covers persistent defaults saved across sessions, **parameters** are the arguments you pass to `ssc.plan()` or `ssc.run()` for a **specific run**. Any preference (`device`, `data_dir`, `out_dir`, `formats`, `columns`, `progress`, `resume`, `email`) can also be overridden per run.
 

@@ -1,4 +1,4 @@
-# SSC Verification
+# 1. Verification results
 
 Run `ssc self-test` to check your installation. Use `--offline` to skip acquisition or `--refresh` to request a new JSOC export. Open the reported HTML file to review capabilities and expand individual modules. See the [verification overview](docs/verification/index.md) for what the evidence covers and its limits.
 

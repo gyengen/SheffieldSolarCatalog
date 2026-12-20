@@ -1,4 +1,4 @@
-# Running the test suite
+# 2. Running the test suite
 
 For a quick check right after installing SSC, see [2. Verify installation](docs/start/verify.md). This page covers all `ssc self-test` modes, developer `pytest` suites, and optional raw-HMI or CUDA checks.
 

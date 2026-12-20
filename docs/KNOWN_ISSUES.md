@@ -1,4 +1,4 @@
-# Known limitations
+# 4. Known limitations
 
 ## Checkpoint
 
