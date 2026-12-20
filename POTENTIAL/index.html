@@ -428,6 +428,10 @@
       
       
         
+          
+        
+      
+        
       
         
       
@@ -438,7 +442,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../CONFIGURATION/" class="md-tabs__link">
+        <a href="../reference/" class="md-tabs__link">
           
   
   Reference
@@ -1615,45 +1619,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#try-it-without-a-network-or-credentials" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Try it without a network or credentials
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#configure-a-streamed-run" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Configure a streamed run
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Configure a streamed run">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#revisit-a-catalogue" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Revisit a catalogue
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#data-products" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1919,6 +1884,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -1940,8 +1909,9 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../reference/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -1954,8 +1924,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         
           <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
@@ -1967,6 +1943,8 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
               
                 
                   
@@ -1982,7 +1960,7 @@
   <span class="md-ellipsis">
     
   
-  Configuration reference
+  1. Configuration reference
 
     
   </span>
@@ -2009,7 +1987,7 @@
   <span class="md-ellipsis">
     
   
-  Parameters reference
+  2. Parameters reference
 
     
   </span>
@@ -2036,7 +2014,7 @@
   <span class="md-ellipsis">
     
   
-  Data dictionary
+  3. Data dictionary
 
     
   </span>
@@ -2457,45 +2435,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#try-it-without-a-network-or-credentials" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Try it without a network or credentials
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#configure-a-streamed-run" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Configure a streamed run
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Configure a streamed run">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#revisit-a-catalogue" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Revisit a catalogue
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#data-products" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2537,58 +2476,13 @@
   
 
 
-<h1 id="optional-magnetic-structure-and-potential-fields">Optional magnetic structure and potential fields<a class="headerlink" href="#optional-magnetic-structure-and-potential-fields" title="Permanent link">&para;</a></h1>
-<p><strong>Experimental.</strong> All photospheric magnetic diagnostics and modelled fields are subject to the limitations in the <a href="../KNOWN_ISSUES/#scientific-validation">known limitations</a>.</p>
-<p>This research preview estimates a local current-free field from the radial approximation to HMI line-of-sight data. Every elevated field value is a model prediction. Geometric heights do not identify particular emission layers. Fixed footprints do not follow field lines.</p>
+<h1 id="4-magnetic-structure-and-potential-fields">4. Magnetic structure and potential fields<a class="headerlink" href="#4-magnetic-structure-and-potential-fields" title="Permanent link">&para;</a></h1>
+<p><strong>Experimental.</strong> All photospheric magnetic diagnostics and modelled fields are subject to the limitations in <a href="../KNOWN_ISSUES/#scientific-validation">4. Known limitations</a>.</p>
+<p>This research preview estimates a local current-free field from the radial approximation to HMI line-of-sight data. Every elevated field value is a model prediction. Geometric heights do not identify particular emission layers, and fixed footprints do not follow field lines.</p>
 <h2 id="what-the-model-predicts">What the model predicts<a class="headerlink" href="#what-the-model-predicts" title="Permanent link">&para;</a></h2>
-<p>SSC uses an experimental current-free field above a plane. Writing <strong>B = −∇ψ</strong> and requiring zero divergence gives <strong>∇²ψ = 0</strong>. Each non-uniform horizontal Fourier mode of the vertical field decreases with height h by <strong>exp(−|k|h)</strong>. Shorter spatial scales therefore decay faster. The retained uniform vertical mode makes the result sensitive to net flux in the padded domain.</p>
-<p>The boundary comes from the <a href="../science/measurements/#from-the-los-magnetogram-to-flux">estimated radial field</a>. Horizontal components and height profiles are model predictions. The <a href="../gallery/modelling/">worked HMI example</a> shows how to keep domain warnings with the profile. A potential field cannot measure electric currents or free magnetic energy.</p>
-<h2 id="try-it-without-a-network-or-credentials">Try it without a network or credentials<a class="headerlink" href="#try-it-without-a-network-or-credentials" title="Permanent link">&para;</a></h2>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">example</span><span class="p">(</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="s2">"field-example"</span><span class="p">,</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"html"</span><span class="p">),</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">extrapolation</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">)</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">atmospheric_table</span><span class="p">(</span><span class="s2">"magnetic_structure"</span><span class="p">))</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">atmospheric_table</span><span class="p">(</span><span class="s2">"potential_field"</span><span class="p">))</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">atmospheric_table</span><span class="p">(</span><span class="s2">"decay_index"</span><span class="p">))</span>
-</span></code></pre></div>
-<p>The <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/examples/reference/report.html">example report</a> uses synthetic inputs with a small field of view. Inspect the context warnings. The <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/examples/reference/field-2Mm.png">2 Mm map</a> shows the estimated vertical component on the local grid.</p>
-<h2 id="configure-a-streamed-run">Configure a streamed run<a class="headerlink" href="#configure-a-streamed-run" title="Permanent link">&para;</a></h2>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">model</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">PotentialField</span><span class="p">(</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">heights_mm</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">50</span><span class="p">],</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">targets</span><span class="o">=</span><span class="p">[</span><span class="s2">"region"</span><span class="p">,</span> <span class="s2">"whole_spot"</span><span class="p">,</span> <span class="s2">"umbra"</span><span class="p">,</span> <span class="s2">"penumbra_only"</span><span class="p">],</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"mean_bz"</span><span class="p">,</span> <span class="s2">"mean_bh"</span><span class="p">,</span> <span class="s2">"unsigned_flux_mx"</span><span class="p">,</span> <span class="s2">"potential_energy_erg"</span><span class="p">],</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">save_cube</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="p">)</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="s2">"2023-07-01 11:59:23"</span><span class="p">,</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="n">local</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="n">data_dir</span><span class="o">=</span><span class="s2">"hmi"</span><span class="p">,</span>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="n">out_dir</span><span class="o">=</span><span class="s2">"field-study"</span><span class="p">,</span>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"html"</span><span class="p">),</span>
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    <span class="n">columns</span><span class="o">=</span><span class="s2">"basic"</span><span class="p">,</span>
-</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    <span class="n">extrapolation</span><span class="o">=</span><span class="n">model</span><span class="p">,</span>
-</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="p">)</span>
-</span></code></pre></div>
-<p>Real runs need the normal input files and trained model. The CLI flag <code>--extrapolation</code> uses defaults. Omit it to skip the field calculation. Use the Python API for custom heights. SSC inserts height zero when necessary. Heights must increase strictly. The default grid samples 0, 0.5, 1, 2, 5, 10, 20, 30, 50, 75 and 100 Mm. Here <code>_mm</code> denotes <strong>megametres</strong>. The default targets are the region, whole spots and individual umbrae. The independent solver device setting accepts <code>auto</code>, <code>cpu</code> or <code>cuda</code>. PyTorch is optional for CPU post-processing.</p>
-<h3 id="revisit-a-catalogue">Revisit a catalogue<a class="headerlink" href="#revisit-a-catalogue" title="Permanent link">&para;</a></h3>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">region</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="s2">"field-example"</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">noaa</span><span class="o">=</span><span class="mi">19999</span><span class="p">)</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">profiles</span> <span class="o">=</span> <span class="n">region</span><span class="o">.</span><span class="n">extrapolate</span><span class="p">(</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">heights_mm</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">],</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">columns</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">out_dir</span><span class="o">=</span><span class="s2">"new-profiles"</span><span class="p">,</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">)</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">profiles</span><span class="o">.</span><span class="n">measure</span><span class="p">())</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">profiles</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">height_mm</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"bz"</span><span class="p">)</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"vertical.png"</span><span class="p">)</span>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">profiles</span><span class="o">.</span><span class="n">plot_profile</span><span class="p">(</span><span class="s2">"mean_bh"</span><span class="p">)</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"horizontal.png"</span><span class="p">)</span>
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">profiles</span><span class="o">.</span><span class="n">plot_decay_index</span><span class="p">()</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"decay.png"</span><span class="p">)</span>
-</span></code></pre></div>
-<p>Stored atmospheric tables can be read and selected without raw images. Recomputing and plotting field layers require the original magnetograms and saved labels. Post-processing accepts eager catalogues too. It holds summary rows for the whole selection in memory. Select one region or interval for large studies. For many observations, use the default streamed run and <code>formats</code>. Set <code>save_cube=True</code> only when needed. It stores compressed, ordered NPZ layers with bx, by, bz in G, height, pixel spacing, centre latitude and longitude, boundary validity and region footprint. A post-processing cube requires a fresh output directory. <code>plot</code> takes a zero-based group index and any of bx, by, bz, bh or b. Use <code>plot_profile(..., feature="umbra", spot_id=1)</code> for a specific local ID. Identities are local to each exposure.</p>
+<p>SSC uses an experimental current-free field above a plane. Writing <strong>B = −∇ψ</strong> and requiring zero divergence gives <strong>∇²ψ = 0</strong>. Each non-uniform horizontal Fourier mode of the vertical field decreases with height <em>h</em> by <strong>exp(−|k|h)</strong>. Shorter spatial scales therefore decay faster. The retained uniform vertical mode makes the result sensitive to net flux in the padded domain.</p>
+<p>The boundary comes from the <a href="../science/measurements/#from-the-los-magnetogram-to-flux">estimated radial field</a>. Horizontal components and height profiles are model predictions. A potential field cannot measure electric currents or free magnetic energy.</p>
+<p>For worked examples and Python usage, see <a href="../gallery/modelling/">6. Magnetic field modelling</a> and <a href="../api/types/#ssc.PotentialField"><code>ssc.PotentialField</code></a>.</p>
 <h2 id="data-products">Data products<a class="headerlink" href="#data-products" title="Permanent link">&para;</a></h2>
 <p>Time is UTC. Each record includes NOAA and HARP identifiers, solver device, and quality warnings. Exported CSV, SQLite, and optional Parquet use the three model table names (<code>magnetic_structure</code>, <code>potential_field</code>, and <code>decay_index</code>). See <a href="../DATA_DICTIONARY/#optional-model-tables">Optional model tables</a> in the Data dictionary for all column definitions and numerical conventions.</p>
 <h2 id="numerical-conventions-and-limitations">Numerical conventions and limitations<a class="headerlink" href="#numerical-conventions-and-limitations" title="Permanent link">&para;</a></h2>

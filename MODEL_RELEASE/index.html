@@ -428,6 +428,10 @@
       
       
         
+          
+        
+      
+        
       
         
       
@@ -438,7 +442,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../CONFIGURATION/" class="md-tabs__link">
+        <a href="../reference/" class="md-tabs__link">
           
   
   Reference
@@ -1631,39 +1635,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-install-the-neural-dependencies" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        1. Install the neural dependencies
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-choose-how-to-obtain-the-weights" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        2. Choose how to obtain the weights
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-check-readiness" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        3. Check readiness
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#model-provenance-and-overrides" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1902,6 +1873,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -1923,8 +1898,9 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../reference/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -1937,8 +1913,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         
           <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
@@ -1950,6 +1932,8 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
               
                 
                   
@@ -1965,7 +1949,7 @@
   <span class="md-ellipsis">
     
   
-  Configuration reference
+  1. Configuration reference
 
     
   </span>
@@ -1992,7 +1976,7 @@
   <span class="md-ellipsis">
     
   
-  Parameters reference
+  2. Parameters reference
 
     
   </span>
@@ -2019,7 +2003,7 @@
   <span class="md-ellipsis">
     
   
-  Data dictionary
+  3. Data dictionary
 
     
   </span>
@@ -2429,39 +2413,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-install-the-neural-dependencies" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        1. Install the neural dependencies
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-choose-how-to-obtain-the-weights" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        2. Choose how to obtain the weights
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-check-readiness" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        3. Check readiness
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#model-provenance-and-overrides" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2503,79 +2454,36 @@
   
 
 
-<h1 id="prepare-the-u-net-model">Prepare the U-Net model<a class="headerlink" href="#prepare-the-u-net-model" title="Permanent link">&para;</a></h1>
-<p>The <a href="../start/">offline example</a> uses a generated image. To find whole spots on real HMI images, SSC needs PyTorch and a file containing the trained U-Net weights. The standard workflow uses K-means for the darker cores. It needs only the U-Net checkpoint.</p>
-<h2 id="1-install-the-neural-dependencies">1. Install the neural dependencies<a class="headerlink" href="#1-install-the-neural-dependencies" title="Permanent link">&para;</a></h2>
-<p>In the same activated terminal, install the neural extra. This works from the tutorial folder without a local Git checkout.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"sheffield-solar-catalog[nn] @ git+https://github.com/gyengen/SheffieldSolarCatalog.git@master"</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import torch; print(torch.__version__)"</span>
-</span></code></pre></div>
-<p>If you installed a specific commit, use that same commit in place of <code>master</code>. Developers working from the repository root can use <code>python -m pip install ".[nn]"</code> instead.</p>
-<h2 id="2-choose-how-to-obtain-the-weights">2. Choose how to obtain the weights<a class="headerlink" href="#2-choose-how-to-obtain-the-weights" title="Permanent link">&para;</a></h2>
-<p>Review the <a href="../about/licensing/#models-and-third-party-code">U-Net licensing and redistribution terms</a> before sharing the files.</p>
-<p><strong>Automatic download.</strong> With network access, the first real inference can fetch <a href="https://github.com/gyengen/SheffieldSolarCatalog/releases/download/models-2026-12-15/unet_model.pth">unet_model.pth</a> (about 128 MB). SSC checks its SHA-256 digest before adding it to the model cache. The default folder is <code>~/.cache/sheffield-solar-catalog</code>. You can continue to step 3 without downloading the file manually.</p>
-<p><strong>Existing file or offline processing.</strong> Download the checkpoint in advance or copy the verified file to this computer. Put it in <code>ssc-work</code> and set the following variable in the terminal where you will run SSC.</p>
-<p><strong>Linux or macOS</strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">SSC_UNET_CHECKPOINT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/unet_model.pth"</span>
-</span></code></pre></div>
-<p><strong>Windows PowerShell</strong></p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nv">$env:SSC_UNET_CHECKPOINT</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Resolve-Path</span> <span class="p">.\</span><span class="n">unet_model</span><span class="p">.</span><span class="n">pth</span><span class="p">).</span><span class="n">Path</span>
-</span></code></pre></div>
-<p>The variable selects a specific file and lasts for the current terminal session. To reuse the default cache instead, remove the override. The <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/ssc/models.json">model registry</a> supplies the expected filename, download URL and checksum.</p>
-<h2 id="3-check-readiness">3. Check readiness<a class="headerlink" href="#3-check-readiness" title="Permanent link">&para;</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ssc<span class="w"> </span>doctor
-</span></code></pre></div>
-<p>Read these fields near the end of the report.</p>
-<table>
-<thead>
-<tr>
-<th>Field</th>
-<th>How to interpret it</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>device</code></td>
-<td><code>cpu</code> is supported. A CUDA device can accelerate inference when available.</td>
-</tr>
-<tr>
-<td><code>checkpoint</code></td>
-<td><code>local</code> means SSC found a file. <code>download required</code> means it still needs the weights.</td>
-</tr>
-<tr>
-<td><code>pinned</code></td>
-<td>SSC has an expected digest. Check <code>blockers</code> as well to detect a mismatch.</td>
-</tr>
-<tr>
-<td><code>blockers</code></td>
-<td>An empty list means the local checks found no blocking problem. The doctor does not contact the model host or JSOC.</td>
-</tr>
-</tbody>
-</table>
-<p>If the weights are already local, run the environment suite to exercise the loader and a small forward pass.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ssc<span class="w"> </span>self-test<span class="w"> </span>--suite<span class="w"> </span>environment
-</span></code></pre></div>
-<p>If the file is missing or a checksum fails, see <a href="../start/troubleshooting/#model-and-device">model troubleshooting</a>. For the normal workflow, continue to <a href="../start/online/">your first HMI observation</a>.</p>
+<h1 id="5-model-provenance-and-checks">5. Model provenance and checks<a class="headerlink" href="#5-model-provenance-and-checks" title="Permanent link">&para;</a></h1>
+<p>This page documents the provenance of the published U-Net weights, environment overrides for offline caches or mirrors, and the optional YOLOv5x HARP coverage check. For installing PyTorch, downloading <code>unet_model.pth</code>, and running <code>ssc doctor</code>, see <a href="../start/install/">1. Install SSC and model</a> and <a href="../start/verify/">2. Verify installation</a>.</p>
 <h2 id="model-provenance-and-overrides">Model provenance and overrides<a class="headerlink" href="#model-provenance-and-overrides" title="Permanent link">&para;</a></h2>
-<p>The <a href="https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/models-2026-12-15">release tag</a> identifies the intake date. Both published assets were checked against the registered digests for dev14. The training dates, precise paper runs, and evaluation splits remain unconfirmed.</p>
-<p><code>SSC_MODEL_CACHE_DIR</code> selects a different cache folder. A trusted mirror can be configured with <code>SSC_UNET_MODEL_URL</code>. Maintainers can pin a different digest using <code>SSC_UNET_MODEL_SHA256</code>. Unset both overrides to restore the registry defaults. Record any changes when reporting results.</p>
+<p>The <a href="https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/models-2026-12-15">release tag</a> identifies the intake date for <a href="https://github.com/gyengen/SheffieldSolarCatalog/releases/download/models-2026-12-15/unet_model.pth">unet_model.pth</a> (about 128 MB). Both published assets were checked against the registered digests in the <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/ssc/models.json">model registry</a>. The training dates, precise paper runs, and evaluation splits remain unconfirmed.</p>
+<p>Review the <a href="../about/licensing/#models-and-third-party-code">U-Net licensing and redistribution terms</a> before sharing the weights.</p>
+<p>You can override the default cache and registry using environment variables:</p>
+<ul>
+<li><code>SSC_UNET_CHECKPOINT</code> — point directly to a local <code>.pth</code> weights file (for offline or air-gapped machines).</li>
+<li><code>SSC_MODEL_CACHE_DIR</code> — select a different cache directory (default <code>~/.cache/sheffield-solar-catalog</code>).</li>
+<li><code>SSC_UNET_MODEL_URL</code> — download from a trusted mirror.</li>
+<li><code>SSC_UNET_MODEL_SHA256</code> — pin a different expected SHA-256 digest (maintainers only).</li>
+</ul>
+<p>Unset <code>SSC_UNET_MODEL_URL</code> and <code>SSC_UNET_MODEL_SHA256</code> to restore the registry defaults, and record any overrides when reporting results.</p>
 <h2 id="check-for-groups-outside-harp-coverage">Check for groups outside HARP coverage<a class="headerlink" href="#check-for-groups-outside-harp-coverage" title="Permanent link">&para;</a></h2>
 <p>The optional YOLO integration is subject to separate AGPL-3.0 terms. Review <a href="../about/licensing/#models-and-third-party-code">licensing and reuse</a> before redistributing the integration or checkpoint.</p>
-<p>After the <a href="../start/online/">HMI walkthrough</a>, check that <code>hmi/</code> contains one <code>*.continuum.fits</code>, one <code>*.magnetogram.fits</code> and all corresponding <code>*.bitmap.fits</code> files. Keep the original filenames. Save <a href="https://github.com/gyengen/SheffieldSolarCatalog/releases/download/models-2026-12-15/yolo_model.pt">yolo_model.pt</a> in <code>ssc-work</code>. Run this optional CPU diagnostic separately using either the terminal or Python. It recomputes the U-Net prediction and leaves all catalogue products untouched.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>-m<span class="w"> </span>ssc.yolo_check<span class="w"> </span>hmi<span class="w"> </span>--yolo<span class="w"> </span>yolo_model.pt<span class="w"> </span>--report<span class="w"> </span>check.json
+<p>After running on an observation (for example, <code>hmi/</code> from <a href="../start/online/">4. Online example</a>), verify that <code>hmi/</code> contains one <code>*.continuum.fits</code>, one <code>*.magnetogram.fits</code>, and all corresponding <code>*.bitmap.fits</code> files with their original filenames. Save <a href="https://github.com/gyengen/SheffieldSolarCatalog/releases/download/models-2026-12-15/yolo_model.pt">yolo_model.pt</a> in <code>ssc-work</code> and run this optional CPU diagnostic separately using either the terminal or Python. It recomputes the U-Net prediction and leaves all catalogue products untouched.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-m<span class="w"> </span>ssc.yolo_check<span class="w"> </span>hmi<span class="w"> </span>--yolo<span class="w"> </span>yolo_model.pt<span class="w"> </span>--report<span class="w"> </span>check.json
 </span></code></pre></div>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ssc.yolo_check</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_observation</span><span class="p">,</span> <span class="n">MissingHarpError</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">(</span><span class="n">obs</span><span class="p">,)</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"hmi"</span><span class="p">)</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">try</span><span class="p">:</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="n">result</span> <span class="o">=</span> <span class="n">check_observation</span><span class="p">(</span><span class="n">obs</span><span class="p">,</span> <span class="s2">"yolo_model.pt"</span><span class="p">,</span> <span class="n">report_path</span><span class="o">=</span><span class="s2">"check.json"</span><span class="p">)</span>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="k">except</span> <span class="n">MissingHarpError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">error</span><span class="o">.</span><span class="n">report</span><span class="p">[</span><span class="s2">"missing"</span><span class="p">]:</span>
-</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">group</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span> <span class="n">group</span><span class="p">[</span><span class="s2">"box_xyxy"</span><span class="p">],</span> <span class="n">group</span><span class="p">[</span><span class="s2">"confidence"</span><span class="p">])</span>
-</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="k">raise</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ssc.yolo_check</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_observation</span><span class="p">,</span> <span class="n">MissingHarpError</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">(</span><span class="n">obs</span><span class="p">,)</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"hmi"</span><span class="p">)</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">try</span><span class="p">:</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">result</span> <span class="o">=</span> <span class="n">check_observation</span><span class="p">(</span><span class="n">obs</span><span class="p">,</span> <span class="s2">"yolo_model.pt"</span><span class="p">,</span> <span class="n">report_path</span><span class="o">=</span><span class="s2">"check.json"</span><span class="p">)</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">except</span> <span class="n">MissingHarpError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">error</span><span class="o">.</span><span class="n">report</span><span class="p">[</span><span class="s2">"missing"</span><span class="p">]:</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">group</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span> <span class="n">group</span><span class="p">[</span><span class="s2">"box_xyxy"</span><span class="p">],</span> <span class="n">group</span><span class="p">[</span><span class="s2">"confidence"</span><span class="p">])</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="k">raise</span>
 </span></code></pre></div>
-<p>Here <code>obs</code> is an existing <code>ssc.Observation</code>. A mismatch saves the JSON report before raising <code>MissingHarpError</code>. The command exits with status 2. A successful check returns status 0. Input and alignment failures also require attention. Use a distinct report path per exposure.</p>
+<p>Here <code>obs</code> is an existing <code>ssc.Observation</code>. A mismatch saves the JSON report before raising <code>MissingHarpError</code>. The command exits with status 2; a successful check returns status 0. Input and alignment failures also require attention. Use a distinct report path per exposure.</p>
 <ol>
 <li>The detector sees the SSC blended whole-spot mask on the corrected continuum. Pixels outside the mask take the mean intensity of finite non-spot disk pixels. The pinned YOLOv5x diagnostic uses 1024-square input, confidence above 0.25 and suppression at IoU above zero.</li>
 <li>Each detection box uses top-left image coordinates, with exclusive right and bottom bounds. Convert to the north-up array and check for any overlap with aligned HARP members (bitmap codes 33 and 34 in dev10). Unnumbered HARPs count as coverage even though the catalogue processes only numbered HARPs. A box touching even one member pixel passes. Partial misses can therefore go undetected.</li>

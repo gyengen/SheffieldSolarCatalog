@@ -428,6 +428,10 @@
       
       
         
+          
+        
+      
+        
       
         
       
@@ -438,7 +442,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../CONFIGURATION/" class="md-tabs__link">
+        <a href="../../reference/" class="md-tabs__link">
           
   
   Reference
@@ -1869,6 +1873,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -1890,8 +1898,9 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -1904,8 +1913,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         
           <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
@@ -1917,6 +1932,8 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
               
                 
                   
@@ -1932,7 +1949,7 @@
   <span class="md-ellipsis">
     
   
-  Configuration reference
+  1. Configuration reference
 
     
   </span>
@@ -1959,7 +1976,7 @@
   <span class="md-ellipsis">
     
   
-  Parameters reference
+  2. Parameters reference
 
     
   </span>
@@ -1986,7 +2003,7 @@
   <span class="md-ellipsis">
     
   
-  Data dictionary
+  3. Data dictionary
 
     
   </span>
@@ -2452,11 +2469,10 @@
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">cores</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">label_mask</span><span class="p">(</span><span class="s2">"umbra"</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">outer</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">label_mask</span><span class="p">(</span><span class="s2">"penumbra_only"</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">unresolved</span> <span class="o">=</span> <span class="n">whole</span> <span class="o">&amp;</span> <span class="o">~</span><span class="p">(</span><span class="n">cores</span> <span class="o">|</span> <span class="n">outer</span><span class="p">)</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">assert</span> <span class="ow">not</span> <span class="p">(</span><span class="n">cores</span> <span class="o">&amp;</span> <span class="n">outer</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="k">assert</span> <span class="ow">not</span> <span class="p">((</span><span class="n">cores</span> <span class="o">|</span> <span class="n">outer</span><span class="p">)</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">whole</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">whole</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="k">for</span> <span class="n">mask</span> <span class="ow">in</span> <span class="p">(</span><span class="n">whole</span><span class="p">,</span> <span class="n">cores</span><span class="p">,</span> <span class="n">outer</span><span class="p">,</span> <span class="n">unresolved</span><span class="p">):</span>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">mask</span><span class="p">))</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"overlap:"</span><span class="p">,</span> <span class="p">(</span><span class="n">cores</span> <span class="o">&amp;</span> <span class="n">outer</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">(),</span> <span class="s2">"outside whole:"</span><span class="p">,</span> <span class="p">((</span><span class="n">cores</span> <span class="o">|</span> <span class="n">outer</span><span class="p">)</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">whole</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">())</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">whole</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="k">for</span> <span class="n">mask</span> <span class="ow">in</span> <span class="p">(</span><span class="n">whole</span><span class="p">,</span> <span class="n">cores</span><span class="p">,</span> <span class="n">outer</span><span class="p">,</span> <span class="n">unresolved</span><span class="p">):</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">mask</span><span class="p">))</span>
 </span></code></pre></div>
 <h2 id="read-the-result">Read the result<a class="headerlink" href="#read-the-result" title="Permanent link">&para;</a></h2>
 <p><img alt="Whole-spot outlines in cyan and umbral outlines in pink" src="../../assets/masks.png" /></p>

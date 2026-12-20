@@ -428,6 +428,10 @@
       
       
         
+          
+        
+      
+        
       
         
       
@@ -438,7 +442,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../CONFIGURATION/" class="md-tabs__link">
+        <a href="../../reference/" class="md-tabs__link">
           
   
   Reference
@@ -1902,6 +1906,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -1923,8 +1931,9 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -1937,8 +1946,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         
           <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
@@ -1950,6 +1965,8 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
               
                 
                   
@@ -1965,7 +1982,7 @@
   <span class="md-ellipsis">
     
   
-  Configuration reference
+  1. Configuration reference
 
     
   </span>
@@ -1992,7 +2009,7 @@
   <span class="md-ellipsis">
     
   
-  Parameters reference
+  2. Parameters reference
 
     
   </span>
@@ -2019,7 +2036,7 @@
   <span class="md-ellipsis">
     
   
-  Data dictionary
+  3. Data dictionary
 
     
   </span>
@@ -2528,7 +2545,7 @@
 </tr>
 <tr>
 <td>Import works but SSC functions are missing</td>
-<td>Run <code>python -c "import ssc; print(ssc.__file__)"</code>. Rename any local <code>ssc.py</code> or <code>ssc</code> folder that shadows the package.</td>
+<td>Check <code>ssc.__file__</code> in Python (<code>import ssc; print(ssc.__file__)</code>). Rename any local <code>ssc.py</code> or <code>ssc</code> folder that shadows the package.</td>
 </tr>
 <tr>
 <td><code>Passed with limitations</code></td>
@@ -2536,14 +2553,15 @@
 </tr>
 </tbody>
 </table>
-<p>If PowerShell blocks activation, you can use <code>.\.venv\Scripts\python.exe</code> and <code>.\.venv\Scripts\ssc.exe</code> directly from <code>ssc-work</code> in place of <code>python</code> and <code>ssc</code>.</p>
 <h2 id="jsoc-access">JSOC access<a class="headerlink" href="#jsoc-access" title="Permanent link">&para;</a></h2>
-<p>A JSOC export needs a registered address and a working connection to Stanford. The following command shows the effective configuration with the address masked.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import ssc; print(ssc.configure())"</span>
+<p>A JSOC export needs a registered address and a working connection to Stanford. Check your effective configuration (with the address masked) in Python:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">ssc</span><span class="o">.</span><span class="n">configure</span><span class="p">())</span>
 </span></code></pre></div>
 <ul>
 <li><strong>Missing or unregistered email.</strong> Complete <a href="../../CONFIGURATION/#3-environment-variables-and-local-fits-layout">registration and configuration</a> in the same terminal. An environment variable overrides a saved address.</li>
-<li><strong>Offline mode is enabled.</strong> To resume network access, run <code>python -c "import ssc; ssc.configure(offline=False)"</code>. This changes your saved settings. Leave offline mode enabled if you intend to use only local data.</li>
+<li><strong>Offline mode is enabled.</strong> To resume network access, run <code>ssc.configure(offline=False)</code> in Python. This changes your saved settings. Leave offline mode enabled if you intend to use only local data.</li>
 <li><strong>DNS error, timeout or incomplete export.</strong> Check connectivity and JSOC availability before requesting another export. If you already have matched FITS files, use the <a href="../../CONFIGURATION/#local-fits-files">local route</a>.</li>
 <li><strong>Acquisition checks skipped.</strong> An offline test skips acquisition. A verified cache can also avoid a new request. To test a fresh export, run <code>ssc self-test --suite acquisition --refresh</code> with network access and no local test directory selected.</li>
 </ul>
