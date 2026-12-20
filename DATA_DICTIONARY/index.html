@@ -363,6 +363,8 @@
       
         
       
+        
+      
     
     
     
@@ -1371,6 +1373,8 @@
       
         
       
+        
+      
     
     
     
@@ -1438,7 +1442,7 @@
   <span class="md-ellipsis">
     
   
-  Image alignment and HARP membership
+  1. Image alignment and HARP membership
 
     
   </span>
@@ -1465,7 +1469,34 @@
   <span class="md-ellipsis">
     
   
-  Sunspot segmentation
+  2. Sunspot segmentation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../science/measurements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Area, coordinates, and magnetic flux
 
     
   </span>
@@ -1492,7 +1523,7 @@
   <span class="md-ellipsis">
     
   
-  Magnetic structure and potential fields
+  4. Magnetic structure and potential fields
 
     
   </span>
@@ -1519,7 +1550,7 @@
   <span class="md-ellipsis">
     
   
-  Model provenance and checks
+  5. Model provenance and checks
 
     
   </span>
@@ -2712,7 +2743,7 @@
 </tr>
 </tbody>
 </table>
-<p>See <a href="../science/#measure-the-surface-area">surface area methodology</a> for equations, radius and numerical assumptions. Missing required geometry makes the affected estimator undefined. The SQLite metadata table records both method identifiers and the radius. FITS headers carry <code>AREAMETH</code>, <code>AREACOMP</code> and <code>AREARAD</code>. The public SQLite <code>features</code> view uses one continuum row per local feature. Select <code>whole_spot</code> when counting spots. Neither the two images nor the three masks are mutually exclusive partitions. IDs are local to an exposure and HARP. Overlapping HARPs can include shared detections, reported in the alignment metadata. No tracking across time is implied.</p>
+<p>See <a href="../science/measurements/#measure-the-surface-area">surface area methodology</a> for equations, radius and numerical assumptions. Missing required geometry makes the affected estimator undefined. The SQLite metadata table records both method identifiers and the radius. FITS headers carry <code>AREAMETH</code>, <code>AREACOMP</code> and <code>AREARAD</code>. The public SQLite <code>features</code> view uses one continuum row per local feature. Select <code>whole_spot</code> when counting spots. Neither the two images nor the three masks are mutually exclusive partitions. IDs are local to an exposure and HARP. Overlapping HARPs can include shared detections, reported in the alignment metadata. No tracking across time is implied.</p>
 <h3 id="morphology-and-structure">Morphology and structure<a class="headerlink" href="#morphology-and-structure" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2773,7 +2804,7 @@
 </tbody>
 </table>
 <h3 id="magnetic-properties">Magnetic properties<a class="headerlink" href="#magnetic-properties" title="Permanent link">&para;</a></h3>
-<p>The <a href="../science/#from-the-los-magnetogram-to-flux">projection and flux equations</a> apply to the estimated radial field. A mean has units of gauss and an integrated flux has units of maxwells.</p>
+<p>The <a href="../science/measurements/#from-the-los-magnetogram-to-flux">projection and flux equations</a> apply to the estimated radial field. A mean has units of gauss and an integrated flux has units of maxwells.</p>
 <table>
 <thead>
 <tr>

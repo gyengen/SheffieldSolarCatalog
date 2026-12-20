@@ -31,7 +31,7 @@
     
     
       
-        <title>From pixels to measurements - Sheffield Solar Catalog</title>
+        <title>Overview - Sheffield Solar Catalog</title>
       
     
     
@@ -126,7 +126,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              From pixels to measurements
+              Overview
             
           </span>
         </div>
@@ -355,6 +355,8 @@
       
         
           
+        
+      
         
       
         
@@ -1373,6 +1375,8 @@
       
         
       
+        
+      
     
     
     
@@ -1443,7 +1447,7 @@
   <span class="md-ellipsis">
     
   
-  Image alignment and HARP membership
+  1. Image alignment and HARP membership
 
     
   </span>
@@ -1470,7 +1474,34 @@
   <span class="md-ellipsis">
     
   
-  Sunspot segmentation
+  2. Sunspot segmentation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./measurements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Area, coordinates, and magnetic flux
 
     
   </span>
@@ -1497,7 +1528,7 @@
   <span class="md-ellipsis">
     
   
-  Magnetic structure and potential fields
+  4. Magnetic structure and potential fields
 
     
   </span>
@@ -1524,7 +1555,7 @@
   <span class="md-ellipsis">
     
   
-  Model provenance and checks
+  5. Model provenance and checks
 
     
   </span>
@@ -2095,65 +2126,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#prepare-a-common-image-grid" class="md-nav__link">
+  <a href="#processing-pipeline" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Prepare a common image grid
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#identify-a-spot-and-its-umbrae" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Identify a spot and its umbrae
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#measure-the-surface-area" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Measure the surface area
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#interpret-the-coordinates" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Interpret the coordinates
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#from-the-los-magnetogram-to-flux" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        From the LOS magnetogram to flux
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#reference-observation" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Reference observation
+        Processing pipeline
       </span>
     </span>
   </a>
@@ -2191,85 +2167,51 @@
   
 
 
-<h1 id="from-pixels-to-measurements">From pixels to measurements<a class="headerlink" href="#from-pixels-to-measurements" title="Permanent link">&para;</a></h1>
-<p>A change in measured sunspot area can come from the boundary, the viewing angle or both. To investigate a discrepancy, first compare masks on the same image grid. Then hold the mask fixed and compare the surface areas assigned to those pixels.</p>
-<h2 id="prepare-a-common-image-grid">Prepare a common image grid<a class="headerlink" href="#prepare-a-common-image-grid" title="Permanent link">&para;</a></h2>
-<p>Each observation combines HMI continuum intensity, a line-of-sight (LOS) magnetogram and active-region bitmaps. SSC rotates each image north up and checks the alignment of the two image grids. Use array indices <code>[y, x]</code> for row and column. The world coordinate system (WCS) expects pixel coordinates in <code>(x, y)</code> order. SSC transforms the unweighted centroid of each mask to helioprojective coordinates, then to Stonyhurst latitude and longitude.</p>
-<p>For the continuum, let ρ be distance from the apparent disc centre divided by the apparent solar radius in pixels. With <strong>q = √(1 − ρ²)</strong>, SSC corrects limb darkening using wavelength-dependent coefficients u and v.</p>
-<blockquote>
-<p>I<sub>corrected</sub> = I<sub>observed</sub> / (1 − u − v + uq + vq²)</p>
-</blockquote>
-<p>SSC excludes continuum pixels beyond 0.99 solar radii. Use the <a href="../ALIGNMENT/">registration checks</a> to distinguish pointing differences from a change in the spot boundary. The checks do not correct for rotation of the Sun between exposures.</p>
-<h2 id="identify-a-spot-and-its-umbrae">Identify a spot and its umbrae<a class="headerlink" href="#identify-a-spot-and-its-umbrae" title="Permanent link">&para;</a></h2>
-<p>The <a href="../MODEL_CARD/">U-Net and K-means procedure</a> produces a whole-spot mask and, where possible, one or more darker cores. A HARP number identifies a patch. Its NOAA assignment determines whether SSC processes that patch. SSC accepts a candidate umbra when its cluster mean is at least 15% below the brighter mean in that spot. Check the <a href="../ALIGNMENT/#membership-check">membership rule</a> before combining patches.</p>
+<h1 id="scientific-methods">Scientific methods<a class="headerlink" href="#scientific-methods" title="Permanent link">&para;</a></h1>
+<p>Follow how SSC transforms raw SDO/HMI observations into aligned active-region cutouts, whole-spot and umbral masks, calibrated solar measurements, and optional potential-field models.</p>
+<h2 id="processing-pipeline">Processing pipeline<a class="headerlink" href="#processing-pipeline" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>Mask</th>
-<th>Pixels included</th>
-<th>Interpretation</th>
+<th>Stage</th>
+<th>Topic</th>
+<th>What it covers</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Whole spot</td>
-<td>All retained pixels of the connected component</td>
-<td>Includes every assigned core</td>
+<td><a href="../ALIGNMENT/"><strong>1. Image alignment and HARP membership</strong></a></td>
+<td>Grid registration and HARP selection</td>
+<td>Continuum-to-magnetogram registration checks, local TAN projection, HARP member codes 33 and 34, and overlap handling.</td>
 </tr>
 <tr>
-<td>Umbra</td>
-<td>One connected dark core</td>
-<td>Several cores can share a parent</td>
+<td><a href="../MODEL_CARD/"><strong>2. Sunspot segmentation</strong></a></td>
+<td>Whole spots and umbrae</td>
+<td>U-Net whole-spot probability blending, 15% relative-contrast K-means umbra separation, and limitations.</td>
 </tr>
 <tr>
-<td>Penumbra only</td>
-<td>Resolved parent minus all its cores</td>
-<td>Can be disconnected</td>
+<td><a href="measurements/"><strong>3. Area, coordinates, and magnetic flux</strong></a></td>
+<td>Calibrated measurements</td>
+<td>Limb-darkening correction, spherical Jacobian surface area, heliographic coordinates, LOS-to-radial flux, and the 1 July 2023 reference observation.</td>
 </tr>
 <tr>
-<td>Unsplit parent</td>
-<td>Whole spot only</td>
-<td>Internal partition unavailable</td>
+<td><a href="../POTENTIAL/"><strong>4. Magnetic structure and potential fields</strong></a></td>
+<td>Experimental coronal modelling</td>
+<td>Current-free potential-field solver, PIL diagnostics, decay index, and numerical assumptions.</td>
+</tr>
+<tr>
+<td><a href="../MODEL_RELEASE/"><strong>5. Model provenance and checks</strong></a></td>
+<td>Weights and diagnostics</td>
+<td>Checkpoint provenance, mirror/checksum overrides, and the optional YOLOv5x HARP coverage check.</td>
 </tr>
 </tbody>
 </table>
-<p>For the reference region below, 17,197 whole-spot pixels comprise <strong>3,972 umbral pixels, 12,520 penumbra-only pixels and 705 pixels in unsplit spots</strong>. Subtracting the umbral count alone would assign the unresolved pixels to penumbrae. <a href="../gallery/images/">Check the label maps in Python</a>.</p>
-<h2 id="measure-the-surface-area">Measure the surface area<a class="headerlink" href="#measure-the-surface-area" title="Permanent link">&para;</a></h2>
-<p>The projected footprint <code>n_pixels</code> counts image pixels. For surface area, let B and L be heliographic latitude and longitude in radians. A subscript x or y denotes a centred derivative per image pixel. SSC wraps each local longitude difference to the shortest angle before differentiation.</p>
-<blockquote>
-<p>J = cos(B) |L<sub>x</sub>B<sub>y</sub> − L<sub>y</sub>B<sub>x</sub>|</p>
-</blockquote>
-<p>Sum J over the mask to obtain solid angle Ω in steradians. The implementation uses degrees for the gradients and converts the sum by (π/180)². With R = 695,700 km, the surface area is <strong>R²Ω</strong> in km² or <strong>10⁶Ω / (2π)</strong> in millionths of a solar hemisphere (MSH). Applying another foreshortening factor would count the projection twice.</p>
-<p>The second estimator splits the four transformed corners of each pixel into two spherical triangles. A missing central coordinate or an invalid neighbour required for a centred derivative makes the Jacobian pixel area undefined. Longitude is singular at an exact pole. The corner estimator requires four finite transformed corners. Any missing geometric contribution makes the total for the affected estimator undefined. Both methods share the mask and WCS. In the <a href="../gallery/geometry/">worked example</a>, the same 7,235 pixels give 388.401141 and 388.401114 MSH. Their agreement tests numerical consistency for this spot. It cannot establish the accuracy of the mask or of the WCS itself.</p>
-<h2 id="interpret-the-coordinates">Interpret the coordinates<a class="headerlink" href="#interpret-the-coordinates" title="Permanent link">&para;</a></h2>
-<p><code>lcm_deg</code> gives the Stonyhurst longitude. SSC computes <code>lon_deg</code> as <strong>(lcm_deg + CRLN_OBS) mod 360°</strong>. When comparing longitudes, wrap their difference into [−180°, 180°). Match the observation times and coordinate conventions before interpreting a residual. <code>lat_deg</code> is the Stonyhurst latitude, while <code>theta_deg</code> is an image-plane angle from positive x towards positive y.</p>
-<h2 id="from-the-los-magnetogram-to-flux">From the LOS magnetogram to flux<a class="headerlink" href="#from-the-los-magnetogram-to-flux" title="Permanent link">&para;</a></h2>
-<p>HMI supplies the signed LOS field. SSC assumes a locally radial field and uses a parallel-ray approximation at each pixel. Let B₀ and L₀ be the observer latitude and Stonyhurst longitude, and B and L the pixel latitude and longitude in the same frame.</p>
-<blockquote>
-<p>p = sin(B₀) sin(B) + cos(B₀) cos(B) cos(L − L₀)</p>
-<p>B<sub>r,est</sub> = B<sub>LOS</sub> / p, for p &gt; 0</p>
-</blockquote>
-<p>Samples with p ≤ 0 remain undefined. Small p amplifies noise and sensitivity to inclined fields. The separate <code>mu</code> diagnostic uses the observer distance and the apparent separation of the <strong>centroid</strong>. It cannot undo a pixel-by-pixel conversion. Retain the original magnetogram for comparison with a catalogue reporting LOS measurements.</p>
-<p>On magnetogram rows, <code>mean</code> averages finite signed radial estimates with equal pixel weights. Magnetic flux weights each pixel by its surface area A in km². For field in gauss and flux in maxwells,</p>
-<blockquote>
-<p>Φ = 10¹⁰ Σ B<sub>r,est</sub> A</p>
-<p>Φ<sub>unsigned</sub> = 10¹⁰ Σ |B<sub>r,est</sub>| A</p>
-</blockquote>
-<p>SSC withholds flux when the mask lacks complete usable field or area samples. A mean may still be available. Compare the <a href="../gallery/magnetism/">magnetic example</a> with the optional <a href="../POTENTIAL/">potential-field calculation</a>, which uses a separate remapped grid. All magnetic products are experimental.</p>
-<h2 id="reference-observation">Reference observation<a class="headerlink" href="#reference-observation" title="Permanent link">&para;</a></h2>
-<p>The homepage shows the <strong>1 July 2023, 12:00:00 TAI</strong> SDO/HMI record. This slot corresponds to 11:59:23 UTC. The continuum exposure began at 11:59:08.9 UTC. The full disc uses false colour and enhanced contrast for display. The outlined region is NOAA 13354, HARP 9729.</p>
-<p><img alt="Whole spots in cyan and umbrae in pink on the HMI continuum" src="../assets/masks.png" /></p>
-<p>SSC 0.2.0.dev18 processed this observation on CPU using the released U-Net. The cyan boundaries enclose 17,197 whole-spot pixels in this patch, including 3,972 umbral pixels outlined in pink. These counts describe one observation at its original sampling.</p>
-<p><img alt="Estimated radial field in NOAA 13354" src="../assets/field.png" /></p>
-<p>The magnetic view shows the radial field estimated from a line-of-sight measurement under a radial-field assumption. Blue represents negative values and red positive values, with the display saturated at ±1,500 G. The assumption becomes particularly sensitive to viewing geometry near the limb. Magnetic outputs remain experimental.</p>
-<p>The <a href="https://github.com/cjing00923/Automated-Sunspot-Segmentation/tree/5e3658a389f2ac27c751eef303481dedc1645c8a/ssc_data/data">archived inputs</a> are identified by the <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/tests/data/hmi-20230701.json">reference file checksums</a>. Images courtesy of NASA/SDO and the HMI science team.</p>
-<p>See <a href="../VERIFICATION/">verification results</a> and <a href="../KNOWN_ISSUES/">known limitations</a> before using these measurements in a study.</p>
 <h2 id="method-references">Method references<a class="headerlink" href="#method-references" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="https://doi.org/10.1007/s11207-011-9834-2">Scherrer et al. (2012)</a> describe the HMI instrument and observing programme.</li>
 <li><a href="https://doi.org/10.1051/0004-6361:20054262">Thompson (2006)</a> defines solar image coordinate systems. <a href="https://arxiv.org/abs/1309.2392">Sun's technical note</a> explains HMI patch coordinates and equal-area geometry.</li>
 <li><a href="https://doi.org/10.1007/s11207-014-0529-3">Bobra et al. (2014)</a> document HMI active-region patches and bitmap classes.</li>
-<li><a href="https://doi.org/10.3847/1538-4357/adac5e">Chen et al. (2025)</a> describe whole-spot segmentation. <a href="https://doi.org/10.3847/1538-4357/ae22d6">Wang et al. (2026)</a> describe the count procedure that informed the two-cluster fit. The <a href="../MODEL_CARD/">implementation notes</a> explain where SSC differs.</li>
+<li><a href="https://doi.org/10.3847/1538-4357/adac5e">Chen et al. (2025)</a> describe whole-spot segmentation. <a href="https://doi.org/10.3847/1538-4357/ae22d6">Wang et al. (2026)</a> describe the count procedure that informed the two-cluster fit. The <a href="../MODEL_CARD/">segmentation notes</a> explain where SSC differs.</li>
 </ul>
 
 
