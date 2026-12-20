@@ -1,0 +1,59 @@
+{
+  "title": "Sheffield Solar Catalog (SSC): Automatic sunspot detection and contouring for SDO/HMI",
+  "upload_type": "software",
+  "description": "An open-source Python library for automated whole-spot and umbral segmentation, spherical surface-area geometry, intensity and experimental magnetic measurements, and reproducible streaming catalogues from SDO/HMI observations.",
+  "license": "BSD-2-Clause",
+  "creators": [
+    {
+      "name": "Gyenge, Norbert G.",
+      "affiliation": "Solar Physics and Space Plasma Research Centre (SP2RC), School of Mathematical and Physical Sciences, The University of Sheffield, UK",
+      "orcid": "0000-0003-0464-1537"
+    },
+    {
+      "name": "Chen, Jing",
+      "affiliation": "School of Data Science, Qingdao University of Science and Technology, China",
+      "orcid": "0009-0005-8109-1497"
+    },
+    {
+      "name": "Wang, Yimin",
+      "affiliation": "School of Data Science, Qingdao University of Science and Technology, China",
+      "orcid": "0000-0002-8835-3825"
+    },
+    {
+      "name": "Jiang, Ye",
+      "affiliation": "School of Data Science, Qingdao University of Science and Technology, China",
+      "orcid": "0000-0002-6683-0205"
+    },
+    {
+      "name": "Liu, Jiajia",
+      "affiliation": "University of Science and Technology of China, Hefei, China",
+      "orcid": "0000-0003-2569-1840"
+    },
+    {
+      "name": "Erdélyi, Robertus",
+      "affiliation": "Solar Physics and Space Plasma Research Centre (SP2RC), School of Mathematical and Physical Sciences, The University of Sheffield, UK",
+      "orcid": "0000-0003-3439-4127"
+    }
+  ],
+  "keywords": [
+    "solar physics",
+    "sunspots",
+    "SDO",
+    "HMI",
+    "SunPy",
+    "segmentation",
+    "research software"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.3847/1538-4357/adac5e",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.3847/1538-4357/ae22d6",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    }
+  ]
+}

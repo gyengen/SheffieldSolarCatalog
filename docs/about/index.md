@@ -4,6 +4,15 @@ The Sheffield Solar Catalog (SSC) is an open-source research Python library deve
 
 A spot count alone cannot show where a boundary was drawn, which umbrae share a parent, or how an incomplete observation affected a result. SSC keeps masks, observation identifiers, and measurement definitions together so researchers can inspect and reproduce every step.
 
+## Authors
+
+- **Norbert G. Gyenge** ([ORCID](https://orcid.org/0000-0003-0464-1537)) — Solar Physics and Space Plasma Research Centre (SP2RC), School of Mathematical and Physical Sciences, The University of Sheffield, UK
+- **Jing Chen** ([ORCID](https://orcid.org/0009-0005-8109-1497)) — School of Data Science, Qingdao University of Science and Technology, China
+- **Yimin Wang** ([ORCID](https://orcid.org/0000-0002-8835-3825)) — School of Data Science, Qingdao University of Science and Technology, China
+- **Ye Jiang** ([ORCID](https://orcid.org/0000-0002-6683-0205)) — School of Data Science, Qingdao University of Science and Technology, China
+- **Jiajia Liu** ([ORCID](https://orcid.org/0000-0003-2569-1840)) — University of Science and Technology of China, Hefei, China
+- **Robertus Erdélyi** ([ORCID](https://orcid.org/0000-0003-3439-4127)) — Solar Physics and Space Plasma Research Centre (SP2RC), School of Mathematical and Physical Sciences, The University of Sheffield, UK
+
 ## Cite your analysis
 
 Record the package version, `source_sha256`, checkpoint SHA-256 (`model.checkpoint_sha256`), and `run_id` from `catalog_metadata.json`. A catalogue citation identifies the run separately from the software. To obtain the software citation for your installed version, run:
@@ -22,6 +31,6 @@ print(ssc.cite())
 
 Solar observations courtesy of NASA/SDO and the HMI science team. The project uses [JSOC](https://jsoc.stanford.edu/) data and a [reference implementation and observation archive](https://github.com/cjing00923/Automated-Sunspot-Segmentation). Follow the applicable data acknowledgement requirements when publishing your results.
 
-See [Licensing and reuse](licensing.md) for copyright, core and model licences, third-party notices, and redistribution terms.
+See [Licensing and reuse](licensing.md) for copyright, core and model licences, third-party notices, and redistribution terms, and our [Code of Conduct](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CODE_OF_CONDUCT.md) and [Contributing guide](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md) before opening an issue or pull request.
 
 [Report an issue](https://github.com/gyengen/SheffieldSolarCatalog/issues) with your SSC version, platform, observation time, and a minimal reproducer. Remove personal email addresses, private filesystem paths, and credentials before posting.

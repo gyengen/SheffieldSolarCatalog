@@ -4,8 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sheffield-solar-catalog"
-authors = [{name = "Sheffield Solar Catalog contributors"}]
-version = "0.2.0.dev25"
+authors = [
+    {name = "Norbert G. Gyenge"},
+    {name = "Jing Chen"},
+    {name = "Yimin Wang"},
+    {name = "Ye Jiang"},
+    {name = "Jiajia Liu"},
+    {name = "Robertus Erdélyi"},
+]
+maintainers = [{name = "Norbert G. Gyenge"}]
+version = "0.2.0.dev26"
 description = "Automatic sunspot detection and contouring for SDO/HMI, as a local Python library"
 readme = "README.md"
 requires-python = ">=3.10"

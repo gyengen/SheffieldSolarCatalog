@@ -1,5 +1,10 @@
 # Changes
 
+## 0.2.0.dev26 · 20 December 2026
+
+- Populate named authors, affiliations, and ORCIDs across `CITATION.cff`, `CITATION.bib`, `pyproject.toml`, `ssc.cite()`, `docs/about/index.md`, and `.zenodo.json` (matching the authors of Chen et al. 2025 and Wang et al. 2026).
+- Add community and governance files (`CODE_OF_CONDUCT.md` and `.github/` issue and pull-request templates) ahead of public beta release and Zenodo/JOSS archiving.
+
 ## 0.2.0.dev25 · 20 December 2026
 
 - Fix Carrington longitude (`lon_deg`) observer-parallax offset in `ssc/measure.py`: subtract the observer's Stonyhurst longitude (`HGLN_OBS`) before adding `CRLN_OBS` (`(lcm_deg - HGLN_OBS + CRLN_OBS) mod 360°`, with fallback to `image.carrington_longitude`), eliminating the ~0.013°–0.015° SDO geosynchronous parallax offset and matching SunPy's `HeliographicCarrington` frame to machine precision.

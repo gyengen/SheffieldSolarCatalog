@@ -1,0 +1,54 @@
+name: Bug report
+description: Report an unexpected error, wrong measurement, or installation problem in SSC
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug! Please remove any personal JSOC email addresses, private filesystem paths, or tokens before submitting.
+  - type: input
+    id: version
+    attributes:
+      label: SSC version
+      description: Output of `ssc --version` (or `python -c "import ssc; print(ssc.__version__)"`)
+      placeholder: "e.g. ssc 0.2.0.dev26"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, PyTorch version (if installed), and device (`cpu` or `cuda`)
+      placeholder: "e.g. Ubuntu 24.04, Python 3.12, PyTorch 2.6 (CPU)"
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Failing stage
+      options:
+        - Installation / environment (`ssc doctor`, `ssc self-test`)
+        - Acquisition / local loading (`download`, `load`)
+        - Alignment / HARP membership
+        - Segmentation (U-Net / umbral separation)
+        - Measurements / catalogue exports (`spots`, `umbrae`, `regions`, `export`)
+        - Potential-field extrapolation (`extrapolate`, `PotentialField`)
+        - Streaming / resume / replay
+        - Documentation / examples
+    validations:
+      required: true
+  - type: textarea
+    id: reproducer
+    attributes:
+      label: Minimal reproducer
+      description: Commands, Python snippet, observation time(s), and options needed to reproduce the issue
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Actual vs expected behaviour (redacted traceback)
+      description: Paste the error message or unexpected numbers with private emails/paths removed
+    validations:
+      required: true

@@ -26,6 +26,14 @@ ARTICLE_BIBTEX = """@article{Chen2025Sunspot,
 }"""
 
 
+SOFTWARE_AUTHORS_TEXT = "Gyenge, N. G., Chen, J., Wang, Y., Jiang, Y., Liu, J., & Erdélyi, R."
+SOFTWARE_AUTHORS_BIBTEX = (
+    "Gyenge, Norbert G. and Chen, Jing and Wang, Yimin and "
+    "Jiang, Ye and Liu, Jiajia and Erdélyi, Robertus"
+)
+REPOSITORY_URL = "https://github.com/gyengen/SheffieldSolarCatalog"
+
+
 def cite(format="text", *, version=None):
     """Cite the actual preview. Do not manufacture a publication year or DOI."""
     from . import __version__
@@ -33,16 +41,19 @@ def cite(format="text", *, version=None):
     version = version or __version__
     if not re.fullmatch(r"[A-Za-z0-9.+_-]+", version):
         raise ValueError("Invalid version")
-    author = "Sheffield Solar Catalog contributors"
     if format == "text":
-        return f"{author}. Sheffield Solar Catalog (version {version}) [Computer software]."
+        return (
+            f"{SOFTWARE_AUTHORS_TEXT} Sheffield Solar Catalog (version {version}) "
+            f"[Computer software]. {REPOSITORY_URL}"
+        )
     if format == "bibtex":
         return (
             "@misc{ssc" + version.replace(".", "") + ",\n"
-            "  author = {{" + author + "}},\n"
+            "  author = {" + SOFTWARE_AUTHORS_BIBTEX + "},\n"
             "  title = {{Sheffield Solar Catalog}},\n"
             "  version = {" + version + "},\n"
-            "  howpublished = {Computer software, version " + version + "}\n}"
+            "  howpublished = {Computer software, version " + version + "},\n"
+            "  url = {" + REPOSITORY_URL + "}\n}"
         )
     raise ValueError("Choose text or bibtex")
 

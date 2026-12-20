@@ -1,0 +1,25 @@
+name: Scientific feedback or feature request
+description: Suggest a scientific improvement, validation dataset, or new capability
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Scientific or workflow motivation
+      description: What research question or workflow problem does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour or reference
+      description: Describe the expected behaviour, relevant literature/catalogues, or affected columns/conventions
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Impact on existing catalogues or conventions
+      description: Note any effect on polarity, units, coordinate frames, mask boundaries, or downstream schema
+    validations:
+      required: false

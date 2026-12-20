@@ -6,9 +6,35 @@ license:
   - BSD-3-Clause
 license-url: https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/
 title: Sheffield Solar Catalog
+repository-code: https://github.com/gyengen/SheffieldSolarCatalog
+url: https://gyengen.github.io/SheffieldSolarCatalog/
+date-released: '2026-12-20'
+version: 0.2.0.dev26
 authors:
-  - name: Sheffield Solar Catalog contributors
-version: 0.2.0.dev25
+  - family-names: Gyenge
+    given-names: Norbert G.
+    affiliation: "Solar Physics and Space Plasma Research Centre (SP2RC), School of Mathematical and Physical Sciences, The University of Sheffield, UK"
+    orcid: https://orcid.org/0000-0003-0464-1537
+  - family-names: Chen
+    given-names: Jing
+    affiliation: "School of Data Science, Qingdao University of Science and Technology, China"
+    orcid: https://orcid.org/0009-0005-8109-1497
+  - family-names: Wang
+    given-names: Yimin
+    affiliation: "School of Data Science, Qingdao University of Science and Technology, China"
+    orcid: https://orcid.org/0000-0002-8835-3825
+  - family-names: Jiang
+    given-names: Ye
+    affiliation: "School of Data Science, Qingdao University of Science and Technology, China"
+    orcid: https://orcid.org/0000-0002-6683-0205
+  - family-names: Liu
+    given-names: Jiajia
+    affiliation: "University of Science and Technology of China, Hefei, China"
+    orcid: https://orcid.org/0000-0003-2569-1840
+  - family-names: Erdélyi
+    given-names: Robertus
+    affiliation: "Solar Physics and Space Plasma Research Centre (SP2RC), School of Mathematical and Physical Sciences, The University of Sheffield, UK"
+    orcid: https://orcid.org/0000-0003-3439-4127
 abstract: "Generate HMI active-region cutouts, whole-spot and umbral masks, intensity statistics and estimated radial-field measurements with reproducible run metadata."
 keywords:
   - solar physics
@@ -22,12 +48,12 @@ references:
   - type: article
     title: A Bias-free Deep Learning Approach for Automated Sunspot Segmentation
     authors:
-      - {family-names: Chen, given-names: Jing}
-      - {family-names: Gyenge, given-names: Norbert G.}
-      - {family-names: Jiang, given-names: Ye}
-      - {family-names: Erdélyi, given-names: Robertus}
-      - {family-names: Liu, given-names: Jiajia}
-      - {family-names: Wang, given-names: Yimin}
+      - {family-names: Chen, given-names: Jing, orcid: https://orcid.org/0009-0005-8109-1497}
+      - {family-names: Gyenge, given-names: Norbert G., orcid: https://orcid.org/0000-0003-0464-1537}
+      - {family-names: Jiang, given-names: Ye, orcid: https://orcid.org/0000-0002-6683-0205}
+      - {family-names: Erdélyi, given-names: Robertus, orcid: https://orcid.org/0000-0003-3439-4127}
+      - {family-names: Liu, given-names: Jiajia, orcid: https://orcid.org/0000-0003-2569-1840}
+      - {family-names: Wang, given-names: Yimin, orcid: https://orcid.org/0000-0002-8835-3825}
     year: 2025
     volume: 980
     journal: The Astrophysical Journal
@@ -35,12 +61,12 @@ references:
   - type: article
     title: A Deep Learning Approach for Automated Total Sunspot Number Estimation
     authors:
-      - {family-names: Wang, given-names: Yimin}
-      - {family-names: Liu, given-names: Jiajia}
-      - {family-names: Chen, given-names: Jing}
-      - {family-names: Erdélyi, given-names: Robertus}
-      - {family-names: Gyenge, given-names: Norbert G.}
-      - {family-names: Jiang, given-names: Ye}
+      - {family-names: Wang, given-names: Yimin, orcid: https://orcid.org/0000-0002-8835-3825}
+      - {family-names: Liu, given-names: Jiajia, orcid: https://orcid.org/0000-0003-2569-1840}
+      - {family-names: Chen, given-names: Jing, orcid: https://orcid.org/0009-0005-8109-1497}
+      - {family-names: Erdélyi, given-names: Robertus, orcid: https://orcid.org/0000-0003-3439-4127}
+      - {family-names: Gyenge, given-names: Norbert G., orcid: https://orcid.org/0000-0003-0464-1537}
+      - {family-names: Jiang, given-names: Ye, orcid: https://orcid.org/0000-0002-6683-0205}
     year: 2026
     volume: 997
     journal: The Astrophysical Journal

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation & Getting Started
+    url: https://gyengen.github.io/SheffieldSolarCatalog/
+    about: Installation, tutorials, scientific methods, and Python API reference
+  - name: Troubleshooting Guide
+    url: https://gyengen.github.io/SheffieldSolarCatalog/start/troubleshooting/
+    about: Solutions for common Conda, JSOC, model-cache, and self-test issues

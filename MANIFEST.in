@@ -1,4 +1,4 @@
-include TESTING.md VERIFICATION.md README.md CITATION.cff CITATION.bib CHANGELOG.md CONTRIBUTING.md THIRD_PARTY_NOTICES.md LICENSE
+include TESTING.md VERIFICATION.md README.md CITATION.cff CITATION.bib CHANGELOG.md CONTRIBUTING.md CODE_OF_CONDUCT.md THIRD_PARTY_NOTICES.md LICENSE
 recursive-include docs *.md *.svg
 recursive-include tests *.py *.json *.npz *.md
 recursive-include examples *.ipynb *.py
