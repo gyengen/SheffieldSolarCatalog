@@ -2502,7 +2502,7 @@
 <p>Run <code>ssc self-test</code> to check your own installation (<code>--offline</code> skips acquisition; <code>--refresh</code> requests a fresh JSOC export) and open the generated <code>report.html</code>. See the <a href="../verification/">Verification overview</a> for what the evidence covers and its limits.</p>
 <h2 id="verification-by-objective">Verification by objective<a class="headerlink" href="#verification-by-objective" title="Permanent link">&para;</a></h2>
 <blockquote>
-<p><strong>Snapshot note:</strong> The recorded installed-wheel results below are from <strong>SSC <code>0.2.0.dev14</code></strong> (164 cases across 7 objectives and 14 modules). Subsequent updates refined umbral separation to 15% relative contrast (<code>0.2.0.dev18</code>), added <code>ssc.download_model()</code> verification (<code>0.2.0.dev20</code>), and removed the optional AGPL-3.0 YOLO check (<code>0.2.0.dev22</code>, bringing the current suite to <strong>162 cases</strong>: 49 geometry and 46 reliability cases). Run <code>ssc self-test</code> on your machine to verify the installed version directly.</p>
+<p><strong>Snapshot note:</strong> The recorded installed-wheel results below are from <strong>SSC <code>0.2.0.dev14</code></strong> (164 cases across 7 objectives and 14 modules). Subsequent updates refined umbral separation to 15% relative contrast (<code>0.2.0.dev18</code>), added <code>ssc.download_model()</code> verification (<code>0.2.0.dev20</code>), removed the optional AGPL-3.0 YOLO check (<code>0.2.0.dev22</code>), and added regression checks for indexed CUDA potential-field routing, magnetic column selection, and <code>resume()</code> preference handling (<code>0.2.0.dev23</code>, bringing the current suite to <strong>165 cases</strong>: 49 geometry, 22 measurements, 16 magnetic modelling, and 47 reliability cases). Run <code>ssc self-test</code> on your machine to verify the installed version directly.</p>
 </blockquote>
 <p>Both recorded runs used Python 3.12.16 on Linux with CPU PyTorch and PyArrow. Neither had failures, blocked cases, or execution errors.</p>
 <table>
@@ -2551,7 +2551,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/gyengen/SheffieldSolarCatalog/tree/master/tests/measurements">Scientific measurements and catalogue generation</a></td>
-<td style="text-align: right;">21</td>
+<td style="text-align: right;">21 <em>(now 22)</em></td>
 <td style="text-align: right;">21</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">21</td>
@@ -2559,7 +2559,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/gyengen/SheffieldSolarCatalog/tree/master/tests/magnetic_modelling">Magnetic field modelling</a></td>
-<td style="text-align: right;">15</td>
+<td style="text-align: right;">15 <em>(now 16)</em></td>
 <td style="text-align: right;">14</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">14</td>
@@ -2567,7 +2567,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/gyengen/SheffieldSolarCatalog/tree/master/tests/reliability">Reproducibility and operational reliability</a></td>
-<td style="text-align: right;">47 <em>(now 46)</em></td>
+<td style="text-align: right;">47</td>
 <td style="text-align: right;">47</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">47</td>
@@ -2575,7 +2575,7 @@
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td style="text-align: right;"><strong>164</strong> <em>(now 162)</em></td>
+<td style="text-align: right;"><strong>164</strong> <em>(now 165)</em></td>
 <td style="text-align: right;"><strong>149</strong></td>
 <td style="text-align: right;"><strong>15</strong></td>
 <td style="text-align: right;"><strong>156</strong></td>
@@ -2591,7 +2591,7 @@
 <li><strong>Scope:</strong> These results establish numerical consistency and reproducibility on controlled inputs and one archived observation. Observational completeness and trained-model accuracy require independent validation.</li>
 </ul>
 <h2 id="historical-numerical-evidence">Historical numerical evidence<a class="headerlink" href="#historical-numerical-evidence" title="Permanent link">&para;</a></h2>
-<p>The earlier <code>dev8</code> geometry study compared the local spherical Jacobian and spherical-corner area estimators on five 32 × 32 HMI patches. Their relative differences were below 0.0005%, whereas the retired gradient-product estimator differed by +22.40% at latitude 35.21° and +199.39% at latitude 70.42°. Across ten numbered HARP footprints, the largest total-area difference between the two corrected estimators was 0.0141%. These are historical geometry checks, not independent segmentation validation or new <code>dev22</code> results. See the <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/ec0307afe2e93eb0370914c344f6f221621c9867/docs/VALIDATION.md">original geometry evidence</a> for the formulae and inputs.</p>
+<p>The earlier <code>dev8</code> geometry study compared the local spherical Jacobian and spherical-corner area estimators on five 32 × 32 HMI patches. Their relative differences were below 0.0005%, whereas the retired gradient-product estimator differed by +22.40% at latitude 35.21° and +199.39% at latitude 70.42°. Across ten numbered HARP footprints, the largest total-area difference between the two corrected estimators was 0.0141%. These are historical geometry checks, not independent segmentation validation or new <code>dev23</code> results. See the <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/ec0307afe2e93eb0370914c344f6f221621c9867/docs/VALIDATION.md">original geometry evidence</a> for the formulae and inputs.</p>
 <h2 id="verification-artefacts">Verification artefacts<a class="headerlink" href="#verification-artefacts" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Current repository records:</strong> <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/test-results/verification.json">Combined JSON</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/test-results/suites-offline.xml">Offline JUnit</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/test-results/suites-hmi.xml">Local HMI JUnit</a></li>
