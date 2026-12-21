@@ -10,8 +10,11 @@
   const count = view.querySelector(".movie-count");
   const last = Number(slider.max);
   const fps = 6;
+  video.muted = true;
   let visible = false;
-  let running = !matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData;
+  let running = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  video.autoplay = running;
+  if (!running) video.pause();
   let animation;
 
   function display(index) {
@@ -31,23 +34,25 @@
     if (index !== Number(slider.value)) display(index);
     if (!video.paused) animation = requestAnimationFrame(tick);
   }
-  video.addEventListener("play", () => {
+  function onPlay() {
     play.textContent = "Pause";
     cancelAnimationFrame(animation);
     tick();
-  });
+  }
+  video.addEventListener("play", onPlay);
+  if (!video.paused) onPlay();
   video.addEventListener("pause", () => {
     play.textContent = "Play";
     cancelAnimationFrame(animation);
   });
   function sync() {
     if (!visible || view.hidden || document.hidden || !running) {
+      video.autoplay = false;
       video.pause();
       return;
     }
-    video.play().catch(error => {
-      if (error.name !== "AbortError") running = false;
-    });
+    // Keep the manual control available if the browser blocks autoplay.
+    if (video.paused) video.play().catch(() => { play.textContent = "Play"; });
   }
   function seek(index) {
     running = false;
@@ -79,7 +84,6 @@
   document.addEventListener("visibilitychange", sync);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    if (visible && video.preload === "none") video.preload = "metadata";
     sync();
   }).observe(windowEl);
 })();

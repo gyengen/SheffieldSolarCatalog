@@ -2492,14 +2492,14 @@
 <div class="views" role="group" aria-label="Observation and catalogue views">
 <button type="button" aria-pressed="true" data-layer="intensity">Continuum</button>
 <button type="button" aria-pressed="false" data-layer="field">Magnetogram</button>
-<button type="button" aria-pressed="false" data-layer="masks">Contours</button>
+<button type="button" aria-pressed="false" data-layer="masks">Segmentation</button>
 <button type="button" aria-pressed="false" data-layer="output">Output</button>
 </div>
 <div class="image-view">
 <div class="plate">
 <div class="movie">
 <div class="movie-info"><time>26 Jun 2023 · 05:59 UTC</time><span>↑ N &nbsp; → W</span></div>
-<div class="movie-window" data-view="intensity"><video src="assets/noaa-13354-home.mp4" muted loop playsinline preload="none" aria-label="Continuum for NOAA 13354"></video></div>
+<div class="movie-window" data-view="intensity"><video src="assets/noaa-13354-home.mp4?v=filled" autoplay muted loop playsinline preload="auto" aria-label="Continuum for NOAA 13354"></video></div>
 <div class="movie-info"><span class="movie-scale">25 Mm</span><span class="movie-count">1 / 74</span></div>
 <div class="movie-controls">
 <button type="button" class="play">Play</button>
@@ -2512,7 +2512,7 @@
 <div aria-live="polite">
 <div id="intensity"><h3>Continuum intensity</h3><p>Watch the dark umbrae grow and the lighter penumbrae form around them. The false colour image shows limb-darkening-corrected HMI continuum intensity.</p></div>
 <div id="field" hidden><h3>Radial magnetic field</h3><p>The HMI SHARP vector magnetogram shows the radial component of the magnetic field. Blue marks inward field and red marks outward field.</p><div class="scale"></div><div class="limits">−1,500 G <span>0</span> +1,500 G</div></div>
-<div id="masks" hidden><h3>SSC contours</h3><p>Compare the boundaries SSC detects with the underlying continuum. Cyan traces each whole spot, including its penumbra. Pink outlines the umbrae.</p><div class="key"><i></i>Whole spot <i></i>Umbra</div></div>
+<div id="masks" hidden><h3>SSC segmentation</h3><p>Each colour represents a class in the SSC mask. Purple marks spots for which SSC could not separate the umbra and penumbra.</p><div class="key"><span>Umbra</span><span>Penumbra</span><span>Unsplit spot</span></div></div>
 </div>
 <a href="gallery/images/#visualising-active-region-evolution">Explore the data and methods &nbsp;→</a>
 </div></div>
