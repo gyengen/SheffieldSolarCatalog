@@ -1620,10 +1620,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#how-does-brightness-change-with-umbral-size" class="md-nav__link">
+  <a href="#are-larger-umbrae-darker-across-different-sunspot-groups" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        How does brightness change with umbral size?
+        Are larger umbrae darker across different sunspot groups?
       </span>
     </span>
   </a>
@@ -1631,10 +1631,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-ssc-measured" class="md-nav__link">
+  <a href="#does-one-group-drive-the-result" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What SSC measured
+        Does one group drive the result?
       </span>
     </span>
   </a>
@@ -1642,10 +1642,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-this-verifies" class="md-nav__link">
+  <a href="#how-closely-do-the-measurements-follow-the-published-curve" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What this verifies
+        How closely do the measurements follow the published curve?
       </span>
     </span>
   </a>
@@ -2718,10 +2718,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#how-does-brightness-change-with-umbral-size" class="md-nav__link">
+  <a href="#are-larger-umbrae-darker-across-different-sunspot-groups" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        How does brightness change with umbral size?
+        Are larger umbrae darker across different sunspot groups?
       </span>
     </span>
   </a>
@@ -2729,10 +2729,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-ssc-measured" class="md-nav__link">
+  <a href="#does-one-group-drive-the-result" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What SSC measured
+        Does one group drive the result?
       </span>
     </span>
   </a>
@@ -2740,10 +2740,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-this-verifies" class="md-nav__link">
+  <a href="#how-closely-do-the-measurements-follow-the-published-curve" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What this verifies
+        How closely do the measurements follow the published curve?
       </span>
     </span>
   </a>
@@ -2771,74 +2771,128 @@
 
 
 <h1 id="3-umbral-size-and-brightness">3. Umbral size and brightness<a class="headerlink" href="#3-umbral-size-and-brightness" title="Permanent link">&para;</a></h1>
-<p><strong>NOAA 13354 · 29 June 2023, 00:00 TAI</strong> · SDO/HMI continuum image · 26 umbrae in 14 sunspots</p>
-<h2 id="how-does-brightness-change-with-umbral-size">How does brightness change with umbral size?<a class="headerlink" href="#how-does-brightness-change-with-umbral-size" title="Permanent link">&para;</a></h2>
-<p><a href="https://doi.org/10.1051/0004-6361:20066356">Mathew et al. (2007, Figure 12b and Table 2)</a> found that larger umbrae were darker. They described the mean continuum intensity of an umbra relative to the quiet Sun, <span class="arithmatex">\(I/I_{QS}\)</span>, with a power law. For equivalent umbral radius <span class="arithmatex">\(r\)</span> in arcseconds, their SOHO/MDI fit was</p>
-<div class="arithmatex">\[
-I/I_{QS} = 0.8297\,r^{-0.3052}.
-\]</div>
-<h2 id="what-ssc-measured">What SSC measured<a class="headerlink" href="#what-ssc-measured" title="Permanent link">&para;</a></h2>
-<p>We fitted the same power law to 26 umbrae in NOAA 13354 near the central meridian. The SSC measurements gave</p>
-<div class="arithmatex">\[
-I/I_{QS} = 0.6462\,r^{-0.210}.
-\]</div>
-<p><img alt="Mean umbral brightness versus equivalent radius. The orange SSC fit declines more gradually than the published green curve. The curves are closest at large radii." src="../../assets/noaa-13354-brightness.svg" /></p>
-<p><em>Figure 1. Each blue point is one SSC measurement. The orange line is our fit. The dashed green line uses the published coefficients. The dotted portion extends that formula below the smallest binned radius shown in the paper’s Figure 12b (about 2.3 arcseconds).</em></p>
-<p><strong>SSC recovered the decrease in brightness with increasing radius, with a shallower slope than the published fit.</strong> Doubling the radius corresponds to a 13.5% decrease in mean brightness in the SSC fit and a 19.1% decrease in the published fit.</p>
-<p>The root-mean-square difference between the measurements and the SSC fit was <strong>4.8 percentage points</strong> of quiet-Sun brightness. For the published curve it was <strong>13.0 percentage points</strong> across all 26 umbrae and <strong>8.4 percentage points</strong> for the 11 at or above 2.3 arcseconds.</p>
-<h2 id="what-this-verifies">What this verifies<a class="headerlink" href="#what-this-verifies" title="Permanent link">&para;</a></h2>
-<p>The expected trend is present in this active region. The fitted exponent differs from the published value. The authors grouped mostly regular sunspots into bins of ten and corrected MDI observations for stray light and spectral line effects. We fitted individual HMI umbrae in one complex group. These differences limit how closely we can compare the coefficients.</p>
-<details class="info">
-<summary>Measurement method and sensitivity checks</summary>
-<p>We selected umbrae south of 20° N in HARP 9729 to separate NOAA 13354 from NOAA 13351. We retained umbrae covering at least 10 pixels. The equivalent radius is the radius of a circle with the same projection-corrected area. We converted it to arcseconds using the Sun–spacecraft distance recorded for each observation.</p>
-<p>SSC estimates quiet-Sun brightness from the median positive, finite, limb-darkening-corrected continuum intensity outside detected spots in the cutout. We fitted <span class="arithmatex">\(I/I_{QS}=C r^b\)</span> by unweighted nonlinear least squares in relative intensity. Both <span class="arithmatex">\(C\)</span> and <span class="arithmatex">\(b\)</span> were free. The SSC curve was fitted to these same points, so its smaller residuals measure agreement within this sample.</p>
-<p>We repeated the fit for the image in Figure 1, changing one selection criterion at a time. The contrast threshold is the minimum difference between the two K-means cluster means inside a spot, expressed as a percentage of the brighter mean.</p>
+<p><strong>23 June – 6 July 2023</strong> · 23 NOAA groups · 77 sunspots · 118 umbrae · SDO/HMI continuum</p>
+<h2 id="are-larger-umbrae-darker-across-different-sunspot-groups">Are larger umbrae darker across different sunspot groups?<a class="headerlink" href="#are-larger-umbrae-darker-across-different-sunspot-groups" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1051/0004-6361:20066356">Mathew et al. (2007, Figure 12b and Table 2)</a> found that mean umbral brightness decreases as umbral radius increases. They described this relationship with a power law. We tested whether SSC recovers the same trend across both solar hemispheres.</p>
+<p><strong>Larger umbrae were generally darker.</strong> In the SSC fit, doubling the radius corresponds to a decrease in mean brightness of <strong>9.9%</strong>, compared with <strong>19.1%</strong> in the published fit.</p>
+<p><img alt="Mean brightness versus equivalent umbral radius for 118 umbrae in 23 groups. The orange SSC curve falls more gradually than the green published curve." src="../../assets/noaa-13354-brightness.svg" /></p>
+<p><em>Figure 1. Each blue point is one umbra. The orange curve gives each NOAA group equal weight. The dashed green curve uses the published coefficients. The dotted extension falls below the smallest binned radius in the paper’s Figure 12b, approximately 2.3 arcseconds.</em></p>
+<h2 id="does-one-group-drive-the-result">Does one group drive the result?<a class="headerlink" href="#does-one-group-drive-the-result" title="Permanent link">&para;</a></h2>
+<p>We selected one observation for each of the 23 qualifying groups, 12 in the northern hemisphere and 11 in the southern hemisphere. NOAA 13354 contributed 21 of the 118 umbrae, but only one group’s share of the fit. <strong>Removing NOAA 13354 changed the exponent from −0.150 to −0.148.</strong> Removing each group in turn gave exponents from −0.165 to −0.137.</p>
+<h2 id="how-closely-do-the-measurements-follow-the-published-curve">How closely do the measurements follow the published curve?<a class="headerlink" href="#how-closely-do-the-measurements-follow-the-published-curve" title="Permanent link">&para;</a></h2>
+<p>For equivalent radius <span class="arithmatex">\(r\)</span> in arcseconds, the equations give mean umbral intensity <span class="arithmatex">\(I\)</span> as a fraction of the local quiet-Sun intensity <span class="arithmatex">\(I_{QS}\)</span>.</p>
 <table>
 <thead>
 <tr>
-<th>Selection</th>
-<th style="text-align: right;">Umbrae</th>
-<th style="text-align: right;">Exponent <span class="arithmatex">\(b\)</span></th>
+<th>Data</th>
+<th>Fitted power law</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>10 pixels or more, 15% contrast (Figure 1)</td>
-<td style="text-align: right;">26</td>
-<td style="text-align: right;">−0.210</td>
+<td>Mathew et al., SOHO/MDI</td>
+<td><span class="arithmatex">\(I/I_{QS}=0.8297\,r^{-0.3052}\)</span></td>
 </tr>
 <tr>
-<td>20 pixels or more</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">−0.211</td>
-</tr>
-<tr>
-<td>50 pixels or more</td>
-<td style="text-align: right;">13</td>
-<td style="text-align: right;">−0.209</td>
-</tr>
-<tr>
-<td>20% minimum contrast</td>
-<td style="text-align: right;">19</td>
-<td style="text-align: right;">−0.170</td>
-</tr>
-<tr>
-<td>25% minimum contrast</td>
-<td style="text-align: right;">13</td>
-<td style="text-align: right;">−0.128</td>
-</tr>
-<tr>
-<td>Largest retained umbra per spot</td>
-<td style="text-align: right;">14</td>
-<td style="text-align: right;">−0.215</td>
+<td>SSC, SDO/HMI</td>
+<td><span class="arithmatex">\(I/I_{QS}=0.6146\,r^{-0.150}\)</span></td>
 </tr>
 </tbody>
 </table>
-<p>Increasing the minimum size had little effect on the exponent. Tightening the contrast threshold made the fitted slope shallower. Intensity helps define the umbral boundaries, so this check cannot establish their accuracy independently.</p>
-<p>We also fitted each of 16 images taken six hours apart from 27 to 30 June separately. All 16 exponents were negative, with a median of −0.159. Some umbrae recur across images.</p>
+<p>74 of the 118 umbrae were smaller than 2.3 arcseconds. Restricting the fit to the 44 larger umbrae gave an exponent of <strong>−0.427</strong>. The fitted slope depends on which sizes we include.</p>
+<p>Mathew et al. grouped mostly regular sunspots near disc centre into bins of ten and corrected the MDI data for stray light and spectral line effects. We fitted individual HMI umbrae over a wider range of viewing angles, including multiple cores in complex spots. The SSC measurements reproduce the direction of the published trend. The exact exponent is sensitive to sample selection.</p>
+<details class="info">
+<summary>Group selection and measurements</summary>
+<p>We screened all 29 numbered groups in the NOAA Solar Region Summaries covering the observations. We used one full-disc HMI continuum image per day at 00:00 TAI and the 12:00 TAI image on 6 July. We checked the final 18:00 TAI frame separately because its HMI quality flag was nonzero. For the two later frames, we shifted the 7 July NOAA positions east by 6.6° and 3.3°, respectively, to account for solar rotation.</p>
+<p>We processed image tiles around reported positions within 75° of the central meridian with SSC 0.2.0.dev28, using U-Net for whole spots and the default 15% relative K-means contrast threshold for umbrae. We matched whole-spot centres to NOAA positions within 4° in latitude and half the reported longitudinal extent plus 3° in longitude. We excluded ambiguous matches, allowing an extra degree of latitude when checking for a second candidate.</p>
+<p>We required at least 10 pixels per umbra and <span class="arithmatex">\(\mu\geq0.5\)</span>, where <span class="arithmatex">\(\mu\)</span> is the cosine of the viewing angle from the surface normal. For each group we chose the qualifying image closest to the central meridian by reported longitude, taking the earlier image for ties. Three groups had qualifying sizes only near the limb. Three others had no umbra that matched our position and detection criteria in clean images. A failed match does not establish that the group lacked an umbra.</p>
+<p>The equivalent radius is the radius of a circle with the same projection-corrected area. We converted it to arcseconds using the recorded Sun–spacecraft distance. We divided each umbra’s mean limb-darkening-corrected continuum intensity by the median positive, finite intensity outside detected spots in the processed part of a 241 × 241 pixel window centred on its parent spot.</p>
 </details>
-<p><a href="../../assets/noaa-13354-brightness.csv">Download SSC measurements and model values (CSV)</a> · <a href="../images/#visualising-active-region-evolution">Watch the image sequence</a></p>
-<p>Filter <code>in_figure</code> to <code>True</code> for the plotted points. The CSV gives brightness as a percentage of quiet Sun. <code>mathew_pct</code> uses the published formula, and <code>ssc_fit_pct</code> gives the fit for each image for umbrae of at least 10 pixels. Observation slots use International Atomic Time (TAI).</p>
+<details class="info">
+<summary>Fit and sensitivity checks</summary>
+<p>We fitted <span class="arithmatex">\(I/I_{QS}=C r^b\)</span> by nonlinear least squares in relative intensity. In the main fit each squared residual has weight <span class="arithmatex">\(1/n_g\)</span>, where <span class="arithmatex">\(n_g\)</span> is the number of retained umbrae in that group. A negative exponent means that brightness decreases as radius increases.</p>
+<table>
+<thead>
+<tr>
+<th>Selection</th>
+<th style="text-align: right;">Groups</th>
+<th style="text-align: right;">Umbrae</th>
+<th style="text-align: right;">Exponent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main fit</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">118</td>
+<td style="text-align: right;">−0.150</td>
+</tr>
+<tr>
+<td>Exclude NOAA 13354</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">97</td>
+<td style="text-align: right;">−0.148</td>
+</tr>
+<tr>
+<td>Equal weight per umbra</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">118</td>
+<td style="text-align: right;">−0.174</td>
+</tr>
+<tr>
+<td>All qualifying times, including repeats</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">436</td>
+<td style="text-align: right;">−0.163</td>
+</tr>
+<tr>
+<td>Largest umbra per spot</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">77</td>
+<td style="text-align: right;">−0.161</td>
+</tr>
+<tr>
+<td>Near disc centre (<span class="arithmatex">\(\mu&gt;0.94\)</span>)</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">−0.123</td>
+</tr>
+<tr>
+<td>At least 20 pixels</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">−0.243</td>
+</tr>
+<tr>
+<td>At least 50 pixels</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">−0.390</td>
+</tr>
+<tr>
+<td>Radius ≥ 2.3 arcsec</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">−0.427</td>
+</tr>
+<tr>
+<td>Allow nearest match in overlap</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">117</td>
+<td style="text-align: right;">−0.151</td>
+</tr>
+<tr>
+<td>Allow flagged 6 July frame</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">117</td>
+<td style="text-align: right;">−0.145</td>
+</tr>
+</tbody>
+</table>
+<p>The repeated-time check includes multiple observations of the same umbrae, with equal total weight per group. On the main sample the group-weighted root-mean-square difference was 5.9 percentage points of quiet-Sun brightness for the SSC fit and 15.2 for the published formula, including its extrapolation. We fitted the SSC curve to these same data. Intensity also helps define the umbral boundaries, so this comparison cannot independently verify segmentation accuracy.</p>
+</details>
+<p><a href="../../assets/noaa-13354-brightness.csv">Measurements and fitted values (CSV)</a> · <a href="../../assets/umbral-brightness-groups.csv">Selection for all 29 groups (CSV)</a></p>
+<p>Filter <code>in_figure</code> to <code>True</code> for the plotted umbrae. The measurements file includes candidate detections from other frames and those excluded by the selection criteria. The two model columns evaluate the curves in Figure 1 at each radius. Brightness is expressed as a percentage of the local quiet Sun. Times use International Atomic Time (TAI).</p>
 <p><strong>Reference.</strong> S. K. Mathew, V. Martínez Pillet, S. K. Solanki &amp; N. A. Krivova (2007), <a href="https://doi.org/10.1051/0004-6361:20066356">Properties of sunspots in cycle 23. I. Dependence of brightness on sunspot size and cycle phase</a>, <em>Astronomy &amp; Astrophysics</em> 465, 291–304.</p>
 <p>Observations courtesy of NASA/SDO and the HMI science team.</p>
 <p><a href="../noaa-13354-growth/">← Sunspot group growth</a> · <a href="../../science/">Next → Scientific methods</a></p>
