@@ -239,8 +239,8 @@ def observation_notebook():
     slugs = re.findall(r"\[\*\*\d+\. [^\]]+\*\*\]\((\w+)\.md\)", text)
     if not slugs:
         slugs = re.findall(r"^\d+\. \[.*?\]\((\w+)\.md\)", text, re.MULTILINE)
-    if len(set(slugs)) != 8 or len(slugs) != 8:
-        raise ValueError("Expected eight distinct HMI examples")
+    if len(set(slugs)) != 7 or len(slugs) != 7:
+        raise ValueError("Expected seven distinct HMI examples")
     cells = []
 
     def add(kind, source):
