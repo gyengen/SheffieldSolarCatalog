@@ -50,7 +50,7 @@ hide: [navigation, toc]
 <div id="field" hidden><h3>Radial magnetic field</h3><p>The HMI SHARP vector magnetogram shows the radial component of the magnetic field. Blue marks inward field and red marks outward field.</p><div class="scale"></div><div class="limits">−1,500 G <span>0</span> +1,500 G</div></div>
 <div id="masks" hidden><h3>SSC segmentation</h3><p>Each colour represents a class in the SSC mask. Purple marks spots for which SSC could not separate the umbra and penumbra.</p><div class="key"><span>Umbra</span><span>Penumbra</span><span>Unsplit spot</span></div></div>
 </div>
-<a href="gallery/images/#visualising-active-region-evolution">Explore the data and methods &nbsp;→</a>
+<a href="guide/segmentation/#visualising-active-region-evolution">Explore the data and methods &nbsp;→</a>
 </div></div>
 <p class="credit">Each observation plays for the same duration. The sampling interval changes from six hours to one hour on 1 July. Times are nominal UTC. Data courtesy of NASA/SDO and the HMI science team.</p>
 </div>
@@ -77,7 +77,7 @@ hide: [navigation, toc]
 <div class="routes">
 <a href="start/"><strong>Getting started</strong>Install SSC and the model, verify your setup, and run your first examples.</a>
 <a href="guide/"><strong>Research workflow</strong>Process HMI observations, analyse a time series and reproduce your research.</a>
-<a href="gallery/"><strong>Examples</strong>Read SSC measurements, image cutouts and segmentation masks in Python.</a>
+<a href="gallery/"><strong>Examples</strong>Explore SSC scientific measurements in Python.</a>
 <a href="gallery/noaa-13354/"><strong>Case studies</strong>Compare SSC measurements of magnetic evolution and sunspot growth with published findings.</a>
 <a href="science/"><strong>Scientific methods</strong>Follow the image alignment, segmentation and measurement calculations.</a>
 <a href="api/"><strong>Python API</strong>Find public functions, classes, signatures and worked examples.</a>

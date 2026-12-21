@@ -1,4 +1,4 @@
-# 3. Inspect, analyse, and export
+# 4. Analyse and export
 
 When `request.run()` finishes, SSC has already saved the catalogue to `research-july/`. In any later Python session, you can reopen that saved catalogue without repeating downloads or neural-network inference.
 
@@ -42,21 +42,18 @@ Use `spots()` and `umbrae()` when counting features—each returns one row per f
 
 > **Important:** Whole-spot area (`area_msh`, in millionths of a solar hemisphere) includes its umbrae. Spots marked `unsplit` in `quality_flags` have whole-spot rows only. `spot_id` values are local to each exposure and do not track physical spots across frames. See [3. Data dictionary](../DATA_DICTIONARY.md) for all column definitions.
 
-## 3. Plot time-series evolution and cutouts
+## 3. Plot time-series evolution
 
-SSC provides built-in plotting helpers for both regional time-series trends and individual cutouts:
+After [inspecting the segmentation](segmentation.md), plot regional time-series trends:
 
 ```python
 # Plot total active-region whole-spot area evolution for NOAA 13354
 area_fig = region.plot_evolution("area_msh")
 area_fig.savefig("area-evolution.png", bbox_inches="tight")
 
-# Plot the continuum cutout and contours for the first exposure
-cutout_fig = region[0].plot()
-cutout_fig.savefig("region-cutout.png", bbox_inches="tight")
 ```
 
-Table queries (`spots()`, `regions()`, `plot_evolution()`) read only `.ssc/index.sqlite`, whereas `region[0].plot()` reads the raw FITS files from `data_dir` on demand (so keep `hmi/` intact, or use `catalog.relink()` if you move it). Always interpret evolution plots alongside `catalog.coverage()["flags"]` and per-feature `quality_flags`.
+Table queries (`spots()`, `regions()`, `plot_evolution()`) read only `.ssc/index.sqlite`.relink()` if you move it). Always interpret evolution plots alongside `catalog.coverage()["flags"]` and per-feature `quality_flags`.
 
 ## 4. Export a subset or standalone report
 
@@ -74,4 +71,4 @@ Always export into a fresh directory. Note that `region.export()` creates a stan
 
 ---
 
-[Next: 4. Long runs and recovery →](../STREAMING.md)
+[Next: 5. Long runs and recovery →](../STREAMING.md)

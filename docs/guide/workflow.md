@@ -67,4 +67,4 @@ Wait until the run finishes, including final report generation. If a long run is
 
 ---
 
-[Next: 3. Inspect, analyse, and export →](analyse.md)
+[Next: 3. Inspect the segmentation →](segmentation.md)

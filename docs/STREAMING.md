@@ -1,4 +1,4 @@
-# 4. Long runs and recovery
+# 5. Long runs and recovery
 
 By default (`streaming=True`), `ssc.plan(...).run()` and `ssc.run(...)` run in **streaming mode**: SSC processes **one observation slot at a time** and commits each completed slot immediately to an internal index (`.ssc/index.sqlite`) rather than holding every image in memory (`streaming=False` or `ssc.download()` + `ssc.contour()`). If your laptop sleeps, a network request drops, or a cluster job hits a wall-time limit, all completed work is preserved.
 
@@ -48,4 +48,4 @@ catalog.cleanup(dry_run=False)
 
 ---
 
-[Next: 5. Reproduce and share →](REPRODUCIBILITY.md)
+[Next: 6. Reproduce and share →](REPRODUCIBILITY.md)

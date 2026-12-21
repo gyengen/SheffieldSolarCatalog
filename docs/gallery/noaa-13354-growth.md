@@ -26,7 +26,7 @@ The measured area grew from **9 MSH on 26 June to 1,119 MSH on 29 June**, then r
 
 SSC recovered the rapid growth and subsequent levelling off of NOAA 13354 in close agreement with the published empirical profile. This provides a sanity check on SSC measurements during the growth of one group. The observations end before the full decay phase.
 
-[Download the measurements and fitted areas (CSV)](../assets/noaa-13354-growth.csv) · [Watch the image sequence](images.md#visualising-active-region-evolution)
+[Download the measurements and fitted areas (CSV)](../assets/noaa-13354-growth.csv) · [Watch the image sequence](../guide/segmentation.md#visualising-active-region-evolution)
 
 **Reference.** J. Muraközy, T. Baranyi & A. Ludmány (2014), [Sunspot Group Development in High Temporal Resolution](https://doi.org/10.1007/s11207-013-0416-3), *Solar Physics* 289, 563–577.
 
