@@ -63,12 +63,24 @@ body[data-md-color-primary] { --md-primary-fg-color: #0c607a; --md-accent-fg-col
 .views button {padding:9px 17px;border-radius:6px;cursor:pointer;color:inherit;font-size:15px}
 .views button[aria-pressed=true] {background:var(--night);color:white}
 .views button:hover {box-shadow:inset 0 0 0 1px #e09040}
-.plate {display:grid;grid-template-columns:1.65fr 1fr;border-radius:13px;overflow:hidden;background:var(--night);color:white}
-.ssc-home .plate img {width:100%;display:block;align-self:center;height:auto}
+.plate {display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);border-radius:13px;overflow:hidden;background:var(--night);color:white}
+.movie {align-self:center;background:#091621;padding:12px 0}
+.movie-window {aspect-ratio:25/11;overflow:hidden}
+.movie-window video {display:block;width:100%;height:auto;max-height:none}
+.movie-window[data-view=field] video {transform:translateY(-33.333333%)}
+.movie-window[data-view=masks] video {transform:translateY(-66.666667%)}
+.movie-info,.movie-controls {display:flex;align-items:center;justify-content:space-between;padding:0 4%;font-size:13px;font-variant-numeric:tabular-nums}
+.movie-info {height:32px;color:#dbe8f3}
+.movie-scale {display:flex;align-items:center;gap:8px;flex:1}
+.movie-scale::before {content:"";width:10%;width:10cqw;height:6px;border:solid white;border-width:0 2px 2px;box-sizing:border-box}
+.movie {container-type:inline-size}
+.movie-controls button {cursor:pointer;color:inherit;font-size:25px;min-width:40px;height:42px}
+.movie-controls .play {font-size:15px;min-width:54px;background:var(--solar);color:var(--night);border-radius:6px}
+.movie-controls input {flex:1;min-width:0;cursor:pointer;accent-color:var(--solar);height:40px}
 .readout {padding:clamp(24px,3vw,46px);align-self:center;font-size:16px}
 .readout p {color:#ccdae5;line-height:1.5;margin:6px 0 21px}
 .ssc-home .readout h3 {margin:0;font-size:25px;font-weight:600}
-.readout [aria-live] {border-top:1px solid var(--line);padding:22px 0}
+.readout [aria-live] {padding-bottom:22px}
 .ssc-home .readout a {color:var(--solar)}
 .key,.limits {display:flex;align-items:center;font-size:14px;gap:9px}
 .key i {background:#04fbf4;width:24px;height:3px}

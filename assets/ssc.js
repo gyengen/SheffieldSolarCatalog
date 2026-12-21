@@ -1,9 +1,65 @@
 (() => {
   const panel = document.querySelector(".observation");
   if (!panel) return;
-  const image = panel.querySelector("#region");
   const view = panel.querySelector(".image-view");
-  const source = image.src;
+  const windowEl = view.querySelector(".movie-window");
+  const video = view.querySelector("video");
+  const play = view.querySelector(".play");
+  const slider = view.querySelector("input");
+  const stamp = view.querySelector("time");
+  const count = view.querySelector(".movie-count");
+  const last = Number(slider.max);
+  const fps = 6;
+  let visible = false;
+  let running = !matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData;
+  let animation;
+
+  function display(index) {
+    // Match noaa-13354-times.csv. The first 19 intervals are six hours each.
+    const hours = Math.min(index, 19) * 6 + Math.max(0, index - 19);
+    const date = new Date(Date.parse("2023-06-26T05:59:23Z") + hours * 3600000);
+    const iso = date.toISOString();
+    stamp.dateTime = iso;
+    stamp.textContent = date.getUTCDate() + (date.getUTCMonth() === 5 ? " Jun" : " Jul")
+      + " 2023 · " + iso.slice(11, 16) + " UTC";
+    slider.value = index;
+    slider.setAttribute("aria-valuetext", stamp.textContent);
+    count.textContent = (index + 1) + " / " + (last + 1);
+  }
+  function tick() {
+    const index = Math.min(last, Math.floor(video.currentTime * fps));
+    if (index !== Number(slider.value)) display(index);
+    if (!video.paused) animation = requestAnimationFrame(tick);
+  }
+  video.addEventListener("play", () => {
+    play.textContent = "Pause";
+    cancelAnimationFrame(animation);
+    tick();
+  });
+  video.addEventListener("pause", () => {
+    play.textContent = "Play";
+    cancelAnimationFrame(animation);
+  });
+  function sync() {
+    if (!visible || view.hidden || document.hidden || !running) {
+      video.pause();
+      return;
+    }
+    video.play().catch(error => {
+      if (error.name !== "AbortError") running = false;
+    });
+  }
+  function seek(index) {
+    running = false;
+    sync();
+    index = Math.max(0, Math.min(last, index));
+    video.currentTime = (index + 0.5) / fps;
+    display(index);
+  }
+  play.onclick = () => { running = video.paused; sync(); };
+  slider.oninput = () => seek(Number(slider.value));
+  view.querySelector(".previous").onclick = () => seek(Number(slider.value) - 1);
+  view.querySelector(".next").onclick = () => seek(Number(slider.value) + 1);
   const layers = panel.querySelectorAll("button[data-layer]");
   for (const button of layers) {
     button.addEventListener("click", () => {
@@ -12,11 +68,20 @@
         document.getElementById(choice.dataset.layer).hidden = choice !== button;
       }
       view.hidden = button.dataset.layer === "output";
-      if (view.hidden) return;
-      image.src = source.replace("masks.png", button.dataset.layer + ".png");
-      image.alt = button.textContent + " for NOAA 13354";
+      if (!view.hidden) {
+        windowEl.dataset.view = button.dataset.layer;
+        video.setAttribute("aria-label", button.textContent + " for NOAA 13354");
+      }
+      sync();
     });
   }
+  display(0);
+  document.addEventListener("visibilitychange", sync);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible && video.preload === "none") video.preload = "metadata";
+    sync();
+  }).observe(windowEl);
 })();
 
 (() => {

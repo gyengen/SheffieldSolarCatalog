@@ -2486,29 +2486,37 @@
 </div>
 </section>
 <section class="frame observation" id="observation">
-<div class="eyebrow">Observation &nbsp; / &nbsp; HARP 9729</div>
+<div class="eyebrow">SDO/HMI &nbsp; / &nbsp; HARP 9729</div>
 <h2>Inside active region NOAA 13354</h2>
-<p>Explore how SSC transforms solar observations into sunspot masks, magnetic field measurements and catalogues for research.</p>
+<p>Follow the sunspots from 26 June to 3 July 2023. Switch views at any point to compare the same observation.</p>
 <div class="views" role="group" aria-label="Observation and catalogue views">
-<button type="button" aria-pressed="false" data-layer="intensity">Continuum</button>
-<button type="button" aria-pressed="true" data-layer="masks">SSC contours</button>
-<button type="button" aria-pressed="false" data-layer="field">Magnetic field</button>
+<button type="button" aria-pressed="true" data-layer="intensity">Continuum</button>
+<button type="button" aria-pressed="false" data-layer="field">Magnetogram</button>
+<button type="button" aria-pressed="false" data-layer="masks">Contours</button>
 <button type="button" aria-pressed="false" data-layer="output">Output</button>
 </div>
 <div class="image-view">
 <div class="plate">
-<img width="891" height="560" src="assets/masks.png" alt="Detected whole spots and umbrae in NOAA 13354" id="region">
-<div class="readout">
-<h3>01 July 2023</h3>
-<p>12:00 TAI record · SDO/HMI</p>
-<div aria-live="polite">
-<div id="masks"><strong>SSC contours</strong><p>The U-Net outlines whole spots. K-means identifies candidate cores when their mean intensity is at least 15% below the brighter cluster in the same spot.</p><div class="key"><i></i>Whole spot <i></i>Umbra</div></div>
-<div id="intensity" hidden><strong>Continuum intensity</strong><p>The darker areas trace lower continuum intensity. SSC rotates the image north-up and corrects for limb darkening.</p></div>
-<div id="field" hidden><strong>Estimated radial field</strong><p>SSC derives this estimate from the line-of-sight magnetogram. Blue and red indicate opposite polarities. The display clips at ±1,500 G.</p><div class="scale"></div><div class="limits">−1,500 G <span>0</span> +1,500 G</div></div>
+<div class="movie">
+<div class="movie-info"><time>26 Jun 2023 · 05:59 UTC</time><span>↑ N &nbsp; → W</span></div>
+<div class="movie-window" data-view="intensity"><video src="assets/noaa-13354-home.mp4" muted loop playsinline preload="none" aria-label="Continuum for NOAA 13354"></video></div>
+<div class="movie-info"><span class="movie-scale">25 Mm</span><span class="movie-count">1 / 74</span></div>
+<div class="movie-controls">
+<button type="button" class="play">Play</button>
+<button type="button" class="previous" aria-label="Previous observation">‹</button>
+<input type="range" min="0" max="73" value="0" aria-label="Observation time">
+<button type="button" class="next" aria-label="Next observation">›</button>
 </div>
-<a href="science/">How SSC measures a spot &nbsp;→</a>
+</div>
+<div class="readout">
+<div aria-live="polite">
+<div id="intensity"><h3>Continuum intensity</h3><p>Watch the dark umbrae grow and the lighter penumbrae form around them. The false colour image shows limb-darkening-corrected HMI continuum intensity.</p></div>
+<div id="field" hidden><h3>Radial magnetic field</h3><p>The HMI SHARP vector magnetogram shows the radial component of the magnetic field. Blue marks inward field and red marks outward field.</p><div class="scale"></div><div class="limits">−1,500 G <span>0</span> +1,500 G</div></div>
+<div id="masks" hidden><h3>SSC contours</h3><p>Compare the boundaries SSC detects with the underlying continuum. Cyan traces each whole spot, including its penumbra. Pink outlines the umbrae.</p><div class="key"><i></i>Whole spot <i></i>Umbra</div></div>
+</div>
+<a href="gallery/images/#visualising-active-region-evolution">Explore the data and methods &nbsp;→</a>
 </div></div>
-<p class="credit">Continuum shown in false colour. Images courtesy of NASA/SDO and the HMI science team. <a href="science/measurements/#reference-observation">Data and processing details</a></p>
+<p class="credit">Each observation plays for the same duration. The sampling interval changes from six hours to one hour on 1 July. Times are nominal UTC. Data courtesy of NASA/SDO and the HMI science team.</p>
 </div>
 <div id="output" class="outputs" hidden>
 <h3>From observations to scientific measurements</h3>
