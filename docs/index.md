@@ -78,7 +78,7 @@ hide: [navigation, toc]
 <a href="start/"><strong>Getting started</strong>Install SSC and the model, verify your setup, and run your first examples.</a>
 <a href="guide/"><strong>Research workflow</strong>Process HMI observations, analyse a time series and reproduce your research.</a>
 <a href="gallery/"><strong>Examples</strong>Read SSC measurements, image cutouts and segmentation masks in Python.</a>
-<a href="gallery/noaa-13354/"><strong>Case studies</strong>Compare magnetic evolution, sunspot growth and umbral brightness in NOAA 13354 with published findings.</a>
+<a href="gallery/noaa-13354/"><strong>Case studies</strong>Compare SSC measurements of magnetic evolution, sunspot growth and umbral brightness with published findings.</a>
 <a href="science/"><strong>Scientific methods</strong>Follow the image alignment, segmentation and measurement calculations.</a>
 <a href="api/"><strong>Python API</strong>Find public functions, classes, signatures and worked examples.</a>
 <a href="reference/"><strong>Reference</strong>Configuration options, run parameters and data dictionary definitions.</a>
