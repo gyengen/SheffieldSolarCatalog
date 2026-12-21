@@ -31,7 +31,7 @@
     
     
       
-        <title>4. Long runs and recovery - Sheffield Solar Catalog</title>
+        <title>5. Long runs and recovery - Sheffield Solar Catalog</title>
       
     
     
@@ -126,7 +126,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              4. Long runs and recovery
+              5. Long runs and recovery
             
           </span>
         </div>
@@ -285,6 +285,8 @@
       
         
       
+        
+      
     
     
     
@@ -311,8 +313,6 @@
       
         
           
-        
-      
         
       
         
@@ -907,6 +907,8 @@
       
         
       
+        
+      
     
     
     
@@ -1024,6 +1026,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../guide/segmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Inspect the segmentation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../guide/analyse/" class="md-nav__link">
         
   
@@ -1031,7 +1060,7 @@
   <span class="md-ellipsis">
     
   
-  3. Inspect, analyse, and export
+  4. Analyse and export
 
     
   </span>
@@ -1067,7 +1096,7 @@
   <span class="md-ellipsis">
     
   
-  4. Long runs and recovery
+  5. Long runs and recovery
 
     
   </span>
@@ -1084,7 +1113,7 @@
   <span class="md-ellipsis">
     
   
-  4. Long runs and recovery
+  5. Long runs and recovery
 
     
   </span>
@@ -1176,7 +1205,7 @@
   <span class="md-ellipsis">
     
   
-  5. Reproduce and share
+  6. Reproduce and share
 
     
   </span>
@@ -1203,7 +1232,7 @@
   <span class="md-ellipsis">
     
   
-  6. Example workflow
+  7. Example workflow
 
     
   </span>
@@ -1235,8 +1264,6 @@
       
         
           
-        
-      
         
       
         
@@ -1483,33 +1510,6 @@
     
   
   7. Quality and reproducibility
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../gallery/images/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  8. Images and segmentation
 
     
   </span>
@@ -2761,7 +2761,7 @@
   
 
 
-<h1 id="4-long-runs-and-recovery">4. Long runs and recovery<a class="headerlink" href="#4-long-runs-and-recovery" title="Permanent link">&para;</a></h1>
+<h1 id="5-long-runs-and-recovery">5. Long runs and recovery<a class="headerlink" href="#5-long-runs-and-recovery" title="Permanent link">&para;</a></h1>
 <p>By default (<code>streaming=True</code>), <code>ssc.plan(...).run()</code> and <code>ssc.run(...)</code> run in <strong>streaming mode</strong>: SSC processes <strong>one observation slot at a time</strong> and commits each completed slot immediately to an internal index (<code>.ssc/index.sqlite</code>) rather than holding every image in memory (<code>streaming=False</code> or <code>ssc.download()</code> + <code>ssc.contour()</code>). If your laptop sleeps, a network request drops, or a cluster job hits a wall-time limit, all completed work is preserved.</p>
 <h2 id="1-resume-an-interrupted-run">1. Resume an interrupted run<a class="headerlink" href="#1-resume-an-interrupted-run" title="Permanent link">&para;</a></h2>
 <p>To continue an interrupted run, either re-run the exact same Python script (with <code>resume=True</code>, the default) or run <code>ssc resume</code> from the terminal:</p>
@@ -2795,7 +2795,7 @@
 <li>On HPC clusters (e.g. Slurm), give each worker a distinct time range, a separate <code>out_dir</code>, and either a separate <code>data_dir</code> per worker or pre-downloaded FITS files read with <code>local=True</code> (avoid pointing concurrent JSOC-downloading workers at the same writable <code>data_dir</code>). Combine exported tables after verifying coverage.</li>
 </ul>
 <hr />
-<p><a href="../REPRODUCIBILITY/">Next: 5. Reproduce and share →</a></p>
+<p><a href="../REPRODUCIBILITY/">Next: 6. Reproduce and share →</a></p>
 
 
 

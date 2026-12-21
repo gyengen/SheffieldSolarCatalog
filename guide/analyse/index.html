@@ -17,7 +17,7 @@
       
       
       
-        <link rel="prev" href="../workflow/">
+        <link rel="prev" href="../segmentation/">
       
       
         <link rel="next" href="../../STREAMING/">
@@ -31,7 +31,7 @@
     
     
       
-        <title>3. Inspect, analyse, and export - Sheffield Solar Catalog</title>
+        <title>4. Analyse and export - Sheffield Solar Catalog</title>
       
     
     
@@ -126,7 +126,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              3. Inspect, analyse, and export
+              4. Analyse and export
             
           </span>
         </div>
@@ -285,6 +285,8 @@
       
         
       
+        
+      
     
     
     
@@ -311,8 +313,6 @@
       
         
           
-        
-      
         
       
         
@@ -907,6 +907,8 @@
       
         
       
+        
+      
     
     
     
@@ -1021,6 +1023,33 @@
                   
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../segmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Inspect the segmentation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
     
   
   
@@ -1040,7 +1069,7 @@
   <span class="md-ellipsis">
     
   
-  3. Inspect, analyse, and export
+  4. Analyse and export
 
     
   </span>
@@ -1057,7 +1086,7 @@
   <span class="md-ellipsis">
     
   
-  3. Inspect, analyse, and export
+  4. Analyse and export
 
     
   </span>
@@ -1105,10 +1134,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-plot-time-series-evolution-and-cutouts" class="md-nav__link">
+  <a href="#3-plot-time-series-evolution" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        3. Plot time-series evolution and cutouts
+        3. Plot time-series evolution
       </span>
     </span>
   </a>
@@ -1149,7 +1178,7 @@
   <span class="md-ellipsis">
     
   
-  4. Long runs and recovery
+  5. Long runs and recovery
 
     
   </span>
@@ -1176,7 +1205,7 @@
   <span class="md-ellipsis">
     
   
-  5. Reproduce and share
+  6. Reproduce and share
 
     
   </span>
@@ -1203,7 +1232,7 @@
   <span class="md-ellipsis">
     
   
-  6. Example workflow
+  7. Example workflow
 
     
   </span>
@@ -1235,8 +1264,6 @@
       
         
           
-        
-      
         
       
         
@@ -1483,33 +1510,6 @@
     
   
   7. Quality and reproducibility
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../gallery/images/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  8. Images and segmentation
 
     
   </span>
@@ -2720,10 +2720,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-plot-time-series-evolution-and-cutouts" class="md-nav__link">
+  <a href="#3-plot-time-series-evolution" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        3. Plot time-series evolution and cutouts
+        3. Plot time-series evolution
       </span>
     </span>
   </a>
@@ -2761,7 +2761,7 @@
   
 
 
-<h1 id="3-inspect-analyse-and-export">3. Inspect, analyse, and export<a class="headerlink" href="#3-inspect-analyse-and-export" title="Permanent link">&para;</a></h1>
+<h1 id="4-analyse-and-export">4. Analyse and export<a class="headerlink" href="#4-analyse-and-export" title="Permanent link">&para;</a></h1>
 <p>When <code>request.run()</code> finishes, SSC has already saved the catalogue to <code>research-july/</code>. In any later Python session, you can reopen that saved catalogue without repeating downloads or neural-network inference.</p>
 <h2 id="1-reopen-and-verify-completeness">1. Reopen and verify completeness<a class="headerlink" href="#1-reopen-and-verify-completeness" title="Permanent link">&para;</a></h2>
 <p>Use <code>ssc.open_catalog()</code> to open a saved run directory, then check <strong>coverage</strong>, <strong>failures</strong>, and <strong>file integrity</strong> before analysing any numbers:</p>
@@ -2794,17 +2794,13 @@
 <blockquote>
 <p><strong>Important:</strong> Whole-spot area (<code>area_msh</code>, in millionths of a solar hemisphere) includes its umbrae. Spots marked <code>unsplit</code> in <code>quality_flags</code> have whole-spot rows only. <code>spot_id</code> values are local to each exposure and do not track physical spots across frames. See <a href="../../DATA_DICTIONARY/">3. Data dictionary</a> for all column definitions.</p>
 </blockquote>
-<h2 id="3-plot-time-series-evolution-and-cutouts">3. Plot time-series evolution and cutouts<a class="headerlink" href="#3-plot-time-series-evolution-and-cutouts" title="Permanent link">&para;</a></h2>
-<p>SSC provides built-in plotting helpers for both regional time-series trends and individual cutouts:</p>
+<h2 id="3-plot-time-series-evolution">3. Plot time-series evolution<a class="headerlink" href="#3-plot-time-series-evolution" title="Permanent link">&para;</a></h2>
+<p>After <a href="../segmentation/">inspecting the segmentation</a>, plot regional time-series trends:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Plot total active-region whole-spot area evolution for NOAA 13354</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">area_fig</span> <span class="o">=</span> <span class="n">region</span><span class="o">.</span><span class="n">plot_evolution</span><span class="p">(</span><span class="s2">"area_msh"</span><span class="p">)</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">area_fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"area-evolution.png"</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">)</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1"># Plot the continuum cutout and contours for the first exposure</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">cutout_fig</span> <span class="o">=</span> <span class="n">region</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">cutout_fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"region-cutout.png"</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">)</span>
 </span></code></pre></div>
-<p>Table queries (<code>spots()</code>, <code>regions()</code>, <code>plot_evolution()</code>) read only <code>.ssc/index.sqlite</code>, whereas <code>region[0].plot()</code> reads the raw FITS files from <code>data_dir</code> on demand (so keep <code>hmi/</code> intact, or use <code>catalog.relink()</code> if you move it). Always interpret evolution plots alongside <code>catalog.coverage()["flags"]</code> and per-feature <code>quality_flags</code>.</p>
+<p>Table queries (<code>spots()</code>, <code>regions()</code>, <code>plot_evolution()</code>) read only <code>.ssc/index.sqlite</code>.relink()<code>if you move it). Always interpret evolution plots alongside</code>catalog.coverage()["flags"]<code>and per-feature</code>quality_flags`.</p>
 <h2 id="4-export-a-subset-or-standalone-report">4. Export a subset or standalone report<a class="headerlink" href="#4-export-a-subset-or-standalone-report" title="Permanent link">&para;</a></h2>
 <p>You can export a filtered selection (such as a single NOAA active region) to its own clean directory or standalone HTML report using the same <code>formats</code> and <code>columns</code> options described in <a href="../../PARAMETERS/">2. Parameters reference</a>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">region</span><span class="o">.</span><span class="n">export</span><span class="p">(</span>
@@ -2815,7 +2811,7 @@
 </span></code></pre></div>
 <p>Always export into a fresh directory. Note that <code>region.export()</code> creates a standalone snapshot (<code>selection.json</code>, CSV/SQLite tables)—it does <strong>not</strong> write <code>.ssc/index.sqlite</code> and cannot be reopened with <code>ssc.open_catalog()</code>. When archiving a study, keep the full original run directory (which already contains <code>catalog_metadata.json</code>, <code>run_config.json</code>, <code>METHODS.md</code>, and <code>CITATION.bib</code>) together with your raw FITS archive (<code>data_dir</code>), and review local paths before sharing.</p>
 <hr />
-<p><a href="../../STREAMING/">Next: 4. Long runs and recovery →</a></p>
+<p><a href="../../STREAMING/">Next: 5. Long runs and recovery →</a></p>
 
 
 

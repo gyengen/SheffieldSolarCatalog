@@ -283,6 +283,8 @@
       
         
       
+        
+      
     
     
     
@@ -311,8 +313,6 @@
       
         
           
-        
-      
         
       
         
@@ -905,6 +905,8 @@
       
         
       
+        
+      
     
     
     
@@ -1019,6 +1021,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../guide/segmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Inspect the segmentation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../guide/analyse/" class="md-nav__link">
         
   
@@ -1026,7 +1055,7 @@
   <span class="md-ellipsis">
     
   
-  3. Inspect, analyse, and export
+  4. Analyse and export
 
     
   </span>
@@ -1053,7 +1082,7 @@
   <span class="md-ellipsis">
     
   
-  4. Long runs and recovery
+  5. Long runs and recovery
 
     
   </span>
@@ -1080,7 +1109,7 @@
   <span class="md-ellipsis">
     
   
-  5. Reproduce and share
+  6. Reproduce and share
 
     
   </span>
@@ -1107,7 +1136,7 @@
   <span class="md-ellipsis">
     
   
-  6. Example workflow
+  7. Example workflow
 
     
   </span>
@@ -1141,8 +1170,6 @@
       
         
           
-        
-      
         
       
         
@@ -1392,33 +1419,6 @@
     
   
   7. Quality and reproducibility
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="./images/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  8. Images and segmentation
 
     
   </span>
@@ -2649,12 +2649,12 @@
 
 
 <h1 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h1>
-<p>Use these eight Python examples to explore a single observation from the Helioseismic and Magnetic Imager on the Solar Dynamics Observatory (SDO/HMI). <a href="images/#accessing-images-and-masks-over-time">Example 8</a> also shows how to retrieve successive frames from a time series.</p>
+<p>Use these seven Python examples to explore a single observation from the Helioseismic and Magnetic Imager on the Solar Dynamics Observatory (SDO/HMI). For image and mask inspection, see <a href="../guide/segmentation/">3. Inspect the segmentation</a>.</p>
 <h2 id="real-hmi-observation">Real HMI observation<a class="headerlink" href="#real-hmi-observation" title="Permanent link">&para;</a></h2>
 <p><img alt="Stylised whole-spot and umbral contours on NOAA 13354" src="../assets/masks.png" /></p>
 <p><em>NOAA 13354 (HARP 9729) on 1 July 2023. SDO/HMI data courtesy of NASA/SDO and the HMI science team.</em></p>
-<p>Examples 1–8 use the <code>july/</code> catalogue generated in <a href="../start/online/">4. Online example</a> on the <a href="../science/measurements/#reference-observation">1 July 2023 reference observation</a> (<code>11:59:08.900 UTC</code>, NOAA 13354, HARP 9729). Each script runs independently from the folder containing <code>july/</code>; <strong>Examples 6 and 7</strong> also require the original <code>hmi/</code> FITS directory on disk.</p>
-<p><a href="hmi_examples.ipynb" download>Download the notebook for examples 1–8</a></p>
+<p>Examples 1–7 use the <code>july/</code> catalogue generated in <a href="../start/online/">4. Online example</a> on the <a href="../science/measurements/#reference-observation">1 July 2023 reference observation</a> (<code>11:59:08.900 UTC</code>, NOAA 13354, HARP 9729). Each script runs independently from the folder containing <code>july/</code>; <strong>Examples 6 and 7</strong> also require the original <code>hmi/</code> FITS directory on disk.</p>
+<p><a href="hmi_examples.ipynb" download>Download the companion notebook (includes image inspection)</a></p>
 <table>
 <thead>
 <tr>
@@ -2698,11 +2698,6 @@
 <td><a href="quality/"><strong>7. Quality and reproducibility</strong></a></td>
 <td>Audit &amp; unsplit spots</td>
 <td>Verify SHA-256 integrity and inspect <code>unsplit</code> whole spots by pixel count <em>(needs <code>hmi/</code>)</em>.</td>
-</tr>
-<tr>
-<td><a href="images/"><strong>8. Images and segmentation</strong></a></td>
-<td>Images and label masks</td>
-<td>Read arrays from a saved group and explore a synchronised time series.</td>
 </tr>
 </tbody>
 </table>
