@@ -27,4 +27,4 @@ Examples 1–8 use the `july/` catalogue generated in [4. Online example](../sta
 
 ## Active-region evolution
 
-Compare SSC measurements with published results in [Case study 1. Magnetic evolution](noaa-13354.md), [Case study 2. Sunspot group growth](noaa-13354-growth.md) and [Case study 3. Umbral size and brightness](noaa-13354-brightness.md).
+Compare SSC measurements with published results in [Case study 1. Magnetic evolution](noaa-13354.md) and [Case study 2. Sunspot group growth](noaa-13354-growth.md).
