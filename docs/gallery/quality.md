@@ -41,4 +41,4 @@ The 20-pixel threshold above is a reporting cut for inspection: SSC's umbral sep
 
 **See also:** [Umbra separation](../MODEL_CARD.md#umbra-separation) · [5. Reproduce and share](../REPRODUCIBILITY.md)
 
-[All case studies](index.md#real-hmi-observation) · <a href="hmi_examples.ipynb" download>Download all eight case studies</a> · [Next: 8. Images and segmentation →](images.md)
+[All case studies](index.md) · <a href="hmi_examples.ipynb" download>Download case studies 1–8</a> · [Next: 8. Images and segmentation →](images.md)

@@ -36,4 +36,4 @@ Notice that `quality_flags` reports `wide_planar_domain` and `flux_imbalance`: t
 
 **See also:** [4. Magnetic structure and potential fields](../POTENTIAL.md#data-products-and-model-quality-flags)
 
-[All case studies](index.md#real-hmi-observation) · <a href="hmi_examples.ipynb" download>Download all eight case studies</a> · [Next: 7. Quality and reproducibility →](quality.md)
+[All case studies](index.md) · <a href="hmi_examples.ipynb" download>Download case studies 1–8</a> · [Next: 7. Quality and reproducibility →](quality.md)

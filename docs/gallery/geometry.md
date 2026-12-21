@@ -38,4 +38,4 @@ The absolute fractional difference (`area_disagreement`) is $6.95 \times 10^{-8}
 
 **See also:** [3. Area, coordinates, and magnetic flux](../science/measurements.md#measure-the-surface-area)
 
-[All case studies](index.md#real-hmi-observation) · <a href="hmi_examples.ipynb" download>Download all eight case studies</a> · [Next: 2. Morphology and structure →](morphology.md)
+[All case studies](index.md) · <a href="hmi_examples.ipynb" download>Download case studies 1–8</a> · [Next: 2. Morphology and structure →](morphology.md)

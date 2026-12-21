@@ -35,7 +35,8 @@ nav = [
     { "5. Active-region properties" = "gallery/regions.md" },
     { "6. Magnetic field modelling" = "gallery/modelling.md" },
     { "7. Quality and reproducibility" = "gallery/quality.md" },
-    { "8. Images and segmentation" = "gallery/images.md" }
+    { "8. Images and segmentation" = "gallery/images.md" },
+    { "9. Magnetic evolution of NOAA 13354" = "gallery/noaa-13354.md" }
   ] },
   { "Scientific methods" = [
     { "Overview" = "science/index.md" },

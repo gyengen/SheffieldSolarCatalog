@@ -50,4 +50,4 @@ For external analysis in other tools, read the `WHOLE_SPOT`, `UMBRA`, and `PENUM
 
 **See also:** [FITS labels and coordinate grids](../DATA_DICTIONARY.md#images-and-provenance)
 
-[All case studies](index.md#real-hmi-observation) · <a href="hmi_examples.ipynb" download>Download all eight case studies</a> · [Next: Scientific methods →](../science/index.md)
+[All case studies](index.md) · <a href="hmi_examples.ipynb" download>Download case studies 1–8</a> · [Next → 9. Magnetic evolution of NOAA 13354](noaa-13354.md)

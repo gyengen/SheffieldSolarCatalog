@@ -69,7 +69,7 @@ hide: [navigation, toc]
 <div class="routes">
 <a href="start/"><strong>Getting started</strong>Install SSC and the model, verify your setup, and run your first examples.</a>
 <a href="guide/"><strong>Research workflow</strong>Process HMI observations, analyse a time series and reproduce your research.</a>
-<a href="gallery/"><strong>Case studies</strong>Explore eight worked studies from one real solar observation.</a>
+<a href="gallery/"><strong>Case studies</strong>Explore a single HMI observation and track NOAA 13354 over time.</a>
 <a href="science/"><strong>Scientific methods</strong>Follow the image alignment, segmentation and measurement calculations.</a>
 <a href="api/"><strong>Python API</strong>Find public functions, classes, signatures and worked examples.</a>
 <a href="reference/"><strong>Reference</strong>Configuration options, run parameters and data dictionary definitions.</a>

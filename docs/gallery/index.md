@@ -1,6 +1,10 @@
 # Case studies
 
-Explore eight worked analyses on a real Solar Dynamics Observatory / Helioseismic and Magnetic Imager (SDO/HMI) active-region observation to see how SSC measures geometry, morphology, intensity, magnetic flux, potential fields, and data quality.
+The first eight examples explore a single observation from the Helioseismic and Magnetic Imager on the Solar Dynamics Observatory (SDO/HMI). The ninth follows the same active region over time.
+
+## Active-region evolution
+
+[**9. Magnetic evolution of NOAA 13354**](noaa-13354.md) compares 19 magnetograms with published findings on unsigned magnetic flux and the spatial organisation of the magnetic field. This time series is separate from the single-observation notebook below.
 
 ## Real HMI observation
 
@@ -8,9 +12,9 @@ Explore eight worked analyses on a real Solar Dynamics Observatory / Helioseismi
 
 *NOAA 13354 (HARP 9729) on 1 July 2023. SDO/HMI data courtesy of NASA/SDO and the HMI science team.*
 
-All eight case studies below use the `july/` catalogue generated in [4. Online example](../start/online.md) on the [1 July 2023 reference observation](../science/measurements.md#reference-observation) (`11:59:08.900 UTC`, NOAA 13354, HARP 9729). Each script runs independently from the folder containing `july/`; **Case studies 6 and 7** also require the original `hmi/` FITS directory on disk.
+Case studies 1–8 use the `july/` catalogue generated in [4. Online example](../start/online.md) on the [1 July 2023 reference observation](../science/measurements.md#reference-observation) (`11:59:08.900 UTC`, NOAA 13354, HARP 9729). Each script runs independently from the folder containing `july/`; **Case studies 6 and 7** also require the original `hmi/` FITS directory on disk.
 
-<a href="hmi_examples.ipynb" download>Download all eight case studies as one notebook</a>
+<a href="hmi_examples.ipynb" download>Download the notebook for case studies 1–8</a>
 
 | Case study | Focus | What you will explore |
 | --- | --- | --- |
