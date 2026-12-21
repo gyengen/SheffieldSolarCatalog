@@ -83,8 +83,11 @@ body[data-md-color-primary] { --md-primary-fg-color: #0c607a; --md-accent-fg-col
 .readout [aria-live] {padding-bottom:22px}
 .ssc-home .readout a {color:var(--solar)}
 .key,.limits {display:flex;align-items:center;font-size:14px;gap:9px}
-.key i {background:#04fbf4;width:24px;height:3px}
-.key i+i {background:#ff56ab;margin-left:12px}
+.key {flex-wrap:wrap;column-gap:16px}
+.key span {display:flex;align-items:center;gap:6px}
+.key span::before {content:"";width:13px;height:13px;border-radius:2px;background:#ffd063}
+.key span:nth-child(2)::before {background:#20aab2}
+.key span:nth-child(3)::before {background:#c494f1}
 .scale {height:7px;background:linear-gradient(to right,#16449c,#fff,#b01e34)}
 .limits {justify-content:space-between;font-size:12px}
 .ssc-home .credit {font-size:14px;color:var(--md-default-fg-color--light);margin:12px 0 0}
