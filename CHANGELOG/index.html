@@ -520,6 +520,32 @@
   
   
   
+    
+      
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../issues/dark-umbra-dropout/" class="md-tabs__link">
+          
+  
+  Known issues
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
     <li class="md-tabs__item">
       <a href="../performance/" class="md-tabs__link">
         
@@ -2322,6 +2348,96 @@
   
   
   
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Known issues
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Known issues
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../issues/dark-umbra-dropout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Dark-umbra U-Net dropout
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../performance/" class="md-nav__link">
         
@@ -2377,7 +2493,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -2398,15 +2514,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="">
+              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="true">
-            <label class="md-nav__title" for="__nav_11">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_12">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -3095,7 +3211,8 @@
 <h1 id="changes">Changes<a class="headerlink" href="#changes" title="Permanent link">&para;</a></h1>
 <h2 id="020dev28-21-december-2026">0.2.0.dev28 · 21 December 2026<a class="headerlink" href="#020dev28-21-december-2026" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Revert automatic whole-spot dark-hole filling introduced in <code>0.2.0.dev27</code> (<code>ssc.detect.fill_dark_holes</code> and <code>whole_spot_hole_fill</code> in <code>ssc/pipeline.py</code>) pending empirical root-cause analysis and multi-region validation on real SDO/HMI active regions.</li>
+<li>Replace <code>0.2.0.dev27</code>'s post-hoc dark-hole fill (<code>ssc.detect.fill_dark_holes</code> / <code>whole_spot_hole_fill</code>) with a coordinate-gated U-Net input umbral uplift (<code>soft_25_35</code> in <code>ssc.neural._normalise</code>, recorded in <code>model_info["input_umbra_floor"]</code>): finite on-disc continuum pixels below <code>0.35 I_qs</code> are monotonically lifted into <code>[0.25 I_qs, 0.35 I_qs]</code> strictly on the temporary U-Net input copy so deep umbrae never collide with zero-filled off-disc space, while off-disc zeros, penumbrae/quiet Sun (<code>&gt;= 0.35 I_qs</code>), and raw continuum intensities used for K-means umbra separation and photometry remain untouched.</li>
+<li>Add a new <strong>Known issues</strong> website section (<code>docs/issues/dark-umbra-dropout.md</code>) documenting the root cause, Debrecen Cycle 24 &amp; Cycle 25 real-HMI audit, masking-only before/after examples, design trade-offs, and standalone <code>unet_model.pth</code> warning.</li>
 </ul>
 <h2 id="020dev27-21-december-2026">0.2.0.dev27 · 21 December 2026<a class="headerlink" href="#020dev27-21-december-2026" title="Permanent link">&para;</a></h2>
 <ul>
