@@ -35,6 +35,8 @@ INPUT_SHAPE = (4096, 4096)
 TILE_SIZE, STRIDE, OVERLAP_SIZE = 1024, 1024, 256
 OVERLAP = OVERLAP_SIZE // 2
 PROBABILITY_THRESHOLD = 0.5
+INPUT_UMBRA_FLOOR_RATIO = 0.25
+INPUT_UMBRA_KNEE_RATIO = 0.35
 
 
 def _checkpoint_path():
@@ -226,9 +228,22 @@ def load_model(device="auto"):
 
 def _normalise(image):
     image = np.asarray(image, dtype=np.float32)
-    if not np.isfinite(image).any():
+    finite = np.isfinite(image)
+    if not finite.any():
         raise ValueError("continuum image has no finite pixels")
-    filled = np.nan_to_num(image, nan=0.0, posinf=0.0, neginf=0.0)
+    # Lift only deep finite on-disc pixels (< 0.35 I_qs) monotonically into
+    # [0.25 I_qs, 0.35 I_qs] on this temporary U-Net input copy so dark umbrae
+    # stay separated from the zero-filled off-disc background. Raw continuum
+    # values used later for K-means and photometry are not modified.
+    adjusted = image.copy()
+    qs_median = float(np.median(adjusted[finite]))
+    if qs_median > 0.0:
+        floor = INPUT_UMBRA_FLOOR_RATIO * qs_median
+        knee = INPUT_UMBRA_KNEE_RATIO * qs_median
+        dark = finite & (adjusted < knee)
+        if dark.any():
+            adjusted[dark] = floor + (knee - floor) * np.clip(adjusted[dark], 0.0, knee) / knee
+    filled = np.nan_to_num(adjusted, nan=0.0, posinf=0.0, neginf=0.0)
     lo, hi = float(filled.min()), float(filled.max())
     if hi <= lo:
         raise ValueError("continuum image has no usable dynamic range")
@@ -338,5 +353,8 @@ def predict_full_disk(image, *, device="auto", loaded_model=None, return_probabi
         stride=STRIDE,
         overlap_size=OVERLAP_SIZE,
         tile_blending="cosine_weighted_mean",
+        input_umbra_floor="soft_25_35",
+        input_umbra_floor_ratio=INPUT_UMBRA_FLOOR_RATIO,
+        input_umbra_knee_ratio=INPUT_UMBRA_KNEE_RATIO,
     )
     return mask, probs, info

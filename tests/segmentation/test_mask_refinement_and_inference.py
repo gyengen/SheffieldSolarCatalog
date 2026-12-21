@@ -144,3 +144,37 @@ def test_unet_cpu_forward_without_weights(request):
             assert prediction.min() >= 0 and prediction.max() <= 1
     finally:
         torch.set_num_threads(threads)
+
+
+def test_normalise_soft_umbra_floor_preserves_offdisk_and_bright_pixels():
+    raw = np.full((8, 8), 50000.0, dtype=np.float32)
+    raw[0, :] = np.nan  # off-disc background
+    raw[1, 0] = 60000.0  # bright peak sets hi
+    raw[2, 0] = 40000.0  # penumbra (>= 0.35 I_qs)
+    raw[2, 1] = 20000.0  # bright umbra (>= 0.35 I_qs)
+    raw[3, 0] = 17500.0  # exact knee (0.35 I_qs)
+    raw[3, 1] = 8750.0  # mid deep umbra (0.175 I_qs -> 0.30 I_qs)
+    raw[3, 2] = 2500.0  # extreme dark umbra (0.05 I_qs)
+    raw[3, 3] = 0.0  # zero-intensity on-disc pixel -> exact floor (0.25 I_qs)
+    snapshot = raw.copy()
+
+    normalised = np.flipud(neural._normalise(raw))
+
+    # Original continuum array is untouched for downstream K-means and photometry.
+    np.testing.assert_array_equal(raw, snapshot)
+    # Off-disc NaN stays strictly zero.
+    assert np.all(normalised[0, :] == 0.0)
+    # Pixels at or above the 0.35 I_qs knee match direct [0, hi] 8-bit scaling.
+    for coord, expected in (
+        ((1, 0), 1.0),
+        ((2, 0), round((40000.0 / 60000.0) * 255.0) / 255.0),
+        ((2, 1), round((20000.0 / 60000.0) * 255.0) / 255.0),
+        ((3, 0), round((17500.0 / 60000.0) * 255.0) / 255.0),
+    ):
+        assert normalised[coord] == pytest.approx(expected, abs=1e-6)
+    # Deep on-disc umbral pixels are lifted monotonically into [0.25 I_qs, 0.35 I_qs].
+    floor_val = round((12500.0 / 60000.0) * 255.0) / 255.0
+    mid_val = round((15000.0 / 60000.0) * 255.0) / 255.0
+    assert normalised[3, 3] == pytest.approx(floor_val, abs=1e-6)
+    assert normalised[3, 1] == pytest.approx(mid_val, abs=1e-6)
+    assert 0.0 < normalised[3, 3] < normalised[3, 2] < normalised[3, 1] < normalised[3, 0]

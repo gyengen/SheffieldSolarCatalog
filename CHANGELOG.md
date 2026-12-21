@@ -2,7 +2,8 @@
 
 ## 0.2.0.dev28 · 21 December 2026
 
-- Revert automatic whole-spot dark-hole filling introduced in `0.2.0.dev27` (`ssc.detect.fill_dark_holes` and `whole_spot_hole_fill` in `ssc/pipeline.py`) pending empirical root-cause analysis and multi-region validation on real SDO/HMI active regions.
+- Replace `0.2.0.dev27`'s post-hoc dark-hole fill (`ssc.detect.fill_dark_holes` / `whole_spot_hole_fill`) with a coordinate-gated U-Net input umbral uplift (`soft_25_35` in `ssc.neural._normalise`, recorded in `model_info["input_umbra_floor"]`): finite on-disc continuum pixels below `0.35 I_qs` are monotonically lifted into `[0.25 I_qs, 0.35 I_qs]` strictly on the temporary U-Net input copy so deep umbrae never collide with zero-filled off-disc space, while off-disc zeros, penumbrae/quiet Sun (`>= 0.35 I_qs`), and raw continuum intensities used for K-means umbra separation and photometry remain untouched.
+- Add a new **Known issues** website section (`docs/issues/dark-umbra-dropout.md`) documenting the root cause, Debrecen Cycle 24 & Cycle 25 real-HMI audit, masking-only before/after examples, design trade-offs, and standalone `unet_model.pth` warning.
 
 ## 0.2.0.dev27 · 21 December 2026
 
