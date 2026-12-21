@@ -2510,6 +2510,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#020dev28-21-december-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.2.0.dev28 · 21 December 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#020dev27-21-december-2026" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2809,6 +2820,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#020dev28-21-december-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.2.0.dev28 · 21 December 2026
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#020dev27-21-december-2026" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3071,6 +3093,10 @@
 
 
 <h1 id="changes">Changes<a class="headerlink" href="#changes" title="Permanent link">&para;</a></h1>
+<h2 id="020dev28-21-december-2026">0.2.0.dev28 · 21 December 2026<a class="headerlink" href="#020dev28-21-december-2026" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Revert automatic whole-spot dark-hole filling introduced in <code>0.2.0.dev27</code> (<code>ssc.detect.fill_dark_holes</code> and <code>whole_spot_hole_fill</code> in <code>ssc/pipeline.py</code>) pending empirical root-cause analysis and multi-region validation on real SDO/HMI active regions.</li>
+</ul>
 <h2 id="020dev27-21-december-2026">0.2.0.dev27 · 21 December 2026<a class="headerlink" href="#020dev27-21-december-2026" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Fix missing-core holes inside large, very dark umbrae: add intensity-gated interior dark-hole repair (<code>ssc.detect.fill_dark_holes</code>, recorded as <code>whole_spot_hole_fill="interior_dark_v1"</code> with per-HARP <code>filled_dark_hole_pixels</code> counts in run metadata) in <code>ssc/pipeline.py</code> so U-Net dropouts inside dark umbral cores are recovered over finite HARP pixels before K-means umbra separation, while enclosed bright quiet-Sun pockets, NaN samples, and non-HARP pixels remain empty.</li>
