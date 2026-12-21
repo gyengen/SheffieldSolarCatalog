@@ -31,4 +31,4 @@ Whole-spot totals already include umbral cores and `unsplit` spots—adding umbr
 
 **See also:** [Active-region properties schema](../DATA_DICTIONARY.md#active-region-properties) · [HARP membership check](../ALIGNMENT.md#membership-check)
 
-[All case studies](index.md) · <a href="hmi_examples.ipynb" download>Download case studies 1–8</a> · [Next: 6. Magnetic field modelling →](modelling.md)
+[All examples](index.md) · <a href="hmi_examples.ipynb" download>Download examples 1–8</a> · [Next: 6. Magnetic field modelling →](modelling.md)

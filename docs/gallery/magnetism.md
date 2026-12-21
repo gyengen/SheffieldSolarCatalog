@@ -46,4 +46,4 @@ Both polarities appear inside the spot even though the net flux is strongly nega
 
 **See also:** [From the LOS magnetogram to flux](../science/measurements.md#from-the-los-magnetogram-to-flux)
 
-[All case studies](index.md) · <a href="hmi_examples.ipynb" download>Download case studies 1–8</a> · [Next: 5. Active-region properties →](regions.md)
+[All examples](index.md) · <a href="hmi_examples.ipynb" download>Download examples 1–8</a> · [Next: 5. Active-region properties →](regions.md)

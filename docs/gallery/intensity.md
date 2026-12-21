@@ -41,4 +41,4 @@ Remember that `intensity_contrast` compares against the patch quiet-Sun backgrou
 
 **See also:** [Correct limb darkening](../science/measurements.md#correct-limb-darkening)
 
-[All case studies](index.md) · <a href="hmi_examples.ipynb" download>Download case studies 1–8</a> · [Next: 4. Magnetic properties →](magnetism.md)
+[All examples](index.md) · <a href="hmi_examples.ipynb" download>Download examples 1–8</a> · [Next: 4. Magnetic properties →](magnetism.md)

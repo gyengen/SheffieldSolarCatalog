@@ -253,7 +253,7 @@ def observation_notebook():
         """# Sheffield Solar Catalog · One HMI observation
 
 Run [4. Online example](https://gyengen.github.io/SheffieldSolarCatalog/start/online/) before starting.
-Open this notebook in the directory containing `july/` and keep the original `hmi/` FITS files for Case studies 6 and 7.
+Open this notebook in the directory containing `july/` and keep the original `hmi/` FITS files for Examples 6 and 7.
 Each section runs independently. Reference numbers come from the 1 July 2023 observation (NOAA 13354, HARP 9729, CPU U-Net run).
 Magnetic products are experimental.
 """,
@@ -261,6 +261,8 @@ Magnetic products are experimental.
     for number, slug in enumerate(slugs, 1):
         source = (DOCS / "gallery" / (slug + ".md")).read_text(encoding="utf-8")
         intro, example = source.split("## Run the example", 1)
+        # Only the single-observation example belongs in the shared notebook.
+        example = example.split("## Read the result", 1)[0]
         (code,) = re.findall(r"^```python\n(.*?)^```", example, re.MULTILINE | re.DOTALL)
         ast.parse(code)
         heading_and_intro = re.sub(r"^#\s+(?:\d+\.\s+)?", "", intro.strip(), count=1)
@@ -299,7 +301,7 @@ def check_links(root):
         if not banner or "Under development" not in banner.get_text():
             raise ValueError(f"Missing development notice on {f}")
         pages[f] = {t["id"] for t in s.select("[id]")}
-        for t in s.select("a[href],img[src],script[src],link[rel=stylesheet]"):
+        for t in s.select("a[href],img[src],script[src],iframe[src],video[src],link[rel=stylesheet]"):
             u = urlsplit(
                 urljoin(
                     "https://a/" + str(f.parent.relative_to(root)) + "/",

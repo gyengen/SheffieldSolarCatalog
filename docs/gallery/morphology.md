@@ -54,4 +54,4 @@ The largest parent (ID **3**) has an equivalent surface diameter of **38,780 km*
 
 **See also:** [7. Quality and reproducibility](quality.md) · [Morphology definitions](../DATA_DICTIONARY.md#morphology-and-structure)
 
-[All case studies](index.md) · <a href="hmi_examples.ipynb" download>Download case studies 1–8</a> · [Next: 3. Intensity and contrast →](intensity.md)
+[All examples](index.md) · <a href="hmi_examples.ipynb" download>Download examples 1–8</a> · [Next: 3. Intensity and contrast →](intensity.md)

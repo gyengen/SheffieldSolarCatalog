@@ -63,4 +63,4 @@ When archiving a study or comparing two runs:
 
 ---
 
-[Next: 6. Example workflow →](gallery/01_catalogue.ipynb) · Or continue to the [Case studies](gallery/index.md) to explore worked scientific recipes on the 1 July 2023 observation.
+[Next: 6. Example workflow →](gallery/01_catalogue.ipynb) · Or continue to the [Examples](gallery/index.md) to explore worked scientific recipes on the 1 July 2023 observation.

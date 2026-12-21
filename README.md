@@ -41,7 +41,7 @@ See the [Getting started guide](https://gyengen.github.io/SheffieldSolarCatalog/
 
 ## Documentation
 
-The [SSC website](https://gyengen.github.io/SheffieldSolarCatalog/) provides Getting started, Research workflow, Case studies, Scientific methods, Python API, Reference, and Verification documentation.
+The [SSC website](https://gyengen.github.io/SheffieldSolarCatalog/) provides Getting started, Research workflow, Examples, Case studies, Scientific methods, Python API, Reference, and Verification documentation.
 
 ## Citation
 

@@ -26,7 +26,7 @@ nav = [
     { "5. Reproduce and share" = "REPRODUCIBILITY.md" },
     { "6. Example workflow" = "gallery/01_catalogue.ipynb" }
   ] },
-  { "Case studies" = [
+  { "Examples" = [
     { "Overview" = "gallery/index.md" },
     { "1. Position and geometry" = "gallery/geometry.md" },
     { "2. Morphology and structure" = "gallery/morphology.md" },
@@ -35,7 +35,9 @@ nav = [
     { "5. Active-region properties" = "gallery/regions.md" },
     { "6. Magnetic field modelling" = "gallery/modelling.md" },
     { "7. Quality and reproducibility" = "gallery/quality.md" },
-    { "8. Images and segmentation" = "gallery/images.md" },
+    { "8. Images and segmentation" = "gallery/images.md" }
+  ] },
+  { "Case studies" = [
     { "9. Magnetic evolution of NOAA 13354" = "gallery/noaa-13354.md" }
   ] },
   { "Scientific methods" = [

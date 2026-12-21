@@ -63,7 +63,7 @@ SSC withholds flux if a mask lacks complete usable field or area samples, though
 
 ## Reference observation
 
-The worked case studies and figures use the **1 July 2023, 12:00:00 TAI** SDO/HMI observation (`11:59:23 UTC` nominal slot; continuum exposure start `DATE-OBS` = `11:59:08.900 UTC`; TAI was 37 s ahead of UTC in 2023). The highlighted active region is **NOAA 13354 (HARP 9729)**.
+The single-observation examples and figures use the **1 July 2023, 12:00:00 TAI** SDO/HMI observation (`11:59:23 UTC` nominal slot; continuum exposure start `DATE-OBS` = `11:59:08.900 UTC`; TAI was 37 s ahead of UTC in 2023). The highlighted active region is **NOAA 13354 (HARP 9729)**.
 
 ![Whole spots in cyan and umbrae in pink on the HMI continuum](../assets/masks.png)
 
