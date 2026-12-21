@@ -1,5 +1,10 @@
 # Changes
 
+## 0.2.0.dev27 · 21 December 2026
+
+- Fix missing-core holes inside large, very dark umbrae: add intensity-gated interior dark-hole repair (`ssc.detect.fill_dark_holes`, recorded as `whole_spot_hole_fill="interior_dark_v1"` with per-HARP `filled_dark_hole_pixels` counts in run metadata) in `ssc/pipeline.py` so U-Net dropouts inside dark umbral cores are recovered over finite HARP pixels before K-means umbra separation, while enclosed bright quiet-Sun pockets, NaN samples, and non-HARP pixels remain empty.
+- Document the dark-hole repair step in `docs/MODEL_CARD.md` and add unit and pipeline regression tests in `tests/segmentation/test_umbra_separation.py`.
+
 ## 0.2.0.dev26 · 20 December 2026
 
 - Populate named authors, affiliations, and ORCIDs across `CITATION.cff`, `CITATION.bib`, `pyproject.toml`, `ssc.cite()`, `docs/about/index.md`, and `.zenodo.json` (matching the authors of Chen et al. 2025 and Wang et al. 2026).

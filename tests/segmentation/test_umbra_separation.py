@@ -185,3 +185,102 @@ def test_reference_pixel_and_longitude_wrap(tmp_path, request):
         .lon.to_value(u.deg)
     )
     assert hmi_spot["lon_deg"] == pytest.approx(expected_lon, abs=1e-10)
+
+
+def test_fill_dark_holes_recovers_umbra_and_preserves_quiet_sun():
+    from datetime import datetime
+    from types import SimpleNamespace
+
+    from astropy.wcs import WCS
+
+    from ssc import pipeline
+    from ssc.observation import HarpPatch, Observation
+
+    # 1. Large dark umbra with an enclosed U-Net dropout hole in its core.
+    continuum = np.full((30, 60), 48000.0)
+    mask = np.zeros((30, 60), dtype=bool)
+    mask[3:27, 3:27] = True
+    continuum[3:27, 3:27] = 35000.0  # penumbra
+    continuum[8:22, 8:22] = 18000.0  # outer umbra
+    continuum[11:19, 11:19] = 6000.0  # darkest core
+    mask[11:19, 11:19] = False  # simulated U-Net dropout hole
+
+    # 2. Ring-shaped spot enclosing a bright quiet-Sun pocket.
+    mask[3:27, 33:57] = True
+    continuum[3:27, 33:57] = 35000.0
+    mask[11:19, 41:49] = False
+    continuum[11:19, 41:49] = 48000.0  # bright quiet-Sun pocket
+
+    # 3. Invalid (NaN) and disallowed (outside HARP) pixels inside the dark hole.
+    continuum[13, 13] = np.nan
+    allowed = np.ones_like(mask)
+    allowed[14, 14] = False
+
+    repaired = detect.fill_dark_holes(mask, continuum, allowed=allowed)
+    for scale in (0.01, 100.0):
+        np.testing.assert_array_equal(
+            detect.fill_dark_holes(mask, continuum * scale, allowed=allowed), repaired
+        )
+    # Dark core is recovered except NaN and disallowed pixels.
+    expected_dark = np.ones((8, 8), dtype=bool)
+    expected_dark[2, 2] = False  # NaN
+    expected_dark[3, 3] = False  # disallowed
+    np.testing.assert_array_equal(repaired[11:19, 11:19], expected_dark)
+    # Bright quiet-Sun pocket stays empty.
+    assert not repaired[11:19, 41:49].any()
+
+    # After filling, K-means classifies the recovered dark core as umbra.
+    clean_continuum = continuum.copy()
+    clean_continuum[13, 13] = 6000.0
+    filled_clean = detect.fill_dark_holes(mask, clean_continuum)
+    _, spots = detect.components(filled_clean)
+    _, cores, parents, unsplit = detect.separate_umbrae(clean_continuum, spots)
+    assert cores[11:19, 11:19].all()
+    assert parents == [1]
+    assert unsplit == (2,)
+
+    # 4. End-to-end _contour_one repairs the dark core and records provenance.
+    w = WCS(naxis=2)
+    w.wcs.ctype = ["HPLN-TAN", "HPLT-TAN"]
+    w.wcs.crpix = [30.0, 15.0]
+    w.wcs.cd = np.eye(2) / 3600.0
+    full_map = SimpleNamespace(
+        wcs=w,
+        data=clean_continuum,
+        submap=lambda bottom_left, top_right: SimpleNamespace(
+            data=clean_continuum[
+                int(bottom_left[1].value) : int(top_right[1].value) + 1,
+                int(bottom_left[0].value) : int(top_right[0].value) + 1,
+            ]
+        ),
+    )
+    harp = HarpPatch(
+        noaa=13354,
+        harpnum=9729,
+        time=datetime(2023, 7, 2, 5, 0, 0),
+        bottom_left=(0, 0),
+        top_right=(59, 29),
+        bitmap=np.full((30, 60), 34, dtype=np.uint8),
+        crota2=0.0,
+        geometry=dict(
+            IMCRPIX1=30.0,
+            IMCRPIX2=15.0,
+            IMCRVAL1=0.0,
+            IMCRVAL2=0.0,
+            CRVAL1=-29.0,
+            CRVAL2=-14.0,
+            CDELT1=1.0,
+            CDELT2=1.0,
+            CROTA2=0.0,
+        ),
+    )
+    obs = Observation(harp.time, None, None, [harp])
+    obs.prepared = lambda: (full_map, full_map)
+    groups, info = pipeline._contour_one(
+        obs, None, "cpu", True, predictor=lambda data, **kw: (mask, None, {})
+    )
+    assert info["whole_spot_hole_fill"] == "interior_dark_v1"
+    assert info["alignment"]["harps"][0]["filled_dark_hole_pixels"] == 64
+    assert groups[0].whole_spot_mask[11:19, 11:19].all()
+    assert groups[0].umbra_mask[11:19, 11:19].all()
+    assert not groups[0].whole_spot_mask[11:19, 41:49].any()

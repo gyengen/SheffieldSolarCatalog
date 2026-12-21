@@ -8,8 +8,8 @@ license-url: https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/
 title: Sheffield Solar Catalog
 repository-code: https://github.com/gyengen/SheffieldSolarCatalog
 url: https://gyengen.github.io/SheffieldSolarCatalog/
-date-released: '2026-12-20'
-version: 0.2.0.dev26
+date-released: '2026-12-21'
+version: 0.2.0.dev27
 authors:
   - family-names: Gyenge
     given-names: Norbert G.
