@@ -1,5 +1,9 @@
 # Changes
 
+## 0.2.0.dev28 · 21 December 2026
+
+- Revert automatic whole-spot dark-hole filling introduced in `0.2.0.dev27` (`ssc.detect.fill_dark_holes` and `whole_spot_hole_fill` in `ssc/pipeline.py`) pending empirical root-cause analysis and multi-region validation on real SDO/HMI active regions.
+
 ## 0.2.0.dev27 · 21 December 2026
 
 - Fix missing-core holes inside large, very dark umbrae: add intensity-gated interior dark-hole repair (`ssc.detect.fill_dark_holes`, recorded as `whole_spot_hole_fill="interior_dark_v1"` with per-HARP `filled_dark_hole_pixels` counts in run metadata) in `ssc/pipeline.py` so U-Net dropouts inside dark umbral cores are recovered over finite HARP pixels before K-means umbra separation, while enclosed bright quiet-Sun pockets, NaN samples, and non-HARP pixels remain empty.

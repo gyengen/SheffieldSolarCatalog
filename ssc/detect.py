@@ -65,51 +65,6 @@ def contours_from_mask(mask, min_area=MIN_CONTOUR_AREA):
     return components(mask, min_area)[0]
 
 
-def fill_dark_holes(mask, continuum, *, allowed=None):
-    """Fill enclosed dark dropouts inside detected spots without filling bright quiet-Sun pockets.
-
-    Large, very dark umbral cores can resemble zero-filled off-disc background
-    to the U-Net, leaving an enclosed hole inside the whole-spot mask. Each
-    4-connected interior hole (the topological dual of 8-connected spots) is
-    filled over eligible finite pixels when its median continuum intensity is
-    no brighter than the median of the immediately surrounding detected pixels.
-    """
-    mask = np.asarray(mask, dtype=bool)
-    image = np.asarray(continuum, dtype=float)
-    if mask.shape != image.shape or mask.ndim != 2:
-        raise ValueError("mask and continuum must have matching 2D shapes")
-    if allowed is None:
-        eligible = np.isfinite(image)
-    else:
-        eligible = np.asarray(allowed, dtype=bool) & np.isfinite(image)
-        if eligible.shape != mask.shape:
-            raise ValueError("allowed and mask must have matching 2D shapes")
-    enclosed = ndimage.binary_fill_holes(mask) & ~mask
-    if not enclosed.any():
-        return mask.copy()
-    result = mask.copy()
-    labels, _ = ndimage.label(enclosed)  # 4-connected dual of 8-connected spots
-    ny, nx = mask.shape
-    for hole_id, box in enumerate(ndimage.find_objects(labels), start=1):
-        if box is None:
-            continue
-        hole = labels[box] == hole_id
-        candidates = hole & eligible[box]
-        if not candidates.any():
-            continue
-        y0, y1 = max(0, box[0].start - 1), min(ny, box[0].stop + 1)
-        x0, x1 = max(0, box[1].start - 1), min(nx, box[1].stop + 1)
-        outer = (slice(y0, y1), slice(x0, x1))
-        padded = np.zeros((y1 - y0, x1 - x0), dtype=bool)
-        padded[box[0].start - y0 : box[0].stop - y0, box[1].start - x0 : box[1].stop - x0] = hole
-        ring = ndimage.binary_dilation(padded) & mask[outer] & np.isfinite(image[outer])
-        if not ring.any():
-            continue
-        if np.median(image[box][candidates]) <= np.median(image[outer][ring]):
-            result[box][candidates] = True
-    return result
-
-
 def umbra_parent_ids(cores, spots):
     """Every connected core is a subset of exactly one whole spot."""
     parents = []

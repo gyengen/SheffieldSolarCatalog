@@ -9,7 +9,7 @@ import numpy as np
 from .alignment import HARP_MEMBER_CODES, MAX_OFFSET, align_harp, verify_pair
 from .catalog import Catalog, SunspotGroup
 from .configuration import RUN_KEYS, preferences
-from .detect import components, disk_maximum, fill_dark_holes, separate_umbrae, umbra_method
+from .detect import components, disk_maximum, separate_umbrae, umbra_method
 from .index import CatalogIndex
 from .measure import AREA_METHOD, COMPARISON_AREA_METHOD
 from .neural import load_model, predict_full_disk
@@ -84,7 +84,6 @@ def _contour_one(
     model_info["harp_member_codes"] = list(HARP_MEMBER_CODES)
     model_info["area_method"] = AREA_METHOD
     model_info["comparison_area_method"] = COMPARISON_AREA_METHOD
-    model_info["whole_spot_hole_fill"] = "interior_dark_v1"
     model_info["umbra_refinement"] = umbra_method()
     maximum = disk_maximum(continuum.data)
     checks["continuum_scale_max"] = maximum
@@ -119,10 +118,7 @@ def _contour_one(
                     f"{c_sub.data.shape}/{nn_region.shape}"
                 )
             # Off-limb pixels were zero-filled for inference only.
-            allowed = member & np.isfinite(c_sub.data)
-            raw_valid = nn_region & allowed
-            valid = fill_dark_holes(raw_valid, c_sub.data, allowed=allowed)
-            record["filled_dark_hole_pixels"] = int(valid.sum() - raw_valid.sum())
+            valid = nn_region & member & np.isfinite(c_sub.data)
             penumbra_contours, spots = components(valid)
             whole_spot = spots > 0
             umbra_contours, cores, umbra_parent_spot_ids, unsplit = separate_umbrae(

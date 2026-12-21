@@ -97,7 +97,7 @@
     "title": "Feature identification and segmentation",
     "method": "Check relative contrast, mask containment, numerical optimisation and tiled inference using controlled inputs.",
     "criterion": "Masks, parent associations or numerical predictions agree with the reference for this case.",
-    "count": 19,
+    "count": 18,
     "cases": {
       "test_screen_inclusive_limits": "Check whether the relative contrast permits an umbral split",
       "test_exact_two_means_matches_brute_force": "Compare K-means with the minimum over every possible split",
@@ -112,8 +112,7 @@
       "test_rejected_components_do_not_gain_false_penumbrae": "Keep rejected components free of false penumbrae",
       "test_against_generated_circle_and_previous_algorithm": "Compare a known circular core with the legacy method",
       "test_metrics_handle_missing_and_false_pixels": "Account for missed and spurious pixels",
-      "test_reference_pixel_and_longitude_wrap": "Check the reference pixel across Carrington zero",
-      "test_fill_dark_holes_recovers_umbra_and_preserves_quiet_sun": "Recover enclosed dark umbral dropouts while preserving bright quiet-Sun pockets"
+      "test_reference_pixel_and_longitude_wrap": "Check the reference pixel across Carrington zero"
     },
     "criteria": {
       "test_screen_inclusive_limits": "The detected pixel count must equal the expected count at the 15% threshold and remain invariant under intensity scaling.",
@@ -129,8 +128,7 @@
       "test_rejected_components_do_not_gain_false_penumbrae": "Preserve one whole spot and zero cores. No penumbra-only pixels may appear.",
       "test_against_generated_circle_and_previous_algorithm": "The 109-pixel core must form one component with Dice and IoU equal to 1.",
       "test_metrics_handle_missing_and_false_pixels": "Recover precision 1/3, recall 1/2, Dice 2/5 and IoU 1/4. Undefined ratios must remain missing.",
-      "test_reference_pixel_and_longitude_wrap": "Recover latitude 3° and longitude 359.99°. A 0.5 arcsec displacement must cross Carrington zero.",
-      "test_fill_dark_holes_recovers_umbra_and_preserves_quiet_sun": "Fill enclosed dark umbral dropouts over finite HARP pixels, classify them as umbra, and keep bright quiet-Sun pockets, NaN samples and non-member pixels empty."
+      "test_reference_pixel_and_longitude_wrap": "Recover latitude 3° and longitude 359.99°. A 0.5 arcsec displacement must cross Carrington zero."
     }
   },
   "measurements": {
