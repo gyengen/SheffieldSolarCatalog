@@ -38,7 +38,8 @@ nav = [
     { "8. Images and segmentation" = "gallery/images.md" }
   ] },
   { "Case studies" = [
-    { "9. Magnetic evolution of NOAA 13354" = "gallery/noaa-13354.md" }
+    { "1. Magnetic evolution of NOAA 13354" = "gallery/noaa-13354.md" },
+    { "2. Sunspot group growth" = "gallery/noaa-13354-growth.md" }
   ] },
   { "Scientific methods" = [
     { "Overview" = "science/index.md" },

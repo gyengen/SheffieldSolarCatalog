@@ -105,4 +105,4 @@ Each observation lasts one sixth of a second. The sampling interval changes from
 
 **See also:** [FITS labels and coordinate grids](../DATA_DICTIONARY.md#images-and-provenance)
 
-[All examples](index.md) · <a href="hmi_examples.ipynb" download>Download examples 1–8</a> · [Case study 9. Magnetic evolution of NOAA 13354 →](noaa-13354.md)
+[All examples](index.md) · <a href="hmi_examples.ipynb" download>Download examples 1–8</a> · [Case study 1. Magnetic evolution of NOAA 13354 →](noaa-13354.md)
