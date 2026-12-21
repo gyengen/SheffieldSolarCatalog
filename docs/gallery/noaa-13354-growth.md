@@ -32,4 +32,4 @@ SSC recovered the rapid growth and subsequent levelling off of NOAA 13354 in clo
 
 Observations courtesy of NASA/SDO and the HMI science team.
 
-[← Magnetic evolution of NOAA 13354](noaa-13354.md) · [Next → Scientific methods](../science/index.md)
+[← Magnetic evolution of NOAA 13354](noaa-13354.md) · [Next → Umbral size and brightness](noaa-13354-brightness.md)
