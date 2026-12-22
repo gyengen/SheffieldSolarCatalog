@@ -1,5 +1,9 @@
 # Changes
 
+## 0.2.0.dev31 · 22 December 2026
+
+- Add the top-level AI and Scientific Integrity documentation section with an overview and five subpages, including FAIR research, guidance for AI agents and a proposed AI-resilience research programme. Add transparent root repository agent guidance and links from the README and contributing guide. No changes to scientific methods or runtime behaviour.
+
 ## 0.2.0.dev30 · 22 December 2026
 
 - Document the scientific limitations of the LOS-based potential-field extrapolation, conservative observation-selection guidance, temporal projection effects and the distinction between potential and nonlinear force-free models. Link the guidance from scientific methods, verification limitations and the exploratory magnetic modelling case study. No change to numerical algorithms or automatic quality thresholds.
