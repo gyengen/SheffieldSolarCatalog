@@ -66,6 +66,14 @@ nav = [
     { "2. Limitations of magnetic field extrapolation" = "issues/magnetic-extrapolation.md" }
   ] },
   { Performance = "performance.md" },
+  { "AI and Scientific Integrity" = [
+    { "Overview" = "ai/index.md" },
+    { "1. Scientific software in the AI era" = "ai/software.md" },
+    { "2. FAIR and reproducible research" = "ai/fair.md" },
+    { "3. Guidance for AI agents" = "ai/agents.md" },
+    { "4. AI-resilient scientific software" = "ai/resilience.md" },
+    { "5. Transparency and responsible AI use" = "ai/transparency.md" }
+  ] },
   { About = [
     { "Project and citations" = "about/index.md" },
     { "Licensing and reuse" = "about/licensing.md" },
