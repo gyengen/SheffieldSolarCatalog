@@ -52,6 +52,42 @@ Choose the appropriate level of analysis:
 
 The first two methods accept `columns="all"` or a list of parameter names; `regions()` returns regional summaries. In contrast, `catalog.measure()` returns the full raw table, including whole-spot, umbra and penumbra-only rows in both image channels. Use `spots()` or `umbrae()` when counting individual features.
 
+For morphology, `parent_spot_id` in the umbral table identifies the enclosing whole sunspot within the same observation and HARP. The local IDs are not tracking identifiers across observations.
+
+Continuum intensity and contrast can be retrieved in the same way:
+
+```python
+print(observation.spots(columns=[
+    "mean", "background_intensity", "intensity_contrast"
+]))
+```
+
+**Reference output (excerpt: largest whole spot, local ID 3, rounded)**
+
+| Spot ID | Mean intensity (DN/s) | Background intensity (DN/s) | Intensity contrast |
+| ---: | ---: | ---: | ---: |
+| 3 | 32,043.72 | 48,535.36 | −0.340 |
+
+The mean is measured on the limb-corrected continuum. The background is a local quiet-Sun proxy derived from pixels outside the detected spots in the HARP cutout. The dimensionless contrast is approximately −0.34: the spot is 34% darker than this background. It is not the 15% contrast criterion used for umbral separation.
+
+Magnetic parameters can also be retrieved together using the magnetic column preset:
+
+```python
+print(observation.spots(columns="magnetic"))
+```
+
+**Reference output (excerpt: same whole spot, rounded)**
+
+| Catalogue parameter | Value | Unit |
+| --- | ---: | --- |
+| `mean` (estimated radial magnetic field) | −574.88 | G |
+| `positive_flux_mx` | +8.81e20 | Mx |
+| `negative_flux_mx` | −7.62e21 | Mx |
+| `signed_flux_mx` | −6.74e21 | Mx |
+| `unsigned_flux_mx` | 8.50e21 | Mx |
+
+Both polarities are present even though the net magnetic flux is negative. The flux values incorporate each pixel's corrected surface area; they cannot be recovered from the unweighted mean field alone. These magnetic measurements are experimental radial-field estimates derived from line-of-sight observations, not directly measured vector radial fields. See [scientific methods](../science/measurements.md#from-the-los-magnetogram-to-flux) for the assumptions and limitations.
+
 ## 2. Descriptive statistics
 
 Pandas provides built-in statistical functions that can be applied directly to SSC measurements. For example, summarise the distribution of sunspot areas:
