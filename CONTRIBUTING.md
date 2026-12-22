@@ -1,6 +1,6 @@
 # Contributing
 
-AI-assisted contributions are welcome under the same scientific, engineering, licensing and review standards as other contributions. See [AGENTS.md](AGENTS.md) and the [AI and Scientific Integrity statement](https://gyenge.github.io/SheffieldSolarCatalog/ai/).
+AI-assisted contributions are welcome under the same scientific, engineering, licensing and review standards as other contributions. Contributors and maintainers should explain how substantive changes were critically evaluated, including evidence and limitations, rather than supply a generic AI usage declaration. Document AI's substantive scientific role where relevant and comply with applicable external disclosure requirements. See [AGENTS.md](AGENTS.md) and the [AI and Scientific Integrity statement](https://gyenge.github.io/SheffieldSolarCatalog/ai/).
 
 Contribute original SSC core code under [BSD-2-Clause](LICENSE). Identify any third-party code, weights or data and provide the applicable permissions and notices for review. See the [component guide](docs/about/licensing.md) and our [Code of Conduct](CODE_OF_CONDUCT.md).
 

@@ -11,6 +11,8 @@ Read the [AI and Scientific Integrity statement](https://gyenge.github.io/Sheffi
 - Prefer independent reference calculations, observations, and published comparisons. A successful run or test suite does not prove scientific validity. Do not adjust expectations or tolerances merely to pass tests.
 - Report scientific discrepancies, limitations, uncertainty, unsupported assumptions, and tests not executed. Do not treat a missing observation or unresolved feature as a zero measurement without justification.
 - Record versions, model digests, settings, input provenance, and analysis code. Follow [reproducibility guidance](docs/REPRODUCIBILITY.md) and respect attribution, licences and confidential information.
+- Challenge unsupported scientific assumptions and report contradictory evidence rather than seeking agreement with an expected result. Respect other projects' contribution policies.
+- Produce independently reproducible workflows, not results that depend on the original AI conversation. Demonstrate critical evaluation and evidence for substantive contributions; document AI's substantive scientific role where relevant and follow applicable external disclosure requirements.
 - Keep changes focused. Review relevant safeguards already present before adding new ones. Seek clarification for consequential scientific ambiguity.
 
 The longer-term [AI-resilience programme](https://gyenge.github.io/SheffieldSolarCatalog/ai/resilience/) is proposed research, not a claim of established protection.

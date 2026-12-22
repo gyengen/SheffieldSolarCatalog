@@ -19,6 +19,8 @@ SSC already supplies run configuration and provenance files. See [Reproduce and 
 
 Retain the relationship between measurements and their source observations. Report exclusions, missing observations, changes to scientific assumptions and unsuccessful comparisons. Provide appropriate software, model, instrument and publication citations; respect licensing and access conditions.
 
-AI assistance does not transfer scientific accountability away from the researcher. Disclose substantive use of AI according to applicable research, institutional and publication policies.
+An AI conversation is not a substitute for a reproducible scientific workflow. Scientific results should be recoverable from preserved observations, executable analysis code, documented configurations and software versions, without relying on access to the original AI assistant.
+
+AI assistance does not transfer scientific accountability away from the researcher. Document the role of AI where it substantively influences scientific methodology, evidence or interpretation, and comply with applicable research, institutional and publication policies.
 
 [Next: 3. Guidance for AI agents](agents.md)

@@ -16,6 +16,8 @@ The value of scientific software increasingly resides in:
 
 These qualities require scientific judgement, evidence and maintenance, even when an AI system can rapidly generate an alternative implementation.
 
+AI-assisted contributions should demonstrate scientific or technical value proportional to the effort required to evaluate and maintain them. Avoid unnecessary complexity, redundant functionality and excessive documentation. Generating more material does not justify transferring the burden of critical evaluation to maintainers.
+
 ## Reuse and improve established software
 
 SSC encourages AI-assisted development, but discourages unnecessary reinvention of established scientific methods. Before writing an implementation, investigate the relevant literature and existing research software. Prefer a suitable, evaluated implementation when available, and justify and verify alternatives when needed.

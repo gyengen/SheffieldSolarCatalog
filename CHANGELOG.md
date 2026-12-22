@@ -1,5 +1,9 @@
 # Changes
 
+## 0.2.0.dev32 · 22 December 2026
+
+- Refine the AI and Scientific Integrity statement: prioritise critical evaluation over routine AI disclosure, encourage responsible agentic research and scientific disagreement, promote sustainable contributions and reproducibility independent of an AI conversation, and record appropriate evaluation evidence in pull requests. Preserve substantive scientific and external disclosure obligations. No changes to scientific methods or runtime behaviour.
+
 ## 0.2.0.dev31 · 22 December 2026
 
 - Add the top-level AI and Scientific Integrity documentation section with an overview and five subpages, including FAIR research, guidance for AI agents and a proposed AI-resilience research programme. Add transparent root repository agent guidance and links from the README and contributing guide. No changes to scientific methods or runtime behaviour.
