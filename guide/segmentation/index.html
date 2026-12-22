@@ -1126,6 +1126,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Visualising active-region evolution">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#save-one-figure-per-observation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Save one figure per observation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#convert-the-frames-to-a-video" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Convert the frames to a video
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-extended-observation-sequence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Example: extended observation sequence
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -2739,6 +2778,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Visualising active-region evolution">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#save-one-figure-per-observation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Save one figure per observation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#convert-the-frames-to-a-video" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Convert the frames to a video
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-extended-observation-sequence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Example: extended observation sequence
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -2852,7 +2930,34 @@
 <p>The loop supplies each observation in chronological order, with its UTC timestamp, image maps and segmentation labels. The example in Step 2 requests three hourly observations; only available groups are returned. Pass the maps and label arrays to your preferred plotting or animation tool to create an inspection video.</p>
 <p>Use consistent intensity and magnetic-field scales and retain the observation timestamps. Cutout size and position can change between observations. For a steady view, use the maps' WCS to place each frame on a common solar grid, using nearest-neighbour sampling for integer labels.</p>
 <h2 id="visualising-active-region-evolution">Visualising active-region evolution<a class="headerlink" href="#visualising-active-region-evolution" title="Permanent link">&para;</a></h2>
-<p>The movie follows NOAA 13354 from 26 June to 3 July 2023 using 74 observations, a longer sequence than the short workflow above. Switch views without losing the observation time, or pause and step through the sequence.</p>
+<h3 id="save-one-figure-per-observation">Save one figure per observation<a class="headerlink" href="#save-one-figure-per-observation" title="Permanent link">&para;</a></h3>
+<p>You can create your own inspection video by saving the built-in SSC plot for each observation of an active region. Run the following example from the workspace containing <code>research-july/</code>.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="s2">"research-july"</span><span class="p">)</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">region</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">noaa</span><span class="o">=</span><span class="mi">13354</span><span class="p">)</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="c1"># Create a new folder for the video frames</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="n">folder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"frames-noaa13354"</span><span class="p">)</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="n">folder</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="c1"># Save each observation as a numbered PNG image</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">region</span><span class="p">):</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>    <span class="n">fig</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>    <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"frame-</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">04d</span><span class="si">}</span><span class="s2">.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">120</span><span class="p">)</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>    <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
+</span></code></pre></div>
+<p>The loop saves one figure per available observation in chronological order: <code>frame-0000.png</code>, <code>frame-0001.png</code>, and so on. Each figure includes the continuum cutout, segmentation contours and observation time. Use a new folder for each sequence to avoid mixing old and new frames. Keep the same figure size and resolution throughout the sequence (use the default SSC plot size, and do not crop individual frames with <code>bbox_inches="tight"</code>).</p>
+<h3 id="convert-the-frames-to-a-video">Convert the frames to a video<a class="headerlink" href="#convert-the-frames-to-a-video" title="Permanent link">&para;</a></h3>
+<p>Use your preferred video-making software to combine the PNG files. For example, <a href="https://ffmpeg.org/">FFmpeg</a> is a free command-line tool that can combine the numbered frames into an MP4 video. <strong>FFmpeg is not part of SSC</strong>; you must <a href="https://ffmpeg.org/download.html">install it separately</a> before running this command in your terminal:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ffmpeg<span class="w"> </span>-framerate<span class="w"> </span><span class="m">2</span><span class="w"> </span>-i<span class="w"> </span>frames-noaa13354/frame-%04d.png<span class="w"> </span>-c:v<span class="w"> </span>libx264<span class="w"> </span>-pix_fmt<span class="w"> </span>yuv420p<span class="w"> </span>-movflags<span class="w"> </span>+faststart<span class="w"> </span>noaa13354.mp4
+</span></code></pre></div>
+<p>This creates <code>noaa13354.mp4</code> at two frames per second using H.264 video, suitable for viewing in a web browser. Increase the frame rate for a longer sequence if desired. Each observation receives the same playback duration; missing or unevenly spaced observations are not interpolated.</p>
+<p>This is a simple inspection movie. SSC plots individual cutouts, so the region can shift or change scale between frames. For a scientific comparison on a common solar grid, use the image maps and label arrays described above.</p>
+<h3 id="example-extended-observation-sequence">Example: extended observation sequence<a class="headerlink" href="#example-extended-observation-sequence" title="Permanent link">&para;</a></h3>
+<p>The following separately prepared movie follows NOAA 13354 from 26 June to 3 July 2023 using 74 observations, a longer sequence than the short workflow above. Switch views without losing the observation time, or pause and step through the sequence.</p>
 <iframe src="../../assets/noaa-13354-player.html" title="NOAA 13354 continuum, radial magnetic field and SSC segmentation" loading="lazy" style="border:0;width:100%;height:clamp(490px,78vh,810px);display:block"></iframe>
 
 <p><a href="../../assets/noaa-13354-player.html">Open the player</a> · <a href="../../assets/noaa-13354.mp4">Download the MP4</a> · <a href="../../assets/noaa-13354-times.csv">Observation times (CSV)</a></p>
