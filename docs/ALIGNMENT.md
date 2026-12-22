@@ -26,7 +26,7 @@ SSC intersects the full-disc U-Net prediction with finite continuum samples and 
 ## Error handling
 
 - With `strict=True`, any registration or patch error raises immediately.
-- In streaming runs (`streaming=True`, the default), an invalid numbered patch fails the entire observation slot so it can be diagnosed and retried (see [4. Long runs and recovery](STREAMING.md)).
+- In streaming runs (`streaming=True`, the default), an invalid numbered patch fails the entire observation slot so it can be diagnosed and retried (see [5. Long runs and recovery](STREAMING.md)).
 - In in-memory runs (`streaming=False` or `ssc.contour()`), a bad pair skips its observation and an invalid patch skips only its region.
 
 ## Reference alignment and membership checks
