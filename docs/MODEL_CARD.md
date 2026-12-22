@@ -32,7 +32,7 @@ $$
 \frac{B - D}{B} \ge 0.15
 $$
 
-For example, cluster means of 50,000 and 42,500 meet the 15% criterion exactly, and scaling both by any positive factor preserves the ratio. Note that this compares clusters *within one spot*—the catalogue's `intensity_contrast` column uses a separate quiet-Sun patch background (see [3. Intensity and contrast](gallery/intensity.md)).
+For example, cluster means of 50,000 and 42,500 meet the 15% criterion exactly, and scaling both by any positive factor preserves the ratio. Note that this compares clusters *within one spot*—the catalogue's `intensity_contrast` column uses a separate quiet-Sun patch background (see [Explore available measurements](guide/analyse.md#1-explore-available-measurements)).
 
 SSC retains 8-connected components of the darker cluster with at least 2 pixels and contour area $> 1\,\text{px}^2$ (one whole spot can contain multiple umbral cores). If the fit or contrast check fails—or no component survives—SSC marks the spot `unsplit`: whole-spot measurements remain available, while `umbra` and `penumbra_only` rows are omitted.
 
@@ -40,7 +40,7 @@ SSC retains 8-connected components of the darker cluster with at least 2 pixels 
 
 - [Chen et al. (2025)](https://doi.org/10.3847/1538-4357/adac5e) used Morphological Active Contours Without Edges (`MorphACWE`) to create training pseudo-labels for the U-Net; `MorphACWE` is retained only for explicit offline comparison in `ssc.validation`.
 - [Wang et al. (2026), Section 3.3](https://doi.org/10.3847/1538-4357/ae22d6) motivated the two-cluster umbral split. SSC's 15% relative-contrast threshold is an SSC adaptation (replacing an earlier histogram-peak rule that depended on pixel count per bin).
-- **Limitations:** Continuous intensity gradients can still trigger two clusters, noise can fragment cores, and spatial averaging can dilute contrast in small structures. An `unsplit` spot does not prove the physical absence of an umbra (see [7. Quality and reproducibility](gallery/quality.md)). Independent validation of outer and inner boundaries remains open—see [1. Verification results](../VERIFICATION.md#interpretation).
+- **Limitations:** Continuous intensity gradients can still trigger two clusters, noise can fragment cores, and spatial averaging can dilute contrast in small structures. An `unsplit` spot does not prove the physical absence of an umbra (see [known limitations](KNOWN_ISSUES.md)). Independent validation of outer and inner boundaries remains open—see [1. Verification results](../VERIFICATION.md#interpretation).
 
 ## Weights and loading safety
 
