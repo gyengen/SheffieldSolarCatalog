@@ -92,7 +92,46 @@ Use consistent intensity and magnetic-field scales and retain the observation ti
 
 ## Visualising active-region evolution
 
-The movie follows NOAA 13354 from 26 June to 3 July 2023 using 74 observations, a longer sequence than the short workflow above. Switch views without losing the observation time, or pause and step through the sequence.
+### Save one figure per observation
+
+You can create your own inspection video by saving the built-in SSC plot for each observation of an active region. Run the following example from the workspace containing `research-july/`.
+
+```python
+from pathlib import Path
+import matplotlib.pyplot as plt
+import ssc
+
+catalog = ssc.open_catalog("research-july")
+region = catalog.select(noaa=13354)
+
+# Create a new folder for the video frames
+folder = Path("frames-noaa13354")
+folder.mkdir()
+
+# Save each observation as a numbered PNG image
+for i, group in enumerate(region):
+    fig = group.plot()
+    fig.savefig(folder / f"frame-{i:04d}.png", dpi=120)
+    plt.close(fig)
+```
+
+The loop saves one figure per available observation in chronological order: `frame-0000.png`, `frame-0001.png`, and so on. Each figure includes the continuum cutout, segmentation contours and observation time. Use a new folder for each sequence to avoid mixing old and new frames. Keep the same figure size and resolution throughout the sequence (use the default SSC plot size, and do not crop individual frames with `bbox_inches="tight"`).
+
+### Convert the frames to a video
+
+Use your preferred video-making software to combine the PNG files. For example, [FFmpeg](https://ffmpeg.org/) is a free command-line tool that can combine the numbered frames into an MP4 video. **FFmpeg is not part of SSC**; you must [install it separately](https://ffmpeg.org/download.html) before running this command in your terminal:
+
+```bash
+ffmpeg -framerate 2 -i frames-noaa13354/frame-%04d.png -c:v libx264 -pix_fmt yuv420p -movflags +faststart noaa13354.mp4
+```
+
+This creates `noaa13354.mp4` at two frames per second using H.264 video, suitable for viewing in a web browser. Increase the frame rate for a longer sequence if desired. Each observation receives the same playback duration; missing or unevenly spaced observations are not interpolated.
+
+This is a simple inspection movie. SSC plots individual cutouts, so the region can shift or change scale between frames. For a scientific comparison on a common solar grid, use the image maps and label arrays described above.
+
+### Example: extended observation sequence
+
+The following separately prepared movie follows NOAA 13354 from 26 June to 3 July 2023 using 74 observations, a longer sequence than the short workflow above. Switch views without losing the observation time, or pause and step through the sequence.
 
 <iframe src="../assets/noaa-13354-player.html" title="NOAA 13354 continuum, radial magnetic field and SSC segmentation" loading="lazy" style="border:0;width:100%;height:clamp(490px,78vh,810px);display:block"></iframe>
 
