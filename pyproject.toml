@@ -13,7 +13,7 @@ authors = [
     {name = "Robertus Erdélyi"},
 ]
 maintainers = [{name = "Norbert G. Gyenge"}]
-version = "0.2.0.dev28"
+version = "0.2.0.dev29"
 description = "Automatic sunspot detection and contouring for SDO/HMI, as a local Python library"
 readme = "README.md"
 requires-python = ">=3.10"
