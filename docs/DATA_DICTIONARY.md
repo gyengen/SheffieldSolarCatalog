@@ -174,15 +174,15 @@ When `extrapolation` is enabled, SSC writes three **experimental** model tables 
 
 #### `magnetic_structure`
 
-Calculated over the full rectangular HARP footprint on the remapped photospheric grid, including quiet pixels.
+Calculated on the remapped photospheric grid inside the HARP footprint. Active PIL and polarity-centroid diagnostics use the mesoscale active-flux mask ($\lvert B_{\text{smooth}}\rvert \ge 100\,\text{G}$ after $\sigma = 5\,\text{Mm}$ Gaussian smoothing) so quiet-Sun noise outside the group does not contaminate them.
 
 | Fields | Definition |
 | --- | --- |
 | `time`, `noaa`, `harpnum` | Exposure UTC, NOAA active-region number, and HARP number. |
-| `pil_length_mm`, `strong_pil_length_mm` | Total polarity inversion line (PIL) contour length (zero contour after Gaussian smoothing with $\sigma = 1\,\text{Mm}$) and length of strong segments ($\lvert\nabla_h B_z\rvert \ge 50\,\text{G/Mm}$). |
+| `pil_length_mm`, `strong_pil_length_mm` | Active-region polarity inversion line (PIL) contour length (zero contour of $\sigma = 5\,\text{Mm}$ smoothed $B_z$ inside the convex hull of opposite active polarities with $\lvert B_{\text{smooth}}\rvert \ge 100\,\text{G}$) and length of fine-scale strong segments ($\sigma = 1\,\text{Mm}$, $\lvert\nabla_h B_z\rvert \ge 50\,\text{G/Mm}$). |
 | `near_strong_pil_flux_mx` | Unsigned radial flux within 15 Mm of rasterised strong PIL segments (operational metric, not the Schrijver $R$ parameter). |
-| `tilt_deg`, `polarity_separation_mm` | Undirected bipolar tilt from local west towards north in $[-90^\circ, 90^\circ)$ and distance between opposite-polarity flux-weighted centroids (undefined for unipolar regions). |
-| `flux_imbalance`, `domain_imbalance` | Signed/unsigned flux imbalance over the region footprint and over the full padded model domain. |
+| `tilt_deg`, `polarity_separation_mm` | Undirected bipolar tilt from local west towards north in $[-90^\circ, 90^\circ)$ and distance between opposite-polarity flux-weighted centroids on unsmoothed $B_z$ within the $\lvert B_{\text{smooth}}\rvert \ge 100\,\text{G}$ active mask (undefined for unipolar or quiet-Sun patches). |
+| `flux_imbalance`, `domain_imbalance` | Signed/unsigned flux imbalance over the full HARP footprint and over the full padded model domain. |
 | `mean_gradient_g_mm` | Mean horizontal gradient magnitude of the unsmoothed vertical field in G/Mm. |
 | `valid_fraction`, `context_fraction` | Usable boundary pixel fraction inside the region footprint and in the surrounding context margin. |
 | `latitude_deg`, `longitude_deg`, `step_mm` | Remapped grid centre (Stonyhurst degrees) and pixel spacing (0.5 Mm). |
@@ -199,7 +199,7 @@ Each region has `spot_id == 0`; feature IDs match the label map. Sampling uses v
 | `mean_bz`, `mean_abs_bz`, `mean_bh`, `mean_b` | Mean vertical, absolute vertical, horizontal magnitude, and total field magnitude in G. |
 | `max_b`, `std_b` | Maximum and population standard deviation of total field magnitude in G. |
 | `positive_flux_mx`, `negative_flux_mx`, `signed_flux_mx`, `unsigned_flux_mx` | Vertical flux through the horizontal footprint in Mx (negative contribution retains its sign). |
-| `flux_imbalance`, `polarity_separation_mm`, `mean_gradient_g_mm` | Same definitions as on the photospheric grid, evaluated at each height. |
+| `flux_imbalance`, `polarity_separation_mm`, `mean_gradient_g_mm` | Flux imbalance, unthresholded opposite-polarity centroid separation, and mean horizontal gradient evaluated over the target footprint at each height. |
 | `inclination_deg` | Mean acute angle to the local vertical, excluding zero vectors. |
 | `energy_density`, `magnetic_pressure` | Mean $B^2/(8\pi)$ in $\text{erg/cm}^3$ or $\text{dyn/cm}^2$ (Gaussian cgs). |
 | `potential_energy_erg` | Cumulative potential energy in the vertical column (trapezoidal integral from height `0`; does not measure free energy or electric currents). |
@@ -207,7 +207,7 @@ Each region has `spot_id == 0`; feature IDs match the label map. Sampling uses v
 
 #### `decay_index`
 
-Samples mean horizontal field over pixels nearest the midpoints of photospheric PIL segments. The decay index is $n(h) = -\mathrm{d}\ln(\overline{B}_h)/\mathrm{d}\ln h$ using three-point derivatives on the log-height grid (undefined at $h = 0$; requires at least three consecutive positive heights with $\overline{B}_h > 10^{-10}\,\text{G}$).
+Samples mean horizontal field over pixels nearest the midpoints of active photospheric PIL segments. The decay index is $n(h) = -\mathrm{d}\ln(\overline{B}_h)/\mathrm{d}\ln h$ using three-point derivatives on the log-height grid (undefined at $h = 0$; requires at least three consecutive positive heights with $\overline{B}_h > 10^{-10}\,\text{G}$).
 
 | Fields | Definition |
 | --- | --- |

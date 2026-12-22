@@ -1,5 +1,12 @@
 # Changes
 
+## 0.3.1.dev1 · 22 December 2026
+
+- Fix quiet-Sun contamination in photospheric polarity inversion line (`pil`, `pil_length_mm`, `h10_mm`, `h15_mm`, `h20_mm`) and active-region centroid (`polarity_separation_mm`, `tilt_deg`) diagnostics in `ssc.potential.structure`: restrict active PIL detection and photospheric polarity centroids to the mesoscale active magnetic region (`|B_smooth| >= 100 G` after $\sigma = 5\,\mathrm{Mm}$ Gaussian smoothing, using the convex hull of active opposite-polarity flux as the PIL domain). Quiet-Sun noise outside the active group no longer generates spurious zero-crossings that inflate `pil_length_mm` or bias `h15_mm` upward; unipolar or quiet-Sun patches now cleanly report `no_pil` and `NaN` separation. Full-ROI `flux_imbalance` and fine-scale (`\sigma = 1 Mm`, $|\nabla_h B_z| \ge 50\,\mathrm{G/Mm}$) strong-PIL metrics (`strong_pil_length_mm`, `near_strong_pil_flux_mx`) are preserved.
+- Add unit and analytic buried-monopole regression tests for active-region PIL detection, quiet-Sun/unipolar rejection, and noise invariance in `tests/magnetic_modelling/test_potential_field.py`.
+- Update Case Study 3 (`docs/gallery/modelling.md`), `docs/POTENTIAL.md`, and `docs/DATA_DICTIONARY.md` to use native SSC `0.3.1.dev1` `polarity_separation_mm`, `decay_index`, and `h15_mm` outputs directly against published critical-height relationships.
+- Add **5. Parameter validation** (`docs/verification/parameters.md`) under Verification to track literature sanity checks and numerical verification across all 70 catalogue measurement columns and 36 optional potential-field parameters.
+
 ## 0.3.0.dev1 · 22 December 2026
 
 - Begin the 0.3 development milestone, recognising accumulated improvements during the 0.2 development cycle: verified model acquisition, catalogue and magnetic measurement interfaces, segmentation and geometry corrections, research workflows, case studies, scientific documentation and AI integrity guidance. Preserve the earlier development history; this milestone introduces no additional measurement algorithm changes.

@@ -5,6 +5,7 @@ from dataclasses import dataclass
 import numpy as np
 from scipy import ndimage as ndi
 from skimage.measure import find_contours
+from skimage.morphology import convex_hull_image
 
 FLUX = ("positive_flux_mx", "negative_flux_mx", "signed_flux_mx", "unsigned_flux_mx")
 BASIC = ("mean_bz", "mean_bh", "mean_b", "unsigned_flux_mx", "energy_density")
@@ -214,23 +215,45 @@ def polarity(v, x, y):
 
 def structure(field, roi, d):
     """Operational PIL diagnostics on a smoothed radial map, with physical thresholds."""
-    f = ndi.gaussian_filter(field, 1 / d)
-    gradient = np.hypot(*np.gradient(f, d))
     valid = roi & np.isfinite(field)
+    filled = np.where(np.isfinite(field), field, 0.0)
+    f = ndi.gaussian_filter(filled, 1.0 / d)
+    gradient = np.hypot(*np.gradient(f, d))
+
+    # Restrict active-region PIL and polarity centroids to mesoscale active flux
+    # (|B_smooth| >= 100 G at sigma = 5 Mm) so quiet-Sun zero-crossings outside
+    # the active group do not dominate pil_length_mm or h15_mm.
+    f_active = ndi.gaussian_filter(filled, 5.0 / d)
+    pos_active = valid & (f_active >= 100.0)
+    neg_active = valid & (f_active <= -100.0)
+    active = pos_active | neg_active
+
     y, x = np.nonzero(valid)
-    b = field[valid]
-    imbalance, separation, tilt = polarity(b, x * d, y * d)
-    pil = np.zeros_like(roi)
-    strong = pil.copy()
+    imbalance, _, _ = polarity(field[valid], x * d, y * d)
+    if pos_active.any() and neg_active.any():
+        ay, ax = np.nonzero(active)
+        _, separation, tilt = polarity(field[active], ax * d, ay * d)
+        domain = convex_hull_image(active) & valid
+    else:
+        separation, tilt = np.nan, np.nan
+        domain = np.zeros_like(roi, dtype=bool)
+
+    pil = np.zeros_like(roi, dtype=bool)
+    strong = np.zeros_like(roi, dtype=bool)
     length = steep = 0.0
+    if domain.any():
+        for curve in find_contours(f_active, 0, mask=domain):
+            mid = (curve[:-1] + curve[1:]) / 2
+            delta = np.linalg.norm(np.diff(curve, axis=0), axis=1) * d
+            length += delta.sum()
+            pil[tuple(np.rint(mid).astype(int).T)] = True
     for curve in find_contours(f, 0, mask=valid):
         mid = (curve[:-1] + curve[1:]) / 2
         delta = np.linalg.norm(np.diff(curve, axis=0), axis=1) * d
         ok = ndi.map_coordinates(gradient, mid.T, order=1) >= 50
-        length += delta.sum()
         steep += delta[ok].sum()
-        pil[tuple(np.rint(mid).astype(int).T)] = True
-        strong[tuple(np.rint(mid[ok]).astype(int).T)] = True
+        if ok.any():
+            strong[tuple(np.rint(mid[ok]).astype(int).T)] = True
     near = valid & (ndi.distance_transform_edt(~strong) * d <= 15) if strong.any() else strong
     raw = np.hypot(*np.gradient(field, d))
     return dict(
