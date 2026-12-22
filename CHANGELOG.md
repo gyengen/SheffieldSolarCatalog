@@ -1,5 +1,9 @@
 # Changes
 
+## 0.2.0.dev30 · 22 December 2026
+
+- Document the scientific limitations of the LOS-based potential-field extrapolation, conservative observation-selection guidance, temporal projection effects and the distinction between potential and nonlinear force-free models. Link the guidance from scientific methods, verification limitations and the exploratory magnetic modelling case study. No change to numerical algorithms or automatic quality thresholds.
+
 ## 0.2.0.dev29 · 22 December 2026
 
 - Consolidate scientific measurement examples into the research workflow, including continuum intensity and contrast, magnetic measurements, and umbra-to-spot membership. Retire the standalone Examples section and its generated companion notebook; retain the offline workflow and validation notebooks.
