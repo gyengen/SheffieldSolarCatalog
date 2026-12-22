@@ -1,73 +1,320 @@
 # 4. Analyse and export
 
-After [Step 3: Inspect the segmentation](segmentation.md), use the same `research-july/` catalogue to extract measurements, plot active-region evolution and export results. You can reopen it in a later Python session without repeating downloads or neural-network inference.
+After [inspecting the segmentation](segmentation.md), you can use the measurements to investigate scientific questions. SSC returns pandas DataFrames, so you can analyse, visualise and export the data using standard scientific Python libraries.
 
-## 1. Reopen and verify completeness
+The examples use the `research-july/` catalogue created in Step 2. The reference results below are from the previously measured NOAA 13354 observations; numerical results and local spot IDs can vary with software and model settings. Complete the coverage and integrity checks in [Step 2](workflow.md#3-check-the-completed-catalogue) before analysis.
 
-If you are starting a new session, reopen the catalogue and repeat the **coverage**, **failure** and **file integrity** checks from [Step 2](workflow.md#3-check-the-completed-catalogue). If you are continuing in the same session and the catalogue has not changed, reuse `catalog` and proceed to Section 2.
+## 1. Explore available measurements
+
+SSC provides 70 feature-level catalogue columns, including measurements of sunspot geometry, morphology, intensity and magnetic properties. The [Data dictionary](../DATA_DICTIONARY.md) lists their names, scientific definitions and units. You can also discover the available columns directly in Python:
 
 ```python
 import ssc
 
-catalog = ssc.open_catalog("research-july")
+# List all available catalogue columns
+print(ssc.output_columns("all"))
 
-# Check which requested slots succeeded, had no spots, or failed
-print(catalog.coverage())
-print(catalog.failure_table())
-
-# Rehash saved products and raw inputs to confirm integrity
-print(catalog.verify())
+# Retrieve the definition of a particular measurement
+print(ssc.describe("area_msh"))
 ```
 
-Confirm both `'ok': True` **and** `'gaps': 0` in `catalog.verify()`—`verify()` can return `'ok': True` when existing files are intact even if some slots failed or were missing (`'gaps' > 0`). Also remember that a processed patch with no detected spots (`no_spots`) differs from a missing observation (`missing_continuum`, `missing_magnetogram`, or `missing_harp`).
-
-## 2. Filter and extract measurement tables
-
-Filter the catalogue to a specific NOAA active region (or time) with `select()`, then extract DataFrames at the level you need:
+Reopen the catalogue and select both the active-region time series and the single reference observation:
 
 ```python
+import matplotlib.pyplot as plt
+
+catalog = ssc.open_catalog("research-july")
 region = catalog.select(noaa=13354)
 
-# One row per whole spot, umbra, or active region per exposure
-spots = region.spots(columns=["area_msh", "lat_deg", "lon_deg", "quality_flags"])
-umbrae = region.umbrae()
-regional = region.regions()
+observation = catalog.select(
+    noaa=13354,
+    time="2023-07-01 11:59:08.900"
+)
 
-print(spots.head())
-print(umbrae.head())
-print(regional.head())
+spots = observation.spots(columns=[
+    "area_msh",
+    "umbra_fraction"
+])
 ```
 
-Use `spots()` and `umbrae()` when counting features—each returns one row per feature per exposure (with magnetic flux joined from the magnetogram; note that all magnetic quantities are **experimental**). By contrast, `catalog.measure()` returns the full raw table containing `whole_spot`, `umbra`, and `penumbra_only` rows across both `continuum` and `magnetogram` channels. For very large catalogues, use `catalog.iter_measurements()` to stream chunks from disk.
+| Parameter | Description | Unit |
+| --- | --- | --- |
+| `area_msh` | Projection-corrected whole-sunspot area, including the umbra | MSH (millionths of a solar hemisphere) |
+| `umbra_fraction` | Ratio of umbral area to whole-sunspot area | Dimensionless |
 
-> **Important:** Whole-spot area (`area_msh`, in millionths of a solar hemisphere) includes its umbrae. Spots marked `unsplit` in `quality_flags` have whole-spot rows only. `spot_id` values are local to each exposure and do not track physical spots across frames. See [3. Data dictionary](../DATA_DICTIONARY.md) for all column definitions.
+Choose the appropriate level of analysis:
 
-## 3. Plot time-series evolution
+| Method | Each row represents |
+| --- | --- |
+| `spots()` | An individual detected whole sunspot at one observation time |
+| `umbrae()` | An individual detected umbral core at one observation time |
+| `regions()` | A numbered active-region patch (NOAA/HARP) at one observation time |
 
-After [inspecting the segmentation](segmentation.md), plot regional time-series trends:
+The first two methods accept `columns="all"` or a list of parameter names; `regions()` returns regional summaries. In contrast, `catalog.measure()` returns the full raw table, including whole-spot, umbra and penumbra-only rows in both image channels. Use `spots()` or `umbrae()` when counting individual features.
+
+## 2. Descriptive statistics
+
+Pandas provides built-in statistical functions that can be applied directly to SSC measurements. For example, summarise the distribution of sunspot areas:
 
 ```python
-# Plot total active-region whole-spot area evolution for NOAA 13354
-area_fig = region.plot_evolution("area_msh")
-area_fig.savefig("area-evolution.png", bbox_inches="tight")
-
+print(spots["area_msh"].describe())
 ```
 
-Table queries (`spots()`, `regions()`, `plot_evolution()`) read only `.ssc/index.sqlite`. Keep the original FITS archive for image and mask inspection and reproducibility; if you move it, see [relinking raw files](../STREAMING.md#3-move-raw-data-or-clean-up-temporary-files). Always interpret evolution plots alongside `catalog.coverage()["flags"]` and per-feature `quality_flags`, as well as any segmentation problems identified in Step 3.
+**Reference output (rounded)**
 
-## 4. Export a subset or standalone report
+| Statistic | Value |
+| --- | ---: |
+| Count | 28 |
+| Mean | 34.84 |
+| Standard deviation | 84.33 |
+| Minimum | 0.10 |
+| 25th percentile | 0.43 |
+| Median | 1.08 |
+| 75th percentile | 18.30 |
+| Maximum | 388.40 |
 
-You can export a filtered selection (such as a single NOAA active region) to its own clean directory or standalone HTML report using the same `formats` and `columns` options described in [2. Parameters reference](../PARAMETERS.md):
+All area statistics are in MSH except the count. The mean is much larger than the median: this region contains many small spots and a few substantially larger ones.
+
+## 3. Filter and sort measurements
+
+Researchers frequently need to select features that satisfy specific scientific criteria. Select sunspots larger than 20 MSH and sort them by decreasing area:
+
+```python
+# Select larger sunspots
+large_spots = spots[spots["area_msh"] > 20]
+
+# Sort by area
+large_spots = large_spots.sort_values(
+    "area_msh", ascending=False
+)
+
+print(large_spots[["spot_id", "area_msh"]])
+```
+
+**Reference output (rounded)**
+
+| `spot_id` | `area_msh` |
+| ---: | ---: |
+| 3 | 388.40 |
+| 9 | 187.42 |
+| 18 | 180.44 |
+| 13 | 50.64 |
+| 2 | 45.95 |
+| 28 | 37.85 |
+| 10 | 29.81 |
+
+Seven of the 28 detected sunspots satisfy the selected area threshold. Similar filtering operations can be applied to intensity, magnetic flux, heliographic position or other catalogue parameters.
+
+## 4. Statistical distributions
+
+Histograms are a useful way to explore the distribution of physical properties in a population.
+
+```python
+spots["area_msh"].hist(bins=8)
+
+plt.xlabel("Sunspot area (MSH)")
+plt.ylabel("Number of sunspots")
+plt.show()
+```
+
+![Histogram of whole-sunspot areas for NOAA 13354, showing 24 of 28 spots in the smallest interval](../assets/analysis-area-histogram.svg)
+
+*Figure 1. Actual SSC measurements of 28 whole sunspots in the reference observation (1 July 2023, 11:59:08.900 UTC).*
+
+The area distribution is strongly asymmetric, with most detected spots in the smallest size interval. This is one observation, not an independent population sample across the solar cycle.
+
+## 5. Relationships between physical parameters
+
+Scatter plots allow researchers to investigate relationships between different physical measurements. Compare whole-sunspot area with umbral area fraction:
+
+```python
+resolved = spots.dropna(subset=["umbra_fraction"])
+
+resolved.plot.scatter(
+    x="area_msh",
+    y="umbra_fraction"
+)
+
+plt.xlabel("Sunspot area (MSH)")
+plt.ylabel("Umbral area fraction")
+plt.show()
+```
+
+![Scatter plot of whole-sunspot area versus umbral area fraction for 12 resolved sunspots](../assets/analysis-umbra-scatter.svg)
+
+*Figure 2. Actual SSC measurements of 12 resolved sunspots from the same observation. The 16 unsplit spots have no measured umbral fraction and are excluded, not assigned a fraction of zero.*
+
+This example demonstrates how to explore parameter relationships. This small, selected sample is insufficient to establish a general physical relationship.
+
+## 6. Temporal analysis
+
+SSC provides a dedicated method for investigating how active-region properties evolve over time.
+
+```python
+region.plot_evolution("area_msh")
+plt.ylabel("Total sunspot area (MSH)")
+plt.show()
+```
+
+Other regional quantities can be plotted with the same method:
+
+```python
+# Number of detected whole sunspots
+region.plot_evolution("spots")
+plt.ylabel("Number of sunspots")
+plt.show()
+
+# Number of detected umbral cores
+region.plot_evolution("umbrae")
+plt.ylabel("Number of umbrae")
+plt.show()
+
+# Total unsigned magnetic flux (experimental)
+region.plot_evolution("unsigned_flux_mx")
+plt.ylabel("Unsigned magnetic flux (Mx)")
+plt.show()
+```
+
+You can also access the regional measurements directly for your own temporal analysis:
+
+```python
+print(region.regions())
+```
+
+**Reference output for the three hourly observations in Step 2 (selected columns, rounded)**
+
+| Time (UTC, 1 July 2023) | Sunspots | Umbrae | Area (MSH) | Unsigned flux (Mx) |
+| --- | ---: | ---: | ---: | ---: |
+| 11:59 | 28 | 26 | 975.57 | 2.452e22 |
+| 12:59 | 24 | 37 | 985.77 | 2.478e22 |
+| 13:59 | 24 | 33 | 989.68 | 2.495e22 |
+
+Here, flux is summed over the detected whole spots, not the entire magnetogram patch. All magnetic quantities are experimental.
+
+### Example: extended temporal evolution
+
+The following figure uses the 19 SSC observations from [Case Study 2: Sunspot group growth](../gallery/noaa-13354-growth.md), sampled every six hours between 26 and 30 June 2023.
+
+![SSC measured total sunspot area increasing from about 9 MSH to over 1100 MSH over five days](../assets/analysis-area-evolution.svg)
+
+*Figure 3. Actual measured whole-sunspot areas from Case Study 2, without its empirical fitted curve. Times are nominal HMI record times in TAI. Only spots south of 20° N in HARP 9729 are included to distinguish NOAA 13354 from neighbouring NOAA 13351.*
+
+The longer sequence shows rapid growth followed by relatively stable area. Download the [Case Study 2 measurements (CSV)](../assets/noaa-13354-growth.csv) to reproduce this plot independently of the shorter tutorial run:
+
+```python
+import pandas as pd
+
+growth = pd.read_csv(
+    "noaa-13354-growth.csv",
+    parse_dates=["time_TAI"]
+)
+
+growth.plot(
+    x="time_TAI",
+    y="ssc_area_msh",
+    style="o",
+    legend=False
+)
+plt.xlabel("Observation time (TAI)")
+plt.ylabel("Total sunspot area (MSH)")
+plt.show()
+```
+
+The case-study selection is not the same as the unfiltered regional total returned by `region.plot_evolution()`. Interpret evolution alongside observation coverage and quality flags. A missing observation is not zero area, and individual local `spot_id` values do not identify the same physical spot across exposures.
+
+## 7. Machine learning and multidimensional analysis
+
+SSC provides a multidimensional dataset spanning geometry, morphology, intensity and magnetic properties. Researchers can use existing Python machine-learning libraries such as [scikit-learn](https://scikit-learn.org/) to explore relationships between measurements.
+
+| Approach | Research application |
+| --- | --- |
+| Supervised learning | Predict a target physical parameter from other measured properties. |
+| Unsupervised learning | Identify clusters or populations of sunspots with similar properties. |
+| Dimensionality reduction | Explore dominant patterns in multidimensional measurement space. |
+
+### Example: supervised learning with a random forest
+
+Suppose we would like to investigate whether sunspot area can be predicted from intensity contrast and eccentricity. Here, intensity contrast and eccentricity are the input features, and sunspot area is the target.
+
+Scikit-learn is an external library, not part of SSC, and must be installed separately:
+
+```bash
+pip install scikit-learn
+```
+
+**Prepare the dataset**
+
+```python
+data = observation.spots(columns=[
+    "intensity_contrast",
+    "eccentricity",
+    "area_msh"
+])
+
+data = data.dropna(subset=[
+    "intensity_contrast", "eccentricity", "area_msh"
+])
+
+X = data[["intensity_contrast", "eccentricity"]]
+y = data["area_msh"]
+```
+
+**Reference measurements (first five rows, rounded)**
+
+| `intensity_contrast` | `eccentricity` | `area_msh` |
+| ---: | ---: | ---: |
+| -0.2702 | 1.0000 | 0.1059 |
+| -0.3126 | 0.7434 | 45.9464 |
+| -0.3398 | 0.7588 | 388.4011 |
+| -0.2733 | 0.6742 | 0.3186 |
+| -0.3010 | 0.5840 | 1.1073 |
+
+Intensity contrast is relative to the local quiet-Sun intensity; both input features are dimensionless. The target is in MSH.
+
+**Split the data**
+
+```python
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+```
+
+**Train a random forest**
+
+```python
+from sklearn.ensemble import RandomForestRegressor
+
+model = RandomForestRegressor(random_state=42)
+model.fit(X_train, y_train)
+```
+
+The example was tested on the 28 measured spots in the reference observation: 22 were used for training and six were held out. It demonstrates interoperability, not predictive validity. For scientific research, use substantially larger, independent samples, explicitly address missingness and selection bias, and split repeated observations by independent active regions or time blocks as appropriate to avoid data leakage. Predictive relationships do not establish causality.
+
+## 8. Export scientific measurements
+
+Selected measurements can be exported using standard pandas functions:
+
+```python
+large_spots.to_csv("large-sunspots.csv", index=False)
+```
+
+This saves the seven selected sunspots from Section 3 in the reference example.
+
+Alternatively, SSC can export the selected active-region catalogue directly in supported formats:
 
 ```python
 region.export(
     "noaa-13354-results",
     formats=("csv", "sqlite"),
+    columns=["area_msh", "umbra_fraction"]
 )
-region.report("noaa-13354.html")
 ```
 
-Always export into a fresh directory. Note that `region.export()` creates a standalone snapshot (`selection.json`, CSV/SQLite tables)—it does **not** write `.ssc/index.sqlite` and cannot be reopened with `ssc.open_catalog()`. When archiving a study, keep the full original run directory (which already contains `catalog_metadata.json`, `run_config.json`, `METHODS.md`, and `CITATION.bib`) together with your raw FITS archive (`data_dir`), and review local paths before sharing.
+For other export options, see the [Parameters reference](../PARAMETERS.md). You can also produce a standalone HTML inspection report with `region.report("noaa-13354.html")`.
+
+Always export into a fresh directory. An exported selection is a standalone snapshot, not a resumable SSC catalogue; it cannot be reopened with `ssc.open_catalog()`. Keep the original run directory and FITS archive for reproducibility.
 
 ---
 
