@@ -1,29 +1,11 @@
-# Examples
+# Case studies
 
-Use these seven Python examples to explore a single observation from the Helioseismic and Magnetic Imager on the Solar Dynamics Observatory (SDO/HMI). For image and mask inspection, see [3. Inspect the segmentation](../guide/segmentation.md).
+These studies demonstrate how SSC can support scientific investigations using real SDO/HMI observations. The first two compare results with published findings as limited scientific sanity checks; they do not establish validation across the solar cycle. The third is an exploratory modelling example, not a completed verification.
 
-## Real HMI observation
+| Case study | Objective |
+| --- | --- |
+| [**1. Magnetic evolution of NOAA 13354**](noaa-13354.md) | Compare the evolution of unsigned magnetic flux and the magnetic-field spatial autocorrelation with published results. |
+| [**2. Sunspot group growth**](noaa-13354-growth.md) | Test whether SSC area measurements follow an empirical sunspot-group growth profile. |
+| [**3. Magnetic field modelling**](modelling.md) | Explore an experimental potential-field height profile; independent comparison remains to be done. |
 
-![Stylised whole-spot and umbral contours on NOAA 13354](../assets/masks.png)
-
-*NOAA 13354 (HARP 9729) on 1 July 2023. SDO/HMI data courtesy of NASA/SDO and the HMI science team.*
-
-Examples 1–7 use the `july/` catalogue generated in [4. Online example](../start/online.md) on the [1 July 2023 reference observation](../science/measurements.md#reference-observation) (`11:59:08.900 UTC`, NOAA 13354, HARP 9729). Each script runs independently from the folder containing `july/`; **Examples 6 and 7** also require the original `hmi/` FITS directory on disk.
-
-<a href="hmi_examples.ipynb" download>Download the companion notebook (includes image inspection)</a>
-
-| Example | Focus | What you will explore |
-| --- | --- | --- |
-| [**1. Position and geometry**](geometry.md) | Area & coordinates | Compare the spherical Jacobian and spherical-corner surface-area estimators and inspect heliographic coordinates. |
-| [**2. Morphology and structure**](morphology.md) | Parent–core links | Group umbrae by parent whole spot, compute umbral area fractions, and inspect shape metrics. |
-| [**3. Intensity and contrast**](intensity.md) | Brightness & contrast | Measure limb-corrected continuum intensity, quiet-Sun contrast, and umbral boundary brightness. |
-| [**4. Magnetic properties**](magnetism.md) | Experimental radial flux | Inspect signed/unsigned radial flux and positive vs. negative polarity contributions. |
-| [**5. Active-region properties**](regions.md) | Regional aggregation | Reconcile active-region totals in `regions()` with whole-spot feature rows. |
-| [**6. Magnetic field modelling**](modelling.md) | Experimental extrapolation | Compute height profiles with `region.extrapolate()` and inspect domain quality flags *(needs `hmi/`)*. |
-| [**7. Quality and reproducibility**](quality.md) | Audit & unsplit spots | Verify SHA-256 integrity and inspect `unsplit` whole spots by pixel count *(needs `hmi/`)*. |
-
-[Start with 1. Position and geometry →](geometry.md)
-
-## Active-region evolution
-
-Compare SSC measurements with published results in [Case study 1. Magnetic evolution](noaa-13354.md) and [Case study 2. Sunspot group growth](noaa-13354-growth.md).
+For instructions on processing observations, inspecting labels, and analysing the catalogue, follow the [Research workflow](../guide/index.md).
