@@ -171,6 +171,7 @@
 
 ## 0.2.0.dev4
 
+- **Retrospective context for the 0.2 development series:** SSC moved away from the centrally hosted catalogue and interactive web application towards a distributable research library. The primary product became the scientific source code and reproducible workflow, enabling researchers to generate, inspect and verify their own catalogues locally from original observations. The website became a documentation resource rather than an interactive data centre.
 - Added validated plans, a command line, a synthetic offline example, local streaming, status summaries and explicit missing-slot records.
 - Made fresh runs non-destructive and added per-attempt product directories, recoverable snapshots, integrity verification, raw-file relinking and a cleanup preview.
 - Preserved invalid pixels through rotation and added quality flags, valid counts, physical units and HARP-aware feature keys with fractional timestamps.
@@ -179,3 +180,12 @@
 - Added execution records, machine-readable schemas, tests, benchmark scripts and release documentation.
 - Preserve earlier catalogues in their original directories. Schema 2.0 uses a fresh streaming index; legacy `group.penumbra` remains the outer outline.
 
+## 0.1.0
+
+**Retrospective designation for the predecessor project.** This version number summarises the original Sheffield Solar Catalog on which the current SSC library was built; it does not represent a historically tagged software release.
+
+- The original project focused on large-scale sunspot data production, maintaining a central catalogue and providing access through an interactive online website and data service.
+- Sustaining central processing, data storage and the web application required substantial ongoing resources and maintenance effort. This placed competing demands on the time available for scientific validation, transparent measurement definitions and reproducibility.
+- The experience informed the subsequent 0.2 development series: distribute the scientific software rather than primarily distributing pre-generated data, and enable researchers to produce and evaluate catalogues on demand using their own computing resources. The current website supports this approach through scientific documentation, verification evidence and reproducible research examples.
+
+The original implementation is retained in the [legacy branch](https://github.com/gyengen/SheffieldSolarCatalog/tree/legacy) for historical reference.
