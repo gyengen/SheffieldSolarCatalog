@@ -84,6 +84,7 @@ hide: [navigation, toc]
 <a href="verification/"><strong>Verification</strong>Check your installation and review the evidence and its limits.</a>
 <a href="issues/dark-umbra-dropout/"><strong>Known issues</strong>Scientific trade-offs, failure modes and documented mitigations in SSC.</a>
 <a href="performance/"><strong>Performance</strong><span>Planned</span> See how we intend to compare processing time, memory and storage.</a>
+<a href="ai/"><strong>AI and Scientific Integrity</strong>Promote FAIR research, scientific rigour and responsible AI-assisted use.</a>
 <a href="about/"><strong>About</strong>Find project information, citations, licensing and release history.</a>
 </div>
 </div></section>

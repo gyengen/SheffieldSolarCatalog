@@ -1,0 +1,27 @@
+# 1. Scientific software in the AI era
+
+## The changing value of code
+
+Artificial intelligence is making the implementation of algorithms, generation of source code and construction of computational workflows increasingly accessible and inexpensive.
+
+Writing functioning code remains necessary, but it is no longer a sufficient measure of the value of research software. Generating a program is not equivalent to establishing its scientific validity.
+
+The value of scientific software increasingly resides in:
+
+- Critically evaluated methods and explicit scientific assumptions.
+- Tests that examine physical meaning as well as software execution.
+- Documented units, coordinate conventions and measurement definitions.
+- Reproducible results and traceable observational provenance.
+- Transparent limitations, independent comparisons and accumulated domain expertise.
+
+These qualities require scientific judgement, evidence and maintenance, even when an AI system can rapidly generate an alternative implementation.
+
+## Reuse and improve established software
+
+SSC encourages AI-assisted development, but discourages unnecessary reinvention of established scientific methods. Before writing an implementation, investigate the relevant literature and existing research software. Prefer a suitable, evaluated implementation when available, and justify and verify alternatives when needed.
+
+This is not an argument against innovation. It is an argument for directing effort towards new scientific questions, meaningful improvements and stronger evaluation rather than repeatedly recreating unverified versions of existing algorithms.
+
+SSC should be evaluated by the same standards as other research software. Its current verification evidence and limitations are published in the [Verification](../verification/index.md) and [Known issues](../issues/dark-umbra-dropout.md) sections.
+
+[Next: 2. FAIR and reproducible research](fair.md)
