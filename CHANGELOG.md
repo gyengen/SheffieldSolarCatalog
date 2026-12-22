@@ -1,5 +1,10 @@
 # Changes
 
+## 0.3.0.dev1 · 22 December 2026
+
+- Begin the 0.3 development milestone, recognising accumulated improvements during the 0.2 development cycle: verified model acquisition, catalogue and magnetic measurement interfaces, segmentation and geometry corrections, research workflows, case studies, scientific documentation and AI integrity guidance. Preserve the earlier development history; this milestone introduces no additional measurement algorithm changes.
+- Adopt a significance-based versioning policy using semantic release numbers and PEP 440 development suffixes. Record scientific and interface changes explicitly; use Git commits for routine development tracking.
+
 ## 0.2.0.dev34 · 22 December 2026
 
 - Refine the AI and Scientific Integrity statement: distinguish agent-facing scientific guidance from instruction manipulation, acknowledge that its effectiveness remains untested, and recognise the continuing value of skilled scientific software development. No changes to scientific methods or runtime behaviour.
