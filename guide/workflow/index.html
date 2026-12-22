@@ -1079,6 +1079,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#3-check-the-completed-catalogue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Check the completed catalogue
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2697,6 +2708,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#3-check-the-completed-catalogue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Check the completed catalogue
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2720,7 +2742,7 @@
 <h1 id="2-plan-and-run-a-time-series">2. Plan and run a time series<a class="headerlink" href="#2-plan-and-run-a-time-series" title="Permanent link">&para;</a></h1>
 <p>A typical research study tracks an active region across multiple observations. In SSC, you first <strong>plan</strong> the request to check settings and storage estimates without starting downloads, and then <strong>run</strong> it to build a disk-backed streaming catalogue.</p>
 <h2 id="1-define-and-preview-the-request">1. Define and preview the request<a class="headerlink" href="#1-define-and-preview-the-request" title="Permanent link">&para;</a></h2>
-<p>All timestamps in SSC are <strong>UTC</strong> with whole seconds, <code>end</code> is <strong>exclusive</strong>, and <code>end - start</code> must be a whole number of minutes. Because JSOC indexes HMI on TAI (37 seconds ahead of UTC in 2023), the <code>12:00</code>, <code>13:00</code>, and <code>14:00 TAI</code> slots on 1 July 2023 correspond to <code>11:59:23</code>, <code>12:59:23</code>, and <code>13:59:23 UTC</code>.</p>
+<p>Request timestamps in SSC are <strong>UTC</strong> with whole seconds, <code>end</code> is <strong>exclusive</strong>, and <code>end - start</code> must be a whole number of minutes. Because JSOC indexes HMI on TAI (37 seconds ahead of UTC in 2023), the <code>12:00</code>, <code>13:00</code>, and <code>14:00 TAI</code> slots on 1 July 2023 correspond to <code>11:59:23</code>, <code>12:59:23</code>, and <code>13:59:23 UTC</code>.</p>
 <p>Create <code>research_workflow.py</code> in your workspace:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
@@ -2771,7 +2793,14 @@
 </span></code></pre></div>
 <p>SSC acquires the continuum images, magnetograms, and HARP bitmaps for each slot, segments all NOAA-numbered active regions using U-Net and 15% relative-contrast K-means, computes the measurements, and commits each slot incrementally to <code>research-july/</code>.</p>
 <p>Wait until the run finishes, including final report generation. If a long run is interrupted, repeat the exact same request to resume from the last completed observation—see <a href="../../STREAMING/">5. Long runs and recovery</a>.</p>
-<p>Keep both <code>research-july/</code> (the catalogue and saved labels) and <code>hmi/</code> (the original FITS files). In Step 3 you will reopen the catalogue, check its coverage and integrity, then examine the images and masks before using the measurements. No new download or inference is needed.</p>
+<h2 id="3-check-the-completed-catalogue">3. Check the completed catalogue<a class="headerlink" href="#3-check-the-completed-catalogue" title="Permanent link">&para;</a></h2>
+<p>Before inspecting the images or analysing the measurements, check the requested observation coverage, any failed slots and the integrity of the saved files:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">coverage</span><span class="p">())</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">failure_table</span><span class="p">())</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">verify</span><span class="p">())</span>
+</span></code></pre></div>
+<p>Check for <code>'ok': True</code> and <code>'gaps': 0</code> in the verification result for a complete run. A missing observation is not a detection of zero sunspots. Investigate gaps or failed slots before interpreting a sequence; see <a href="../../STREAMING/">5. Long runs and recovery</a>. File integrity does not establish that the segmentation is scientifically correct.</p>
+<p>Keep both <code>research-july/</code> (the catalogue and saved labels) and <code>hmi/</code> (the original FITS files). In Step 3 you will reopen the catalogue and examine the images, segmentation and corresponding measurements. No new download or inference is needed.</p>
 <hr />
 <p><a href="../segmentation/">Next: 3. Inspect the segmentation →</a></p>
 
