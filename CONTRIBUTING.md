@@ -48,7 +48,7 @@ The script verifies the input checksums, runs CPU inference and replaces four as
 
 ### HMI examples
 
-The gallery contains eight HMI tutorials. Each has one Python block and a reference result from the July 2023 catalogue. The builder checks that each block parses and collects the blocks into `gallery/hmi_examples.ipynb` in the built site. To verify the numerical examples, run that notebook next to the `july/` directory created by the [HMI walkthrough](docs/guide/index.md#start-with-one-hmi-observation), keeping the original FITS files accessible. The profile graphic uses the five `height_mm` and `mean_bh` pairs from the regional CPU example. Recheck the values, quality flags and figure together if the model changes.
+The research workflow contains worked Python examples and reference results from the July 2023 catalogue. Recheck their values and figures against the corresponding catalogue and recorded settings when measurements change. The exploratory magnetic-field modelling case study uses five `height_mm` and `mean_bh` pairs from the regional CPU example. Recheck the values, quality flags and figure together if the model changes.
 
 The main navigation contains 36 pages. The build compares the titles, order and destinations of the homepage links with the rendered navigation, excluding Home. The strict build also checks that the feature tables cover the installed package's complete output column list.
 

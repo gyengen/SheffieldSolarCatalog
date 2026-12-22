@@ -20,4 +20,4 @@ Check your installation, inspect recorded test-suite results, verify measurement
 | Released checkpoint | Digest, strict loading, and finite output on a controlled ramp | Training provenance, calibration, and performance against independent masks |
 | Operational checks | Configuration, acquisition paths, interruption, and recovery | Remote service availability and hardware-specific checks skipped in each run |
 
-The [Examples](../gallery/index.md#real-hmi-observation) process the archived exposure with the trained U-Net and illustrate the resulting products separately from the counted cases in [1. Verification results](../VERIFICATION.md).
+The [Research workflow](../guide/index.md) illustrates real HMI measurements and the resulting products separately from the counted cases in [1. Verification results](../VERIFICATION.md).

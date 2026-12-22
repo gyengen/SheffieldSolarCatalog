@@ -1,5 +1,11 @@
 # Changes
 
+## 0.2.0.dev29 · 22 December 2026
+
+- Consolidate scientific measurement examples into the research workflow, including continuum intensity and contrast, magnetic measurements, and umbra-to-spot membership. Retire the standalone Examples section and its generated companion notebook; retain the offline workflow and validation notebooks.
+- Organise case studies into magnetic evolution, empirical sunspot-group growth, and an explicitly exploratory potential-field modelling study. Update navigation and cross-references.
+- Document the expanded research workflow with real reference tables, segmentation inspection and video creation, descriptive statistics, filtering, plotting, temporal analysis and a basic random-forest training example. Website release history displays only version numbers and descriptions.
+
 ## 0.2.0.dev28 · 21 December 2026
 
 - Replace `0.2.0.dev27`'s post-hoc dark-hole fill (`ssc.detect.fill_dark_holes` / `whole_spot_hole_fill`) with a coordinate-gated U-Net input umbral uplift (`soft_25_35` in `ssc.neural._normalise`, recorded in `model_info["input_umbra_floor"]`): finite on-disc continuum pixels below `0.35 I_qs` are monotonically lifted into `[0.25 I_qs, 0.35 I_qs]` strictly on the temporary U-Net input copy so deep umbrae never collide with zero-filled off-disc space, while off-disc zeros, penumbrae/quiet Sun (`>= 0.35 I_qs`), and raw continuum intensities used for K-means umbra separation and photometry remain untouched.
