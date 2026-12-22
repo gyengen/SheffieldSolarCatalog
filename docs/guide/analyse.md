@@ -107,21 +107,23 @@ Seven of the 28 detected sunspots satisfy the selected area threshold. Similar f
 
 ## 4. Statistical distributions
 
-Histograms are a useful way to explore the distribution of physical properties in a population.
+Histograms are a useful way to explore the distribution of physical properties in a population. Sunspot areas span several orders of magnitude, so a logarithmic transformation makes the distribution easier to inspect while retaining the largest and smallest spots.
 
 ```python
-spots["area_msh"].hist(bins=8)
+import numpy as np
 
-plt.xlabel("Sunspot area (MSH)")
+np.log10(spots["area_msh"]).hist()
+
+plt.xlabel("log10 (sunspot area / MSH)")
 plt.ylabel("Number of sunspots")
 plt.show()
 ```
 
-![Histogram of whole-sunspot areas for NOAA 13354, showing 24 of 28 spots in the smallest interval](../assets/analysis-area-histogram.svg)
+![Histogram of base-10 logarithmic whole-sunspot areas for all 28 detected spots in NOAA 13354](../assets/analysis-area-histogram.svg)
 
-*Figure 1. Actual SSC measurements of 28 whole sunspots in the reference observation (1 July 2023, 11:59:08.900 UTC).*
+*Figure 1. Actual SSC measurements of all 28 whole sunspots in the reference observation (1 July 2023, 11:59:08.900 UTC). Pandas uses its default histogram bins; no spots were excluded.*
 
-The area distribution is strongly asymmetric, with most detected spots in the smallest size interval. This is one observation, not an independent population sample across the solar cycle.
+A value of zero on the horizontal axis corresponds to 1 MSH; a value of two corresponds to 100 MSH. The logarithmic representation reveals the range of spot sizes more clearly than a linear-area histogram. This is one observation, not an independent population sample across the solar cycle.
 
 ## 5. Relationships between physical parameters
 
