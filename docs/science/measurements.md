@@ -35,7 +35,7 @@ where MSH denotes millionths of a solar hemisphere. Applying an additional $1/\m
 An independent secondary estimator (`spherical_area_*`) splits the four WCS-transformed corners of each pixel into two spherical triangles:
 
 - Missing central coordinates or invalid neighbours required for a centred derivative make the Jacobian pixel area undefined (longitude is singular at exact poles); the corner estimator requires four finite transformed corners. Any missing pixel contribution makes the affected estimator's total undefined.
-- Both estimators share the same mask and WCS. In [1. Position and geometry](../gallery/geometry.md), the same 7,235 pixels yield `388.401141 MSH` (Jacobian) and `388.401114 MSH` (spherical corners)—confirming numerical consistency conditional on the mask and WCS, not mask accuracy.
+- Both estimators share the same mask and WCS. In the 1 July 2023 reference observation, the largest whole spot (local ID 3) has 7,235 pixels that yield `388.401141 MSH` (Jacobian) and `388.401114 MSH` (spherical corners)—confirming numerical consistency conditional on the mask and WCS, not mask accuracy.
 
 ## Interpret the coordinates
 
@@ -59,7 +59,7 @@ $$
 \Phi = 10^{10} \sum_i B_{r,\text{est},i}\, A_i, \qquad \Phi_{\text{unsigned}} = 10^{10} \sum_i \left|B_{r,\text{est},i}\right| A_i
 $$
 
-SSC withholds flux if a mask lacks complete usable field or area samples, though `mean` may still be reported. Compare [4. Magnetic properties](../gallery/magnetism.md) with [4. Magnetic structure and potential fields](../POTENTIAL.md), which remaps onto a local orthographic grid. **All magnetic products are experimental.**
+SSC withholds flux if a mask lacks complete usable field or area samples, though `mean` may still be reported. Compare [catalogue magnetic measurements](../guide/analyse.md#1-explore-available-measurements) with [4. Magnetic structure and potential fields](../POTENTIAL.md), which remaps onto a local orthographic grid. **All magnetic products are experimental.**
 
 ## Reference observation
 
