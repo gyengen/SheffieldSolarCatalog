@@ -1,5 +1,9 @@
 # Changes
 
+## 0.2.0.dev34 · 22 December 2026
+
+- Refine the AI and Scientific Integrity statement: distinguish agent-facing scientific guidance from instruction manipulation, acknowledge that its effectiveness remains untested, and recognise the continuing value of skilled scientific software development. No changes to scientific methods or runtime behaviour.
+
 ## 0.2.0.dev33 · 22 December 2026
 
 - Present SSC’s five principles for AI and scientific integrity on the section overview with accessible icons. No changes to scientific methods or runtime behaviour.

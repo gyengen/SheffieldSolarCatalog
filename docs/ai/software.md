@@ -4,7 +4,7 @@
 
 Artificial intelligence is making the implementation of algorithms, generation of source code and construction of computational workflows increasingly accessible and inexpensive.
 
-Writing functioning code remains necessary, but it is no longer a sufficient measure of the value of research software. Generating a program is not equivalent to establishing its scientific validity.
+Algorithm design, numerical implementation and software architecture remain skilled and valuable work. As routine code generation becomes less expensive, however, generating a working program is not equivalent to establishing its scientific validity. The effort required to establish confidence in scientific results remains substantial.
 
 The value of scientific software increasingly resides in:
 

@@ -1,6 +1,6 @@
 # AI and Scientific Integrity
 
-Artificial intelligence is transforming how scientific software is developed. As generating code becomes easier and less expensive, the value of critically evaluated, documented and reproducible software increases.
+Artificial intelligence is transforming how scientific software is developed. As routine code generation becomes easier and less expensive, the relative importance of critical evaluation, documentation and reproducibility increases.
 
 The Sheffield Solar Catalog (SSC) embraces AI-assisted research and software development while recognising that scientific accountability remains with the researcher. Executable code is not, by itself, evidence of scientific validity.
 
