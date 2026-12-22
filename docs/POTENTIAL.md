@@ -1,6 +1,6 @@
 # 4. Magnetic structure and potential fields
 
-**Experimental.** All photospheric magnetic diagnostics and modelled coronal fields are subject to the caveats in [4. Known limitations](KNOWN_ISSUES.md#scientific-validation).
+**Experimental.** All photospheric magnetic diagnostics and modelled coronal fields are subject to the caveats in [3. Known limitations](KNOWN_ISSUES.md#scientific-validation).
 
 This optional research preview estimates a local current-free (potential) magnetic field above an active region from the radial approximation to HMI line-of-sight magnetograms. Every elevated field value is a model prediction—geometric heights do not correspond to specific spectral emission layers, and fixed footprints do not trace magnetic field lines.
 

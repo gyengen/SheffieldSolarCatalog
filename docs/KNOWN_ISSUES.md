@@ -1,4 +1,4 @@
-# 4. Known limitations
+# 3. Known limitations
 
 Before using SSC outputs in a scientific publication, review what has been verified numerically and what remains experimental or pending independent validation.
 

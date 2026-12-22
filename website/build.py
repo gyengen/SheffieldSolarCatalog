@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "build" / "website"
 DOCS = OUT / "docs"
 REPO = "https://github.com/gyengen/SheffieldSolarCatalog"
-TUTORIALS = ("01_catalogue", "02_validation")
+TUTORIALS = ("01_catalogue",)
 API = {
     "setup": (
         "Setup and verification",
@@ -40,7 +40,7 @@ API = {
 
 
 def notebooks():
-    """Execute only the two trusted offline examples in private, disposable directories."""
+    """Execute the trusted offline example in a private, disposable directory."""
     for name in TUTORIALS:
         path = ROOT / "examples" / (name + ".ipynb")
         with tempfile.TemporaryDirectory() as work:
