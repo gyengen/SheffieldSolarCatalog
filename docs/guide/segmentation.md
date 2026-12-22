@@ -29,6 +29,16 @@ plt.show()
 print(observation.spots())
 ```
 
+The following is an excerpt of the measured reference catalogue for this observation (first three of 28 whole spots, selected columns and rounded values):
+
+| `spot_id` | `lat_deg` | `lon_deg` | `area_msh` | `unsigned_flux_mx` | `quality_flags` |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| 1 | 12.80 | 159.97 | 0.11 | 2.770e18 | unsplit |
+| 2 | 13.35 | 158.38 | 45.95 | 1.148e21 | ok |
+| 3 | 15.03 | 160.55 | 388.40 | 8.504e21 | ok |
+
+Positions are Stonyhurst latitude and Carrington longitude in degrees. Area is measured in millionths of a solar hemisphere (MSH); unsigned magnetic flux is in maxwells (Mx) and is experimental. This excerpt is from the reference run, not a fixed expected output: results can vary with the SSC version and model settings.
+
 The timestamp is the actual HMI continuum exposure start (`DATE-OBS`), not the nominal UTC request time of `11:59:23`. If this observation is unavailable in your run, inspect `catalog.select(noaa=13354).times` and select an available exposure.
 
 `select()` returns a filtered catalogue (`CatalogIndex`), even when selecting a single observation. Indexing it with `[0]` retrieves the first `SunspotGroup` object, which contains the region's images and segmentation. For this reference observation, NOAA 13354 corresponds to HARP 9729.
