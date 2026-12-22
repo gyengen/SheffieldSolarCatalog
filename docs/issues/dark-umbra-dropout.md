@@ -59,4 +59,4 @@ By contrast, `soft_25_35` removes the intensity collision *before* inference so 
 
 ---
 
-**See also:** [2. Sunspot segmentation](../MODEL_CARD.md) · [4. Known limitations](../KNOWN_ISSUES.md) · [8. Images and segmentation](../gallery/images.md#visualising-active-region-evolution)
+**See also:** [2. Sunspot segmentation](../MODEL_CARD.md) · [4. Known limitations](../KNOWN_ISSUES.md) · [3. Inspect the segmentation](../guide/segmentation.md#visualising-active-region-evolution)
