@@ -131,7 +131,7 @@ This is a simple inspection movie. SSC plots individual cutouts, so the region c
 
 ### Example: extended observation sequence
 
-The following separately prepared movie follows NOAA 13354 from 26 June to 3 July 2023 using 74 observations, a longer sequence than the short workflow above. Switch views without losing the observation time, or pause and step through the sequence.
+The following separately prepared movie follows NOAA 13354 from 26 June to 3 July 2023 using 74 observations, a longer sequence than the short workflow above. The continuum, magnetogram and segmentation are displayed together and synchronised in time. Play, pause or step through the sequence.
 
 <iframe src="../assets/noaa-13354-player.html" title="NOAA 13354 continuum, radial magnetic field and SSC segmentation" loading="lazy" style="border:0;width:100%;height:clamp(490px,78vh,810px);display:block"></iframe>
 
