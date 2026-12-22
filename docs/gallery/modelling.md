@@ -4,6 +4,8 @@
 
 How does the modelled horizontal magnetic field change with height above an active region? Reopen the saved catalogue and run an experimental planar potential-field extrapolation on CPU without rerunning U-Net inference.
 
+Read [2. Limitations of magnetic field extrapolation](../issues/magnetic-extrapolation.md) before interpreting this example. This active-region demonstration is not a validation on a simple, isolated, near-disc-centre spot.
+
 ## Compute the model
 
 Run from the workspace containing `july/` and the original `hmi/` FITS directory (created in [4. Online example](../start/online.md)). `extrapolate()` reads the raw magnetogram from `hmi/` on demand.

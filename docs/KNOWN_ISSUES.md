@@ -32,6 +32,8 @@ The U-Net uses per-image min/max scaling and can be sensitive to extreme pixel v
 - **Solar radius convention:** Physical areas (`area_km2`), magnetic fluxes, and orthographic potential-field grids all use the IAU 2015 nominal solar radius ($695{,}700\,\text{km}$, recorded in `AREARAD` and `solar_radius_km`), while WCS pixel-to-sky transforms use each FITS header's `RSUN_REF` (`696,000 km` for HMI). Expect a `0.086%` difference in `area_km2` and flux compared with `696,000 km` catalogues such as HMI SHARP (`area_msh` and `area_deg2` are radius-independent).
 - **Magnetic projection:** Line-of-sight-to-radial conversion uses a parallel-ray approximation ($p$) at each pixel, while the finite-distance centroid cosine ($\mu$) is stored separately (see [3. Area, coordinates, and magnetic flux](science/measurements.md#from-the-los-magnetogram-to-flux)). Magnetic accuracy remains unverified, particularly near the limb and in strongly inclined fields.
 
+For practical observation selection, temporal studies and the limits of potential fields in complex or flaring active regions, see [2. Limitations of magnetic field extrapolation](issues/magnetic-extrapolation.md).
+
 ## What remains to be tested
 
 The [reference measurements](guide/analyse.md) demonstrate a single exposure (1 July 2023) and cannot establish completeness, false-detection rates, or population biases. Evaluate those separately against independent annotations across spot sizes, viewing angles, and active regions, keeping unresolved (`unsplit`) detections distinct from missed detections and noting how reference catalogues treat pores and shared penumbrae.
