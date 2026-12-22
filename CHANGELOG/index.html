@@ -2941,6 +2941,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#010" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.1.0
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3328,6 +3339,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#010" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.1.0
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3520,6 +3542,7 @@
 </ul>
 <h2 id="020dev4">0.2.0.dev4<a class="headerlink" href="#020dev4" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong>Retrospective context for the 0.2 development series:</strong> SSC moved away from the centrally hosted catalogue and interactive web application towards a distributable research library. The primary product became the scientific source code and reproducible workflow, enabling researchers to generate, inspect and verify their own catalogues locally from original observations. The website became a documentation resource rather than an interactive data centre.</li>
 <li>Added validated plans, a command line, a synthetic offline example, local streaming, status summaries and explicit missing-slot records.</li>
 <li>Made fresh runs non-destructive and added per-attempt product directories, recoverable snapshots, integrity verification, raw-file relinking and a cleanup preview.</li>
 <li>Preserved invalid pixels through rotation and added quality flags, valid counts, physical units and HARP-aware feature keys with fractional timestamps.</li>
@@ -3528,6 +3551,14 @@
 <li>Added execution records, machine-readable schemas, tests, benchmark scripts and release documentation.</li>
 <li>Preserve earlier catalogues in their original directories. Schema 2.0 uses a fresh streaming index; legacy <code>group.penumbra</code> remains the outer outline.</li>
 </ul>
+<h2 id="010">0.1.0<a class="headerlink" href="#010" title="Permanent link">&para;</a></h2>
+<p><strong>Retrospective designation for the predecessor project.</strong> This version number summarises the original Sheffield Solar Catalog on which the current SSC library was built; it does not represent a historically tagged software release.</p>
+<ul>
+<li>The original project focused on large-scale sunspot data production, maintaining a central catalogue and providing access through an interactive online website and data service.</li>
+<li>Sustaining central processing, data storage and the web application required substantial ongoing resources and maintenance effort. This placed competing demands on the time available for scientific validation, transparent measurement definitions and reproducibility.</li>
+<li>The experience informed the subsequent 0.2 development series: distribute the scientific software rather than primarily distributing pre-generated data, and enable researchers to produce and evaluate catalogues on demand using their own computing resources. The current website supports this approach through scientific documentation, verification evidence and reproducible research examples.</li>
+</ul>
+<p>The original implementation is retained in the <a href="https://github.com/gyengen/SheffieldSolarCatalog/tree/legacy">legacy branch</a> for historical reference.</p>
 
 
 
