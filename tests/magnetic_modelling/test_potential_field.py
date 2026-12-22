@@ -107,9 +107,10 @@ def test_pil_active_region_and_bipole_scaling():
     xc, yc = (xx - 120) * step, (yy - 120) * step
     z0, sep_true = 5.0, 30.0
     half = sep_true / 2.0
-    bz = 2500.0 * (z0**3) * (
-        ((xc - half) ** 2 + yc**2 + z0**2) ** -1.5
-        - ((xc + half) ** 2 + yc**2 + z0**2) ** -1.5
+    bz = (
+        2500.0
+        * (z0**3)
+        * (((xc - half) ** 2 + yc**2 + z0**2) ** -1.5 - ((xc + half) ** 2 + yc**2 + z0**2) ** -1.5)
     )
     bz_noisy = bz + rng.normal(0.0, 10.0, size=bz.shape)
     roi = np.ones_like(bz, bool)
@@ -120,8 +121,13 @@ def test_pil_active_region_and_bipole_scaling():
     assert abs(m_noisy["pil_length_mm"] - m_clean["pil_length_mm"]) < 1.0
 
     heights = np.concatenate([[0.0], np.arange(1.0, 41.0, 1.0)])
-    bh_clean = [np.hypot(bx[pil_clean], by[pil_clean]).mean() for bx, by, _ in layers(bz, step, heights)]
-    bh_noisy = [np.hypot(bx[pil_noisy], by[pil_noisy]).mean() for bx, by, _ in layers(bz_noisy, step, heights)]
+    bh_clean = [
+        np.hypot(bx[pil_clean], by[pil_clean]).mean() for bx, by, _ in layers(bz, step, heights)
+    ]
+    bh_noisy = [
+        np.hypot(bx[pil_noisy], by[pil_noisy]).mean()
+        for bx, by, _ in layers(bz_noisy, step, heights)
+    ]
     _, c_clean = decay(heights, bh_clean)
     _, c_noisy = decay(heights, bh_noisy)
     assert abs(c_noisy["h15_mm"] - c_clean["h15_mm"]) < 0.3
