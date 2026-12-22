@@ -2635,6 +2635,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#versioning" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Versioning
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#cite-your-analysis" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2688,6 +2699,8 @@
 <li><strong>Jiajia Liu</strong> (<a href="https://orcid.org/0000-0003-2569-1840">ORCID</a>) — University of Science and Technology of China, Hefei, China</li>
 <li><strong>Robertus Erdélyi</strong> (<a href="https://orcid.org/0000-0003-3439-4127">ORCID</a>) — Solar Physics and Space Plasma Research Centre (SP2RC), School of Mathematical and Physical Sciences, The University of Sheffield, UK</li>
 </ul>
+<h2 id="versioning">Versioning<a class="headerlink" href="#versioning" title="Permanent link">&para;</a></h2>
+<p>SSC uses semantic release numbering with Python-compatible development suffixes. Minor versions identify substantial improvements, patch versions identify compatible fixes, and <code>.devN</code> identifies development snapshots towards a release. Before 1.0, incompatible API or catalogue schema changes are identified through minor version increases and documented explicitly. See the <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md#versioning-and-releases">versioning policy</a> and <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CHANGELOG.md">release history</a>.</p>
 <h2 id="cite-your-analysis">Cite your analysis<a class="headerlink" href="#cite-your-analysis" title="Permanent link">&para;</a></h2>
 <p>Record the package version, <code>source_sha256</code>, checkpoint SHA-256 (<code>model.checkpoint_sha256</code>), and <code>run_id</code> from <code>catalog_metadata.json</code>. A catalogue citation identifies the run separately from the software. To obtain the software citation for your installed version, run:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
