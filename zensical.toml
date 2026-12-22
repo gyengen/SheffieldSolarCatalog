@@ -62,7 +62,8 @@ nav = [
     { "4. Known limitations" = "KNOWN_ISSUES.md" }
   ] },
   { "Known issues" = [
-    { "1. Dark-umbra U-Net dropout" = "issues/dark-umbra-dropout.md" }
+    { "1. Dark-umbra U-Net dropout" = "issues/dark-umbra-dropout.md" },
+    { "2. Limitations of magnetic field extrapolation" = "issues/magnetic-extrapolation.md" }
   ] },
   { Performance = "performance.md" },
   { About = [
