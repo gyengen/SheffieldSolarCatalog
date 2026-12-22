@@ -2770,7 +2770,8 @@
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
 </span></code></pre></div>
 <p>SSC acquires the continuum images, magnetograms, and HARP bitmaps for each slot, segments all NOAA-numbered active regions using U-Net and 15% relative-contrast K-means, computes the measurements, and commits each slot incrementally to <code>research-july/</code>.</p>
-<p>Wait until the run finishes, including final report generation. If a long run is interrupted, repeat the exact same request to resume from the last completed observation—see <a href="../../STREAMING/">4. Long runs and recovery</a>.</p>
+<p>Wait until the run finishes, including final report generation. If a long run is interrupted, repeat the exact same request to resume from the last completed observation—see <a href="../../STREAMING/">5. Long runs and recovery</a>.</p>
+<p>Keep both <code>research-july/</code> (the catalogue and saved labels) and <code>hmi/</code> (the original FITS files). In Step 3 you will reopen the catalogue, check its coverage and integrity, then examine the images and masks before using the measurements. No new download or inference is needed.</p>
 <hr />
 <p><a href="../segmentation/">Next: 3. Inspect the segmentation →</a></p>
 

@@ -1085,6 +1085,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#reopen-and-check-the-catalogue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reopen and check the catalogue
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#inspect-a-single-observation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2698,6 +2709,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#reopen-and-check-the-catalogue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reopen and check the catalogue
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#inspect-a-single-observation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2762,44 +2784,55 @@
 
 
 <h1 id="3-inspect-the-segmentation">3. Inspect the segmentation<a class="headerlink" href="#3-inspect-the-segmentation" title="Permanent link">&para;</a></h1>
-<p>After processing a time series in Step 2, reopen the saved catalogue and inspect the images and segmentation before analysing the measurements. Start with one observation, then review the sequence for changes in the detected boundaries.</p>
-<h2 id="inspect-a-single-observation">Inspect a single observation<a class="headerlink" href="#inspect-a-single-observation" title="Permanent link">&para;</a></h2>
-<p>Run from the workspace containing <code>research-july/</code>.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Reopen NOAA 13354 and read integer label masks directly</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">region</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="s2">"research-july"</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">noaa</span><span class="o">=</span><span class="mi">13354</span><span class="p">)</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">group</span> <span class="o">=</span> <span class="n">region</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<p>After <a href="../workflow/">Step 2</a>, the catalogue is saved in <code>research-july/</code> and the input FITS files are in <code>hmi/</code>. Reopen the catalogue in the same workspace. You do not need to download the data or run segmentation again.</p>
+<h2 id="reopen-and-check-the-catalogue">Reopen and check the catalogue<a class="headerlink" href="#reopen-and-check-the-catalogue" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="s2">"research-july"</span><span class="p">)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">coverage</span><span class="p">())</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">failure_table</span><span class="p">())</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">verify</span><span class="p">())</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">whole</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">label_mask</span><span class="p">(</span><span class="s2">"whole_spot"</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">cores</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">label_mask</span><span class="p">(</span><span class="s2">"umbra"</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">outer</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">label_mask</span><span class="p">(</span><span class="s2">"penumbra_only"</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">unresolved</span> <span class="o">=</span> <span class="n">whole</span> <span class="o">&amp;</span> <span class="o">~</span><span class="p">(</span><span class="n">cores</span> <span class="o">|</span> <span class="n">outer</span><span class="p">)</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="c1"># Confirm cores and penumbra_only are disjoint and stay inside whole_spot</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Core/penumbra overlap:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">((</span><span class="n">cores</span> <span class="o">&amp;</span> <span class="n">outer</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">()))</span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Pixels outside whole_spot:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(((</span><span class="n">cores</span> <span class="o">|</span> <span class="n">outer</span><span class="p">)</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">whole</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">()))</span>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Cutout shape:"</span><span class="p">,</span> <span class="n">whole</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">mask</span> <span class="ow">in</span> <span class="p">(</span>
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="p">(</span><span class="s2">"whole_spot"</span><span class="p">,</span> <span class="n">whole</span><span class="p">),</span>
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="p">(</span><span class="s2">"umbra"</span><span class="p">,</span> <span class="n">cores</span><span class="p">),</span>
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="p">(</span><span class="s2">"penumbra_only"</span><span class="p">,</span> <span class="n">outer</span><span class="p">),</span>
-</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    <span class="p">(</span><span class="s2">"unresolved"</span><span class="p">,</span> <span class="n">unresolved</span><span class="p">),</span>
-</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="p">):</span>
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">mask</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">region</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">noaa</span><span class="o">=</span><span class="mi">13354</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Check that verification reports <code>'ok': True</code> and <code>'gaps': 0</code> for a complete run. Investigate missing or failed observations before interpreting a sequence; a gap is not a detection of zero sunspots. See <a href="../../STREAMING/">5. Long runs and recovery</a> if you need to resume the run. Integrity checks do not establish that the segmentation is scientifically correct, so inspect it next.</p>
+<h2 id="inspect-a-single-observation">Inspect a single observation<a class="headerlink" href="#inspect-a-single-observation" title="Permanent link">&para;</a></h2>
+<p>Continue in the same Python session (or append the following code to your inspection script).</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># Select the first available observation of NOAA 13354</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">region</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No observations of NOAA 13354 in this catalogue"</span><span class="p">)</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">group</span> <span class="o">=</span> <span class="n">region</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">whole</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">label_mask</span><span class="p">(</span><span class="s2">"whole_spot"</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">cores</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">label_mask</span><span class="p">(</span><span class="s2">"umbra"</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="n">outer</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">label_mask</span><span class="p">(</span><span class="s2">"penumbra_only"</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="n">unresolved</span> <span class="o">=</span> <span class="n">whole</span> <span class="o">&amp;</span> <span class="o">~</span><span class="p">(</span><span class="n">cores</span> <span class="o">|</span> <span class="n">outer</span><span class="p">)</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="c1"># Confirm cores and penumbra_only are disjoint and stay inside whole_spot</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Core/penumbra overlap:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">((</span><span class="n">cores</span> <span class="o">&amp;</span> <span class="n">outer</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">()))</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Pixels outside whole_spot:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(((</span><span class="n">cores</span> <span class="o">|</span> <span class="n">outer</span><span class="p">)</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">whole</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">()))</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Cutout shape:"</span><span class="p">,</span> <span class="n">whole</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">mask</span> <span class="ow">in</span> <span class="p">(</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>    <span class="p">(</span><span class="s2">"whole_spot"</span><span class="p">,</span> <span class="n">whole</span><span class="p">),</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    <span class="p">(</span><span class="s2">"umbra"</span><span class="p">,</span> <span class="n">cores</span><span class="p">),</span>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>    <span class="p">(</span><span class="s2">"penumbra_only"</span><span class="p">,</span> <span class="n">outer</span><span class="p">),</span>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>    <span class="p">(</span><span class="s2">"unresolved"</span><span class="p">,</span> <span class="n">unresolved</span><span class="p">),</span>
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="p">):</span>
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">mask</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </span></code></pre></div>
 <h2 id="inspect-the-cutout-and-labels">Inspect the cutout and labels<a class="headerlink" href="#inspect-the-cutout-and-labels" title="Permanent link">&para;</a></h2>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># Built-in view of the continuum and contours</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">fig</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Built-in view of the continuum and contours</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">fig</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </span></code></pre></div>
 <p><img alt="Whole-spot outlines in cyan and umbral outlines in pink" src="../../assets/masks.png" /></p>
 <p><em>Illustration: NOAA 13354 on 1 July 2023. Your selected frame may differ.</em></p>
 <p>Check that the contours follow the visible spot boundaries, that umbrae lie inside whole spots, and that unresolved spots are not mistaken for penumbrae. Integer labels identify features; zero denotes background. The pixel counts above are not projection-corrected physical areas.</p>
-<p>For external analysis in other tools, read the <code>WHOLE_SPOT</code>, <code>UMBRA</code>, and <code>PENUMBRA_ONLY</code> FITS extensions directly while preserving the FITS World Coordinate System (WCS) and array orientation (PNG exports are for visual inspection only).</p>
+<p>The label arrays are saved in the catalogue even when FITS products are not exported. For external analysis, if you included <code>"fits"</code> in <code>formats</code> when processing, you can also read the <code>WHOLE_SPOT</code>, <code>UMBRA</code>, and <code>PENUMBRA_ONLY</code> FITS extensions directly while preserving the FITS World Coordinate System (WCS) and array orientation. PNG exports are for visual inspection only.</p>
 <hr />
 <h2 id="accessing-images-and-masks-over-time">Accessing images and masks over time<a class="headerlink" href="#accessing-images-and-masks-over-time" title="Permanent link">&para;</a></h2>
 <p>Each <code>SunspotGroup</code> represents one active region at one observation time. For a single frame, use the <code>group</code> above. For a sequence, iterate over the selection in time order. SSC loads image data from the original FITS files on demand, so keep the raw archive available. The saved labels can be read independently.</p>
@@ -2837,24 +2870,20 @@
 </tr>
 </tbody>
 </table>
-<p>Continue with the <code>research-july/</code> catalogue from <a href="../workflow/">Plan and run a time series</a>.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">region</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="s2">"research-july"</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">noaa</span><span class="o">=</span><span class="mi">13354</span><span class="p">)</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">region</span><span class="p">:</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="c1"># Preserve the maps for their world coordinate systems (WCS).</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">intensity_map</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">cutout</span><span class="p">(</span><span class="s2">"continuum"</span><span class="p">)</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="n">field_map</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">cutout</span><span class="p">(</span><span class="s2">"magnetogram"</span><span class="p">)</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="c1"># These two-dimensional arrays describe the same frame.</span>
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="n">continuum</span> <span class="o">=</span> <span class="n">intensity_map</span><span class="o">.</span><span class="n">data</span>
-</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="n">magnetogram</span> <span class="o">=</span> <span class="n">field_map</span><span class="o">.</span><span class="n">data</span>
-</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="n">spots</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">label_mask</span><span class="p">(</span><span class="s2">"whole_spot"</span><span class="p">)</span>
-</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="n">umbrae</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">label_mask</span><span class="p">(</span><span class="s2">"umbra"</span><span class="p">)</span>
-</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="n">penumbrae</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">label_mask</span><span class="p">(</span><span class="s2">"penumbra_only"</span><span class="p">)</span>
-</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
-</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">time</span><span class="p">,</span> <span class="n">continuum</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">magnetogram</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">spots</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<p>Continue with the same <code>region</code> selection. The example in Step 2 contains three requested hourly observations; only available groups are returned here.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">region</span><span class="p">:</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="c1"># Preserve the maps for their world coordinate systems (WCS).</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">intensity_map</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">cutout</span><span class="p">(</span><span class="s2">"continuum"</span><span class="p">)</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="n">field_map</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">cutout</span><span class="p">(</span><span class="s2">"magnetogram"</span><span class="p">)</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="c1"># These two-dimensional arrays describe the same frame.</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">continuum</span> <span class="o">=</span> <span class="n">intensity_map</span><span class="o">.</span><span class="n">data</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="n">magnetogram</span> <span class="o">=</span> <span class="n">field_map</span><span class="o">.</span><span class="n">data</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="n">spots</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">label_mask</span><span class="p">(</span><span class="s2">"whole_spot"</span><span class="p">)</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    <span class="n">umbrae</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">label_mask</span><span class="p">(</span><span class="s2">"umbra"</span><span class="p">)</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    <span class="n">penumbrae</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">label_mask</span><span class="p">(</span><span class="s2">"penumbra_only"</span><span class="p">)</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">time</span><span class="p">,</span> <span class="n">continuum</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">magnetogram</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">spots</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Each iteration supplies the image arrays and segmentation labels for one frame. Pass them to your preferred plotting or animation tool to create an inspection video. Use consistent intensity and magnetic-field scales and retain the observation timestamps. The cutout size and position can change between observations. For a steady view, use the maps’ WCS to place each frame on a common solar grid. Use nearest-neighbour sampling for integer masks to preserve their labels. Component numbers identify features within a frame and can change between frames.</p>
 <h2 id="visualising-active-region-evolution">Visualising active-region evolution<a class="headerlink" href="#visualising-active-region-evolution" title="Permanent link">&para;</a></h2>
@@ -2871,6 +2900,7 @@
 <p>Each observation lasts one sixth of a second. The sampling interval changes from six hours to one hour on 1 July at 00:00 TAI. The movie therefore covers less solar time per second after that point. Timestamps show nominal record times converted to UTC.</p>
 <p><em>Observations courtesy of NASA/SDO and the HMI science team.</em></p>
 <p><strong>See also:</strong> <a href="../../DATA_DICTIONARY/#images-and-provenance">FITS labels and coordinate grids</a></p>
+<p>Once you have checked the available frames and noted any segmentation or coverage problems, continue with the same catalogue in Step 4. Visual inspection is a quality-control step, not a guarantee of measurement accuracy.</p>
 <p><a href="../analyse/">Next: 4. Analyse and export →</a></p>
 
 
