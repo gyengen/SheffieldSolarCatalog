@@ -10,7 +10,7 @@ hide: [navigation, toc]
 <div class="eyebrow"><span></span> Solar physics &nbsp; / &nbsp; Python library</div>
 <h1>Sheffield<br>Solar Catalog</h1>
 <p>Measure sunspot positions, shapes, brightness and magnetic flux from SDO/HMI observations. Trace each result back to its image and mask.</p>
-<div class="actions"><a class="primary" href="start/">Get started <span aria-hidden="true">→</span></a><a href="gallery/">Explore examples</a></div>
+<div class="actions"><a class="primary" href="start/">Get started <span aria-hidden="true">→</span></a><a href="guide/">Research workflow</a></div>
 <div class="release">Under development &nbsp; · &nbsp; SSC @VERSION@ &nbsp; · &nbsp; Python 3.10+<br><a href="about/licensing/">Core licence · BSD-2-Clause and model terms</a></div>
 </div>
 <figure class="scope">
@@ -68,7 +68,7 @@ hide: [navigation, toc]
 <a href="DATA_DICTIONARY/#images-and-provenance"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span><strong>Images and segmentation</strong>Continuum images, magnetic maps, labelled masks, feature contours and solar coordinate grids.</span></a>
 </div>
 <div class="formats"><strong>Export formats</strong><span>CSV</span><span>SQLite</span><span>Parquet</span><span>FITS</span><span>PNG</span><span>PDF</span><span>HTML</span></div>
-<div class="output-links"><a href="DATA_DICTIONARY/">Explore all measurements →</a><a href="gallery/#real-hmi-observation">Explore HMI examples →</a></div>
+<div class="output-links"><a href="DATA_DICTIONARY/">Explore all measurements →</a><a href="guide/analyse/">Explore HMI measurements →</a></div>
 <p class="caution">Magnetic measurements and modelling products are experimental.</p>
 </div>
 </section>
@@ -77,8 +77,7 @@ hide: [navigation, toc]
 <div class="routes">
 <a href="start/"><strong>Getting started</strong>Install SSC and the model, verify your setup, and run your first examples.</a>
 <a href="guide/"><strong>Research workflow</strong>Process HMI observations, analyse a time series and reproduce your research.</a>
-<a href="gallery/"><strong>Examples</strong>Explore SSC scientific measurements in Python.</a>
-<a href="gallery/noaa-13354/"><strong>Case studies</strong>Compare SSC measurements of magnetic evolution and sunspot growth with published findings.</a>
+<a href="gallery/"><strong>Case studies</strong>Compare SSC measurements with published findings and explore magnetic field modelling.</a>
 <a href="science/"><strong>Scientific methods</strong>Follow the image alignment, segmentation and measurement calculations.</a>
 <a href="api/"><strong>Python API</strong>Find public functions, classes, signatures and worked examples.</a>
 <a href="reference/"><strong>Reference</strong>Configuration options, run parameters and data dictionary definitions.</a>
