@@ -1,8 +1,10 @@
-# 6. Magnetic field modelling
+# 3. Magnetic field modelling
+
+**Exploratory case study — in development.** This demonstration is not a reproduction of a published result or independent scientific verification.
 
 How does the modelled horizontal magnetic field change with height above an active region? Reopen the saved catalogue and run an experimental planar potential-field extrapolation on CPU without rerunning U-Net inference.
 
-## Run the example
+## Compute the model
 
 Run from the workspace containing `july/` and the original `hmi/` FITS directory (created in [4. Online example](../start/online.md)). `extrapolate()` reads the raw magnetogram from `hmi/` on demand.
 
@@ -22,7 +24,7 @@ print(profile[[
 ]].to_string(index=False))
 ```
 
-## Read the result
+## Inspect the height profile
 
 ![Mean modelled horizontal field by height for NOAA 13354](../assets/profile.svg)
 
@@ -36,4 +38,4 @@ Notice that `quality_flags` reports `wide_planar_domain` and `flux_imbalance`: t
 
 **See also:** [4. Magnetic structure and potential fields](../POTENTIAL.md#data-products-and-model-quality-flags)
 
-[All examples](index.md) · <a href="hmi_examples.ipynb" download>Download examples 1–8</a> · [Next: 7. Quality and reproducibility →](quality.md)
+[All case studies](index.md) · [← Sunspot group growth](noaa-13354-growth.md) · [Next → Scientific methods](../science/index.md)
