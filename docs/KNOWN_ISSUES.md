@@ -34,6 +34,6 @@ The U-Net uses per-image min/max scaling and can be sensitive to extreme pixel v
 
 ## What remains to be tested
 
-The [Examples](gallery/index.md#real-hmi-observation) demonstrate a single exposure (1 July 2023) and cannot establish completeness, false-detection rates, or population biases. Evaluate those separately against independent annotations across spot sizes, viewing angles, and active regions, keeping unresolved (`unsplit`) detections distinct from missed detections and noting how reference catalogues treat pores and shared penumbrae.
+The [reference measurements](guide/analyse.md) demonstrate a single exposure (1 July 2023) and cannot establish completeness, false-detection rates, or population biases. Evaluate those separately against independent annotations across spot sizes, viewing angles, and active regions, keeping unresolved (`unsplit`) detections distinct from missed detections and noting how reference catalogues treat pores and shared penumbrae.
 
 See [1. Verification results](../VERIFICATION.md#interpretation) for the scope of recorded checks and [2. Running the test suite](../TESTING.md) to inspect skipped checks on your machine.
