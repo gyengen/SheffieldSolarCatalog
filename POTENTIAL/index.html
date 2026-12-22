@@ -491,6 +491,8 @@
       
         
       
+        
+      
     
     
     
@@ -2149,6 +2151,8 @@
       
         
       
+        
+      
     
     
     
@@ -2208,6 +2212,33 @@
     
   
   1. Dark-umbra U-Net dropout
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../issues/magnetic-extrapolation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. Limitations of magnetic field extrapolation
 
     
   </span>
@@ -2493,6 +2524,7 @@
 <h1 id="4-magnetic-structure-and-potential-fields">4. Magnetic structure and potential fields<a class="headerlink" href="#4-magnetic-structure-and-potential-fields" title="Permanent link">&para;</a></h1>
 <p><strong>Experimental.</strong> All photospheric magnetic diagnostics and modelled coronal fields are subject to the caveats in <a href="../KNOWN_ISSUES/#scientific-validation">4. Known limitations</a>.</p>
 <p>This optional research preview estimates a local current-free (potential) magnetic field above an active region from the radial approximation to HMI line-of-sight magnetograms. Every elevated field value is a model prediction—geometric heights do not correspond to specific spectral emission layers, and fixed footprints do not trace magnetic field lines.</p>
+<p>Before selecting observations or interpreting height-dependent diagnostics, read <a href="../issues/magnetic-extrapolation/">2. Limitations of magnetic field extrapolation</a>, including the recommended viewing-angle and magnetic-complexity selection criteria.</p>
 <h2 id="planar-potential-field-equations">Planar potential-field equations<a class="headerlink" href="#planar-potential-field-equations" title="Permanent link">&para;</a></h2>
 <p>In a current-free half-space above a plane, writing <span class="arithmatex">\(\mathbf{B} = -\nabla \psi\)</span> with <span class="arithmatex">\(\nabla \cdot \mathbf{B} = 0\)</span> yields Laplace's equation <span class="arithmatex">\(\nabla^2 \psi = 0\)</span>. Taking the 2D horizontal Fast Fourier Transform (FFT) of the lower-boundary vertical field <span class="arithmatex">\(B_z(x, y, 0)\)</span> with horizontal wavevector <span class="arithmatex">\(\mathbf{k} = (k_x, k_y)\)</span> and <span class="arithmatex">\(k = |\mathbf{k}|\)</span>:</p>
 <div class="arithmatex">\[

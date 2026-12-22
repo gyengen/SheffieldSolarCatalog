@@ -491,6 +491,8 @@
       
         
       
+        
+      
     
     
     
@@ -2171,6 +2173,8 @@
       
         
       
+        
+      
     
     
     
@@ -2230,6 +2234,33 @@
     
   
   1. Dark-umbra U-Net dropout
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../issues/magnetic-extrapolation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. Limitations of magnetic field extrapolation
 
     
   </span>
@@ -2589,6 +2620,7 @@
 <li><strong>Solar radius convention:</strong> Physical areas (<code>area_km2</code>), magnetic fluxes, and orthographic potential-field grids all use the IAU 2015 nominal solar radius (<span class="arithmatex">\(695{,}700\,\text{km}\)</span>, recorded in <code>AREARAD</code> and <code>solar_radius_km</code>), while WCS pixel-to-sky transforms use each FITS header's <code>RSUN_REF</code> (<code>696,000 km</code> for HMI). Expect a <code>0.086%</code> difference in <code>area_km2</code> and flux compared with <code>696,000 km</code> catalogues such as HMI SHARP (<code>area_msh</code> and <code>area_deg2</code> are radius-independent).</li>
 <li><strong>Magnetic projection:</strong> Line-of-sight-to-radial conversion uses a parallel-ray approximation (<span class="arithmatex">\(p\)</span>) at each pixel, while the finite-distance centroid cosine (<span class="arithmatex">\(\mu\)</span>) is stored separately (see <a href="../science/measurements/#from-the-los-magnetogram-to-flux">3. Area, coordinates, and magnetic flux</a>). Magnetic accuracy remains unverified, particularly near the limb and in strongly inclined fields.</li>
 </ul>
+<p>For practical observation selection, temporal studies and the limits of potential fields in complex or flaring active regions, see <a href="../issues/magnetic-extrapolation/">2. Limitations of magnetic field extrapolation</a>.</p>
 <h2 id="what-remains-to-be-tested">What remains to be tested<a class="headerlink" href="#what-remains-to-be-tested" title="Permanent link">&para;</a></h2>
 <p>The <a href="../guide/analyse/">reference measurements</a> demonstrate a single exposure (1 July 2023) and cannot establish completeness, false-detection rates, or population biases. Evaluate those separately against independent annotations across spot sizes, viewing angles, and active regions, keeping unresolved (<code>unsplit</code>) detections distinct from missed detections and noting how reference catalogues treat pores and shared penumbrae.</p>
 <p>See <a href="../VERIFICATION/#interpretation">1. Verification results</a> for the scope of recorded checks and <a href="../TESTING/">2. Running the test suite</a> to inspect skipped checks on your machine.</p>
