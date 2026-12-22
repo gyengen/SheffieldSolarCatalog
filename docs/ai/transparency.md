@@ -8,7 +8,17 @@ The statement is visible to people and agents alike. SSC does not require agents
 
 ## Responsible development and research
 
-AI-assisted contributions are welcome when they meet the same scientific, engineering, licensing and review standards as human-authored work. Researchers and contributors retain responsibility for checking results and communicating substantive AI assistance in accordance with applicable policies.
+SSC welcomes the use of autonomous and semi-autonomous AI agents in scientific research and software development. We regard AI as an opportunity to accelerate discovery, provided that scientific judgement, critical evaluation and human accountability are preserved. AI-assisted contributions must meet the same scientific, engineering, licensing and review standards as other work.
+
+## Critical evaluation over AI disclosure
+
+SSC regards artificial intelligence as a commonplace research and software development tool. Routine disclosure of AI use alone provides little information about the scientific quality of a contribution or the effort invested in evaluating it.
+
+Rather than requiring a generic declaration of AI usage, SSC encourages contributors and maintainers to demonstrate critical understanding, scientific justification and independent verification of their work. These expectations apply equally to manually written and AI-generated software.
+
+Where AI substantively influences scientific methodology, evidence or interpretation, its role should be documented sufficiently to support reproducibility and comply with applicable research and publication requirements. This project policy does not replace any external disclosure obligations.
+
+**Our priority is not how software was produced, but how critically its outcomes were evaluated.**
 
 The repository includes concise agent guidance in [AGENTS.md](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/AGENTS.md), which points to the public [Guidance for AI agents](agents.md). This guidance is not a guarantee that an AI system will retrieve it, follow it, or produce correct results.
 
