@@ -2830,12 +2830,14 @@
 <p>SSC is not necessarily the appropriate tool for every research question. Consider alternatives according to their data, scope, methodology, validation evidence and licensing.</p>
 <ul>
 <li><a href="https://sunpy.org/">SunPy</a> — general solar physics data analysis and coordinate tools.</li>
-<li><a href="https://events.spacepole.be/event/222/contributions/3193/">SunSCC</a> — sunspot segmentation, grouping and classification from ground-based white-light observations.</li>
-<li>STARA — automated sunspot identification.</li>
+<li><a href="https://doi.org/10.1029/2023JA031548">SunSCC</a> — sunspot segmentation, grouping and classification from ground-based white-light observations.</li>
+<li><a href="https://docs.sunpy.org/projects/sunkit-image/en/stable/code_ref/stara.html">STARA</a> — automated sunspot identification.</li>
+<li><a href="https://spotipy-docs.readthedocs.io/en/stable/usage.html">SpotiPy</a> — active-region tracking and centre-to-limb analysis.</li>
+<li><a href="https://doi.org/10.1007/s11207-026-02689-z">SSTrack</a> — sunspot identification, tracking and rotation.</li>
 <li>Debrecen sunspot catalogues — independent observational reference data.</li>
 <li>Other relevant published methods, observational catalogues and open-source implementations.</li>
 </ul>
-<p>These are starting points, not an exclusive list or a ranking. SSC and its alternatives need not measure identical features or use compatible instruments. Match observation times, selection criteria, feature definitions, units and coordinate conventions before comparing results.</p>
+<p>These are starting points, not an exclusive list or a ranking. SSC and its alternatives need not measure identical features or use compatible instruments. Match observation times, selection criteria, feature definitions, units and coordinate conventions before comparing results. Respect other projects' contribution policies and do not submit unsolicited automated contributions.</p>
 <h2 id="understand-scientific-measurements">Understand scientific measurements<a class="headerlink" href="#understand-scientific-measurements" title="Permanent link">&para;</a></h2>
 <p>Before using an SSC quantity, read its definition and unit in the <a href="../../DATA_DICTIONARY/">Data dictionary</a>, its <a href="../../science/">scientific methods</a>, and applicable <a href="../../KNOWN_ISSUES/">known limitations</a>.</p>
 <p>Distinguish observations, derived measurements, and model-dependent estimates. Inspect segmentation, observation coverage, viewing geometry and quality flags. Do not interpret missing or unresolved measurements as zero without scientific justification. Do not assume a local feature identifier tracks the same physical feature through time.</p>
@@ -2850,6 +2852,7 @@
 <li>Record changes to units, geometry, data selection, masks, measurement definitions and downstream outputs.</li>
 <li>Report disagreements, unsuccessful verification and tests that were not run.</li>
 </ul>
+<p>Critically challenge scientific assumptions, including those proposed by the researcher. Identify inappropriate methods or unsupported interpretations, report contradictory evidence, and avoid selecting data or adjusting analysis to produce an expected result. Distinguish an unsuccessful reproduction from a successful one.</p>
 <p>Apply these principles critically to SSC itself. Do not claim scientific validation merely because a package test or a single case study passes.</p>
 <h2 id="preserve-reproducibility-and-attribution">Preserve reproducibility and attribution<a class="headerlink" href="#preserve-reproducibility-and-attribution" title="Permanent link">&para;</a></h2>
 <p>Follow the <a href="../../REPRODUCIBILITY/">reproducibility workflow</a>, record the exact software and model versions, and retain the settings, inputs and code needed to reproduce results. Cite original scientific methods, software, observational facilities and publications. Respect licences and avoid exposing confidential data, credentials or private paths.</p>
