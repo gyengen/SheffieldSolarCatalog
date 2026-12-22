@@ -36,7 +36,7 @@ from .potential import PotentialField
 from .publication import cite, load_config
 from .verification import self_test
 
-__version__ = "0.2.0.dev30"
+__version__ = "0.2.0.dev31"
 
 __all__ = [
     "Catalog",
