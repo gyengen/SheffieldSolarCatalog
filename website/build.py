@@ -233,51 +233,6 @@ def check_dictionary():
         raise ValueError("Check feature column coverage in DATA_DICTIONARY.md")
 
 
-def observation_notebook():
-    """Package the gallery code without requiring network or HMI data in CI."""
-    text = (DOCS / "gallery/index.md").read_text(encoding="utf-8")
-    slugs = re.findall(r"\[\*\*\d+\. [^\]]+\*\*\]\((\w+)\.md\)", text)
-    if not slugs:
-        slugs = re.findall(r"^\d+\. \[.*?\]\((\w+)\.md\)", text, re.MULTILINE)
-    if len(set(slugs)) != 7 or len(slugs) != 7:
-        raise ValueError("Expected seven distinct HMI examples")
-    cells = []
-
-    def add(kind, source):
-        cell = kind(source.strip())
-        cell.id = f"ssc-hmi-{len(cells):02d}"
-        cells.append(cell)
-
-    add(
-        nbformat.v4.new_markdown_cell,
-        """# Sheffield Solar Catalog · One HMI observation
-
-Run [4. Online example](https://gyengen.github.io/SheffieldSolarCatalog/start/online/) before starting.
-Open this notebook in the directory containing `july/` and keep the original `hmi/` FITS files for Examples 6 and 7.
-Each section runs independently. Reference numbers come from the 1 July 2023 observation (NOAA 13354, HARP 9729, CPU U-Net run).
-Magnetic products are experimental.
-""",
-    )
-    for number, slug in enumerate(slugs, 1):
-        source = (DOCS / "gallery" / (slug + ".md")).read_text(encoding="utf-8")
-        intro, example = source.split("## Run the example", 1)
-        # Only the single-observation example belongs in the shared notebook.
-        example = example.split("## Read the result", 1)[0]
-        (code,) = re.findall(r"^```python\n(.*?)^```", example, re.MULTILINE | re.DOTALL)
-        ast.parse(code)
-        heading_and_intro = re.sub(r"^#\s+(?:\d+\.\s+)?", "", intro.strip(), count=1)
-        add(nbformat.v4.new_markdown_cell, f"## {number}. " + heading_and_intro)
-        add(nbformat.v4.new_code_cell, code)
-        result = source.split("## Read the result", 1)[1]
-        result = re.split(r"\n\n(?:---|\*\*See also|\s*\[)", result, maxsplit=1)[0]
-        result = re.sub(r"^!\[.*?\]\(.*?\)\n\n(?:\*.*?\*\n\n)?", "", result.strip())
-        result = re.sub(r"\[([^]]+)\]\(\w+\.md\)", r"\1", result)
-        add(nbformat.v4.new_markdown_cell, "**Reference run**\n\n" + result)
-    book = nbformat.v4.new_notebook(cells=cells)
-    nbformat.validate(book)
-    nbformat.write(book, OUT / "site/gallery/hmi_examples.ipynb")
-
-
 def check_links(root):
     """Check page links, anchors, downloads and local assets without network access."""
     pages = {}
@@ -337,7 +292,11 @@ def main():
     shutil.copyfile(ROOT / "zensical.toml", OUT / "zensical.toml")
     shutil.copytree(ROOT / "ssc", OUT / "ssc", ignore=shutil.ignore_patterns("__pycache__"))
     for name in ("VERIFICATION", "TESTING", "CHANGELOG"):
-        shutil.copyfile(ROOT / (name + ".md"), DOCS / (name + ".md"))
+        content = (ROOT / (name + ".md")).read_text(encoding="utf-8")
+        if name == "CHANGELOG":
+            # Website release history displays versions, not release dates.
+            content = re.sub(r"^(## \d+\.\d+\.\d+(?:\.dev\d+)?) · [^\n]+$", r"\1", content, flags=re.MULTILINE)
+        (DOCS / (name + ".md")).write_text(content, encoding="utf-8")
 
     # Render the same licence shipped in the source archive and wheel.
     with (DOCS / "about/licensing.md").open("a", encoding="utf-8") as page:
@@ -387,7 +346,6 @@ def main():
         shutil.copyfile(ROOT / "examples" / dest.name, dest)
 
     check_dictionary()
-    observation_notebook()
     check_links(OUT / "site")
 
 
