@@ -18,7 +18,7 @@ $$
 
 Shorter spatial scales decay exponentially faster with height $h$ (in megametres, Mm). The uniform ($k = 0$) vertical mode is retained and persists aloft, making results sensitive to net flux in the padded domain; self-conjugate Nyquist derivative terms are zeroed. A potential field cannot measure electric currents or free magnetic energy.
 
-For worked Python examples and options, see [3. Magnetic field modelling (exploratory)](gallery/modelling.md) and [`ssc.PotentialField`](api/types.md#ssc.PotentialField).
+For a quantitative sanity check against published potential-field studies, see [3. Magnetic field extrapolation: Critical height and polarity separation](gallery/modelling.md), and for configuration options see [`ssc.PotentialField`](api/types.md#ssc.PotentialField).
 
 ## Local orthographic grid and boundary conditions
 
@@ -27,8 +27,8 @@ For worked Python examples and options, see [3. Magnetic field modelling (explor
 
 ## PIL diagnostics and decay index
 
-- **Polarity inversion lines (PILs):** Identified as the zero contour of $B_z(x, y, 0)$ after Gaussian smoothing with $\sigma = 1\,\text{Mm}$. Strong PIL segments satisfy smoothed horizontal gradient $|\nabla_h B_z| \ge 50\,\text{G/Mm}$, and `near_strong_pil_flux_mx` sums unsigned radial flux within `15 Mm` of rasterised strong segments (an operational metric, not the Schrijver $R$ parameter).
-- **Decay index $n(h)$:** Evaluates the mean horizontal field $\overline{B}_h(h)$ along photospheric PIL midpoints and computes three-point derivatives on the log-height grid:
+- **Polarity inversion lines (PILs):** Identified as the zero contour of $B_z(x, y, 0)$ after Gaussian smoothing with $\sigma = 1\,\text{Mm}$ across the full HARP ROI (including peripheral weak-field regions). Strong PIL segments satisfy smoothed horizontal gradient $|\nabla_h B_z| \ge 50\,\text{G/Mm}$, and `near_strong_pil_flux_mx` sums unsigned radial flux within `15 Mm` of rasterised strong segments (an operational metric, not the Schrijver $R$ parameter).
+- **Decay index $n(h)$:** Evaluates the mean horizontal field $\overline{B}_h(h)$ along all photospheric PIL midpoints in the ROI and computes three-point derivatives on the log-height grid (for comparisons with published central-PIL studies, see the note in [Case Study 3](gallery/modelling.md#what-this-sanity-check-verifies)):
 
 $$
 n(h) = -\frac{\mathrm{d}\ln \overline{B}_h(h)}{\mathrm{d}\ln h}

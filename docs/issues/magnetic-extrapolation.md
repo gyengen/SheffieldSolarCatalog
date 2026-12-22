@@ -85,4 +85,4 @@ SSC prioritises computational accessibility and reproducibility. Extrapolated fi
 - Wiegelmann & Sakurai (2021). [Solar force-free magnetic fields](https://doi.org/10.1007/s41116-020-00027-4). *Living Reviews in Solar Physics*, 18, 1.
 - Leka, Barnes & Wagner (2017). [Evaluating (and Improving) Estimates of the Solar Radial Magnetic Field Component from Line-of-Sight Magnetograms](https://arxiv.org/abs/1701.04836).
 
-[Magnetic structure and potential fields](../POTENTIAL.md) · [Magnetic field modelling case study](../gallery/modelling.md)
+[Magnetic structure and potential fields](../POTENTIAL.md) · [Critical height and polarity separation case study](../gallery/modelling.md)
