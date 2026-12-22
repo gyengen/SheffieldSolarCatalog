@@ -1,6 +1,6 @@
 # Research workflow
 
-Move from a single test observation to a complete scientific workflow: set up your personal defaults, plan and run a multi-observation time series, inspect and export results, recover interrupted jobs, and reproduce your study.
+Move from a single test observation to a complete scientific workflow: set up your personal defaults, plan and run a multi-observation time series, inspect the segmentation, then analyse and export the measurements. The final steps explain recovery, reproducibility and a worked example.
 
 ## Before you begin
 
@@ -12,8 +12,8 @@ Complete [Getting started](../start/index.md) so you have an active `ssc` Conda 
 | --- | --- | --- |
 | [**1. Typical setup**](setup.md) | Set personal defaults and environment overrides. | Save reusable preferences with `ssc.configure()`, understand precedence rules, and configure shared machines via environment variables. |
 | [**2. Plan and run a time series**](workflow.md) | Generate a multi-observation catalogue. | Define UTC time windows and cadences, preview storage and blockers with `ssc.plan()`, and execute `request.run()`. |
-| [**3. Inspect the segmentation**](segmentation.md) | Review images and masks before analysis. | Inspect cutouts, check segmentation labels and access frames for inspection videos. |
-| [**4. Analyse and export**](analyse.md) | Turn catalogues into scientific results. | Check coverage and integrity, extract spot/umbra/region tables, plot evolution, and export filtered reports. |
+| [**3. Inspect the segmentation**](segmentation.md) | Review images and masks before analysis. | Reopen the saved catalogue, check coverage and integrity, inspect cutouts and labels, and access frames for inspection videos. |
+| [**4. Analyse and export**](analyse.md) | Turn catalogues into scientific results. | Extract spot/umbra/region tables from the inspected catalogue, plot evolution, and export filtered reports. |
 | [**5. Long runs and recovery**](../STREAMING.md) | Keep large runs safe and resumable. | Understand streaming vs. in-memory runs, resume interrupted jobs, handle failed slots, relink moved FITS files, and clean up temporary attempts. |
 | [**6. Reproduce and share**](../REPRODUCIBILITY.md) | Archive and replay an exact study. | Inspect provenance files, replay a completed run (online or strictly offline), and save portable recipes. |
 | [**7. Example workflow**](../gallery/01_catalogue.ipynb) | Run a complete worked notebook. | See coverage checks, rendered tables, continuum and magnetogram cutouts, and `run_config.json` replay in one offline notebook. |
