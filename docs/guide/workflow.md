@@ -63,7 +63,10 @@ print(catalog.summary())
 
 SSC acquires the continuum images, magnetograms, and HARP bitmaps for each slot, segments all NOAA-numbered active regions using U-Net and 15% relative-contrast K-means, computes the measurements, and commits each slot incrementally to `research-july/`.
 
-Wait until the run finishes, including final report generation. If a long run is interrupted, repeat the exact same request to resume from the last completed observation—see [4. Long runs and recovery](../STREAMING.md).
+Wait until the run finishes, including final report generation. If a long run is interrupted, repeat the exact same request to resume from the last completed observation—see [5. Long runs and recovery](../STREAMING.md).
+
+
+Keep both `research-july/` (the catalogue and saved labels) and `hmi/` (the original FITS files). In Step 3 you will reopen the catalogue, check its coverage and integrity, then examine the images and masks before using the measurements. No new download or inference is needed.
 
 ---
 
