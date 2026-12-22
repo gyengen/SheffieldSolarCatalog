@@ -13,6 +13,10 @@ A spot count alone cannot show where a boundary was drawn, which umbrae share a 
 - **Jiajia Liu** ([ORCID](https://orcid.org/0000-0003-2569-1840)) — University of Science and Technology of China, Hefei, China
 - **Robertus Erdélyi** ([ORCID](https://orcid.org/0000-0003-3439-4127)) — Solar Physics and Space Plasma Research Centre (SP2RC), School of Mathematical and Physical Sciences, The University of Sheffield, UK
 
+## Versioning
+
+SSC uses semantic release numbering with Python-compatible development suffixes. Minor versions identify substantial improvements, patch versions identify compatible fixes, and `.devN` identifies development snapshots towards a release. Before 1.0, incompatible API or catalogue schema changes are identified through minor version increases and documented explicitly. See the [versioning policy](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md#versioning-and-releases) and [release history](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CHANGELOG.md).
+
 ## Cite your analysis
 
 Record the package version, `source_sha256`, checkpoint SHA-256 (`model.checkpoint_sha256`), and `run_id` from `catalog_metadata.json`. A catalogue citation identifies the run separately from the software. To obtain the software citation for your installed version, run:
