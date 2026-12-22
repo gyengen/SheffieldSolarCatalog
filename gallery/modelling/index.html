@@ -465,6 +465,8 @@
       
         
       
+        
+      
     
     
     
@@ -2020,6 +2022,8 @@
       
         
       
+        
+      
     
     
     
@@ -2169,6 +2173,33 @@
     
   
   4. Known limitations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../verification/parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  5. Parameter validation
 
     
   </span>
@@ -2801,49 +2832,50 @@
 
 
 <h1 id="3-magnetic-field-extrapolation-critical-height-and-polarity-separation">3. Magnetic field extrapolation: Critical height and polarity separation<a class="headerlink" href="#3-magnetic-field-extrapolation-critical-height-and-polarity-separation" title="Permanent link">&para;</a></h1>
-<p><strong>28 bipolar NOAA active regions (2012–2024)</strong> · 28 SDO/HMI magnetograms · Potential-field modelling</p>
-<p>Solar eruptions often begin when a twisted magnetic structure rises into a layer of the corona where the overlying magnetic field weakens too rapidly to hold it down. For a simple active region made of two opposite magnetic polarities separated by distance <span class="arithmatex">\(d\)</span>, that tipping point—the <em>critical height</em> <span class="arithmatex">\(h_c\)</span>—lies near half the separation, <span class="arithmatex">\(h_{\mathrm{crit}} \approx d / 2\)</span>.</p>
-<p>We tested whether three-dimensional potential-field extrapolations computed with SSC reproduce the empirical relationship reported by <a href="https://doi.org/10.3847/2041-8213/aa7898">Wang et al. (2017)</a> and <a href="https://doi.org/10.1051/0004-6361/202243652">James et al. (2022</a>, <a href="https://arxiv.org/abs/2409.02695">2024)</a>. SSC (<code>0.3.0.dev1</code>) prepared the radial magnetic maps and extrapolated the coronal potential field. We used separate analysis code to follow the measurement procedure of James et al. (2022) across 28 simple bipolar active regions. One megametre (Mm) equals 1,000 km.</p>
+<p><strong>28 bipolar NOAA active regions (2012–2024)</strong> · 28 SDO/HMI magnetograms · Potential-field modelling (<code>ssc 0.3.1.dev1</code>)</p>
+<p>Solar eruptions often begin when a twisted magnetic structure rises into a layer of the corona where the overlying magnetic field weakens too rapidly to hold it down. For a simple active region made of two opposite magnetic polarities separated by distance <span class="arithmatex">\(d\)</span>, that tipping point—the <em>critical height</em> <span class="arithmatex">\(h_{1.5}\)</span>—lies near half the separation, <span class="arithmatex">\(h_{\mathrm{crit}} \approx d / 2\)</span>.</p>
+<p>We tested whether SSC’s built-in potential-field diagnostics (<code>polarity_separation_mm</code>, <code>decay_index</code>, and <code>h15_mm</code> in <code>ssc 0.3.1.dev1</code>) reproduce the empirical relationship reported by <a href="https://doi.org/10.3847/2041-8213/aa7898">Wang et al. (2017)</a> and <a href="https://doi.org/10.1051/0004-6361/202243652">James et al. (2022</a>, <a href="https://arxiv.org/abs/2409.02695">2024)</a> across 28 simple bipolar active regions. One megametre (Mm) equals 1,000 km.</p>
 <p>Read <a href="../../issues/magnetic-extrapolation/">2. Limitations of magnetic field extrapolation</a> before interpreting these results. This comparison checks SSC’s extrapolation against published potential-field studies—it is not an independent observational test of the real coronal magnetic field.</p>
 <h2 id="how-high-before-the-overlying-field-gives-way">How high before the overlying field gives way?<a class="headerlink" href="#how-high-before-the-overlying-field-gives-way" title="Permanent link">&para;</a></h2>
 <p>As you move upward above an active region, the horizontal magnetic field <span class="arithmatex">\(B_h(h)\)</span> that arches between its opposite polarities gets weaker. The <strong>magnetic decay index</strong> measures how steeply that field falls off with height <span class="arithmatex">\(h\)</span>:</p>
 <div class="arithmatex">\[
 n(h) = -\frac{\mathrm{d}\ln B_h(h)}{\mathrm{d}\ln h}.
 \]</div>
-<p>In the ideal torus-instability model, an embedded magnetic flux rope becomes unstable to runaway expansion once it reaches the height <span class="arithmatex">\(h_c\)</span> where <span class="arithmatex">\(n(h)\)</span> crosses <strong><span class="arithmatex">\(1.5\)</span></strong>.</p>
-<p>Three published SDO/HMI potential-field studies measured how <span class="arithmatex">\(h_c\)</span> scales with the separation <span class="arithmatex">\(d\)</span> between opposite magnetic polarities:</p>
+<p>In the ideal torus-instability model, an embedded magnetic flux rope becomes unstable to runaway expansion once it reaches the height where <span class="arithmatex">\(n(h)\)</span> crosses <strong><span class="arithmatex">\(1.5\)</span></strong>.</p>
+<p>Three published SDO/HMI potential-field studies measured how that critical height scales with the separation <span class="arithmatex">\(d\)</span> between opposite magnetic polarities:</p>
 <ul>
 <li><strong>Wang et al. (2017)</strong> studied 60 M- and X-class flaring regions and found a linear slope of <strong>0.54</strong> overall, matching the rule of thumb <span class="arithmatex">\(h_{\mathrm{crit}} \simeq d / 2\)</span>.</li>
 <li><strong>James et al. (2022)</strong> followed 42 active regions across the solar disc and fitted <strong><span class="arithmatex">\(h_c = (0.52 \pm 0.04)\,d + (4.55 \pm 2.27)\,\mathrm{Mm}\)</span></strong> for 34 bipolar regions.</li>
 <li><strong>James et al. (2024)</strong> extended the analysis to 21,584 daily HMI and MDI magnetograms and reported <strong><span class="arithmatex">\(h_c = 0.50\,d + 7.35\,\mathrm{Mm}\)</span></strong> (<span class="arithmatex">\(r = 0.854\)</span>).</li>
 </ul>
 <h2 id="testing-ssc-on-28-bipolar-active-regions">Testing SSC on 28 bipolar active regions<a class="headerlink" href="#testing-ssc-on-28-bipolar-active-regions" title="Permanent link">&para;</a></h2>
-<p>Before running any extrapolations, we selected <strong>28 independent, simple bipolar (<code>BETA</code>) NOAA active regions</strong> from 2012–2015 and 2021–2024 (excluding NOAA 13354, used in Case Studies 1 and 2). Every region sat within <span class="arithmatex">\(30^\circ\)</span> of disc centre, had clean HMI quality flags, occupied its own HARP patch, and spanned a broad range of sizes from compact (<span class="arithmatex">\(d = 14.7\,\mathrm{Mm}\)</span>) to wide (<span class="arithmatex">\(d = 133.9\,\mathrm{Mm}\)</span>). Four further candidates were excluded during photospheric screening—before any modelling—because they exceeded <span class="arithmatex">\(30^\circ\)</span>, were strongly flux-imbalanced, or lacked a clear bipolar layout.</p>
-<p>For each region, SSC remapped the 45-second HMI magnetogram onto a tangent plane (<code>0.5 Mm/pixel</code> with a <code>100 Mm</code> surrounding margin) and computed the planar FFT potential-field extrapolation up to <code>160 Mm</code>. We then applied the measurement steps of James et al. (2022):</p>
-<ol>
-<li><strong>Polarity separation (<span class="arithmatex">\(d\)</span>):</strong> Smooth the radial field over ~15 Mm, keep pixels above 100 G to exclude quiet-Sun noise, and compute the distance between the flux-weighted positive and negative centres.</li>
-<li><strong>Central polarity inversion line (PIL):</strong> Locate the smoothed zero-crossing line strictly in the central sub-region between those two polarity centres, where opposite polarities meet.</li>
-<li><strong>Critical height (<span class="arithmatex">\(h_c\)</span>):</strong> Compute <span class="arithmatex">\(n(h)\)</span> above each central PIL pixel from SSC’s extrapolated volume, discard the lowest <code>6.5 Mm</code> (where photospheric noise can cause spurious crossings), find the lowest upward crossing of <span class="arithmatex">\(n = 1.5\)</span>, and average those heights along the PIL.</li>
-</ol>
+<p>Before running any extrapolations, we selected <strong>28 independent, simple bipolar (<code>BETA</code>) NOAA active regions</strong> from 2012–2015 and 2021–2024 (excluding NOAA 13354, used in Case Studies 1 and 2). Every region sat within <span class="arithmatex">\(30^\circ\)</span> of disc centre, had clean HMI quality flags, occupied its own HARP patch, and spanned a broad range of sizes from compact (<span class="arithmatex">\(d = 14.9\,\mathrm{Mm}\)</span>) to wide (<span class="arithmatex">\(d = 132.9\,\mathrm{Mm}\)</span>). Four further candidates were excluded during photospheric screening—before any modelling—because they exceeded <span class="arithmatex">\(30^\circ\)</span>, were strongly flux-imbalanced, or lacked a clear bipolar layout.</p>
+<p>For each region, we ran SSC’s planar FFT potential-field extrapolation directly on a 2 Mm height grid (<code>0, 1, 2, 4, …, 120 Mm</code>) and read <code>polarity_separation_mm</code>, <code>decay_index</code>, and <code>h15_mm</code> straight from SSC’s <code>magnetic_structure</code> and <code>decay_index</code> tables:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">cfg</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">PotentialField</span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">heights_mm</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">*</span><span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">122</span><span class="p">,</span> <span class="mi">2</span><span class="p">)],</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">targets</span><span class="o">=</span><span class="p">(</span><span class="s2">"region"</span><span class="p">,),</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">device</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>In <code>ssc 0.3.1.dev1</code>, SSC identifies active magnetic flux where the mesoscale smoothed radial field (<span class="arithmatex">\(\sigma = 5\,\mathrm{Mm}\)</span>) reaches <span class="arithmatex">\(|B_{\mathrm{smooth}}| \ge 100\,\mathrm{G}\)</span>, uses that active mask for photospheric polarity centroids (<span class="arithmatex">\(d\)</span>), traces the active polarity inversion line (PIL) inside the convex hull of the opposite polarities, and computes <span class="arithmatex">\(n(h)\)</span> and <code>h15_mm</code> from the PIL-averaged horizontal field <span class="arithmatex">\(\overline{B}_h(h)\)</span>.</p>
 <h2 id="critical-height-tracks-polarity-separation">Critical height tracks polarity separation<a class="headerlink" href="#critical-height-tracks-polarity-separation" title="Permanent link">&para;</a></h2>
-<p>Every one of the 28 active regions yielded a clean crossing along its central PIL, closely following the published empirical trend.</p>
-<p><img alt="SSC critical heights across 28 bipolar active regions closely follow the published linear relations of James et al. (2022) and James et al. (2024)." src="../../assets/critical-height-separation.svg" /></p>
-<p><em>Figure 1. Blue points show SSC measurements for all 28 active regions, with vertical bars indicating the <span class="arithmatex">\(\pm 1\sigma\)</span> spread along each central PIL. Filled circles lie within SSC’s planar curvature warning limit (<span class="arithmatex">\(0.1\,R_\odot \approx 69.6\,\mathrm{Mm}\)</span>, <span class="arithmatex">\(n = 26\)</span>); open circles mark the two diffuse regions above it (<code>NOAA 13134</code> and <code>NOAA 13479</code>). The orange line and shaded band show the least-squares fit and 95% confidence band across all 28 regions, lying almost directly over the dashed line of James et al. (2022).</em></p>
-<p>Across all 28 active regions, the least-squares fit is <strong><span class="arithmatex">\(h_c = (0.52 \pm 0.07)\,d + (4.9 \pm 4.5)\,\mathrm{Mm}\)</span></strong> (<span class="arithmatex">\(r = 0.84\)</span>, median <span class="arithmatex">\(h_c / d = 0.60\)</span>). That agrees with James et al. (2022)’s bipolar relation to within <strong>0.003 in slope</strong> and <strong>0.3 Mm in intercept</strong>, with a mean offset of just <strong>+0.5 Mm</strong> against James et al. (2022) and <strong>−1.1 Mm</strong> against James et al. (2024) (root-mean-square deviation <strong>10.5 Mm</strong> against both).</p>
-<p>The two points well above the line (<code>NOAA 13134</code> at <code>83.5 Mm</code> and <code>NOAA 13479</code> at <code>88.6 Mm</code>) are weak, diffuse regions whose crossings exceed SSC’s <code>69.6 Mm</code> planar curvature limit—precisely the regime where James et al. (2024) also noted elevated critical heights under near-quiet-Sun conditions. Among the 26 regions below <code>69.6 Mm</code>, the correlation tightens to <strong><span class="arithmatex">\(r = 0.93\)</span></strong>.</p>
-<p>Computing the decay index from SSC’s PIL-averaged horizontal field <span class="arithmatex">\(\overline{B}_h(h)\)</span> on that same central PIL gives almost identical critical heights (<strong>mean difference 0.07 Mm</strong>, fitted slope <span class="arithmatex">\(0.53 \pm 0.07\)</span>), showing that the order of averaging along the PIL makes very little difference once the central PIL is isolated.</p>
+<p>Every one of the 28 active regions produced a clean native SSC <code>h15_mm</code> crossing, closely following the published empirical trend.</p>
+<p><img alt="Native SSC critical heights across 28 bipolar active regions closely follow the published linear relations of James et al. (2022) and James et al. (2024)." src="../../assets/critical-height-separation.svg" /></p>
+<p><em>Figure 1. Blue points show native SSC (<code>0.3.1.dev1</code>) measurements of <code>h15_mm</code> versus <code>polarity_separation_mm</code> for all 28 active regions. Filled circles lie within SSC’s planar curvature warning limit (<span class="arithmatex">\(0.1\,R_\odot \approx 69.6\,\mathrm{Mm}\)</span>, <span class="arithmatex">\(n = 25\)</span>); open circles mark the three regions at or above it (<code>NOAA 13134</code>, <code>NOAA 13479</code>, and wide <code>NOAA 13282</code> at <code>70.1 Mm</code>). The orange line and shaded band show the least-squares fit and 95% confidence band across all 28 regions.</em></p>
+<p>Across all 28 active regions, SSC’s least-squares fit is <strong><span class="arithmatex">\(h_{1.5} = (0.54 \pm 0.07)\,d + (4.4 \pm 4.9)\,\mathrm{Mm}\)</span></strong> (<span class="arithmatex">\(r = 0.82\)</span>, median <span class="arithmatex">\(h_{1.5} / d = 0.58\)</span>; robust least-absolute-deviation fit <span class="arithmatex">\(0.48\,d + 5.8\,\mathrm{Mm}\)</span>). That matches James et al. (2022)’s bipolar relation (<code>0.52 d + 4.55</code>) and James et al. (2024)’s solar-cycle relation (<code>0.50 d + 7.35</code>) with a mean bias of just <strong>+1.0 Mm</strong> and <strong>−0.6 Mm</strong> (root-mean-square deviation <strong>11.4 Mm</strong> against both).</p>
+<p>Two weak, diffuse regions (<code>NOAA 13134</code> at <code>83.1 Mm</code> and <code>NOAA 13479</code> at <code>96.9 Mm</code>) sit well above the line and above SSC’s <code>69.6 Mm</code> planar curvature limit—matching the elevated critical heights James et al. (2024) noted in near-quiet-Sun regions. Among the 25 regions below <code>69.6 Mm</code>, the correlation tightens to <strong><span class="arithmatex">\(r = 0.89\)</span></strong>.</p>
 <h2 id="watching-the-decay-index-rise-with-height">Watching the decay index rise with height<a class="headerlink" href="#watching-the-decay-index-rise-with-height" title="Permanent link">&para;</a></h2>
-<p>To see why wider sunspot pairs have higher critical heights, Figures 2 and 3 follow three well-balanced bipolar active regions spanning a fourfold range in polarity separation: <code>NOAA 12823</code> (<span class="arithmatex">\(d = 33.4\,\mathrm{Mm}\)</span>), <code>NOAA 13464</code> (<span class="arithmatex">\(d = 58.4\,\mathrm{Mm}\)</span>), and <code>NOAA 13282</code> (<span class="arithmatex">\(d = 133.9\,\mathrm{Mm}\)</span>).</p>
-<p><img alt="Decay-index profiles for NOAA 12823, NOAA 13464, and NOAA 13282 cross n = 1.5 at 20.1, 34.8, and 69.2 Mm respectively." src="../../assets/critical-height-decay-profiles.svg" /></p>
-<p><em>Figure 2. Mean decay-index profiles <span class="arithmatex">\(n(h)\)</span> along the central PIL for three representative active regions, with shaded interquartile bands across PIL pixels. Wider polarity separations keep the overlying loops stronger to greater heights, pushing the <span class="arithmatex">\(n = 1.5\)</span> crossing from 20.1 Mm to 34.8 Mm and 69.2 Mm.</em></p>
-<p><img alt="Remapped radial magnetograms for NOAA 12823, NOAA 13464, and NOAA 13282 showing opposite polarity centres and the central polarity inversion line between them." src="../../assets/critical-height-magnetograms.png" /></p>
-<p><em>Figure 3. SSC remapped radial magnetograms for the same three regions. Circles mark the flux-weighted positive (<code>+</code>) and negative (<code>−</code>) centres connected by their separation <span class="arithmatex">\(d\)</span>; the teal rectangle marks the central inter-polarity sub-region where the main PIL (gold) is detected.</em></p>
-<p>When opposite magnetic polarities sit close together (<code>NOAA 12823</code>), their connecting arches stay low and weaken rapidly with height, crossing <span class="arithmatex">\(n = 1.5\)</span> at just <strong>20.1 Mm</strong>. Pull the polarities four times further apart (<code>NOAA 13282</code>), and the overlying field arches much higher into the corona, delaying the <span class="arithmatex">\(n = 1.5\)</span> crossing to <strong>69.2 Mm</strong>.</p>
+<p>To see why wider sunspot pairs reach instability higher in the corona, Figures 2 and 3 follow three well-balanced bipolar active regions spanning a fourfold range in polarity separation: <code>NOAA 12823</code> (<span class="arithmatex">\(d = 33.4\,\mathrm{Mm}\)</span>), <code>NOAA 13464</code> (<span class="arithmatex">\(d = 58.5\,\mathrm{Mm}\)</span>), and <code>NOAA 13282</code> (<span class="arithmatex">\(d = 132.9\,\mathrm{Mm}\)</span>).</p>
+<p><img alt="Native SSC decay-index profiles for NOAA 12823, NOAA 13464, and NOAA 13282 cross n = 1.5 at 20.2, 35.5, and 70.1 Mm respectively." src="../../assets/critical-height-decay-profiles.svg" /></p>
+<p><em>Figure 2. Native SSC <code>decay_index</code> profiles <span class="arithmatex">\(n(h)\)</span> along the active PIL for three representative active regions. Wider polarity separations keep the overlying loops stronger to greater heights, pushing <code>h15_mm</code> from 20.2 Mm to 35.5 Mm and 70.1 Mm.</em></p>
+<p><img alt="Remapped radial magnetograms for NOAA 12823, NOAA 13464, and NOAA 13282 showing SSC's active-flux convex hull, active PIL, and polarity centroids." src="../../assets/critical-height-magnetograms.png" /></p>
+<p><em>Figure 3. SSC remapped radial magnetograms for the same three regions. The teal outline shows the convex hull of active flux (<span class="arithmatex">\(|B_{\mathrm{smooth}}| \ge 100\,\mathrm{G}\)</span>), gold points trace SSC’s active PIL inside it, and circles mark SSC’s flux-weighted positive (<code>+</code>) and negative (<code>−</code>) centroids separated by <span class="arithmatex">\(d\)</span>.</em></p>
+<p>When opposite magnetic polarities sit close together (<code>NOAA 12823</code>), their connecting arches stay low and weaken rapidly with height, crossing <span class="arithmatex">\(n = 1.5\)</span> at just <strong>20.2 Mm</strong>. Pull the polarities four times further apart (<code>NOAA 13282</code>), and the overlying field arches much higher into the corona, delaying <code>h15_mm</code> to <strong>70.1 Mm</strong>—right at the edge of SSC’s planar curvature limit.</p>
 <h2 id="what-this-sanity-check-verifies">What this sanity check verifies<a class="headerlink" href="#what-this-sanity-check-verifies" title="Permanent link">&para;</a></h2>
-<p>SSC’s planar FFT potential-field extrapolation reproduces the published critical-height versus polarity-separation relationship closely across 28 independent bipolar active regions. An independent check on an analytical buried-monopole bipole also confirms that SSC’s FFT solver recovers exact midpoint critical heights to <strong>better than 1%</strong> (<code>0.01–0.49 Mm</code>).</p>
-<p><strong>A note on SSC’s built-in <code>h15_mm</code> parameter.</strong> In <code>ssc 0.3.0.dev1</code>, the convenience output <code>h15_mm</code> averages over <em>every</em> zero-crossing pixel inside the entire rectangular HARP box rather than just the central inter-polarity PIL. Because more than 95% of those pixels lie in weak quiet-Sun periphery, out-of-the-box <code>h15_mm</code> sits systematically higher (~12–14 Mm) and can produce anomalously high crossings in weak compact regions. That behaviour belongs to the default PIL mask—not to the potential-field extrapolation itself.</p>
-<p><strong>What this comparison does not establish.</strong> Both SSC and the reference studies use planar potential-field models driven by photospheric HMI magnetograms. Agreement confirms that SSC’s extrapolation is consistent with published modelling studies; it does not independently prove the accuracy of reconstructed coronal magnetic fields, validity in complex or non-potential active regions, true eruption onset heights, or flare and CME prediction skill.</p>
-<p><a href="../../assets/critical-height-measurements.csv">Download the 28-region measurements (CSV)</a> · <a href="../../POTENTIAL/#data-products-and-model-quality-flags">4. Magnetic structure and potential fields</a></p>
+<p>Native <code>ssc 0.3.1.dev1</code> potential-field diagnostics (<code>polarity_separation_mm</code>, <code>decay_index</code>, and <code>h15_mm</code>) reproduce the published critical-height versus polarity-separation relationship closely across 28 independent bipolar active regions. An independent check on analytical buried-monopole bipoles also confirms that SSC’s FFT solver recovers exact midpoint critical heights to <strong>better than 1%</strong> (<code>0.01–0.49 Mm</code>) and remains invariant to quiet-Sun background noise.</p>
+<p><strong>Methodological note.</strong> SSC computes <span class="arithmatex">\(n(h)\)</span> from the horizontal field averaged along the active PIL (<span class="arithmatex">\(\overline{B}_h(h)\)</span>), whereas James et al. (2022, 2024) find the critical height above each PIL pixel first and then average those heights. Cross-checking both averaging orders on the same central PILs across all 28 regions yields a mean difference of less than <code>0.1 Mm</code>, confirming that SSC’s faster PIL-mean diagnostic is directly comparable once quiet-Sun background is excluded.</p>
+<p><strong>What this comparison does not establish.</strong> Both SSC and the reference studies use planar potential-field models driven by photospheric HMI magnetograms. Agreement confirms that SSC’s implementation is consistent with published modelling studies; it does not independently prove the accuracy of reconstructed coronal magnetic fields, validity in complex or non-potential active regions, true eruption onset heights, or flare and CME prediction skill.</p>
+<p><a href="../../assets/critical-height-measurements.csv">Download the 28-region SSC measurements (CSV)</a> · <a href="../../POTENTIAL/#data-products-and-model-quality-flags">4. Magnetic structure and potential fields</a></p>
 <p><strong>References.</strong>
 - D. Wang, R. Liu, Y. Wang, et al. (2017), <a href="https://doi.org/10.3847/2041-8213/aa7898">Critical Height of the Torus Instability in Two-Ribbon Solar Flares</a>, <em>ApJL</em> 843, L9.
 - A. W. James, D. R. Williams, &amp; J. O’Kane (2022), <a href="https://doi.org/10.1051/0004-6361/202243652">Evolution of the critical torus instability height and CME likelihood in solar active regions</a>, <em>A&amp;A</em> 665, A37.

@@ -465,6 +465,8 @@
       
         
       
+        
+      
     
     
     
@@ -2009,6 +2011,8 @@
       
         
       
+        
+      
     
     
     
@@ -2158,6 +2162,33 @@
     
   
   4. Known limitations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verification/parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  5. Parameter validation
 
     
   </span>
@@ -2798,8 +2829,8 @@
 </ul>
 <h2 id="pil-diagnostics-and-decay-index">PIL diagnostics and decay index<a class="headerlink" href="#pil-diagnostics-and-decay-index" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Polarity inversion lines (PILs):</strong> Identified as the zero contour of <span class="arithmatex">\(B_z(x, y, 0)\)</span> after Gaussian smoothing with <span class="arithmatex">\(\sigma = 1\,\text{Mm}\)</span> across the full HARP ROI (including peripheral weak-field regions). Strong PIL segments satisfy smoothed horizontal gradient <span class="arithmatex">\(|\nabla_h B_z| \ge 50\,\text{G/Mm}\)</span>, and <code>near_strong_pil_flux_mx</code> sums unsigned radial flux within <code>15 Mm</code> of rasterised strong segments (an operational metric, not the Schrijver <span class="arithmatex">\(R\)</span> parameter).</li>
-<li><strong>Decay index <span class="arithmatex">\(n(h)\)</span>:</strong> Evaluates the mean horizontal field <span class="arithmatex">\(\overline{B}_h(h)\)</span> along all photospheric PIL midpoints in the ROI and computes three-point derivatives on the log-height grid (for comparisons with published central-PIL studies, see the note in <a href="../gallery/modelling/#what-this-sanity-check-verifies">Case Study 3</a>):</li>
+<li><strong>Polarity inversion lines (PILs):</strong> Identified as the zero contour of <span class="arithmatex">\(B_z(x, y, 0)\)</span> after mesoscale Gaussian smoothing (<span class="arithmatex">\(\sigma = 5\,\text{Mm}\)</span>), restricted to the convex hull of opposite active polarities where <span class="arithmatex">\(|B_{\text{smooth}}| \ge 100\,\text{G}\)</span> inside the HARP ROI. This excludes quiet-Sun zero-crossings outside the active group; unipolar or quiet patches yield <code>no_pil</code>. Photospheric <code>polarity_separation_mm</code> and <code>tilt_deg</code> use the same <span class="arithmatex">\(|B_{\text{smooth}}| \ge 100\,\text{G}\)</span> active mask applied to unsmoothed <span class="arithmatex">\(B_z\)</span>, while <code>flux_imbalance</code> remains evaluated over the full ROI. Fine-scale strong PIL segments retain <span class="arithmatex">\(\sigma = 1\,\text{Mm}\)</span> smoothing with <span class="arithmatex">\(|\nabla_h B_z| \ge 50\,\text{G/Mm}\)</span>, and <code>near_strong_pil_flux_mx</code> sums unsigned radial flux within <code>15 Mm</code> of rasterised strong segments (an operational metric, not the Schrijver <span class="arithmatex">\(R\)</span> parameter).</li>
+<li><strong>Decay index <span class="arithmatex">\(n(h)\)</span>:</strong> Evaluates the mean horizontal field <span class="arithmatex">\(\overline{B}_h(h)\)</span> along the active photospheric PIL midpoints and computes three-point derivatives on the log-height grid:</li>
 </ul>
 <div class="arithmatex">\[
 n(h) = -\frac{\mathrm{d}\ln \overline{B}_h(h)}{\mathrm{d}\ln h}

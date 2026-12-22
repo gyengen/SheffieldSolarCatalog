@@ -465,6 +465,8 @@
       
         
       
+        
+      
     
     
     
@@ -2153,6 +2155,8 @@
       
         
       
+        
+      
     
     
     
@@ -2302,6 +2306,33 @@
     
   
   4. Known limitations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verification/parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  5. Parameter validation
 
     
   </span>
@@ -3489,7 +3520,7 @@
 <h3 id="optional-model-tables">Optional model tables<a class="headerlink" href="#optional-model-tables" title="Permanent link">&para;</a></h3>
 <p>When <code>extrapolation</code> is enabled, SSC writes three <strong>experimental</strong> model tables (<code>height_mm</code> is in megametres, Mm). Inspect model <code>quality_flags</code> separately from feature flags. See <a href="../POTENTIAL/">4. Magnetic structure and potential fields</a> for the equations, solver assumptions, and all 12 model <code>quality_flags</code> (<code>overlapping_harp</code>, <code>incomplete_boundary</code>, <code>partial_context</code>, <code>wide_planar_domain</code>, <code>flux_imbalance</code>, <code>model_withheld</code>, <code>limited_context</code>, <code>curvature</code>, <code>unresolved_footprint</code>, <code>crossing_limited</code>, <code>no_pil</code>, <code>undefined_index</code>).</p>
 <h4 id="magnetic_structure"><code>magnetic_structure</code><a class="headerlink" href="#magnetic_structure" title="Permanent link">&para;</a></h4>
-<p>Calculated over the full rectangular HARP footprint on the remapped photospheric grid, including quiet pixels.</p>
+<p>Calculated on the remapped photospheric grid inside the HARP footprint. Active PIL and polarity-centroid diagnostics use the mesoscale active-flux mask (<span class="arithmatex">\(\lvert B_{\text{smooth}}\rvert \ge 100\,\text{G}\)</span> after <span class="arithmatex">\(\sigma = 5\,\text{Mm}\)</span> Gaussian smoothing) so quiet-Sun noise outside the group does not contaminate them.</p>
 <table>
 <thead>
 <tr>
@@ -3504,7 +3535,7 @@
 </tr>
 <tr>
 <td><code>pil_length_mm</code>, <code>strong_pil_length_mm</code></td>
-<td>Total polarity inversion line (PIL) contour length (zero contour after Gaussian smoothing with <span class="arithmatex">\(\sigma = 1\,\text{Mm}\)</span>) and length of strong segments (<span class="arithmatex">\(\lvert\nabla_h B_z\rvert \ge 50\,\text{G/Mm}\)</span>).</td>
+<td>Active-region polarity inversion line (PIL) contour length (zero contour of <span class="arithmatex">\(\sigma = 5\,\text{Mm}\)</span> smoothed <span class="arithmatex">\(B_z\)</span> inside the convex hull of opposite active polarities with <span class="arithmatex">\(\lvert B_{\text{smooth}}\rvert \ge 100\,\text{G}\)</span>) and length of fine-scale strong segments (<span class="arithmatex">\(\sigma = 1\,\text{Mm}\)</span>, <span class="arithmatex">\(\lvert\nabla_h B_z\rvert \ge 50\,\text{G/Mm}\)</span>).</td>
 </tr>
 <tr>
 <td><code>near_strong_pil_flux_mx</code></td>
@@ -3512,11 +3543,11 @@
 </tr>
 <tr>
 <td><code>tilt_deg</code>, <code>polarity_separation_mm</code></td>
-<td>Undirected bipolar tilt from local west towards north in <span class="arithmatex">\([-90^\circ, 90^\circ)\)</span> and distance between opposite-polarity flux-weighted centroids (undefined for unipolar regions).</td>
+<td>Undirected bipolar tilt from local west towards north in <span class="arithmatex">\([-90^\circ, 90^\circ)\)</span> and distance between opposite-polarity flux-weighted centroids on unsmoothed <span class="arithmatex">\(B_z\)</span> within the <span class="arithmatex">\(\lvert B_{\text{smooth}}\rvert \ge 100\,\text{G}\)</span> active mask (undefined for unipolar or quiet-Sun patches).</td>
 </tr>
 <tr>
 <td><code>flux_imbalance</code>, <code>domain_imbalance</code></td>
-<td>Signed/unsigned flux imbalance over the region footprint and over the full padded model domain.</td>
+<td>Signed/unsigned flux imbalance over the full HARP footprint and over the full padded model domain.</td>
 </tr>
 <tr>
 <td><code>mean_gradient_g_mm</code></td>
@@ -3568,7 +3599,7 @@
 </tr>
 <tr>
 <td><code>flux_imbalance</code>, <code>polarity_separation_mm</code>, <code>mean_gradient_g_mm</code></td>
-<td>Same definitions as on the photospheric grid, evaluated at each height.</td>
+<td>Flux imbalance, unthresholded opposite-polarity centroid separation, and mean horizontal gradient evaluated over the target footprint at each height.</td>
 </tr>
 <tr>
 <td><code>inclination_deg</code></td>
@@ -3589,7 +3620,7 @@
 </tbody>
 </table>
 <h4 id="decay_index"><code>decay_index</code><a class="headerlink" href="#decay_index" title="Permanent link">&para;</a></h4>
-<p>Samples mean horizontal field over pixels nearest the midpoints of photospheric PIL segments. The decay index is <span class="arithmatex">\(n(h) = -\mathrm{d}\ln(\overline{B}_h)/\mathrm{d}\ln h\)</span> using three-point derivatives on the log-height grid (undefined at <span class="arithmatex">\(h = 0\)</span>; requires at least three consecutive positive heights with <span class="arithmatex">\(\overline{B}_h &gt; 10^{-10}\,\text{G}\)</span>).</p>
+<p>Samples mean horizontal field over pixels nearest the midpoints of active photospheric PIL segments. The decay index is <span class="arithmatex">\(n(h) = -\mathrm{d}\ln(\overline{B}_h)/\mathrm{d}\ln h\)</span> using three-point derivatives on the log-height grid (undefined at <span class="arithmatex">\(h = 0\)</span>; requires at least three consecutive positive heights with <span class="arithmatex">\(\overline{B}_h &gt; 10^{-10}\,\text{G}\)</span>).</p>
 <table>
 <thead>
 <tr>
