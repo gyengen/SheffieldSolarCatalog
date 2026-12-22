@@ -77,4 +77,4 @@ Open `noaa13354.png` (which renders blue whole-spot and white umbral outlines on
 
 *Stylised reference contour overlay for NOAA 13354 on 1 July 2023 (whole spots in cyan, umbrae in pink). `region[0].plot()` uses blue and white outlines with axes and colorbar. SDO/HMI data courtesy of NASA/SDO and the HMI science team.*
 
-Keep the `hmi/` and `july/` folders—they are used directly in the [Examples](../gallery/index.md). From here, continue to the [Research workflow](../guide/index.md) to process multi-observation time series and customise outputs.
+Keep the `hmi/` and `july/` folders—they are used in the [magnetic field modelling case study](../gallery/modelling.md). From here, continue to the [Research workflow](../guide/index.md) to process multi-observation time series and customise outputs.
