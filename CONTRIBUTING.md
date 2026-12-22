@@ -10,6 +10,18 @@ For a bug report include the SSC version, failing stage, relevant flags, a minim
 
 For a locked developer environment use `uv sync --frozen --extra dev`, `uv run --frozen --extra dev python -m pytest -q` and `uv build`. For Linux Python 3.12 CPU inference, `uv pip install --torch-backend cpu -r environments/linux-py312-cpu.txt` followed by `uv pip install --no-deps .` uses the resolved specification. CUDA 13.0 has a separate specification; check driver compatibility, memory and numerical parity on the target device.
 
+## Versioning and releases
+
+SSC uses [Semantic Versioning](https://semver.org/) principles with [PEP 440](https://peps.python.org/pep-0440/) package version identifiers. While the major version is zero, the public API and catalogue schemas remain under development.
+
+- Minor releases (`0.4.0`, for example) introduce meaningful new functionality or substantial improvements; before 1.0, use a minor increase for incompatible public API or catalogue schema changes.
+- Patch releases (`0.3.1`, for example) contain compatible bug fixes. Explicitly document any resulting change to scientific measurements and preserve prior reference results.
+- Development suffixes (`.dev1`, `.dev2`) identify successive development snapshots towards the same target release. Reset the suffix when the release number changes. Do not increment it for every commit; use Git history to track routine edits.
+- Documentation-only website edits do not automatically require a package version bump. If publishing a changed package artifact, give it a unique version; never overwrite a released version.
+- Version `1.0.0` marks the first stable public API. After 1.0, incompatible API changes require a major version increase.
+
+For each release, update package metadata, the runtime version, the lockfile, citation metadata, README and changelog consistently. Record changes to physical definitions, units, coordinate conventions and scientific outputs regardless of the size of the version increment. Preserve historical version identifiers, source revisions and verification records.
+
 ## Documentation build and maintenance
 
 Build from the repository root using Python 3.12 in a separate environment.
