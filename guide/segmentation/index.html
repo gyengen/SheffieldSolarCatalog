@@ -2864,6 +2864,46 @@
 </span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="c1"># Display the corresponding scientific measurements</span>
 </span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="nb">print</span><span class="p">(</span><span class="n">observation</span><span class="o">.</span><span class="n">spots</span><span class="p">())</span>
 </span></code></pre></div>
+<p>The following is an excerpt of the measured reference catalogue for this observation (first three of 28 whole spots, selected columns and rounded values):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;"><code>spot_id</code></th>
+<th style="text-align: right;"><code>lat_deg</code></th>
+<th style="text-align: right;"><code>lon_deg</code></th>
+<th style="text-align: right;"><code>area_msh</code></th>
+<th style="text-align: right;"><code>unsigned_flux_mx</code></th>
+<th><code>quality_flags</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">12.80</td>
+<td style="text-align: right;">159.97</td>
+<td style="text-align: right;">0.11</td>
+<td style="text-align: right;">2.770e18</td>
+<td>unsplit</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">13.35</td>
+<td style="text-align: right;">158.38</td>
+<td style="text-align: right;">45.95</td>
+<td style="text-align: right;">1.148e21</td>
+<td>ok</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">15.03</td>
+<td style="text-align: right;">160.55</td>
+<td style="text-align: right;">388.40</td>
+<td style="text-align: right;">8.504e21</td>
+<td>ok</td>
+</tr>
+</tbody>
+</table>
+<p>Positions are Stonyhurst latitude and Carrington longitude in degrees. Area is measured in millionths of a solar hemisphere (MSH); unsigned magnetic flux is in maxwells (Mx) and is experimental. This excerpt is from the reference run, not a fixed expected output: results can vary with the SSC version and model settings.</p>
 <p>The timestamp is the actual HMI continuum exposure start (<code>DATE-OBS</code>), not the nominal UTC request time of <code>11:59:23</code>. If this observation is unavailable in your run, inspect <code>catalog.select(noaa=13354).times</code> and select an available exposure.</p>
 <p><code>select()</code> returns a filtered catalogue (<code>CatalogIndex</code>), even when selecting a single observation. Indexing it with <code>[0]</code> retrieves the first <code>SunspotGroup</code> object, which contains the region's images and segmentation. For this reference observation, NOAA 13354 corresponds to HARP 9729.</p>
 <p>The plot shows the continuum cutout, whole-spot outlines in blue and umbral outlines in white, with solar coordinates.</p>
