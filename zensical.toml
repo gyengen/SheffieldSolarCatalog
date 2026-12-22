@@ -27,19 +27,11 @@ nav = [
     { "6. Reproduce and share" = "REPRODUCIBILITY.md" },
     { "7. Example workflow" = "gallery/01_catalogue.ipynb" }
   ] },
-  { "Examples" = [
-    { "Overview" = "gallery/index.md" },
-    { "1. Position and geometry" = "gallery/geometry.md" },
-    { "2. Morphology and structure" = "gallery/morphology.md" },
-    { "3. Intensity and contrast" = "gallery/intensity.md" },
-    { "4. Magnetic properties" = "gallery/magnetism.md" },
-    { "5. Active-region properties" = "gallery/regions.md" },
-    { "6. Magnetic field modelling" = "gallery/modelling.md" },
-    { "7. Quality and reproducibility" = "gallery/quality.md" }
-  ] },
   { "Case studies" = [
+    { "Overview" = "gallery/index.md" },
     { "1. Magnetic evolution of NOAA 13354" = "gallery/noaa-13354.md" },
-    { "2. Sunspot group growth" = "gallery/noaa-13354-growth.md" }
+    { "2. Sunspot group growth" = "gallery/noaa-13354-growth.md" },
+    { "3. Magnetic field modelling" = "gallery/modelling.md" }
   ] },
   { "Scientific methods" = [
     { "Overview" = "science/index.md" },
