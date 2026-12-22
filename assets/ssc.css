@@ -170,3 +170,10 @@ body[data-md-color-primary] { --md-primary-fg-color: #0c607a; --md-accent-fg-col
 .md-typeset details.ssc-signature > summary::before {display:none}
 .md-typeset details.ssc-signature > summary::after {position:static;margin:0}
 .md-typeset details.ssc-signature pre {overflow-x:auto}
+
+/* AI and Scientific Integrity: five principles on the overview page. */
+.md-typeset ul.ssc-ai-principles {list-style:none;padding:0;margin:1rem 0 1.5rem}
+.md-typeset ul.ssc-ai-principles > li {display:flex;align-items:flex-start;gap:.8rem;margin:0;padding:.65rem 0;border-bottom:1px solid var(--md-default-fg-color--lightest)}
+.md-typeset .ssc-ai-principles svg {flex:0 0 1.25rem;width:1.25rem;height:1.25rem;margin-top:.16rem;color:var(--md-typeset-a-color)}
+.md-typeset .ssc-ai-principles strong {display:block}
+.md-typeset .ssc-ai-principles p {margin:.15rem 0 0}
