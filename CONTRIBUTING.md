@@ -1,5 +1,7 @@
 # Contributing
 
+AI-assisted contributions are welcome under the same scientific, engineering, licensing and review standards as other contributions. See [AGENTS.md](AGENTS.md) and the [AI and Scientific Integrity statement](https://gyenge.github.io/SheffieldSolarCatalog/ai/).
+
 Contribute original SSC core code under [BSD-2-Clause](LICENSE). Identify any third-party code, weights or data and provide the applicable permissions and notices for review. See the [component guide](docs/about/licensing.md) and our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 Use a separate environment and install `python -m pip install ".[dev]"`. Run `python -m pytest` and `ruff check ssc tests`. See [Testing](TESTING.md) for per-case instructions and [Reproducibility](docs/REPRODUCIBILITY.md) for optional PyTorch and real-data checks.
