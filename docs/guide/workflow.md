@@ -4,7 +4,7 @@ A typical research study tracks an active region across multiple observations. I
 
 ## 1. Define and preview the request
 
-All timestamps in SSC are **UTC** with whole seconds, `end` is **exclusive**, and `end - start` must be a whole number of minutes. Because JSOC indexes HMI on TAI (37 seconds ahead of UTC in 2023), the `12:00`, `13:00`, and `14:00 TAI` slots on 1 July 2023 correspond to `11:59:23`, `12:59:23`, and `13:59:23 UTC`.
+Request timestamps in SSC are **UTC** with whole seconds, `end` is **exclusive**, and `end - start` must be a whole number of minutes. Because JSOC indexes HMI on TAI (37 seconds ahead of UTC in 2023), the `12:00`, `13:00`, and `14:00 TAI` slots on 1 July 2023 correspond to `11:59:23`, `12:59:23`, and `13:59:23 UTC`.
 
 Create `research_workflow.py` in your workspace:
 
@@ -65,8 +65,19 @@ SSC acquires the continuum images, magnetograms, and HARP bitmaps for each slot,
 
 Wait until the run finishes, including final report generation. If a long run is interrupted, repeat the exact same request to resume from the last completed observation—see [5. Long runs and recovery](../STREAMING.md).
 
+## 3. Check the completed catalogue
 
-Keep both `research-july/` (the catalogue and saved labels) and `hmi/` (the original FITS files). In Step 3 you will reopen the catalogue, check its coverage and integrity, then examine the images and masks before using the measurements. No new download or inference is needed.
+Before inspecting the images or analysing the measurements, check the requested observation coverage, any failed slots and the integrity of the saved files:
+
+```python
+print(catalog.coverage())
+print(catalog.failure_table())
+print(catalog.verify())
+```
+
+Check for `'ok': True` and `'gaps': 0` in the verification result for a complete run. A missing observation is not a detection of zero sunspots. Investigate gaps or failed slots before interpreting a sequence; see [5. Long runs and recovery](../STREAMING.md). File integrity does not establish that the segmentation is scientifically correct.
+
+Keep both `research-july/` (the catalogue and saved labels) and `hmi/` (the original FITS files). In Step 3 you will reopen the catalogue and examine the images, segmentation and corresponding measurements. No new download or inference is needed.
 
 ---
 
