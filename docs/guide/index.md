@@ -11,8 +11,8 @@ Complete [Getting started](../start/index.md) so you have an active `ssc` Conda 
 | Step | Goal | What you will learn |
 | --- | --- | --- |
 | [**1. Typical setup**](setup.md) | Set personal defaults and environment overrides. | Save reusable preferences with `ssc.configure()`, understand precedence rules, and configure shared machines via environment variables. |
-| [**2. Plan and run a time series**](workflow.md) | Generate a multi-observation catalogue. | Define UTC time windows and cadences, preview storage and blockers with `ssc.plan()`, and execute `request.run()`. |
-| [**3. Inspect the segmentation**](segmentation.md) | Review images and masks before analysis. | Reopen the saved catalogue, check coverage and integrity, inspect cutouts and labels, and access frames for inspection videos. |
+| [**2. Plan and run a time series**](workflow.md) | Generate a multi-observation catalogue. | Define UTC time windows and cadences, preview storage and blockers with `ssc.plan()`, execute `request.run()`, and check coverage and integrity. |
+| [**3. Inspect the segmentation**](segmentation.md) | Review the segmentation and its measurements before analysis. | Plot a selected observation, display its measurements, access images and labels, and iterate through frames for inspection videos. |
 | [**4. Analyse and export**](analyse.md) | Turn catalogues into scientific results. | Extract spot/umbra/region tables from the inspected catalogue, plot evolution, and export filtered reports. |
 | [**5. Long runs and recovery**](../STREAMING.md) | Keep large runs safe and resumable. | Understand streaming vs. in-memory runs, resume interrupted jobs, handle failed slots, relink moved FITS files, and clean up temporary attempts. |
 | [**6. Reproduce and share**](../REPRODUCIBILITY.md) | Archive and replay an exact study. | Inspect provenance files, replay a completed run (online or strictly offline), and save portable recipes. |

@@ -4,7 +4,7 @@ After [Step 3: Inspect the segmentation](segmentation.md), use the same `researc
 
 ## 1. Reopen and verify completeness
 
-If you are starting a new session, reopen the catalogue and repeat the **coverage**, **failure** and **file integrity** checks from Step 3. If you are continuing in the same session and the catalogue has not changed, reuse `catalog` and proceed to Section 2.
+If you are starting a new session, reopen the catalogue and repeat the **coverage**, **failure** and **file integrity** checks from [Step 2](workflow.md#3-check-the-completed-catalogue). If you are continuing in the same session and the catalogue has not changed, reuse `catalog` and proceed to Section 2.
 
 ```python
 import ssc

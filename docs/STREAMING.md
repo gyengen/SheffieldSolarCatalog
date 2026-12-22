@@ -16,7 +16,7 @@ SSC skips observations that are already committed, re-requests only missing or i
 
 ## 2. Handle failed or missing slots
 
-By default (`strict=False`), SSC logs individual slot errors and continues processing the rest of the time series, recording any gaps in `catalog.failure_table()` (see [3. Inspect the segmentation](guide/segmentation.md#reopen-and-check-the-catalogue)). If you prefer a run to stop immediately on the first error, pass `strict=True` (or `--strict` on the CLI).
+By default (`strict=False`), SSC logs individual slot errors and continues processing the rest of the time series, recording any gaps in `catalog.failure_table()` (see [2. Plan and run a time series](guide/workflow.md#3-check-the-completed-catalogue)). If you prefer a run to stop immediately on the first error, pass `strict=True` (or `--strict` on the CLI).
 
 ## 3. Move raw data or clean up temporary files
 
