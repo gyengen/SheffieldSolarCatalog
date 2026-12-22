@@ -1,5 +1,9 @@
 # Changes
 
+## 0.2.0.dev33 · 22 December 2026
+
+- Present SSC’s five principles for AI and scientific integrity on the section overview with accessible icons. No changes to scientific methods or runtime behaviour.
+
 ## 0.2.0.dev32 · 22 December 2026
 
 - Refine the AI and Scientific Integrity statement: prioritise critical evaluation over routine AI disclosure, encourage responsible agentic research and scientific disagreement, promote sustainable contributions and reproducibility independent of an AI conversation, and record appropriate evaluation evidence in pull requests. Preserve substantive scientific and external disclosure obligations. No changes to scientific methods or runtime behaviour.
