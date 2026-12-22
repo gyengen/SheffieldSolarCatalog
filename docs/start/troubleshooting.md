@@ -54,7 +54,7 @@ If you supplied local files, check that `hmi/obs/` and `hmi/harp/` keep their or
 | `rejected_quality` or `failed` | Inspect `stage`, `reason`, and `flags` before retrying. |
 
 - **`cannot lock ... for writing`:** Another SSC process is currently writing to that output directory. Wait for it to exit, or use separate `out_dir` folders for concurrent runs.
-- **`Cannot resume with different ...` / `Resume settings differ in ...`:** Scientific settings (such as time range, cadence, `quality`, or model weights) differ from the existing catalogue in `out_dir`. Use a new `out_dir`, pass `resume=False` to write a separate `run-<id>` subfolder, or resume with the original settings (see [4. Long runs and recovery](../STREAMING.md)).
+- **`Cannot resume with different ...` / `Resume settings differ in ...`:** Scientific settings (such as time range, cadence, `quality`, or model weights) differ from the existing catalogue in `out_dir`. Use a new `out_dir`, pass `resume=False` to write a separate `run-<id>` subfolder, or resume with the original settings (see [5. Long runs and recovery](../STREAMING.md)).
 
 See [3. Data dictionary](../DATA_DICTIONARY.md#sampling-and-coverage) for all coverage statuses.
 

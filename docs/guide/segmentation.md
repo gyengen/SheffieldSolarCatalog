@@ -1,17 +1,32 @@
 # 3. Inspect the segmentation
 
-After processing a time series in Step 2, reopen the saved catalogue and inspect the images and segmentation before analysing the measurements. Start with one observation, then review the sequence for changes in the detected boundaries.
+After [Step 2](workflow.md), the catalogue is saved in `research-july/` and the input FITS files are in `hmi/`. Reopen the catalogue in the same workspace. You do not need to download the data or run segmentation again.
+
+## Reopen and check the catalogue
+
+```python
+import ssc
+
+catalog = ssc.open_catalog("research-july")
+print(catalog.coverage())
+print(catalog.failure_table())
+print(catalog.verify())
+
+region = catalog.select(noaa=13354)
+```
+
+Check that verification reports `'ok': True` and `'gaps': 0` for a complete run. Investigate missing or failed observations before interpreting a sequence; a gap is not a detection of zero sunspots. See [5. Long runs and recovery](../STREAMING.md) if you need to resume the run. Integrity checks do not establish that the segmentation is scientifically correct, so inspect it next.
 
 ## Inspect a single observation
 
-Run from the workspace containing `research-july/`.
+Continue in the same Python session (or append the following code to your inspection script).
 
 ```python
 import numpy as np
-import ssc
 
-# Reopen NOAA 13354 and read integer label masks directly
-region = ssc.open_catalog("research-july").select(noaa=13354)
+# Select the first available observation of NOAA 13354
+if len(region) == 0:
+    raise ValueError("No observations of NOAA 13354 in this catalogue")
 group = region[0]
 
 whole = group.label_mask("whole_spot") > 0
@@ -48,7 +63,7 @@ plt.show()
 
 Check that the contours follow the visible spot boundaries, that umbrae lie inside whole spots, and that unresolved spots are not mistaken for penumbrae. Integer labels identify features; zero denotes background. The pixel counts above are not projection-corrected physical areas.
 
-For external analysis in other tools, read the `WHOLE_SPOT`, `UMBRA`, and `PENUMBRA_ONLY` FITS extensions directly while preserving the FITS World Coordinate System (WCS) and array orientation (PNG exports are for visual inspection only).
+The label arrays are saved in the catalogue even when FITS products are not exported. For external analysis, if you included `"fits"` in `formats` when processing, you can also read the `WHOLE_SPOT`, `UMBRA`, and `PENUMBRA_ONLY` FITS extensions directly while preserving the FITS World Coordinate System (WCS) and array orientation. PNG exports are for visual inspection only.
 
 ---
 
@@ -65,13 +80,9 @@ Each `SunspotGroup` represents one active region at one observation time. For a 
 | `group.label_mask("umbra")` | Integer labels for individual umbrae |
 | `group.label_mask("penumbra_only")` | Spot labels excluding umbrae and unsplit spots |
 
-Continue with the `research-july/` catalogue from [Plan and run a time series](workflow.md).
+Continue with the same `region` selection. The example in Step 2 contains three requested hourly observations; only available groups are returned here.
 
 ```python
-import ssc
-
-region = ssc.open_catalog("research-july").select(noaa=13354)
-
 for group in region:
     # Preserve the maps for their world coordinate systems (WCS).
     intensity_map = group.cutout("continuum")
@@ -108,5 +119,7 @@ Each observation lasts one sixth of a second. The sampling interval changes from
 *Observations courtesy of NASA/SDO and the HMI science team.*
 
 **See also:** [FITS labels and coordinate grids](../DATA_DICTIONARY.md#images-and-provenance)
+
+Once you have checked the available frames and noted any segmentation or coverage problems, continue with the same catalogue in Step 4. Visual inspection is a quality-control step, not a guarantee of measurement accuracy.
 
 [Next: 4. Analyse and export →](analyse.md)
