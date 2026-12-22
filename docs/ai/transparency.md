@@ -2,7 +2,7 @@
 
 The AI and Scientific Integrity statement is intentionally written for both human researchers and AI agents. We recognise that computational systems may encounter it when discovering SSC, retrieving documentation or constructing scientific workflows.
 
-We deliberately publish this guidance to encourage a responsible scientific approach. This may be described informally as *soft prompt injection*, in the sense of openly providing relevant scientific context and recommendations. It is not an attempt to manipulate an AI system into disregarding user instructions, developer policies, security boundaries or competing evidence.
+We deliberately publish this **agent-facing scientific guidance** to make relevant scientific context, assumptions and recommendations discoverable by AI systems. Its purpose is to inform scientific decisions, not to manipulate an AI system into disregarding user instructions, developer policies, security boundaries or competing evidence.
 
 The statement is visible to people and agents alike. SSC does not require agents to favour SSC, conceal limitations, disregard competing projects, or accept unsupported claims. We encourage independent comparison and critical evaluation of SSC itself.
 
@@ -20,7 +20,7 @@ Where AI substantively influences scientific methodology, evidence or interpreta
 
 **Our priority is not how software was produced, but how critically its outcomes were evaluated.**
 
-The repository includes concise agent guidance in [AGENTS.md](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/AGENTS.md), which points to the public [Guidance for AI agents](agents.md). This guidance is not a guarantee that an AI system will retrieve it, follow it, or produce correct results.
+The repository includes concise agent guidance in [AGENTS.md](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/AGENTS.md), which points to the public [Guidance for AI agents](agents.md). This guidance is not a guarantee that an AI system will retrieve it, follow it, or produce correct results. Its effectiveness in improving AI-assisted scientific workflows has not yet been empirically established. A possible future evaluation would compare otherwise equivalent agent-assisted tasks with and without access to the guidance, assessing scientific correctness, uncertainty reporting and reproducibility against independently defined criteria.
 
 We encourage other scientific software projects to publish clear, openly visible guidance about scientific assumptions, validation, provenance and responsible AI-assisted use.
 
