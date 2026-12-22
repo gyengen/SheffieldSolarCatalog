@@ -27,8 +27,8 @@ For a quantitative sanity check against published potential-field studies, see [
 
 ## PIL diagnostics and decay index
 
-- **Polarity inversion lines (PILs):** Identified as the zero contour of $B_z(x, y, 0)$ after Gaussian smoothing with $\sigma = 1\,\text{Mm}$ across the full HARP ROI (including peripheral weak-field regions). Strong PIL segments satisfy smoothed horizontal gradient $|\nabla_h B_z| \ge 50\,\text{G/Mm}$, and `near_strong_pil_flux_mx` sums unsigned radial flux within `15 Mm` of rasterised strong segments (an operational metric, not the Schrijver $R$ parameter).
-- **Decay index $n(h)$:** Evaluates the mean horizontal field $\overline{B}_h(h)$ along all photospheric PIL midpoints in the ROI and computes three-point derivatives on the log-height grid (for comparisons with published central-PIL studies, see the note in [Case Study 3](gallery/modelling.md#what-this-sanity-check-verifies)):
+- **Polarity inversion lines (PILs):** Identified as the zero contour of $B_z(x, y, 0)$ after mesoscale Gaussian smoothing ($\sigma = 5\,\text{Mm}$), restricted to the convex hull of opposite active polarities where $|B_{\text{smooth}}| \ge 100\,\text{G}$ inside the HARP ROI. This excludes quiet-Sun zero-crossings outside the active group; unipolar or quiet patches yield `no_pil`. Photospheric `polarity_separation_mm` and `tilt_deg` use the same $|B_{\text{smooth}}| \ge 100\,\text{G}$ active mask applied to unsmoothed $B_z$, while `flux_imbalance` remains evaluated over the full ROI. Fine-scale strong PIL segments retain $\sigma = 1\,\text{Mm}$ smoothing with $|\nabla_h B_z| \ge 50\,\text{G/Mm}$, and `near_strong_pil_flux_mx` sums unsigned radial flux within `15 Mm` of rasterised strong segments (an operational metric, not the Schrijver $R$ parameter).
+- **Decay index $n(h)$:** Evaluates the mean horizontal field $\overline{B}_h(h)$ along the active photospheric PIL midpoints and computes three-point derivatives on the log-height grid:
 
 $$
 n(h) = -\frac{\mathrm{d}\ln \overline{B}_h(h)}{\mathrm{d}\ln h}

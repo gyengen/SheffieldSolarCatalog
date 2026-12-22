@@ -85,6 +85,49 @@ def test_pil(request):
     assert pil.any() and m["near_strong_pil_flux_mx"] > 0
 
 
+def test_pil_active_region_and_bipole_scaling():
+    rng = np.random.default_rng(42)
+
+    # Pure quiet-Sun noise and unipolar patches must yield no active PIL.
+    qs = rng.normal(0.0, 12.0, size=(120, 120))
+    m_qs, pil_qs = structure(qs, np.ones_like(qs, bool), 0.5)
+    assert not pil_qs.any()
+    assert m_qs["pil_length_mm"] == 0.0
+    assert np.isnan(m_qs["polarity_separation_mm"])
+
+    uni = np.full((80, 80), 300.0)
+    m_uni, pil_uni = structure(uni, np.ones_like(uni, bool), 0.5)
+    assert not pil_uni.any()
+    assert np.isnan(m_uni["polarity_separation_mm"])
+
+    # A compact buried-monopole bipole inside a large noisy ROI must stay invariant
+    # to quiet-Sun background noise and reproduce the ~d/2 critical-height scaling.
+    step = 0.5
+    yy, xx = np.indices((240, 240))
+    xc, yc = (xx - 120) * step, (yy - 120) * step
+    z0, sep_true = 5.0, 30.0
+    half = sep_true / 2.0
+    bz = 2500.0 * (z0**3) * (
+        ((xc - half) ** 2 + yc**2 + z0**2) ** -1.5
+        - ((xc + half) ** 2 + yc**2 + z0**2) ** -1.5
+    )
+    bz_noisy = bz + rng.normal(0.0, 10.0, size=bz.shape)
+    roi = np.ones_like(bz, bool)
+
+    m_clean, pil_clean = structure(bz, roi, step)
+    m_noisy, pil_noisy = structure(bz_noisy, roi, step)
+    assert abs(m_noisy["polarity_separation_mm"] - m_clean["polarity_separation_mm"]) < 0.2
+    assert abs(m_noisy["pil_length_mm"] - m_clean["pil_length_mm"]) < 1.0
+
+    heights = np.concatenate([[0.0], np.arange(1.0, 41.0, 1.0)])
+    bh_clean = [np.hypot(bx[pil_clean], by[pil_clean]).mean() for bx, by, _ in layers(bz, step, heights)]
+    bh_noisy = [np.hypot(bx[pil_noisy], by[pil_noisy]).mean() for bx, by, _ in layers(bz_noisy, step, heights)]
+    _, c_clean = decay(heights, bh_clean)
+    _, c_noisy = decay(heights, bh_noisy)
+    assert abs(c_noisy["h15_mm"] - c_clean["h15_mm"]) < 0.3
+    assert 15.0 < c_clean["h15_mm"] < 20.0
+
+
 def test_reference_heights():
     h = np.geomspace(1, 32, 31)
     idx, critical = decay(h, np.exp(-0.5 * np.log(h) ** 2))
