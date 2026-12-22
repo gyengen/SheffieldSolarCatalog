@@ -1,10 +1,10 @@
 # 4. Analyse and export
 
-When `request.run()` finishes, SSC has already saved the catalogue to `research-july/`. In any later Python session, you can reopen that saved catalogue without repeating downloads or neural-network inference.
+After [Step 3: Inspect the segmentation](segmentation.md), use the same `research-july/` catalogue to extract measurements, plot active-region evolution and export results. You can reopen it in a later Python session without repeating downloads or neural-network inference.
 
 ## 1. Reopen and verify completeness
 
-Use `ssc.open_catalog()` to open a saved run directory, then check **coverage**, **failures**, and **file integrity** before analysing any numbers:
+If you are starting a new session, reopen the catalogue and repeat the **coverage**, **failure** and **file integrity** checks from Step 3. If you are continuing in the same session and the catalogue has not changed, reuse `catalog` and proceed to Section 2.
 
 ```python
 import ssc
@@ -53,7 +53,7 @@ area_fig.savefig("area-evolution.png", bbox_inches="tight")
 
 ```
 
-Table queries (`spots()`, `regions()`, `plot_evolution()`) read only `.ssc/index.sqlite`.relink()` if you move it). Always interpret evolution plots alongside `catalog.coverage()["flags"]` and per-feature `quality_flags`.
+Table queries (`spots()`, `regions()`, `plot_evolution()`) read only `.ssc/index.sqlite`. Keep the original FITS archive for image and mask inspection and reproducibility; if you move it, see [relinking raw files](../STREAMING.md#3-move-raw-data-or-clean-up-temporary-files). Always interpret evolution plots alongside `catalog.coverage()["flags"]` and per-feature `quality_flags`, as well as any segmentation problems identified in Step 3.
 
 ## 4. Export a subset or standalone report
 
