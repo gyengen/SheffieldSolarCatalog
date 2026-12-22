@@ -39,6 +39,6 @@ The 20-pixel threshold above is a reporting cut for inspection: SSC's umbral sep
 
 ---
 
-**See also:** [Umbra separation](../MODEL_CARD.md#umbra-separation) · [5. Reproduce and share](../REPRODUCIBILITY.md)
+**See also:** [Umbra separation](../MODEL_CARD.md#umbra-separation) · [6. Reproduce and share](../REPRODUCIBILITY.md)
 
 [All examples](index.md) · <a href="hmi_examples.ipynb" download>Download companion notebook</a> · [Inspect the segmentation →](../guide/segmentation.md)
