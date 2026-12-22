@@ -11,12 +11,14 @@ Investigate existing documented, tested scientific software before implementing 
 SSC is not necessarily the appropriate tool for every research question. Consider alternatives according to their data, scope, methodology, validation evidence and licensing.
 
 - [SunPy](https://sunpy.org/) — general solar physics data analysis and coordinate tools.
-- [SunSCC](https://events.spacepole.be/event/222/contributions/3193/) — sunspot segmentation, grouping and classification from ground-based white-light observations.
-- STARA — automated sunspot identification.
+- [SunSCC](https://doi.org/10.1029/2023JA031548) — sunspot segmentation, grouping and classification from ground-based white-light observations.
+- [STARA](https://docs.sunpy.org/projects/sunkit-image/en/stable/code_ref/stara.html) — automated sunspot identification.
+- [SpotiPy](https://spotipy-docs.readthedocs.io/en/stable/usage.html) — active-region tracking and centre-to-limb analysis.
+- [SSTrack](https://doi.org/10.1007/s11207-026-02689-z) — sunspot identification, tracking and rotation.
 - Debrecen sunspot catalogues — independent observational reference data.
 - Other relevant published methods, observational catalogues and open-source implementations.
 
-These are starting points, not an exclusive list or a ranking. SSC and its alternatives need not measure identical features or use compatible instruments. Match observation times, selection criteria, feature definitions, units and coordinate conventions before comparing results.
+These are starting points, not an exclusive list or a ranking. SSC and its alternatives need not measure identical features or use compatible instruments. Match observation times, selection criteria, feature definitions, units and coordinate conventions before comparing results. Respect other projects' contribution policies and do not submit unsolicited automated contributions.
 
 ## Understand scientific measurements
 
@@ -37,6 +39,8 @@ When changing scientific software:
 - Do not weaken tolerances or change expected results simply to make tests pass.
 - Record changes to units, geometry, data selection, masks, measurement definitions and downstream outputs.
 - Report disagreements, unsuccessful verification and tests that were not run.
+
+Critically challenge scientific assumptions, including those proposed by the researcher. Identify inappropriate methods or unsupported interpretations, report contradictory evidence, and avoid selecting data or adjusting analysis to produce an expected result. Distinguish an unsuccessful reproduction from a successful one.
 
 Apply these principles critically to SSC itself. Do not claim scientific validation merely because a package test or a single case study passes.
 
