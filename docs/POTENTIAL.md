@@ -4,6 +4,8 @@
 
 This optional research preview estimates a local current-free (potential) magnetic field above an active region from the radial approximation to HMI line-of-sight magnetograms. Every elevated field value is a model prediction—geometric heights do not correspond to specific spectral emission layers, and fixed footprints do not trace magnetic field lines.
 
+Before selecting observations or interpreting height-dependent diagnostics, read [2. Limitations of magnetic field extrapolation](issues/magnetic-extrapolation.md), including the recommended viewing-angle and magnetic-complexity selection criteria.
+
 ## Planar potential-field equations
 
 In a current-free half-space above a plane, writing $\mathbf{B} = -\nabla \psi$ with $\nabla \cdot \mathbf{B} = 0$ yields Laplace's equation $\nabla^2 \psi = 0$. Taking the 2D horizontal Fast Fourier Transform (FFT) of the lower-boundary vertical field $B_z(x, y, 0)$ with horizontal wavevector $\mathbf{k} = (k_x, k_y)$ and $k = |\mathbf{k}|$:
