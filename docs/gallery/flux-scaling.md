@@ -81,4 +81,4 @@ Native `ssc 0.3.2.dev1` photospheric active-region flux diagnostics (`active_pos
 
 Observations courtesy of NASA/SDO and the HMI science team.
 
-[All case studies](index.md) · [← Critical height and polarity separation](modelling.md) · [Next → Scientific methods](../science/index.md)
+[All case studies](index.md) · [← Critical height and polarity separation](modelling.md) · [Next → Two solar cycles](solar-cycles.md)
