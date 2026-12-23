@@ -3213,7 +3213,7 @@
 <!-- End of mermaid configuration -->
 <div class="jupyter-wrapper" data-jp-theme-light="true" data-jupyter-dark-scheme="slate" data-jupyter-theme="">
 <div class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2ef9bf12">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3be7ed89">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3232,8 +3232,13 @@
 <span class="sd">------------------------------</span>
 <span class="sd">1. SSC Tier-2 group aggregation (from `tier2_unet_spots.csv`, `feature == 'whole_spot'`):</span>
 <span class="sd">   - Grouped by `(slot_idx, noaa)`.</span>
-<span class="sd">   - `ssc_ws_area_msh`: sum of `area_msh` over whole spots in the group.</span>
-<span class="sd">   - `ssc_u_area_msh`: sum of `area_msh * umbra_fraction.fillna(0.0)`.</span>
+<span class="sd">   - `ssc_ws_area_msh`: sum of `area_msh` over all whole spots in the group (`split + unsplit`).</span>
+<span class="sd">   - `ssc_u_area_msh`: sum of `area_msh * umbra_fraction` over resolved (`split`,</span>
+<span class="sd">     `umbra_fraction.notna()`) spots only; `ssc_u_as_pore_msh = ssc_u_area_msh + ssc_ws_unsplit_msh`</span>
+<span class="sd">     provides the upper sensitivity bound treating unresolved (`unsplit`) spots as naked pores.</span>
+<span class="sd">   - `ssc_pen_resolved_msh`: sum of `area_msh * (1 - umbra_fraction)` over resolved (`split`)</span>
+<span class="sd">     spots only, matching SSC's `penumbra_only` rows so `unsplit` spots are never misassigned</span>
+<span class="sd">     to penumbra.</span>
 <span class="sd">   - `ssc_lat_deg`, `ssc_lcm_deg`, `ssc_r_rsun`: `area_msh`-weighted means, where</span>
 <span class="sd">     `r_rsun = r_arcsec / (r_arcsec + limb_distance_arcsec)`.</span>
 <span class="sd">   - `ssc_lon_deg`: `area_msh`-weighted circular mean of `lon_deg` in `[0, 360)`.</span>
@@ -3263,7 +3268,7 @@
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b8eb1f4c">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=568570c0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3278,7 +3283,7 @@
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a49a3436">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1ace520d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3298,7 +3303,7 @@
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7ac12d8c">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=33db18e8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3318,7 +3323,7 @@
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b1896d48">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=50e33dd1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3333,7 +3338,7 @@
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=0728ecab">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d4a525f2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3363,7 +3368,7 @@
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6f058556">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b547195d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3382,7 +3387,7 @@
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=548d6f04">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f3b6e8d7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3402,7 +3407,7 @@
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e599d886">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=715e2600">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3425,7 +3430,7 @@
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7fb59c1f">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=9af59772">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3442,7 +3447,7 @@
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=81e010da">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=fe24f325">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3497,7 +3502,7 @@
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1276e0bf">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=fe833ec2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3554,7 +3559,7 @@
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=68cba804">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=14577f3e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3606,7 +3611,7 @@
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=edd4b05b">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=61d3e222">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3624,7 +3629,7 @@
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=77aef6b9">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=5271195e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3667,7 +3672,11 @@
             <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">w</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">rad</span><span class="p">)),</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">w</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">rad</span><span class="p">))))</span>
             <span class="o">%</span> <span class="mf">360.0</span>
         <span class="p">)</span>
-        <span class="n">u_area</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nansum</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="s2">"area_msh"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span> <span class="o">*</span> <span class="n">g</span><span class="p">[</span><span class="s2">"umbra_fraction"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+        <span class="n">is_split</span> <span class="o">=</span> <span class="n">g</span><span class="p">[</span><span class="s2">"umbra_fraction"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">values</span>
+        <span class="n">ws_resolved</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="n">is_split</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+        <span class="n">ws_unsplit</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="o">~</span><span class="n">is_split</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+        <span class="n">u_area</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="n">is_split</span><span class="p">]</span> <span class="o">*</span> <span class="n">g</span><span class="p">[</span><span class="s2">"umbra_fraction"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="n">is_split</span><span class="p">]))</span>
+        <span class="n">pen_resolved</span> <span class="o">=</span> <span class="n">ws_resolved</span> <span class="o">-</span> <span class="n">u_area</span>
         <span class="n">r_rsun_ssc</span> <span class="o">=</span> <span class="n">g</span><span class="p">[</span><span class="s2">"r_arcsec"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span> <span class="o">/</span> <span class="p">(</span>
             <span class="n">g</span><span class="p">[</span><span class="s2">"r_arcsec"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span> <span class="o">+</span> <span class="n">g</span><span class="p">[</span><span class="s2">"limb_distance_arcsec"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
         <span class="p">)</span>
@@ -3677,9 +3686,14 @@
                 <span class="s2">"date"</span><span class="p">:</span> <span class="n">g</span><span class="p">[</span><span class="s2">"date"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
                 <span class="s2">"year"</span><span class="p">:</span> <span class="n">g</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
                 <span class="s2">"ssc_ws_area_msh"</span><span class="p">:</span> <span class="n">w_sum</span><span class="p">,</span>
+                <span class="s2">"ssc_ws_resolved_msh"</span><span class="p">:</span> <span class="n">ws_resolved</span><span class="p">,</span>
+                <span class="s2">"ssc_ws_unsplit_msh"</span><span class="p">:</span> <span class="n">ws_unsplit</span><span class="p">,</span>
                 <span class="s2">"ssc_u_area_msh"</span><span class="p">:</span> <span class="n">u_area</span><span class="p">,</span>
+                <span class="s2">"ssc_pen_resolved_msh"</span><span class="p">:</span> <span class="n">pen_resolved</span><span class="p">,</span>
+                <span class="s2">"ssc_u_as_pore_msh"</span><span class="p">:</span> <span class="n">u_area</span> <span class="o">+</span> <span class="n">ws_unsplit</span><span class="p">,</span>
                 <span class="s2">"ssc_u_frac"</span><span class="p">:</span> <span class="n">u_area</span> <span class="o">/</span> <span class="n">w_sum</span> <span class="k">if</span> <span class="n">w_sum</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span>
                 <span class="s2">"ssc_n_spots"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">g</span><span class="p">),</span>
+                <span class="s2">"ssc_n_unsplit"</span><span class="p">:</span> <span class="nb">int</span><span class="p">((</span><span class="o">~</span><span class="n">is_split</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
                 <span class="s2">"ssc_n_umbrae"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="s2">"umbra_count"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span>
                 <span class="s2">"ssc_lat_deg"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="s2">"lat_deg"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">w</span><span class="p">),</span>
                 <span class="s2">"ssc_lon_deg"</span><span class="p">:</span> <span class="n">lon_mean</span><span class="p">,</span>
@@ -3825,11 +3839,13 @@
         <span class="o">.</span><span class="n">fillna</span><span class="p">({</span><span class="s2">"ssc_disc_area"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">})</span>
     <span class="p">)</span>
 
-    <span class="c1"># Export combined matched Tier-2 group table</span>
+    <span class="c1"># Export combined matched Tier-2 group table (including resolved vs unsplit areas)</span>
     <span class="n">export_df</span> <span class="o">=</span> <span class="n">t2_grp</span><span class="p">[</span>
         <span class="p">[</span>
-            <span class="s2">"slot_idx"</span><span class="p">,</span> <span class="s2">"date"</span><span class="p">,</span> <span class="s2">"noaa"</span><span class="p">,</span> <span class="s2">"ssc_ws_area_msh"</span><span class="p">,</span> <span class="s2">"ssc_u_area_msh"</span><span class="p">,</span>
-            <span class="s2">"ssc_lat_deg"</span><span class="p">,</span> <span class="s2">"ssc_lon_deg"</span><span class="p">,</span> <span class="s2">"ssc_lcm_deg"</span><span class="p">,</span> <span class="s2">"ssc_r_rsun"</span><span class="p">,</span> <span class="s2">"ssc_mu"</span><span class="p">,</span>
+            <span class="s2">"slot_idx"</span><span class="p">,</span> <span class="s2">"date"</span><span class="p">,</span> <span class="s2">"noaa"</span><span class="p">,</span> <span class="s2">"ssc_ws_area_msh"</span><span class="p">,</span> <span class="s2">"ssc_ws_resolved_msh"</span><span class="p">,</span>
+            <span class="s2">"ssc_ws_unsplit_msh"</span><span class="p">,</span> <span class="s2">"ssc_u_area_msh"</span><span class="p">,</span> <span class="s2">"ssc_pen_resolved_msh"</span><span class="p">,</span>
+            <span class="s2">"ssc_u_as_pore_msh"</span><span class="p">,</span> <span class="s2">"ssc_lat_deg"</span><span class="p">,</span> <span class="s2">"ssc_lon_deg"</span><span class="p">,</span> <span class="s2">"ssc_lcm_deg"</span><span class="p">,</span>
+            <span class="s2">"ssc_r_rsun"</span><span class="p">,</span> <span class="s2">"ssc_mu"</span><span class="p">,</span>
         <span class="p">]</span>
     <span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="n">export_df</span> <span class="o">=</span> <span class="p">(</span>
@@ -3935,13 +3951,19 @@
         <span class="s2">"SSC_over_DPD"</span><span class="p">:</span> <span class="n">ratio_summary</span><span class="p">(</span><span class="n">export_df</span><span class="p">[</span><span class="s2">"ssc_u_area_msh"</span><span class="p">],</span> <span class="n">export_df</span><span class="p">[</span><span class="s2">"dpd_u_corr"</span><span class="p">]),</span>
         <span class="s2">"SSC_over_HMIDD"</span><span class="p">:</span> <span class="n">ratio_summary</span><span class="p">(</span><span class="n">export_df</span><span class="p">[</span><span class="s2">"ssc_u_area_msh"</span><span class="p">],</span> <span class="n">export_df</span><span class="p">[</span><span class="s2">"h_u_corr"</span><span class="p">]),</span>
         <span class="s2">"DPD_over_HMIDD"</span><span class="p">:</span> <span class="n">ratio_summary</span><span class="p">(</span><span class="n">export_df</span><span class="p">[</span><span class="s2">"dpd_u_corr"</span><span class="p">],</span> <span class="n">export_df</span><span class="p">[</span><span class="s2">"h_u_corr"</span><span class="p">]),</span>
+        <span class="s2">"SSC_as_pore_over_DPD"</span><span class="p">:</span> <span class="n">ratio_summary</span><span class="p">(</span><span class="n">export_df</span><span class="p">[</span><span class="s2">"ssc_u_as_pore_msh"</span><span class="p">],</span> <span class="n">export_df</span><span class="p">[</span><span class="s2">"dpd_u_corr"</span><span class="p">]),</span>
+        <span class="s2">"SSC_as_pore_over_HMIDD"</span><span class="p">:</span> <span class="n">ratio_summary</span><span class="p">(</span><span class="n">export_df</span><span class="p">[</span><span class="s2">"ssc_u_as_pore_msh"</span><span class="p">],</span> <span class="n">export_df</span><span class="p">[</span><span class="s2">"h_u_corr"</span><span class="p">]),</span>
     <span class="p">}</span>
-    <span class="n">ssc_pen</span> <span class="o">=</span> <span class="n">export_df</span><span class="p">[</span><span class="s2">"ssc_ws_area_msh"</span><span class="p">]</span> <span class="o">-</span> <span class="n">export_df</span><span class="p">[</span><span class="s2">"ssc_u_area_msh"</span><span class="p">]</span>
+    <span class="c1"># Use SSC resolved (split-spot) penumbra so unsplit pores are never assigned to penumbra</span>
+    <span class="n">ssc_pen_resolved</span> <span class="o">=</span> <span class="n">export_df</span><span class="p">[</span><span class="s2">"ssc_pen_resolved_msh"</span><span class="p">]</span>
+    <span class="n">ssc_pen_naive</span> <span class="o">=</span> <span class="n">export_df</span><span class="p">[</span><span class="s2">"ssc_ws_area_msh"</span><span class="p">]</span> <span class="o">-</span> <span class="n">export_df</span><span class="p">[</span><span class="s2">"ssc_u_area_msh"</span><span class="p">]</span>
     <span class="n">h_pen</span> <span class="o">=</span> <span class="n">export_df</span><span class="p">[</span><span class="s2">"h_ws_corr"</span><span class="p">]</span> <span class="o">-</span> <span class="n">export_df</span><span class="p">[</span><span class="s2">"h_u_corr"</span><span class="p">]</span>
     <span class="n">d_pen</span> <span class="o">=</span> <span class="n">export_df</span><span class="p">[</span><span class="s2">"dpd_ws_corr"</span><span class="p">]</span> <span class="o">-</span> <span class="n">export_df</span><span class="p">[</span><span class="s2">"dpd_u_corr"</span><span class="p">]</span>
     <span class="n">pairwise_pen</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">"SSC_over_HMIDD"</span><span class="p">:</span> <span class="n">ratio_summary</span><span class="p">(</span><span class="n">ssc_pen</span><span class="p">,</span> <span class="n">h_pen</span><span class="p">),</span>
-        <span class="s2">"SSC_over_DPD"</span><span class="p">:</span> <span class="n">ratio_summary</span><span class="p">(</span><span class="n">ssc_pen</span><span class="p">,</span> <span class="n">d_pen</span><span class="p">),</span>
+        <span class="s2">"SSC_resolved_over_HMIDD"</span><span class="p">:</span> <span class="n">ratio_summary</span><span class="p">(</span><span class="n">ssc_pen_resolved</span><span class="p">,</span> <span class="n">h_pen</span><span class="p">),</span>
+        <span class="s2">"SSC_resolved_over_DPD"</span><span class="p">:</span> <span class="n">ratio_summary</span><span class="p">(</span><span class="n">ssc_pen_resolved</span><span class="p">,</span> <span class="n">d_pen</span><span class="p">),</span>
+        <span class="s2">"SSC_naive_over_HMIDD"</span><span class="p">:</span> <span class="n">ratio_summary</span><span class="p">(</span><span class="n">ssc_pen_naive</span><span class="p">,</span> <span class="n">h_pen</span><span class="p">),</span>
+        <span class="s2">"SSC_naive_over_DPD"</span><span class="p">:</span> <span class="n">ratio_summary</span><span class="p">(</span><span class="n">ssc_pen_naive</span><span class="p">,</span> <span class="n">d_pen</span><span class="p">),</span>
         <span class="s2">"DPD_over_HMIDD"</span><span class="p">:</span> <span class="n">ratio_summary</span><span class="p">(</span><span class="n">d_pen</span><span class="p">,</span> <span class="n">h_pen</span><span class="p">),</span>
     <span class="p">}</span>
 
@@ -3958,8 +3980,8 @@
             <span class="n">entry</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"ws"</span><span class="p">:</span> <span class="n">ratio_summary</span><span class="p">(</span><span class="n">sub</span><span class="p">[</span><span class="s2">"ssc_ws_area_msh"</span><span class="p">],</span> <span class="n">sub</span><span class="p">[</span><span class="n">ext_ws</span><span class="p">])}</span>
             <span class="k">if</span> <span class="n">ext_u</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">entry</span><span class="p">[</span><span class="s2">"umbra"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ratio_summary</span><span class="p">(</span><span class="n">sub</span><span class="p">[</span><span class="s2">"ssc_u_area_msh"</span><span class="p">],</span> <span class="n">sub</span><span class="p">[</span><span class="n">ext_u</span><span class="p">])</span>
-                <span class="n">entry</span><span class="p">[</span><span class="s2">"penumbra"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ratio_summary</span><span class="p">(</span>
-                    <span class="n">sub</span><span class="p">[</span><span class="s2">"ssc_ws_area_msh"</span><span class="p">]</span> <span class="o">-</span> <span class="n">sub</span><span class="p">[</span><span class="s2">"ssc_u_area_msh"</span><span class="p">],</span>
+                <span class="n">entry</span><span class="p">[</span><span class="s2">"penumbra_resolved"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ratio_summary</span><span class="p">(</span>
+                    <span class="n">sub</span><span class="p">[</span><span class="s2">"ssc_pen_resolved_msh"</span><span class="p">],</span>
                     <span class="n">sub</span><span class="p">[</span><span class="n">ext_ws</span><span class="p">]</span> <span class="o">-</span> <span class="n">sub</span><span class="p">[</span><span class="n">ext_u</span><span class="p">],</span>
                 <span class="p">)</span>
             <span class="n">size_dep</span><span class="p">[</span><span class="n">label</span><span class="p">][</span><span class="n">blbl</span><span class="p">]</span> <span class="o">=</span> <span class="n">entry</span>
@@ -3990,11 +4012,25 @@
                     <span class="nb">float</span><span class="p">((</span><span class="n">sub</span><span class="p">[</span><span class="s2">"h_u_corr"</span><span class="p">]</span> <span class="o">/</span> <span class="n">sub</span><span class="p">[</span><span class="s2">"h_ws_corr"</span><span class="p">])</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.75</span><span class="p">)),</span>
                 <span class="p">],</span>
             <span class="p">},</span>
-            <span class="s2">"SSC"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"SSC_resolved_over_all"</span><span class="p">:</span> <span class="p">{</span>
                 <span class="s2">"median"</span><span class="p">:</span> <span class="nb">float</span><span class="p">((</span><span class="n">sub</span><span class="p">[</span><span class="s2">"ssc_u_area_msh"</span><span class="p">]</span> <span class="o">/</span> <span class="n">sub</span><span class="p">[</span><span class="s2">"ssc_ws_area_msh"</span><span class="p">])</span><span class="o">.</span><span class="n">median</span><span class="p">()),</span>
                 <span class="s2">"iqr"</span><span class="p">:</span> <span class="p">[</span>
                     <span class="nb">float</span><span class="p">((</span><span class="n">sub</span><span class="p">[</span><span class="s2">"ssc_u_area_msh"</span><span class="p">]</span> <span class="o">/</span> <span class="n">sub</span><span class="p">[</span><span class="s2">"ssc_ws_area_msh"</span><span class="p">])</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.25</span><span class="p">)),</span>
                     <span class="nb">float</span><span class="p">((</span><span class="n">sub</span><span class="p">[</span><span class="s2">"ssc_u_area_msh"</span><span class="p">]</span> <span class="o">/</span> <span class="n">sub</span><span class="p">[</span><span class="s2">"ssc_ws_area_msh"</span><span class="p">])</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.75</span><span class="p">)),</span>
+                <span class="p">],</span>
+            <span class="p">},</span>
+            <span class="s2">"SSC_resolved_over_resolved"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"median"</span><span class="p">:</span> <span class="nb">float</span><span class="p">((</span><span class="n">sub</span><span class="p">[</span><span class="s2">"ssc_u_area_msh"</span><span class="p">]</span> <span class="o">/</span> <span class="n">sub</span><span class="p">[</span><span class="s2">"ssc_ws_resolved_msh"</span><span class="p">])</span><span class="o">.</span><span class="n">median</span><span class="p">()),</span>
+                <span class="s2">"iqr"</span><span class="p">:</span> <span class="p">[</span>
+                    <span class="nb">float</span><span class="p">((</span><span class="n">sub</span><span class="p">[</span><span class="s2">"ssc_u_area_msh"</span><span class="p">]</span> <span class="o">/</span> <span class="n">sub</span><span class="p">[</span><span class="s2">"ssc_ws_resolved_msh"</span><span class="p">])</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.25</span><span class="p">)),</span>
+                    <span class="nb">float</span><span class="p">((</span><span class="n">sub</span><span class="p">[</span><span class="s2">"ssc_u_area_msh"</span><span class="p">]</span> <span class="o">/</span> <span class="n">sub</span><span class="p">[</span><span class="s2">"ssc_ws_resolved_msh"</span><span class="p">])</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.75</span><span class="p">)),</span>
+                <span class="p">],</span>
+            <span class="p">},</span>
+            <span class="s2">"SSC_unsplit_as_pore"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"median"</span><span class="p">:</span> <span class="nb">float</span><span class="p">((</span><span class="n">sub</span><span class="p">[</span><span class="s2">"ssc_u_as_pore_msh"</span><span class="p">]</span> <span class="o">/</span> <span class="n">sub</span><span class="p">[</span><span class="s2">"ssc_ws_area_msh"</span><span class="p">])</span><span class="o">.</span><span class="n">median</span><span class="p">()),</span>
+                <span class="s2">"iqr"</span><span class="p">:</span> <span class="p">[</span>
+                    <span class="nb">float</span><span class="p">((</span><span class="n">sub</span><span class="p">[</span><span class="s2">"ssc_u_as_pore_msh"</span><span class="p">]</span> <span class="o">/</span> <span class="n">sub</span><span class="p">[</span><span class="s2">"ssc_ws_area_msh"</span><span class="p">])</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.25</span><span class="p">)),</span>
+                    <span class="nb">float</span><span class="p">((</span><span class="n">sub</span><span class="p">[</span><span class="s2">"ssc_u_as_pore_msh"</span><span class="p">]</span> <span class="o">/</span> <span class="n">sub</span><span class="p">[</span><span class="s2">"ssc_ws_area_msh"</span><span class="p">])</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.75</span><span class="p">)),</span>
                 <span class="p">],</span>
             <span class="p">},</span>
         <span class="p">}</span>
@@ -4579,7 +4615,7 @@
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=945208d1">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3476e86f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4644,7 +4680,7 @@
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ae354194">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=8943ecad">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

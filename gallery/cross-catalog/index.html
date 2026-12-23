@@ -2961,8 +2961,8 @@
 <h2 id="matching-and-aggregation-rules">Matching and aggregation rules<a class="headerlink" href="#matching-and-aggregation-rules" title="Permanent link">&para;</a></h2>
 <p>All comparisons are produced directly from the archived 2010–2025 SSC tables (<code>tier2_unet_spots.csv</code>, <code>tier1_27day_magnetic_structure.csv</code>, <code>tier1_27day_slots.csv</code>) by the standalone reproducible <a href="../../assets/cross-catalog-analysis/">analysis and figure-generation script</a> without modifying SSC parameters:</p>
 <ul>
-<li><strong>SSC Tier-2 group aggregation:</strong> Whole-spot rows (<code>feature == "whole_spot"</code>) are grouped by <code>(slot_idx, noaa)</code>. Group whole-spot area is the sum <span class="arithmatex">\(\sum A_{\mathrm{ws}}\)</span> (<code>area_msh</code>); group umbral area is <span class="arithmatex">\(\sum A_{\mathrm{ws}}\,f_u\)</span> (<code>area_msh × umbra_fraction</code>, treating <code>unsplit</code> spots with <code>NaN</code> fraction as <code>0.0</code>); group <code>lat_deg</code>, <code>lcm_deg</code>, and fractional disc radius <span class="arithmatex">\(r / R_\odot = r_{\mathrm{arcsec}} / (r_{\mathrm{arcsec}} + d_{\mathrm{limb}})\)</span> are <code>area_msh</code>-weighted arithmetic means; group Carrington longitude <code>lon_deg</code> is the <code>area_msh</code>-weighted circular mean in <span class="arithmatex">\([0^\circ, 360^\circ)\)</span>.</li>
-<li><strong>Debrecen HMIDD &amp; DPD matching:</strong> Only strictly numeric NOAA group records are matched (excluding Debrecen letter-suffixed non-NOAA sub-groups). HMIDD is matched on exact UTC date and NOAA number, taking the nearest exposure within <code>±2.0 hr</code> (<code>median |\Delta t| = 0.01 min</code>). DPD is matched on exact UTC date and NOAA number (<code>median |\Delta t| = 2.7 hr</code>), with DPD <code>lcm_deg</code> adjusted for solar rotation between timestamps by <span class="arithmatex">\(-0.55^\circ\,\mathrm{hr}^{-1}\,\Delta t\)</span>.</li>
+<li><strong>SSC Tier-2 group aggregation:</strong> Whole-spot rows (<code>feature == "whole_spot"</code>) are grouped by <code>(slot_idx, noaa)</code>. Group whole-spot area is the sum <span class="arithmatex">\(\sum A_{\mathrm{ws}}\)</span> over all spots (<code>split + unsplit</code>). Because <code>unsplit</code> spots (<code>umbra_fraction = NaN</code>, mostly tiny pores with median <code>0.74 MSH</code>, representing <code>2.9%</code> of total area overall but up to <code>32%</code> in small HMIDD groups) reflect an unresolved internal K-means split rather than zero umbra or 100% penumbra, we compute group umbral area over <strong>resolved (<code>split</code>) spots</strong> (<span class="arithmatex">\(\sum_{\mathrm{split}} A_{\mathrm{ws}}\,f_u\)</span>) alongside an explicit upper sensitivity bound treating <code>unsplit</code> spots as naked pores (<span class="arithmatex">\(\sum_{\mathrm{split}} A_{\mathrm{ws}}\,f_u + \sum_{\mathrm{unsplit}} A_{\mathrm{ws}}\)</span>), and we compute SSC penumbra-only area strictly over <strong>resolved (<code>split</code>) spots</strong> (<span class="arithmatex">\(\sum_{\mathrm{split}} A_{\mathrm{ws}}(1 - f_u)\)</span>, matching SSC’s <code>penumbra_only</code> rows so <code>unsplit</code> spots are never misassigned to penumbra). Group <code>lat_deg</code>, <code>lcm_deg</code>, and fractional disc radius <span class="arithmatex">\(r / R_\odot = r_{\mathrm{arcsec}} / (r_{\mathrm{arcsec}} + d_{\mathrm{limb}})\)</span> are <code>area_msh</code>-weighted arithmetic means; group Carrington longitude <code>lon_deg</code> is the <code>area_msh</code>-weighted circular mean in <span class="arithmatex">\([0^\circ, 360^\circ)\)</span>.</li>
+<li><strong>Debrecen HMIDD &amp; DPD matching:</strong> Only strictly numeric NOAA group records are matched (excluding Debrecen letter-suffixed non-NOAA sub-groups). HMIDD is matched on exact UTC date and NOAA number, taking the nearest exposure within <code>±2.0 hr</code> (<code>median |Δt| = 0.01 min</code>). DPD is matched on exact UTC date and NOAA number (<code>median |Δt| = 2.7 hr</code>), with DPD <code>lcm_deg</code> adjusted for solar rotation between timestamps by <span class="arithmatex">\(-0.55^\circ\,\mathrm{hr}^{-1}\,\Delta t\)</span>.</li>
 <li><strong>NOAA/SWPC SRS matching &amp; Hale bucketing:</strong> Each SRS report issued at <code>00:30 UT</code> on day <span class="arithmatex">\(D+1\)</span> summarizes active regions on UTC day <span class="arithmatex">\(D\)</span> and is matched on <code>(obs_date, noaa)</code>. Hale classes are grouped as <span class="arithmatex">\(\alpha\)</span> (<code>Alpha</code>), <span class="arithmatex">\(\beta\)</span> (<code>Beta</code>), <span class="arithmatex">\(\beta\gamma\)</span> (containing <code>Gamma</code> without <code>Delta</code>), and <span class="arithmatex">\(\delta\)</span>-class (any class containing <code>Delta</code>). Tier-1 magnetic-structure comparisons restrict to <span class="arithmatex">\(|\mathrm{longitude\_deg}| \le 60^\circ\)</span>, with an explicit <span class="arithmatex">\(|\mathrm{longitude\_deg}| \le 45^\circ\)</span> withholding sensitivity check.</li>
 <li><strong>WDC-SILSO V2.0 matching &amp; missing-data treatment:</strong> Matched by UTC date across all <code>208</code> valid Tier-1 slots (<code>status</code> in <code>ok</code>, <code>spotless_disc</code>) and <code>26</code> Tier-2 U-Net snapshots (<code>slot_idx % 8 == 0</code>). Slots where every numbered HARP on disc triggered <code>model_withheld</code> (<code>N = 15</code>) are audited and omitted from headline correlation coefficients rather than treated as zero flux.</li>
 </ul>
@@ -2970,21 +2970,134 @@
 <p>Comparing area-weighted SSC Tier-2 group centroids against HMIDD, DPD, and NOAA SRS tests whether SSC’s heliographic and helioprojective coordinate frames align consistently across independently processed catalogues.</p>
 <p><img alt="Coordinate comparison between SSC and Debrecen HMIDD, Debrecen DPD, and NOAA/SWPC SRS for Carrington longitude, heliographic latitude, and radial disc position." src="../../assets/cross-catalog-coordinates.svg" /></p>
 <p><em>Figure 1. Group-by-group coordinate comparison between SSC Tier-2 area-weighted centroids and independently produced catalogues. (a) Carrington longitude <code>lon_deg</code> versus Debrecen HMIDD (<code>N = 17</code>, <code>0.01 min</code> median <span class="arithmatex">\(|\Delta t|\)</span>) and DPD (<code>N = 26</code>). (b) Heliographic latitude <code>lat_deg</code> versus HMIDD, DPD, and NOAA SRS (<code>N = 61</code>). &copy; Radial disc position <span class="arithmatex">\(r_{\mathrm{arcsec}} / (r_{\mathrm{arcsec}} + d_{\mathrm{limb}})\)</span> versus Debrecen <span class="arithmatex">\(r/R_\odot\)</span>.</em></p>
-<p>| Coordinate | Comparison catalogue | Matched <span class="arithmatex">\(N\)</span> | Median <span class="arithmatex">\(|\Delta t|\)</span> | Median offset (SSC − Comp.) | MAD | RMSD | Pearson <span class="arithmatex">\(r\)</span> |
-| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
-| <code>lon_deg</code> (Carrington) | Debrecen HMIDD (2010–2014) | <code>17 / 18</code> | <code>0.01 min</code> | <code>+0.17°</code> | <code>0.32°</code> | <code>1.62°</code> | — |
-| <code>lon_deg</code> (Carrington) | Debrecen DPD (2010–2018) | <code>26 / 27</code> | <code>2.7 hr</code> | <code>+0.29°</code> | <code>0.45°</code> | <code>1.28°</code> | — |
-| <code>lon_deg</code> (Carrington) | NOAA/SWPC SRS (2010–2025) | <code>61 / 66</code> | daily (00:30 UT) | <code>-0.28°</code> | <code>1.36°</code> | <code>2.72°</code> | — |
-| <code>lat_deg</code> | Debrecen HMIDD | <code>17 / 18</code> | <code>0.01 min</code> | <code>-0.11°</code> | <code>0.18°</code> | <code>0.95°</code> | <code>0.9986</code> |
-| <code>lat_deg</code> | Debrecen DPD | <code>26 / 27</code> | <code>2.7 hr</code> | <code>-0.01°</code> | <code>0.19°</code> | <code>0.78°</code> | <code>0.9989</code> |
-| <code>lat_deg</code> | NOAA/SWPC SRS | <code>61 / 66</code> | daily | <code>+0.03°</code> | <code>0.40°</code> | <code>1.94°</code> | <code>0.9929</code> |
-| <code>lcm_deg</code> | Debrecen HMIDD | <code>17 / 18</code> | <code>0.01 min</code> | <code>+0.27°</code> | <code>0.37°</code> | <code>1.64°</code> | <code>0.9994</code> |
-| <code>lcm_deg</code> (rot.-adj.) | Debrecen DPD | <code>26 / 27</code> | <code>2.7 hr</code> | <code>+0.28°</code> | <code>0.40°</code> | <code>1.28°</code> | <code>0.9996</code> |
-| <span class="arithmatex">\(r/R_\odot\)</span> (<code>r_arcsec</code>, <code>limb_distance_arcsec</code>) | Debrecen HMIDD | <code>17 / 18</code> | <code>0.01 min</code> | <code>-0.0013</code> | <code>0.0040</code> | <code>0.0228</code> | <code>0.9954</code> |
-| <span class="arithmatex">\(r/R_\odot\)</span> (<code>r_arcsec</code>, <code>limb_distance_arcsec</code>) | Debrecen DPD | <code>26 / 27</code> | <code>2.7 hr</code> | <code>-0.0082</code> | <code>0.0193</code> | <code>0.0460</code> | <code>0.9842</code> |
-| <code>magnetic_structure.latitude_deg</code> | Debrecen DPD (Tier 1) | <code>408</code> | daily | <code>+0.01°</code> | <code>0.94°</code> | <code>2.14°</code> | <code>0.9904</code> |</p>
+<table>
+<thead>
+<tr>
+<th>Coordinate</th>
+<th>Comparison catalogue</th>
+<th style="text-align: right;">Matched <span class="arithmatex">\(N\)</span></th>
+<th>Median <span class="arithmatex">\(\lvert\Delta t\rvert\)</span></th>
+<th style="text-align: right;">Median offset (SSC − Comp.)</th>
+<th style="text-align: right;">MAD</th>
+<th style="text-align: right;">RMSD</th>
+<th style="text-align: right;">Pearson <span class="arithmatex">\(r\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lon_deg</code> (Carrington)</td>
+<td>Debrecen HMIDD (2010–2014)</td>
+<td style="text-align: right;"><code>17 / 18</code></td>
+<td><code>0.01 min</code></td>
+<td style="text-align: right;"><code>+0.17°</code></td>
+<td style="text-align: right;"><code>0.32°</code></td>
+<td style="text-align: right;"><code>1.62°</code></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td><code>lon_deg</code> (Carrington)</td>
+<td>Debrecen DPD (2010–2018)</td>
+<td style="text-align: right;"><code>26 / 27</code></td>
+<td><code>2.7 hr</code></td>
+<td style="text-align: right;"><code>+0.29°</code></td>
+<td style="text-align: right;"><code>0.45°</code></td>
+<td style="text-align: right;"><code>1.28°</code></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td><code>lon_deg</code> (Carrington)</td>
+<td>NOAA/SWPC SRS (2010–2025)</td>
+<td style="text-align: right;"><code>61 / 66</code></td>
+<td>daily (00:30 UT)</td>
+<td style="text-align: right;"><code>-0.28°</code></td>
+<td style="text-align: right;"><code>1.36°</code></td>
+<td style="text-align: right;"><code>2.72°</code></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td><code>lat_deg</code></td>
+<td>Debrecen HMIDD</td>
+<td style="text-align: right;"><code>17 / 18</code></td>
+<td><code>0.01 min</code></td>
+<td style="text-align: right;"><code>-0.11°</code></td>
+<td style="text-align: right;"><code>0.18°</code></td>
+<td style="text-align: right;"><code>0.95°</code></td>
+<td style="text-align: right;"><code>0.9986</code></td>
+</tr>
+<tr>
+<td><code>lat_deg</code></td>
+<td>Debrecen DPD</td>
+<td style="text-align: right;"><code>26 / 27</code></td>
+<td><code>2.7 hr</code></td>
+<td style="text-align: right;"><code>-0.01°</code></td>
+<td style="text-align: right;"><code>0.19°</code></td>
+<td style="text-align: right;"><code>0.78°</code></td>
+<td style="text-align: right;"><code>0.9989</code></td>
+</tr>
+<tr>
+<td><code>lat_deg</code></td>
+<td>NOAA/SWPC SRS</td>
+<td style="text-align: right;"><code>61 / 66</code></td>
+<td>daily</td>
+<td style="text-align: right;"><code>+0.03°</code></td>
+<td style="text-align: right;"><code>0.40°</code></td>
+<td style="text-align: right;"><code>1.94°</code></td>
+<td style="text-align: right;"><code>0.9929</code></td>
+</tr>
+<tr>
+<td><code>lcm_deg</code></td>
+<td>Debrecen HMIDD</td>
+<td style="text-align: right;"><code>17 / 18</code></td>
+<td><code>0.01 min</code></td>
+<td style="text-align: right;"><code>+0.27°</code></td>
+<td style="text-align: right;"><code>0.37°</code></td>
+<td style="text-align: right;"><code>1.64°</code></td>
+<td style="text-align: right;"><code>0.9994</code></td>
+</tr>
+<tr>
+<td><code>lcm_deg</code> (rot.-adj.)</td>
+<td>Debrecen DPD</td>
+<td style="text-align: right;"><code>26 / 27</code></td>
+<td><code>2.7 hr</code></td>
+<td style="text-align: right;"><code>+0.28°</code></td>
+<td style="text-align: right;"><code>0.40°</code></td>
+<td style="text-align: right;"><code>1.28°</code></td>
+<td style="text-align: right;"><code>0.9996</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(r/R_\odot\)</span> (<code>r_arcsec</code>, <code>limb_distance_arcsec</code>)</td>
+<td>Debrecen HMIDD</td>
+<td style="text-align: right;"><code>17 / 18</code></td>
+<td><code>0.01 min</code></td>
+<td style="text-align: right;"><code>-0.0013</code></td>
+<td style="text-align: right;"><code>0.0040</code></td>
+<td style="text-align: right;"><code>0.0228</code></td>
+<td style="text-align: right;"><code>0.9954</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(r/R_\odot\)</span> (<code>r_arcsec</code>, <code>limb_distance_arcsec</code>)</td>
+<td>Debrecen DPD</td>
+<td style="text-align: right;"><code>26 / 27</code></td>
+<td><code>2.7 hr</code></td>
+<td style="text-align: right;"><code>-0.0082</code></td>
+<td style="text-align: right;"><code>0.0193</code></td>
+<td style="text-align: right;"><code>0.0460</code></td>
+<td style="text-align: right;"><code>0.9842</code></td>
+</tr>
+<tr>
+<td><code>magnetic_structure.latitude_deg</code></td>
+<td>Debrecen DPD (Tier 1)</td>
+<td style="text-align: right;"><code>408</code></td>
+<td>daily</td>
+<td style="text-align: right;"><code>+0.01°</code></td>
+<td style="text-align: right;"><code>0.94°</code></td>
+<td style="text-align: right;"><code>2.14°</code></td>
+<td style="text-align: right;"><code>0.9904</code></td>
+</tr>
+</tbody>
+</table>
 <ul>
-<li><strong>Consistent coordinate frames (<code>lon_deg</code>, <code>lat_deg</code>, <code>lcm_deg</code>):</strong> On co-temporal HMI exposures (<code>median |\Delta t| = 0.01 min</code>), SSC’s Carrington longitude (<code>lon_deg</code>, incorporating SDO’s <code>HGLN_OBS</code> parallax offset) and latitude (<code>lat_deg</code>) agree with Debrecen HMIDD within median offsets of <strong><code>+0.17°</code></strong> and <strong><code>-0.11°</code></strong> (MAD <code>0.32°</code> and <code>0.18°</code>), with comparable alignment against daily DPD (<code>-0.01°</code> latitude, <code>+0.29°</code> longitude).</li>
+<li><strong>Consistent coordinate frames (<code>lon_deg</code>, <code>lat_deg</code>, <code>lcm_deg</code>):</strong> On co-temporal HMI exposures (<code>median |Δt| = 0.01 min</code>), SSC’s Carrington longitude (<code>lon_deg</code>, incorporating SDO’s <code>HGLN_OBS</code> parallax offset) and latitude (<code>lat_deg</code>) agree with Debrecen HMIDD within median offsets of <strong><code>+0.17°</code></strong> and <strong><code>-0.11°</code></strong> (MAD <code>0.32°</code> and <code>0.18°</code>), with comparable alignment against daily DPD (<code>-0.01°</code> latitude, <code>+0.29°</code> longitude).</li>
 <li><strong>Radial disc position (<code>r_arcsec</code>, <code>limb_distance_arcsec</code>):</strong> Combining SSC’s helioprojective disc radius and limb distance as <span class="arithmatex">\(r_{\mathrm{arcsec}} / (r_{\mathrm{arcsec}} + d_{\mathrm{limb}})\)</span> agrees with Debrecen HMIDD’s <span class="arithmatex">\(r/R_\odot\)</span> across <code>0.25–0.95 R_⊙</code> to a median difference of <strong><code>-0.0013</code></strong> (<code>r = 0.9954</code>).</li>
 <li><strong>Grouping-boundary centroid shifts:</strong> Three HMIDD pairs differ by <code>3°–4°</code> in <code>lon_deg</code>—NOAA <code>11902</code> (<code>+3.45°</code>, a small 2-pore group), NOAA <code>12087</code> (<code>-3.63°</code>, near-limb <code>lcm = 66°</code>, <code>1.49 hr</code> apart), and NOAA <code>12094</code> (<code>+4.24°</code>, a dispersed 17-spot group where SSC’s HARP footprint includes trailing pores partitioned differently by HMIDD). These outliers arise from group-membership boundaries rather than coordinate-frame offsets.</li>
 </ul>
@@ -3043,7 +3156,7 @@
 <td><code>[1.184, 1.650]</code></td>
 </tr>
 <tr>
-<td><strong>Umbral area:</strong> SSC / Debrecen DPD</td>
+<td><strong>Umbral area (resolved):</strong> SSC / Debrecen DPD</td>
 <td style="text-align: right;"><code>24</code></td>
 <td style="text-align: right;"><strong><code>0.986</code></strong></td>
 <td style="text-align: right;"><code>0.950</code></td>
@@ -3051,7 +3164,7 @@
 <td><code>[0.888, 1.374]</code></td>
 </tr>
 <tr>
-<td><strong>Umbral area:</strong> SSC / Debrecen HMIDD</td>
+<td><strong>Umbral area (resolved):</strong> SSC / Debrecen HMIDD</td>
 <td style="text-align: right;"><code>17</code></td>
 <td style="text-align: right;"><code>0.959</code></td>
 <td style="text-align: right;"><code>0.760</code></td>
@@ -3067,20 +3180,20 @@
 <td><code>[0.503, 0.882]</code></td>
 </tr>
 <tr>
-<td><strong>Penumbra-only (<span class="arithmatex">\(A_{\mathrm{ws}} - A_u\)</span>):</strong> SSC / HMIDD</td>
+<td><strong>Penumbra-only (split spots):</strong> SSC / HMIDD</td>
 <td style="text-align: right;"><code>17</code></td>
-<td style="text-align: right;"><code>0.980</code></td>
+<td style="text-align: right;"><code>0.975</code></td>
 <td style="text-align: right;">—</td>
-<td style="text-align: right;"><strong><code>0.571×</code></strong></td>
-<td><code>[0.359, 0.686]</code></td>
+<td style="text-align: right;"><strong><code>0.563×</code></strong></td>
+<td><code>[0.306, 0.686]</code></td>
 </tr>
 <tr>
-<td><strong>Penumbra-only (<span class="arithmatex">\(A_{\mathrm{ws}} - A_u\)</span>):</strong> SSC / DPD</td>
-<td style="text-align: right;"><code>26</code></td>
-<td style="text-align: right;"><code>0.978</code></td>
+<td><strong>Penumbra-only (split spots):</strong> SSC / DPD</td>
+<td style="text-align: right;"><code>25</code></td>
+<td style="text-align: right;"><code>0.976</code></td>
 <td style="text-align: right;">—</td>
-<td style="text-align: right;"><strong><code>0.482×</code></strong></td>
-<td><code>[0.299, 0.663]</code></td>
+<td style="text-align: right;"><strong><code>0.471×</code></strong></td>
+<td><code>[0.250, 0.647]</code></td>
 </tr>
 </tbody>
 </table>
@@ -3090,14 +3203,14 @@
 <ol>
 <li><strong>Umbral cores converge on mature groups (<code>≥ 150 MSH</code>), while DPD and HMIDD themselves diverge on smaller umbrae:</strong></li>
 <li>For mature active regions (<code>≥ 150 MSH</code>), SSC’s per-spot K-means umbral area agrees with <strong>both</strong> Debrecen catalogues within ~1%: <strong><code>SSC / HMIDD = 1.006×</code></strong> (<code>N = 7</code>, IQR <code>[0.790, 1.032]</code>) and <strong><code>SSC / DPD = 1.014×</code></strong> (<code>N = 11</code>, IQR <code>[0.949, 1.161]</code>)—illustrated by large groups such as NOAA <code>11131</code> (<code>86.0</code> SSC vs. <code>84.6</code> HMIDD vs. <code>75.0</code> DPD MSH) and NOAA <code>11899</code> (<code>150.6</code> vs. <code>143.9</code> vs. <code>146.0</code> MSH).</li>
-<li>Across all <code>N = 17</code> common active regions, <strong>DPD and HMIDD themselves differ in umbral area (<code>DPD / HMIDD = 0.743×</code>)</strong> even while agreeing within <code>2%</code> in whole-spot area (<code>1.017×</code>), consistent with <a href="https://doi.org/10.1093/mnras/stw2667">Győri, Ludmány &amp; Baranyi (2017)</a>’s observation that ground-based seeing and automated versus human-revised thresholding affect small umbral detections differently in DPD and HMIDD. SSC’s overall umbral ratio sits <em>between</em> the two Debrecen datasets (<code>0.831×</code> HMIDD, <code>1.069×</code> DPD).</li>
+<li>Across all <code>N = 17</code> common active regions, <strong>DPD and HMIDD themselves differ in umbral area (<code>DPD / HMIDD = 0.743×</code>)</strong> even while agreeing within <code>2%</code> in whole-spot area (<code>1.017×</code>), consistent with <a href="https://doi.org/10.1093/mnras/stw2667">Győri, Ludmány &amp; Baranyi (2017)</a>’s observation that ground-based seeing and automated versus human-revised thresholding affect small umbral detections differently in DPD and HMIDD. SSC’s resolved umbral ratio sits <em>between</em> the two Debrecen datasets (<code>0.831×</code> HMIDD, <code>1.069×</code> DPD; under the upper sensitivity bound treating <code>unsplit</code> spots as 100% umbral pores, the medians rise to <code>0.958×</code> HMIDD and <code>1.183×</code> DPD).</li>
 <li>
 <p>Physically, the <strong>umbra–penumbra transition</strong> is a steep, high-contrast intensity jump, so independent segmentation pipelines tend to place mature umbral boundaries at very similar radii once spots are well resolved.</p>
 </li>
 <li>
 <p><strong>Outer penumbral boundaries and small-group pore rules drive almost the entire whole-spot divergence:</strong></p>
 </li>
-<li>Penumbra-only area (<span class="arithmatex">\(A_{\mathrm{pen}} = A_{\mathrm{ws}} - A_u\)</span>) accounts for nearly all of the whole-spot offset between SSC and Debrecen (<code>SSC / HMIDD = 0.571×</code>, <code>SSC / DPD = 0.482×</code> overall; <code>0.686×</code> and <code>0.669×</code> on mature groups <code>≥ 150 MSH</code>).</li>
+<li>Computing SSC penumbra-only area strictly over <strong>split spots</strong> (<span class="arithmatex">\(\sum_{\mathrm{split}} A_{\mathrm{ws}}(1 - f_u)\)</span>, excluding <code>unsplit</code> pores) shows that nearly all of the whole-spot offset between SSC and Debrecen lives in the penumbra: <strong><code>SSC / HMIDD = 0.563×</code></strong> (<code>0.686×</code> on mature groups <code>≥ 150 MSH</code>) and <strong><code>SSC / DPD = 0.471×</code></strong> (<code>N = 25</code> groups with non-zero split penumbra; <code>0.643×</code> on <code>≥ 150 MSH</code>). (If <code>unsplit</code> spots were naively added to penumbra, the medians shift only slightly to <code>0.571×</code> and <code>0.482×</code>, and are unchanged at <code>0.686×</code> on mature HMIDD groups.)</li>
 <li>Unlike the steep umbral core, the <strong>penumbra–quiet-Sun edge</strong> is a gradual, filamentary intensity transition (<code>~0.85–0.95 I_qs</code>), so different segmentation methodologies—SSC’s U-Net probability contour, NOAA/SOON operational outlines, and Debrecen’s SAM/SAMm thresholds tied to the historic RGO scale—systematically place the outer perimeter at different brightness levels. On this matched sample, <strong><code>DPD / NOAA = 1.477×</code></strong> directly matches the <code>~1.49×</code> ratio between photographic-scale and operational areas reported by <a href="https://doi.org/10.1029/2009JA014299">Balmaceda et al. (2009)</a> and <a href="https://doi.org/10.1007/lrsp-2015-4">Hathaway (2015)</a>, with SSC’s U-Net contours sitting near the NOAA/SRS scale (<code>0.951×</code> overall; <code>1.04–1.09×</code> for groups <code>≥ 50 MSH</code>).</li>
 <li>
 <p><strong>Small-group dependence (<code>&lt; 50 MSH</code>):</strong> For the smallest matched groups (<code>&lt; 50 MSH</code>), SSC’s whole-spot ratio drops to <strong><code>0.36–0.40×</code></strong> against <em>all three</em> catalogues (<code>0.361×</code> NOAA, <code>0.380×</code> HMIDD, <code>0.401×</code> DPD), reflecting both SSC’s conservative segmentation of small pores and NOAA SRS’s <code>10 MSH</code> reporting floor.</p>
@@ -3108,7 +3221,7 @@
 <li>Evaluated on the <strong>exact same <code>N = 17</code> common active regions</strong> (<code>N = 7</code> mature groups <code>≥ 150 MSH</code>), the three catalogues form a clear methodological staircase in group-level <span class="arithmatex">\(A_u / A_{\mathrm{ws}}\)</span>:<ul>
 <li><strong>Debrecen DPD:</strong> median <strong><code>0.142</code></strong> (IQR <code>[0.081, 0.174]</code>; <strong><code>0.142</code></strong> for <code>≥ 150 MSH</code>)</li>
 <li><strong>Debrecen HMIDD:</strong> median <strong><code>0.206</code></strong> (IQR <code>[0.176, 0.297]</code>; <strong><code>0.176</code></strong> for <code>≥ 150 MSH</code>)</li>
-<li><strong>SSC:</strong> median <strong><code>0.277</code></strong> (IQR <code>[0.238, 0.378]</code>; <strong><code>0.238</code></strong> for <code>≥ 150 MSH</code>)</li>
+<li><strong>SSC:</strong> median <strong><code>0.277</code></strong> (IQR <code>[0.238, 0.378]</code>; <strong><code>0.238</code></strong> for <code>≥ 150 MSH</code>, using resolved umbra over total group area; restricting to split-spot denominator gives <strong><code>0.361</code></strong> / <code>0.241</code>, and treating <code>unsplit</code> pores as 100% umbra gives <strong><code>0.395</code></strong> / <code>0.241</code>—all cleanly above HMIDD and DPD)</li>
 </ul>
 </li>
 <li>This directly explains why SSC’s <code>umbra_fraction</code> in <a href="../solar-cycles/">Case Study 5</a> (<code>0.217</code> on large individual spots) sits above historic DPD/RGO values (<code>0.16–0.17</code>): the difference reflects how each methodology defines the outer penumbral boundary relative to a broadly consistent umbral core. Meanwhile, <strong>linear correlations and physical scaling laws remain closely aligned across all catalogues</strong> (<code>r = 0.934–0.995</code> for whole-spot and umbral areas, and <code>log–log r = 0.810</code>, <code>ρ = 0.824</code> between SSC Tier-1 <code>active_unsigned_flux_mx</code> and DPD whole-spot area across <code>N = 275</code> disc-interior HARPs).</li>

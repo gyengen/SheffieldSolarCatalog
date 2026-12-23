@@ -3394,7 +3394,7 @@
 <td><code>mu</code></td>
 <td>Literature sanity check</td>
 <td><a href="../../gallery/solar-cycles/">Case Study 5</a>, <a href="../../gallery/spot-scaling/">6</a></td>
-<td>Foreshortening cosine <span class="arithmatex">\(\cos\theta\)</span> confirmed flat <code>umbra_fraction</code> (<span class="arithmatex">\(p = 0.25\)</span>) and de-projected <code>area_msh</code> above <code>5 MSH</code> (<span class="arithmatex">\(p = 0.67\)</span>), while reproducing projected <code>eccentricity</code> <span class="arithmatex">\(\sqrt{1 - \mu^2}\)</span> (<span class="arithmatex">\(\rho = -0.500\)</span>, <span class="arithmatex">\(p = 9.1 \times 10^{-6}\)</span>).</td>
+<td>Foreshortening cosine <span class="arithmatex">\(\cos\theta\)</span> showed no statistically significant trend in <code>umbra_fraction</code> (<span class="arithmatex">\(p = 0.25\)</span>, <span class="arithmatex">\(N = 55\)</span>) or de-projected <code>area_msh</code> above <code>5 MSH</code> (<span class="arithmatex">\(p = 0.67\)</span>, <span class="arithmatex">\(N = 120\)</span>), while reproducing projected <code>eccentricity</code> <span class="arithmatex">\(\sqrt{1 - \mu^2}\)</span> (<span class="arithmatex">\(\rho = -0.500\)</span>, <span class="arithmatex">\(p = 9.1 \times 10^{-6}\)</span>).</td>
 </tr>
 <tr>
 <td><code>limb_distance_arcsec</code></td>
@@ -3443,7 +3443,7 @@
 <td><code>area_km2</code></td>
 <td>Literature sanity check</td>
 <td><a href="../../gallery/spot-scaling/">Case Study 6</a></td>
-<td>Reproduced spot magnetic flux–area scaling ($\langle</td>
+<td>Reproduced spot magnetic flux–area scaling (<span class="arithmatex">\(\langle\lvert B_z\rvert\rangle = \Phi/A = 980\,\mathrm{G}\)</span> median, <span class="arithmatex">\(711\,\mathrm{G}\)</span> mature disc-centre) against Tlatov &amp; Pevtsov (2014) and Muñoz-Jaramillo et al. (2015).</td>
 </tr>
 <tr>
 <td><code>spherical_area_msh</code></td>
@@ -3509,7 +3509,7 @@
 <td><code>umbra_fraction</code></td>
 <td>Literature sanity check</td>
 <td><a href="../../gallery/solar-cycles/">Case Study 5</a>, <a href="../../gallery/cross-catalog/">7</a></td>
-<td>Reproduced cycle-to-cycle invariance (<code>0.211</code> C24 vs. <code>0.222</code> C25 for spots <span class="arithmatex">\(\ge 100\,\mathrm{MSH}\)</span>, <span class="arithmatex">\(N = 209\)</span>) and size decrease (<span class="arithmatex">\(\rho = -0.716\)</span>); mature group umbral areas converge within ~1% of both HMIDD (<code>1.01×</code>) and DPD (<code>1.01×</code>), while catalogue-dependent penumbral boundaries shift absolute <span class="arithmatex">\(A_u / A_{\mathrm{ws}}\)</span> (<code>DPD 0.142 → HMIDD 0.206 → SSC 0.277</code> across 17 common groups).</td>
+<td>Reproduced cycle-to-cycle consistency (<code>0.211</code> C24 vs. <code>0.222</code> C25 for spots <span class="arithmatex">\(\ge 100\,\mathrm{MSH}\)</span>, <span class="arithmatex">\(N = 209\)</span>) and size decrease (<span class="arithmatex">\(\rho = -0.716\)</span>); mature group umbral areas converge within ~1% of both HMIDD (<code>1.01×</code>) and DPD (<code>1.01×</code>), while catalogue-dependent penumbral boundaries shift absolute <span class="arithmatex">\(A_u / A_{\mathrm{ws}}\)</span> (<code>DPD 0.142 → HMIDD 0.206 → SSC 0.277</code> across 17 common groups).</td>
 </tr>
 <tr>
 <td><code>has_umbra</code></td>
@@ -3673,7 +3673,7 @@
 <td><code>flux_imbalance</code></td>
 <td>Literature sanity check</td>
 <td><a href="../../gallery/spot-scaling/">Case Study 6</a></td>
-<td>Confirmed <code>94.7%</code> single-spot unipolarity ($</td>
+<td>Confirmed <code>94.7%</code> single-spot unipolarity (<span class="arithmatex">\(\lvert\text{FI}\rvert &gt; 0.8\)</span>, median <code>1.000</code>); <code>2.8%</code> mixed-polarity (<span class="arithmatex">\(\delta\)</span>-like) spots show reduced circularity (<code>0.77</code> vs. <code>0.91</code>).</td>
 </tr>
 <tr>
 <td><code>centroid_offset_px</code></td>
@@ -3749,7 +3749,7 @@
 <td><code>polarity_separation_mm</code></td>
 <td>Literature sanity check</td>
 <td><a href="../../gallery/modelling/">Case Study 3</a>, <a href="../../gallery/flux-scaling/">4</a>, <a href="../../gallery/solar-cycles/">5</a></td>
-<td>Directly validated across 28 bipolar ARs (<code>ssc 0.3.1.dev1+</code>, active-flux mask $</td>
+<td>Directly validated across 28 bipolar ARs (<code>ssc 0.3.1.dev1+</code>, active-flux mask <span class="arithmatex">\(\lvert B_{\text{smooth}}\rvert \ge 100\,\text{G}\)</span>) against Wang et al. (2017) and James et al. (2022, 2024), and used to select bipolar ARs across 2010–2025.</td>
 </tr>
 <tr>
 <td><code>pil_length_mm</code></td>
@@ -3785,19 +3785,19 @@
 <td><code>strong_pil_length_mm</code></td>
 <td>Literature sanity check</td>
 <td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/cross-catalog/">Case Study 7</a></td>
-<td>Fine-scale ($</td>
+<td>Fine-scale (<span class="arithmatex">\(\lvert\nabla_h B_z\rvert \ge 50\,\text{G/Mm}\)</span>) PIL length monotonically separates independent NOAA/SWPC Hale complexity classes (<span class="arithmatex">\(\alpha \to \beta \to \beta\gamma \to \delta\)</span>, <span class="arithmatex">\(N = 404\)</span> non-withheld HARPs within <span class="arithmatex">\(\lvert\mathrm{lon}\rvert \le 60^\circ\)</span>: Kruskal–Wallis <span class="arithmatex">\(H = 137.2\)</span>, <span class="arithmatex">\(p = 1.5 \times 10^{-29}\)</span>, <code>11.0×</code> jump <code>32.8 → 362.0 Mm</code>; Schrijver 2007); robust to <span class="arithmatex">\(\lvert\mathrm{lon}\rvert \le 45^\circ\)</span> withholding check (<code>12.3×</code>, <code>4.6%</code> withheld).</td>
 </tr>
 <tr>
 <td><code>near_strong_pil_flux_mx</code></td>
 <td>Literature sanity check</td>
 <td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/cross-catalog/">Case Study 7</a></td>
-<td>Operational analogue of Schrijver (2007)’s <span class="arithmatex">\(R\)</span> (flux within <code>15 Mm</code> of strong PIL): monotonically separates NOAA Hale classes (<span class="arithmatex">\(N = 404\)</span>, <span class="arithmatex">\(H = 131.8\)</span>, <span class="arithmatex">\(p = 2.2 \times 10^{-28}\)</span>, <code>8.2×</code> jump <code>3.14 → 25.65 × 10²¹ Mx</code>; <code>8.4×</code> for $</td>
+<td>Operational analogue of Schrijver (2007)’s <span class="arithmatex">\(R\)</span> (flux within <code>15 Mm</code> of strong PIL): monotonically separates NOAA Hale classes (<span class="arithmatex">\(N = 404\)</span>, <span class="arithmatex">\(H = 131.8\)</span>, <span class="arithmatex">\(p = 2.2 \times 10^{-28}\)</span>, <code>8.2×</code> jump <code>3.14 → 25.65 × 10²¹ Mx</code>; <code>8.4×</code> for <span class="arithmatex">\(\lvert\mathrm{lon}\rvert \le 45^\circ\)</span>); tests complexity ordering rather than flare-forecast skill.</td>
 </tr>
 <tr>
 <td><code>tilt_deg</code></td>
 <td>Literature sanity check</td>
 <td><a href="../../gallery/solar-cycles/">Case Study 5</a></td>
-<td>Directly reproduced Joy’s law across <span class="arithmatex">\(N = 410\)</span> Hale-obeying bipolar ARs ($\gamma = (24.7 \pm 3.3)^\circ \sin</td>
+<td>Directly reproduced Joy’s law across <span class="arithmatex">\(N = 410\)</span> Hale-obeying bipolar ARs (<span class="arithmatex">\(\gamma = (24.7 \pm 3.3)^\circ \sin\lvert\lambda\rvert\)</span>, raw North mean <code>-6.3°</code> vs. South <code>+6.7°</code>, 32.0% anti-Joy; Wang &amp; Sheeley 1989; Stenflo &amp; Kosovichev 2012; Li &amp; Ulrich 2012).</td>
 </tr>
 <tr>
 <td><code>flux_imbalance</code></td>
@@ -3839,7 +3839,7 @@
 <td><code>longitude_deg</code></td>
 <td>Identifier / metadata</td>
 <td><a href="../../gallery/solar-cycles/">Case Study 5</a>, <a href="../../gallery/cross-catalog/">7</a></td>
-<td>Remapped plane centre Stonyhurst longitude (used for $</td>
+<td>Remapped plane centre Stonyhurst longitude (used for <span class="arithmatex">\(\lvert\mathrm{lon}\rvert \le 60^\circ\)</span> and <span class="arithmatex">\(\le 45^\circ\)</span> disc-interior selection).</td>
 </tr>
 <tr>
 <td><code>step_mm</code></td>
@@ -3882,7 +3882,7 @@
 <td><code>mean_abs_bz</code></td>
 <td>Not yet tested</td>
 <td>—</td>
-<td>Mean $</td>
+<td>Mean <span class="arithmatex">\(\lvert B_z(h)\rvert\)</span> over footprint.</td>
 </tr>
 <tr>
 <td><code>max_b</code></td>
@@ -3894,7 +3894,7 @@
 <td><code>std_b</code></td>
 <td>Not yet tested</td>
 <td>—</td>
-<td>Standard deviation of $</td>
+<td>Standard deviation of <span class="arithmatex">\(\lvert B(h)\rvert\)</span> over footprint.</td>
 </tr>
 <tr>
 <td><code>positive_flux_mx</code></td>
@@ -3960,7 +3960,7 @@
 <td><code>mean_gradient_g_mm</code></td>
 <td>Numerical / unit check</td>
 <td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Mean $</td>
+<td>Mean <span class="arithmatex">\(\lvert\nabla_h B_z(h)\rvert\)</span> over footprint; gradient derivatives verified in <code>test_boundary_divergence_and_curl</code>.</td>
 </tr>
 </tbody>
 </table>
