@@ -323,6 +323,8 @@
       
         
       
+        
+      
     
     
     
@@ -1188,6 +1190,8 @@
       
         
       
+        
+      
     
     
     
@@ -1364,6 +1368,33 @@
     
   
   5. Two solar cycles: Butterfly diagram, Hale's law, and Joy's law
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gallery/spot-scaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  6. Sunspot scaling: Magnetic flux, darkness, morphology, and foreshortening
 
     
   </span>
@@ -3130,9 +3161,9 @@
 <tr>
 <td>Spot &amp; umbra catalogue (<code>catalog.*</code>)</td>
 <td style="text-align: right;"><strong>70</strong></td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">28</td>
-<td style="text-align: right;">23</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">16</td>
 <td style="text-align: right;">12</td>
 </tr>
 <tr>
@@ -3162,14 +3193,14 @@
 <tr>
 <td><strong>Total tracked parameters</strong></td>
 <td style="text-align: right;"><strong>110</strong></td>
-<td style="text-align: right;"><strong>15</strong></td>
-<td style="text-align: right;"><strong>44</strong></td>
-<td style="text-align: right;"><strong>35</strong></td>
+<td style="text-align: right;"><strong>28</strong></td>
+<td style="text-align: right;"><strong>38</strong></td>
+<td style="text-align: right;"><strong>28</strong></td>
 <td style="text-align: right;"><strong>16</strong></td>
 </tr>
 </tbody>
 </table>
-<p><em>Note: <a href="../../gallery/noaa-13354/">Case Study 1</a> (Abramenko &amp; Suleymanova 2026) reproduced NOAA 13354’s unsigned magnetic flux (&gt; 18 G) and spatial autocorrelation using SSC-prepared magnetograms with separate analysis code; spot-level <code>signed_flux_mx</code> was subsequently tested directly in <a href="../../gallery/solar-cycles/">Case Study 5</a> via Hale’s polarity law.</em></p>
+<p><em>Note: <a href="../../gallery/noaa-13354/">Case Study 1</a> (Abramenko &amp; Suleymanova 2026) reproduced NOAA 13354’s unsigned magnetic flux (&gt; 18 G) and spatial autocorrelation using SSC-prepared magnetograms with separate analysis code; spot-level <code>signed_flux_mx</code> was tested in <a href="../../gallery/solar-cycles/">Case Study 5</a> via Hale’s polarity law, and spot-level <code>unsigned_flux_mx</code>, <code>positive_flux_mx</code>, <code>negative_flux_mx</code>, and <code>flux_imbalance</code> in <a href="../../gallery/spot-scaling/">Case Study 6</a>.</em></p>
 <hr />
 <h2 id="spot-and-umbra-catalogue-70-columns">Spot and umbra catalogue (70 columns)<a class="headerlink" href="#spot-and-umbra-catalogue-70-columns" title="Permanent link">&para;</a></h2>
 <h3 id="identifiers-and-provenance-15">Identifiers and provenance (15)<a class="headerlink" href="#identifiers-and-provenance-15" title="Permanent link">&para;</a></h3>
@@ -3198,19 +3229,19 @@
 <tr>
 <td><code>time</code></td>
 <td>Identifier / metadata</td>
-<td><a href="../../gallery/noaa-13354/">Case Study 1</a>, <a href="../../gallery/noaa-13354-growth/">2</a>, <a href="../../gallery/solar-cycles/">5</a></td>
+<td><a href="../../gallery/noaa-13354/">Case Study 1</a>, <a href="../../gallery/noaa-13354-growth/">2</a>, <a href="../../gallery/solar-cycles/">5</a>, <a href="../../gallery/spot-scaling/">6</a></td>
 <td>Exposure UTC timestamp (<code>DATE-OBS</code>).</td>
 </tr>
 <tr>
 <td><code>noaa</code></td>
 <td>Identifier / metadata</td>
-<td><a href="../../gallery/noaa-13354/">Case Study 1</a>, <a href="../../gallery/noaa-13354-growth/">2</a>, <a href="../../gallery/modelling/">3</a>, <a href="../../gallery/solar-cycles/">5</a></td>
+<td><a href="../../gallery/noaa-13354/">Case Study 1</a>, <a href="../../gallery/noaa-13354-growth/">2</a>, <a href="../../gallery/modelling/">3</a>, <a href="../../gallery/solar-cycles/">5</a>, <a href="../../gallery/spot-scaling/">6</a></td>
 <td>NOAA active-region number from HARP metadata.</td>
 </tr>
 <tr>
 <td><code>harpnum</code></td>
 <td>Identifier / metadata</td>
-<td><a href="../../gallery/noaa-13354/">Case Study 1</a>, <a href="../../gallery/noaa-13354-growth/">2</a>, <a href="../../gallery/modelling/">3</a>, <a href="../../gallery/solar-cycles/">5</a></td>
+<td><a href="../../gallery/noaa-13354/">Case Study 1</a>, <a href="../../gallery/noaa-13354-growth/">2</a>, <a href="../../gallery/modelling/">3</a>, <a href="../../gallery/solar-cycles/">5</a>, <a href="../../gallery/spot-scaling/">6</a></td>
 <td>HMI Active Region Patch identifier.</td>
 </tr>
 <tr>
@@ -3252,8 +3283,8 @@
 <tr>
 <td><code>n_pixels</code></td>
 <td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Mask pixel count checked in controlled-input tests.</td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/spot-scaling/">Case Study 6</a></td>
+<td>Mask pixel count checked in controlled-input tests and ensemble perimeter–area scaling (<span class="arithmatex">\(N = 162\)</span> spots <span class="arithmatex">\(\ge 50\)</span> px).</td>
 </tr>
 <tr>
 <td><code>n_valid</code></td>
@@ -3296,13 +3327,13 @@
 <td><code>lon_deg</code></td>
 <td>Numerical / unit check</td>
 <td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Carrington longitude (including <code>HGLN_OBS</code> parallax fix) verified against SunPy to machine precision.</td>
+<td>Carrington longitude (including <code>HGLN_OBS</code> parallax fix) verified against SunPy to machine precision (<code>-0.0034°</code> median SDO parallax offset vs. geocentric <code>L0 + lcm_deg</code> across 466 spots).</td>
 </tr>
 <tr>
 <td><code>lcm_deg</code></td>
 <td>Literature sanity check</td>
-<td><a href="../../gallery/solar-cycles/">Case Study 5</a></td>
-<td>Stonyhurst central-meridian distance reproduced spot-level Hale’s polarity law (<code>31/33 = 93.9%</code> Hale-obeying across Cycles 24 &amp; 25, <code>90.0%</code> agreement with magnetogram centroids); WCS parity verified in <a href="../../VERIFICATION/">Verification</a>.</td>
+<td><a href="../../gallery/solar-cycles/">Case Study 5</a>, <a href="../../gallery/spot-scaling/">6</a></td>
+<td>Stonyhurst central-meridian distance reproduced spot-level Hale’s polarity law (<code>31/33 = 93.9%</code>), area foreshortening invariance (<span class="arithmatex">\(\rho = +0.069\)</span>, <span class="arithmatex">\(p = 0.46\)</span>), and East–West symmetry within $</td>
 </tr>
 <tr>
 <td><code>x_arcsec</code></td>
@@ -3324,15 +3355,15 @@
 </tr>
 <tr>
 <td><code>theta_deg</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Heliocentric viewing angle verified in geometry tests.</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/spot-scaling/">Case Study 6</a></td>
+<td>Heliocentric viewing angle consistent with <span class="arithmatex">\(\mu = \cos\theta\)</span> area foreshortening invariance (<span class="arithmatex">\(\rho = -0.039\)</span>, <span class="arithmatex">\(p = 0.67\)</span>) and projected ellipse eccentricity <span class="arithmatex">\(e = \sqrt{1 - \mu^2}\)</span> across <code>0°–77°</code>.</td>
 </tr>
 <tr>
 <td><code>mu</code></td>
 <td>Literature sanity check</td>
-<td><a href="../../gallery/solar-cycles/">Case Study 5</a></td>
-<td>Foreshortening cosine <span class="arithmatex">\(\cos\theta\)</span> verified in geometry tests and used to confirm absence of centre-to-limb bias in <code>umbra_fraction</code> (<span class="arithmatex">\(\rho = -0.158\)</span>, <span class="arithmatex">\(p = 0.25\)</span> for <span class="arithmatex">\(\mu \ge 0.5\)</span>).</td>
+<td><a href="../../gallery/solar-cycles/">Case Study 5</a>, <a href="../../gallery/spot-scaling/">6</a></td>
+<td>Foreshortening cosine <span class="arithmatex">\(\cos\theta\)</span> confirmed flat <code>umbra_fraction</code> (<span class="arithmatex">\(p = 0.25\)</span>) and de-projected <code>area_msh</code> above <code>5 MSH</code> (<span class="arithmatex">\(p = 0.67\)</span>), while reproducing projected <code>eccentricity</code> <span class="arithmatex">\(\sqrt{1 - \mu^2}\)</span> (<span class="arithmatex">\(\rho = -0.500\)</span>, <span class="arithmatex">\(p = 9.1 \times 10^{-6}\)</span>).</td>
 </tr>
 <tr>
 <td><code>limb_distance_arcsec</code></td>
@@ -3368,8 +3399,8 @@
 <tr>
 <td><code>area_msh</code></td>
 <td>Literature sanity check</td>
-<td><a href="../../gallery/noaa-13354-growth/">Case Study 2</a>, <a href="../../gallery/solar-cycles/">5</a></td>
-<td>Reproduced Muraközy et al. (2014) growth profile on NOAA 13354 (RMSD 21.4 MSH) and tracked two-cycle disc active magnetic flux (<span class="arithmatex">\(r = 0.85\)</span>) across 2010–2025.</td>
+<td><a href="../../gallery/noaa-13354-growth/">Case Study 2</a>, <a href="../../gallery/solar-cycles/">5</a>, <a href="../../gallery/spot-scaling/">6</a></td>
+<td>Reproduced Muraközy et al. (2014) growth profile, two-cycle active flux tracking (<span class="arithmatex">\(r = 0.85\)</span>), Mandal et al. (2021) largest-spot dominance (<span class="arithmatex">\(R = 0.589\)</span> vs. <code>0.59</code>), and foreshortening invariance above <code>5 MSH</code> (<span class="arithmatex">\(p = 0.67\)</span>).</td>
 </tr>
 <tr>
 <td><code>area_deg2</code></td>
@@ -3379,9 +3410,9 @@
 </tr>
 <tr>
 <td><code>area_km2</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Exact IAU 2015 <span class="arithmatex">\(R_\odot\)</span> conversion of <code>area_msh</code>; verified on controlled inputs.</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/spot-scaling/">Case Study 6</a></td>
+<td>Reproduced spot magnetic flux–area scaling ($\langle</td>
 </tr>
 <tr>
 <td><code>spherical_area_msh</code></td>
@@ -3409,27 +3440,27 @@
 </tr>
 <tr>
 <td><code>diameter_km</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Equivalent circular diameter; needs comparison with published spot-size distributions.</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/spot-scaling/">Case Study 6</a></td>
+<td>Equivalent circular diameter reproduced umbral core darkening (<span class="arithmatex">\(I_{\min}/I_{\mathrm{qs}} \propto D^{-0.73 \pm 0.08}\)</span>, <span class="arithmatex">\(\rho = -0.813\)</span>) and foreshortening invariance above <code>5 MSH</code> (<span class="arithmatex">\(\rho = -0.039\)</span>, <span class="arithmatex">\(p = 0.67\)</span>) against Kiess et al. (2014) and Mathew et al. (2007).</td>
 </tr>
 <tr>
 <td><code>perimeter_px</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Feature boundary perimeter in pixels.</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/spot-scaling/">Case Study 6</a></td>
+<td>Ensemble Crofton perimeter–area scaling yields <span class="arithmatex">\(D_{\mathrm{PA}} = 1.145 \pm 0.019\)</span> (<span class="arithmatex">\(r = 0.979\)</span>, <span class="arithmatex">\(N = 162\)</span> spots <span class="arithmatex">\(\ge 50\)</span> px) against Meunier (1999) and Criscuoli et al. (2007).</td>
 </tr>
 <tr>
 <td><code>circularity</code></td>
 <td>Not yet tested</td>
-<td>—</td>
-<td>Isoperimetric quotient <span class="arithmatex">\(4\pi A / P^2\)</span>.</td>
+<td><a href="../../gallery/spot-scaling/">Case Study 6</a></td>
+<td>Shows strong monotonic decrease with spot area (<span class="arithmatex">\(\rho = -0.837\)</span>, <span class="arithmatex">\(N = 399\)</span>) and lower values in mixed-polarity spots (<code>0.77</code> vs. <code>0.91</code>); awaits direct published benchmark slope.</td>
 </tr>
 <tr>
 <td><code>eccentricity</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Best-fit ellipse eccentricity.</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/spot-scaling/">Case Study 6</a></td>
+<td>Image-plane best-fit ellipse eccentricity tracks exact spherical foreshortening <span class="arithmatex">\(e = \sqrt{1 - \mu^2}\)</span> across <span class="arithmatex">\(N = 71\)</span> mature spots (<span class="arithmatex">\(\rho = -0.500\)</span>, <span class="arithmatex">\(p = 9.1 \times 10^{-6}\)</span>; near-limb median <code>0.906</code> vs. <code>0.923</code>).</td>
 </tr>
 <tr>
 <td><code>orientation_deg</code></td>
@@ -3439,9 +3470,9 @@
 </tr>
 <tr>
 <td><code>umbra_count</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/solar-cycles/">Case Study 5</a></td>
-<td>Number of child umbrae per spot; verified in segmentation tests (419 umbrae tracked across 27 solar-cycle snapshots).</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/solar-cycles/">Case Study 5</a>, <a href="../../gallery/spot-scaling/">6</a></td>
+<td>Group umbra count scales as <span class="arithmatex">\(N_{\mathrm{umbrae}} \propto A_{\mathrm{group}}^{0.51 \pm 0.19}\)</span> (<span class="arithmatex">\(p = 0.014\)</span>, <span class="arithmatex">\(N = 31\)</span>), consistent with Mandal et al. (2021) (<code>0.58</code>).</td>
 </tr>
 <tr>
 <td><code>umbra_fraction</code></td>
@@ -3458,20 +3489,20 @@
 <tr>
 <td><code>solidity</code></td>
 <td>Not yet tested</td>
-<td>—</td>
-<td>Area divided by convex-hull area.</td>
+<td><a href="../../gallery/spot-scaling/">Case Study 6</a></td>
+<td>Decreases monotonically with spot area (<span class="arithmatex">\(\rho = -0.703\)</span>, <span class="arithmatex">\(N = 399\)</span>); awaits direct published benchmark comparison.</td>
 </tr>
 <tr>
 <td><code>convexity</code></td>
 <td>Not yet tested</td>
-<td>—</td>
-<td>Convex-hull perimeter divided by feature perimeter.</td>
+<td><a href="../../gallery/spot-scaling/">Case Study 6</a></td>
+<td>Decreases monotonically with spot area (<span class="arithmatex">\(\rho = -0.778\)</span>, <span class="arithmatex">\(N = 399\)</span>); awaits direct published benchmark comparison.</td>
 </tr>
 <tr>
 <td><code>boundary_box_dimension</code></td>
 <td>Not yet tested</td>
-<td>—</td>
-<td>Box-counting fractal dimension; candidate for comparison with published fractal sunspot studies.</td>
+<td><a href="../../gallery/spot-scaling/">Case Study 6</a>, <a href="../../KNOWN_ISSUES/">Known limitations</a></td>
+<td><strong>Known discretization caveat:</strong> <code>44.2%</code> of populated spots (<code>42/95</code>) and analytic circles (<span class="arithmatex">\(r = 8\text{–}100\)</span> px) return <span class="arithmatex">\(D &lt; 1.0\)</span> (<code>0.90–0.99</code>) due to <code>s = 1</code> 8-connected boundary undercounting; use ensemble <code>perimeter_px</code> vs. <code>n_pixels</code> instead.</td>
 </tr>
 <tr>
 <td><code>touches_boundary</code></td>
@@ -3500,15 +3531,15 @@
 </tr>
 <tr>
 <td><code>mean</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Mean intensity/field verified in controlled-input tests.</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/spot-scaling/">Case Study 6</a></td>
+<td>Mean relative continuum intensity (<code>mean / background_intensity</code>) darkens monotonically with spot area (<span class="arithmatex">\(\rho = -0.329\)</span>, <span class="arithmatex">\(p = 1.5 \times 10^{-11}\)</span>, <span class="arithmatex">\(N = 399\)</span>; Mathew et al. 2007).</td>
 </tr>
 <tr>
 <td><code>min</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Minimum intensity/field verified in controlled-input tests.</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/spot-scaling/">Case Study 6</a></td>
+<td>Minimum relative intensity (<code>min / background_intensity</code>) reproduces core darkening with flux (<span class="arithmatex">\(\rho = -0.842\)</span>) and size (<span class="arithmatex">\(\rho = -0.813\)</span>), <code>0.055 I_qs</code> floor, and Cycle 24/25 invariance (<span class="arithmatex">\(p = 0.95\)</span>) vs. Kiess et al. (2014) and Mathew et al. (2007).</td>
 </tr>
 <tr>
 <td><code>max</code></td>
@@ -3524,14 +3555,14 @@
 </tr>
 <tr>
 <td><code>background_intensity</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Quiet-Sun local reference intensity verified in segmentation tests.</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/spot-scaling/">Case Study 6</a></td>
+<td>Local quiet-Sun reference yields calibrated <span class="arithmatex">\(I_{\min}/I_{\mathrm{qs}}\)</span> matching Kiess et al. (2014) (<code>0.055</code> vs. <code>0.06</code> darkest core; Cycle 24/25 invariant, <span class="arithmatex">\(p = 0.95\)</span>).</td>
 </tr>
 <tr>
 <td><code>intensity_contrast</code></td>
 <td>Literature sanity check</td>
-<td><a href="../../gallery/solar-cycles/">Case Study 5</a></td>
+<td><a href="../../gallery/solar-cycles/">Case Study 5</a>, <a href="../../gallery/spot-scaling/">6</a></td>
 <td>Relative continuum contrast reproduces expected darkening with increasing spot area (<span class="arithmatex">\(\rho = -0.329\)</span>, <span class="arithmatex">\(p = 1.5 \times 10^{-11}\)</span>, median <code>-0.300</code>, <span class="arithmatex">\(N = 399\)</span>).</td>
 </tr>
 <tr>
@@ -3567,15 +3598,15 @@
 <tbody>
 <tr>
 <td><code>positive_flux_mx</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Experimental radial-approx. positive flux inside spot/umbra mask.</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/spot-scaling/">Case Study 6</a></td>
+<td>Exact conservation with <code>negative_flux_mx</code> and <code>unsigned_flux_mx</code> (<code>0.0</code> relative error) and single-spot unipolarity across <span class="arithmatex">\(N = 399\)</span> disc-interior spots.</td>
 </tr>
 <tr>
 <td><code>negative_flux_mx</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Experimental radial-approx. negative flux inside spot/umbra mask.</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/spot-scaling/">Case Study 6</a></td>
+<td>Exact conservation with <code>positive_flux_mx</code> and <code>unsigned_flux_mx</code> (<code>0.0</code> relative error) and single-spot unipolarity across <span class="arithmatex">\(N = 399\)</span> disc-interior spots.</td>
 </tr>
 <tr>
 <td><code>signed_flux_mx</code></td>
@@ -3585,9 +3616,9 @@
 </tr>
 <tr>
 <td><code>unsigned_flux_mx</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Total unsigned flux inside spot/umbra mask (Case Study 1 tested full-patch &gt; 18 G flux separately; Case Study 5 verified <code>median |Bz| = 980 G</code> over 399 spots).</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/spot-scaling/">Case Study 6</a></td>
+<td>Reproduced near-linear flux–area scaling <span class="arithmatex">\(\Phi = (2.68 \pm 0.06) \times 10^{19}\,S^{0.998 \pm 0.010}\,\mathrm{Mx}\)</span> (<span class="arithmatex">\(r = 0.980\)</span>, <span class="arithmatex">\(N = 399\)</span>) vs. Muñoz-Jaramillo et al. (2015) and Tlatov &amp; Pevtsov (2014); radial-approximation limb over-correction (<span class="arithmatex">\(\rho = -0.63\)</span>) documented.</td>
 </tr>
 <tr>
 <td><code>flux_valid_fraction</code></td>
@@ -3609,15 +3640,15 @@
 </tr>
 <tr>
 <td><code>flux_imbalance</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Signed-to-unsigned flux ratio inside feature mask.</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/spot-scaling/">Case Study 6</a></td>
+<td>Confirmed <code>94.7%</code> single-spot unipolarity ($</td>
 </tr>
 <tr>
 <td><code>centroid_offset_px</code></td>
 <td>Not yet tested</td>
-<td>—</td>
-<td>Offset between geometric and flux-weighted centroids.</td>
+<td><a href="../../gallery/spot-scaling/">Case Study 6</a></td>
+<td>Scales strongly with spot size (<span class="arithmatex">\(\rho = +0.856\)</span>, <span class="arithmatex">\(N = 399\)</span>, median <code>0.13 px</code>); awaits direct published benchmark comparison.</td>
 </tr>
 <tr>
 <td><code>boundary_field_g</code></td>
@@ -3953,7 +3984,7 @@
 </table>
 <hr />
 <h2 id="contributing-a-parameter-check">Contributing a parameter check<a class="headerlink" href="#contributing-a-parameter-check" title="Permanent link">&para;</a></h2>
-<p>New sanity checks against published literature are welcome under the same scientific standards as <a href="../../gallery/">Case Studies 1–5</a>: verify the original paper’s definitions directly, document observation selection before checking agreement, report discrepancies openly, and record the exact SSC version, commit, and inputs. See <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md">Contributing</a> and <a href="../../ai/agents/">3. Guidance for AI agents</a>.</p>
+<p>New sanity checks against published literature are welcome under the same scientific standards as <a href="../../gallery/">Case Studies 1–6</a>: verify the original paper’s definitions directly, document observation selection before checking agreement, report discrepancies openly, and record the exact SSC version, commit, and inputs. See <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md">Contributing</a> and <a href="../../ai/agents/">3. Guidance for AI agents</a>.</p>
 <p><a href="../">Verification overview</a> · <a href="../../KNOWN_ISSUES/">← Known limitations</a></p>
 
 

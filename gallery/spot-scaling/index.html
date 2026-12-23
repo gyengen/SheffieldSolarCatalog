@@ -1,0 +1,3039 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Under development. Measure sunspots, umbrae and magnetic fields from SDO&#x2f;HMI observations with the Sheffield Solar Catalog Python library.">
+      
+      
+      
+        <link rel="canonical" href="https://gyengen.github.io/SheffieldSolarCatalog/gallery/spot-scaling/">
+      
+      
+      
+      
+        <link rel="prev" href="../solar-cycles/">
+      
+      
+        <link rel="next" href="../../science/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/mark.svg">
+      <meta name="generator" content="zensical-0.1.7">
+    
+    
+      
+        <title>6. Sunspot scaling: Magnetic flux, darkness, morphology, and foreshortening - Sheffield Solar Catalog</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/ssc.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  <strong>Under development</strong>
+  <span>SSC and its documentation may change. Independent scientific validation is ongoing.</span>
+
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Sheffield Solar Catalog" class="md-header__button md-logo" aria-label="Sheffield Solar Catalog" data-md-component="logo">
+      
+  <img src="../../assets/mark.svg" alt="Sheffield Solar Catalog">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Sheffield Solar Catalog
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              6. Sunspot scaling: Magnetic flux, darkness, morphology, and foreshortening
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Use dark theme"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Use dark theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Use light theme"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Use light theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/gyengen/SheffieldSolarCatalog" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../start/" class="md-tabs__link">
+          
+  
+  Getting started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guide/" class="md-tabs__link">
+          
+  
+  Research workflow
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  Case studies
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../science/" class="md-tabs__link">
+          
+  
+  Scientific methods
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../api/" class="md-tabs__link">
+          
+  
+  Python API
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../verification/" class="md-tabs__link">
+          
+  
+  Verification
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../issues/dark-umbra-dropout/" class="md-tabs__link">
+          
+  
+  Known issues
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../performance/" class="md-tabs__link">
+        
+  
+  Performance
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ai/" class="md-tabs__link">
+          
+  
+  AI and Scientific Integrity
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../about/" class="md-tabs__link">
+          
+  
+  About
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Sheffield Solar Catalog" class="md-nav__button md-logo" aria-label="Sheffield Solar Catalog" data-md-component="logo">
+      
+  <img src="../../assets/mark.svg" alt="Sheffield Solar Catalog">
+
+    </a>
+    Sheffield Solar Catalog
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/gyengen/SheffieldSolarCatalog" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../start/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Getting started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Install SSC and model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/verify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. Verify installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/offline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Offline example
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/online/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. Online example
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guide/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Research workflow
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Research workflow
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Typical setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. Plan and run a time series
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/segmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Inspect the segmentation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/analyse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. Analyse and export
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STREAMING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  5. Long runs and recovery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../REPRODUCIBILITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  6. Reproduce and share
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_catalogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  7. Example workflow
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Case studies
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Case studies
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../noaa-13354/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Magnetic evolution of NOAA 13354
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../noaa-13354-growth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. Sunspot group growth
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modelling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Magnetic field extrapolation: Critical height and polarity separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../flux-scaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. Magnetic flux, polarity separation, and critical height
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../solar-cycles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  5. Two solar cycles: Butterfly diagram, Hale's law, and Joy's law
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  6. Sunspot scaling: Magnetic flux, darkness, morphology, and foreshortening
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  6. Sunspot scaling: Magnetic flux, darkness, morphology, and foreshortening
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#spot-magnetic-flux-scales-linearly-with-areaand-reveals-radial-approximation-limb-bias" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Spot magnetic flux scales linearly with area—and reveals radial-approximation limb bias
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sunspot-core-darkness-versus-magnetic-flux-diameter-and-solar-cycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sunspot core darkness versus magnetic flux, diameter, and solar cycle
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#morphology-perimeterarea-fractal-scaling-and-within-group-dominance" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Morphology, perimeter–area fractal scaling, and within-group dominance
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#centre-to-limb-foreshortening-invariance-ellipse-projection-and-ew-symmetry" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Centre-to-limb foreshortening invariance, ellipse projection, and E–W symmetry
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-sanity-check-verifiesand-what-it-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What this sanity check verifies—and what it flags
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../science/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Scientific methods
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Scientific methods
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ALIGNMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Image alignment and HARP membership
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MODEL_CARD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. Sunspot segmentation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../science/measurements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Area, coordinates, and magnetic flux
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POTENTIAL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. Magnetic structure and potential fields
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MODEL_RELEASE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  5. Model provenance and checks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Python API
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Python API
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Setup and verification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. Observations and processing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/catalogues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Catalogues and measurements
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. Data classes and options
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONFIGURATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Configuration reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../PARAMETERS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. Parameters reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DATA_DICTIONARY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Data dictionary
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../verification/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Verification
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Verification
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../VERIFICATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Verification results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../TESTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. Running the test suite
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../KNOWN_ISSUES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Known limitations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../verification/parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. Parameter validation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Known issues
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Known issues
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../issues/dark-umbra-dropout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Dark-umbra U-Net dropout
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../issues/magnetic-extrapolation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. Limitations of magnetic field extrapolation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Performance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ai/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AI and Scientific Integrity
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_11">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  AI and Scientific Integrity
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/software/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Scientific software in the AI era
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/fair/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. FAIR and reproducible research
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Guidance for AI agents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/resilience/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. AI-resilient scientific software
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/transparency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  5. Transparency and responsible AI use
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../about/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  About
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_12">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  About
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Licensing and reuse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CHANGELOG/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release history
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#spot-magnetic-flux-scales-linearly-with-areaand-reveals-radial-approximation-limb-bias" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Spot magnetic flux scales linearly with area—and reveals radial-approximation limb bias
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sunspot-core-darkness-versus-magnetic-flux-diameter-and-solar-cycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sunspot core darkness versus magnetic flux, diameter, and solar cycle
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#morphology-perimeterarea-fractal-scaling-and-within-group-dominance" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Morphology, perimeter–area fractal scaling, and within-group dominance
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#centre-to-limb-foreshortening-invariance-ellipse-projection-and-ew-symmetry" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Centre-to-limb foreshortening invariance, ellipse projection, and E–W symmetry
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-sanity-check-verifiesand-what-it-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What this sanity check verifies—and what it flags
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="6-sunspot-scaling-magnetic-flux-darkness-morphology-and-foreshortening">6. Sunspot scaling: Magnetic flux, darkness, morphology, and foreshortening<a class="headerlink" href="#6-sunspot-scaling-magnetic-flux-darkness-morphology-and-foreshortening" title="Permanent link">&para;</a></h1>
+<p><strong>May 2010 – December 2025 (Solar Cycles 24 &amp; 25)</strong> · 27 full-SSC U-Net snapshots (<code>466</code> whole spots across <code>66</code> unique NOAA active regions; <code>399</code> disc-interior spots with <span class="arithmatex">\(\mu \ge 0.5\)</span>) + 212 Tier-1 HARP snapshots (<code>725</code> HARPs within <span class="arithmatex">\(|\mathrm{lon}| \le 60^\circ\)</span>) · <code>ssc 0.3.2.dev1</code></p>
+<p>Beyond global solar-cycle patterns, individual sunspots obey tight empirical laws linking their <strong>magnetic flux</strong>, <strong>continuum darkness</strong>, <strong>boundary geometry</strong>, <strong>within-group dominance</strong>, and <strong>viewing-angle projection</strong>. Reusing the exact pre-registered 2010–2025 archive from <a href="../solar-cycles/">Case Study 5</a> lets us evaluate <strong>13 additional spot-catalogue parameters</strong> against independent published benchmarks—while also quantifying two genuine diagnostic caveats (radial-approximation limb over-correction in spot masks and discrete pixelization bias in single-spot <code>boundary_box_dimension</code>).</p>
+<p>Read <a href="../../science/measurements/">3. Area, coordinates, and magnetic flux</a> and the <a href="../../DATA_DICTIONARY/">Data dictionary</a> for the exact column definitions.</p>
+<h2 id="spot-magnetic-flux-scales-linearly-with-areaand-reveals-radial-approximation-limb-bias">Spot magnetic flux scales linearly with area—and reveals radial-approximation limb bias<a class="headerlink" href="#spot-magnetic-flux-scales-linearly-with-areaand-reveals-radial-approximation-limb-bias" title="Permanent link">&para;</a></h2>
+<p>Using SDO/HMI white-light and magnetogram records, <a href="https://doi.org/10.1088/0004-637X/800/1/48">Muñoz-Jaramillo et al. (2015)</a> and Tlatov &amp; Pevtsov (2014, <em>Solar Physics</em> 289, 1143) showed that whole-spot magnetic flux scales nearly linearly with spot area: <span class="arithmatex">\(\Phi = (1.95 \pm 0.14) \times 10^{19}\,S^{(0.98 \pm 0.01)}\,\mathrm{Mx}\)</span> (<span class="arithmatex">\(S\)</span> in MSH).</p>
+<p><img alt="SSC spot unsigned radial flux versus whole-spot area (N = 399, r = 0.980) compared with Muñoz-Jaramillo et al. (2015), alongside the centre-to-limb radial-approximation bias for mature spots &gt;= 20 MSH." src="../../assets/spot-scaling-flux-area.svg" /></p>
+<p><em>Figure 1. (a) SSC spot unsigned radial flux (<code>unsigned_flux_mx</code>) versus whole-spot area (<code>area_msh</code>) for all <span class="arithmatex">\(N = 399\)</span> disc-interior spots (<span class="arithmatex">\(\mu \ge 0.5\)</span>), comparing SSC’s power-law fit (orange) with Muñoz-Jaramillo et al. (2015) (dashed grey). (b) Effective mean vertical field <span class="arithmatex">\(\langle|B_z|\rangle = \Phi_{\mathrm{spot}}/A\)</span> (<code>unsigned_flux_mx / area_km2</code>) versus viewing cosine <span class="arithmatex">\(\mu\)</span> for mature spots (<span class="arithmatex">\(\ge 20\,\mathrm{MSH}\)</span>, <span class="arithmatex">\(N = 55\)</span>), showing the systematic rise toward the limb from the <span class="arithmatex">\(B_{\mathrm{LOS}}/\mu\)</span> radial approximation.</em></p>
+<ul>
+<li><strong>Near-linear scaling (<code>unsigned_flux_mx</code>, <code>area_km2</code>, <code>diameter_km</code>):</strong> Across all <span class="arithmatex">\(N = 399\)</span> disc-interior spots (<span class="arithmatex">\(\mu \ge 0.5\)</span>), SSC yields
+  $<span class="arithmatex">\(\Phi_{\mathrm{spot}} = (2.68 \pm 0.06) \times 10^{19}\,S^{(0.998 \pm 0.010)}\,\mathrm{Mx} \qquad (r = 0.980)\)</span>$
+  with median effective vertical field <span class="arithmatex">\(\langle|B_z|\rangle = 980\,\mathrm{G}\)</span> (IQR <code>825–1068 G</code>). The power-law exponent matches Muñoz-Jaramillo et al. (2015) (<code>0.98 ± 0.01</code>) within <span class="arithmatex">\(1.3\sigma\)</span>; the <code>1.37×</code> higher prefactor stems from SSC’s <span class="arithmatex">\(1/\mu\)</span> radial-field conversion (scaling <span class="arithmatex">\(\Phi_{\mathrm{spot}}\)</span> back by <span class="arithmatex">\(\mu\)</span> gives <span class="arithmatex">\((2.18 \pm 0.05) \times 10^{19}\,S^{0.987 \pm 0.011}\,\mathrm{Mx}\)</span>, within <code>12%</code>).</li>
+<li><strong>Exact flux conservation and spot unipolarity (<code>positive_flux_mx</code>, <code>negative_flux_mx</code>, <code>flux_imbalance</code>):</strong> Across all 466 spots, <code>positive_flux_mx + |negative_flux_mx|</code> matches <code>unsigned_flux_mx</code> to machine precision (<code>0.0</code> relative error). Exactly <strong><code>94.7%</code></strong> of disc-interior spots are strongly unipolar (<span class="arithmatex">\(|\text{flux\_imbalance}| &gt; 0.8\)</span>, median <code>1.000</code>; <code>201</code> positive-dominant vs. <code>198</code> negative-dominant), while the <code>2.8%</code> mixed-polarity (<span class="arithmatex">\(\delta\)</span>-like) spots (<span class="arithmatex">\(|\text{flux\_imbalance}| &lt; 0.5\)</span>) are markedly less circular (median <code>circularity</code> <code>0.769</code> vs. <code>0.912</code>).</li>
+<li><strong>Quantified caveat—radial-approximation limb bias:</strong> Among mature spots (<span class="arithmatex">\(\ge 20\,\mathrm{MSH}\)</span>, <span class="arithmatex">\(N = 55\)</span>), <span class="arithmatex">\(\langle|B_z|\rangle\)</span> increases systematically toward the limb (Spearman <span class="arithmatex">\(\rho = -0.63\)</span>, <span class="arithmatex">\(p = 3.1 \times 10^{-7}\)</span>), rising from a disc-centre median of <strong><code>711 G</code></strong> (<span class="arithmatex">\(\mu \ge 0.85\)</span>) to <strong><code>~1010 G</code></strong> near <span class="arithmatex">\(\mu \approx 0.6\)</span>, while the unadjusted LOS proxy <span class="arithmatex">\(\mu\langle|B_z|\rangle\)</span> decreases toward the limb (<span class="arithmatex">\(\rho = +0.49\)</span>, <span class="arithmatex">\(p = 1.6 \times 10^{-4}\)</span>). Because penumbral fields are strongly inclined, dividing <span class="arithmatex">\(B_{\mathrm{LOS}}\)</span> by <span class="arithmatex">\(\mu\)</span> over-corrects transverse projections away from disc centre—demonstrating why SSC marks spot-mask radial flux as experimental and why radial-flux comparisons should stay near disc centre (<span class="arithmatex">\(\mu \ge 0.8\)</span>).</li>
+</ul>
+<h2 id="sunspot-core-darkness-versus-magnetic-flux-diameter-and-solar-cycle">Sunspot core darkness versus magnetic flux, diameter, and solar cycle<a class="headerlink" href="#sunspot-core-darkness-versus-magnetic-flux-diameter-and-solar-cycle" title="Permanent link">&para;</a></h2>
+<p>In space-based continuum photometry, larger and more strongly magnetised sunspots have systematically darker umbral cores, while the brightness–size relation remains invariant across solar cycles (<a href="https://arxiv.org/abs/astro-ph/0701401">Mathew et al. 2007</a>; <a href="https://doi.org/10.1051/0004-6361/201321119">Kiess, Rezaei &amp; Schmidt 2014</a>). On 205 manually selected mature Cycle 24 HMI spots (<span class="arithmatex">\(\mu \ge 0.5\)</span>), Kiess et al. (2014, Table 1) found <span class="arithmatex">\(I_{\min}/I_{\mathrm{qs}} = (0.368 \pm 0.012)\,(\Phi / 10^{21}\,\mathrm{Mx})^{-0.586 \pm 0.017}\)</span> with darkest umbrae reaching <code>~0.06 I_qs</code>.</p>
+<p><img alt="Minimum relative continuum intensity versus total spot magnetic flux (compared with Kiess et al. 2014) and versus equivalent spot diameter across Solar Cycles 24 and 25." src="../../assets/spot-scaling-darkness.svg" /></p>
+<p><em>Figure 2. (a) Minimum relative continuum intensity <span class="arithmatex">\(I_{\min}/I_{\mathrm{qs}}\)</span> (<code>min / background_intensity</code>) versus total spot magnetic flux for all <span class="arithmatex">\(N = 399\)</span> spots (<span class="arithmatex">\(\mu \ge 0.5\)</span>), comparing SSC’s mature-spot power-law fit (orange) with Kiess, Rezaei &amp; Schmidt (2014) (dashed red). (b) <span class="arithmatex">\(I_{\min}/I_{\mathrm{qs}}\)</span> versus equivalent spot diameter (<code>diameter_km</code> in Mm), coloured by Solar Cycle 24 (blue circles) and Cycle 25 (orange triangles).</em></p>
+<ul>
+<li><strong>Strong monotonic darkening (<code>min</code>, <code>mean</code>, <code>background_intensity</code>, <code>diameter_km</code>):</strong> Across all <span class="arithmatex">\(N = 399\)</span> disc-interior spots, <span class="arithmatex">\(I_{\min}/I_{\mathrm{qs}}\)</span> correlates tightly with both magnetic flux (<strong>Spearman <span class="arithmatex">\(\rho = -0.842\)</span></strong>, <span class="arithmatex">\(p = 2.6 \times 10^{-108}\)</span>) and area/diameter (<strong><span class="arithmatex">\(\rho = -0.813\)</span></strong>, <span class="arithmatex">\(p = 1.9 \times 10^{-95}\)</span>). Median <span class="arithmatex">\(I_{\min}/I_{\mathrm{qs}}\)</span> drops from <strong><code>0.602</code></strong> (<code>&lt; 20 MSH</code>) to <strong><code>0.244</code></strong> (<code>≥ 20 MSH</code>) to <strong><code>0.164</code></strong> (<code>≥ 100 MSH</code>), and mean relative intensity (<code>mean / background_intensity</code>) likewise darkens with spot area (<span class="arithmatex">\(\rho = -0.329\)</span>, <span class="arithmatex">\(p = 1.5 \times 10^{-11}\)</span>). The darkest spot in the sample—NOAA 11899 on 17 November 2013 (<code>638.4 MSH</code>, diameter <code>49.7 Mm</code>)—reaches <strong><code>I_min / I_qs = 0.055</code></strong>, matching Kiess et al. (2014)’s <code>0.06</code> floor.</li>
+<li><strong>Comparison with Kiess et al. (2014):</strong> Fitting a nonlinear power law to mature spots (<span class="arithmatex">\(\ge 20\,\mathrm{MSH}\)</span>, <span class="arithmatex">\(N = 55\)</span>) yields
+  $<span class="arithmatex">\(I_{\min}/I_{\mathrm{qs}} = (0.310 \pm 0.010)\,\left(\frac{\Phi_{\mathrm{spot}}}{10^{21}\,\mathrm{Mx}}\right)^{-0.396 \pm 0.042} \qquad (\rho = -0.820,\; p = 1.8 \times 10^{-14})\)</span>$
+  and <span class="arithmatex">\(I_{\min}/I_{\mathrm{qs}} \propto D^{-0.73 \pm 0.08}\)</span> against equivalent diameter. The shallower flux exponent (<code>-0.40</code> vs. <code>-0.59</code>) reflects two transparent methodological differences: Kiess et al. inverted vector VFISV <span class="arithmatex">\(B_z\)</span> on manually selected simple single-umbra spots, whereas SSC’s automated sample includes multi-umbra spots (whose flux is distributed across multiple cores) and applies the <span class="arithmatex">\(1/\mu\)</span> radial factor.</li>
+<li><strong>Cycle-to-cycle invariance:</strong> For mature spots (<span class="arithmatex">\(\ge 20\,\mathrm{MSH}\)</span>, <span class="arithmatex">\(\mu \ge 0.5\)</span>), Cycle 24 (<code>median 0.250</code>, <span class="arithmatex">\(N = 20\)</span>) and Cycle 25 (<code>median 0.241</code>, <span class="arithmatex">\(N = 35\)</span>) are statistically indistinguishable (Mann–Whitney <span class="arithmatex">\(p = 0.951\)</span>), consistent with Mathew et al. (2007) and Kiess et al. (2014).</li>
+</ul>
+<h2 id="morphology-perimeterarea-fractal-scaling-and-within-group-dominance">Morphology, perimeter–area fractal scaling, and within-group dominance<a class="headerlink" href="#morphology-perimeterarea-fractal-scaling-and-within-group-dominance" title="Permanent link">&para;</a></h2>
+<p>Across three multi-cycle white-light catalogues (Debrecen, Kislovodsk, Pulkovo), <a href="https://arxiv.org/abs/2104.03534">Mandal, Krivova, Cameron &amp; Solanki (2021)</a> found that in multi-spot groups (<span class="arithmatex">\(A_{\mathrm{group}} \ge 30\,\mathrm{MSH}\)</span>), the single largest spot occupies a median <strong><code>R = 0.58–0.60</code></strong> of total group area (Debrecen median <code>0.59</code>, IQR <code>0.49–0.74</code>), while total umbra count scales as <span class="arithmatex">\(N_{\mathrm{umbrae}} \propto A_{\mathrm{group}}^{0.58}\)</span>. Meanwhile, perimeter–area scaling (<span class="arithmatex">\(P \propto A^{D_{\mathrm{PA}}/2}\)</span>) and shape indices track how sunspot boundaries grow more irregular with size (<a href="https://doi.org/10.1086/307050">Meunier 1999</a>; <a href="https://doi.org/10.1051/0004-6361:20065951">Criscuoli et al. 2007</a>).</p>
+<p><img alt="Ensemble perimeter-area scaling (D_PA = 1.145), binned shape complexity indices versus spot area, and largest-spot group area fraction R compared with Mandal et al. (2021)." src="../../assets/spot-scaling-morphology.svg" /></p>
+<p><em>Figure 3. (a) Ensemble Crofton perimeter (<code>perimeter_px</code>) versus pixel area (<code>n_pixels</code>) for resolved spots (<span class="arithmatex">\(\ge 50\)</span> px, <span class="arithmatex">\(\mu \ge 0.5\)</span>, <span class="arithmatex">\(N = 162\)</span>), giving <span class="arithmatex">\(D_{\mathrm{PA}} = 1.145 \pm 0.019\)</span> above the Euclidean circle reference (<span class="arithmatex">\(D = 1.00\)</span>). (b) Binned medians of <code>circularity</code>, <code>solidity</code>, and <code>convexity</code> versus <code>area_msh</code> (<span class="arithmatex">\(N = 399\)</span>). &copy; Largest-spot area fraction <span class="arithmatex">\(R = A_{\mathrm{big}}/A_{\mathrm{group}}\)</span> for multi-spot groups <span class="arithmatex">\(\ge 30\,\mathrm{MSH}\)</span> (<span class="arithmatex">\(N = 26\)</span>) compared against Mandal et al. (2021)’s Debrecen median (<code>0.59</code>) and IQR (<code>[0.49, 0.74]</code>).</em></p>
+<ul>
+<li><strong>Within-group spot dominance (<code>area_msh</code>, <code>umbra_count</code>):</strong> On <span class="arithmatex">\(N = 26\)</span> multi-spot groups with <span class="arithmatex">\(A_{\mathrm{group}} \ge 30\,\mathrm{MSH}\)</span> (<span class="arithmatex">\(\mu \ge 0.5\)</span>), SSC measures median <strong><code>R = 0.589</code></strong> (mean <code>0.645</code>, IQR <code>0.452–0.882</code>), matching Mandal et al. (2021)’s Debrecen median (<code>0.59</code>, mean <code>0.62</code>). The secondary snapshot peak near <span class="arithmatex">\(R \approx 0.95\)</span> matches the evolutionary signature Mandal et al. (2021, Fig. 2b) documented in instantaneous (untracked) catalogues when a leading spot outlives decaying trailing spots. Total umbra count scales as <span class="arithmatex">\(N_{\mathrm{umbrae}} \propto A_{\mathrm{group}}^{0.51 \pm 0.19}\)</span> (<span class="arithmatex">\(N = 31\)</span>, <span class="arithmatex">\(p = 0.014\)</span>), consistent within <span class="arithmatex">\(0.4\sigma\)</span> of <code>0.58</code>.</li>
+<li><strong>Perimeter–area scaling and shape indices (<code>perimeter_px</code>, <code>circularity</code>, <code>solidity</code>, <code>convexity</code>, <code>centroid_offset_px</code>):</strong> Ensemble Crofton perimeter–area scaling yields <strong><span class="arithmatex">\(D_{\mathrm{PA}} = 1.145 \pm 0.019\)</span></strong> (<span class="arithmatex">\(r = 0.979\)</span>, <span class="arithmatex">\(N = 162\)</span> spots <span class="arithmatex">\(\ge 50\)</span> px, <span class="arithmatex">\(\mu \ge 0.5\)</span>; <code>1.128 ± 0.021</code> for <span class="arithmatex">\(\mu \ge 0.7\)</span>), consistent with smooth penumbral envelopes at HMI’s ~1″ resolution (contrast <span class="arithmatex">\(D \approx 1.2\text{–}1.6\)</span> for fragmented magnetogram/Ca II K patches in Meunier 1999 and Criscuoli et al. 2007). Larger spots become monotonically less circular (<code>circularity</code> <span class="arithmatex">\(\rho = -0.837\)</span>, <span class="arithmatex">\(p = 5.2 \times 10^{-106}\)</span>), less solid (<code>solidity</code> <span class="arithmatex">\(\rho = -0.703\)</span>), less convex (<code>convexity</code> <span class="arithmatex">\(\rho = -0.778\)</span>), and develop larger geometric-to-magnetic <code>centroid_offset_px</code> (<span class="arithmatex">\(\rho = +0.856\)</span>, <span class="arithmatex">\(p = 1.1 \times 10^{-115}\)</span>).</li>
+<li><strong>Known limitation—<code>boundary_box_dimension</code> discretization bias:</strong> Among the <code>95</code> spots large enough to populate <code>boundary_box_dimension</code> (<code>min(shape) &gt;= 16 px</code>), <strong><code>42 / 95</code> (<code>44.2%</code>) fall below <code>1.0</code></strong> (<code>min = 0.866</code>, <code>median = 1.015</code>, <code>IQR = [0.972, 1.048]</code>)—unphysical for a closed 1D curve. Synthetic tests on analytic circles (<span class="arithmatex">\(r = 8\text{–}100\,\mathrm{px}\)</span>) reproduce the exact behaviour (<code>D = 0.903–0.988 &lt; 1.0</code>): SSC’s inner boundary <code>mask &amp; ~binary_erosion(mask)</code> produces an 8-connected diagonal staircase whose pixel count at scale <code>s = 1</code> undercounts the coarse-box expectation (<code>s ≥ 2</code>) by <span class="arithmatex">\(\sim\sqrt{2}\)</span>, tilting the log–log slope below <code>1.0</code>, while axis-aligned squares overshoot to <code>1.13–1.29</code> from corner-box sharing. Echoing Criscuoli et al. (2007)’s warning on single-feature box counting, <code>boundary_box_dimension</code> is documented as a known discretization caveat rather than validated; use ensemble perimeter–area scaling (<code>perimeter_px</code> vs. <code>n_pixels</code>) for fractal-dimension analysis.</li>
+</ul>
+<h2 id="centre-to-limb-foreshortening-invariance-ellipse-projection-and-ew-symmetry">Centre-to-limb foreshortening invariance, ellipse projection, and E–W symmetry<a class="headerlink" href="#centre-to-limb-foreshortening-invariance-ellipse-projection-and-ew-symmetry" title="Permanent link">&para;</a></h2>
+<p>If SSC’s spherical coordinates (<code>mu</code>, <code>theta_deg</code>, <code>lcm_deg</code>) and Jacobian area de-projection (<code>area_msh</code>, <code>diameter_km</code>) are consistent across the disc, then above the pixel-detection limit: (1) de-projected spot areas should not trend with <span class="arithmatex">\(\mu\)</span>, (2) image-plane <code>eccentricity</code> should track the spherical projection floor <span class="arithmatex">\(e(\mu) = \sqrt{1 - \mu^2}\)</span>, and (3) east–west counts within <span class="arithmatex">\(|\mathrm{lcm}| \le 60^\circ\)</span> should be symmetric within sampling noise (Maunder 1907, <em>MNRAS</em> 67, 451).</p>
+<p><img alt="De-projected area versus viewing cosine mu, image-plane ellipse eccentricity compared with sqrt(1 - mu^2), and East-West symmetry of central meridian distance lcm_deg." src="../../assets/spot-scaling-geometry.svg" /></p>
+<p><em>Figure 4. (a) De-projected <code>area_msh</code> versus viewing cosine <span class="arithmatex">\(\mu\)</span>, separating limb-censored small pores (<code>&lt; 5 MSH</code>, grey) from the complete sample (<code>≥ 5 MSH</code>, blue, binned median in orange). (b) Image-plane <code>eccentricity</code> versus <span class="arithmatex">\(\mu\)</span> for mature spots (<span class="arithmatex">\(\ge 20\,\mathrm{MSH}\)</span>, <span class="arithmatex">\(N = 71\)</span>) overlaid with the exact spherical projection law for circular spots <span class="arithmatex">\(e = \sqrt{1 - \mu^2}\)</span> (dashed red). &copy; East–West <code>lcm_deg</code> distribution across <span class="arithmatex">\(|\mathrm{lcm}| \le 60^\circ\)</span> for Tier 1 HARPs (<span class="arithmatex">\(N = 725\)</span>) and Tier 2 spots (<span class="arithmatex">\(N = 402\)</span>).</em></p>
+<ul>
+<li><strong>Area foreshortening invariance (<code>area_msh</code>, <code>diameter_km</code>, <code>mu</code>, <code>theta_deg</code>):</strong> Including tiny <code>&lt; 5 MSH</code> pores produces an apparent negative trend between <code>area_msh</code> and <span class="arithmatex">\(\mu\)</span> (<span class="arithmatex">\(\rho = -0.208\)</span>, <span class="arithmatex">\(p = 5.8 \times 10^{-6}\)</span>) purely from near-limb pixel censoring. Above the <code>5 MSH</code> completeness floor (<span class="arithmatex">\(\mu \ge 0.5\)</span>, <span class="arithmatex">\(N = 120\)</span>), de-projected <code>area_msh</code> and <code>diameter_km</code> are flat against both <span class="arithmatex">\(\mu\)</span> (<strong><span class="arithmatex">\(\rho = -0.039\)</span>, <span class="arithmatex">\(p = 0.67\)</span></strong>) and <span class="arithmatex">\(|\mathrm{lcm}|\)</span> (<strong><span class="arithmatex">\(\rho = +0.069\)</span>, <span class="arithmatex">\(p = 0.46\)</span></strong>).</li>
+<li><strong>Spherical ellipse projection (<code>eccentricity</code>, <code>mu</code>, <code>theta_deg</code>):</strong> Across all <span class="arithmatex">\(N = 71\)</span> mature spots (<span class="arithmatex">\(\ge 20\,\mathrm{MSH}\)</span>, <span class="arithmatex">\(0.22 \le \mu \le 1.0\)</span>), image-plane <code>eccentricity</code> tracks the spherical foreshortening prediction (<span class="arithmatex">\(\rho = -0.500\)</span>, <span class="arithmatex">\(p = 9.1 \times 10^{-6}\)</span>): near the limb (<span class="arithmatex">\(\mu &lt; 0.5\)</span>, <span class="arithmatex">\(N = 16\)</span>) median <code>eccentricity</code> is <strong><code>0.906</code></strong> versus the circular-spot geometric prediction <strong><code>0.923</code></strong>; at mid-disc (<span class="arithmatex">\(0.5 \le \mu &lt; 0.7\)</span>, <span class="arithmatex">\(N = 13\)</span>) it is <strong><code>0.749</code></strong> versus <strong><code>0.784</code></strong>; near disc centre (<span class="arithmatex">\(\mu \ge 0.85\)</span>, <span class="arithmatex">\(N = 31\)</span>) it settles at <strong><code>0.622</code></strong> (above the circular floor <code>0.441</code> due to intrinsic spot elongation).</li>
+<li><strong>East–West symmetry (<code>lcm_deg</code>):</strong> Within <span class="arithmatex">\(|\mathrm{lcm}| \le 60^\circ\)</span>, counts are symmetric within finite-sample Poisson scatter: Tier 1 HARPs <code>381</code> East vs. <code>344</code> West (<code>(E−W)/(E+W) = +0.051</code>, binomial <span class="arithmatex">\(p = 0.18\)</span>) and Tier 2 spots <code>191</code> East vs. <code>211</code> West (<code>-0.050</code>, <span class="arithmatex">\(p = 0.34\)</span>).</li>
+</ul>
+<h2 id="what-this-sanity-check-verifiesand-what-it-flags">What this sanity check verifies—and what it flags<a class="headerlink" href="#what-this-sanity-check-verifiesand-what-it-flags" title="Permanent link">&para;</a></h2>
+<p>Reusing the archived 2010–2025 <code>ssc 0.3.2.dev1</code> dataset with zero parameter tuning confirms <strong>13 additional spot-catalogue parameters</strong> against published studies and spherical geometry:</p>
+<ul>
+<li><strong>Photospheric spot magnetism:</strong> Near-linear flux–area scaling (<span class="arithmatex">\(\Phi \propto S^{0.998 \pm 0.010}\)</span>, <span class="arithmatex">\(r = 0.980\)</span>), exact positive/negative/unsigned flux conservation, and <code>94.7%</code> single-spot unipolarity.</li>
+<li><strong>Continuum photometry:</strong> Monotonic umbral core darkening down to <code>0.055 I_qs</code> (<span class="arithmatex">\(\rho = -0.842\)</span> vs. flux, <span class="arithmatex">\(\rho = -0.813\)</span> vs. size) and Cycle 24 → 25 invariance (<span class="arithmatex">\(p = 0.95\)</span>).</li>
+<li><strong>Morphology &amp; group hierarchy:</strong> Ensemble perimeter–area fractal scaling (<span class="arithmatex">\(D_{\mathrm{PA}} = 1.145 \pm 0.019\)</span>), within-group largest-spot dominance (<span class="arithmatex">\(R = 0.589\)</span> vs. Debrecen <code>0.59</code>), and umbra-count scaling (<span class="arithmatex">\(N_{\mathrm{umbrae}} \propto A_{\mathrm{group}}^{0.51 \pm 0.19}\)</span>).</li>
+<li><strong>Spherical geometry:</strong> Foreshortening-invariant areas above <code>5 MSH</code>, projected pixel-ellipse eccentricity matching <span class="arithmatex">\(\sqrt{1 - \mu^2}\)</span>, and East–West symmetry.</li>
+</ul>
+<p><strong>Practical caveats surfaced by this check:</strong>
+1. Restrict spot-mask radial-approximation magnetic flux (<code>unsigned_flux_mx</code>) comparisons to near disc centre (<span class="arithmatex">\(\mu \ge 0.8\)</span>) to avoid the <span class="arithmatex">\(1/\mu\)</span> limb over-correction of inclined penumbral fields (<span class="arithmatex">\(\rho = -0.63\)</span>).
+2. Do not interpret single-spot <code>boundary_box_dimension</code> as a strict Hausdorff dimension—<code>44.2%</code> of populated spots fall below <code>1.0</code> due to <code>s = 1</code> discrete boundary undercounting; use ensemble <code>perimeter_px</code> vs. <code>n_pixels</code> instead.
+3. Because this archive uses a 27.0-day single-snapshot cadence, it does <em>not</em> support Carrington active-longitude migration studies (which require multi-snapshot coverage of all 360° per rotation to avoid <code>27.0 d</code> vs. <code>27.2753 d</code> beat-frequency aliasing).</p>
+<p><a href="../../assets/solar-cycles-spots.csv">Download the 27-snapshot U-Net spot table (CSV)</a> · <a href="../../assets/solar-cycles-regions.csv">Download the 212-rotation region table (CSV)</a></p>
+<p><strong>References.</strong>
+- E. W. Maunder (1907), <em>MNRAS</em> 67, 451.
+- N. Meunier (1999), <a href="https://doi.org/10.1086/307050">Fractal Analysis of Michelson Doppler Imager Magnetograms</a>, <em>ApJ</em> 515, 801–811.
+- S. Criscuoli, M. P. Rast, I. Ermolli, &amp; M. Centrone (2007), <a href="https://doi.org/10.1051/0004-6361:20065951">On the reliability of the fractal dimension measure of solar magnetic features and on its variation with solar cycle</a>, <em>A&amp;A</em> 461, 331–341.
+- S. K. Mathew, V. Martínez Pillet, S. K. Solanki, &amp; N. A. Krivova (2007), <a href="https://arxiv.org/abs/astro-ph/0701401">Properties of sunspots in cycle 23. I. Dependence of brightness on sunspot size and cycle phase</a>, <em>A&amp;A</em> 465, 291–304.
+- C. Kiess, R. Rezaei, &amp; W. Schmidt (2014), <a href="https://doi.org/10.1051/0004-6361/201321119">Properties of sunspot umbrae observed in cycle 24</a>, <em>A&amp;A</em> 565, A52.
+- A. G. Tlatov &amp; A. A. Pevtsov (2014), Bimodal Distribution of Magnetic Fields and Areas of Sunspots, <em>Solar Physics</em> 289, 1143–1152.
+- A. Muñoz-Jaramillo, R. R. Senkpeil, J. C. Windmueller, et al. (2015), <a href="https://doi.org/10.1088/0004-637X/800/1/48">Small-scale and Global Dynamos and the Area and Flux Distributions of Active Regions, Sunspot Groups, and Sunspots</a>, <em>ApJ</em> 800, 48.
+- S. Mandal, N. A. Krivova, R. H. Cameron, &amp; S. K. Solanki (2021), <a href="https://arxiv.org/abs/2104.03534">On the size distribution of spots within sunspot groups</a>, <em>A&amp;A</em> 652, A96.</p>
+<p>Observations courtesy of NASA/SDO and the HMI science team.</p>
+<p><a href="../">All case studies</a> · <a href="../solar-cycles/">← Two solar cycles: Butterfly diagram, Hale’s law, and Joy’s law</a> · <a href="../../science/">Next → Scientific methods</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      SSC core © 2026 Norbert G. Gyenge · <a href='https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/'>BSD-2-Clause and model terms</a> · Solar observations courtesy of NASA/SDO and the HMI science team
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.sections","navigation.indexes","navigation.top","content.code.copy","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      
+      
+        <script src="../../assets/ssc.js"></script>
+      
+    
+  </body>
+</html>
