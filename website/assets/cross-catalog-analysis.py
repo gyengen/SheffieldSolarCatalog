@@ -10,8 +10,13 @@ Matching and aggregation rules
 ------------------------------
 1. SSC Tier-2 group aggregation (from `tier2_unet_spots.csv`, `feature == 'whole_spot'`):
    - Grouped by `(slot_idx, noaa)`.
-   - `ssc_ws_area_msh`: sum of `area_msh` over whole spots in the group.
-   - `ssc_u_area_msh`: sum of `area_msh * umbra_fraction.fillna(0.0)`.
+   - `ssc_ws_area_msh`: sum of `area_msh` over all whole spots in the group (`split + unsplit`).
+   - `ssc_u_area_msh`: sum of `area_msh * umbra_fraction` over resolved (`split`,
+     `umbra_fraction.notna()`) spots only; `ssc_u_as_pore_msh = ssc_u_area_msh + ssc_ws_unsplit_msh`
+     provides the upper sensitivity bound treating unresolved (`unsplit`) spots as naked pores.
+   - `ssc_pen_resolved_msh`: sum of `area_msh * (1 - umbra_fraction)` over resolved (`split`)
+     spots only, matching SSC's `penumbra_only` rows so `unsplit` spots are never misassigned
+     to penumbra.
    - `ssc_lat_deg`, `ssc_lcm_deg`, `ssc_r_rsun`: `area_msh`-weighted means, where
      `r_rsun = r_arcsec / (r_arcsec + limb_distance_arcsec)`.
    - `ssc_lon_deg`: `area_msh`-weighted circular mean of `lon_deg` in `[0, 360)`.
@@ -271,7 +276,11 @@ def run_analysis(
             np.degrees(np.arctan2(np.sum(w * np.sin(rad)), np.sum(w * np.cos(rad))))
             % 360.0
         )
-        u_area = np.nansum(g["area_msh"].values * g["umbra_fraction"].fillna(0.0).values)
+        is_split = g["umbra_fraction"].notna().values
+        ws_resolved = float(w[is_split].sum())
+        ws_unsplit = float(w[~is_split].sum())
+        u_area = float(np.sum(w[is_split] * g["umbra_fraction"].values[is_split]))
+        pen_resolved = ws_resolved - u_area
         r_rsun_ssc = g["r_arcsec"].values / (
             g["r_arcsec"].values + g["limb_distance_arcsec"].values
         )
@@ -281,9 +290,14 @@ def run_analysis(
                 "date": g["date"].iloc[0],
                 "year": g["year"].iloc[0],
                 "ssc_ws_area_msh": w_sum,
+                "ssc_ws_resolved_msh": ws_resolved,
+                "ssc_ws_unsplit_msh": ws_unsplit,
                 "ssc_u_area_msh": u_area,
+                "ssc_pen_resolved_msh": pen_resolved,
+                "ssc_u_as_pore_msh": u_area + ws_unsplit,
                 "ssc_u_frac": u_area / w_sum if w_sum > 0 else np.nan,
                 "ssc_n_spots": len(g),
+                "ssc_n_unsplit": int((~is_split).sum()),
                 "ssc_n_umbrae": int(g["umbra_count"].sum()),
                 "ssc_lat_deg": np.average(g["lat_deg"].values, weights=w),
                 "ssc_lon_deg": lon_mean,
@@ -429,11 +443,13 @@ def run_analysis(
         .fillna({"ssc_disc_area": 0.0})
     )
 
-    # Export combined matched Tier-2 group table
+    # Export combined matched Tier-2 group table (including resolved vs unsplit areas)
     export_df = t2_grp[
         [
-            "slot_idx", "date", "noaa", "ssc_ws_area_msh", "ssc_u_area_msh",
-            "ssc_lat_deg", "ssc_lon_deg", "ssc_lcm_deg", "ssc_r_rsun", "ssc_mu",
+            "slot_idx", "date", "noaa", "ssc_ws_area_msh", "ssc_ws_resolved_msh",
+            "ssc_ws_unsplit_msh", "ssc_u_area_msh", "ssc_pen_resolved_msh",
+            "ssc_u_as_pore_msh", "ssc_lat_deg", "ssc_lon_deg", "ssc_lcm_deg",
+            "ssc_r_rsun", "ssc_mu",
         ]
     ].copy()
     export_df = (
@@ -539,13 +555,19 @@ def run_analysis(
         "SSC_over_DPD": ratio_summary(export_df["ssc_u_area_msh"], export_df["dpd_u_corr"]),
         "SSC_over_HMIDD": ratio_summary(export_df["ssc_u_area_msh"], export_df["h_u_corr"]),
         "DPD_over_HMIDD": ratio_summary(export_df["dpd_u_corr"], export_df["h_u_corr"]),
+        "SSC_as_pore_over_DPD": ratio_summary(export_df["ssc_u_as_pore_msh"], export_df["dpd_u_corr"]),
+        "SSC_as_pore_over_HMIDD": ratio_summary(export_df["ssc_u_as_pore_msh"], export_df["h_u_corr"]),
     }
-    ssc_pen = export_df["ssc_ws_area_msh"] - export_df["ssc_u_area_msh"]
+    # Use SSC resolved (split-spot) penumbra so unsplit pores are never assigned to penumbra
+    ssc_pen_resolved = export_df["ssc_pen_resolved_msh"]
+    ssc_pen_naive = export_df["ssc_ws_area_msh"] - export_df["ssc_u_area_msh"]
     h_pen = export_df["h_ws_corr"] - export_df["h_u_corr"]
     d_pen = export_df["dpd_ws_corr"] - export_df["dpd_u_corr"]
     pairwise_pen = {
-        "SSC_over_HMIDD": ratio_summary(ssc_pen, h_pen),
-        "SSC_over_DPD": ratio_summary(ssc_pen, d_pen),
+        "SSC_resolved_over_HMIDD": ratio_summary(ssc_pen_resolved, h_pen),
+        "SSC_resolved_over_DPD": ratio_summary(ssc_pen_resolved, d_pen),
+        "SSC_naive_over_HMIDD": ratio_summary(ssc_pen_naive, h_pen),
+        "SSC_naive_over_DPD": ratio_summary(ssc_pen_naive, d_pen),
         "DPD_over_HMIDD": ratio_summary(d_pen, h_pen),
     }
 
@@ -562,8 +584,8 @@ def run_analysis(
             entry = {"ws": ratio_summary(sub["ssc_ws_area_msh"], sub[ext_ws])}
             if ext_u is not None:
                 entry["umbra"] = ratio_summary(sub["ssc_u_area_msh"], sub[ext_u])
-                entry["penumbra"] = ratio_summary(
-                    sub["ssc_ws_area_msh"] - sub["ssc_u_area_msh"],
+                entry["penumbra_resolved"] = ratio_summary(
+                    sub["ssc_pen_resolved_msh"],
                     sub[ext_ws] - sub[ext_u],
                 )
             size_dep[label][blbl] = entry
@@ -594,11 +616,25 @@ def run_analysis(
                     float((sub["h_u_corr"] / sub["h_ws_corr"]).quantile(0.75)),
                 ],
             },
-            "SSC": {
+            "SSC_resolved_over_all": {
                 "median": float((sub["ssc_u_area_msh"] / sub["ssc_ws_area_msh"]).median()),
                 "iqr": [
                     float((sub["ssc_u_area_msh"] / sub["ssc_ws_area_msh"]).quantile(0.25)),
                     float((sub["ssc_u_area_msh"] / sub["ssc_ws_area_msh"]).quantile(0.75)),
+                ],
+            },
+            "SSC_resolved_over_resolved": {
+                "median": float((sub["ssc_u_area_msh"] / sub["ssc_ws_resolved_msh"]).median()),
+                "iqr": [
+                    float((sub["ssc_u_area_msh"] / sub["ssc_ws_resolved_msh"]).quantile(0.25)),
+                    float((sub["ssc_u_area_msh"] / sub["ssc_ws_resolved_msh"]).quantile(0.75)),
+                ],
+            },
+            "SSC_unsplit_as_pore": {
+                "median": float((sub["ssc_u_as_pore_msh"] / sub["ssc_ws_area_msh"]).median()),
+                "iqr": [
+                    float((sub["ssc_u_as_pore_msh"] / sub["ssc_ws_area_msh"]).quantile(0.25)),
+                    float((sub["ssc_u_as_pore_msh"] / sub["ssc_ws_area_msh"]).quantile(0.75)),
                 ],
             },
         }
