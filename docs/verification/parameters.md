@@ -1,54 +1,47 @@
 # 4. Parameter validation
 
-This page tracks which of SSC’s **70 catalogue measurement columns** (`ssc.output_columns("all")`) and **40 optional potential-field model parameters** have been evaluated by reproducing published scientific studies, alongside automated numerical and unit tests.
+This page tracks SSC’s **92 checkable scientific parameters and external identifiers**—**56** from the spot and umbra catalogue and **36** across the optional potential-field model tables—against published scientific studies, equivalent checks, and automated numerical tests.
 
-The long-term goal is to evaluate every scientific parameter against independent published studies so users can see exactly what has been reproduced, on what sample, and what remains open.
+Internal schema definitions, pipeline configuration labels, and data-completeness bookkeeping fields are excluded from the validation tables below (they are still covered by automated schema and unit tests in [1. Verification results](../VERIFICATION.md)):
+
+- **Catalogue schema, flags, and completeness (`14` of `70` columns in `ssc.output_columns("all")`):** `spot_key`, `feature_id`, `obs_type`, `quantity`, `unit`, `feature`, `spot_id`, `parent_spot_id`, `area_method`, `touches_boundary`, `quality_flags`, `n_valid`, `valid_fraction`, `flux_valid_fraction`.
+- **Optional model configuration and completeness (`4` fields):** `magnetic_structure.step_mm`, `magnetic_structure.valid_fraction`, `magnetic_structure.context_fraction`, and `decay_index.height_mm` (alongside the table keys, `device`, and `quality_flags` already omitted from the model summaries).
+
+The long-term goal is to evaluate every scientific parameter and external identifier against independent published studies so users can see exactly what has been reproduced, on what sample, and what remains open.
 
 ## Evidence levels
 
 | Status | Meaning |
 | --- | --- |
-| **Literature sanity check** | Directly compared against a published scientific result in an SSC case study. Does not by itself establish solar-cycle or cross-instrument validation. |
+| **Literature sanity check** | Directly compared against a published scientific result or independent external catalogue/archive in an SSC case study. Does not by itself establish solar-cycle or cross-instrument validation. |
 | **Equivalent check** | Exact unit conversion, mathematically identical expression, or numerically equivalent secondary estimator (verified by automated tests) of a parameter already evaluated in a **Literature sanity check**—no separate case study is needed. |
 | **Numerical / unit check** | Verified on controlled synthetic inputs, analytical solutions, or one archived HMI exposure in [1. Verification results](../VERIFICATION.md), with no published-study reproduction yet. |
 | **Not yet tested** | Implemented and schema-checked (or awaiting a published-paper comparison). |
-| **Identifier / metadata** | Key, timestamp, unit, or provenance field rather than a derived physical measurement. |
 
 ## Summary of current coverage
 
-| Table / group | Columns | Literature sanity check | Equivalent check | Numerical / unit check only | Not yet tested | Identifier / metadata |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Spot & umbra catalogue (`catalog.*`) | **70** | 22 | 10 | 11 | 15 | 12 |
-| `magnetic_structure` (potential-field model) | **17** | 8 | 4 | 2 | 0 | 3 |
-| `potential_field` (elevated profiles) | **17** | 0 | 0 | 7 | 10 | 0 |
-| `decay_index` (PIL height profiles) | **6** | 3 | 2 | 0 | 0 | 1 |
-| **Total tracked parameters** | **110** | **33** | **16** | **20** | **25** | **16** |
+| Table / group | Tracked parameters | Literature sanity check | Equivalent check | Numerical / unit check only | Not yet tested |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Spot & umbra catalogue (`catalog.*`) | **56** | 25 | 10 | 7 | 14 |
+| `magnetic_structure` (potential-field model) | **14** | 8 | 4 | 2 | 0 |
+| `potential_field` (elevated profiles) | **17** | 0 | 0 | 7 | 10 |
+| `decay_index` (PIL height profiles) | **5** | 3 | 2 | 0 | 0 |
+| **Total tracked parameters** | **92** | **36** | **16** | **16** | **24** |
 
 *Note: [Case Study 1](../gallery/noaa-13354.md) (Abramenko & Suleymanova 2026) reproduced NOAA 13354’s unsigned magnetic flux (> 18 G) and spatial autocorrelation using SSC-prepared magnetograms with separate analysis code; spot-level `signed_flux_mx` was tested in [Case Study 5](../gallery/solar-cycles.md) via Hale’s polarity law, and spot-level `unsigned_flux_mx`, `positive_flux_mx`, `negative_flux_mx`, and `flux_imbalance` in [Case Study 6](../gallery/spot-scaling.md).*
 
 ---
 
-## Spot and umbra catalogue (70 columns)
+## Spot and umbra catalogue (56 tracked parameters)
 
-### Identifiers and provenance (15)
+### External identifiers and mask size (4)
 
 | Parameter | Status | Case study / reference | Notes |
 | --- | --- | --- | --- |
-| `spot_key` | Identifier / metadata | — | Composite key linking continuum and magnetogram rows. |
-| `feature_id` | Identifier / metadata | — | Stable per-exposure feature identifier. |
-| `time` | Identifier / metadata | [Case Study 1](../gallery/noaa-13354.md), [2](../gallery/noaa-13354-growth.md), [5](../gallery/solar-cycles.md), [6](../gallery/spot-scaling.md) | Exposure UTC timestamp (`DATE-OBS`). |
-| `noaa` | Identifier / metadata | [Case Study 1](../gallery/noaa-13354.md), [2](../gallery/noaa-13354-growth.md), [3](../gallery/modelling.md), [5](../gallery/solar-cycles.md), [6](../gallery/spot-scaling.md) | NOAA active-region number from HARP metadata. |
-| `harpnum` | Identifier / metadata | [Case Study 1](../gallery/noaa-13354.md), [2](../gallery/noaa-13354-growth.md), [3](../gallery/modelling.md), [5](../gallery/solar-cycles.md), [6](../gallery/spot-scaling.md) | HMI Active Region Patch identifier. |
-| `obs_type` | Identifier / metadata | — | `"continuum"` or `"magnetogram"`. |
-| `quantity` | Identifier / metadata | — | Measured physical quantity label. |
-| `unit` | Identifier / metadata | — | Physical unit string (e.g. `DN/s`, `G`). |
-| `feature` | Identifier / metadata | — | `"whole_spot"`, `"umbra"`, or `"penumbra_only"`. |
-| `spot_id` | Identifier / metadata | — | One-based whole-spot component label within the HARP. |
-| `parent_spot_id` | Numerical / unit check | [Verification](../VERIFICATION.md) | Umbra-to-spot containment verified in segmentation tests. |
-| `n_pixels` | Numerical / unit check | [Verification](../VERIFICATION.md), [Case Study 6](../gallery/spot-scaling.md) | Mask pixel count checked in controlled-input tests and ensemble perimeter–area scaling ($N = 162$ spots $\ge 50$ px). |
-| `n_valid` | Numerical / unit check | [Verification](../VERIFICATION.md) | Finite on-disc pixel count checked in measurement tests. |
-| `valid_fraction` | Numerical / unit check | [Verification](../VERIFICATION.md) | `n_valid / n_pixels` ratio checked in measurement tests. |
-| `area_method` | Identifier / metadata | — | Active area estimator label (`"spherical"`). |
+| `time` | Literature sanity check | [Case Study 1](../gallery/noaa-13354.md), [2](../gallery/noaa-13354-growth.md), [4](../gallery/flux-scaling.md), [5](../gallery/solar-cycles.md), [7](../gallery/cross-catalog.md) | Exposure UTC timestamp (`DATE-OBS`) matched within `0.01 min` against Debrecen HMIDD ($N = 17$) and aligned across Debrecen DPD, NOAA SRS, WDC-SILSO, and HMI SHARP. |
+| `noaa` | Literature sanity check | [Case Study 1](../gallery/noaa-13354.md), [2](../gallery/noaa-13354-growth.md), [3](../gallery/modelling.md), [5](../gallery/solar-cycles.md), [7](../gallery/cross-catalog.md) | NOAA active-region assignment from HARP metadata cross-checked against independent NOAA/SWPC SRS (`61` regions), Debrecen DPD (`26` / `408` regions), and HMIDD (`17` regions), confirming co-located latitudes (`-0.01°` to `-0.11°` median, $r = 0.993\text{–}0.9994$). |
+| `harpnum` | Literature sanity check | [Case Study 1](../gallery/noaa-13354.md), [2](../gallery/noaa-13354-growth.md), [3](../gallery/modelling.md), [4](../gallery/flux-scaling.md), [5](../gallery/solar-cycles.md), [7](../gallery/cross-catalog.md) | JSOC HMI Active Region Patch identifier cross-checked directly against `hmi.sharp_720s` vector SHARP records (`USFLUX`, $r = 0.98$, $N = 28$ in Case Study 4) and HARP-to-NOAA mapping in Case Studies 5 and 7. |
+| `n_pixels` | Numerical / unit check | [Verification](../VERIFICATION.md), [Case Study 6](../gallery/spot-scaling.md) | Mask pixel count checked in controlled-input tests and used in ensemble perimeter–area scaling ($N = 162$ spots $\ge 50$ px). |
 
 ### Position and viewing geometry (11)
 
@@ -66,7 +59,7 @@ The long-term goal is to evaluate every scientific parameter against independent
 | `x_px` | Equivalent check | [Verification](../VERIFICATION.md), [Case Study 7](../gallery/cross-catalog.md) | Full-disc pixel x-centroid mapped directly through `pixel_to_world` into the checked `(lat_deg, lcm_deg, r_arcsec)` coordinates; verified in alignment tests. |
 | `y_px` | Equivalent check | [Verification](../VERIFICATION.md), [Case Study 7](../gallery/cross-catalog.md) | Full-disc pixel y-centroid mapped directly through `pixel_to_world` into the checked `(lat_deg, lcm_deg, r_arcsec)` coordinates; verified in alignment tests. |
 
-### Area and morphology (19)
+### Area and morphology (18)
 
 | Parameter | Status | Case study / reference | Notes |
 | --- | --- | --- | --- |
@@ -88,7 +81,6 @@ The long-term goal is to evaluate every scientific parameter against independent
 | `solidity` | Not yet tested | [Case Study 6](../gallery/spot-scaling.md) | Decreases monotonically with spot area ($\rho = -0.703$, $N = 399$); awaits direct published benchmark comparison. |
 | `convexity` | Not yet tested | [Case Study 6](../gallery/spot-scaling.md) | Decreases monotonically with spot area ($\rho = -0.778$, $N = 399$); awaits direct published benchmark comparison. |
 | `boundary_box_dimension` | Not yet tested | [Case Study 6](../gallery/spot-scaling.md), [Known limitations](../KNOWN_ISSUES.md) | **Known discretization caveat:** `44.2%` of populated spots (`42/95`) and analytic circles ($r = 8\text{–}100$ px) return $D < 1.0$ (`0.90–0.99`) due to `s = 1` 8-connected boundary undercounting; use ensemble `perimeter_px` vs. `n_pixels` instead. |
-| `touches_boundary` | Numerical / unit check | [Verification](../VERIFICATION.md) | Cutout-edge contact flag verified in measurement tests. |
 
 ### Intensity and photometry (10)
 
@@ -105,7 +97,7 @@ The long-term goal is to evaluate every scientific parameter against independent
 | `intensity_skewness` | Not yet tested | — | Third standardised moment of continuum intensity. |
 | `intensity_excess_kurtosis` | Not yet tested | — | Excess kurtosis of continuum intensity. |
 
-### Photospheric magnetic measurements on spot masks (12)
+### Photospheric magnetic measurements on spot masks (11)
 
 | Parameter | Status | Case study / reference | Notes |
 | --- | --- | --- | --- |
@@ -113,7 +105,6 @@ The long-term goal is to evaluate every scientific parameter against independent
 | `negative_flux_mx` | Literature sanity check | [Case Study 6](../gallery/spot-scaling.md) | Exact conservation with `positive_flux_mx` and `unsigned_flux_mx` (`0.0` relative error) and single-spot unipolarity across $N = 399$ disc-interior spots. |
 | `signed_flux_mx` | Literature sanity check | [Case Study 5](../gallery/solar-cycles.md) | Net signed flux inside spot masks reproduced Hale’s polarity law across Cycles 24 & 25 (`31/33 = 93.9%` Hale-obeying bipolar spot groups, `90.0%` agreement with magnetogram centroids). |
 | `unsigned_flux_mx` | Literature sanity check | [Case Study 6](../gallery/spot-scaling.md) | Reproduced near-linear flux–area scaling $\Phi = (2.68 \pm 0.06) \times 10^{19}\,S^{0.998 \pm 0.010}\,\mathrm{Mx}$ ($r = 0.980$, $N = 399$) vs. Muñoz-Jaramillo et al. (2015) and Tlatov & Pevtsov (2014); radial-approximation limb over-correction ($\rho = -0.63$) documented. |
-| `flux_valid_fraction` | Not yet tested | — | Fraction of mask pixels meeting the radial-conversion cutoff (`mu > 0.2`; `1.0` across all 466 spots in Case Study 5). |
 | `magnetic_x_px` | Not yet tested | — | Flux-weighted x-centroid inside feature mask. |
 | `magnetic_y_px` | Not yet tested | — | Flux-weighted y-centroid inside feature mask. |
 | `flux_imbalance` | Literature sanity check | [Case Study 6](../gallery/spot-scaling.md) | Confirmed `94.7%` single-spot unipolarity ($\lvert\text{FI}\rvert > 0.8$, median `1.000`); `2.8%` mixed-polarity ($\delta$-like) spots show reduced circularity (`0.77` vs. `0.91`). |
@@ -122,19 +113,18 @@ The long-term goal is to evaluate every scientific parameter against independent
 | `field_skewness` | Not yet tested | — | Third standardised moment of magnetic field inside feature mask. |
 | `field_excess_kurtosis` | Not yet tested | — | Excess kurtosis of magnetic field inside feature mask. |
 
-### Neural and quality diagnostics (3)
+### Neural diagnostics (2)
 
 | Parameter | Status | Case study / reference | Notes |
 | --- | --- | --- | --- |
 | `nn_mean_probability` | Not yet tested | — | Mean U-Net whole-spot probability inside feature mask. |
 | `nn_boundary_probability` | Not yet tested | — | Mean U-Net probability along feature boundary. |
-| `quality_flags` | Identifier / metadata | [Verification](../VERIFICATION.md) | Pipe-separated feature flags (e.g. `unsplit`, `touches_boundary`). |
 
 ---
 
-## Optional potential-field model tables (40 parameters)
+## Optional potential-field model tables (36 tracked parameters)
 
-### `magnetic_structure` (17)
+### `magnetic_structure` (14)
 
 | Parameter | Status | Case study / reference | Notes |
 | --- | --- | --- | --- |
@@ -150,11 +140,8 @@ The long-term goal is to evaluate every scientific parameter against independent
 | `flux_imbalance` | Numerical / unit check | [Verification](../VERIFICATION.md) | Full-ROI flux imbalance verified in `test_pil`. |
 | `domain_imbalance` | Numerical / unit check | [Verification](../VERIFICATION.md) | Padded-domain flux imbalance checked against `flux_imbalance` warning threshold (`0.1`). |
 | `mean_gradient_g_mm` | Literature sanity check | [Case Study 7](../gallery/cross-catalog.md) | Mean horizontal gradient of unsmoothed $B_z$ over the HARP ROI monotonically separates NOAA Hale classes ($N = 404$, $H = 85.8$, $p = 1.8 \times 10^{-18}$, `39.8 → 49.6 G/Mm`, `1.25×`; Schrijver 2007); dynamic range is compressed by full-ROI quiet-Sun averaging compared with PIL-restricted metrics. |
-| `valid_fraction` | Identifier / metadata | — | Usable boundary fraction inside HARP ROI. |
-| `context_fraction` | Identifier / metadata | — | Usable boundary fraction across surrounding context margin. |
 | `latitude_deg` | Literature sanity check | [Case Study 5](../gallery/solar-cycles.md), [7](../gallery/cross-catalog.md) | Remapped plane centre Stonyhurst latitude reproduced Spörer’s butterfly diagram & equatorward drift across Cycles 24 (`-1.63 ± 0.11 °/yr`) and 25 (`-1.96 ± 0.21 °/yr`, $N = 1,045$; Hathaway 2015) and agrees with Debrecen DPD (`+0.01°` median, $r = 0.990$, $N = 408$). |
 | `longitude_deg` | Equivalent check | [Verification](../VERIFICATION.md), [Case Study 5](../gallery/solar-cycles.md), [7](../gallery/cross-catalog.md) | Remapped plane centre Stonyhurst longitude from the exact same `pixel_to_world(...).heliographic_stonyhurst` transform as `catalog.lcm_deg` and `magnetic_structure.latitude_deg` (used for $\lvert\mathrm{lon}\rvert \le 60^\circ$ and $\le 45^\circ$ disc-interior selection). |
-| `step_mm` | Identifier / metadata | [Case Study 3](../gallery/modelling.md) | Fixed orthographic grid spacing (`0.5 Mm`); grid-resolution sensitivity tested in Case Study 3. |
 
 ### `potential_field` (17)
 
@@ -178,11 +165,10 @@ The long-term goal is to evaluate every scientific parameter against independent
 | `polarity_separation_mm` | Not yet tested | — | Unthresholded opposite-polarity centroid separation at height $h$. |
 | `mean_gradient_g_mm` | Numerical / unit check | [Verification](../VERIFICATION.md) | Mean $\lvert\nabla_h B_z(h)\rvert$ over footprint; gradient derivatives verified in `test_boundary_divergence_and_curl`. |
 
-### `decay_index` (6)
+### `decay_index` (5)
 
 | Parameter | Status | Case study / reference | Notes |
 | --- | --- | --- | --- |
-| `height_mm` | Identifier / metadata | [Case Study 3](../gallery/modelling.md) | Extrapolation height grid in Mm. |
 | `pil_mean_bh` | Literature sanity check | [Case Study 3](../gallery/modelling.md) | Mean horizontal field along active PIL; matches pixel-wise averaging within `0.07 Mm` on central PILs. |
 | `decay_index` | Literature sanity check | [Case Study 3](../gallery/modelling.md) | Exact log-derivative verified in `test_reference_heights` and across 28 ARs in Case Study 3. |
 | `h15_mm` | Literature sanity check | [Case Study 3](../gallery/modelling.md), [4](../gallery/flux-scaling.md) | Directly reproduced Wang et al. (2017) and James et al. (2022, 2024) $h_{1.5}$–$d$ (`(0.54 ± 0.07) d + (4.4 ± 4.9) Mm`, $r = 0.82$) and $h_{1.5}$–$\bar{\Phi}$ ($\bar{\Phi}^{0.34 \pm 0.08}$, $r = 0.66$ within planar limit) across 28 bipolar ARs, plus `< 1%` analytic buried-bipole check. |
