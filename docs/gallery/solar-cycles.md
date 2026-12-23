@@ -87,4 +87,4 @@ Across **two solar cycles (2010–2025)**, native **`ssc 0.3.2.dev1`** reproduce
 
 Observations courtesy of NASA/SDO and the HMI science team.
 
-[All case studies](index.md) · [← Magnetic flux, polarity separation, and critical height](flux-scaling.md) · [Next → Scientific methods](../science/index.md)
+[All case studies](index.md) · [← Magnetic flux, polarity separation, and critical height](flux-scaling.md) · [Next → Sunspot scaling: Magnetic flux, darkness, morphology, and foreshortening](spot-scaling.md)

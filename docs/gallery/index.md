@@ -9,5 +9,6 @@ These studies demonstrate how SSC can support scientific investigations using re
 | [**3. Magnetic field extrapolation: Critical height and polarity separation**](modelling.md) | Test whether SSC potential-field extrapolations reproduce the published relationship between polarity separation and torus-instability critical height. |
 | [**4. Magnetic flux, polarity separation, and critical height**](flux-scaling.md) | Cross-check SSC’s active-region photospheric magnetic flux against HMI vector SHARP `USFLUX` and published flux–separation and critical-height–flux scaling laws. |
 | [**5. Two solar cycles: Butterfly diagram, Hale’s law, and Joy’s law**](solar-cycles.md) | Test SSC across Solar Cycles 24 and 25 (2010–2025) against Spörer’s butterfly diagram, Hale’s polarity law, Joy’s tilt law, and sunspot umbra-fraction scaling. |
+| [**6. Sunspot scaling: Magnetic flux, darkness, morphology, and foreshortening**](spot-scaling.md) | Test 13 additional spot-catalogue parameters across 466 spots (2010–2025) against published flux–area, core-darkness, fractal/group-dominance, and foreshortening benchmarks. |
 
 For instructions on processing observations, inspecting labels, and analysing the catalogue, follow the [Research workflow](../guide/index.md).

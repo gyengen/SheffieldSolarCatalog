@@ -17,13 +17,13 @@ The long-term goal is to evaluate every scientific parameter against independent
 
 | Table / group | Columns | Literature sanity check | Numerical / unit check only | Not yet tested | Identifier / metadata |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Spot & umbra catalogue (`catalog.*`) | **70** | 7 | 28 | 23 | 12 |
+| Spot & umbra catalogue (`catalog.*`) | **70** | 20 | 22 | 16 | 12 |
 | `magnetic_structure` (potential-field model) | **17** | 5 | 7 | 2 | 3 |
 | `potential_field` (elevated profiles) | **17** | 0 | 7 | 10 | 0 |
 | `decay_index` (PIL height profiles) | **6** | 3 | 2 | 0 | 1 |
-| **Total tracked parameters** | **110** | **15** | **44** | **35** | **16** |
+| **Total tracked parameters** | **110** | **28** | **38** | **28** | **16** |
 
-*Note: [Case Study 1](../gallery/noaa-13354.md) (Abramenko & Suleymanova 2026) reproduced NOAA 13354’s unsigned magnetic flux (> 18 G) and spatial autocorrelation using SSC-prepared magnetograms with separate analysis code; spot-level `signed_flux_mx` was subsequently tested directly in [Case Study 5](../gallery/solar-cycles.md) via Hale’s polarity law.*
+*Note: [Case Study 1](../gallery/noaa-13354.md) (Abramenko & Suleymanova 2026) reproduced NOAA 13354’s unsigned magnetic flux (> 18 G) and spatial autocorrelation using SSC-prepared magnetograms with separate analysis code; spot-level `signed_flux_mx` was tested in [Case Study 5](../gallery/solar-cycles.md) via Hale’s polarity law, and spot-level `unsigned_flux_mx`, `positive_flux_mx`, `negative_flux_mx`, and `flux_imbalance` in [Case Study 6](../gallery/spot-scaling.md).*
 
 ---
 
@@ -35,16 +35,16 @@ The long-term goal is to evaluate every scientific parameter against independent
 | --- | --- | --- | --- |
 | `spot_key` | Identifier / metadata | — | Composite key linking continuum and magnetogram rows. |
 | `feature_id` | Identifier / metadata | — | Stable per-exposure feature identifier. |
-| `time` | Identifier / metadata | [Case Study 1](../gallery/noaa-13354.md), [2](../gallery/noaa-13354-growth.md), [5](../gallery/solar-cycles.md) | Exposure UTC timestamp (`DATE-OBS`). |
-| `noaa` | Identifier / metadata | [Case Study 1](../gallery/noaa-13354.md), [2](../gallery/noaa-13354-growth.md), [3](../gallery/modelling.md), [5](../gallery/solar-cycles.md) | NOAA active-region number from HARP metadata. |
-| `harpnum` | Identifier / metadata | [Case Study 1](../gallery/noaa-13354.md), [2](../gallery/noaa-13354-growth.md), [3](../gallery/modelling.md), [5](../gallery/solar-cycles.md) | HMI Active Region Patch identifier. |
+| `time` | Identifier / metadata | [Case Study 1](../gallery/noaa-13354.md), [2](../gallery/noaa-13354-growth.md), [5](../gallery/solar-cycles.md), [6](../gallery/spot-scaling.md) | Exposure UTC timestamp (`DATE-OBS`). |
+| `noaa` | Identifier / metadata | [Case Study 1](../gallery/noaa-13354.md), [2](../gallery/noaa-13354-growth.md), [3](../gallery/modelling.md), [5](../gallery/solar-cycles.md), [6](../gallery/spot-scaling.md) | NOAA active-region number from HARP metadata. |
+| `harpnum` | Identifier / metadata | [Case Study 1](../gallery/noaa-13354.md), [2](../gallery/noaa-13354-growth.md), [3](../gallery/modelling.md), [5](../gallery/solar-cycles.md), [6](../gallery/spot-scaling.md) | HMI Active Region Patch identifier. |
 | `obs_type` | Identifier / metadata | — | `"continuum"` or `"magnetogram"`. |
 | `quantity` | Identifier / metadata | — | Measured physical quantity label. |
 | `unit` | Identifier / metadata | — | Physical unit string (e.g. `DN/s`, `G`). |
 | `feature` | Identifier / metadata | — | `"whole_spot"`, `"umbra"`, or `"penumbra_only"`. |
 | `spot_id` | Identifier / metadata | — | One-based whole-spot component label within the HARP. |
 | `parent_spot_id` | Numerical / unit check | [Verification](../VERIFICATION.md) | Umbra-to-spot containment verified in segmentation tests. |
-| `n_pixels` | Numerical / unit check | [Verification](../VERIFICATION.md) | Mask pixel count checked in controlled-input tests. |
+| `n_pixels` | Numerical / unit check | [Verification](../VERIFICATION.md), [Case Study 6](../gallery/spot-scaling.md) | Mask pixel count checked in controlled-input tests and ensemble perimeter–area scaling ($N = 162$ spots $\ge 50$ px). |
 | `n_valid` | Numerical / unit check | [Verification](../VERIFICATION.md) | Finite on-disc pixel count checked in measurement tests. |
 | `valid_fraction` | Numerical / unit check | [Verification](../VERIFICATION.md) | `n_valid / n_pixels` ratio checked in measurement tests. |
 | `area_method` | Identifier / metadata | — | Active area estimator label (`"spherical"`). |
@@ -54,13 +54,13 @@ The long-term goal is to evaluate every scientific parameter against independent
 | Parameter | Status | Case study / reference | Notes |
 | --- | --- | --- | --- |
 | `lat_deg` | Literature sanity check | [Case Study 2](../gallery/noaa-13354-growth.md), [5](../gallery/solar-cycles.md) | Reproduced Spörer’s butterfly equatorward drift across Cycles 24 (`-1.53 ± 0.23 °/yr`) and 25 (`-2.32 ± 0.39 °/yr`) across 466 spots (Hathaway 2015); WCS parity verified in [Verification](../VERIFICATION.md). |
-| `lon_deg` | Numerical / unit check | [Verification](../VERIFICATION.md) | Carrington longitude (including `HGLN_OBS` parallax fix) verified against SunPy to machine precision. |
-| `lcm_deg` | Literature sanity check | [Case Study 5](../gallery/solar-cycles.md) | Stonyhurst central-meridian distance reproduced spot-level Hale’s polarity law (`31/33 = 93.9%` Hale-obeying across Cycles 24 & 25, `90.0%` agreement with magnetogram centroids); WCS parity verified in [Verification](../VERIFICATION.md). |
+| `lon_deg` | Numerical / unit check | [Verification](../VERIFICATION.md) | Carrington longitude (including `HGLN_OBS` parallax fix) verified against SunPy to machine precision (`-0.0034°` median SDO parallax offset vs. geocentric `L0 + lcm_deg` across 466 spots). |
+| `lcm_deg` | Literature sanity check | [Case Study 5](../gallery/solar-cycles.md), [6](../gallery/spot-scaling.md) | Stonyhurst central-meridian distance reproduced spot-level Hale’s polarity law (`31/33 = 93.9%`), area foreshortening invariance ($\rho = +0.069$, $p = 0.46$), and East–West symmetry within $|\mathrm{lcm}| \le 60^\circ$ ($p = 0.34$). |
 | `x_arcsec` | Numerical / unit check | [Verification](../VERIFICATION.md) | Helioprojective West coordinate verified on archived HMI data. |
 | `y_arcsec` | Numerical / unit check | [Verification](../VERIFICATION.md) | Helioprojective North coordinate verified on archived HMI data. |
 | `r_arcsec` | Numerical / unit check | [Verification](../VERIFICATION.md) | Radial disc distance verified in geometry tests. |
-| `theta_deg` | Numerical / unit check | [Verification](../VERIFICATION.md) | Heliocentric viewing angle verified in geometry tests. |
-| `mu` | Literature sanity check | [Case Study 5](../gallery/solar-cycles.md) | Foreshortening cosine $\cos\theta$ verified in geometry tests and used to confirm absence of centre-to-limb bias in `umbra_fraction` ($\rho = -0.158$, $p = 0.25$ for $\mu \ge 0.5$). |
+| `theta_deg` | Literature sanity check | [Case Study 6](../gallery/spot-scaling.md) | Heliocentric viewing angle consistent with $\mu = \cos\theta$ area foreshortening invariance ($\rho = -0.039$, $p = 0.67$) and projected ellipse eccentricity $e = \sqrt{1 - \mu^2}$ across `0°–77°`. |
+| `mu` | Literature sanity check | [Case Study 5](../gallery/solar-cycles.md), [6](../gallery/spot-scaling.md) | Foreshortening cosine $\cos\theta$ confirmed flat `umbra_fraction` ($p = 0.25$) and de-projected `area_msh` above `5 MSH` ($p = 0.67$), while reproducing projected `eccentricity` $\sqrt{1 - \mu^2}$ ($\rho = -0.500$, $p = 9.1 \times 10^{-6}$). |
 | `limb_distance_arcsec` | Not yet tested | — | Distance to the solar limb; needs published near-limb study comparison. |
 | `x_px` | Numerical / unit check | [Verification](../VERIFICATION.md) | Full-disc pixel x-centroid verified in alignment tests. |
 | `y_px` | Numerical / unit check | [Verification](../VERIFICATION.md) | Full-disc pixel y-centroid verified in alignment tests. |
@@ -69,24 +69,24 @@ The long-term goal is to evaluate every scientific parameter against independent
 
 | Parameter | Status | Case study / reference | Notes |
 | --- | --- | --- | --- |
-| `area_msh` | Literature sanity check | [Case Study 2](../gallery/noaa-13354-growth.md), [5](../gallery/solar-cycles.md) | Reproduced Muraközy et al. (2014) growth profile on NOAA 13354 (RMSD 21.4 MSH) and tracked two-cycle disc active magnetic flux ($r = 0.85$) across 2010–2025. |
+| `area_msh` | Literature sanity check | [Case Study 2](../gallery/noaa-13354-growth.md), [5](../gallery/solar-cycles.md), [6](../gallery/spot-scaling.md) | Reproduced Muraközy et al. (2014) growth profile, two-cycle active flux tracking ($r = 0.85$), Mandal et al. (2021) largest-spot dominance ($R = 0.589$ vs. `0.59`), and foreshortening invariance above `5 MSH` ($p = 0.67$). |
 | `area_deg2` | Numerical / unit check | [Verification](../VERIFICATION.md) | Exact constant-factor conversion of `area_msh`; verified on controlled inputs. |
-| `area_km2` | Numerical / unit check | [Verification](../VERIFICATION.md) | Exact IAU 2015 $R_\odot$ conversion of `area_msh`; verified on controlled inputs. |
+| `area_km2` | Literature sanity check | [Case Study 6](../gallery/spot-scaling.md) | Reproduced spot magnetic flux–area scaling ($\langle|B_z|\rangle = \Phi/A = 980\,\mathrm{G}$ median, $711\,\mathrm{G}$ mature disc-centre) against Tlatov & Pevtsov (2014) and Muñoz-Jaramillo et al. (2015). |
 | `spherical_area_msh` | Numerical / unit check | [Verification](../VERIFICATION.md) | Spherical-corner estimator matches Jacobian `area_msh` within 0.014% across 10 HARPs. |
 | `spherical_area_deg2` | Numerical / unit check | [Verification](../VERIFICATION.md) | Exact unit conversion of `spherical_area_msh`. |
 | `spherical_area_km2` | Numerical / unit check | [Verification](../VERIFICATION.md) | Exact unit conversion of `spherical_area_msh`. |
 | `area_disagreement` | Numerical / unit check | [Verification](../VERIFICATION.md), [Case Study 5](../gallery/solar-cycles.md) | Relative difference between Jacobian and spherical-corner estimators (max `4.1 × 10⁻⁵` across 466 whole spots in 2010–2025). |
-| `diameter_km` | Not yet tested | — | Equivalent circular diameter; needs comparison with published spot-size distributions. |
-| `perimeter_px` | Not yet tested | — | Feature boundary perimeter in pixels. |
-| `circularity` | Not yet tested | — | Isoperimetric quotient $4\pi A / P^2$. |
-| `eccentricity` | Not yet tested | — | Best-fit ellipse eccentricity. |
+| `diameter_km` | Literature sanity check | [Case Study 6](../gallery/spot-scaling.md) | Equivalent circular diameter reproduced umbral core darkening ($I_{\min}/I_{\mathrm{qs}} \propto D^{-0.73 \pm 0.08}$, $\rho = -0.813$) and foreshortening invariance above `5 MSH` ($\rho = -0.039$, $p = 0.67$) against Kiess et al. (2014) and Mathew et al. (2007). |
+| `perimeter_px` | Literature sanity check | [Case Study 6](../gallery/spot-scaling.md) | Ensemble Crofton perimeter–area scaling yields $D_{\mathrm{PA}} = 1.145 \pm 0.019$ ($r = 0.979$, $N = 162$ spots $\ge 50$ px) against Meunier (1999) and Criscuoli et al. (2007). |
+| `circularity` | Not yet tested | [Case Study 6](../gallery/spot-scaling.md) | Shows strong monotonic decrease with spot area ($\rho = -0.837$, $N = 399$) and lower values in mixed-polarity spots (`0.77` vs. `0.91`); awaits direct published benchmark slope. |
+| `eccentricity` | Literature sanity check | [Case Study 6](../gallery/spot-scaling.md) | Image-plane best-fit ellipse eccentricity tracks exact spherical foreshortening $e = \sqrt{1 - \mu^2}$ across $N = 71$ mature spots ($\rho = -0.500$, $p = 9.1 \times 10^{-6}$; near-limb median `0.906` vs. `0.923`). |
 | `orientation_deg` | Not yet tested | — | Major-axis orientation angle. |
-| `umbra_count` | Numerical / unit check | [Verification](../VERIFICATION.md), [Case Study 5](../gallery/solar-cycles.md) | Number of child umbrae per spot; verified in segmentation tests (419 umbrae tracked across 27 solar-cycle snapshots). |
+| `umbra_count` | Literature sanity check | [Case Study 5](../gallery/solar-cycles.md), [6](../gallery/spot-scaling.md) | Group umbra count scales as $N_{\mathrm{umbrae}} \propto A_{\mathrm{group}}^{0.51 \pm 0.19}$ ($p = 0.014$, $N = 31$), consistent with Mandal et al. (2021) (`0.58`). |
 | `umbra_fraction` | Literature sanity check | [Case Study 5](../gallery/solar-cycles.md) | Reproduced cycle-to-cycle invariance (`0.211` C24 vs. `0.222` C25 for spots $\ge 100\,\mathrm{MSH}$, $N = 209$) and size decrease ($\rho = -0.716$) against Hathaway (2013), Carrasco et al. (2018), and Jha et al. (2019); adaptive K-means offset on small spots `< 20 MSH` documented. |
 | `has_umbra` | Numerical / unit check | [Verification](../VERIFICATION.md) | Boolean umbral presence flag verified in segmentation tests. |
-| `solidity` | Not yet tested | — | Area divided by convex-hull area. |
-| `convexity` | Not yet tested | — | Convex-hull perimeter divided by feature perimeter. |
-| `boundary_box_dimension` | Not yet tested | — | Box-counting fractal dimension; candidate for comparison with published fractal sunspot studies. |
+| `solidity` | Not yet tested | [Case Study 6](../gallery/spot-scaling.md) | Decreases monotonically with spot area ($\rho = -0.703$, $N = 399$); awaits direct published benchmark comparison. |
+| `convexity` | Not yet tested | [Case Study 6](../gallery/spot-scaling.md) | Decreases monotonically with spot area ($\rho = -0.778$, $N = 399$); awaits direct published benchmark comparison. |
+| `boundary_box_dimension` | Not yet tested | [Case Study 6](../gallery/spot-scaling.md), [Known limitations](../KNOWN_ISSUES.md) | **Known discretization caveat:** `44.2%` of populated spots (`42/95`) and analytic circles ($r = 8\text{–}100$ px) return $D < 1.0$ (`0.90–0.99`) due to `s = 1` 8-connected boundary undercounting; use ensemble `perimeter_px` vs. `n_pixels` instead. |
 | `touches_boundary` | Numerical / unit check | [Verification](../VERIFICATION.md) | Cutout-edge contact flag verified in measurement tests. |
 
 ### Intensity and photometry (10)
@@ -94,12 +94,12 @@ The long-term goal is to evaluate every scientific parameter against independent
 | Parameter | Status | Case study / reference | Notes |
 | --- | --- | --- | --- |
 | `sum` | Numerical / unit check | [Verification](../VERIFICATION.md) | Summed pixel values verified in controlled-input tests. |
-| `mean` | Numerical / unit check | [Verification](../VERIFICATION.md) | Mean intensity/field verified in controlled-input tests. |
-| `min` | Numerical / unit check | [Verification](../VERIFICATION.md) | Minimum intensity/field verified in controlled-input tests. |
+| `mean` | Literature sanity check | [Case Study 6](../gallery/spot-scaling.md) | Mean relative continuum intensity (`mean / background_intensity`) darkens monotonically with spot area ($\rho = -0.329$, $p = 1.5 \times 10^{-11}$, $N = 399$; Mathew et al. 2007). |
+| `min` | Literature sanity check | [Case Study 6](../gallery/spot-scaling.md) | Minimum relative intensity (`min / background_intensity`) reproduces core darkening with flux ($\rho = -0.842$) and size ($\rho = -0.813$), `0.055 I_qs` floor, and Cycle 24/25 invariance ($p = 0.95$) vs. Kiess et al. (2014) and Mathew et al. (2007). |
 | `max` | Numerical / unit check | [Verification](../VERIFICATION.md) | Maximum intensity/field verified in controlled-input tests. |
 | `std` | Numerical / unit check | [Verification](../VERIFICATION.md) | Standard deviation verified in controlled-input tests. |
-| `background_intensity` | Numerical / unit check | [Verification](../VERIFICATION.md) | Quiet-Sun local reference intensity verified in segmentation tests. |
-| `intensity_contrast` | Literature sanity check | [Case Study 5](../gallery/solar-cycles.md) | Relative continuum contrast reproduces expected darkening with increasing spot area ($\rho = -0.329$, $p = 1.5 \times 10^{-11}$, median `-0.300`, $N = 399$). |
+| `background_intensity` | Literature sanity check | [Case Study 6](../gallery/spot-scaling.md) | Local quiet-Sun reference yields calibrated $I_{\min}/I_{\mathrm{qs}}$ matching Kiess et al. (2014) (`0.055` vs. `0.06` darkest core; Cycle 24/25 invariant, $p = 0.95$). |
+| `intensity_contrast` | Literature sanity check | [Case Study 5](../gallery/solar-cycles.md), [6](../gallery/spot-scaling.md) | Relative continuum contrast reproduces expected darkening with increasing spot area ($\rho = -0.329$, $p = 1.5 \times 10^{-11}$, median `-0.300`, $N = 399$). |
 | `boundary_intensity` | Numerical / unit check | [Verification](../VERIFICATION.md) | Mean intensity along feature perimeter; checked in roundtrip tests. |
 | `intensity_skewness` | Not yet tested | — | Third standardised moment of continuum intensity. |
 | `intensity_excess_kurtosis` | Not yet tested | — | Excess kurtosis of continuum intensity. |
@@ -108,15 +108,15 @@ The long-term goal is to evaluate every scientific parameter against independent
 
 | Parameter | Status | Case study / reference | Notes |
 | --- | --- | --- | --- |
-| `positive_flux_mx` | Not yet tested | — | Experimental radial-approx. positive flux inside spot/umbra mask. |
-| `negative_flux_mx` | Not yet tested | — | Experimental radial-approx. negative flux inside spot/umbra mask. |
+| `positive_flux_mx` | Literature sanity check | [Case Study 6](../gallery/spot-scaling.md) | Exact conservation with `negative_flux_mx` and `unsigned_flux_mx` (`0.0` relative error) and single-spot unipolarity across $N = 399$ disc-interior spots. |
+| `negative_flux_mx` | Literature sanity check | [Case Study 6](../gallery/spot-scaling.md) | Exact conservation with `positive_flux_mx` and `unsigned_flux_mx` (`0.0` relative error) and single-spot unipolarity across $N = 399$ disc-interior spots. |
 | `signed_flux_mx` | Literature sanity check | [Case Study 5](../gallery/solar-cycles.md) | Net signed flux inside spot masks reproduced Hale’s polarity law across Cycles 24 & 25 (`31/33 = 93.9%` Hale-obeying bipolar spot groups, `90.0%` agreement with magnetogram centroids). |
-| `unsigned_flux_mx` | Not yet tested | — | Total unsigned flux inside spot/umbra mask (Case Study 1 tested full-patch > 18 G flux separately; Case Study 5 verified `median |Bz| = 980 G` over 399 spots). |
+| `unsigned_flux_mx` | Literature sanity check | [Case Study 6](../gallery/spot-scaling.md) | Reproduced near-linear flux–area scaling $\Phi = (2.68 \pm 0.06) \times 10^{19}\,S^{0.998 \pm 0.010}\,\mathrm{Mx}$ ($r = 0.980$, $N = 399$) vs. Muñoz-Jaramillo et al. (2015) and Tlatov & Pevtsov (2014); radial-approximation limb over-correction ($\rho = -0.63$) documented. |
 | `flux_valid_fraction` | Not yet tested | — | Fraction of mask pixels meeting the radial-conversion cutoff (`mu > 0.2`; `1.0` across all 466 spots in Case Study 5). |
 | `magnetic_x_px` | Not yet tested | — | Flux-weighted x-centroid inside feature mask. |
 | `magnetic_y_px` | Not yet tested | — | Flux-weighted y-centroid inside feature mask. |
-| `flux_imbalance` | Not yet tested | — | Signed-to-unsigned flux ratio inside feature mask. |
-| `centroid_offset_px` | Not yet tested | — | Offset between geometric and flux-weighted centroids. |
+| `flux_imbalance` | Literature sanity check | [Case Study 6](../gallery/spot-scaling.md) | Confirmed `94.7%` single-spot unipolarity ($|\text{FI}| > 0.8$, median `1.000`); `2.8%` mixed-polarity ($\delta$-like) spots show reduced circularity (`0.77` vs. `0.91`). |
+| `centroid_offset_px` | Not yet tested | [Case Study 6](../gallery/spot-scaling.md) | Scales strongly with spot size ($\rho = +0.856$, $N = 399$, median `0.13 px`); awaits direct published benchmark comparison. |
 | `boundary_field_g` | Numerical / unit check | [Verification](../VERIFICATION.md) | Mean field along feature boundary; positivity checked in roundtrip tests. |
 | `field_skewness` | Not yet tested | — | Third standardised moment of magnetic field inside feature mask. |
 | `field_excess_kurtosis` | Not yet tested | — | Excess kurtosis of magnetic field inside feature mask. |
@@ -192,6 +192,6 @@ The long-term goal is to evaluate every scientific parameter against independent
 
 ## Contributing a parameter check
 
-New sanity checks against published literature are welcome under the same scientific standards as [Case Studies 1–5](../gallery/index.md): verify the original paper’s definitions directly, document observation selection before checking agreement, report discrepancies openly, and record the exact SSC version, commit, and inputs. See [Contributing](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md) and [3. Guidance for AI agents](../ai/agents.md).
+New sanity checks against published literature are welcome under the same scientific standards as [Case Studies 1–6](../gallery/index.md): verify the original paper’s definitions directly, document observation selection before checking agreement, report discrepancies openly, and record the exact SSC version, commit, and inputs. See [Contributing](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md) and [3. Guidance for AI agents](../ai/agents.md).
 
 [Verification overview](index.md) · [← Known limitations](../KNOWN_ISSUES.md)
