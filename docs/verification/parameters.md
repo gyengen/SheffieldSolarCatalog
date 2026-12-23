@@ -1,6 +1,6 @@
 # 4. Parameter validation
 
-This page tracks which of SSC’s **70 catalogue measurement columns** (`ssc.output_columns("all")`) and **36 optional potential-field model parameters** have been evaluated by reproducing published scientific studies, alongside automated numerical and unit tests.
+This page tracks which of SSC’s **70 catalogue measurement columns** (`ssc.output_columns("all")`) and **40 optional potential-field model parameters** have been evaluated by reproducing published scientific studies, alongside automated numerical and unit tests.
 
 The long-term goal is to evaluate every scientific parameter against independent published studies so users can see exactly what has been reproduced, on what sample, and what remains open.
 
@@ -18,10 +18,10 @@ The long-term goal is to evaluate every scientific parameter against independent
 | Table / group | Columns | Literature sanity check | Numerical / unit check only | Not yet tested | Identifier / metadata |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Spot & umbra catalogue (`catalog.*`) | **70** | 2 | 32 | 24 | 12 |
-| `magnetic_structure` (potential-field model) | **13** | 2 | 5 | 2 | 4 |
+| `magnetic_structure` (potential-field model) | **17** | 3 | 8 | 2 | 4 |
 | `potential_field` (elevated profiles) | **17** | 0 | 7 | 10 | 0 |
 | `decay_index` (PIL height profiles) | **6** | 3 | 2 | 0 | 1 |
-| **Total tracked parameters** | **106** | **7** | **46** | **36** | **17** |
+| **Total tracked parameters** | **110** | **8** | **49** | **36** | **17** |
 
 *Note: [Case Study 1](../gallery/noaa-13354.md) (Abramenko & Suleymanova 2026) reproduced NOAA 13354’s unsigned magnetic flux (> 18 G) and spatial autocorrelation using SSC-prepared magnetograms with separate analysis code; because it did not test SSC’s segmented spot-mask columns directly, spot-level magnetic columns remain marked as not yet tested against literature.*
 
@@ -131,14 +131,18 @@ The long-term goal is to evaluate every scientific parameter against independent
 
 ---
 
-## Optional potential-field model tables (36 parameters)
+## Optional potential-field model tables (40 parameters)
 
-### `magnetic_structure` (13)
+### `magnetic_structure` (17)
 
 | Parameter | Status | Case study / reference | Notes |
 | --- | --- | --- | --- |
-| `polarity_separation_mm` | Literature sanity check | [Case Study 3](../gallery/modelling.md) | Directly validated across 28 bipolar ARs (`ssc 0.3.1.dev1`, active-flux mask $|B_{\text{smooth}}| \ge 100\,\text{G}$) against Wang et al. (2017) and James et al. (2022, 2024). |
-| `pil_length_mm` | Literature sanity check | [Case Study 3](../gallery/modelling.md) | Active-region PIL length (`ssc 0.3.1.dev1`) verified on analytic bipoles, quiet-Sun rejection, and 28 bipolar ARs. |
+| `polarity_separation_mm` | Literature sanity check | [Case Study 3](../gallery/modelling.md), [4](../gallery/flux-scaling.md) | Directly validated across 28 bipolar ARs (`ssc 0.3.1.dev1+`, active-flux mask $|B_{\text{smooth}}| \ge 100\,\text{G}$) against Wang et al. (2017) and James et al. (2022, 2024). |
+| `pil_length_mm` | Literature sanity check | [Case Study 3](../gallery/modelling.md) | Active-region PIL length (`ssc 0.3.1.dev1+`) verified on analytic bipoles, quiet-Sun rejection, and 28 bipolar ARs. |
+| `active_unsigned_flux_mx` | Literature sanity check | [Case Study 4](../gallery/flux-scaling.md) | Active-region photospheric unsigned flux (`ssc 0.3.2.dev1`, $|B_{\text{smooth}}| \ge 100\,\text{G}$) matches independent HMI vector SHARP `USFLUX` to 3.4% (median `0.97×`, $r = 0.98$) and reproduces James et al. (2024) $\Phi$–$d$ and $h_{1.5}$–$\Phi$ scaling within SSC’s planar limit. |
+| `active_positive_flux_mx` | Numerical / unit check | [Verification](../VERIFICATION.md), [Case Study 4](../gallery/flux-scaling.md) | Positive photospheric active-region flux verified on uniform patches, quiet-Sun rejection, and flux conservation in `test_active_region_flux_excludes_quiet_sun`. |
+| `active_negative_flux_mx` | Numerical / unit check | [Verification](../VERIFICATION.md), [Case Study 4](../gallery/flux-scaling.md) | Negative photospheric active-region flux (retaining sign) verified on quiet-Sun rejection and flux conservation in `test_active_region_flux_excludes_quiet_sun`. |
+| `active_signed_flux_mx` | Numerical / unit check | [Verification](../VERIFICATION.md), [Case Study 4](../gallery/flux-scaling.md) | Net signed active-region flux verified on uniform patches, quiet-Sun rejection, and flux conservation in `test_active_region_flux_excludes_quiet_sun`. |
 | `strong_pil_length_mm` | Numerical / unit check | [Verification](../VERIFICATION.md) | Fine-scale ($|\nabla_h B_z| \ge 50\,\text{G/Mm}$) PIL length verified in `test_pil`. |
 | `near_strong_pil_flux_mx` | Numerical / unit check | [Verification](../VERIFICATION.md) | Flux within 15 Mm of strong PIL; candidate for flare-productivity comparison (operational analogue of Schrijver $R$). |
 | `tilt_deg` | Numerical / unit check | [Verification](../VERIFICATION.md) | Bipolar tilt verified on controlled ramp; candidate for Joy’s law published-study check. |
@@ -161,10 +165,10 @@ The long-term goal is to evaluate every scientific parameter against independent
 | `mean_abs_bz` | Not yet tested | — | Mean $|B_z(h)|$ over footprint. |
 | `max_b` | Not yet tested | — | Peak total field magnitude at height $h$. |
 | `std_b` | Not yet tested | — | Standard deviation of $|B(h)|$ over footprint. |
-| `positive_flux_mx` | Not yet tested | — | Positive vertical flux at height $h$. |
-| `negative_flux_mx` | Not yet tested | — | Negative vertical flux at height $h$. |
-| `signed_flux_mx` | Not yet tested | — | Net vertical flux at height $h$. |
-| `unsigned_flux_mx` | Not yet tested | — | Total unsigned vertical flux at height $h$. |
+| `positive_flux_mx` | Not yet tested | — | Unthresholded positive vertical flux through fixed column at height $h$. |
+| `negative_flux_mx` | Not yet tested | — | Unthresholded negative vertical flux through fixed column at height $h$. |
+| `signed_flux_mx` | Not yet tested | — | Net vertical flux through fixed column at height $h$. |
+| `unsigned_flux_mx` | Not yet tested | [Case Study 4](../gallery/flux-scaling.md) | Unthresholded fixed-column unsigned vertical flux at height $h$ (includes ~42% median quiet-Sun floor across the rectangular HARP ROI at $h = 0$; use `magnetic_structure.active_unsigned_flux_mx` for active-region flux). |
 | `flux_imbalance` | Not yet tested | — | Flux imbalance at height $h$. |
 | `inclination_deg` | Not yet tested | — | Mean acute inclination angle to local vertical at height $h$. |
 | `energy_density` | Numerical / unit check | [Verification](../VERIFICATION.md) | Mean $B^2/(8\pi)$ checked in roundtrip energy monotonicity tests. |
@@ -180,7 +184,7 @@ The long-term goal is to evaluate every scientific parameter against independent
 | `height_mm` | Identifier / metadata | [Case Study 3](../gallery/modelling.md) | Extrapolation height grid in Mm. |
 | `pil_mean_bh` | Literature sanity check | [Case Study 3](../gallery/modelling.md) | Mean horizontal field along active PIL; matches pixel-wise averaging within `0.07 Mm` on central PILs. |
 | `decay_index` | Literature sanity check | [Case Study 3](../gallery/modelling.md) | Exact log-derivative verified in `test_reference_heights` and across 28 ARs in Case Study 3. |
-| `h15_mm` | Literature sanity check | [Case Study 3](../gallery/modelling.md) | Directly reproduced Wang et al. (2017) and James et al. (2022, 2024) across 28 bipolar ARs (`(0.54 ± 0.07) d + (4.4 ± 4.9) Mm`, $r = 0.82$, bias `+1.0 / −0.6 Mm`), plus `< 1%` analytic buried-bipole check. |
+| `h15_mm` | Literature sanity check | [Case Study 3](../gallery/modelling.md), [4](../gallery/flux-scaling.md) | Directly reproduced Wang et al. (2017) and James et al. (2022, 2024) $h_{1.5}$–$d$ (`(0.54 ± 0.07) d + (4.4 ± 4.9) Mm`, $r = 0.82$) and $h_{1.5}$–$\bar{\Phi}$ ($\bar{\Phi}^{0.34 \pm 0.08}$, $r = 0.66$ within planar limit) across 28 bipolar ARs, plus `< 1%` analytic buried-bipole check. |
 | `h10_mm` | Numerical / unit check | [Verification](../VERIFICATION.md) | Exact crossing recovery verified in `test_reference_heights`. |
 | `h20_mm` | Numerical / unit check | [Verification](../VERIFICATION.md) | Exact crossing recovery verified in `test_reference_heights`. |
 
@@ -188,6 +192,6 @@ The long-term goal is to evaluate every scientific parameter against independent
 
 ## Contributing a parameter check
 
-New sanity checks against published literature are welcome under the same scientific standards as [Case Studies 1–3](../gallery/index.md): verify the original paper’s definitions directly, document observation selection before checking agreement, report discrepancies openly, and record the exact SSC version, commit, and inputs. See [Contributing](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md) and [3. Guidance for AI agents](../ai/agents.md).
+New sanity checks against published literature are welcome under the same scientific standards as [Case Studies 1–4](../gallery/index.md): verify the original paper’s definitions directly, document observation selection before checking agreement, report discrepancies openly, and record the exact SSC version, commit, and inputs. See [Contributing](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md) and [3. Guidance for AI agents](../ai/agents.md).
 
 [Verification overview](index.md) · [← Known limitations](../KNOWN_ISSUES.md)

@@ -15,6 +15,10 @@ STRUCTURE = [
     "pil_length_mm",
     "strong_pil_length_mm",
     "near_strong_pil_flux_mx",
+    "active_positive_flux_mx",
+    "active_negative_flux_mx",
+    "active_signed_flux_mx",
+    "active_unsigned_flux_mx",
     "tilt_deg",
     "polarity_separation_mm",
     "flux_imbalance",
@@ -90,7 +94,7 @@ def solve(g, cfg, directory=None, show=None):
         domain_imbalance=imbalance,
     )
     if fraction < 0.99:
-        summary.update(dict.fromkeys(STRUCTURE[:7]))
+        summary.update(dict.fromkeys(metrics))
         tables["magnetic_structure"].append(
             clean(dict(**summary, quality_flags="|".join(flags + ["model_withheld"])))
         )

@@ -134,6 +134,58 @@ def test_pil_active_region_and_bipole_scaling():
     assert 15.0 < c_clean["h15_mm"] < 20.0
 
 
+def test_active_region_flux_excludes_quiet_sun():
+    rng = np.random.default_rng(7)
+    step = 0.5
+    pixel = step * step * 1e16
+
+    # Pure quiet-Sun noise yields zero active-region flux.
+    qs = rng.normal(0.0, 12.0, size=(120, 120))
+    m_qs, _ = structure(qs, np.ones_like(qs, bool), step)
+    assert m_qs["active_positive_flux_mx"] == 0.0
+    assert m_qs["active_negative_flux_mx"] == 0.0
+    assert m_qs["active_signed_flux_mx"] == 0.0
+    assert m_qs["active_unsigned_flux_mx"] == 0.0
+
+    # A uniform +300 G active patch recovers exact analytical flux.
+    uni = np.full((60, 60), 300.0)
+    m_uni, _ = structure(uni, np.ones_like(uni, bool), step)
+    want = 300.0 * uni.size * pixel
+    assert m_uni["active_positive_flux_mx"] == pytest.approx(want)
+    assert m_uni["active_negative_flux_mx"] == 0.0
+    assert m_uni["active_signed_flux_mx"] == pytest.approx(want)
+    assert m_uni["active_unsigned_flux_mx"] == pytest.approx(want)
+
+    # A buried-monopole bipole inside a realistic 160 x 160 Mm HARP box with ~18 G
+    # quiet-Sun background keeps active unsigned flux invariant within 2% while
+    # unthresholded ROI flux more than doubles.
+    yy, xx = np.indices((320, 320))
+    xc, yc = (xx - 160) * step, (yy - 160) * step
+    z0, half = 5.0, 15.0
+    bz = (
+        1200.0
+        * (z0**3)
+        * (((xc - half) ** 2 + yc**2 + z0**2) ** -1.5 - ((xc + half) ** 2 + yc**2 + z0**2) ** -1.5)
+    )
+    bz_noisy = bz + rng.normal(0.0, 22.0, size=bz.shape)
+    roi = np.ones_like(bz, bool)
+
+    m_clean, _ = structure(bz, roi, step)
+    m_noisy, _ = structure(bz_noisy, roi, step)
+    assert m_noisy["active_positive_flux_mx"] + m_noisy["active_negative_flux_mx"] == pytest.approx(
+        m_noisy["active_signed_flux_mx"]
+    )
+    assert m_noisy["active_positive_flux_mx"] - m_noisy["active_negative_flux_mx"] == pytest.approx(
+        m_noisy["active_unsigned_flux_mx"]
+    )
+    rel_active = (
+        abs(m_noisy["active_unsigned_flux_mx"] - m_clean["active_unsigned_flux_mx"])
+        / m_clean["active_unsigned_flux_mx"]
+    )
+    assert rel_active < 0.02
+    assert abs(bz_noisy).sum() > 2.0 * abs(bz).sum()
+
+
 def test_reference_heights():
     h = np.geomspace(1, 32, 31)
     idx, critical = decay(h, np.exp(-0.5 * np.log(h) ** 2))

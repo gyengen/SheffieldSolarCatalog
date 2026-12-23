@@ -1,5 +1,13 @@
 # Changes
 
+## 0.3.2.dev1 · 23 December 2026
+
+- Fix quiet-Sun background inflation in photospheric active-region magnetic flux measurements by adding `active_positive_flux_mx`, `active_negative_flux_mx`, `active_signed_flux_mx`, and `active_unsigned_flux_mx` to `magnetic_structure` in `ssc.potential.structure`: integrates unsmoothed photospheric $B_z$ strictly inside SSC’s mesoscale active-flux mask ($|B_{\text{smooth}}| \ge 100\,\text{G}$ after $\sigma = 5\,\text{Mm}$ Gaussian smoothing), matching independent HMI vector-magnetogram SHARP `USFLUX` to within 3.4% (median `0.97×`, $r = 0.98$) while removing the ~42% median quiet-Sun floor present in unthresholded rectangular-ROI `potential_field.unsigned_flux_mx`.
+- Keep `potential_field.unsigned_flux_mx` unchanged as the unthresholded fixed-column vertical flux across heights and clarify the distinction in `docs/POTENTIAL.md` and `docs/DATA_DICTIONARY.md`.
+- Update `ssc.atmosphere.solve` to withhold all derived `structure()` metrics dynamically when boundary coverage falls below 99%, and register all four active-flux columns in `ssc.dictionary`.
+- Add unit and quiet-Sun noise-invariance regression test `test_active_region_flux_excludes_quiet_sun` in `tests/magnetic_modelling/test_potential_field.py` (and `ssc/verification/metadata.json`).
+- Add **Case Study 4: Magnetic flux, polarity separation, and critical height** (`docs/gallery/flux-scaling.md`) validating native `ssc 0.3.2.dev1` `active_*_flux_mx` outputs against HMI vector SHARP `USFLUX`, Wang & Sheeley (1989), Tian et al. (2003), and James et al. (2024), and update the parameter validation tracker (`docs/verification/parameters.md`).
+
 ## 0.3.1.dev1 · 22 December 2026
 
 - Fix quiet-Sun contamination in photospheric polarity inversion line (`pil`, `pil_length_mm`, `h10_mm`, `h15_mm`, `h20_mm`) and active-region centroid (`polarity_separation_mm`, `tilt_deg`) diagnostics in `ssc.potential.structure`: restrict active PIL detection and photospheric polarity centroids to the mesoscale active magnetic region (`|B_smooth| >= 100 G` after $\sigma = 5\,\mathrm{Mm}$ Gaussian smoothing, using the convex hull of active opposite-polarity flux as the PIL domain). Quiet-Sun noise outside the active group no longer generates spurious zero-crossings that inflate `pil_length_mm` or bias `h15_mm` upward; unipolar or quiet-Sun patches now cleanly report `no_pil` and `NaN` separation. Full-ROI `flux_imbalance` and fine-scale (`\sigma = 1 Mm`, $|\nabla_h B_z| \ge 50\,\mathrm{G/Mm}$) strong-PIL metrics (`strong_pil_length_mm`, `near_strong_pil_flux_mx`) are preserved.

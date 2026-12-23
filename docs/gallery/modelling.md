@@ -83,4 +83,4 @@ Native `ssc 0.3.1.dev1` potential-field diagnostics (`polarity_separation_mm`, `
 
 Observations courtesy of NASA/SDO and the HMI science team.
 
-[All case studies](index.md) · [← Sunspot group growth](noaa-13354-growth.md) · [Next → Scientific methods](../science/index.md)
+[All case studies](index.md) · [← Sunspot group growth](noaa-13354-growth.md) · [Next → Magnetic flux, polarity separation, and critical height](flux-scaling.md)

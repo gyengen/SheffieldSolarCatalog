@@ -174,13 +174,14 @@ When `extrapolation` is enabled, SSC writes three **experimental** model tables 
 
 #### `magnetic_structure`
 
-Calculated on the remapped photospheric grid inside the HARP footprint. Active PIL and polarity-centroid diagnostics use the mesoscale active-flux mask ($\lvert B_{\text{smooth}}\rvert \ge 100\,\text{G}$ after $\sigma = 5\,\text{Mm}$ Gaussian smoothing) so quiet-Sun noise outside the group does not contaminate them.
+Calculated on the remapped photospheric grid inside the HARP footprint. Active PIL, polarity-centroid, and active-region flux diagnostics use the mesoscale active-flux mask ($\lvert B_{\text{smooth}}\rvert \ge 100\,\text{G}$ after $\sigma = 5\,\text{Mm}$ Gaussian smoothing) so quiet-Sun noise outside the group does not contaminate them.
 
 | Fields | Definition |
 | --- | --- |
 | `time`, `noaa`, `harpnum` | Exposure UTC, NOAA active-region number, and HARP number. |
 | `pil_length_mm`, `strong_pil_length_mm` | Active-region polarity inversion line (PIL) contour length (zero contour of $\sigma = 5\,\text{Mm}$ smoothed $B_z$ inside the convex hull of opposite active polarities with $\lvert B_{\text{smooth}}\rvert \ge 100\,\text{G}$) and length of fine-scale strong segments ($\sigma = 1\,\text{Mm}$, $\lvert\nabla_h B_z\rvert \ge 50\,\text{G/Mm}$). |
 | `near_strong_pil_flux_mx` | Unsigned radial flux within 15 Mm of rasterised strong PIL segments (operational metric, not the Schrijver $R$ parameter). |
+| `active_positive_flux_mx`, `active_negative_flux_mx`, `active_signed_flux_mx`, `active_unsigned_flux_mx` | Photospheric radial magnetic flux in Mx integrated from unsmoothed $B_z$ strictly within the mesoscale active-flux mask ($\lvert B_{\text{smooth}}\rvert \ge 100\,\text{G}$ after $\sigma = 5\,\text{Mm}$ Gaussian smoothing; negative contribution retains its sign), excluding quiet-Sun background. Prefer `active_unsigned_flux_mx` over unthresholded `potential_field.unsigned_flux_mx` when measuring total photospheric active-region flux. |
 | `tilt_deg`, `polarity_separation_mm` | Undirected bipolar tilt from local west towards north in $[-90^\circ, 90^\circ)$ and distance between opposite-polarity flux-weighted centroids on unsmoothed $B_z$ within the $\lvert B_{\text{smooth}}\rvert \ge 100\,\text{G}$ active mask (undefined for unipolar or quiet-Sun patches). |
 | `flux_imbalance`, `domain_imbalance` | Signed/unsigned flux imbalance over the full HARP footprint and over the full padded model domain. |
 | `mean_gradient_g_mm` | Mean horizontal gradient magnitude of the unsmoothed vertical field in G/Mm. |
@@ -198,7 +199,7 @@ Each region has `spot_id == 0`; feature IDs match the label map. Sampling uses v
 | `height_mm`, `n_pixels` | Extrapolation height in Mm and number of remapped pixels in the target footprint. |
 | `mean_bz`, `mean_abs_bz`, `mean_bh`, `mean_b` | Mean vertical, absolute vertical, horizontal magnitude, and total field magnitude in G. |
 | `max_b`, `std_b` | Maximum and population standard deviation of total field magnitude in G. |
-| `positive_flux_mx`, `negative_flux_mx`, `signed_flux_mx`, `unsigned_flux_mx` | Vertical flux through the horizontal footprint in Mx (negative contribution retains its sign). |
+| `positive_flux_mx`, `negative_flux_mx`, `signed_flux_mx`, `unsigned_flux_mx` | Unthresholded vertical flux through the fixed horizontal footprint at height `height_mm` in Mx (negative contribution retains its sign). For `feature="region"` at $h = 0$, this includes quiet-Sun background across the rectangular HARP box; use `magnetic_structure.active_unsigned_flux_mx` for active-region photospheric flux. |
 | `flux_imbalance`, `polarity_separation_mm`, `mean_gradient_g_mm` | Flux imbalance, unthresholded opposite-polarity centroid separation, and mean horizontal gradient evaluated over the target footprint at each height. |
 | `inclination_deg` | Mean acute angle to the local vertical, excluding zero vectors. |
 | `energy_density`, `magnetic_pressure` | Mean $B^2/(8\pi)$ in $\text{erg/cm}^3$ or $\text{dyn/cm}^2$ (Gaussian cgs). |
