@@ -3197,9 +3197,9 @@
 <tr>
 <td>Spot &amp; umbra catalogue (<code>catalog.*</code>)</td>
 <td style="text-align: right;"><strong>70</strong></td>
-<td style="text-align: right;">23</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">15</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">11</td>
 <td style="text-align: right;">15</td>
 <td style="text-align: right;">12</td>
 </tr>
@@ -3207,9 +3207,9 @@
 <td><code>magnetic_structure</code> (potential-field model)</td>
 <td style="text-align: right;"><strong>17</strong></td>
 <td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">1</td>
 <td style="text-align: right;">3</td>
 </tr>
 <tr>
@@ -3233,10 +3233,10 @@
 <tr>
 <td><strong>Total tracked parameters</strong></td>
 <td style="text-align: right;"><strong>110</strong></td>
-<td style="text-align: right;"><strong>34</strong></td>
-<td style="text-align: right;"><strong>7</strong></td>
-<td style="text-align: right;"><strong>27</strong></td>
-<td style="text-align: right;"><strong>26</strong></td>
+<td style="text-align: right;"><strong>33</strong></td>
+<td style="text-align: right;"><strong>16</strong></td>
+<td style="text-align: right;"><strong>20</strong></td>
+<td style="text-align: right;"><strong>25</strong></td>
 <td style="text-align: right;"><strong>16</strong></td>
 </tr>
 </tbody>
@@ -3378,15 +3378,15 @@
 </tr>
 <tr>
 <td><code>x_arcsec</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Helioprojective West coordinate verified on archived HMI data.</td>
+<td>Equivalent check</td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/cross-catalog/">Case Study 7</a></td>
+<td>Helioprojective West coordinate of the exact same <code>SkyCoord</code> centroid checked via <code>lat_deg</code>, <code>lcm_deg</code>, and <code>r_arcsec</code>; verified on archived HMI data.</td>
 </tr>
 <tr>
 <td><code>y_arcsec</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Helioprojective North coordinate verified on archived HMI data.</td>
+<td>Equivalent check</td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/cross-catalog/">Case Study 7</a></td>
+<td>Helioprojective North coordinate of the exact same <code>SkyCoord</code> centroid checked via <code>lat_deg</code>, <code>lcm_deg</code>, and <code>r_arcsec</code>; verified on archived HMI data.</td>
 </tr>
 <tr>
 <td><code>r_arcsec</code></td>
@@ -3396,9 +3396,9 @@
 </tr>
 <tr>
 <td><code>theta_deg</code></td>
-<td>Literature sanity check</td>
-<td><a href="../../gallery/spot-scaling/">Case Study 6</a></td>
-<td>Heliocentric viewing angle consistent with <span class="arithmatex">\(\mu = \cos\theta\)</span> area foreshortening invariance (<span class="arithmatex">\(\rho = -0.039\)</span>, <span class="arithmatex">\(p = 0.67\)</span>) and projected ellipse eccentricity <span class="arithmatex">\(e = \sqrt{1 - \mu^2}\)</span> across <code>0°–77°</code>.</td>
+<td>Equivalent check</td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/cross-catalog/">Case Study 7</a></td>
+<td>Exact image-plane azimuthal position angle <span class="arithmatex">\(\operatorname{atan2}(y_{\mathrm{arcsec}}, x_{\mathrm{arcsec}})\)</span> of the checked <code>(lat_deg, lcm_deg)</code> / <code>(x_arcsec, y_arcsec)</code> centroid (distinct from heliocentric angle <span class="arithmatex">\(\arccos\mu\)</span>).</td>
 </tr>
 <tr>
 <td><code>mu</code></td>
@@ -3414,15 +3414,15 @@
 </tr>
 <tr>
 <td><code>x_px</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Full-disc pixel x-centroid verified in alignment tests.</td>
+<td>Equivalent check</td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/cross-catalog/">Case Study 7</a></td>
+<td>Full-disc pixel x-centroid mapped directly through <code>pixel_to_world</code> into the checked <code>(lat_deg, lcm_deg, r_arcsec)</code> coordinates; verified in alignment tests.</td>
 </tr>
 <tr>
 <td><code>y_px</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Full-disc pixel y-centroid verified in alignment tests.</td>
+<td>Equivalent check</td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/cross-catalog/">Case Study 7</a></td>
+<td>Full-disc pixel y-centroid mapped directly through <code>pixel_to_world</code> into the checked <code>(lat_deg, lcm_deg, r_arcsec)</code> coordinates; verified in alignment tests.</td>
 </tr>
 </tbody>
 </table>
@@ -3775,21 +3775,21 @@
 </tr>
 <tr>
 <td><code>active_positive_flux_mx</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/flux-scaling/">Case Study 4</a></td>
-<td>Positive photospheric active-region flux verified on uniform patches, quiet-Sun rejection, and flux conservation in <code>test_active_region_flux_excludes_quiet_sun</code>.</td>
+<td>Equivalent check</td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/flux-scaling/">Case Study 4</a>, <a href="../../gallery/solar-cycles/">5</a></td>
+<td>Positive component of checked <code>active_unsigned_flux_mx</code> on the identical <span class="arithmatex">\(\lvert B_{\text{smooth}}\rvert \ge 100\,\text{G}\)</span> active mask; uniform-patch values, quiet-Sun rejection, and flux conservation verified in <code>test_active_region_flux_excludes_quiet_sun</code>.</td>
 </tr>
 <tr>
 <td><code>active_negative_flux_mx</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/flux-scaling/">Case Study 4</a></td>
-<td>Negative photospheric active-region flux (retaining sign) verified on quiet-Sun rejection and flux conservation in <code>test_active_region_flux_excludes_quiet_sun</code>.</td>
+<td>Equivalent check</td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/flux-scaling/">Case Study 4</a>, <a href="../../gallery/solar-cycles/">5</a></td>
+<td>Negative component (retaining sign) of checked <code>active_unsigned_flux_mx</code> on the identical <span class="arithmatex">\(\lvert B_{\text{smooth}}\rvert \ge 100\,\text{G}\)</span> active mask; quiet-Sun rejection and flux conservation verified in <code>test_active_region_flux_excludes_quiet_sun</code>.</td>
 </tr>
 <tr>
 <td><code>active_signed_flux_mx</code></td>
-<td>Numerical / unit check</td>
+<td>Equivalent check</td>
 <td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/flux-scaling/">Case Study 4</a></td>
-<td>Net signed active-region flux verified on uniform patches, quiet-Sun rejection, and flux conservation in <code>test_active_region_flux_excludes_quiet_sun</code>.</td>
+<td>Exact signed sum (<code>active_positive_flux_mx + active_negative_flux_mx</code>) verified in <code>test_active_region_flux_excludes_quiet_sun</code>; note that net signed flux is more sensitive to near-limb <span class="arithmatex">\(B_{\mathrm{LOS}}/\mu\)</span> projection bias than <code>active_unsigned_flux_mx</code>.</td>
 </tr>
 <tr>
 <td><code>strong_pil_length_mm</code></td>
@@ -3847,15 +3847,15 @@
 </tr>
 <tr>
 <td><code>longitude_deg</code></td>
-<td>Identifier / metadata</td>
-<td><a href="../../gallery/solar-cycles/">Case Study 5</a>, <a href="../../gallery/cross-catalog/">7</a></td>
-<td>Remapped plane centre Stonyhurst longitude (used for <span class="arithmatex">\(\lvert\mathrm{lon}\rvert \le 60^\circ\)</span> and <span class="arithmatex">\(\le 45^\circ\)</span> disc-interior selection).</td>
+<td>Equivalent check</td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/solar-cycles/">Case Study 5</a>, <a href="../../gallery/cross-catalog/">7</a></td>
+<td>Remapped plane centre Stonyhurst longitude from the exact same <code>pixel_to_world(...).heliographic_stonyhurst</code> transform as <code>catalog.lcm_deg</code> and <code>magnetic_structure.latitude_deg</code> (used for <span class="arithmatex">\(\lvert\mathrm{lon}\rvert \le 60^\circ\)</span> and <span class="arithmatex">\(\le 45^\circ\)</span> disc-interior selection).</td>
 </tr>
 <tr>
 <td><code>step_mm</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Orthographic grid spacing (<code>0.5 Mm</code>); sensitivity tested in Case Study 3.</td>
+<td>Identifier / metadata</td>
+<td><a href="../../gallery/modelling/">Case Study 3</a></td>
+<td>Fixed orthographic grid spacing (<code>0.5 Mm</code>); grid-resolution sensitivity tested in Case Study 3.</td>
 </tr>
 </tbody>
 </table>
