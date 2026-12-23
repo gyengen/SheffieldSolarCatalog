@@ -3163,6 +3163,10 @@
 <td>Directly compared against a published scientific result in an SSC case study. Does not by itself establish solar-cycle or cross-instrument validation.</td>
 </tr>
 <tr>
+<td><strong>Equivalent check</strong></td>
+<td>Exact unit conversion, mathematically identical expression, or numerically equivalent secondary estimator (verified by automated tests) of a parameter already evaluated in a <strong>Literature sanity check</strong>—no separate case study is needed.</td>
+</tr>
+<tr>
 <td><strong>Numerical / unit check</strong></td>
 <td>Verified on controlled synthetic inputs, analytical solutions, or one archived HMI exposure in <a href="../../VERIFICATION/">1. Verification results</a>, with no published-study reproduction yet.</td>
 </tr>
@@ -3183,6 +3187,7 @@
 <th>Table / group</th>
 <th style="text-align: right;">Columns</th>
 <th style="text-align: right;">Literature sanity check</th>
+<th style="text-align: right;">Equivalent check</th>
 <th style="text-align: right;">Numerical / unit check only</th>
 <th style="text-align: right;">Not yet tested</th>
 <th style="text-align: right;">Identifier / metadata</th>
@@ -3193,7 +3198,8 @@
 <td>Spot &amp; umbra catalogue (<code>catalog.*</code>)</td>
 <td style="text-align: right;"><strong>70</strong></td>
 <td style="text-align: right;">23</td>
-<td style="text-align: right;">20</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">15</td>
 <td style="text-align: right;">15</td>
 <td style="text-align: right;">12</td>
 </tr>
@@ -3201,6 +3207,7 @@
 <td><code>magnetic_structure</code> (potential-field model)</td>
 <td style="text-align: right;"><strong>17</strong></td>
 <td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">3</td>
@@ -3208,6 +3215,7 @@
 <tr>
 <td><code>potential_field</code> (elevated profiles)</td>
 <td style="text-align: right;"><strong>17</strong></td>
+<td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">7</td>
 <td style="text-align: right;">10</td>
@@ -3219,13 +3227,15 @@
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
 <td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td><strong>Total tracked parameters</strong></td>
 <td style="text-align: right;"><strong>110</strong></td>
 <td style="text-align: right;"><strong>34</strong></td>
-<td style="text-align: right;"><strong>34</strong></td>
+<td style="text-align: right;"><strong>7</strong></td>
+<td style="text-align: right;"><strong>27</strong></td>
 <td style="text-align: right;"><strong>26</strong></td>
 <td style="text-align: right;"><strong>16</strong></td>
 </tr>
@@ -3435,9 +3445,9 @@
 </tr>
 <tr>
 <td><code>area_deg2</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Exact constant-factor conversion of <code>area_msh</code>; verified on controlled inputs.</td>
+<td>Equivalent check</td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/noaa-13354-growth/">Case Study 2</a>, <a href="../../gallery/solar-cycles/">5</a>, <a href="../../gallery/spot-scaling/">6</a>, <a href="../../gallery/cross-catalog/">7</a></td>
+<td>Exact constant-factor unit conversion of <code>area_msh</code>; verified on controlled inputs.</td>
 </tr>
 <tr>
 <td><code>area_km2</code></td>
@@ -3447,21 +3457,21 @@
 </tr>
 <tr>
 <td><code>spherical_area_msh</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Spherical-corner estimator matches Jacobian <code>area_msh</code> within 0.014% across 10 HARPs.</td>
+<td>Equivalent check</td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/solar-cycles/">Case Study 5</a></td>
+<td>Secondary spherical-corner area estimator agreeing with Jacobian <code>area_msh</code> within <code>4.1 × 10⁻⁵</code> across 466 spots (Case Study 5) and <code>0.014%</code> across 10 HARPs.</td>
 </tr>
 <tr>
 <td><code>spherical_area_deg2</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Exact unit conversion of <code>spherical_area_msh</code>.</td>
+<td>Equivalent check</td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/solar-cycles/">Case Study 5</a></td>
+<td>Exact constant-factor unit conversion of <code>spherical_area_msh</code> / <code>area_msh</code>.</td>
 </tr>
 <tr>
 <td><code>spherical_area_km2</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Exact unit conversion of <code>spherical_area_msh</code>.</td>
+<td>Equivalent check</td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/solar-cycles/">Case Study 5</a>, <a href="../../gallery/spot-scaling/">6</a></td>
+<td>Exact constant-factor unit conversion of <code>spherical_area_msh</code> / <code>area_km2</code>.</td>
 </tr>
 <tr>
 <td><code>area_disagreement</code></td>
@@ -3513,9 +3523,9 @@
 </tr>
 <tr>
 <td><code>has_umbra</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Boolean umbral presence flag verified in segmentation tests.</td>
+<td>Equivalent check</td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/solar-cycles/">Case Study 5</a>, <a href="../../gallery/spot-scaling/">6</a>, <a href="../../gallery/cross-catalog/">7</a></td>
+<td>Exact boolean indicator (<code>umbra_count &gt; 0</code>) of <code>umbra_count</code> and <code>umbra_fraction</code>; verified in segmentation tests.</td>
 </tr>
 <tr>
 <td><code>solidity</code></td>
@@ -4001,15 +4011,15 @@
 </tr>
 <tr>
 <td><code>h10_mm</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Exact crossing recovery verified in <code>test_reference_heights</code>.</td>
+<td>Equivalent check</td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/modelling/">Case Study 3</a>, <a href="../../gallery/flux-scaling/">4</a></td>
+<td>Identical upward-crossing interpolation on the checked <code>decay_index</code> profile at <span class="arithmatex">\(n = 1.0\)</span> (exact recovery verified in <code>test_reference_heights</code>).</td>
 </tr>
 <tr>
 <td><code>h20_mm</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Exact crossing recovery verified in <code>test_reference_heights</code>.</td>
+<td>Equivalent check</td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/modelling/">Case Study 3</a>, <a href="../../gallery/flux-scaling/">4</a></td>
+<td>Identical upward-crossing interpolation on the checked <code>decay_index</code> profile at <span class="arithmatex">\(n = 2.0\)</span> (exact recovery verified in <code>test_reference_heights</code>).</td>
 </tr>
 </tbody>
 </table>
