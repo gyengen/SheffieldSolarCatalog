@@ -33,7 +33,8 @@ nav = [
     { "2. Sunspot group growth" = "gallery/noaa-13354-growth.md" },
     { "3. Magnetic field extrapolation: Critical height and polarity separation" = "gallery/modelling.md" },
     { "4. Magnetic flux, polarity separation, and critical height" = "gallery/flux-scaling.md" },
-    { "5. Two solar cycles: Butterfly diagram, Hale's law, and Joy's law" = "gallery/solar-cycles.md" }
+    { "5. Two solar cycles: Butterfly diagram, Hale's law, and Joy's law" = "gallery/solar-cycles.md" },
+    { "6. Sunspot scaling: Magnetic flux, darkness, morphology, and foreshortening" = "gallery/spot-scaling.md" }
   ] },
   { "Scientific methods" = [
     { "Overview" = "science/index.md" },
