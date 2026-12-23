@@ -9,19 +9,20 @@ The long-term goal is to evaluate every scientific parameter against independent
 | Status | Meaning |
 | --- | --- |
 | **Literature sanity check** | Directly compared against a published scientific result in an SSC case study. Does not by itself establish solar-cycle or cross-instrument validation. |
+| **Equivalent check** | Exact unit conversion, mathematically identical expression, or numerically equivalent secondary estimator (verified by automated tests) of a parameter already evaluated in a **Literature sanity check**—no separate case study is needed. |
 | **Numerical / unit check** | Verified on controlled synthetic inputs, analytical solutions, or one archived HMI exposure in [1. Verification results](../VERIFICATION.md), with no published-study reproduction yet. |
 | **Not yet tested** | Implemented and schema-checked (or awaiting a published-paper comparison). |
 | **Identifier / metadata** | Key, timestamp, unit, or provenance field rather than a derived physical measurement. |
 
 ## Summary of current coverage
 
-| Table / group | Columns | Literature sanity check | Numerical / unit check only | Not yet tested | Identifier / metadata |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Spot & umbra catalogue (`catalog.*`) | **70** | 23 | 20 | 15 | 12 |
-| `magnetic_structure` (potential-field model) | **17** | 8 | 5 | 1 | 3 |
-| `potential_field` (elevated profiles) | **17** | 0 | 7 | 10 | 0 |
-| `decay_index` (PIL height profiles) | **6** | 3 | 2 | 0 | 1 |
-| **Total tracked parameters** | **110** | **34** | **34** | **26** | **16** |
+| Table / group | Columns | Literature sanity check | Equivalent check | Numerical / unit check only | Not yet tested | Identifier / metadata |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Spot & umbra catalogue (`catalog.*`) | **70** | 23 | 5 | 15 | 15 | 12 |
+| `magnetic_structure` (potential-field model) | **17** | 8 | 0 | 5 | 1 | 3 |
+| `potential_field` (elevated profiles) | **17** | 0 | 0 | 7 | 10 | 0 |
+| `decay_index` (PIL height profiles) | **6** | 3 | 2 | 0 | 0 | 1 |
+| **Total tracked parameters** | **110** | **34** | **7** | **27** | **26** | **16** |
 
 *Note: [Case Study 1](../gallery/noaa-13354.md) (Abramenko & Suleymanova 2026) reproduced NOAA 13354’s unsigned magnetic flux (> 18 G) and spatial autocorrelation using SSC-prepared magnetograms with separate analysis code; spot-level `signed_flux_mx` was tested in [Case Study 5](../gallery/solar-cycles.md) via Hale’s polarity law, and spot-level `unsigned_flux_mx`, `positive_flux_mx`, `negative_flux_mx`, and `flux_imbalance` in [Case Study 6](../gallery/spot-scaling.md).*
 
@@ -70,11 +71,11 @@ The long-term goal is to evaluate every scientific parameter against independent
 | Parameter | Status | Case study / reference | Notes |
 | --- | --- | --- | --- |
 | `area_msh` | Literature sanity check | [Case Study 2](../gallery/noaa-13354-growth.md), [5](../gallery/solar-cycles.md), [6](../gallery/spot-scaling.md), [7](../gallery/cross-catalog.md) | Reproduced Muraközy et al. (2014) growth, flux tracking ($r = 0.85$), Mandal et al. (2021) group dominance ($R = 0.589$), foreshortening invariance ($p = 0.67$), WDC-SILSO $S_N$ tracking ($r = 0.898$, $N = 26$), and linear cross-catalogue correlation ($r = 0.934–0.983$; absolute scale catalogue-dependent: `0.95×` NOAA, `0.65×` HMIDD, `0.62×` DPD). |
-| `area_deg2` | Numerical / unit check | [Verification](../VERIFICATION.md) | Exact constant-factor conversion of `area_msh`; verified on controlled inputs. |
+| `area_deg2` | Equivalent check | [Verification](../VERIFICATION.md), [Case Study 2](../gallery/noaa-13354-growth.md), [5](../gallery/solar-cycles.md), [6](../gallery/spot-scaling.md), [7](../gallery/cross-catalog.md) | Exact constant-factor unit conversion of `area_msh`; verified on controlled inputs. |
 | `area_km2` | Literature sanity check | [Case Study 6](../gallery/spot-scaling.md) | Reproduced spot magnetic flux–area scaling ($\langle\lvert B_z\rvert\rangle = \Phi/A = 980\,\mathrm{G}$ median, $711\,\mathrm{G}$ mature disc-centre) against Tlatov & Pevtsov (2014) and Muñoz-Jaramillo et al. (2015). |
-| `spherical_area_msh` | Numerical / unit check | [Verification](../VERIFICATION.md) | Spherical-corner estimator matches Jacobian `area_msh` within 0.014% across 10 HARPs. |
-| `spherical_area_deg2` | Numerical / unit check | [Verification](../VERIFICATION.md) | Exact unit conversion of `spherical_area_msh`. |
-| `spherical_area_km2` | Numerical / unit check | [Verification](../VERIFICATION.md) | Exact unit conversion of `spherical_area_msh`. |
+| `spherical_area_msh` | Equivalent check | [Verification](../VERIFICATION.md), [Case Study 5](../gallery/solar-cycles.md) | Secondary spherical-corner area estimator agreeing with Jacobian `area_msh` within `4.1 × 10⁻⁵` across 466 spots (Case Study 5) and `0.014%` across 10 HARPs. |
+| `spherical_area_deg2` | Equivalent check | [Verification](../VERIFICATION.md), [Case Study 5](../gallery/solar-cycles.md) | Exact constant-factor unit conversion of `spherical_area_msh` / `area_msh`. |
+| `spherical_area_km2` | Equivalent check | [Verification](../VERIFICATION.md), [Case Study 5](../gallery/solar-cycles.md), [6](../gallery/spot-scaling.md) | Exact constant-factor unit conversion of `spherical_area_msh` / `area_km2`. |
 | `area_disagreement` | Numerical / unit check | [Verification](../VERIFICATION.md), [Case Study 5](../gallery/solar-cycles.md) | Relative difference between Jacobian and spherical-corner estimators (max `4.1 × 10⁻⁵` across 466 whole spots in 2010–2025). |
 | `diameter_km` | Literature sanity check | [Case Study 6](../gallery/spot-scaling.md) | Equivalent circular diameter reproduced umbral core darkening ($I_{\min}/I_{\mathrm{qs}} \propto D^{-0.73 \pm 0.08}$, $\rho = -0.813$) and foreshortening invariance above `5 MSH` ($\rho = -0.039$, $p = 0.67$) against Kiess et al. (2014) and Mathew et al. (2007). |
 | `perimeter_px` | Literature sanity check | [Case Study 6](../gallery/spot-scaling.md) | Ensemble Crofton perimeter–area scaling yields $D_{\mathrm{PA}} = 1.145 \pm 0.019$ ($r = 0.979$, $N = 162$ spots $\ge 50$ px) against Meunier (1999) and Criscuoli et al. (2007). |
@@ -83,7 +84,7 @@ The long-term goal is to evaluate every scientific parameter against independent
 | `orientation_deg` | Not yet tested | — | Major-axis orientation angle. |
 | `umbra_count` | Literature sanity check | [Case Study 5](../gallery/solar-cycles.md), [6](../gallery/spot-scaling.md) | Group umbra count scales as $N_{\mathrm{umbrae}} \propto A_{\mathrm{group}}^{0.51 \pm 0.19}$ ($p = 0.014$, $N = 31$), consistent with Mandal et al. (2021) (`0.58`). |
 | `umbra_fraction` | Literature sanity check | [Case Study 5](../gallery/solar-cycles.md), [7](../gallery/cross-catalog.md) | Reproduced cycle-to-cycle consistency (`0.211` C24 vs. `0.222` C25 for spots $\ge 100\,\mathrm{MSH}$, $N = 209$) and size decrease ($\rho = -0.716$); mature group umbral areas converge within ~1% of both HMIDD (`1.01×`) and DPD (`1.01×`), while catalogue-dependent penumbral boundaries shift absolute $A_u / A_{\mathrm{ws}}$ (`DPD 0.142 → HMIDD 0.206 → SSC 0.277` across 17 common groups). |
-| `has_umbra` | Numerical / unit check | [Verification](../VERIFICATION.md) | Boolean umbral presence flag verified in segmentation tests. |
+| `has_umbra` | Equivalent check | [Verification](../VERIFICATION.md), [Case Study 5](../gallery/solar-cycles.md), [6](../gallery/spot-scaling.md), [7](../gallery/cross-catalog.md) | Exact boolean indicator (`umbra_count > 0`) of `umbra_count` and `umbra_fraction`; verified in segmentation tests. |
 | `solidity` | Not yet tested | [Case Study 6](../gallery/spot-scaling.md) | Decreases monotonically with spot area ($\rho = -0.703$, $N = 399$); awaits direct published benchmark comparison. |
 | `convexity` | Not yet tested | [Case Study 6](../gallery/spot-scaling.md) | Decreases monotonically with spot area ($\rho = -0.778$, $N = 399$); awaits direct published benchmark comparison. |
 | `boundary_box_dimension` | Not yet tested | [Case Study 6](../gallery/spot-scaling.md), [Known limitations](../KNOWN_ISSUES.md) | **Known discretization caveat:** `44.2%` of populated spots (`42/95`) and analytic circles ($r = 8\text{–}100$ px) return $D < 1.0$ (`0.90–0.99`) due to `s = 1` 8-connected boundary undercounting; use ensemble `perimeter_px` vs. `n_pixels` instead. |
@@ -185,8 +186,8 @@ The long-term goal is to evaluate every scientific parameter against independent
 | `pil_mean_bh` | Literature sanity check | [Case Study 3](../gallery/modelling.md) | Mean horizontal field along active PIL; matches pixel-wise averaging within `0.07 Mm` on central PILs. |
 | `decay_index` | Literature sanity check | [Case Study 3](../gallery/modelling.md) | Exact log-derivative verified in `test_reference_heights` and across 28 ARs in Case Study 3. |
 | `h15_mm` | Literature sanity check | [Case Study 3](../gallery/modelling.md), [4](../gallery/flux-scaling.md) | Directly reproduced Wang et al. (2017) and James et al. (2022, 2024) $h_{1.5}$–$d$ (`(0.54 ± 0.07) d + (4.4 ± 4.9) Mm`, $r = 0.82$) and $h_{1.5}$–$\bar{\Phi}$ ($\bar{\Phi}^{0.34 \pm 0.08}$, $r = 0.66$ within planar limit) across 28 bipolar ARs, plus `< 1%` analytic buried-bipole check. |
-| `h10_mm` | Numerical / unit check | [Verification](../VERIFICATION.md) | Exact crossing recovery verified in `test_reference_heights`. |
-| `h20_mm` | Numerical / unit check | [Verification](../VERIFICATION.md) | Exact crossing recovery verified in `test_reference_heights`. |
+| `h10_mm` | Equivalent check | [Verification](../VERIFICATION.md), [Case Study 3](../gallery/modelling.md), [4](../gallery/flux-scaling.md) | Identical upward-crossing interpolation on the checked `decay_index` profile at $n = 1.0$ (exact recovery verified in `test_reference_heights`). |
+| `h20_mm` | Equivalent check | [Verification](../VERIFICATION.md), [Case Study 3](../gallery/modelling.md), [4](../gallery/flux-scaling.md) | Identical upward-crossing interpolation on the checked `decay_index` profile at $n = 2.0$ (exact recovery verified in `test_reference_heights`). |
 
 ---
 
