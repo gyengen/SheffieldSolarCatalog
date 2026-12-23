@@ -95,6 +95,10 @@ def _definitions():
         signed_flux_mx="Net normal magnetic flux through the footprint",
         unsigned_flux_mx="Integral of absolute normal field over the footprint. Photospheric values require complete magnetic coverage",
         near_strong_pil_flux_mx="Unsigned flux within 15 Mm of strong inversion-line segments",
+        active_positive_flux_mx="Integral of positive unsmoothed normal field within the mesoscale active-flux mask (|B_smooth| >= 100 G)",
+        active_negative_flux_mx="Integral of negative unsmoothed normal field within the mesoscale active-flux mask (|B_smooth| >= 100 G), retaining its sign",
+        active_signed_flux_mx="Net unsmoothed normal magnetic flux within the mesoscale active-flux mask (|B_smooth| >= 100 G)",
+        active_unsigned_flux_mx="Total unsigned unsmoothed normal magnetic flux within the mesoscale active-flux mask (|B_smooth| >= 100 G), excluding quiet-Sun background",
     )
     add(
         "px",

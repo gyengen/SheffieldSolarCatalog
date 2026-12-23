@@ -230,6 +230,10 @@ def structure(field, roi, d):
 
     y, x = np.nonzero(valid)
     imbalance, _, _ = polarity(field[valid], x * d, y * d)
+    pixel = d * d * 1e16
+    v_active = field[active]
+    p_active = float(np.maximum(v_active, 0.0).sum() * pixel)
+    n_active = float(np.minimum(v_active, 0.0).sum() * pixel)
     if pos_active.any() and neg_active.any():
         ay, ax = np.nonzero(active)
         _, separation, tilt = polarity(field[active], ax * d, ay * d)
@@ -259,7 +263,11 @@ def structure(field, roi, d):
     return dict(
         pil_length_mm=length,
         strong_pil_length_mm=steep,
-        near_strong_pil_flux_mx=abs(field[near]).sum() * d * d * 1e16,
+        near_strong_pil_flux_mx=abs(field[near]).sum() * pixel,
+        active_positive_flux_mx=p_active,
+        active_negative_flux_mx=n_active,
+        active_signed_flux_mx=p_active + n_active,
+        active_unsigned_flux_mx=p_active - n_active,
         tilt_deg=tilt,
         polarity_separation_mm=separation,
         flux_imbalance=imbalance,
