@@ -1,4 +1,4 @@
-# 5. Parameter validation
+# 4. Parameter validation
 
 This page tracks which of SSC’s **70 catalogue measurement columns** (`ssc.output_columns("all")`) and **36 optional potential-field model parameters** have been evaluated by reproducing published scientific studies, alongside automated numerical and unit tests.
 

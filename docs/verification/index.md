@@ -1,6 +1,6 @@
 # Verification
 
-Check your installation, inspect recorded test-suite results, verify measurements on controlled inputs, and review known scientific limitations.
+Check your installation, inspect recorded test-suite results, review known scientific limitations, and track parameter validation against published studies.
 
 ## Verification guide
 
@@ -8,9 +8,8 @@ Check your installation, inspect recorded test-suite results, verify measurement
 | --- | --- | --- |
 | [**1. Verification results**](../VERIFICATION.md) | Recorded suite outcomes | Recorded test outcomes across the 7 verification objectives (current suite: `165` cases), interpretation, and historical geometry checks. |
 | [**2. Running the test suite**](../TESTING.md) | `ssc self-test` and `pytest` | Self-test modes (`--offline`, `--data-dir`, `--refresh`, `--suite`), report files, developer `pytest` suites, and optional raw-HMI or CUDA checks. |
-| [**3. Checking measurements**](../gallery/02_validation.ipynb) | Controlled-input notebook | Worked checks for mask overlap, shift sensitivity, and surface-area calculations. |
-| [**4. Known limitations**](../KNOWN_ISSUES.md) | Scope and caveats | Readiness summary, checkpoint constraints, pending scientific validation, preprocessing sensitivity, and untested regimes. |
-| [**5. Parameter validation**](parameters.md) | Literature check tracker | Tracks all 70 catalogue columns and 36 optional potential-field parameters against published-study reproductions and automated tests. |
+| [**3. Known limitations**](../KNOWN_ISSUES.md) | Scope and caveats | Readiness summary, checkpoint constraints, pending scientific validation, preprocessing sensitivity, and untested regimes. |
+| [**4. Parameter validation**](parameters.md) | Literature check tracker | Tracks all 70 catalogue columns and 36 optional potential-field parameters against published-study reproductions and automated tests. |
 
 ## What the evidence covers
 

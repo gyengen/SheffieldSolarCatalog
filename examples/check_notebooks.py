@@ -1,4 +1,4 @@
-"""Run the two offline tutorials as IPython cells in isolated directories."""
+"""Run offline tutorial notebooks as IPython cells in isolated directories."""
 
 import os
 from pathlib import Path

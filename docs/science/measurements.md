@@ -75,7 +75,7 @@ The magnetic panel shows the estimated radial field (blue negative, red positive
 
 The [archived inputs](https://github.com/cjing00923/Automated-Sunspot-Segmentation/tree/5e3658a389f2ac27c751eef303481dedc1645c8a/ssc_data/data) match the [reference file checksums](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/tests/data/hmi-20230701.json). SDO/HMI images courtesy of NASA/SDO and the HMI science team.
 
-See [1. Verification results](../../VERIFICATION.md) and [4. Known limitations](../KNOWN_ISSUES.md) before using these measurements in a study.
+See [1. Verification results](../../VERIFICATION.md) and [3. Known limitations](../KNOWN_ISSUES.md) before using these measurements in a study.
 
 ---
 
