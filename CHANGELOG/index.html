@@ -317,6 +317,8 @@
       
         
       
+        
+      
     
     
     
@@ -1178,6 +1180,8 @@
       
         
       
+        
+      
     
     
     
@@ -1300,6 +1304,33 @@
     
   
   3. Magnetic field extrapolation: Critical height and polarity separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gallery/flux-scaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. Magnetic flux, polarity separation, and critical height
 
     
   </span>
@@ -2612,6 +2643,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#032dev1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.3.2.dev1
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#031dev1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3021,6 +3063,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#032dev1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.3.2.dev1
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#031dev1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3393,6 +3446,14 @@
 
 
 <h1 id="changes">Changes<a class="headerlink" href="#changes" title="Permanent link">&para;</a></h1>
+<h2 id="032dev1">0.3.2.dev1<a class="headerlink" href="#032dev1" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Fix quiet-Sun background inflation in photospheric active-region magnetic flux measurements by adding <code>active_positive_flux_mx</code>, <code>active_negative_flux_mx</code>, <code>active_signed_flux_mx</code>, and <code>active_unsigned_flux_mx</code> to <code>magnetic_structure</code> in <code>ssc.potential.structure</code>: integrates unsmoothed photospheric <span class="arithmatex">\(B_z\)</span> strictly inside SSC’s mesoscale active-flux mask (<span class="arithmatex">\(|B_{\text{smooth}}| \ge 100\,\text{G}\)</span> after <span class="arithmatex">\(\sigma = 5\,\text{Mm}\)</span> Gaussian smoothing), matching independent HMI vector-magnetogram SHARP <code>USFLUX</code> to within 3.4% (median <code>0.97×</code>, <span class="arithmatex">\(r = 0.98\)</span>) while removing the ~42% median quiet-Sun floor present in unthresholded rectangular-ROI <code>potential_field.unsigned_flux_mx</code>.</li>
+<li>Keep <code>potential_field.unsigned_flux_mx</code> unchanged as the unthresholded fixed-column vertical flux across heights and clarify the distinction in <code>docs/POTENTIAL.md</code> and <code>docs/DATA_DICTIONARY.md</code>.</li>
+<li>Update <code>ssc.atmosphere.solve</code> to withhold all derived <code>structure()</code> metrics dynamically when boundary coverage falls below 99%, and register all four active-flux columns in <code>ssc.dictionary</code>.</li>
+<li>Add unit and quiet-Sun noise-invariance regression test <code>test_active_region_flux_excludes_quiet_sun</code> in <code>tests/magnetic_modelling/test_potential_field.py</code> (and <code>ssc/verification/metadata.json</code>).</li>
+<li>Add <strong>Case Study 4: Magnetic flux, polarity separation, and critical height</strong> (<code>docs/gallery/flux-scaling.md</code>) validating native <code>ssc 0.3.2.dev1</code> <code>active_*_flux_mx</code> outputs against HMI vector SHARP <code>USFLUX</code>, Wang &amp; Sheeley (1989), Tian et al. (2003), and James et al. (2024), and update the parameter validation tracker (<code>docs/verification/parameters.md</code>).</li>
+</ul>
 <h2 id="031dev1">0.3.1.dev1<a class="headerlink" href="#031dev1" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Fix quiet-Sun contamination in photospheric polarity inversion line (<code>pil</code>, <code>pil_length_mm</code>, <code>h10_mm</code>, <code>h15_mm</code>, <code>h20_mm</code>) and active-region centroid (<code>polarity_separation_mm</code>, <code>tilt_deg</code>) diagnostics in <code>ssc.potential.structure</code>: restrict active PIL detection and photospheric polarity centroids to the mesoscale active magnetic region (<code>|B_smooth| &gt;= 100 G</code> after <span class="arithmatex">\(\sigma = 5\,\mathrm{Mm}\)</span> Gaussian smoothing, using the convex hull of active opposite-polarity flux as the PIL domain). Quiet-Sun noise outside the active group no longer generates spurious zero-crossings that inflate <code>pil_length_mm</code> or bias <code>h15_mm</code> upward; unipolar or quiet-Sun patches now cleanly report <code>no_pil</code> and <code>NaN</code> separation. Full-ROI <code>flux_imbalance</code> and fine-scale (<code>\sigma = 1 Mm</code>, <span class="arithmatex">\(|\nabla_h B_z| \ge 50\,\mathrm{G/Mm}\)</span>) strong-PIL metrics (<code>strong_pil_length_mm</code>, <code>near_strong_pil_flux_mx</code>) are preserved.</li>
