@@ -1,0 +1,3287 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Under development. Measure sunspots, umbrae and magnetic fields from SDO&#x2f;HMI observations with the Sheffield Solar Catalog Python library.">
+      
+      
+      
+        <link rel="canonical" href="https://gyengen.github.io/SheffieldSolarCatalog/gallery/cross-catalog/">
+      
+      
+      
+      
+        <link rel="prev" href="../spot-scaling/">
+      
+      
+        <link rel="next" href="../../science/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/mark.svg">
+      <meta name="generator" content="zensical-0.1.7">
+    
+    
+      
+        <title>7. Cross-catalogue comparison: Debrecen, NOAA/SWPC, and WDC-SILSO - Sheffield Solar Catalog</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/ssc.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  <strong>Under development</strong>
+  <span>SSC and its documentation may change. Independent scientific validation is ongoing.</span>
+
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Sheffield Solar Catalog" class="md-header__button md-logo" aria-label="Sheffield Solar Catalog" data-md-component="logo">
+      
+  <img src="../../assets/mark.svg" alt="Sheffield Solar Catalog">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Sheffield Solar Catalog
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              7. Cross-catalogue comparison: Debrecen, NOAA/SWPC, and WDC-SILSO
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Use dark theme"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Use dark theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Use light theme"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Use light theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/gyengen/SheffieldSolarCatalog" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../start/" class="md-tabs__link">
+          
+  
+  Getting started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guide/" class="md-tabs__link">
+          
+  
+  Research workflow
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  Case studies
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../science/" class="md-tabs__link">
+          
+  
+  Scientific methods
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../api/" class="md-tabs__link">
+          
+  
+  Python API
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../verification/" class="md-tabs__link">
+          
+  
+  Verification
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../issues/dark-umbra-dropout/" class="md-tabs__link">
+          
+  
+  Known issues
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../performance/" class="md-tabs__link">
+        
+  
+  Performance
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ai/" class="md-tabs__link">
+          
+  
+  AI and Scientific Integrity
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../about/" class="md-tabs__link">
+          
+  
+  About
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Sheffield Solar Catalog" class="md-nav__button md-logo" aria-label="Sheffield Solar Catalog" data-md-component="logo">
+      
+  <img src="../../assets/mark.svg" alt="Sheffield Solar Catalog">
+
+    </a>
+    Sheffield Solar Catalog
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/gyengen/SheffieldSolarCatalog" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../start/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Getting started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Install SSC and model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/verify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. Verify installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/offline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Offline example
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/online/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. Online example
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guide/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Research workflow
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Research workflow
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Typical setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. Plan and run a time series
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/segmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Inspect the segmentation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/analyse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. Analyse and export
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STREAMING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  5. Long runs and recovery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../REPRODUCIBILITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  6. Reproduce and share
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_catalogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  7. Example workflow
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Case studies
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Case studies
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../noaa-13354/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Magnetic evolution of NOAA 13354
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../noaa-13354-growth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. Sunspot group growth
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modelling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Magnetic field extrapolation: Critical height and polarity separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../flux-scaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. Magnetic flux, polarity separation, and critical height
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../solar-cycles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  5. Two solar cycles: Butterfly diagram, Hale's law, and Joy's law
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spot-scaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  6. Sunspot scaling: Magnetic flux, darkness, morphology, and foreshortening
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  7. Cross-catalogue comparison: Debrecen, NOAA/SWPC, and WDC-SILSO
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  7. Cross-catalogue comparison: Debrecen, NOAA/SWPC, and WDC-SILSO
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#matching-and-aggregation-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Matching and aggregation rules
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#heliographic-and-disc-position-agreement-across-catalogues" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Heliographic and disc-position agreement across catalogues
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#whole-spot-versus-umbral-areas-why-the-two-behave-so-differently" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Whole-spot versus umbral areas: why the two behave so differently
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consistency-between-ssc-pil-diagnostics-and-noaa-hale-magnetic-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Consistency between SSC PIL diagnostics and NOAA Hale magnetic classes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#solar-cycle-consistency-with-wdc-silso-v20-and-missing-magnetic-data-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Solar-cycle consistency with WDC-SILSO V2.0 and missing-magnetic-data audit
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-cross-catalogue-comparison-establishesand-its-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What this cross-catalogue comparison establishes—and its limits
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../science/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Scientific methods
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Scientific methods
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ALIGNMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Image alignment and HARP membership
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MODEL_CARD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. Sunspot segmentation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../science/measurements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Area, coordinates, and magnetic flux
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../POTENTIAL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. Magnetic structure and potential fields
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../MODEL_RELEASE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  5. Model provenance and checks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Python API
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Python API
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Setup and verification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. Observations and processing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/catalogues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Catalogues and measurements
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. Data classes and options
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONFIGURATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Configuration reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../PARAMETERS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. Parameters reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../DATA_DICTIONARY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Data dictionary
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../verification/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Verification
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Verification
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../VERIFICATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Verification results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../TESTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. Running the test suite
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../KNOWN_ISSUES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Known limitations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../verification/parameters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. Parameter validation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Known issues
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Known issues
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../issues/dark-umbra-dropout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Dark-umbra U-Net dropout
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../issues/magnetic-extrapolation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. Limitations of magnetic field extrapolation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Performance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ai/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AI and Scientific Integrity
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_11">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  AI and Scientific Integrity
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/software/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Scientific software in the AI era
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/fair/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. FAIR and reproducible research
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Guidance for AI agents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/resilience/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. AI-resilient scientific software
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ai/transparency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  5. Transparency and responsible AI use
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../about/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  About
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_12">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  About
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/licensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Licensing and reuse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CHANGELOG/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release history
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#matching-and-aggregation-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Matching and aggregation rules
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#heliographic-and-disc-position-agreement-across-catalogues" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Heliographic and disc-position agreement across catalogues
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#whole-spot-versus-umbral-areas-why-the-two-behave-so-differently" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Whole-spot versus umbral areas: why the two behave so differently
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consistency-between-ssc-pil-diagnostics-and-noaa-hale-magnetic-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Consistency between SSC PIL diagnostics and NOAA Hale magnetic classes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#solar-cycle-consistency-with-wdc-silso-v20-and-missing-magnetic-data-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Solar-cycle consistency with WDC-SILSO V2.0 and missing-magnetic-data audit
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-cross-catalogue-comparison-establishesand-its-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What this cross-catalogue comparison establishes—and its limits
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="7-cross-catalogue-comparison-debrecen-noaaswpc-and-wdc-silso">7. Cross-catalogue comparison: Debrecen, NOAA/SWPC, and WDC-SILSO<a class="headerlink" href="#7-cross-catalogue-comparison-debrecen-noaaswpc-and-wdc-silso" title="Permanent link">&para;</a></h1>
+<p><strong>May 2010 – December 2025 (Solar Cycles 24 &amp; 25)</strong> · 27 full-SSC U-Net snapshots (<code>66</code> NOAA active-region groups across <code>466</code> whole spots) + 208 valid Tier-1 HARP snapshots (<code>1,046</code> region rows) compared with Debrecen HMIDD (<code>N = 17</code> co-temporal HMI pairs), Debrecen DPD (<code>N = 26</code> white-light / <code>N = 408</code> HARP pairs), NOAA/SWPC SRS (<code>N = 61</code> white-light / <code>N = 404</code> non-withheld Hale-classified <code>magnetic_structure</code> pairs), and WDC-SILSO V2.0 (<code>N = 193</code> non-withheld daily slots; <code>15</code> all-withheld slots audited separately) · <code>ssc 0.3.2.dev1</code></p>
+<p>Independently produced solar catalogues rarely report identical numbers for the same sunspot group. They differ in telescope optics and atmospheric seeing, continuum bandpass, outer-boundary definitions, pore-inclusion criteria, human revision practices, and active-region grouping rules (<a href="https://doi.org/10.1029/2009JA014299">Balmaceda et al. 2009</a>; <a href="https://doi.org/10.1093/mnras/stw2667">Győri, Ludmány &amp; Baranyi 2017</a>).</p>
+<p>The objective of this study is to explore <strong>methodological differences, quantitative agreement, and the consistency of scientific relationships</strong> across independently produced catalogues. <strong>No catalogue is designated as a reference standard for determining segmentation accuracy.</strong> Using the unchanged 2010–2025 archive from <a href="../solar-cycles/">Case Study 5</a>, we compare five independent solar records symmetrically:</p>
+<ul>
+<li><strong>SSC (<code>0.3.2.dev1</code>, 2010–2025):</strong> automated U-Net whole-spot segmentation and per-spot two-cluster K-means umbral separation on full-disc <code>4096 × 4096</code> SDO/HMI continuum images (<code>hmi.Ic_45s</code>) within NOAA-numbered HARPs, paired with HMI LOS magnetograms (<code>hmi.m_45s</code>).</li>
+<li><strong>SDO/HMI–Debrecen Data (HMIDD, 2010–2014):</strong> automated segmentation (SAM) on hourly SDO/HMI continuum images with 10-minute pore persistence checks (<a href="https://arxiv.org/abs/1606.00669">Baranyi, Győri &amp; Ludmány 2016</a>; <a href="https://doi.org/10.1093/mnras/stw2667">Győri, Ludmány &amp; Baranyi 2017</a>)—matching SSC’s timestamps to a median <strong>0.01 minutes</strong> (the same HMI continuum exposure).</li>
+<li><strong>Debrecen Photoheliographic Data (DPD, 2010–2018):</strong> daily ground-based Gyula/Debrecen white-light observations (with observatory fill-ins) processed by SAM and manually revised with SAMm to maintain continuity with the historic Royal Greenwich Observatory (RGO) series (<a href="https://arxiv.org/abs/1606.00669">Baranyi, Győri &amp; Ludmány 2016</a>; <a href="https://doi.org/10.1093/mnras/stw2667">Győri, Ludmány &amp; Baranyi 2017</a>).</li>
+<li><strong>NOAA/SWPC Solar Region Summaries (SRS, 2010–2025):</strong> daily operational active-region areas, heliographic coordinates, and Mount Wilson / Hale magnetic complexity classes (<span class="arithmatex">\(\alpha, \beta, \beta\gamma, \delta\)</span>) compiled from the ground-based Solar Observing Optical Network (SOON) across Solar Cycles 24 and 25.</li>
+<li><strong>WDC-SILSO Daily Sunspot Number V2.0 (2010–2025):</strong> the international daily total and hemispheric sunspot number index (<a href="https://doi.org/10.24414/qnza-ac80">Clette &amp; Lefèvre 2015</a>).</li>
+</ul>
+<p>Read <a href="../../science/measurements/">3. Area, coordinates, and magnetic flux</a> and the <a href="../../DATA_DICTIONARY/">Data dictionary</a> for the exact SSC column definitions.</p>
+<h2 id="matching-and-aggregation-rules">Matching and aggregation rules<a class="headerlink" href="#matching-and-aggregation-rules" title="Permanent link">&para;</a></h2>
+<p>All comparisons are produced directly from the archived 2010–2025 SSC tables (<code>tier2_unet_spots.csv</code>, <code>tier1_27day_magnetic_structure.csv</code>, <code>tier1_27day_slots.csv</code>) by the standalone reproducible <a href="../../assets/cross-catalog-analysis/">analysis and figure-generation script</a> without modifying SSC parameters:</p>
+<ul>
+<li><strong>SSC Tier-2 group aggregation:</strong> Whole-spot rows (<code>feature == "whole_spot"</code>) are grouped by <code>(slot_idx, noaa)</code>. Group whole-spot area is the sum <span class="arithmatex">\(\sum A_{\mathrm{ws}}\)</span> (<code>area_msh</code>); group umbral area is <span class="arithmatex">\(\sum A_{\mathrm{ws}}\,f_u\)</span> (<code>area_msh × umbra_fraction</code>, treating <code>unsplit</code> spots with <code>NaN</code> fraction as <code>0.0</code>); group <code>lat_deg</code>, <code>lcm_deg</code>, and fractional disc radius <span class="arithmatex">\(r / R_\odot = r_{\mathrm{arcsec}} / (r_{\mathrm{arcsec}} + d_{\mathrm{limb}})\)</span> are <code>area_msh</code>-weighted arithmetic means; group Carrington longitude <code>lon_deg</code> is the <code>area_msh</code>-weighted circular mean in <span class="arithmatex">\([0^\circ, 360^\circ)\)</span>.</li>
+<li><strong>Debrecen HMIDD &amp; DPD matching:</strong> Only strictly numeric NOAA group records are matched (excluding Debrecen letter-suffixed non-NOAA sub-groups). HMIDD is matched on exact UTC date and NOAA number, taking the nearest exposure within <code>±2.0 hr</code> (<code>median |\Delta t| = 0.01 min</code>). DPD is matched on exact UTC date and NOAA number (<code>median |\Delta t| = 2.7 hr</code>), with DPD <code>lcm_deg</code> adjusted for solar rotation between timestamps by <span class="arithmatex">\(-0.55^\circ\,\mathrm{hr}^{-1}\,\Delta t\)</span>.</li>
+<li><strong>NOAA/SWPC SRS matching &amp; Hale bucketing:</strong> Each SRS report issued at <code>00:30 UT</code> on day <span class="arithmatex">\(D+1\)</span> summarizes active regions on UTC day <span class="arithmatex">\(D\)</span> and is matched on <code>(obs_date, noaa)</code>. Hale classes are grouped as <span class="arithmatex">\(\alpha\)</span> (<code>Alpha</code>), <span class="arithmatex">\(\beta\)</span> (<code>Beta</code>), <span class="arithmatex">\(\beta\gamma\)</span> (containing <code>Gamma</code> without <code>Delta</code>), and <span class="arithmatex">\(\delta\)</span>-class (any class containing <code>Delta</code>). Tier-1 magnetic-structure comparisons restrict to <span class="arithmatex">\(|\mathrm{longitude\_deg}| \le 60^\circ\)</span>, with an explicit <span class="arithmatex">\(|\mathrm{longitude\_deg}| \le 45^\circ\)</span> withholding sensitivity check.</li>
+<li><strong>WDC-SILSO V2.0 matching &amp; missing-data treatment:</strong> Matched by UTC date across all <code>208</code> valid Tier-1 slots (<code>status</code> in <code>ok</code>, <code>spotless_disc</code>) and <code>26</code> Tier-2 U-Net snapshots (<code>slot_idx % 8 == 0</code>). Slots where every numbered HARP on disc triggered <code>model_withheld</code> (<code>N = 15</code>) are audited and omitted from headline correlation coefficients rather than treated as zero flux.</li>
+</ul>
+<h2 id="heliographic-and-disc-position-agreement-across-catalogues">Heliographic and disc-position agreement across catalogues<a class="headerlink" href="#heliographic-and-disc-position-agreement-across-catalogues" title="Permanent link">&para;</a></h2>
+<p>Comparing area-weighted SSC Tier-2 group centroids against HMIDD, DPD, and NOAA SRS tests whether SSC’s heliographic and helioprojective coordinate frames align consistently across independently processed catalogues.</p>
+<p><img alt="Coordinate comparison between SSC and Debrecen HMIDD, Debrecen DPD, and NOAA/SWPC SRS for Carrington longitude, heliographic latitude, and radial disc position." src="../../assets/cross-catalog-coordinates.svg" /></p>
+<p><em>Figure 1. Group-by-group coordinate comparison between SSC Tier-2 area-weighted centroids and independently produced catalogues. (a) Carrington longitude <code>lon_deg</code> versus Debrecen HMIDD (<code>N = 17</code>, <code>0.01 min</code> median <span class="arithmatex">\(|\Delta t|\)</span>) and DPD (<code>N = 26</code>). (b) Heliographic latitude <code>lat_deg</code> versus HMIDD, DPD, and NOAA SRS (<code>N = 61</code>). &copy; Radial disc position <span class="arithmatex">\(r_{\mathrm{arcsec}} / (r_{\mathrm{arcsec}} + d_{\mathrm{limb}})\)</span> versus Debrecen <span class="arithmatex">\(r/R_\odot\)</span>.</em></p>
+<p>| Coordinate | Comparison catalogue | Matched <span class="arithmatex">\(N\)</span> | Median <span class="arithmatex">\(|\Delta t|\)</span> | Median offset (SSC − Comp.) | MAD | RMSD | Pearson <span class="arithmatex">\(r\)</span> |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: |
+| <code>lon_deg</code> (Carrington) | Debrecen HMIDD (2010–2014) | <code>17 / 18</code> | <code>0.01 min</code> | <code>+0.17°</code> | <code>0.32°</code> | <code>1.62°</code> | — |
+| <code>lon_deg</code> (Carrington) | Debrecen DPD (2010–2018) | <code>26 / 27</code> | <code>2.7 hr</code> | <code>+0.29°</code> | <code>0.45°</code> | <code>1.28°</code> | — |
+| <code>lon_deg</code> (Carrington) | NOAA/SWPC SRS (2010–2025) | <code>61 / 66</code> | daily (00:30 UT) | <code>-0.28°</code> | <code>1.36°</code> | <code>2.72°</code> | — |
+| <code>lat_deg</code> | Debrecen HMIDD | <code>17 / 18</code> | <code>0.01 min</code> | <code>-0.11°</code> | <code>0.18°</code> | <code>0.95°</code> | <code>0.9986</code> |
+| <code>lat_deg</code> | Debrecen DPD | <code>26 / 27</code> | <code>2.7 hr</code> | <code>-0.01°</code> | <code>0.19°</code> | <code>0.78°</code> | <code>0.9989</code> |
+| <code>lat_deg</code> | NOAA/SWPC SRS | <code>61 / 66</code> | daily | <code>+0.03°</code> | <code>0.40°</code> | <code>1.94°</code> | <code>0.9929</code> |
+| <code>lcm_deg</code> | Debrecen HMIDD | <code>17 / 18</code> | <code>0.01 min</code> | <code>+0.27°</code> | <code>0.37°</code> | <code>1.64°</code> | <code>0.9994</code> |
+| <code>lcm_deg</code> (rot.-adj.) | Debrecen DPD | <code>26 / 27</code> | <code>2.7 hr</code> | <code>+0.28°</code> | <code>0.40°</code> | <code>1.28°</code> | <code>0.9996</code> |
+| <span class="arithmatex">\(r/R_\odot\)</span> (<code>r_arcsec</code>, <code>limb_distance_arcsec</code>) | Debrecen HMIDD | <code>17 / 18</code> | <code>0.01 min</code> | <code>-0.0013</code> | <code>0.0040</code> | <code>0.0228</code> | <code>0.9954</code> |
+| <span class="arithmatex">\(r/R_\odot\)</span> (<code>r_arcsec</code>, <code>limb_distance_arcsec</code>) | Debrecen DPD | <code>26 / 27</code> | <code>2.7 hr</code> | <code>-0.0082</code> | <code>0.0193</code> | <code>0.0460</code> | <code>0.9842</code> |
+| <code>magnetic_structure.latitude_deg</code> | Debrecen DPD (Tier 1) | <code>408</code> | daily | <code>+0.01°</code> | <code>0.94°</code> | <code>2.14°</code> | <code>0.9904</code> |</p>
+<ul>
+<li><strong>Consistent coordinate frames (<code>lon_deg</code>, <code>lat_deg</code>, <code>lcm_deg</code>):</strong> On co-temporal HMI exposures (<code>median |\Delta t| = 0.01 min</code>), SSC’s Carrington longitude (<code>lon_deg</code>, incorporating SDO’s <code>HGLN_OBS</code> parallax offset) and latitude (<code>lat_deg</code>) agree with Debrecen HMIDD within median offsets of <strong><code>+0.17°</code></strong> and <strong><code>-0.11°</code></strong> (MAD <code>0.32°</code> and <code>0.18°</code>), with comparable alignment against daily DPD (<code>-0.01°</code> latitude, <code>+0.29°</code> longitude).</li>
+<li><strong>Radial disc position (<code>r_arcsec</code>, <code>limb_distance_arcsec</code>):</strong> Combining SSC’s helioprojective disc radius and limb distance as <span class="arithmatex">\(r_{\mathrm{arcsec}} / (r_{\mathrm{arcsec}} + d_{\mathrm{limb}})\)</span> agrees with Debrecen HMIDD’s <span class="arithmatex">\(r/R_\odot\)</span> across <code>0.25–0.95 R_⊙</code> to a median difference of <strong><code>-0.0013</code></strong> (<code>r = 0.9954</code>).</li>
+<li><strong>Grouping-boundary centroid shifts:</strong> Three HMIDD pairs differ by <code>3°–4°</code> in <code>lon_deg</code>—NOAA <code>11902</code> (<code>+3.45°</code>, a small 2-pore group), NOAA <code>12087</code> (<code>-3.63°</code>, near-limb <code>lcm = 66°</code>, <code>1.49 hr</code> apart), and NOAA <code>12094</code> (<code>+4.24°</code>, a dispersed 17-spot group where SSC’s HARP footprint includes trailing pores partitioned differently by HMIDD). These outliers arise from group-membership boundaries rather than coordinate-frame offsets.</li>
+</ul>
+<h2 id="whole-spot-versus-umbral-areas-why-the-two-behave-so-differently">Whole-spot versus umbral areas: why the two behave so differently<a class="headerlink" href="#whole-spot-versus-umbral-areas-why-the-two-behave-so-differently" title="Permanent link">&para;</a></h2>
+<p>The most informative methodological difference appears when <strong>whole-spot area</strong>, <strong>umbral area</strong>, and <strong>penumbra-only area</strong> are compared symmetrically across all four area catalogues.</p>
+<table>
+<thead>
+<tr>
+<th>Feature &amp; comparison pair</th>
+<th style="text-align: right;">Matched <span class="arithmatex">\(N\)</span></th>
+<th style="text-align: right;">Pearson <span class="arithmatex">\(r\)</span></th>
+<th style="text-align: right;">Spearman <span class="arithmatex">\(\rho\)</span></th>
+<th style="text-align: right;">Median ratio</th>
+<th>IQR of ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Whole-spot area:</strong> SSC / NOAA SRS</td>
+<td style="text-align: right;"><code>61</code></td>
+<td style="text-align: right;"><code>0.934</code></td>
+<td style="text-align: right;"><code>0.934</code></td>
+<td style="text-align: right;"><strong><code>0.951×</code></strong></td>
+<td><code>[0.509, 1.302]</code></td>
+</tr>
+<tr>
+<td><strong>Whole-spot area:</strong> SSC / Debrecen HMIDD</td>
+<td style="text-align: right;"><code>17</code></td>
+<td style="text-align: right;"><code>0.980</code></td>
+<td style="text-align: right;"><code>0.917</code></td>
+<td style="text-align: right;"><strong><code>0.654×</code></strong></td>
+<td><code>[0.380, 0.744]</code></td>
+</tr>
+<tr>
+<td><strong>Whole-spot area:</strong> SSC / Debrecen DPD</td>
+<td style="text-align: right;"><code>26</code></td>
+<td style="text-align: right;"><code>0.983</code></td>
+<td style="text-align: right;"><code>0.968</code></td>
+<td style="text-align: right;"><strong><code>0.617×</code></strong></td>
+<td><code>[0.396, 0.734]</code></td>
+</tr>
+<tr>
+<td><em>Whole-spot area (external pair):</em> DPD / HMIDD</td>
+<td style="text-align: right;"><code>17</code></td>
+<td style="text-align: right;"><code>0.995</code></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong><code>1.017×</code></strong></td>
+<td><code>[0.934, 1.103]</code></td>
+</tr>
+<tr>
+<td><em>Whole-spot area (external pair):</em> DPD / NOAA SRS</td>
+<td style="text-align: right;"><code>26</code></td>
+<td style="text-align: right;"><code>0.987</code></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong><code>1.477×</code></strong></td>
+<td><code>[1.184, 1.650]</code></td>
+</tr>
+<tr>
+<td><strong>Umbral area:</strong> SSC / Debrecen DPD</td>
+<td style="text-align: right;"><code>24</code></td>
+<td style="text-align: right;"><strong><code>0.986</code></strong></td>
+<td style="text-align: right;"><code>0.950</code></td>
+<td style="text-align: right;"><strong><code>1.069×</code></strong></td>
+<td><code>[0.888, 1.374]</code></td>
+</tr>
+<tr>
+<td><strong>Umbral area:</strong> SSC / Debrecen HMIDD</td>
+<td style="text-align: right;"><code>17</code></td>
+<td style="text-align: right;"><code>0.959</code></td>
+<td style="text-align: right;"><code>0.760</code></td>
+<td style="text-align: right;"><strong><code>0.831×</code></strong></td>
+<td><code>[0.558, 1.024]</code></td>
+</tr>
+<tr>
+<td><em>Umbral area (external pair):</em> DPD / HMIDD</td>
+<td style="text-align: right;"><code>17</code></td>
+<td style="text-align: right;"><code>0.962</code></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong><code>0.743×</code></strong></td>
+<td><code>[0.503, 0.882]</code></td>
+</tr>
+<tr>
+<td><strong>Penumbra-only (<span class="arithmatex">\(A_{\mathrm{ws}} - A_u\)</span>):</strong> SSC / HMIDD</td>
+<td style="text-align: right;"><code>17</code></td>
+<td style="text-align: right;"><code>0.980</code></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong><code>0.571×</code></strong></td>
+<td><code>[0.359, 0.686]</code></td>
+</tr>
+<tr>
+<td><strong>Penumbra-only (<span class="arithmatex">\(A_{\mathrm{ws}} - A_u\)</span>):</strong> SSC / DPD</td>
+<td style="text-align: right;"><code>26</code></td>
+<td style="text-align: right;"><code>0.978</code></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong><code>0.482×</code></strong></td>
+<td><code>[0.299, 0.663]</code></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Whole-spot group area, umbral group area, and size-binned umbra versus whole-spot area ratios across SSC, NOAA/SWPC SRS, Debrecen DPD, and Debrecen HMIDD." src="../../assets/cross-catalog-areas.svg" /></p>
+<p><em>Figure 2. Symmetric comparison of active-region areas across catalogues without treating any dataset as ground truth. (a) Whole-spot group area for SSC versus NOAA/SWPC SRS (<code>N = 61</code>), DPD (<code>N = 26</code>), and HMIDD (<code>N = 17</code>), showing <code>1:1</code> (dashed grey) and <code>0.65×</code> (dotted blue) guides; the vertical green stack at <code>10 MSH</code> reflects NOAA SRS’s <code>10 MSH</code> reporting floor for small groups. (b) Umbral group area for SSC K-means versus DPD (<code>N = 24</code>) and HMIDD (<code>N = 17</code>). &copy; Median SSC-to-catalogue ratios (with IQR error bars) across three group-size bins (<code>&lt; 50</code>, <code>50–150</code>, and <code>≥ 150 MSH</code>), separating umbral area (solid lines, filled symbols) from whole-spot area (dotted/dashed lines).</em></p>
+<p>Decomposing the matched active regions by <strong>sub-structure (umbra vs. penumbra)</strong> and <strong>group size</strong> reveals three consistent patterns:</p>
+<ol>
+<li><strong>Umbral cores converge on mature groups (<code>≥ 150 MSH</code>), while DPD and HMIDD themselves diverge on smaller umbrae:</strong></li>
+<li>For mature active regions (<code>≥ 150 MSH</code>), SSC’s per-spot K-means umbral area agrees with <strong>both</strong> Debrecen catalogues within ~1%: <strong><code>SSC / HMIDD = 1.006×</code></strong> (<code>N = 7</code>, IQR <code>[0.790, 1.032]</code>) and <strong><code>SSC / DPD = 1.014×</code></strong> (<code>N = 11</code>, IQR <code>[0.949, 1.161]</code>)—illustrated by large groups such as NOAA <code>11131</code> (<code>86.0</code> SSC vs. <code>84.6</code> HMIDD vs. <code>75.0</code> DPD MSH) and NOAA <code>11899</code> (<code>150.6</code> vs. <code>143.9</code> vs. <code>146.0</code> MSH).</li>
+<li>Across all <code>N = 17</code> common active regions, <strong>DPD and HMIDD themselves differ in umbral area (<code>DPD / HMIDD = 0.743×</code>)</strong> even while agreeing within <code>2%</code> in whole-spot area (<code>1.017×</code>), consistent with <a href="https://doi.org/10.1093/mnras/stw2667">Győri, Ludmány &amp; Baranyi (2017)</a>’s observation that ground-based seeing and automated versus human-revised thresholding affect small umbral detections differently in DPD and HMIDD. SSC’s overall umbral ratio sits <em>between</em> the two Debrecen datasets (<code>0.831×</code> HMIDD, <code>1.069×</code> DPD).</li>
+<li>
+<p>Physically, the <strong>umbra–penumbra transition</strong> is a steep, high-contrast intensity jump, so independent segmentation pipelines tend to place mature umbral boundaries at very similar radii once spots are well resolved.</p>
+</li>
+<li>
+<p><strong>Outer penumbral boundaries and small-group pore rules drive almost the entire whole-spot divergence:</strong></p>
+</li>
+<li>Penumbra-only area (<span class="arithmatex">\(A_{\mathrm{pen}} = A_{\mathrm{ws}} - A_u\)</span>) accounts for nearly all of the whole-spot offset between SSC and Debrecen (<code>SSC / HMIDD = 0.571×</code>, <code>SSC / DPD = 0.482×</code> overall; <code>0.686×</code> and <code>0.669×</code> on mature groups <code>≥ 150 MSH</code>).</li>
+<li>Unlike the steep umbral core, the <strong>penumbra–quiet-Sun edge</strong> is a gradual, filamentary intensity transition (<code>~0.85–0.95 I_qs</code>), so different segmentation methodologies—SSC’s U-Net probability contour, NOAA/SOON operational outlines, and Debrecen’s SAM/SAMm thresholds tied to the historic RGO scale—systematically place the outer perimeter at different brightness levels. On this matched sample, <strong><code>DPD / NOAA = 1.477×</code></strong> directly matches the <code>~1.49×</code> ratio between photographic-scale and operational areas reported by <a href="https://doi.org/10.1029/2009JA014299">Balmaceda et al. (2009)</a> and <a href="https://doi.org/10.1007/lrsp-2015-4">Hathaway (2015)</a>, with SSC’s U-Net contours sitting near the NOAA/SRS scale (<code>0.951×</code> overall; <code>1.04–1.09×</code> for groups <code>≥ 50 MSH</code>).</li>
+<li>
+<p><strong>Small-group dependence (<code>&lt; 50 MSH</code>):</strong> For the smallest matched groups (<code>&lt; 50 MSH</code>), SSC’s whole-spot ratio drops to <strong><code>0.36–0.40×</code></strong> against <em>all three</em> catalogues (<code>0.361×</code> NOAA, <code>0.380×</code> HMIDD, <code>0.401×</code> DPD), reflecting both SSC’s conservative segmentation of small pores and NOAA SRS’s <code>10 MSH</code> reporting floor.</p>
+</li>
+<li>
+<p><strong>Matched-sample umbra-to-whole-spot area fraction (<span class="arithmatex">\(A_u / A_{\mathrm{ws}}\)</span>):</strong></p>
+</li>
+<li>Evaluated on the <strong>exact same <code>N = 17</code> common active regions</strong> (<code>N = 7</code> mature groups <code>≥ 150 MSH</code>), the three catalogues form a clear methodological staircase in group-level <span class="arithmatex">\(A_u / A_{\mathrm{ws}}\)</span>:<ul>
+<li><strong>Debrecen DPD:</strong> median <strong><code>0.142</code></strong> (IQR <code>[0.081, 0.174]</code>; <strong><code>0.142</code></strong> for <code>≥ 150 MSH</code>)</li>
+<li><strong>Debrecen HMIDD:</strong> median <strong><code>0.206</code></strong> (IQR <code>[0.176, 0.297]</code>; <strong><code>0.176</code></strong> for <code>≥ 150 MSH</code>)</li>
+<li><strong>SSC:</strong> median <strong><code>0.277</code></strong> (IQR <code>[0.238, 0.378]</code>; <strong><code>0.238</code></strong> for <code>≥ 150 MSH</code>)</li>
+</ul>
+</li>
+<li>This directly explains why SSC’s <code>umbra_fraction</code> in <a href="../solar-cycles/">Case Study 5</a> (<code>0.217</code> on large individual spots) sits above historic DPD/RGO values (<code>0.16–0.17</code>): the difference reflects how each methodology defines the outer penumbral boundary relative to a broadly consistent umbral core. Meanwhile, <strong>linear correlations and physical scaling laws remain closely aligned across all catalogues</strong> (<code>r = 0.934–0.995</code> for whole-spot and umbral areas, and <code>log–log r = 0.810</code>, <code>ρ = 0.824</code> between SSC Tier-1 <code>active_unsigned_flux_mx</code> and DPD whole-spot area across <code>N = 275</code> disc-interior HARPs).</li>
+</ol>
+<h2 id="consistency-between-ssc-pil-diagnostics-and-noaa-hale-magnetic-classes">Consistency between SSC PIL diagnostics and NOAA Hale magnetic classes<a class="headerlink" href="#consistency-between-ssc-pil-diagnostics-and-noaa-hale-magnetic-classes" title="Permanent link">&para;</a></h2>
+<p>In <a href="https://doi.org/10.1086/511857">Schrijver (2007)</a>, the magnetic flux concentrated near strong-gradient polarity inversion lines (<span class="arithmatex">\(R\)</span>) separated simple unipolar/bipolar active regions from magnetically complex, flare-productive <span class="arithmatex">\(\beta\gamma\)</span> and <span class="arithmatex">\(\delta\)</span> regions by roughly an order of magnitude. We test whether three automated SSC <code>magnetic_structure</code> diagnostics reproduce the same physical ordering across independent daily NOAA/SWPC Hale classifications:</p>
+<ol>
+<li><code>strong_pil_length_mm</code> — length of photospheric polarity inversion lines with horizontal gradient <span class="arithmatex">\(|\nabla_h B_z| \ge 50\,\mathrm{G/Mm}\)</span>.</li>
+<li><code>near_strong_pil_flux_mx</code> — unsigned magnetic flux within <code>15 Mm</code> of the strong-gradient PIL (SSC’s operational analogue of Schrijver’s <span class="arithmatex">\(R\)</span>).</li>
+<li><code>mean_gradient_g_mm</code> — mean horizontal gradient <span class="arithmatex">\(|\nabla_h B_z|\)</span> across the HARP region of interest.</li>
+</ol>
+<p>Matching SSC’s Tier-1 archive (<code>|longitude_deg| &lt;= 60°</code>, 2010–2025) against daily NOAA/SWPC SRS classifications yields <code>480</code> region pairs: <strong><code>404</code> non-withheld models</strong> (<code>110</code> <span class="arithmatex">\(\alpha\)</span>, <code>225</code> <span class="arithmatex">\(\beta\)</span>, <code>47</code> <span class="arithmatex">\(\beta\gamma\)</span>, <code>22</code> <span class="arithmatex">\(\delta\)</span>-class) and <code>76</code> regions where SSC’s <code>incomplete_boundary|model_withheld</code> safeguard withheld the planar model (audited below).</p>
+<p><img alt="SSC strong-gradient PIL length, near-strong-PIL magnetic flux, and mean horizontal gradient grouped by independent NOAA/SWPC Hale magnetic complexity class across N = 404 active regions." src="../../assets/cross-catalog-hale-pil.svg" /></p>
+<p><em>Figure 3. Distributions of SSC <code>magnetic_structure</code> diagnostics grouped by NOAA/SWPC Hale magnetic complexity class (<span class="arithmatex">\(\alpha\)</span>, <span class="arithmatex">\(\beta\)</span>, <span class="arithmatex">\(\beta\gamma\)</span>, and <span class="arithmatex">\(\delta\)</span>-class; <span class="arithmatex">\(N = 404\)</span> non-withheld disc-interior HARPs, 2010–2025). Boxes show medians and interquartile ranges; zero values in log panels (a)–(b) are displayed at the lower floor (<code>0.5 Mm</code> and <code>5 × 10¹⁹ Mx</code>).</em></p>
+<table>
+<thead>
+<tr>
+<th>SSC <code>magnetic_structure</code> parameter</th>
+<th style="text-align: right;"><span class="arithmatex">\(\alpha\)</span> (<span class="arithmatex">\(N = 110\)</span>)</th>
+<th style="text-align: right;"><span class="arithmatex">\(\beta\)</span> (<span class="arithmatex">\(N = 225\)</span>)</th>
+<th style="text-align: right;"><span class="arithmatex">\(\beta\gamma\)</span> (<span class="arithmatex">\(N = 47\)</span>)</th>
+<th style="text-align: right;"><span class="arithmatex">\(\delta\)</span>-class (<span class="arithmatex">\(N = 22\)</span>)</th>
+<th style="text-align: right;"><span class="arithmatex">\(\delta / \alpha\)</span> median ratio</th>
+<th>Kruskal–Wallis <span class="arithmatex">\(H\)</span> (<span class="arithmatex">\(p\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>strong_pil_length_mm</code> [Mm]</td>
+<td style="text-align: right;"><code>32.8</code> <code>[15.0, 65.0]</code></td>
+<td style="text-align: right;"><code>56.2</code> <code>[23.7, 121.5]</code></td>
+<td style="text-align: right;"><code>223.7</code> <code>[140.0, 331.5]</code></td>
+<td style="text-align: right;"><strong><code>362.0</code></strong> <code>[210.2, 609.4]</code></td>
+<td style="text-align: right;"><strong><code>11.0×</code></strong></td>
+<td><code>137.2</code> (<span class="arithmatex">\(1.5 \times 10^{-29}\)</span>)</td>
+</tr>
+<tr>
+<td><code>near_strong_pil_flux_mx</code> [<span class="arithmatex">\(10^{21}\)</span> Mx]</td>
+<td style="text-align: right;"><code>3.14</code> <code>[1.74, 5.82]</code></td>
+<td style="text-align: right;"><code>4.20</code> <code>[2.12, 9.11]</code></td>
+<td style="text-align: right;"><code>17.62</code> <code>[10.28, 23.10]</code></td>
+<td style="text-align: right;"><strong><code>25.65</code></strong> <code>[17.28, 46.57]</code></td>
+<td style="text-align: right;"><strong><code>8.2×</code></strong></td>
+<td><code>131.8</code> (<span class="arithmatex">\(2.2 \times 10^{-28}\)</span>)</td>
+</tr>
+<tr>
+<td><code>mean_gradient_g_mm</code> [G/Mm]</td>
+<td style="text-align: right;"><code>39.8</code> <code>[36.9, 42.9]</code></td>
+<td style="text-align: right;"><code>43.1</code> <code>[38.7, 47.6]</code></td>
+<td style="text-align: right;"><code>48.9</code> <code>[45.9, 52.1]</code></td>
+<td style="text-align: right;"><strong><code>49.6</code></strong> <code>[47.1, 55.8]</code></td>
+<td style="text-align: right;"><strong><code>1.25×</code></strong></td>
+<td><code>85.8</code> (<span class="arithmatex">\(1.8 \times 10^{-18}\)</span>)</td>
+</tr>
+<tr>
+<td><code>active_unsigned_flux_mx</code> [<span class="arithmatex">\(10^{21}\)</span> Mx]</td>
+<td style="text-align: right;"><code>3.77</code> <code>[2.18, 7.59]</code></td>
+<td style="text-align: right;"><code>5.99</code> <code>[2.62, 11.10]</code></td>
+<td style="text-align: right;"><code>18.19</code> <code>[12.29, 31.42]</code></td>
+<td style="text-align: right;"><strong><code>31.37</code></strong> <code>[18.93, 53.69]</code></td>
+<td style="text-align: right;"><strong><code>8.3×</code></strong></td>
+<td><code>116.6</code> (<span class="arithmatex">\(4.1 \times 10^{-25}\)</span>)</td>
+</tr>
+</tbody>
+</table>
+<p>All four diagnostics increase <strong>strictly monotonically</strong> across <span class="arithmatex">\(\alpha \rightarrow \beta \rightarrow \beta\gamma \rightarrow \delta\)</span> (pairwise <span class="arithmatex">\(\alpha\)</span> vs. <span class="arithmatex">\(\delta\)</span> Mann–Whitney <span class="arithmatex">\(p \le 4.3 \times 10^{-10}\)</span> in every case). Both <code>strong_pil_length_mm</code> (<code>11.0×</code> jump, <span class="arithmatex">\(H = 137.2\)</span>) and <code>near_strong_pil_flux_mx</code> (<code>8.2×</code> jump, <span class="arithmatex">\(H = 131.8\)</span>) separate complex magnetic topologies even more sharply than total <code>active_unsigned_flux_mx</code> (<span class="arithmatex">\(H = 116.6\)</span>), whereas <code>mean_gradient_g_mm</code> spans a narrower dynamic range (<code>39.8 → 49.6 G/Mm</code>, <code>1.25×</code>) because it averages <span class="arithmatex">\(|\nabla_h B_z|\)</span> across the full rectangular HARP ROI (including quiet-Sun margin) rather than restricting to the PIL.</p>
+<h2 id="solar-cycle-consistency-with-wdc-silso-v20-and-missing-magnetic-data-audit">Solar-cycle consistency with WDC-SILSO V2.0 and missing-magnetic-data audit<a class="headerlink" href="#solar-cycle-consistency-with-wdc-silso-v20-and-missing-magnetic-data-audit" title="Permanent link">&para;</a></h2>
+<p>Comparing SSC’s disc-integrated activity indicators against <strong>WDC-SILSO daily Sunspot Number V2.0</strong> (<code>SN_tot</code>, <code>SN_north</code>, <code>SN_south</code>) over May 2010 – December 2025 requires first auditing why certain Tier-1 magnetic-structure entries are missing (<code>NaN</code>).</p>
+<p><strong>Missing magnetic data audit (<code>1,046</code> HARPs across <code>208</code> valid Tier-1 slots):</strong>
+- <strong>HARP level:</strong> Of <code>1,046</code> numbered HARP rows across the <code>188</code> active slots, <strong><code>666</code> (<code>63.7%</code>)</strong> have complete <code>magnetic_structure</code> rows and <strong><code>380</code> (<code>36.3%</code>)</strong> triggered SSC’s <code>model_withheld</code> safeguard: <strong><code>286</code> (<code>75.3%</code>)</strong> lie near the solar limb (<span class="arithmatex">\(|\mathrm{lon}| &gt; 60^\circ\)</span>), <strong><code>93</code> (<code>24.5%</code>)</strong> sit within <span class="arithmatex">\(|\mathrm{lon}| \le 60^\circ\)</span> with wide ROIs or <code>50 Mm</code> context margins touching the limb (<code>incomplete_boundary</code>), and <strong><code>1</code></strong> had an off-disc HARP centre.
+- <strong>Slot level (<code>208</code> valid slots = <code>20</code> confirmed spotless discs + <code>188</code> active slots):</strong> Across the <code>188</code> active slots, <code>32</code> have zero withheld HARPs, <code>141</code> have partial withholding (typically near-limb regions omitted while disc-interior regions succeed), and <strong><code>15</code> slots have every numbered HARP on disc withheld</strong> (<code>n_valid == 0</code>)—comprising <code>13</code> low-activity/limb-only dates (<code>SN = 0–38</code>) plus two active dates: <code>2014-08-14</code> (<code>SN = 86</code>, single HARP at <code>+71.1°</code>) and <code>2024-10-26</code> (<code>SN = 217</code>, two limb HARPs at <code>|lon| &gt; 73°</code> plus an 11-NOAA southern super-HARP <code>HARP 12094</code> whose footprint clipped the limb). Six additional low-activity slots (<code>2011-01-26</code>, <code>2016-12-25</code>, <code>2018-01-07</code>, <code>2018-09-07</code>, <code>2019-01-20</code>, <code>2021-04-09</code>) are <strong>not</strong> withheld: they contain valid <code>magnetic_structure</code> rows with genuine <code>0.0</code> active flux because no smoothed pixels reached the <code>100 G</code> active-region threshold (<code>SN = 0</code> on 4 of the 6 dates).
+- <strong>Hale-class withholding check (<code>|lon| &lt;= 60°</code> vs. <code>|lon| &lt;= 45°</code>):</strong> Within <span class="arithmatex">\(|\mathrm{lon}| \le 60^\circ\)</span>, withholding rates are comparable across all four Hale classes—<code>Alpha</code> <code>17.3%</code> (<code>23/133</code>), <code>Beta</code> <code>13.1%</code> (<code>34/259</code>), <code>Beta-Gamma</code> <code>24.2%</code> (<code>15/62</code>), <code>Delta</code> <code>15.4%</code> (<code>4/26</code>)—concentrated near <code>|lon| ≈ 48°–55°</code>. Restricting strictly to <span class="arithmatex">\(|\mathrm{lon}| \le 45^\circ\)</span> drops total withholding to <strong><code>4.6%</code> (<code>16/350</code>: <code>2.2%</code> <span class="arithmatex">\(\alpha\)</span>, <code>5.2%</code> <span class="arithmatex">\(\beta\)</span>, <code>6.5%</code> <span class="arithmatex">\(\beta\gamma\)</span>, <code>4.5%</code> <span class="arithmatex">\(\delta\)</span>)</strong> and preserves the exact same monotonic ordering (<code>strong_pil_length_mm</code>: <code>27.0 → 46.9 → 223.7 → 331.8 Mm</code>, <code>12.3×</code>; <code>near_strong_pil_flux_mx</code>: <code>2.84 → 3.84 → 17.62 → 23.73 × 10²¹ Mx</code>, <code>8.4×</code>; <code>mean_gradient_g_mm</code>: <code>39.5 → 42.7 → 48.8 → 49.4 G/Mm</code>, <code>1.25×</code>), confirming that Hale-class separation is not a withholding selection effect.</p>
+<p><img alt="15.7-year tracking of SSC 13-Carrington-rotation active unsigned flux against WDC-SILSO daily sunspot number V2.0 and direct daily comparison with the 15 all-withheld slots explicitly marked." src="../../assets/cross-catalog-silso.svg" /></p>
+<p><em>Figure 4. (a) 13-rotation rolling means of SSC Tier-1 disc-integrated <code>active_unsigned_flux_mx</code> (solid blue, with the <code>15</code> all-withheld slots treated as <code>NaN</code>) and WDC-SILSO daily total sunspot number <span class="arithmatex">\(S_N\)</span> V2.0 (dashed orange) from May 2010 through December 2025, with daily <span class="arithmatex">\(S_N\)</span> on the <code>26</code> U-Net dates (grey circles). (b) Direct unsmoothed daily comparison of SSC Tier-1 active flux (<code>N = 193</code> non-withheld slots, blue circles; <code>N = 15</code> all-withheld slots explicitly shown as red crosses along zero and omitted from <span class="arithmatex">\(r\)</span>) and Tier-2 U-Net full-disc sunspot area (<code>N = 26</code>, orange triangles) against WDC-SILSO daily <span class="arithmatex">\(S_N\)</span>.</em></p>
+<ul>
+<li><strong>Full-disc U-Net sunspot area (<code>N = 26</code> snapshots):</strong> correlates tightly with daily WDC-SILSO <span class="arithmatex">\(S_N\)</span> (<strong>Pearson <code>r = 0.898</code></strong>, <span class="arithmatex">\(p = 4.8 \times 10^{-10}\)</span>; <strong>Spearman <code>ρ = 0.920</code></strong>) and is unaffected by planar extrapolation boundaries.</li>
+<li><strong>Disc-integrated active magnetic flux (<code>N = 193</code> non-withheld slots):</strong> Treating the <code>15</code> all-withheld dates as missing (<code>NaN</code>) rather than <code>0.0</code> (while retaining all <code>20</code> spotless discs and <code>6</code> non-withheld sub-100 G slots as genuine zeros) gives <strong>Pearson <code>r = 0.838</code></strong> (<span class="arithmatex">\(p = 2.4 \times 10^{-52}\)</span>), <strong>Spearman <code>ρ = 0.886</code></strong>, and hemispheric correlations of <strong>North <code>r = 0.776</code></strong> and <strong>South <code>r = 0.822</code></strong>. (Including the <code>15</code> all-withheld dates as zero depresses the correlation to <code>r = 0.815</code>, <code>ρ = 0.860</code>, North <code>0.773</code>, South <code>0.788</code>—most noticeably in the South because <code>HARP 12094</code> on <code>2024-10-26</code> was southern.)</li>
+</ul>
+<h2 id="what-this-cross-catalogue-comparison-establishesand-its-limits">What this cross-catalogue comparison establishes—and its limits<a class="headerlink" href="#what-this-cross-catalogue-comparison-establishesand-its-limits" title="Permanent link">&para;</a></h2>
+<p>Comparing the unchanged 2010–2025 <code>ssc 0.3.2.dev1</code> archive symmetrically across four independently produced solar catalogues demonstrates where automated measurements converge and where methodological definitions control absolute scales:</p>
+<ul>
+<li><strong>Coordinate consistency (<code>lon_deg</code>, <code>lat_deg</code>, <code>lcm_deg</code>, <code>r_arcsec</code>, <code>limb_distance_arcsec</code>):</strong> Sub-degree agreement with HMIDD on co-temporal HMI exposures (<code>+0.17°</code> median Carrington longitude, <code>-0.11°</code> latitude) and <code>0.0013 R_⊙</code> agreement (<code>r = 0.9954</code>) in fractional radial disc position, subject to <code>3°–4°</code> centroid shifts on a handful of dispersed groups where HARP and Debrecen group-membership boundaries differ.</li>
+<li><strong>Whole-spot versus umbral boundary sensitivity:</strong> Linear correlations across SSC, NOAA SRS, DPD, and HMIDD are uniformly high (<code>r = 0.934–0.995</code>), and <strong>umbral areas converge tightly on mature active regions (<code>1.01×</code> against both HMIDD and DPD for <code>≥ 150 MSH</code>)</strong>, while <strong>outer penumbral boundary definitions and small-pore criteria</strong> produce systematic differences in whole-spot areas and group-level <span class="arithmatex">\(A_u / A_{\mathrm{ws}}\)</span> (<code>DPD 0.142 → HMIDD 0.206 → SSC 0.277</code> on the exact same <code>17</code> regions). These differences reflect boundary conventions across catalogues rather than an established segmentation defect in any single dataset.</li>
+<li><strong>Consistency of physical relationships (<code>strong_pil_length_mm</code>, <code>near_strong_pil_flux_mx</code>, <code>mean_gradient_g_mm</code>):</strong> Automated SSC PIL and gradient metrics separate independent NOAA/SWPC Hale complexity classes strictly monotonically (<span class="arithmatex">\(p \le 1.8 \times 10^{-18}\)</span>, robust to <code>|lon| &lt;= 45°</code> withholding sensitivity), and disc-integrated SSC activity tracks WDC-SILSO V2.0 consistently across Cycles 24 and 25.</li>
+</ul>
+<p><strong>Scope limits and practical guidance:</strong>
+1. Matched Tier-2 samples for HMIDD (<code>N = 17</code>, 2010–2014) and DPD (<code>N = 26</code>, 2010–2018) are modest in size because they inherit the pre-registered 216-day cadence of <a href="../solar-cycles/">Case Study 5</a>; they quantify methodological behaviour cleanly but are not a dense cross-calibration over every solar-cycle phase.
+2. When building disc-integrated time series from <code>magnetic_structure.active_unsigned_flux_mx</code>, inspect <code>quality_flags</code> so <code>model_withheld</code> dates (especially limb-touching super-HARPs) are recorded as <code>NaN</code> rather than zero, and note that <code>141 / 188</code> active slots omit one or more near-limb HARPs via partial withholding.
+3. Because <code>mean_gradient_g_mm</code> averages <span class="arithmatex">\(|\nabla_h B_z|\)</span> over the full rectangular HARP ROI rather than the PIL alone, its Hale-class contrast (<code>1.25×</code>) is substantially smaller than <code>strong_pil_length_mm</code> (<code>11.0×</code>) or <code>near_strong_pil_flux_mx</code> (<code>8.2×</code>).</p>
+<p><a href="../../assets/cross-catalog-matched-groups.csv">Download matched 66-group table (CSV)</a> · <a href="../../assets/cross-catalog-results.json">Download complete statistics &amp; audit (JSON)</a> · <a href="../../assets/cross-catalog-analysis/">Download analysis &amp; figure script (Python)</a> · <a href="../../assets/solar-cycles-spots.csv">Tier-2 U-Net spots (CSV)</a> · <a href="../../assets/solar-cycles-regions.csv">Tier-1 HARP table (CSV)</a></p>
+<p><strong>References.</strong>
+- C. J. Schrijver (2007), <a href="https://doi.org/10.1086/511857">A Characteristic Magnetic Field Pattern Associated with All Major Solar Flares and Its Use in Flare Forecasting</a>, <em>ApJ</em> 655, L117–L120.
+- L. A. Balmaceda, S. K. Solanki, N. A. Krivova, &amp; S. Foster (2009), <a href="https://doi.org/10.1029/2009JA014299">A homogeneous database of sunspot areas covering more than 130 years</a>, <em>J. Geophys. Res.</em> 114, A07104.
+- F. Clette &amp; L. Lefèvre (2015), SILSO World Data Center (2010–2025), <a href="https://doi.org/10.24414/qnza-ac80">Sunspot Number Version 2.0</a>, Royal Observatory of Belgium.
+- D. H. Hathaway (2015), <a href="https://doi.org/10.1007/lrsp-2015-4">The Solar Cycle</a>, <em>Living Reviews in Solar Physics</em> 12, 4.
+- T. Baranyi, L. Győri, &amp; A. Ludmány (2016), <a href="https://arxiv.org/abs/1606.00669">On-line Tools for Solar Data Compiled at the Debrecen Observatory and Their Extensions with the Greenwich Sunspot Data</a>, <em>Solar Physics</em> 291, 3081–3102.
+- L. Győri, A. Ludmány, &amp; T. Baranyi (2017), <a href="https://doi.org/10.1093/mnras/stw2667">Comparative analysis of Debrecen sunspot catalogues</a>, <em>MNRAS</em> 465, 1259–1273.
+- NOAA Space Weather Prediction Center (SWPC), <em>Solar Region Summaries (SRS)</em>, 2010–2025.</p>
+<p>Observations courtesy of NASA/SDO and the HMI science team, Debrecen Heliophysical Observatory, NOAA/SWPC, and WDC-SILSO (Royal Observatory of Belgium).</p>
+<p><a href="../">All case studies</a> · <a href="../spot-scaling/">← Sunspot scaling: Magnetic flux, darkness, morphology, and foreshortening</a> · <a href="../../science/">Next → Scientific methods</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      SSC core © 2026 Norbert G. Gyenge · <a href='https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/'>BSD-2-Clause and model terms</a> · Solar observations courtesy of NASA/SDO and the HMI science team
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.sections","navigation.indexes","navigation.top","content.code.copy","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      
+      
+        <script src="../../assets/ssc.js"></script>
+      
+    
+  </body>
+</html>

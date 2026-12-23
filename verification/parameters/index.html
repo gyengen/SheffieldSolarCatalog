@@ -325,6 +325,8 @@
       
         
       
+        
+      
     
     
     
@@ -1192,6 +1194,8 @@
       
         
       
+        
+      
     
     
     
@@ -1395,6 +1399,33 @@
     
   
   6. Sunspot scaling: Magnetic flux, darkness, morphology, and foreshortening
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gallery/cross-catalog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  7. Cross-catalogue comparison: Debrecen, NOAA/SWPC, and WDC-SILSO
 
     
   </span>
@@ -3161,17 +3192,17 @@
 <tr>
 <td>Spot &amp; umbra catalogue (<code>catalog.*</code>)</td>
 <td style="text-align: right;"><strong>70</strong></td>
+<td style="text-align: right;">23</td>
 <td style="text-align: right;">20</td>
-<td style="text-align: right;">22</td>
-<td style="text-align: right;">16</td>
+<td style="text-align: right;">15</td>
 <td style="text-align: right;">12</td>
 </tr>
 <tr>
 <td><code>magnetic_structure</code> (potential-field model)</td>
 <td style="text-align: right;"><strong>17</strong></td>
+<td style="text-align: right;">8</td>
 <td style="text-align: right;">5</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
 <td style="text-align: right;">3</td>
 </tr>
 <tr>
@@ -3193,9 +3224,9 @@
 <tr>
 <td><strong>Total tracked parameters</strong></td>
 <td style="text-align: right;"><strong>110</strong></td>
-<td style="text-align: right;"><strong>28</strong></td>
-<td style="text-align: right;"><strong>38</strong></td>
-<td style="text-align: right;"><strong>28</strong></td>
+<td style="text-align: right;"><strong>34</strong></td>
+<td style="text-align: right;"><strong>34</strong></td>
+<td style="text-align: right;"><strong>26</strong></td>
 <td style="text-align: right;"><strong>16</strong></td>
 </tr>
 </tbody>
@@ -3320,20 +3351,20 @@
 <tr>
 <td><code>lat_deg</code></td>
 <td>Literature sanity check</td>
-<td><a href="../../gallery/noaa-13354-growth/">Case Study 2</a>, <a href="../../gallery/solar-cycles/">5</a></td>
-<td>Reproduced Spörer’s butterfly equatorward drift across Cycles 24 (<code>-1.53 ± 0.23 °/yr</code>) and 25 (<code>-2.32 ± 0.39 °/yr</code>) across 466 spots (Hathaway 2015); WCS parity verified in <a href="../../VERIFICATION/">Verification</a>.</td>
+<td><a href="../../gallery/noaa-13354-growth/">Case Study 2</a>, <a href="../../gallery/solar-cycles/">5</a>, <a href="../../gallery/cross-catalog/">7</a></td>
+<td>Reproduced Spörer’s butterfly drift across Cycles 24 (<code>-1.53 ± 0.23 °/yr</code>) and 25 (<code>-2.32 ± 0.39 °/yr</code>, <span class="arithmatex">\(N = 466\)</span>; Hathaway 2015) and agrees with Debrecen HMIDD (<code>-0.11°</code>, MAD <code>0.18°</code>, <span class="arithmatex">\(N = 17\)</span>), DPD (<code>-0.01°</code>, <span class="arithmatex">\(N = 26\)</span>), and NOAA SRS (<span class="arithmatex">\(r = 0.993\)</span>, <span class="arithmatex">\(N = 61\)</span>).</td>
 </tr>
 <tr>
 <td><code>lon_deg</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Carrington longitude (including <code>HGLN_OBS</code> parallax fix) verified against SunPy to machine precision (<code>-0.0034°</code> median SDO parallax offset vs. geocentric <code>L0 + lcm_deg</code> across 466 spots).</td>
+<td>Literature sanity check</td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/cross-catalog/">Case Study 7</a></td>
+<td>Observer-corrected Carrington longitude agrees with SunPy (<code>-0.0034°</code> SDO parallax) and independently with Debrecen HMIDD at <code>0.01 min</code> cadence (<code>+0.17°</code> median, <code>0.32°</code> MAD, <span class="arithmatex">\(N = 17\)</span>), DPD (<code>+0.29°</code>, <code>0.45°</code> MAD, <span class="arithmatex">\(N = 26\)</span>), and NOAA SRS (<code>-0.28°</code>, <code>1.36°</code> MAD, <span class="arithmatex">\(N = 61\)</span>); modest matched sample, with <code>3°–4°</code> grouping-boundary shifts on 3 dispersed HMIDD groups.</td>
 </tr>
 <tr>
 <td><code>lcm_deg</code></td>
 <td>Literature sanity check</td>
-<td><a href="../../gallery/solar-cycles/">Case Study 5</a>, <a href="../../gallery/spot-scaling/">6</a></td>
-<td>Stonyhurst central-meridian distance reproduced spot-level Hale’s polarity law (<code>31/33 = 93.9%</code>), area foreshortening invariance (<span class="arithmatex">\(\rho = +0.069\)</span>, <span class="arithmatex">\(p = 0.46\)</span>), and East–West symmetry within $</td>
+<td><a href="../../gallery/solar-cycles/">Case Study 5</a>, <a href="../../gallery/spot-scaling/">6</a>, <a href="../../gallery/cross-catalog/">7</a></td>
+<td>Stonyhurst central-meridian distance reproduced spot-level Hale’s law (<code>31/33 = 93.9%</code>), area foreshortening invariance (<span class="arithmatex">\(p = 0.46\)</span>), E–W symmetry (<span class="arithmatex">\(p = 0.34\)</span>), and co-temporal HMIDD agreement (<code>+0.27°</code> median, <span class="arithmatex">\(r = 0.9994\)</span>, <span class="arithmatex">\(N = 17\)</span>).</td>
 </tr>
 <tr>
 <td><code>x_arcsec</code></td>
@@ -3349,9 +3380,9 @@
 </tr>
 <tr>
 <td><code>r_arcsec</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Radial disc distance verified in geometry tests.</td>
+<td>Literature sanity check</td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/cross-catalog/">Case Study 7</a></td>
+<td>Combined with <code>limb_distance_arcsec</code> as <span class="arithmatex">\(r_{\mathrm{arcsec}} / (r_{\mathrm{arcsec}} + d_{\mathrm{limb}})\)</span>, agrees with Debrecen HMIDD <span class="arithmatex">\(r/R_\odot\)</span> (<code>-0.0013</code> median, <code>RMSD 0.023</code>, <span class="arithmatex">\(r = 0.9954\)</span>, <span class="arithmatex">\(N = 17\)</span>) and DPD (<code>-0.0082</code>, <span class="arithmatex">\(r = 0.9842\)</span>, <span class="arithmatex">\(N = 26\)</span>) across <code>0.25–0.95 R_⊙</code> (modest matched sample).</td>
 </tr>
 <tr>
 <td><code>theta_deg</code></td>
@@ -3367,9 +3398,9 @@
 </tr>
 <tr>
 <td><code>limb_distance_arcsec</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Distance to the solar limb; needs published near-limb study comparison.</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/cross-catalog/">Case Study 7</a></td>
+<td>Cross-checked via <span class="arithmatex">\(r_{\mathrm{arcsec}} / (r_{\mathrm{arcsec}} + d_{\mathrm{limb}})\)</span> agreement with Debrecen HMIDD (<code>-0.0013</code> median, <span class="arithmatex">\(r = 0.9954\)</span>, <span class="arithmatex">\(N = 17\)</span>) and DPD (<span class="arithmatex">\(r = 0.9842\)</span>, <span class="arithmatex">\(N = 26\)</span>) up to <span class="arithmatex">\(r/R_\odot \approx 0.95\)</span>; tests geometric consistency across catalogues rather than a single ground-truth limb definition.</td>
 </tr>
 <tr>
 <td><code>x_px</code></td>
@@ -3399,8 +3430,8 @@
 <tr>
 <td><code>area_msh</code></td>
 <td>Literature sanity check</td>
-<td><a href="../../gallery/noaa-13354-growth/">Case Study 2</a>, <a href="../../gallery/solar-cycles/">5</a>, <a href="../../gallery/spot-scaling/">6</a></td>
-<td>Reproduced Muraközy et al. (2014) growth profile, two-cycle active flux tracking (<span class="arithmatex">\(r = 0.85\)</span>), Mandal et al. (2021) largest-spot dominance (<span class="arithmatex">\(R = 0.589\)</span> vs. <code>0.59</code>), and foreshortening invariance above <code>5 MSH</code> (<span class="arithmatex">\(p = 0.67\)</span>).</td>
+<td><a href="../../gallery/noaa-13354-growth/">Case Study 2</a>, <a href="../../gallery/solar-cycles/">5</a>, <a href="../../gallery/spot-scaling/">6</a>, <a href="../../gallery/cross-catalog/">7</a></td>
+<td>Reproduced Muraközy et al. (2014) growth, flux tracking (<span class="arithmatex">\(r = 0.85\)</span>), Mandal et al. (2021) group dominance (<span class="arithmatex">\(R = 0.589\)</span>), foreshortening invariance (<span class="arithmatex">\(p = 0.67\)</span>), WDC-SILSO <span class="arithmatex">\(S_N\)</span> tracking (<span class="arithmatex">\(r = 0.898\)</span>, <span class="arithmatex">\(N = 26\)</span>), and linear cross-catalogue correlation (<span class="arithmatex">\(r = 0.934–0.983\)</span>; absolute scale catalogue-dependent: <code>0.95×</code> NOAA, <code>0.65×</code> HMIDD, <code>0.62×</code> DPD).</td>
 </tr>
 <tr>
 <td><code>area_deg2</code></td>
@@ -3477,8 +3508,8 @@
 <tr>
 <td><code>umbra_fraction</code></td>
 <td>Literature sanity check</td>
-<td><a href="../../gallery/solar-cycles/">Case Study 5</a></td>
-<td>Reproduced cycle-to-cycle invariance (<code>0.211</code> C24 vs. <code>0.222</code> C25 for spots <span class="arithmatex">\(\ge 100\,\mathrm{MSH}\)</span>, <span class="arithmatex">\(N = 209\)</span>) and size decrease (<span class="arithmatex">\(\rho = -0.716\)</span>) against Hathaway (2013), Carrasco et al. (2018), and Jha et al. (2019); adaptive K-means offset on small spots <code>&lt; 20 MSH</code> documented.</td>
+<td><a href="../../gallery/solar-cycles/">Case Study 5</a>, <a href="../../gallery/cross-catalog/">7</a></td>
+<td>Reproduced cycle-to-cycle invariance (<code>0.211</code> C24 vs. <code>0.222</code> C25 for spots <span class="arithmatex">\(\ge 100\,\mathrm{MSH}\)</span>, <span class="arithmatex">\(N = 209\)</span>) and size decrease (<span class="arithmatex">\(\rho = -0.716\)</span>); mature group umbral areas converge within ~1% of both HMIDD (<code>1.01×</code>) and DPD (<code>1.01×</code>), while catalogue-dependent penumbral boundaries shift absolute <span class="arithmatex">\(A_u / A_{\mathrm{ws}}\)</span> (<code>DPD 0.142 → HMIDD 0.206 → SSC 0.277</code> across 17 common groups).</td>
 </tr>
 <tr>
 <td><code>has_umbra</code></td>
@@ -3729,8 +3760,8 @@
 <tr>
 <td><code>active_unsigned_flux_mx</code></td>
 <td>Literature sanity check</td>
-<td><a href="../../gallery/flux-scaling/">Case Study 4</a>, <a href="../../gallery/solar-cycles/">5</a></td>
-<td>Matches independent HMI vector SHARP <code>USFLUX</code> to 3.4% (median <code>0.97×</code>, <span class="arithmatex">\(r = 0.98\)</span>), reproduces James et al. (2024) <span class="arithmatex">\(\Phi\)</span>–<span class="arithmatex">\(d\)</span> and <span class="arithmatex">\(h_{1.5}\)</span>–<span class="arithmatex">\(\Phi\)</span> scaling, and tracks Solar Cycles 24 &amp; 25 timing and U-Net sunspot area (<span class="arithmatex">\(r = 0.85\)</span>) across 212 rotations.</td>
+<td><a href="../../gallery/flux-scaling/">Case Study 4</a>, <a href="../../gallery/solar-cycles/">5</a>, <a href="../../gallery/cross-catalog/">7</a></td>
+<td>Matches HMI vector SHARP <code>USFLUX</code> to 3.4% (<span class="arithmatex">\(r = 0.98\)</span>), reproduces James et al. (2024) scaling, tracks WDC-SILSO V2.0 daily <span class="arithmatex">\(S_N\)</span> across Cycles 24 &amp; 25 (<span class="arithmatex">\(r = 0.838\)</span>, <span class="arithmatex">\(\rho = 0.886\)</span> over <span class="arithmatex">\(N = 193\)</span> non-withheld slots; <code>15</code> all-withheld slots audited as <code>NaN</code>), correlates with DPD area (log–log <span class="arithmatex">\(r = 0.810\)</span>, <span class="arithmatex">\(N = 275\)</span>), and separates NOAA Hale classes (<span class="arithmatex">\(8.3\times\)</span>, <span class="arithmatex">\(H = 116.6\)</span>).</td>
 </tr>
 <tr>
 <td><code>active_positive_flux_mx</code></td>
@@ -3752,15 +3783,15 @@
 </tr>
 <tr>
 <td><code>strong_pil_length_mm</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
+<td>Literature sanity check</td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/cross-catalog/">Case Study 7</a></td>
 <td>Fine-scale ($</td>
 </tr>
 <tr>
 <td><code>near_strong_pil_flux_mx</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Flux within 15 Mm of strong PIL; candidate for flare-productivity comparison (operational analogue of Schrijver <span class="arithmatex">\(R\)</span>).</td>
+<td>Literature sanity check</td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/cross-catalog/">Case Study 7</a></td>
+<td>Operational analogue of Schrijver (2007)’s <span class="arithmatex">\(R\)</span> (flux within <code>15 Mm</code> of strong PIL): monotonically separates NOAA Hale classes (<span class="arithmatex">\(N = 404\)</span>, <span class="arithmatex">\(H = 131.8\)</span>, <span class="arithmatex">\(p = 2.2 \times 10^{-28}\)</span>, <code>8.2×</code> jump <code>3.14 → 25.65 × 10²¹ Mx</code>; <code>8.4×</code> for $</td>
 </tr>
 <tr>
 <td><code>tilt_deg</code></td>
@@ -3782,9 +3813,9 @@
 </tr>
 <tr>
 <td><code>mean_gradient_g_mm</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Mean horizontal gradient of unsmoothed <span class="arithmatex">\(B_z\)</span> over ROI.</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/cross-catalog/">Case Study 7</a></td>
+<td>Mean horizontal gradient of unsmoothed <span class="arithmatex">\(B_z\)</span> over the HARP ROI monotonically separates NOAA Hale classes (<span class="arithmatex">\(N = 404\)</span>, <span class="arithmatex">\(H = 85.8\)</span>, <span class="arithmatex">\(p = 1.8 \times 10^{-18}\)</span>, <code>39.8 → 49.6 G/Mm</code>, <code>1.25×</code>; Schrijver 2007); dynamic range is compressed by full-ROI quiet-Sun averaging compared with PIL-restricted metrics.</td>
 </tr>
 <tr>
 <td><code>valid_fraction</code></td>
@@ -3801,13 +3832,13 @@
 <tr>
 <td><code>latitude_deg</code></td>
 <td>Literature sanity check</td>
-<td><a href="../../gallery/solar-cycles/">Case Study 5</a></td>
-<td>Remapped plane centre Stonyhurst latitude reproduced Spörer’s butterfly diagram &amp; equatorward drift across Cycles 24 (<code>-1.63 ± 0.11 °/yr</code>) and 25 (<code>-1.96 ± 0.21 °/yr</code>, <span class="arithmatex">\(N = 1,045\)</span>; Hathaway 2015).</td>
+<td><a href="../../gallery/solar-cycles/">Case Study 5</a>, <a href="../../gallery/cross-catalog/">7</a></td>
+<td>Remapped plane centre Stonyhurst latitude reproduced Spörer’s butterfly diagram &amp; equatorward drift across Cycles 24 (<code>-1.63 ± 0.11 °/yr</code>) and 25 (<code>-1.96 ± 0.21 °/yr</code>, <span class="arithmatex">\(N = 1,045\)</span>; Hathaway 2015) and agrees with Debrecen DPD (<code>+0.01°</code> median, <span class="arithmatex">\(r = 0.990\)</span>, <span class="arithmatex">\(N = 408\)</span>).</td>
 </tr>
 <tr>
 <td><code>longitude_deg</code></td>
 <td>Identifier / metadata</td>
-<td><a href="../../gallery/solar-cycles/">Case Study 5</a></td>
+<td><a href="../../gallery/solar-cycles/">Case Study 5</a>, <a href="../../gallery/cross-catalog/">7</a></td>
 <td>Remapped plane centre Stonyhurst longitude (used for $</td>
 </tr>
 <tr>
@@ -3984,7 +4015,7 @@
 </table>
 <hr />
 <h2 id="contributing-a-parameter-check">Contributing a parameter check<a class="headerlink" href="#contributing-a-parameter-check" title="Permanent link">&para;</a></h2>
-<p>New sanity checks against published literature are welcome under the same scientific standards as <a href="../../gallery/">Case Studies 1–6</a>: verify the original paper’s definitions directly, document observation selection before checking agreement, report discrepancies openly, and record the exact SSC version, commit, and inputs. See <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md">Contributing</a> and <a href="../../ai/agents/">3. Guidance for AI agents</a>.</p>
+<p>New sanity checks against published literature are welcome under the same scientific standards as <a href="../../gallery/">Case Studies 1–7</a>: verify the original paper’s definitions directly, document observation selection before checking agreement, report discrepancies openly, and record the exact SSC version, commit, and inputs. See <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md">Contributing</a> and <a href="../../ai/agents/">3. Guidance for AI agents</a>.</p>
 <p><a href="../">Verification overview</a> · <a href="../../KNOWN_ISSUES/">← Known limitations</a></p>
 
 

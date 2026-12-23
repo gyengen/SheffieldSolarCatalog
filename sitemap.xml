@@ -82,10 +82,16 @@
         <loc>https://gyengen.github.io/SheffieldSolarCatalog/api/types/</loc>
       </url>
       <url>
+        <loc>https://gyengen.github.io/SheffieldSolarCatalog/assets/cross-catalog-analysis/</loc>
+      </url>
+      <url>
         <loc>https://gyengen.github.io/SheffieldSolarCatalog/gallery/</loc>
       </url>
       <url>
         <loc>https://gyengen.github.io/SheffieldSolarCatalog/gallery/01_catalogue/</loc>
+      </url>
+      <url>
+        <loc>https://gyengen.github.io/SheffieldSolarCatalog/gallery/cross-catalog/</loc>
       </url>
       <url>
         <loc>https://gyengen.github.io/SheffieldSolarCatalog/gallery/flux-scaling/</loc>
