@@ -321,6 +321,8 @@
       
         
       
+        
+      
     
     
     
@@ -1184,6 +1186,8 @@
       
         
       
+        
+      
     
     
     
@@ -1333,6 +1337,33 @@
     
   
   4. Magnetic flux, polarity separation, and critical height
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gallery/solar-cycles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  5. Two solar cycles: Butterfly diagram, Hale's law, and Joy's law
 
     
   </span>
@@ -3099,18 +3130,18 @@
 <tr>
 <td>Spot &amp; umbra catalogue (<code>catalog.*</code>)</td>
 <td style="text-align: right;"><strong>70</strong></td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">32</td>
-<td style="text-align: right;">24</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">23</td>
 <td style="text-align: right;">12</td>
 </tr>
 <tr>
 <td><code>magnetic_structure</code> (potential-field model)</td>
 <td style="text-align: right;"><strong>17</strong></td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">8</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
 <td style="text-align: right;">2</td>
-<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
 </tr>
 <tr>
 <td><code>potential_field</code> (elevated profiles)</td>
@@ -3131,14 +3162,14 @@
 <tr>
 <td><strong>Total tracked parameters</strong></td>
 <td style="text-align: right;"><strong>110</strong></td>
-<td style="text-align: right;"><strong>8</strong></td>
-<td style="text-align: right;"><strong>49</strong></td>
-<td style="text-align: right;"><strong>36</strong></td>
-<td style="text-align: right;"><strong>17</strong></td>
+<td style="text-align: right;"><strong>15</strong></td>
+<td style="text-align: right;"><strong>44</strong></td>
+<td style="text-align: right;"><strong>35</strong></td>
+<td style="text-align: right;"><strong>16</strong></td>
 </tr>
 </tbody>
 </table>
-<p><em>Note: <a href="../../gallery/noaa-13354/">Case Study 1</a> (Abramenko &amp; Suleymanova 2026) reproduced NOAA 13354’s unsigned magnetic flux (&gt; 18 G) and spatial autocorrelation using SSC-prepared magnetograms with separate analysis code; because it did not test SSC’s segmented spot-mask columns directly, spot-level magnetic columns remain marked as not yet tested against literature.</em></p>
+<p><em>Note: <a href="../../gallery/noaa-13354/">Case Study 1</a> (Abramenko &amp; Suleymanova 2026) reproduced NOAA 13354’s unsigned magnetic flux (&gt; 18 G) and spatial autocorrelation using SSC-prepared magnetograms with separate analysis code; spot-level <code>signed_flux_mx</code> was subsequently tested directly in <a href="../../gallery/solar-cycles/">Case Study 5</a> via Hale’s polarity law.</em></p>
 <hr />
 <h2 id="spot-and-umbra-catalogue-70-columns">Spot and umbra catalogue (70 columns)<a class="headerlink" href="#spot-and-umbra-catalogue-70-columns" title="Permanent link">&para;</a></h2>
 <h3 id="identifiers-and-provenance-15">Identifiers and provenance (15)<a class="headerlink" href="#identifiers-and-provenance-15" title="Permanent link">&para;</a></h3>
@@ -3167,19 +3198,19 @@
 <tr>
 <td><code>time</code></td>
 <td>Identifier / metadata</td>
-<td><a href="../../gallery/noaa-13354/">Case Study 1</a>, <a href="../../gallery/noaa-13354-growth/">2</a></td>
+<td><a href="../../gallery/noaa-13354/">Case Study 1</a>, <a href="../../gallery/noaa-13354-growth/">2</a>, <a href="../../gallery/solar-cycles/">5</a></td>
 <td>Exposure UTC timestamp (<code>DATE-OBS</code>).</td>
 </tr>
 <tr>
 <td><code>noaa</code></td>
 <td>Identifier / metadata</td>
-<td><a href="../../gallery/noaa-13354/">Case Study 1</a>, <a href="../../gallery/noaa-13354-growth/">2</a>, <a href="../../gallery/modelling/">3</a></td>
+<td><a href="../../gallery/noaa-13354/">Case Study 1</a>, <a href="../../gallery/noaa-13354-growth/">2</a>, <a href="../../gallery/modelling/">3</a>, <a href="../../gallery/solar-cycles/">5</a></td>
 <td>NOAA active-region number from HARP metadata.</td>
 </tr>
 <tr>
 <td><code>harpnum</code></td>
 <td>Identifier / metadata</td>
-<td><a href="../../gallery/noaa-13354/">Case Study 1</a>, <a href="../../gallery/noaa-13354-growth/">2</a>, <a href="../../gallery/modelling/">3</a></td>
+<td><a href="../../gallery/noaa-13354/">Case Study 1</a>, <a href="../../gallery/noaa-13354-growth/">2</a>, <a href="../../gallery/modelling/">3</a>, <a href="../../gallery/solar-cycles/">5</a></td>
 <td>HMI Active Region Patch identifier.</td>
 </tr>
 <tr>
@@ -3258,8 +3289,8 @@
 <tr>
 <td><code>lat_deg</code></td>
 <td>Literature sanity check</td>
-<td><a href="../../gallery/noaa-13354-growth/">Case Study 2</a></td>
-<td>Used to isolate NOAA 13354 from neighbouring NOAA 13351; WCS parity verified in <a href="../../VERIFICATION/">Verification</a>.</td>
+<td><a href="../../gallery/noaa-13354-growth/">Case Study 2</a>, <a href="../../gallery/solar-cycles/">5</a></td>
+<td>Reproduced Spörer’s butterfly equatorward drift across Cycles 24 (<code>-1.53 ± 0.23 °/yr</code>) and 25 (<code>-2.32 ± 0.39 °/yr</code>) across 466 spots (Hathaway 2015); WCS parity verified in <a href="../../VERIFICATION/">Verification</a>.</td>
 </tr>
 <tr>
 <td><code>lon_deg</code></td>
@@ -3269,9 +3300,9 @@
 </tr>
 <tr>
 <td><code>lcm_deg</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Stonyhurst longitude verified against SunPy WCS.</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/solar-cycles/">Case Study 5</a></td>
+<td>Stonyhurst central-meridian distance reproduced spot-level Hale’s polarity law (<code>31/33 = 93.9%</code> Hale-obeying across Cycles 24 &amp; 25, <code>90.0%</code> agreement with magnetogram centroids); WCS parity verified in <a href="../../VERIFICATION/">Verification</a>.</td>
 </tr>
 <tr>
 <td><code>x_arcsec</code></td>
@@ -3299,9 +3330,9 @@
 </tr>
 <tr>
 <td><code>mu</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Foreshortening cosine <span class="arithmatex">\(\cos\theta\)</span> verified in geometry tests.</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/solar-cycles/">Case Study 5</a></td>
+<td>Foreshortening cosine <span class="arithmatex">\(\cos\theta\)</span> verified in geometry tests and used to confirm absence of centre-to-limb bias in <code>umbra_fraction</code> (<span class="arithmatex">\(\rho = -0.158\)</span>, <span class="arithmatex">\(p = 0.25\)</span> for <span class="arithmatex">\(\mu \ge 0.5\)</span>).</td>
 </tr>
 <tr>
 <td><code>limb_distance_arcsec</code></td>
@@ -3337,8 +3368,8 @@
 <tr>
 <td><code>area_msh</code></td>
 <td>Literature sanity check</td>
-<td><a href="../../gallery/noaa-13354-growth/">Case Study 2</a></td>
-<td>Summed group area reproduced Muraközy et al. (2014) asymmetric Gaussian growth profile on NOAA 13354 (RMSD 21.4 MSH, 1.9% of peak; decay phase not covered).</td>
+<td><a href="../../gallery/noaa-13354-growth/">Case Study 2</a>, <a href="../../gallery/solar-cycles/">5</a></td>
+<td>Reproduced Muraközy et al. (2014) growth profile on NOAA 13354 (RMSD 21.4 MSH) and tracked two-cycle disc active magnetic flux (<span class="arithmatex">\(r = 0.85\)</span>) across 2010–2025.</td>
 </tr>
 <tr>
 <td><code>area_deg2</code></td>
@@ -3373,8 +3404,8 @@
 <tr>
 <td><code>area_disagreement</code></td>
 <td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Relative difference between Jacobian and spherical-corner estimators.</td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/solar-cycles/">Case Study 5</a></td>
+<td>Relative difference between Jacobian and spherical-corner estimators (max <code>4.1 × 10⁻⁵</code> across 466 whole spots in 2010–2025).</td>
 </tr>
 <tr>
 <td><code>diameter_km</code></td>
@@ -3409,14 +3440,14 @@
 <tr>
 <td><code>umbra_count</code></td>
 <td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Number of child umbrae per spot; verified in segmentation tests.</td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/solar-cycles/">Case Study 5</a></td>
+<td>Number of child umbrae per spot; verified in segmentation tests (419 umbrae tracked across 27 solar-cycle snapshots).</td>
 </tr>
 <tr>
 <td><code>umbra_fraction</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Umbra-to-whole-spot area ratio; needs comparison with published umbra/penumbra ratio studies (e.g. Carrasco et al. / Hathaway).</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/solar-cycles/">Case Study 5</a></td>
+<td>Reproduced cycle-to-cycle invariance (<code>0.211</code> C24 vs. <code>0.222</code> C25 for spots <span class="arithmatex">\(\ge 100\,\mathrm{MSH}\)</span>, <span class="arithmatex">\(N = 209\)</span>) and size decrease (<span class="arithmatex">\(\rho = -0.716\)</span>) against Hathaway (2013), Carrasco et al. (2018), and Jha et al. (2019); adaptive K-means offset on small spots <code>&lt; 20 MSH</code> documented.</td>
 </tr>
 <tr>
 <td><code>has_umbra</code></td>
@@ -3499,9 +3530,9 @@
 </tr>
 <tr>
 <td><code>intensity_contrast</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Relative continuum contrast; candidate for published umbral-intensity vs. size/magnetic-field relations.</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/solar-cycles/">Case Study 5</a></td>
+<td>Relative continuum contrast reproduces expected darkening with increasing spot area (<span class="arithmatex">\(\rho = -0.329\)</span>, <span class="arithmatex">\(p = 1.5 \times 10^{-11}\)</span>, median <code>-0.300</code>, <span class="arithmatex">\(N = 399\)</span>).</td>
 </tr>
 <tr>
 <td><code>boundary_intensity</code></td>
@@ -3548,21 +3579,21 @@
 </tr>
 <tr>
 <td><code>signed_flux_mx</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Net signed flux inside spot/umbra mask.</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/solar-cycles/">Case Study 5</a></td>
+<td>Net signed flux inside spot masks reproduced Hale’s polarity law across Cycles 24 &amp; 25 (<code>31/33 = 93.9%</code> Hale-obeying bipolar spot groups, <code>90.0%</code> agreement with magnetogram centroids).</td>
 </tr>
 <tr>
 <td><code>unsigned_flux_mx</code></td>
 <td>Not yet tested</td>
 <td>—</td>
-<td>Total unsigned flux inside spot/umbra mask (Case Study 1 tested full-patch &gt; 18 G flux separately).</td>
+<td>Total unsigned flux inside spot/umbra mask (Case Study 1 tested full-patch &gt; 18 G flux separately; Case Study 5 verified <code>median |Bz| = 980 G</code> over 399 spots).</td>
 </tr>
 <tr>
 <td><code>flux_valid_fraction</code></td>
 <td>Not yet tested</td>
 <td>—</td>
-<td>Fraction of mask pixels meeting the radial-conversion cutoff (<code>mu &gt; 0.2</code>).</td>
+<td>Fraction of mask pixels meeting the radial-conversion cutoff (<code>mu &gt; 0.2</code>; <code>1.0</code> across all 466 spots in Case Study 5).</td>
 </tr>
 <tr>
 <td><code>magnetic_x_px</code></td>
@@ -3655,7 +3686,7 @@
 <tr>
 <td><code>polarity_separation_mm</code></td>
 <td>Literature sanity check</td>
-<td><a href="../../gallery/modelling/">Case Study 3</a>, <a href="../../gallery/flux-scaling/">4</a></td>
+<td><a href="../../gallery/modelling/">Case Study 3</a>, <a href="../../gallery/flux-scaling/">4</a>, <a href="../../gallery/solar-cycles/">5</a></td>
 <td>Directly validated across 28 bipolar ARs (<code>ssc 0.3.1.dev1+</code>, active-flux mask $</td>
 </tr>
 <tr>
@@ -3667,8 +3698,8 @@
 <tr>
 <td><code>active_unsigned_flux_mx</code></td>
 <td>Literature sanity check</td>
-<td><a href="../../gallery/flux-scaling/">Case Study 4</a></td>
-<td>Active-region photospheric unsigned flux (<code>ssc 0.3.2.dev1</code>, $</td>
+<td><a href="../../gallery/flux-scaling/">Case Study 4</a>, <a href="../../gallery/solar-cycles/">5</a></td>
+<td>Matches independent HMI vector SHARP <code>USFLUX</code> to 3.4% (median <code>0.97×</code>, <span class="arithmatex">\(r = 0.98\)</span>), reproduces James et al. (2024) <span class="arithmatex">\(\Phi\)</span>–<span class="arithmatex">\(d\)</span> and <span class="arithmatex">\(h_{1.5}\)</span>–<span class="arithmatex">\(\Phi\)</span> scaling, and tracks Solar Cycles 24 &amp; 25 timing and U-Net sunspot area (<span class="arithmatex">\(r = 0.85\)</span>) across 212 rotations.</td>
 </tr>
 <tr>
 <td><code>active_positive_flux_mx</code></td>
@@ -3702,9 +3733,9 @@
 </tr>
 <tr>
 <td><code>tilt_deg</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Bipolar tilt verified on controlled ramp; candidate for Joy’s law published-study check.</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/solar-cycles/">Case Study 5</a></td>
+<td>Directly reproduced Joy’s law across <span class="arithmatex">\(N = 410\)</span> Hale-obeying bipolar ARs ($\gamma = (24.7 \pm 3.3)^\circ \sin</td>
 </tr>
 <tr>
 <td><code>flux_imbalance</code></td>
@@ -3738,15 +3769,15 @@
 </tr>
 <tr>
 <td><code>latitude_deg</code></td>
-<td>Identifier / metadata</td>
-<td>—</td>
-<td>Remapped plane centre Stonyhurst latitude.</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/solar-cycles/">Case Study 5</a></td>
+<td>Remapped plane centre Stonyhurst latitude reproduced Spörer’s butterfly diagram &amp; equatorward drift across Cycles 24 (<code>-1.63 ± 0.11 °/yr</code>) and 25 (<code>-1.96 ± 0.21 °/yr</code>, <span class="arithmatex">\(N = 1,045\)</span>; Hathaway 2015).</td>
 </tr>
 <tr>
 <td><code>longitude_deg</code></td>
 <td>Identifier / metadata</td>
-<td>—</td>
-<td>Remapped plane centre Stonyhurst longitude.</td>
+<td><a href="../../gallery/solar-cycles/">Case Study 5</a></td>
+<td>Remapped plane centre Stonyhurst longitude (used for $</td>
 </tr>
 <tr>
 <td><code>step_mm</code></td>
@@ -3922,7 +3953,7 @@
 </table>
 <hr />
 <h2 id="contributing-a-parameter-check">Contributing a parameter check<a class="headerlink" href="#contributing-a-parameter-check" title="Permanent link">&para;</a></h2>
-<p>New sanity checks against published literature are welcome under the same scientific standards as <a href="../../gallery/">Case Studies 1–4</a>: verify the original paper’s definitions directly, document observation selection before checking agreement, report discrepancies openly, and record the exact SSC version, commit, and inputs. See <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md">Contributing</a> and <a href="../../ai/agents/">3. Guidance for AI agents</a>.</p>
+<p>New sanity checks against published literature are welcome under the same scientific standards as <a href="../../gallery/">Case Studies 1–5</a>: verify the original paper’s definitions directly, document observation selection before checking agreement, report discrepancies openly, and record the exact SSC version, commit, and inputs. See <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md">Contributing</a> and <a href="../../ai/agents/">3. Guidance for AI agents</a>.</p>
 <p><a href="../">Verification overview</a> · <a href="../../KNOWN_ISSUES/">← Known limitations</a></p>
 
 
