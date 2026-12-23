@@ -463,8 +463,6 @@
       
         
       
-        
-      
     
     
     
@@ -1915,8 +1913,6 @@
       
         
       
-        
-      
     
     
     
@@ -2031,33 +2027,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../gallery/02_validation/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  3. Checking measurements
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../KNOWN_ISSUES/" class="md-nav__link">
         
   
@@ -2065,7 +2034,7 @@
   <span class="md-ellipsis">
     
   
-  4. Known limitations
+  3. Known limitations
 
     
   </span>
@@ -2092,7 +2061,7 @@
   <span class="md-ellipsis">
     
   
-  5. Parameter validation
+  4. Parameter validation
 
     
   </span>
@@ -2854,7 +2823,7 @@ I_{\text{input}} = 0.25\,I_{\text{QS}} + \frac{0.35 - 0.25}{0.35}\,\max(I,\,0), 
 <p>We rejected that approach for a deliberate methodological reason: <strong>it bakes the U-Net's failure into the pipeline</strong>. Downstream patching accepts that the neural network has broken down inside dark umbrae and then tries to repair the damaged mask with heuristics—which risk filling real bright cavities enclosed by rings of smaller spots, missing open/non-enclosed limb dropouts, or blindly accepting non-sunspot dark artefacts.</p>
 <p>By contrast, <code>soft_25_35</code> removes the intensity collision <em>before</em> inference so the trained U-Net stays within its accepted operating behaviour and makes the full segmentation decision itself using spatial context (umbra, penumbra, and light-bridge structure). Every run records <code>input_umbra_floor = "soft_25_35"</code> in <code>model_info</code> for provenance.</p>
 <hr />
-<p><strong>See also:</strong> <a href="../../MODEL_CARD/">2. Sunspot segmentation</a> · <a href="../../KNOWN_ISSUES/">4. Known limitations</a> · <a href="../../guide/segmentation/#visualising-active-region-evolution">3. Inspect the segmentation</a></p>
+<p><strong>See also:</strong> <a href="../../MODEL_CARD/">2. Sunspot segmentation</a> · <a href="../../KNOWN_ISSUES/">3. Known limitations</a> · <a href="../../guide/segmentation/#visualising-active-region-evolution">3. Inspect the segmentation</a></p>
 
 
 
