@@ -1,0 +1,5720 @@
+{
+  "schema_version": 1,
+  "exit_code": 0,
+  "summary": [
+    {
+      "workload": "test_catalogue[1]",
+      "observations": 1,
+      "rounds": 3,
+      "median_seconds": 0.8800978409999516,
+      "iqr_seconds": 0.12113050800002156,
+      "min_seconds": 0.875055710999959,
+      "max_seconds": 1.0365630549999878,
+      "environment_consistent": true
+    },
+    {
+      "workload": "test_catalogue[5]",
+      "observations": 5,
+      "rounds": 3,
+      "median_seconds": 5.149278945999868,
+      "iqr_seconds": 1.3130300549997855,
+      "min_seconds": 4.750256808000131,
+      "max_seconds": 6.500963547999845,
+      "environment_consistent": true
+    },
+    {
+      "workload": "test_catalogue[10]",
+      "observations": 10,
+      "rounds": 3,
+      "median_seconds": 10.222142681999912,
+      "iqr_seconds": 0.9340910647500777,
+      "min_seconds": 9.830684977999908,
+      "max_seconds": 11.076139731000012,
+      "environment_consistent": true
+    }
+  ],
+  "runs": [
+    {
+      "workload": "test_catalogue[1]",
+      "seconds": 1.0365630549999878,
+      "round": 1,
+      "before": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": []
+        },
+        "available_ram_bytes": 8935890944,
+        "load_average": [
+          0.68798828125,
+          0.37109375,
+          0.1484375
+        ]
+      },
+      "after": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": []
+        },
+        "available_ram_bytes": 8937263104,
+        "load_average": [
+          0.71337890625,
+          0.3818359375,
+          0.1533203125
+        ]
+      },
+      "stages": {
+        "read": 0.01374222499998723,
+        "prepare_and_align": 0.06625724700006685,
+        "inference": 1.318999989052827e-05,
+        "segmentation": 0.07159152600002017,
+        "measure": 0.1802202380001745,
+        "products": 4.796999974132632e-06,
+        "potential_field": 0.22955986800002393
+      },
+      "output_bytes": 222449,
+      "peak_process_rss_bytes": 518504448,
+      "detections": {
+        "whole_spots": 1,
+        "unsplit": 0,
+        "umbrae": 1
+      },
+      "model": {
+        "architecture": "SYNTHETIC fixture threshold. No trained model.",
+        "device": "cpu",
+        "time_scale": "UTC",
+        "component_connectivity": 8,
+        "harp_member_codes": [
+          33,
+          34
+        ],
+        "area_method": "spherical_jacobian_v1",
+        "comparison_area_method": "spherical_corners_v1",
+        "umbra_refinement": {
+          "method": "K-means",
+          "reference_doi": "10.3847/1538-4357/ae22d6",
+          "clusters": 2,
+          "screen": "relative_contrast_v1",
+          "minimum_relative_contrast": 0.15,
+          "contrast": "(bright_mean - dark_mean) / bright_mean, positive bright mean required",
+          "intensity": "prepared continuum without quantisation",
+          "population": "finite foreground pixels per retained 8-connected spot, no background",
+          "solver": "global 1D squared-error minimum, lowest threshold on ties",
+          "umbra": "darker cluster intersected with the parent",
+          "unsplit": "retain whole spot only if invalid fit, insufficient contrast or no retained core",
+          "minimum_contour_area_pixels": 1.0,
+          "validation": "independent umbral boundary validation pending"
+        }
+      },
+      "settings": {
+        "version": "0.4.0.dev2",
+        "extrapolation": {
+          "heights_mm": [
+            0.0,
+            0.5,
+            1.0,
+            2.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0,
+            50.0,
+            75.0,
+            100.0
+          ],
+          "targets": [
+            "region",
+            "whole_spot",
+            "umbra"
+          ],
+          "columns": [
+            "mean_bz",
+            "mean_bh",
+            "mean_b",
+            "unsigned_flux_mx",
+            "energy_density"
+          ],
+          "save_cube": false,
+          "device": "auto"
+        },
+        "source_sha256": "07587a8df8763fe2d27548bf9811b6c41a905d26bc9a60ada84b4bc08c466ffe",
+        "start_utc": "2023-07-01T12:00:00",
+        "end_utc": "2023-07-01T13:00:00",
+        "cadence": 60,
+        "device": "cpu",
+        "formats": [
+          "csv",
+          "sqlite"
+        ],
+        "columns": "all",
+        "include_regions": true,
+        "full_disk": false,
+        "quality": "flag",
+        "source": "synthetic",
+        "style": null,
+        "harp_tolerance_minutes": 12.0,
+        "synthetic_cases": [
+          "standard"
+        ]
+      },
+      "inputs": [
+        {
+          "time": "2023-07-01 12:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "cf446ae894628b1d7aa32c0932c83b8d979db9c292866a997f73042a0a604076",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "b1a5ecdd4a4429124cc8d8aed4c0715f58941a2157fedea606cdbe60f912ce80",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "e02adabe37ed60eaa30c79d5ef8fb346605eaa435d6883bed67f57b20ddd9f24",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        }
+      ]
+    },
+    {
+      "workload": "test_catalogue[1]",
+      "seconds": 0.8800978409999516,
+      "round": 2,
+      "before": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": []
+        },
+        "available_ram_bytes": 8934301696,
+        "load_average": [
+          0.71337890625,
+          0.3818359375,
+          0.1533203125
+        ]
+      },
+      "after": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": []
+        },
+        "available_ram_bytes": 8938496000,
+        "load_average": [
+          0.71337890625,
+          0.3818359375,
+          0.1533203125
+        ]
+      },
+      "stages": {
+        "read": 0.016090847999976177,
+        "prepare_and_align": 0.06733939000014288,
+        "inference": 1.3850999948772369e-05,
+        "segmentation": 0.07874866399993152,
+        "measure": 0.16740715300011288,
+        "products": 3.795999873545952e-06,
+        "potential_field": 0.20830086999990272
+      },
+      "output_bytes": 222452,
+      "peak_process_rss_bytes": 518565888,
+      "detections": {
+        "whole_spots": 1,
+        "unsplit": 0,
+        "umbrae": 1
+      },
+      "model": {
+        "architecture": "SYNTHETIC fixture threshold. No trained model.",
+        "device": "cpu",
+        "time_scale": "UTC",
+        "component_connectivity": 8,
+        "harp_member_codes": [
+          33,
+          34
+        ],
+        "area_method": "spherical_jacobian_v1",
+        "comparison_area_method": "spherical_corners_v1",
+        "umbra_refinement": {
+          "method": "K-means",
+          "reference_doi": "10.3847/1538-4357/ae22d6",
+          "clusters": 2,
+          "screen": "relative_contrast_v1",
+          "minimum_relative_contrast": 0.15,
+          "contrast": "(bright_mean - dark_mean) / bright_mean, positive bright mean required",
+          "intensity": "prepared continuum without quantisation",
+          "population": "finite foreground pixels per retained 8-connected spot, no background",
+          "solver": "global 1D squared-error minimum, lowest threshold on ties",
+          "umbra": "darker cluster intersected with the parent",
+          "unsplit": "retain whole spot only if invalid fit, insufficient contrast or no retained core",
+          "minimum_contour_area_pixels": 1.0,
+          "validation": "independent umbral boundary validation pending"
+        }
+      },
+      "settings": {
+        "version": "0.4.0.dev2",
+        "extrapolation": {
+          "heights_mm": [
+            0.0,
+            0.5,
+            1.0,
+            2.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0,
+            50.0,
+            75.0,
+            100.0
+          ],
+          "targets": [
+            "region",
+            "whole_spot",
+            "umbra"
+          ],
+          "columns": [
+            "mean_bz",
+            "mean_bh",
+            "mean_b",
+            "unsigned_flux_mx",
+            "energy_density"
+          ],
+          "save_cube": false,
+          "device": "auto"
+        },
+        "source_sha256": "07587a8df8763fe2d27548bf9811b6c41a905d26bc9a60ada84b4bc08c466ffe",
+        "start_utc": "2023-07-01T12:00:00",
+        "end_utc": "2023-07-01T13:00:00",
+        "cadence": 60,
+        "device": "cpu",
+        "formats": [
+          "csv",
+          "sqlite"
+        ],
+        "columns": "all",
+        "include_regions": true,
+        "full_disk": false,
+        "quality": "flag",
+        "source": "synthetic",
+        "style": null,
+        "harp_tolerance_minutes": 12.0,
+        "synthetic_cases": [
+          "standard"
+        ]
+      },
+      "inputs": [
+        {
+          "time": "2023-07-01 12:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "cf446ae894628b1d7aa32c0932c83b8d979db9c292866a997f73042a0a604076",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "b1a5ecdd4a4429124cc8d8aed4c0715f58941a2157fedea606cdbe60f912ce80",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "e02adabe37ed60eaa30c79d5ef8fb346605eaa435d6883bed67f57b20ddd9f24",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        }
+      ]
+    },
+    {
+      "workload": "test_catalogue[1]",
+      "seconds": 0.875055710999959,
+      "round": 3,
+      "before": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": []
+        },
+        "available_ram_bytes": 8923459584,
+        "load_average": [
+          0.71337890625,
+          0.3818359375,
+          0.1533203125
+        ]
+      },
+      "after": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": []
+        },
+        "available_ram_bytes": 8921120768,
+        "load_average": [
+          0.71337890625,
+          0.3818359375,
+          0.1533203125
+        ]
+      },
+      "stages": {
+        "read": 0.023829600999988543,
+        "prepare_and_align": 0.059783273999983066,
+        "inference": 1.3890999980503693e-05,
+        "segmentation": 0.07213132199990469,
+        "measure": 0.11622835599996506,
+        "products": 3.6660001114796614e-06,
+        "potential_field": 0.2697173249998741
+      },
+      "output_bytes": 222453,
+      "peak_process_rss_bytes": 519700480,
+      "detections": {
+        "whole_spots": 1,
+        "unsplit": 0,
+        "umbrae": 1
+      },
+      "model": {
+        "architecture": "SYNTHETIC fixture threshold. No trained model.",
+        "device": "cpu",
+        "time_scale": "UTC",
+        "component_connectivity": 8,
+        "harp_member_codes": [
+          33,
+          34
+        ],
+        "area_method": "spherical_jacobian_v1",
+        "comparison_area_method": "spherical_corners_v1",
+        "umbra_refinement": {
+          "method": "K-means",
+          "reference_doi": "10.3847/1538-4357/ae22d6",
+          "clusters": 2,
+          "screen": "relative_contrast_v1",
+          "minimum_relative_contrast": 0.15,
+          "contrast": "(bright_mean - dark_mean) / bright_mean, positive bright mean required",
+          "intensity": "prepared continuum without quantisation",
+          "population": "finite foreground pixels per retained 8-connected spot, no background",
+          "solver": "global 1D squared-error minimum, lowest threshold on ties",
+          "umbra": "darker cluster intersected with the parent",
+          "unsplit": "retain whole spot only if invalid fit, insufficient contrast or no retained core",
+          "minimum_contour_area_pixels": 1.0,
+          "validation": "independent umbral boundary validation pending"
+        }
+      },
+      "settings": {
+        "version": "0.4.0.dev2",
+        "extrapolation": {
+          "heights_mm": [
+            0.0,
+            0.5,
+            1.0,
+            2.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0,
+            50.0,
+            75.0,
+            100.0
+          ],
+          "targets": [
+            "region",
+            "whole_spot",
+            "umbra"
+          ],
+          "columns": [
+            "mean_bz",
+            "mean_bh",
+            "mean_b",
+            "unsigned_flux_mx",
+            "energy_density"
+          ],
+          "save_cube": false,
+          "device": "auto"
+        },
+        "source_sha256": "07587a8df8763fe2d27548bf9811b6c41a905d26bc9a60ada84b4bc08c466ffe",
+        "start_utc": "2023-07-01T12:00:00",
+        "end_utc": "2023-07-01T13:00:00",
+        "cadence": 60,
+        "device": "cpu",
+        "formats": [
+          "csv",
+          "sqlite"
+        ],
+        "columns": "all",
+        "include_regions": true,
+        "full_disk": false,
+        "quality": "flag",
+        "source": "synthetic",
+        "style": null,
+        "harp_tolerance_minutes": 12.0,
+        "synthetic_cases": [
+          "standard"
+        ]
+      },
+      "inputs": [
+        {
+          "time": "2023-07-01 12:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "cf446ae894628b1d7aa32c0932c83b8d979db9c292866a997f73042a0a604076",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "b1a5ecdd4a4429124cc8d8aed4c0715f58941a2157fedea606cdbe60f912ce80",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "e02adabe37ed60eaa30c79d5ef8fb346605eaa435d6883bed67f57b20ddd9f24",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        }
+      ]
+    },
+    {
+      "workload": "test_catalogue[5]",
+      "seconds": 5.149278945999868,
+      "round": 1,
+      "before": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": []
+        },
+        "available_ram_bytes": 8915251200,
+        "load_average": [
+          0.75830078125,
+          0.40283203125,
+          0.1630859375
+        ]
+      },
+      "after": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": []
+        },
+        "available_ram_bytes": 8875171840,
+        "load_average": [
+          0.77783203125,
+          0.4130859375,
+          0.16796875
+        ]
+      },
+      "stages": {
+        "read": 0.09739039800047067,
+        "prepare_and_align": 0.30365133400005107,
+        "inference": 7.465199996659067e-05,
+        "segmentation": 0.3419593160003842,
+        "measure": 0.9333094060000349,
+        "products": 1.950000000761065e-05,
+        "potential_field": 1.4605015369995726
+      },
+      "output_bytes": 552414,
+      "peak_process_rss_bytes": 519987200,
+      "detections": {
+        "whole_spots": 5,
+        "unsplit": 0,
+        "umbrae": 5
+      },
+      "model": {
+        "architecture": "SYNTHETIC fixture threshold. No trained model.",
+        "device": "cpu",
+        "time_scale": "UTC",
+        "component_connectivity": 8,
+        "harp_member_codes": [
+          33,
+          34
+        ],
+        "area_method": "spherical_jacobian_v1",
+        "comparison_area_method": "spherical_corners_v1",
+        "umbra_refinement": {
+          "method": "K-means",
+          "reference_doi": "10.3847/1538-4357/ae22d6",
+          "clusters": 2,
+          "screen": "relative_contrast_v1",
+          "minimum_relative_contrast": 0.15,
+          "contrast": "(bright_mean - dark_mean) / bright_mean, positive bright mean required",
+          "intensity": "prepared continuum without quantisation",
+          "population": "finite foreground pixels per retained 8-connected spot, no background",
+          "solver": "global 1D squared-error minimum, lowest threshold on ties",
+          "umbra": "darker cluster intersected with the parent",
+          "unsplit": "retain whole spot only if invalid fit, insufficient contrast or no retained core",
+          "minimum_contour_area_pixels": 1.0,
+          "validation": "independent umbral boundary validation pending"
+        }
+      },
+      "settings": {
+        "version": "0.4.0.dev2",
+        "extrapolation": {
+          "heights_mm": [
+            0.0,
+            0.5,
+            1.0,
+            2.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0,
+            50.0,
+            75.0,
+            100.0
+          ],
+          "targets": [
+            "region",
+            "whole_spot",
+            "umbra"
+          ],
+          "columns": [
+            "mean_bz",
+            "mean_bh",
+            "mean_b",
+            "unsigned_flux_mx",
+            "energy_density"
+          ],
+          "save_cube": false,
+          "device": "auto"
+        },
+        "source_sha256": "07587a8df8763fe2d27548bf9811b6c41a905d26bc9a60ada84b4bc08c466ffe",
+        "start_utc": "2023-07-01T12:00:00",
+        "end_utc": "2023-07-01T17:00:00",
+        "cadence": 60,
+        "device": "cpu",
+        "formats": [
+          "csv",
+          "sqlite"
+        ],
+        "columns": "all",
+        "include_regions": true,
+        "full_disk": false,
+        "quality": "flag",
+        "source": "synthetic",
+        "style": null,
+        "harp_tolerance_minutes": 12.0,
+        "synthetic_cases": [
+          "standard",
+          "standard",
+          "standard",
+          "standard",
+          "standard"
+        ]
+      },
+      "inputs": [
+        {
+          "time": "2023-07-01 12:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "91dd337e6fdae1397d2ca1b04d2a8a285696d459b5e8657b1861ea888ea5b8c4",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "59d3cb1cfd3c031c6407844abf0abd0f31efe9e40ad52ab35464bf07448acdd5",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "7b18f37d8f0638ac088f4cee7341ca3a8b00256cddf24119de4d7467ca1d619b",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 13:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_13:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T13:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T13:00:00",
+              "time_utc": "2023-07-01T13:00:00",
+              "file": "synthetic.20230701_130000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "79cc41dec45f36d180e4c51c97616e292a7e2fa6184a2e844358bd9c6adcb654",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_13:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T13:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T13:00:00",
+              "time_utc": "2023-07-01T13:00:00",
+              "file": "synthetic.20230701_130000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "5945fa30d9e1bc5d7bf23c1dc5d2aeb9c420f82d2e87187a6cb48688384cd314",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_13:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T13:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T13:00:00",
+              "time_utc": "2023-07-01T13:00:00",
+              "file": "synthetic.20230701_130000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "1cd5fed3df5557a7d88e2d5fd0bbf5108fc97c388c7b67dabfbc0c3dad54b615",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 14:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_14:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T14:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T14:00:00",
+              "time_utc": "2023-07-01T14:00:00",
+              "file": "synthetic.20230701_140000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "db7f8cd20bb9f066500c8406d7cc897ec8cc88688a504aba5f2f7ce0026c721b",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_14:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T14:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T14:00:00",
+              "time_utc": "2023-07-01T14:00:00",
+              "file": "synthetic.20230701_140000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "e7891e6a8ac89d6c26ef8b00ee17b50a101bd4cfaeb8eb98f4a08836da8c6db2",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_14:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T14:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T14:00:00",
+              "time_utc": "2023-07-01T14:00:00",
+              "file": "synthetic.20230701_140000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "91063a81f22c686dff69268cb3432130b1146428d3add6ec6e231f890c9c5624",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 15:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_15:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T15:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T15:00:00",
+              "time_utc": "2023-07-01T15:00:00",
+              "file": "synthetic.20230701_150000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "119827411239f773b12a9a76846507351e6e53bbb84aedda82b7304662530817",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_15:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T15:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T15:00:00",
+              "time_utc": "2023-07-01T15:00:00",
+              "file": "synthetic.20230701_150000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "831c65bdc5a0f25de697c52babaaccddac26cb52a04af9bac45dc17f67a97e3f",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_15:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T15:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T15:00:00",
+              "time_utc": "2023-07-01T15:00:00",
+              "file": "synthetic.20230701_150000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "c2d628fabb92a06b140238aaf046ff552cdd064195550c05376e3b83a58eb7c3",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 16:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_16:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T16:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T16:00:00",
+              "time_utc": "2023-07-01T16:00:00",
+              "file": "synthetic.20230701_160000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "faa72a66a1c6505345b4705d08f9ac15a8b2b91cd79c12edbc77534f09df2b4a",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_16:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T16:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T16:00:00",
+              "time_utc": "2023-07-01T16:00:00",
+              "file": "synthetic.20230701_160000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "8e63920f7ebf4deeaed4122c29a4556a188b7971b681f7b021b6da9bedd91749",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_16:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T16:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T16:00:00",
+              "time_utc": "2023-07-01T16:00:00",
+              "file": "synthetic.20230701_160000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "af6f7869dcb5e2230fb8a2992fca858946ca6a8f046ee963c82106895c593f23",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        }
+      ]
+    },
+    {
+      "workload": "test_catalogue[5]",
+      "seconds": 6.500963547999845,
+      "round": 2,
+      "before": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": []
+        },
+        "available_ram_bytes": 8882823168,
+        "load_average": [
+          0.77783203125,
+          0.4130859375,
+          0.16796875
+        ]
+      },
+      "after": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": []
+        },
+        "available_ram_bytes": 8933158912,
+        "load_average": [
+          0.7958984375,
+          0.4228515625,
+          0.1728515625
+        ]
+      },
+      "stages": {
+        "read": 0.1230419979999624,
+        "prepare_and_align": 0.43652977100009593,
+        "inference": 8.783299995229754e-05,
+        "segmentation": 0.4932388520001041,
+        "measure": 1.4452958460005902,
+        "products": 2.143299980161828e-05,
+        "potential_field": 1.7696645180003543
+      },
+      "output_bytes": 552413,
+      "peak_process_rss_bytes": 519987200,
+      "detections": {
+        "whole_spots": 5,
+        "unsplit": 0,
+        "umbrae": 5
+      },
+      "model": {
+        "architecture": "SYNTHETIC fixture threshold. No trained model.",
+        "device": "cpu",
+        "time_scale": "UTC",
+        "component_connectivity": 8,
+        "harp_member_codes": [
+          33,
+          34
+        ],
+        "area_method": "spherical_jacobian_v1",
+        "comparison_area_method": "spherical_corners_v1",
+        "umbra_refinement": {
+          "method": "K-means",
+          "reference_doi": "10.3847/1538-4357/ae22d6",
+          "clusters": 2,
+          "screen": "relative_contrast_v1",
+          "minimum_relative_contrast": 0.15,
+          "contrast": "(bright_mean - dark_mean) / bright_mean, positive bright mean required",
+          "intensity": "prepared continuum without quantisation",
+          "population": "finite foreground pixels per retained 8-connected spot, no background",
+          "solver": "global 1D squared-error minimum, lowest threshold on ties",
+          "umbra": "darker cluster intersected with the parent",
+          "unsplit": "retain whole spot only if invalid fit, insufficient contrast or no retained core",
+          "minimum_contour_area_pixels": 1.0,
+          "validation": "independent umbral boundary validation pending"
+        }
+      },
+      "settings": {
+        "version": "0.4.0.dev2",
+        "extrapolation": {
+          "heights_mm": [
+            0.0,
+            0.5,
+            1.0,
+            2.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0,
+            50.0,
+            75.0,
+            100.0
+          ],
+          "targets": [
+            "region",
+            "whole_spot",
+            "umbra"
+          ],
+          "columns": [
+            "mean_bz",
+            "mean_bh",
+            "mean_b",
+            "unsigned_flux_mx",
+            "energy_density"
+          ],
+          "save_cube": false,
+          "device": "auto"
+        },
+        "source_sha256": "07587a8df8763fe2d27548bf9811b6c41a905d26bc9a60ada84b4bc08c466ffe",
+        "start_utc": "2023-07-01T12:00:00",
+        "end_utc": "2023-07-01T17:00:00",
+        "cadence": 60,
+        "device": "cpu",
+        "formats": [
+          "csv",
+          "sqlite"
+        ],
+        "columns": "all",
+        "include_regions": true,
+        "full_disk": false,
+        "quality": "flag",
+        "source": "synthetic",
+        "style": null,
+        "harp_tolerance_minutes": 12.0,
+        "synthetic_cases": [
+          "standard",
+          "standard",
+          "standard",
+          "standard",
+          "standard"
+        ]
+      },
+      "inputs": [
+        {
+          "time": "2023-07-01 12:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "91dd337e6fdae1397d2ca1b04d2a8a285696d459b5e8657b1861ea888ea5b8c4",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "59d3cb1cfd3c031c6407844abf0abd0f31efe9e40ad52ab35464bf07448acdd5",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "7b18f37d8f0638ac088f4cee7341ca3a8b00256cddf24119de4d7467ca1d619b",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 13:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_13:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T13:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T13:00:00",
+              "time_utc": "2023-07-01T13:00:00",
+              "file": "synthetic.20230701_130000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "79cc41dec45f36d180e4c51c97616e292a7e2fa6184a2e844358bd9c6adcb654",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_13:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T13:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T13:00:00",
+              "time_utc": "2023-07-01T13:00:00",
+              "file": "synthetic.20230701_130000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "5945fa30d9e1bc5d7bf23c1dc5d2aeb9c420f82d2e87187a6cb48688384cd314",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_13:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T13:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T13:00:00",
+              "time_utc": "2023-07-01T13:00:00",
+              "file": "synthetic.20230701_130000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "1cd5fed3df5557a7d88e2d5fd0bbf5108fc97c388c7b67dabfbc0c3dad54b615",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 14:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_14:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T14:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T14:00:00",
+              "time_utc": "2023-07-01T14:00:00",
+              "file": "synthetic.20230701_140000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "db7f8cd20bb9f066500c8406d7cc897ec8cc88688a504aba5f2f7ce0026c721b",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_14:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T14:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T14:00:00",
+              "time_utc": "2023-07-01T14:00:00",
+              "file": "synthetic.20230701_140000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "e7891e6a8ac89d6c26ef8b00ee17b50a101bd4cfaeb8eb98f4a08836da8c6db2",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_14:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T14:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T14:00:00",
+              "time_utc": "2023-07-01T14:00:00",
+              "file": "synthetic.20230701_140000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "91063a81f22c686dff69268cb3432130b1146428d3add6ec6e231f890c9c5624",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 15:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_15:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T15:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T15:00:00",
+              "time_utc": "2023-07-01T15:00:00",
+              "file": "synthetic.20230701_150000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "119827411239f773b12a9a76846507351e6e53bbb84aedda82b7304662530817",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_15:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T15:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T15:00:00",
+              "time_utc": "2023-07-01T15:00:00",
+              "file": "synthetic.20230701_150000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "831c65bdc5a0f25de697c52babaaccddac26cb52a04af9bac45dc17f67a97e3f",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_15:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T15:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T15:00:00",
+              "time_utc": "2023-07-01T15:00:00",
+              "file": "synthetic.20230701_150000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "c2d628fabb92a06b140238aaf046ff552cdd064195550c05376e3b83a58eb7c3",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 16:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_16:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T16:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T16:00:00",
+              "time_utc": "2023-07-01T16:00:00",
+              "file": "synthetic.20230701_160000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "faa72a66a1c6505345b4705d08f9ac15a8b2b91cd79c12edbc77534f09df2b4a",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_16:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T16:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T16:00:00",
+              "time_utc": "2023-07-01T16:00:00",
+              "file": "synthetic.20230701_160000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "8e63920f7ebf4deeaed4122c29a4556a188b7971b681f7b021b6da9bedd91749",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_16:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T16:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T16:00:00",
+              "time_utc": "2023-07-01T16:00:00",
+              "file": "synthetic.20230701_160000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "af6f7869dcb5e2230fb8a2992fca858946ca6a8f046ee963c82106895c593f23",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        }
+      ]
+    },
+    {
+      "workload": "test_catalogue[5]",
+      "seconds": 4.750256808000131,
+      "round": 3,
+      "before": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": []
+        },
+        "available_ram_bytes": 8923066368,
+        "load_average": [
+          0.7958984375,
+          0.4228515625,
+          0.1728515625
+        ]
+      },
+      "after": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": []
+        },
+        "available_ram_bytes": 8927748096,
+        "load_average": [
+          0.8125,
+          0.4326171875,
+          0.177734375
+        ]
+      },
+      "stages": {
+        "read": 0.08637622099968212,
+        "prepare_and_align": 0.3089217900001131,
+        "inference": 7.340000001931912e-05,
+        "segmentation": 0.34172526399970593,
+        "measure": 1.1322425099997417,
+        "products": 0.00014273399983721902,
+        "potential_field": 1.269379170000093
+      },
+      "output_bytes": 552415,
+      "peak_process_rss_bytes": 520048640,
+      "detections": {
+        "whole_spots": 5,
+        "unsplit": 0,
+        "umbrae": 5
+      },
+      "model": {
+        "architecture": "SYNTHETIC fixture threshold. No trained model.",
+        "device": "cpu",
+        "time_scale": "UTC",
+        "component_connectivity": 8,
+        "harp_member_codes": [
+          33,
+          34
+        ],
+        "area_method": "spherical_jacobian_v1",
+        "comparison_area_method": "spherical_corners_v1",
+        "umbra_refinement": {
+          "method": "K-means",
+          "reference_doi": "10.3847/1538-4357/ae22d6",
+          "clusters": 2,
+          "screen": "relative_contrast_v1",
+          "minimum_relative_contrast": 0.15,
+          "contrast": "(bright_mean - dark_mean) / bright_mean, positive bright mean required",
+          "intensity": "prepared continuum without quantisation",
+          "population": "finite foreground pixels per retained 8-connected spot, no background",
+          "solver": "global 1D squared-error minimum, lowest threshold on ties",
+          "umbra": "darker cluster intersected with the parent",
+          "unsplit": "retain whole spot only if invalid fit, insufficient contrast or no retained core",
+          "minimum_contour_area_pixels": 1.0,
+          "validation": "independent umbral boundary validation pending"
+        }
+      },
+      "settings": {
+        "version": "0.4.0.dev2",
+        "extrapolation": {
+          "heights_mm": [
+            0.0,
+            0.5,
+            1.0,
+            2.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0,
+            50.0,
+            75.0,
+            100.0
+          ],
+          "targets": [
+            "region",
+            "whole_spot",
+            "umbra"
+          ],
+          "columns": [
+            "mean_bz",
+            "mean_bh",
+            "mean_b",
+            "unsigned_flux_mx",
+            "energy_density"
+          ],
+          "save_cube": false,
+          "device": "auto"
+        },
+        "source_sha256": "07587a8df8763fe2d27548bf9811b6c41a905d26bc9a60ada84b4bc08c466ffe",
+        "start_utc": "2023-07-01T12:00:00",
+        "end_utc": "2023-07-01T17:00:00",
+        "cadence": 60,
+        "device": "cpu",
+        "formats": [
+          "csv",
+          "sqlite"
+        ],
+        "columns": "all",
+        "include_regions": true,
+        "full_disk": false,
+        "quality": "flag",
+        "source": "synthetic",
+        "style": null,
+        "harp_tolerance_minutes": 12.0,
+        "synthetic_cases": [
+          "standard",
+          "standard",
+          "standard",
+          "standard",
+          "standard"
+        ]
+      },
+      "inputs": [
+        {
+          "time": "2023-07-01 12:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "91dd337e6fdae1397d2ca1b04d2a8a285696d459b5e8657b1861ea888ea5b8c4",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "59d3cb1cfd3c031c6407844abf0abd0f31efe9e40ad52ab35464bf07448acdd5",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "7b18f37d8f0638ac088f4cee7341ca3a8b00256cddf24119de4d7467ca1d619b",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 13:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_13:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T13:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T13:00:00",
+              "time_utc": "2023-07-01T13:00:00",
+              "file": "synthetic.20230701_130000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "79cc41dec45f36d180e4c51c97616e292a7e2fa6184a2e844358bd9c6adcb654",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_13:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T13:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T13:00:00",
+              "time_utc": "2023-07-01T13:00:00",
+              "file": "synthetic.20230701_130000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "5945fa30d9e1bc5d7bf23c1dc5d2aeb9c420f82d2e87187a6cb48688384cd314",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_13:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T13:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T13:00:00",
+              "time_utc": "2023-07-01T13:00:00",
+              "file": "synthetic.20230701_130000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "1cd5fed3df5557a7d88e2d5fd0bbf5108fc97c388c7b67dabfbc0c3dad54b615",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 14:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_14:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T14:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T14:00:00",
+              "time_utc": "2023-07-01T14:00:00",
+              "file": "synthetic.20230701_140000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "db7f8cd20bb9f066500c8406d7cc897ec8cc88688a504aba5f2f7ce0026c721b",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_14:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T14:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T14:00:00",
+              "time_utc": "2023-07-01T14:00:00",
+              "file": "synthetic.20230701_140000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "e7891e6a8ac89d6c26ef8b00ee17b50a101bd4cfaeb8eb98f4a08836da8c6db2",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_14:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T14:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T14:00:00",
+              "time_utc": "2023-07-01T14:00:00",
+              "file": "synthetic.20230701_140000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "91063a81f22c686dff69268cb3432130b1146428d3add6ec6e231f890c9c5624",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 15:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_15:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T15:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T15:00:00",
+              "time_utc": "2023-07-01T15:00:00",
+              "file": "synthetic.20230701_150000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "119827411239f773b12a9a76846507351e6e53bbb84aedda82b7304662530817",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_15:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T15:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T15:00:00",
+              "time_utc": "2023-07-01T15:00:00",
+              "file": "synthetic.20230701_150000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "831c65bdc5a0f25de697c52babaaccddac26cb52a04af9bac45dc17f67a97e3f",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_15:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T15:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T15:00:00",
+              "time_utc": "2023-07-01T15:00:00",
+              "file": "synthetic.20230701_150000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "c2d628fabb92a06b140238aaf046ff552cdd064195550c05376e3b83a58eb7c3",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 16:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_16:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T16:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T16:00:00",
+              "time_utc": "2023-07-01T16:00:00",
+              "file": "synthetic.20230701_160000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "faa72a66a1c6505345b4705d08f9ac15a8b2b91cd79c12edbc77534f09df2b4a",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_16:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T16:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T16:00:00",
+              "time_utc": "2023-07-01T16:00:00",
+              "file": "synthetic.20230701_160000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "8e63920f7ebf4deeaed4122c29a4556a188b7971b681f7b021b6da9bedd91749",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_16:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T16:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T16:00:00",
+              "time_utc": "2023-07-01T16:00:00",
+              "file": "synthetic.20230701_160000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "af6f7869dcb5e2230fb8a2992fca858946ca6a8f046ee963c82106895c593f23",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        }
+      ]
+    },
+    {
+      "workload": "test_catalogue[10]",
+      "seconds": 9.830684977999908,
+      "round": 1,
+      "before": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": []
+        },
+        "available_ram_bytes": 8931033088,
+        "load_average": [
+          0.841796875,
+          0.45166015625,
+          0.18701171875
+        ]
+      },
+      "after": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": []
+        },
+        "available_ram_bytes": 8939626496,
+        "load_average": [
+          0.93994140625,
+          0.486328125,
+          0.201171875
+        ]
+      },
+      "stages": {
+        "read": 0.15165093199993862,
+        "prepare_and_align": 0.6202561310003603,
+        "inference": 0.00015935099986563728,
+        "segmentation": 0.7023112079998555,
+        "measure": 1.7584016160003557,
+        "products": 4.047200059176248e-05,
+        "potential_field": 2.902595472999792
+      },
+      "output_bytes": 933138,
+      "peak_process_rss_bytes": 520548352,
+      "detections": {
+        "whole_spots": 10,
+        "unsplit": 0,
+        "umbrae": 10
+      },
+      "model": {
+        "architecture": "SYNTHETIC fixture threshold. No trained model.",
+        "device": "cpu",
+        "time_scale": "UTC",
+        "component_connectivity": 8,
+        "harp_member_codes": [
+          33,
+          34
+        ],
+        "area_method": "spherical_jacobian_v1",
+        "comparison_area_method": "spherical_corners_v1",
+        "umbra_refinement": {
+          "method": "K-means",
+          "reference_doi": "10.3847/1538-4357/ae22d6",
+          "clusters": 2,
+          "screen": "relative_contrast_v1",
+          "minimum_relative_contrast": 0.15,
+          "contrast": "(bright_mean - dark_mean) / bright_mean, positive bright mean required",
+          "intensity": "prepared continuum without quantisation",
+          "population": "finite foreground pixels per retained 8-connected spot, no background",
+          "solver": "global 1D squared-error minimum, lowest threshold on ties",
+          "umbra": "darker cluster intersected with the parent",
+          "unsplit": "retain whole spot only if invalid fit, insufficient contrast or no retained core",
+          "minimum_contour_area_pixels": 1.0,
+          "validation": "independent umbral boundary validation pending"
+        }
+      },
+      "settings": {
+        "version": "0.4.0.dev2",
+        "extrapolation": {
+          "heights_mm": [
+            0.0,
+            0.5,
+            1.0,
+            2.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0,
+            50.0,
+            75.0,
+            100.0
+          ],
+          "targets": [
+            "region",
+            "whole_spot",
+            "umbra"
+          ],
+          "columns": [
+            "mean_bz",
+            "mean_bh",
+            "mean_b",
+            "unsigned_flux_mx",
+            "energy_density"
+          ],
+          "save_cube": false,
+          "device": "auto"
+        },
+        "source_sha256": "07587a8df8763fe2d27548bf9811b6c41a905d26bc9a60ada84b4bc08c466ffe",
+        "start_utc": "2023-07-01T12:00:00",
+        "end_utc": "2023-07-01T22:00:00",
+        "cadence": 60,
+        "device": "cpu",
+        "formats": [
+          "csv",
+          "sqlite"
+        ],
+        "columns": "all",
+        "include_regions": true,
+        "full_disk": false,
+        "quality": "flag",
+        "source": "synthetic",
+        "style": null,
+        "harp_tolerance_minutes": 12.0,
+        "synthetic_cases": [
+          "standard",
+          "standard",
+          "standard",
+          "standard",
+          "standard",
+          "standard",
+          "standard",
+          "standard",
+          "standard",
+          "standard"
+        ]
+      },
+      "inputs": [
+        {
+          "time": "2023-07-01 12:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "60a5839fbf93a12c6f31b2b2626d024a3c6a5726c8822ef7b106ca0420d708e5",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "e7c775001c282581e31abf07c43515acdc43fd38cab0b70d45333f202d26613d",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "ca4225cf3798df66f3a305327dd54527490eaba351585f5e020f35ab73ffc32e",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 13:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_13:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T13:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T13:00:00",
+              "time_utc": "2023-07-01T13:00:00",
+              "file": "synthetic.20230701_130000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "11d7bedd216a6f5edba8cf57fc779a4e1b25283f9cde31a0f2b37eb07e3c1df4",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_13:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T13:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T13:00:00",
+              "time_utc": "2023-07-01T13:00:00",
+              "file": "synthetic.20230701_130000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "e44eaef70f389a509eb3d19c0473adcdb6f8a2443da8857f5cd01b5cce632e3b",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_13:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T13:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T13:00:00",
+              "time_utc": "2023-07-01T13:00:00",
+              "file": "synthetic.20230701_130000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "780536fc728d9366f0a2e860cafd8a7851341e306bac3e2769213bf249b17ae2",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 14:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_14:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T14:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T14:00:00",
+              "time_utc": "2023-07-01T14:00:00",
+              "file": "synthetic.20230701_140000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "964aa34ef82e33de187b5b8129236b519a27b6930eb71aef77ab43177dfe764d",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_14:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T14:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T14:00:00",
+              "time_utc": "2023-07-01T14:00:00",
+              "file": "synthetic.20230701_140000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "849f1e10b288c3c7128211423d1bc47908bb2b346c3268421c2ccf3d92da3d8c",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_14:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T14:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T14:00:00",
+              "time_utc": "2023-07-01T14:00:00",
+              "file": "synthetic.20230701_140000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "62847b867518a5ba4491da1c3d135ad337cb46d397821050a1c606c0781417c4",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 15:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_15:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T15:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T15:00:00",
+              "time_utc": "2023-07-01T15:00:00",
+              "file": "synthetic.20230701_150000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "91099d1a0b735890da247410663bbd9a0b37522f550b6c8f8a1420dd981e9be1",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_15:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T15:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T15:00:00",
+              "time_utc": "2023-07-01T15:00:00",
+              "file": "synthetic.20230701_150000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "32b7ffd7924da0dc61ce4480859d2dc01f7ba78b260a5cd3279517dcdf3df170",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_15:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T15:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T15:00:00",
+              "time_utc": "2023-07-01T15:00:00",
+              "file": "synthetic.20230701_150000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "a5060d51127e98e3704ac59907ace3c7604b6285598d1eadabf3a02d9ac22ec3",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 16:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_16:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T16:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T16:00:00",
+              "time_utc": "2023-07-01T16:00:00",
+              "file": "synthetic.20230701_160000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "2620f67ce2ca898759d29c9f0b10fca60e1948f74939b83f3697204f8c54b804",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_16:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T16:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T16:00:00",
+              "time_utc": "2023-07-01T16:00:00",
+              "file": "synthetic.20230701_160000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "33d5942281142b0e50bf19a29c71adc60d884e63b503dfbe0558eeb85022d864",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_16:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T16:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T16:00:00",
+              "time_utc": "2023-07-01T16:00:00",
+              "file": "synthetic.20230701_160000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "c8db565c24a3c5fafa35c5c4681d2e86357fd51b3408c4d8ffe186eb7e17b3b5",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 17:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_17:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T17:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T17:00:00",
+              "time_utc": "2023-07-01T17:00:00",
+              "file": "synthetic.20230701_170000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "baa66e401d54b91f8edf5e3b146109604b127c464dad828c40406940e3d09095",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_17:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T17:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T17:00:00",
+              "time_utc": "2023-07-01T17:00:00",
+              "file": "synthetic.20230701_170000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "f6f2e881884c8282352b00cc3897fa41f30c496d32c6da860574f039b8b4f122",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_17:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T17:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T17:00:00",
+              "time_utc": "2023-07-01T17:00:00",
+              "file": "synthetic.20230701_170000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "4d6e6ba7fb2f8d358223794941c4082585d8055414091c4712a5555066a8c9f1",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 18:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_18:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T18:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T18:00:00",
+              "time_utc": "2023-07-01T18:00:00",
+              "file": "synthetic.20230701_180000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "f352099480b2dbc47ccdb8b96d50f5764be3cb8947576a385e5b934aa89db844",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_18:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T18:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T18:00:00",
+              "time_utc": "2023-07-01T18:00:00",
+              "file": "synthetic.20230701_180000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "b58af55bba7d6d9d9c478e56c5213fb259fcef003a9e6eab7916cf429af37609",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_18:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T18:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T18:00:00",
+              "time_utc": "2023-07-01T18:00:00",
+              "file": "synthetic.20230701_180000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "560b69413c57666bc5d7e6f3bf217d93795cea6fe0ff7fdf052a536610180be4",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 19:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_19:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T19:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T19:00:00",
+              "time_utc": "2023-07-01T19:00:00",
+              "file": "synthetic.20230701_190000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "7728a15920f1f45f4aa511bba11d5e1257c11a519ca39911fb7fa68b89429f4d",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_19:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T19:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T19:00:00",
+              "time_utc": "2023-07-01T19:00:00",
+              "file": "synthetic.20230701_190000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "595529aa31e5273c7f0a1325102cf031108ffce03adcdfacac111a23c5962b0d",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_19:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T19:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T19:00:00",
+              "time_utc": "2023-07-01T19:00:00",
+              "file": "synthetic.20230701_190000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "40a4465a684080d8455dcdf9632c702c5f3a62041e2c532b8f71224fd60284f7",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 20:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_20:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T20:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T20:00:00",
+              "time_utc": "2023-07-01T20:00:00",
+              "file": "synthetic.20230701_200000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "8802a80d3b6c05001ab31e6f7fdcfda122713cf4ab0248553cb4b653f60a5565",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_20:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T20:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T20:00:00",
+              "time_utc": "2023-07-01T20:00:00",
+              "file": "synthetic.20230701_200000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "cf8cf3ff618b9e094fbb7152542ad94668740b2a20a101877bf09b2080789cd9",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_20:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T20:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T20:00:00",
+              "time_utc": "2023-07-01T20:00:00",
+              "file": "synthetic.20230701_200000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "d9ac718d18949e5497d711807d7deaf3fe5949f3aa3fe3a8c27e8a23f9168a67",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 21:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_21:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T21:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T21:00:00",
+              "time_utc": "2023-07-01T21:00:00",
+              "file": "synthetic.20230701_210000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "8db34a1cff2ab628fb4ddac4c14eb32f174fd9b873ee30369d28108f80b7fe32",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_21:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T21:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T21:00:00",
+              "time_utc": "2023-07-01T21:00:00",
+              "file": "synthetic.20230701_210000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "9f4cc6076fd1c0ed9e93ab5dbac1746a17f7507fe699049fcf6e9c73edaf6cc7",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_21:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T21:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T21:00:00",
+              "time_utc": "2023-07-01T21:00:00",
+              "file": "synthetic.20230701_210000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "978f6042fb3d1cd9efedbe9acf1b766068fd284d5d5c250db2c0ab74d5a77253",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        }
+      ]
+    },
+    {
+      "workload": "test_catalogue[10]",
+      "seconds": 11.076139731000012,
+      "round": 2,
+      "before": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": []
+        },
+        "available_ram_bytes": 8916377600,
+        "load_average": [
+          0.93994140625,
+          0.486328125,
+          0.201171875
+        ]
+      },
+      "after": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": []
+        },
+        "available_ram_bytes": 8931250176,
+        "load_average": [
+          0.9541015625,
+          0.51220703125,
+          0.21435546875
+        ]
+      },
+      "stages": {
+        "read": 0.1787693240007684,
+        "prepare_and_align": 0.8066800029996557,
+        "inference": 0.0004817450001155521,
+        "segmentation": 0.9070199199998115,
+        "measure": 1.8973843070000385,
+        "products": 3.821600057563046e-05,
+        "potential_field": 2.7415909149997333
+      },
+      "output_bytes": 933129,
+      "peak_process_rss_bytes": 520548352,
+      "detections": {
+        "whole_spots": 10,
+        "unsplit": 0,
+        "umbrae": 10
+      },
+      "model": {
+        "architecture": "SYNTHETIC fixture threshold. No trained model.",
+        "device": "cpu",
+        "time_scale": "UTC",
+        "component_connectivity": 8,
+        "harp_member_codes": [
+          33,
+          34
+        ],
+        "area_method": "spherical_jacobian_v1",
+        "comparison_area_method": "spherical_corners_v1",
+        "umbra_refinement": {
+          "method": "K-means",
+          "reference_doi": "10.3847/1538-4357/ae22d6",
+          "clusters": 2,
+          "screen": "relative_contrast_v1",
+          "minimum_relative_contrast": 0.15,
+          "contrast": "(bright_mean - dark_mean) / bright_mean, positive bright mean required",
+          "intensity": "prepared continuum without quantisation",
+          "population": "finite foreground pixels per retained 8-connected spot, no background",
+          "solver": "global 1D squared-error minimum, lowest threshold on ties",
+          "umbra": "darker cluster intersected with the parent",
+          "unsplit": "retain whole spot only if invalid fit, insufficient contrast or no retained core",
+          "minimum_contour_area_pixels": 1.0,
+          "validation": "independent umbral boundary validation pending"
+        }
+      },
+      "settings": {
+        "version": "0.4.0.dev2",
+        "extrapolation": {
+          "heights_mm": [
+            0.0,
+            0.5,
+            1.0,
+            2.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0,
+            50.0,
+            75.0,
+            100.0
+          ],
+          "targets": [
+            "region",
+            "whole_spot",
+            "umbra"
+          ],
+          "columns": [
+            "mean_bz",
+            "mean_bh",
+            "mean_b",
+            "unsigned_flux_mx",
+            "energy_density"
+          ],
+          "save_cube": false,
+          "device": "auto"
+        },
+        "source_sha256": "07587a8df8763fe2d27548bf9811b6c41a905d26bc9a60ada84b4bc08c466ffe",
+        "start_utc": "2023-07-01T12:00:00",
+        "end_utc": "2023-07-01T22:00:00",
+        "cadence": 60,
+        "device": "cpu",
+        "formats": [
+          "csv",
+          "sqlite"
+        ],
+        "columns": "all",
+        "include_regions": true,
+        "full_disk": false,
+        "quality": "flag",
+        "source": "synthetic",
+        "style": null,
+        "harp_tolerance_minutes": 12.0,
+        "synthetic_cases": [
+          "standard",
+          "standard",
+          "standard",
+          "standard",
+          "standard",
+          "standard",
+          "standard",
+          "standard",
+          "standard",
+          "standard"
+        ]
+      },
+      "inputs": [
+        {
+          "time": "2023-07-01 12:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "60a5839fbf93a12c6f31b2b2626d024a3c6a5726c8822ef7b106ca0420d708e5",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "e7c775001c282581e31abf07c43515acdc43fd38cab0b70d45333f202d26613d",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "ca4225cf3798df66f3a305327dd54527490eaba351585f5e020f35ab73ffc32e",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 13:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_13:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T13:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T13:00:00",
+              "time_utc": "2023-07-01T13:00:00",
+              "file": "synthetic.20230701_130000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "11d7bedd216a6f5edba8cf57fc779a4e1b25283f9cde31a0f2b37eb07e3c1df4",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_13:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T13:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T13:00:00",
+              "time_utc": "2023-07-01T13:00:00",
+              "file": "synthetic.20230701_130000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "e44eaef70f389a509eb3d19c0473adcdb6f8a2443da8857f5cd01b5cce632e3b",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_13:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T13:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T13:00:00",
+              "time_utc": "2023-07-01T13:00:00",
+              "file": "synthetic.20230701_130000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "780536fc728d9366f0a2e860cafd8a7851341e306bac3e2769213bf249b17ae2",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 14:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_14:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T14:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T14:00:00",
+              "time_utc": "2023-07-01T14:00:00",
+              "file": "synthetic.20230701_140000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "964aa34ef82e33de187b5b8129236b519a27b6930eb71aef77ab43177dfe764d",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_14:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T14:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T14:00:00",
+              "time_utc": "2023-07-01T14:00:00",
+              "file": "synthetic.20230701_140000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "849f1e10b288c3c7128211423d1bc47908bb2b346c3268421c2ccf3d92da3d8c",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_14:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T14:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T14:00:00",
+              "time_utc": "2023-07-01T14:00:00",
+              "file": "synthetic.20230701_140000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "62847b867518a5ba4491da1c3d135ad337cb46d397821050a1c606c0781417c4",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 15:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_15:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T15:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T15:00:00",
+              "time_utc": "2023-07-01T15:00:00",
+              "file": "synthetic.20230701_150000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "91099d1a0b735890da247410663bbd9a0b37522f550b6c8f8a1420dd981e9be1",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_15:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T15:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T15:00:00",
+              "time_utc": "2023-07-01T15:00:00",
+              "file": "synthetic.20230701_150000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "32b7ffd7924da0dc61ce4480859d2dc01f7ba78b260a5cd3279517dcdf3df170",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_15:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T15:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T15:00:00",
+              "time_utc": "2023-07-01T15:00:00",
+              "file": "synthetic.20230701_150000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "a5060d51127e98e3704ac59907ace3c7604b6285598d1eadabf3a02d9ac22ec3",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 16:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_16:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T16:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T16:00:00",
+              "time_utc": "2023-07-01T16:00:00",
+              "file": "synthetic.20230701_160000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "2620f67ce2ca898759d29c9f0b10fca60e1948f74939b83f3697204f8c54b804",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_16:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T16:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T16:00:00",
+              "time_utc": "2023-07-01T16:00:00",
+              "file": "synthetic.20230701_160000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "33d5942281142b0e50bf19a29c71adc60d884e63b503dfbe0558eeb85022d864",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_16:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T16:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T16:00:00",
+              "time_utc": "2023-07-01T16:00:00",
+              "file": "synthetic.20230701_160000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "c8db565c24a3c5fafa35c5c4681d2e86357fd51b3408c4d8ffe186eb7e17b3b5",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 17:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_17:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T17:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T17:00:00",
+              "time_utc": "2023-07-01T17:00:00",
+              "file": "synthetic.20230701_170000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "baa66e401d54b91f8edf5e3b146109604b127c464dad828c40406940e3d09095",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_17:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T17:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T17:00:00",
+              "time_utc": "2023-07-01T17:00:00",
+              "file": "synthetic.20230701_170000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "f6f2e881884c8282352b00cc3897fa41f30c496d32c6da860574f039b8b4f122",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_17:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T17:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T17:00:00",
+              "time_utc": "2023-07-01T17:00:00",
+              "file": "synthetic.20230701_170000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "4d6e6ba7fb2f8d358223794941c4082585d8055414091c4712a5555066a8c9f1",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 18:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_18:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T18:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T18:00:00",
+              "time_utc": "2023-07-01T18:00:00",
+              "file": "synthetic.20230701_180000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "f352099480b2dbc47ccdb8b96d50f5764be3cb8947576a385e5b934aa89db844",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_18:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T18:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T18:00:00",
+              "time_utc": "2023-07-01T18:00:00",
+              "file": "synthetic.20230701_180000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "b58af55bba7d6d9d9c478e56c5213fb259fcef003a9e6eab7916cf429af37609",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_18:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T18:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T18:00:00",
+              "time_utc": "2023-07-01T18:00:00",
+              "file": "synthetic.20230701_180000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "560b69413c57666bc5d7e6f3bf217d93795cea6fe0ff7fdf052a536610180be4",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 19:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_19:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T19:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T19:00:00",
+              "time_utc": "2023-07-01T19:00:00",
+              "file": "synthetic.20230701_190000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "7728a15920f1f45f4aa511bba11d5e1257c11a519ca39911fb7fa68b89429f4d",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_19:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T19:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T19:00:00",
+              "time_utc": "2023-07-01T19:00:00",
+              "file": "synthetic.20230701_190000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "595529aa31e5273c7f0a1325102cf031108ffce03adcdfacac111a23c5962b0d",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_19:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T19:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T19:00:00",
+              "time_utc": "2023-07-01T19:00:00",
+              "file": "synthetic.20230701_190000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "40a4465a684080d8455dcdf9632c702c5f3a62041e2c532b8f71224fd60284f7",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 20:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_20:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T20:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T20:00:00",
+              "time_utc": "2023-07-01T20:00:00",
+              "file": "synthetic.20230701_200000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "8802a80d3b6c05001ab31e6f7fdcfda122713cf4ab0248553cb4b653f60a5565",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_20:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T20:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T20:00:00",
+              "time_utc": "2023-07-01T20:00:00",
+              "file": "synthetic.20230701_200000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "cf8cf3ff618b9e094fbb7152542ad94668740b2a20a101877bf09b2080789cd9",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_20:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T20:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T20:00:00",
+              "time_utc": "2023-07-01T20:00:00",
+              "file": "synthetic.20230701_200000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "d9ac718d18949e5497d711807d7deaf3fe5949f3aa3fe3a8c27e8a23f9168a67",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 21:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_21:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T21:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T21:00:00",
+              "time_utc": "2023-07-01T21:00:00",
+              "file": "synthetic.20230701_210000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "8db34a1cff2ab628fb4ddac4c14eb32f174fd9b873ee30369d28108f80b7fe32",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_21:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T21:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T21:00:00",
+              "time_utc": "2023-07-01T21:00:00",
+              "file": "synthetic.20230701_210000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "9f4cc6076fd1c0ed9e93ab5dbac1746a17f7507fe699049fcf6e9c73edaf6cc7",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_21:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T21:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T21:00:00",
+              "time_utc": "2023-07-01T21:00:00",
+              "file": "synthetic.20230701_210000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "978f6042fb3d1cd9efedbe9acf1b766068fd284d5d5c250db2c0ab74d5a77253",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        }
+      ]
+    },
+    {
+      "workload": "test_catalogue[10]",
+      "seconds": 10.222142681999912,
+      "round": 3,
+      "before": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": []
+        },
+        "available_ram_bytes": 8929882112,
+        "load_average": [
+          0.9541015625,
+          0.51220703125,
+          0.21435546875
+        ]
+      },
+      "after": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": []
+        },
+        "available_ram_bytes": 8942632960,
+        "load_average": [
+          0.96142578125,
+          0.52880859375,
+          0.22314453125
+        ]
+      },
+      "stages": {
+        "read": 0.2432972520000476,
+        "prepare_and_align": 0.5843573089994152,
+        "inference": 0.00019977000033577497,
+        "segmentation": 0.6556293219991858,
+        "measure": 1.4882228039996335,
+        "products": 3.8118000020404e-05,
+        "potential_field": 2.7728008739993584
+      },
+      "output_bytes": 933126,
+      "peak_process_rss_bytes": 520548352,
+      "detections": {
+        "whole_spots": 10,
+        "unsplit": 0,
+        "umbrae": 10
+      },
+      "model": {
+        "architecture": "SYNTHETIC fixture threshold. No trained model.",
+        "device": "cpu",
+        "time_scale": "UTC",
+        "component_connectivity": 8,
+        "harp_member_codes": [
+          33,
+          34
+        ],
+        "area_method": "spherical_jacobian_v1",
+        "comparison_area_method": "spherical_corners_v1",
+        "umbra_refinement": {
+          "method": "K-means",
+          "reference_doi": "10.3847/1538-4357/ae22d6",
+          "clusters": 2,
+          "screen": "relative_contrast_v1",
+          "minimum_relative_contrast": 0.15,
+          "contrast": "(bright_mean - dark_mean) / bright_mean, positive bright mean required",
+          "intensity": "prepared continuum without quantisation",
+          "population": "finite foreground pixels per retained 8-connected spot, no background",
+          "solver": "global 1D squared-error minimum, lowest threshold on ties",
+          "umbra": "darker cluster intersected with the parent",
+          "unsplit": "retain whole spot only if invalid fit, insufficient contrast or no retained core",
+          "minimum_contour_area_pixels": 1.0,
+          "validation": "independent umbral boundary validation pending"
+        }
+      },
+      "settings": {
+        "version": "0.4.0.dev2",
+        "extrapolation": {
+          "heights_mm": [
+            0.0,
+            0.5,
+            1.0,
+            2.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0,
+            50.0,
+            75.0,
+            100.0
+          ],
+          "targets": [
+            "region",
+            "whole_spot",
+            "umbra"
+          ],
+          "columns": [
+            "mean_bz",
+            "mean_bh",
+            "mean_b",
+            "unsigned_flux_mx",
+            "energy_density"
+          ],
+          "save_cube": false,
+          "device": "auto"
+        },
+        "source_sha256": "07587a8df8763fe2d27548bf9811b6c41a905d26bc9a60ada84b4bc08c466ffe",
+        "start_utc": "2023-07-01T12:00:00",
+        "end_utc": "2023-07-01T22:00:00",
+        "cadence": 60,
+        "device": "cpu",
+        "formats": [
+          "csv",
+          "sqlite"
+        ],
+        "columns": "all",
+        "include_regions": true,
+        "full_disk": false,
+        "quality": "flag",
+        "source": "synthetic",
+        "style": null,
+        "harp_tolerance_minutes": 12.0,
+        "synthetic_cases": [
+          "standard",
+          "standard",
+          "standard",
+          "standard",
+          "standard",
+          "standard",
+          "standard",
+          "standard",
+          "standard",
+          "standard"
+        ]
+      },
+      "inputs": [
+        {
+          "time": "2023-07-01 12:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "60a5839fbf93a12c6f31b2b2626d024a3c6a5726c8822ef7b106ca0420d708e5",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "e7c775001c282581e31abf07c43515acdc43fd38cab0b70d45333f202d26613d",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_12:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T12:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T12:00:00",
+              "time_utc": "2023-07-01T12:00:00",
+              "file": "synthetic.20230701_120000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "ca4225cf3798df66f3a305327dd54527490eaba351585f5e020f35ab73ffc32e",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 13:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_13:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T13:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T13:00:00",
+              "time_utc": "2023-07-01T13:00:00",
+              "file": "synthetic.20230701_130000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "11d7bedd216a6f5edba8cf57fc779a4e1b25283f9cde31a0f2b37eb07e3c1df4",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_13:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T13:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T13:00:00",
+              "time_utc": "2023-07-01T13:00:00",
+              "file": "synthetic.20230701_130000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "e44eaef70f389a509eb3d19c0473adcdb6f8a2443da8857f5cd01b5cce632e3b",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_13:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T13:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T13:00:00",
+              "time_utc": "2023-07-01T13:00:00",
+              "file": "synthetic.20230701_130000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "780536fc728d9366f0a2e860cafd8a7851341e306bac3e2769213bf249b17ae2",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 14:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_14:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T14:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T14:00:00",
+              "time_utc": "2023-07-01T14:00:00",
+              "file": "synthetic.20230701_140000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "964aa34ef82e33de187b5b8129236b519a27b6930eb71aef77ab43177dfe764d",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_14:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T14:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T14:00:00",
+              "time_utc": "2023-07-01T14:00:00",
+              "file": "synthetic.20230701_140000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "849f1e10b288c3c7128211423d1bc47908bb2b346c3268421c2ccf3d92da3d8c",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_14:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T14:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T14:00:00",
+              "time_utc": "2023-07-01T14:00:00",
+              "file": "synthetic.20230701_140000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "62847b867518a5ba4491da1c3d135ad337cb46d397821050a1c606c0781417c4",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 15:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_15:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T15:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T15:00:00",
+              "time_utc": "2023-07-01T15:00:00",
+              "file": "synthetic.20230701_150000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "91099d1a0b735890da247410663bbd9a0b37522f550b6c8f8a1420dd981e9be1",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_15:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T15:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T15:00:00",
+              "time_utc": "2023-07-01T15:00:00",
+              "file": "synthetic.20230701_150000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "32b7ffd7924da0dc61ce4480859d2dc01f7ba78b260a5cd3279517dcdf3df170",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_15:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T15:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T15:00:00",
+              "time_utc": "2023-07-01T15:00:00",
+              "file": "synthetic.20230701_150000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "a5060d51127e98e3704ac59907ace3c7604b6285598d1eadabf3a02d9ac22ec3",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 16:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_16:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T16:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T16:00:00",
+              "time_utc": "2023-07-01T16:00:00",
+              "file": "synthetic.20230701_160000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "2620f67ce2ca898759d29c9f0b10fca60e1948f74939b83f3697204f8c54b804",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_16:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T16:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T16:00:00",
+              "time_utc": "2023-07-01T16:00:00",
+              "file": "synthetic.20230701_160000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "33d5942281142b0e50bf19a29c71adc60d884e63b503dfbe0558eeb85022d864",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_16:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T16:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T16:00:00",
+              "time_utc": "2023-07-01T16:00:00",
+              "file": "synthetic.20230701_160000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "c8db565c24a3c5fafa35c5c4681d2e86357fd51b3408c4d8ffe186eb7e17b3b5",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 17:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_17:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T17:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T17:00:00",
+              "time_utc": "2023-07-01T17:00:00",
+              "file": "synthetic.20230701_170000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "baa66e401d54b91f8edf5e3b146109604b127c464dad828c40406940e3d09095",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_17:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T17:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T17:00:00",
+              "time_utc": "2023-07-01T17:00:00",
+              "file": "synthetic.20230701_170000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "f6f2e881884c8282352b00cc3897fa41f30c496d32c6da860574f039b8b4f122",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_17:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T17:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T17:00:00",
+              "time_utc": "2023-07-01T17:00:00",
+              "file": "synthetic.20230701_170000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "4d6e6ba7fb2f8d358223794941c4082585d8055414091c4712a5555066a8c9f1",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 18:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_18:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T18:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T18:00:00",
+              "time_utc": "2023-07-01T18:00:00",
+              "file": "synthetic.20230701_180000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "f352099480b2dbc47ccdb8b96d50f5764be3cb8947576a385e5b934aa89db844",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_18:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T18:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T18:00:00",
+              "time_utc": "2023-07-01T18:00:00",
+              "file": "synthetic.20230701_180000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "b58af55bba7d6d9d9c478e56c5213fb259fcef003a9e6eab7916cf429af37609",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_18:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T18:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T18:00:00",
+              "time_utc": "2023-07-01T18:00:00",
+              "file": "synthetic.20230701_180000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "560b69413c57666bc5d7e6f3bf217d93795cea6fe0ff7fdf052a536610180be4",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 19:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_19:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T19:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T19:00:00",
+              "time_utc": "2023-07-01T19:00:00",
+              "file": "synthetic.20230701_190000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "7728a15920f1f45f4aa511bba11d5e1257c11a519ca39911fb7fa68b89429f4d",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_19:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T19:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T19:00:00",
+              "time_utc": "2023-07-01T19:00:00",
+              "file": "synthetic.20230701_190000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "595529aa31e5273c7f0a1325102cf031108ffce03adcdfacac111a23c5962b0d",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_19:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T19:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T19:00:00",
+              "time_utc": "2023-07-01T19:00:00",
+              "file": "synthetic.20230701_190000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "40a4465a684080d8455dcdf9632c702c5f3a62041e2c532b8f71224fd60284f7",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 20:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_20:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T20:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T20:00:00",
+              "time_utc": "2023-07-01T20:00:00",
+              "file": "synthetic.20230701_200000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "8802a80d3b6c05001ab31e6f7fdcfda122713cf4ab0248553cb4b653f60a5565",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_20:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T20:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T20:00:00",
+              "time_utc": "2023-07-01T20:00:00",
+              "file": "synthetic.20230701_200000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "cf8cf3ff618b9e094fbb7152542ad94668740b2a20a101877bf09b2080789cd9",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_20:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T20:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T20:00:00",
+              "time_utc": "2023-07-01T20:00:00",
+              "file": "synthetic.20230701_200000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "d9ac718d18949e5497d711807d7deaf3fe5949f3aa3fe3a8c27e8a23f9168a67",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        },
+        {
+          "time": "2023-07-01 21:00:00",
+          "inputs": [
+            {
+              "T_REC": "2023.07.01_21:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T21:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "DN/s",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.ic_45s",
+              "segment": "continuum",
+              "record_utc": "2023-07-01T21:00:00",
+              "time_utc": "2023-07-01T21:00:00",
+              "file": "synthetic.20230701_210000.continuum.fits",
+              "bytes": 40320,
+              "sha256": "8db34a1cff2ab628fb4ddac4c14eb32f174fd9b873ee30369d28108f80b7fe32",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_21:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T21:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": null,
+              "HARPNUM": null,
+              "NOAA_AR": null,
+              "BUNIT": "G",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.m_45s",
+              "segment": "magnetogram",
+              "record_utc": "2023-07-01T21:00:00",
+              "time_utc": "2023-07-01T21:00:00",
+              "file": "synthetic.20230701_210000.magnetogram.fits",
+              "bytes": 40320,
+              "sha256": "9f4cc6076fd1c0ed9e93ab5dbac1746a17f7507fe699049fcf6e9c73edaf6cc7",
+              "offset_seconds": 0.0
+            },
+            {
+              "T_REC": "2023.07.01_21:00:37_TAI",
+              "T_OBS": null,
+              "DATE-OBS": "2023-07-01T21:00:00",
+              "QUALITY": 0,
+              "ARM_QUAL": 0,
+              "HARPNUM": 9999,
+              "NOAA_AR": 19999,
+              "BUNIT": "1",
+              "TIMESYS": null,
+              "RECNUM": null,
+              "CAMERA": null,
+              "scales": {
+                "T_REC": "TAI",
+                "DATE-OBS": "UTC"
+              },
+              "series": "hmi.Mharp_720s",
+              "segment": "bitmap",
+              "record_utc": "2023-07-01T21:00:00",
+              "time_utc": "2023-07-01T21:00:00",
+              "file": "synthetic.20230701_210000.0.bitmap.fits",
+              "bytes": 11520,
+              "sha256": "978f6042fb3d1cd9efedbe9acf1b766068fd284d5d5c250db2c0ab74d5a77253",
+              "offset_seconds": 0.0
+            }
+          ],
+          "regions": 1
+        }
+      ]
+    }
+  ]
+}
