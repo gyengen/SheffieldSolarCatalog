@@ -1,6 +1,6 @@
 # 3. Data dictionary
 
-Schema 2.4 defines **70 feature columns**, active-region summaries, coverage diagnostics, optional potential-field model tables, and FITS image extensions. Use `ssc.describe("area_msh")` for one definition or `ssc.describe()` for all fields in Python.
+Schema 2.5 defines **69 feature columns**, active-region summaries, coverage diagnostics, optional potential-field model tables, and FITS image extensions. Use `ssc.describe("area_msh")` for one definition or `ssc.describe()` for all fields in Python.
 
 | Question | Where to look |
 | --- | --- |
@@ -19,12 +19,12 @@ Schema 2.4 defines **70 feature columns**, active-region summaries, coverage dia
 
 ## Column presets
 
-The streaming index (`.ssc/index.sqlite`) always stores all 70 feature columns. Passing `columns=` selects which columns are written to `catalog.csv`, `catalog.sqlite`, `catalog.parquet`, and `report.html` (identifiers and `area_method` are always retained; pass `"all"` for all 70 columns, or pass an explicit list of column names).
+The streaming index (`.ssc/index.sqlite`) always stores all 69 feature columns. Passing `columns=` selects which columns are written to `catalog.csv`, `catalog.sqlite`, `catalog.parquet`, and `report.html` (identifiers and `area_method` are always retained; pass `"all"` for all 69 columns, or pass an explicit list of column names).
 
 | Preset | Count | Included columns |
 | --- | ---: | --- |
 | `"basic"` *(default)* | 13 | `time`, `noaa`, `harpnum`, `feature`, `spot_id`, `obs_type`, `area_msh`, `area_km2`, `lat_deg`, `lon_deg`, `unsigned_flux_mx`, `quality_flags`, `area_method` |
-| `"morphology"` | 25 | Identifiers + `area_msh`, `diameter_km`, `perimeter_px`, `circularity`, `eccentricity`, `orientation_deg`, `x_px`, `y_px`, `umbra_count`, `umbra_fraction`, `solidity`, `convexity`, `boundary_box_dimension`, `intensity_contrast`, `boundary_intensity`, `intensity_skewness`, `intensity_excess_kurtosis`, `quality_flags`, `area_method` |
+| `"morphology"` | 24 | Identifiers + `area_msh`, `diameter_km`, `perimeter_px`, `circularity`, `eccentricity`, `orientation_deg`, `x_px`, `y_px`, `umbra_count`, `umbra_fraction`, `solidity`, `convexity`, `intensity_contrast`, `boundary_intensity`, `intensity_skewness`, `intensity_excess_kurtosis`, `quality_flags`, `area_method` |
 | `"magnetic"` | 23 | Identifiers + `area_msh`, `mean`, `unit`, `positive_flux_mx`, `negative_flux_mx`, `signed_flux_mx`, `unsigned_flux_mx`, `flux_valid_fraction`, `magnetic_x_px`, `magnetic_y_px`, `flux_imbalance`, `centroid_offset_px`, `boundary_field_g`, `field_skewness`, `field_excess_kurtosis`, `quality_flags`, `area_method` |
 | `"quality"` | 16 | Identifiers + `valid_fraction`, `mu`, `limb_distance_arcsec`, `touches_boundary`, `has_umbra`, `area_disagreement`, `nn_mean_probability`, `nn_boundary_probability`, `quality_flags`, `area_method` |
 
@@ -105,7 +105,6 @@ Key geometry conventions:
 | `perimeter_px`, `circularity` | Image-plane four-direction Crofton perimeter $P$ (including hole edges) and $4\pi N / P^2$ (pixel digitisation can yield values above 1). |
 | `eccentricity`, `orientation_deg` | Derived from the eigenvalues and principal axis of image-plane pixel covariance (`orientation_deg` increases from `+x` towards `+y` modulo 180°; undefined for isotropic masks). |
 | `solidity`, `convexity` | Image-plane mask area divided by convex hull area, and convex hull perimeter divided by mask perimeter (four-direction Crofton perimeters). |
-| `boundary_box_dimension` | Exploratory box-counting slope of the inner mask boundary on a dyadic grid anchored at the bounding box (requires at least 16 pixels on the shorter side). |
 | `umbra_count`, `has_umbra`, `umbra_fraction` | Number and presence of detected cores in the parent, and ratio of umbral surface area to whole-spot area. An `unsplit` parent has only whole-spot rows, `umbra_count == 0`, and missing `umbra_fraction` (zero count does not prove physical absence). |
 
 ### Intensity and contrast

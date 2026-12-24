@@ -124,7 +124,6 @@ def _definitions():
         eccentricity="Eccentricity from image moments",
         solidity="Mask to convex-hull area ratio",
         convexity="Hull to mask perimeter ratio",
-        boundary_box_dimension="Dyadic box-counting slope of the inner boundary",
         decay_index="Negative log slope of mean horizontal field above the inversion line versus height",
     )
     for prefix in ("field", "intensity"):

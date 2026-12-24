@@ -1,10 +1,10 @@
 # 4. Parameter validation
 
-This page tracks SSC’s **92 checkable scientific parameters and external identifiers**—**56** from the spot and umbra catalogue and **36** across the optional potential-field model tables—against published scientific studies, equivalent checks, and automated numerical tests.
+This page tracks SSC’s **91 checkable scientific parameters and external identifiers**—**55** from the spot and umbra catalogue and **36** across the optional potential-field model tables—against published scientific studies, equivalent checks, and automated numerical tests.
 
 Internal schema definitions, pipeline configuration labels, and data-completeness bookkeeping fields are excluded from the validation tables below (they are still covered by automated schema and unit tests in [1. Verification results](../VERIFICATION.md)):
 
-- **Catalogue schema, flags, and completeness (`14` of `70` columns in `ssc.output_columns("all")`):** `spot_key`, `feature_id`, `obs_type`, `quantity`, `unit`, `feature`, `spot_id`, `parent_spot_id`, `area_method`, `touches_boundary`, `quality_flags`, `n_valid`, `valid_fraction`, `flux_valid_fraction`.
+- **Catalogue schema, flags, and completeness (`14` of `69` columns in `ssc.output_columns("all")`):** `spot_key`, `feature_id`, `obs_type`, `quantity`, `unit`, `feature`, `spot_id`, `parent_spot_id`, `area_method`, `touches_boundary`, `quality_flags`, `n_valid`, `valid_fraction`, `flux_valid_fraction`.
 - **Optional model configuration and completeness (`4` fields):** `magnetic_structure.step_mm`, `magnetic_structure.valid_fraction`, `magnetic_structure.context_fraction`, and `decay_index.height_mm` (alongside the table keys, `device`, and `quality_flags` already omitted from the model summaries).
 
 The long-term goal is to evaluate every scientific parameter and external identifier against independent published studies so users can see exactly what has been reproduced, on what sample, and what remains open.
@@ -22,17 +22,17 @@ The long-term goal is to evaluate every scientific parameter and external identi
 
 | Table / group | Tracked parameters | Literature sanity check | Equivalent check | Numerical / unit check only | Not yet tested |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Spot & umbra catalogue (`catalog.*`) | **56** | 25 | 10 | 7 | 14 |
+| Spot & umbra catalogue (`catalog.*`) | **55** | 25 | 10 | 7 | 13 |
 | `magnetic_structure` (potential-field model) | **14** | 8 | 4 | 2 | 0 |
 | `potential_field` (elevated profiles) | **17** | 0 | 0 | 7 | 10 |
 | `decay_index` (PIL height profiles) | **5** | 3 | 2 | 0 | 0 |
-| **Total tracked parameters** | **92** | **36** | **16** | **16** | **24** |
+| **Total tracked parameters** | **91** | **36** | **16** | **16** | **23** |
 
 *Note: [Case Study 1](../gallery/noaa-13354.md) (Abramenko & Suleymanova 2026) reproduced NOAA 13354’s unsigned magnetic flux (> 18 G) and spatial autocorrelation using SSC-prepared magnetograms with separate analysis code; spot-level `signed_flux_mx` was tested in [Case Study 5](../gallery/solar-cycles.md) via Hale’s polarity law, and spot-level `unsigned_flux_mx`, `positive_flux_mx`, `negative_flux_mx`, and `flux_imbalance` in [Case Study 6](../gallery/spot-scaling.md).*
 
 ---
 
-## Spot and umbra catalogue (56 tracked parameters)
+## Spot and umbra catalogue (55 tracked parameters)
 
 ### External identifiers and mask size (4)
 
@@ -59,7 +59,7 @@ The long-term goal is to evaluate every scientific parameter and external identi
 | `x_px` | Equivalent check | [Verification](../VERIFICATION.md), [Case Study 7](../gallery/cross-catalog.md) | Full-disc pixel x-centroid mapped directly through `pixel_to_world` into the checked `(lat_deg, lcm_deg, r_arcsec)` coordinates; verified in alignment tests. |
 | `y_px` | Equivalent check | [Verification](../VERIFICATION.md), [Case Study 7](../gallery/cross-catalog.md) | Full-disc pixel y-centroid mapped directly through `pixel_to_world` into the checked `(lat_deg, lcm_deg, r_arcsec)` coordinates; verified in alignment tests. |
 
-### Area and morphology (18)
+### Area and morphology (17)
 
 | Parameter | Status | Case study / reference | Notes |
 | --- | --- | --- | --- |
@@ -80,7 +80,6 @@ The long-term goal is to evaluate every scientific parameter and external identi
 | `has_umbra` | Equivalent check | [Verification](../VERIFICATION.md), [Case Study 5](../gallery/solar-cycles.md), [6](../gallery/spot-scaling.md), [7](../gallery/cross-catalog.md) | Exact boolean indicator (`umbra_count > 0`) of `umbra_count` and `umbra_fraction`; verified in segmentation tests. |
 | `solidity` | Not yet tested | [Case Study 6](../gallery/spot-scaling.md) | Decreases monotonically with spot area ($\rho = -0.703$, $N = 399$); awaits direct published benchmark comparison. |
 | `convexity` | Not yet tested | [Case Study 6](../gallery/spot-scaling.md) | Decreases monotonically with spot area ($\rho = -0.778$, $N = 399$); awaits direct published benchmark comparison. |
-| `boundary_box_dimension` | Not yet tested | [Case Study 6](../gallery/spot-scaling.md), [Known limitations](../KNOWN_ISSUES.md) | **Known discretization caveat:** `44.2%` of populated spots (`42/95`) and analytic circles ($r = 8\text{–}100$ px) return $D < 1.0$ (`0.90–0.99`) due to `s = 1` 8-connected boundary undercounting; use ensemble `perimeter_px` vs. `n_pixels` instead. |
 
 ### Intensity and photometry (10)
 

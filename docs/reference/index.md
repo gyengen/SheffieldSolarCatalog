@@ -8,7 +8,7 @@ Look up persistent configuration options, per-run parameters, output schemas, an
 | --- | --- |
 | [**1. Configuration reference**](../CONFIGURATION.md) | Persistent defaults saved with `ssc.configure()`, environment variable overrides, precedence rules, and the local FITS folder layout. |
 | [**2. Parameters reference**](../PARAMETERS.md) | Per-run arguments for `ssc.plan()` and `ssc.run()`, time-range rules, quality screening, output formats, and optional potential-field extrapolation. |
-| [**3. Data dictionary**](../DATA_DICTIONARY.md) | Column presets, all 70 feature columns, active-region and model tables, coverage statuses, FITS extensions, and run directory layout. |
+| [**3. Data dictionary**](../DATA_DICTIONARY.md) | Column presets, all 69 feature columns, active-region and model tables, coverage statuses, FITS extensions, and run directory layout. |
 
 ## Command-line interface (`ssc`)
 

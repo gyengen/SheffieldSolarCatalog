@@ -1,5 +1,11 @@
 # Changes
 
+## 0.4.0.dev1 · 24 December 2026
+
+- **Begin the 0.4 development milestone (systematic parameter validation):** Recognises the expansion of SSC’s independent literature sanity checks across Case Studies 1–7—covering a majority of SSC’s scientific parameters and external identifiers (`52 / 91` tracked parameters: `36` direct literature sanity checks and `16` verified equivalent checks across solar-cycle laws, sunspot scaling, magnetic field modelling, and cross-catalogue comparisons against Debrecen DPD/HMIDD, NOAA/SWPC, WDC-SILSO, and HMI SHARP)—and establishes the 0.4 series as the milestone targeting comprehensive scientific parameter testing.
+- **Incompatible schema change (Schema 2.5):** Remove the exploratory single-spot dyadic box-counting fractal dimension column and its helper from `ssc.metrics`, `ssc.dictionary`, and the `"morphology"` column preset (`69` catalogue feature columns, `"morphology"` preset `24` columns). Evaluation on both real HMI sunspots and synthetic shapes showed systematic discretization bias ($D < 1.0$ on analytic circles and `44.2%` of populated spots, plus fixed-grid overshoots on squares) and insufficient scale range on individual HMI sunspots; use ensemble perimeter–area scaling (`perimeter_px` vs. `n_pixels`) and per-spot shape indices (`circularity`, `solidity`, `convexity`) instead.
+- Increment `ssc.provenance.SCHEMA` and `ssc/run.schema.json` to `"2.5"`, and update documentation, examples, and the parameter validation tracker (`55` tracked scientific catalogue parameters + `36` optional model parameters = `91` total).
+
 ## 0.3.2.dev1 · 23 December 2026
 
 - Fix quiet-Sun background inflation in photospheric active-region magnetic flux measurements by adding `active_positive_flux_mx`, `active_negative_flux_mx`, `active_signed_flux_mx`, and `active_unsigned_flux_mx` to `magnetic_structure` in `ssc.potential.structure`: integrates unsmoothed photospheric $B_z$ strictly inside SSC’s mesoscale active-flux mask ($|B_{\text{smooth}}| \ge 100\,\text{G}$ after $\sigma = 5\,\text{Mm}$ Gaussian smoothing), matching independent HMI vector-magnetogram SHARP `USFLUX` to within 3.4% (median `0.97×`, $r = 0.98$) while removing the ~42% median quiet-Sun floor present in unthresholded rectangular-ROI `potential_field.unsigned_flux_mx`.

@@ -140,7 +140,7 @@ def test_area_method_in_archived_products(tmp_path):
         ]
         assert db.execute(
             "SELECT schema_version,area_method,comparison_area_method FROM metadata"
-        ).fetchone() == ("2.4", AREA_METHOD, COMPARISON_AREA_METHOD)
+        ).fetchone() == ("2.5", AREA_METHOD, COMPARISON_AREA_METHOD)
     meta = json.loads((tmp_path / "catalog_metadata.json").read_text())
     assert meta["method"]["area"] == meta["model"]["area_method"] == AREA_METHOD
     assert meta["method"]["comparison_area"] == COMPARISON_AREA_METHOD

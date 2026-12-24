@@ -227,7 +227,7 @@ import ssc
 print(ssc.output_columns(["area_msh", "lat_deg"]))
 ```
 
-**If selection fails** an unknown preset, empty list, or invalid field name raises `ValueError`. Inspect `ssc.output_columns("all")` for all 70 feature columns.
+**If selection fails** an unknown preset, empty list, or invalid field name raises `ValueError`. Inspect `ssc.output_columns("all")` for all 69 feature columns.
 
 ## Catalog | Work with groups in memory
 

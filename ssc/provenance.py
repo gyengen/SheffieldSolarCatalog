@@ -13,7 +13,7 @@ from .alignment import HARP_MEMBER_CODES
 from .measure import AREA_METHOD, COMPARISON_AREA_METHOD, SOLAR_RADIUS_KM
 from .preprocess import MODEL_LIMB_CUT
 
-SCHEMA = "2.4"
+SCHEMA = "2.5"
 
 
 def now():
