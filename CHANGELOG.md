@@ -1,5 +1,10 @@
 # Changes
 
+## 0.4.0.dev2 · 24 December 2026
+
+- Add an optional `benchmark` dependency extra and packaged workloads using pytest-benchmark and psutil. Record timing distributions, existing SSC stage timings, hardware snapshots, process high-water RSS, generated storage, and portable input/model provenance. Reports are informational (HTML, JSON and CSV), independent of scientific verification.
+- Add a documented CPU reference benchmark and reproduction/profiling instructions to the Performance page. No changes to scientific methods or catalogue schemas.
+
 ## 0.4.0.dev1 · 24 December 2026
 
 - **Begin the 0.4 development milestone (systematic parameter validation):** Recognises the expansion of SSC’s independent literature sanity checks across Case Studies 1–7—covering a majority of SSC’s scientific parameters and external identifiers (`52 / 91` tracked parameters: `36` direct literature sanity checks and `16` verified equivalent checks across solar-cycle laws, sunspot scaling, magnetic field modelling, and cross-catalogue comparisons against Debrecen DPD/HMIDD, NOAA/SWPC, WDC-SILSO, and HMI SHARP)—and establishes the 0.4 series as the milestone targeting comprehensive scientific parameter testing.

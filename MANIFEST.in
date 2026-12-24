@@ -2,6 +2,7 @@ include TESTING.md VERIFICATION.md README.md CITATION.cff CITATION.bib CHANGELOG
 recursive-include docs *.md *.svg
 recursive-include tests *.py *.json *.npz *.md
 recursive-include examples *.ipynb *.py
+recursive-include benchmarks *.py *.md
 recursive-include environments *.txt
 exclude uv.lock zensical.toml
 prune test-results

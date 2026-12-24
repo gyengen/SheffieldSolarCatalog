@@ -1,0 +1,1354 @@
+{
+  "schema_version": 1,
+  "exit_code": 0,
+  "summary": [
+    {
+      "workload": "test_hmi_preprocessing[read]",
+      "observations": 1,
+      "rounds": 3,
+      "median_seconds": 0.8578087569999298,
+      "iqr_seconds": 0.18282763949991931,
+      "min_seconds": 0.8201400289999583,
+      "max_seconds": 1.0639102149998507,
+      "environment_consistent": true
+    },
+    {
+      "workload": "test_hmi_preprocessing[read-and-prepare]",
+      "observations": 1,
+      "rounds": 3,
+      "median_seconds": 16.158821421000084,
+      "iqr_seconds": 0.9756517867504044,
+      "min_seconds": 15.69264779299965,
+      "max_seconds": 16.99351684200019,
+      "environment_consistent": true
+    }
+  ],
+  "runs": [
+    {
+      "workload": "test_hmi_preprocessing[read]",
+      "seconds": 0.8578087569999298,
+      "round": 1,
+      "before": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": null
+        },
+        "available_ram_bytes": 8951734272,
+        "load_average": [
+          1.58642578125,
+          3.2490234375,
+          1.9443359375
+        ]
+      },
+      "after": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": null
+        },
+        "available_ram_bytes": 9001533440,
+        "load_average": [
+          1.58642578125,
+          3.2490234375,
+          1.9443359375
+        ]
+      },
+      "stages": {},
+      "output_bytes": 0,
+      "peak_process_rss_bytes": 573075456,
+      "inputs": [
+        {
+          "file": "hmi.ic_45s.20120106_010000_TAI.2.continuum.fits",
+          "bytes": 16545600,
+          "sha256": "5bd6d51887810b8a59dc30596ecd14c62486ed642799bb07d7eaf362a3fd859b"
+        },
+        {
+          "file": "hmi.m_45s.20120106_010000_TAI.2.magnetogram.fits",
+          "bytes": 15874560,
+          "sha256": "19a2946a4158480208cff20a9fe0aeef9ae732a6a72edd3377d0af6313ac4fae"
+        },
+        {
+          "file": "hmi.mharp_720s.1237.20120106_010000_TAI.bitmap.fits",
+          "bytes": 60480,
+          "sha256": "0a76ca093da4c35d09a890e7e8f74e60043f99cbee087dee6ec1f7cbe901036d"
+        },
+        {
+          "file": "hmi.mharp_720s.1249.20120106_010000_TAI.bitmap.fits",
+          "bytes": 95040,
+          "sha256": "11ceb641df55fb70136fb99d525ceb1158eda0a398314fcc04d5e2bbb8ce4c42"
+        },
+        {
+          "file": "hmi.mharp_720s.1256.20120106_010000_TAI.bitmap.fits",
+          "bytes": 915840,
+          "sha256": "c9aee2a76ef324c79b7f7ae50d6cb8e681a86684c880504c233406ae30b416a2"
+        },
+        {
+          "file": "hmi.mharp_720s.1270.20120106_010000_TAI.bitmap.fits",
+          "bytes": 77760,
+          "sha256": "b9f640cf02fabe463eb249c8b261391b0ccb8db87cb6d7750daf26f80acdfbc5"
+        },
+        {
+          "file": "hmi.mharp_720s.1271.20120106_010000_TAI.bitmap.fits",
+          "bytes": 169920,
+          "sha256": "a615f5baa825deb03773c0b9b8a696a95c6d0b460e744f02e37566c21d7a6ad2"
+        },
+        {
+          "file": "hmi.mharp_720s.1273.20120106_010000_TAI.bitmap.fits",
+          "bytes": 23040,
+          "sha256": "7ac606d5d1ce08343d03f282eee01bd039ae890fdf6b4e6756204b96277a2e2b"
+        },
+        {
+          "file": "hmi.mharp_720s.1274.20120106_010000_TAI.bitmap.fits",
+          "bytes": 48960,
+          "sha256": "07a6074189a1786b398cab35afd857b2b7d3a5179b18b2ffceecedb399673953"
+        },
+        {
+          "file": "hmi.mharp_720s.1275.20120106_010000_TAI.bitmap.fits",
+          "bytes": 426240,
+          "sha256": "5fe89a467b75cf53f9b0f3ed53239b4806b17154cb839f2907fdb62e0b8fcc7d"
+        },
+        {
+          "file": "hmi.mharp_720s.1278.20120106_010000_TAI.bitmap.fits",
+          "bytes": 322560,
+          "sha256": "cae56b3b5700dca23b3b82797013172d432fd02b96a0f069be3969ba90dc76eb"
+        },
+        {
+          "file": "hmi.mharp_720s.1279.20120106_010000_TAI.bitmap.fits",
+          "bytes": 66240,
+          "sha256": "fc2b951a764aa10fbe82f8e3f9c35dc57480d53c8899bf8b67cd0752f2c51e86"
+        },
+        {
+          "file": "hmi.mharp_720s.1282.20120106_010000_TAI.bitmap.fits",
+          "bytes": 25920,
+          "sha256": "adf7ebdb997dcfd214dcd92a32e453fecda313d4cd13fc70272f7c0a6537b767"
+        },
+        {
+          "file": "hmi.mharp_720s.1284.20120106_010000_TAI.bitmap.fits",
+          "bytes": 43200,
+          "sha256": "769a220f6f34dfefb5942aea90d643bdfa884ce4c5ab0fdedc9ff6831deb19d5"
+        },
+        {
+          "file": "hmi.mharp_720s.1287.20120106_010000_TAI.bitmap.fits",
+          "bytes": 34560,
+          "sha256": "c61e4ad031f8bab17bcb1bfebf0a634177895989d7e39e90f17ed474777398e0"
+        },
+        {
+          "file": "hmi.mharp_720s.1291.20120106_010000_TAI.bitmap.fits",
+          "bytes": 28800,
+          "sha256": "5ba5b76a02d1818d27a1643335e1c22f5fad99b1a96ddaff6cd820dd5a96718f"
+        },
+        {
+          "file": "hmi.mharp_720s.1292.20120106_010000_TAI.bitmap.fits",
+          "bytes": 20160,
+          "sha256": "374f2292cb940183faf60d374c786b352dc4e6111d3cb14ab6b8037ef078cbe3"
+        },
+        {
+          "file": "hmi.mharp_720s.1293.20120106_010000_TAI.bitmap.fits",
+          "bytes": 57600,
+          "sha256": "55d0d55ffc821f55dc91e9d0cdf24b5d684de73fa862862bc48844fe24742579"
+        },
+        {
+          "file": "hmi.mharp_720s.1294.20120106_010000_TAI.bitmap.fits",
+          "bytes": 20160,
+          "sha256": "155731f7be1077d46175860dcd420c23cf5d409167586afb279ec17ad2316ec8"
+        },
+        {
+          "file": "hmi.mharp_720s.1295.20120106_010000_TAI.bitmap.fits",
+          "bytes": 60480,
+          "sha256": "83352320f91c07a99575108de92856bc91bfe025e7cb2ff4450038097e8c4c08"
+        },
+        {
+          "file": "hmi.mharp_720s.1298.20120106_010000_TAI.bitmap.fits",
+          "bytes": 17280,
+          "sha256": "ffab56e2b6c01fab821a77ed36c2b6fe6be92003cdd28b1e613a9f117045041d"
+        },
+        {
+          "file": "hmi.mharp_720s.1299.20120106_010000_TAI.bitmap.fits",
+          "bytes": 17280,
+          "sha256": "5a26b2b36ccfa87922630d26729d39af33cf8504a3321a6d7167714962908043"
+        }
+      ],
+      "settings": {
+        "version": "0.4.0.dev2",
+        "source_sha256": "07587a8df8763fe2d27548bf9811b6c41a905d26bc9a60ada84b4bc08c466ffe",
+        "source": "real_hmi",
+        "workload": "read"
+      },
+      "model": null
+    },
+    {
+      "workload": "test_hmi_preprocessing[read]",
+      "seconds": 0.8201400289999583,
+      "round": 2,
+      "before": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": null
+        },
+        "available_ram_bytes": 8993021952,
+        "load_average": [
+          1.58642578125,
+          3.2490234375,
+          1.9443359375
+        ]
+      },
+      "after": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": null
+        },
+        "available_ram_bytes": 8966787072,
+        "load_average": [
+          1.58642578125,
+          3.2490234375,
+          1.9443359375
+        ]
+      },
+      "stages": {},
+      "output_bytes": 0,
+      "peak_process_rss_bytes": 573255680,
+      "inputs": [
+        {
+          "file": "hmi.ic_45s.20120106_010000_TAI.2.continuum.fits",
+          "bytes": 16545600,
+          "sha256": "5bd6d51887810b8a59dc30596ecd14c62486ed642799bb07d7eaf362a3fd859b"
+        },
+        {
+          "file": "hmi.m_45s.20120106_010000_TAI.2.magnetogram.fits",
+          "bytes": 15874560,
+          "sha256": "19a2946a4158480208cff20a9fe0aeef9ae732a6a72edd3377d0af6313ac4fae"
+        },
+        {
+          "file": "hmi.mharp_720s.1237.20120106_010000_TAI.bitmap.fits",
+          "bytes": 60480,
+          "sha256": "0a76ca093da4c35d09a890e7e8f74e60043f99cbee087dee6ec1f7cbe901036d"
+        },
+        {
+          "file": "hmi.mharp_720s.1249.20120106_010000_TAI.bitmap.fits",
+          "bytes": 95040,
+          "sha256": "11ceb641df55fb70136fb99d525ceb1158eda0a398314fcc04d5e2bbb8ce4c42"
+        },
+        {
+          "file": "hmi.mharp_720s.1256.20120106_010000_TAI.bitmap.fits",
+          "bytes": 915840,
+          "sha256": "c9aee2a76ef324c79b7f7ae50d6cb8e681a86684c880504c233406ae30b416a2"
+        },
+        {
+          "file": "hmi.mharp_720s.1270.20120106_010000_TAI.bitmap.fits",
+          "bytes": 77760,
+          "sha256": "b9f640cf02fabe463eb249c8b261391b0ccb8db87cb6d7750daf26f80acdfbc5"
+        },
+        {
+          "file": "hmi.mharp_720s.1271.20120106_010000_TAI.bitmap.fits",
+          "bytes": 169920,
+          "sha256": "a615f5baa825deb03773c0b9b8a696a95c6d0b460e744f02e37566c21d7a6ad2"
+        },
+        {
+          "file": "hmi.mharp_720s.1273.20120106_010000_TAI.bitmap.fits",
+          "bytes": 23040,
+          "sha256": "7ac606d5d1ce08343d03f282eee01bd039ae890fdf6b4e6756204b96277a2e2b"
+        },
+        {
+          "file": "hmi.mharp_720s.1274.20120106_010000_TAI.bitmap.fits",
+          "bytes": 48960,
+          "sha256": "07a6074189a1786b398cab35afd857b2b7d3a5179b18b2ffceecedb399673953"
+        },
+        {
+          "file": "hmi.mharp_720s.1275.20120106_010000_TAI.bitmap.fits",
+          "bytes": 426240,
+          "sha256": "5fe89a467b75cf53f9b0f3ed53239b4806b17154cb839f2907fdb62e0b8fcc7d"
+        },
+        {
+          "file": "hmi.mharp_720s.1278.20120106_010000_TAI.bitmap.fits",
+          "bytes": 322560,
+          "sha256": "cae56b3b5700dca23b3b82797013172d432fd02b96a0f069be3969ba90dc76eb"
+        },
+        {
+          "file": "hmi.mharp_720s.1279.20120106_010000_TAI.bitmap.fits",
+          "bytes": 66240,
+          "sha256": "fc2b951a764aa10fbe82f8e3f9c35dc57480d53c8899bf8b67cd0752f2c51e86"
+        },
+        {
+          "file": "hmi.mharp_720s.1282.20120106_010000_TAI.bitmap.fits",
+          "bytes": 25920,
+          "sha256": "adf7ebdb997dcfd214dcd92a32e453fecda313d4cd13fc70272f7c0a6537b767"
+        },
+        {
+          "file": "hmi.mharp_720s.1284.20120106_010000_TAI.bitmap.fits",
+          "bytes": 43200,
+          "sha256": "769a220f6f34dfefb5942aea90d643bdfa884ce4c5ab0fdedc9ff6831deb19d5"
+        },
+        {
+          "file": "hmi.mharp_720s.1287.20120106_010000_TAI.bitmap.fits",
+          "bytes": 34560,
+          "sha256": "c61e4ad031f8bab17bcb1bfebf0a634177895989d7e39e90f17ed474777398e0"
+        },
+        {
+          "file": "hmi.mharp_720s.1291.20120106_010000_TAI.bitmap.fits",
+          "bytes": 28800,
+          "sha256": "5ba5b76a02d1818d27a1643335e1c22f5fad99b1a96ddaff6cd820dd5a96718f"
+        },
+        {
+          "file": "hmi.mharp_720s.1292.20120106_010000_TAI.bitmap.fits",
+          "bytes": 20160,
+          "sha256": "374f2292cb940183faf60d374c786b352dc4e6111d3cb14ab6b8037ef078cbe3"
+        },
+        {
+          "file": "hmi.mharp_720s.1293.20120106_010000_TAI.bitmap.fits",
+          "bytes": 57600,
+          "sha256": "55d0d55ffc821f55dc91e9d0cdf24b5d684de73fa862862bc48844fe24742579"
+        },
+        {
+          "file": "hmi.mharp_720s.1294.20120106_010000_TAI.bitmap.fits",
+          "bytes": 20160,
+          "sha256": "155731f7be1077d46175860dcd420c23cf5d409167586afb279ec17ad2316ec8"
+        },
+        {
+          "file": "hmi.mharp_720s.1295.20120106_010000_TAI.bitmap.fits",
+          "bytes": 60480,
+          "sha256": "83352320f91c07a99575108de92856bc91bfe025e7cb2ff4450038097e8c4c08"
+        },
+        {
+          "file": "hmi.mharp_720s.1298.20120106_010000_TAI.bitmap.fits",
+          "bytes": 17280,
+          "sha256": "ffab56e2b6c01fab821a77ed36c2b6fe6be92003cdd28b1e613a9f117045041d"
+        },
+        {
+          "file": "hmi.mharp_720s.1299.20120106_010000_TAI.bitmap.fits",
+          "bytes": 17280,
+          "sha256": "5a26b2b36ccfa87922630d26729d39af33cf8504a3321a6d7167714962908043"
+        }
+      ],
+      "settings": {
+        "version": "0.4.0.dev2",
+        "source_sha256": "07587a8df8763fe2d27548bf9811b6c41a905d26bc9a60ada84b4bc08c466ffe",
+        "source": "real_hmi",
+        "workload": "read"
+      },
+      "model": null
+    },
+    {
+      "workload": "test_hmi_preprocessing[read]",
+      "seconds": 1.0639102149998507,
+      "round": 3,
+      "before": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": null
+        },
+        "available_ram_bytes": 8980250624,
+        "load_average": [
+          1.58642578125,
+          3.2490234375,
+          1.9443359375
+        ]
+      },
+      "after": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": null
+        },
+        "available_ram_bytes": 8999591936,
+        "load_average": [
+          1.5390625,
+          3.21142578125,
+          1.93896484375
+        ]
+      },
+      "stages": {},
+      "output_bytes": 0,
+      "peak_process_rss_bytes": 573276160,
+      "inputs": [
+        {
+          "file": "hmi.ic_45s.20120106_010000_TAI.2.continuum.fits",
+          "bytes": 16545600,
+          "sha256": "5bd6d51887810b8a59dc30596ecd14c62486ed642799bb07d7eaf362a3fd859b"
+        },
+        {
+          "file": "hmi.m_45s.20120106_010000_TAI.2.magnetogram.fits",
+          "bytes": 15874560,
+          "sha256": "19a2946a4158480208cff20a9fe0aeef9ae732a6a72edd3377d0af6313ac4fae"
+        },
+        {
+          "file": "hmi.mharp_720s.1237.20120106_010000_TAI.bitmap.fits",
+          "bytes": 60480,
+          "sha256": "0a76ca093da4c35d09a890e7e8f74e60043f99cbee087dee6ec1f7cbe901036d"
+        },
+        {
+          "file": "hmi.mharp_720s.1249.20120106_010000_TAI.bitmap.fits",
+          "bytes": 95040,
+          "sha256": "11ceb641df55fb70136fb99d525ceb1158eda0a398314fcc04d5e2bbb8ce4c42"
+        },
+        {
+          "file": "hmi.mharp_720s.1256.20120106_010000_TAI.bitmap.fits",
+          "bytes": 915840,
+          "sha256": "c9aee2a76ef324c79b7f7ae50d6cb8e681a86684c880504c233406ae30b416a2"
+        },
+        {
+          "file": "hmi.mharp_720s.1270.20120106_010000_TAI.bitmap.fits",
+          "bytes": 77760,
+          "sha256": "b9f640cf02fabe463eb249c8b261391b0ccb8db87cb6d7750daf26f80acdfbc5"
+        },
+        {
+          "file": "hmi.mharp_720s.1271.20120106_010000_TAI.bitmap.fits",
+          "bytes": 169920,
+          "sha256": "a615f5baa825deb03773c0b9b8a696a95c6d0b460e744f02e37566c21d7a6ad2"
+        },
+        {
+          "file": "hmi.mharp_720s.1273.20120106_010000_TAI.bitmap.fits",
+          "bytes": 23040,
+          "sha256": "7ac606d5d1ce08343d03f282eee01bd039ae890fdf6b4e6756204b96277a2e2b"
+        },
+        {
+          "file": "hmi.mharp_720s.1274.20120106_010000_TAI.bitmap.fits",
+          "bytes": 48960,
+          "sha256": "07a6074189a1786b398cab35afd857b2b7d3a5179b18b2ffceecedb399673953"
+        },
+        {
+          "file": "hmi.mharp_720s.1275.20120106_010000_TAI.bitmap.fits",
+          "bytes": 426240,
+          "sha256": "5fe89a467b75cf53f9b0f3ed53239b4806b17154cb839f2907fdb62e0b8fcc7d"
+        },
+        {
+          "file": "hmi.mharp_720s.1278.20120106_010000_TAI.bitmap.fits",
+          "bytes": 322560,
+          "sha256": "cae56b3b5700dca23b3b82797013172d432fd02b96a0f069be3969ba90dc76eb"
+        },
+        {
+          "file": "hmi.mharp_720s.1279.20120106_010000_TAI.bitmap.fits",
+          "bytes": 66240,
+          "sha256": "fc2b951a764aa10fbe82f8e3f9c35dc57480d53c8899bf8b67cd0752f2c51e86"
+        },
+        {
+          "file": "hmi.mharp_720s.1282.20120106_010000_TAI.bitmap.fits",
+          "bytes": 25920,
+          "sha256": "adf7ebdb997dcfd214dcd92a32e453fecda313d4cd13fc70272f7c0a6537b767"
+        },
+        {
+          "file": "hmi.mharp_720s.1284.20120106_010000_TAI.bitmap.fits",
+          "bytes": 43200,
+          "sha256": "769a220f6f34dfefb5942aea90d643bdfa884ce4c5ab0fdedc9ff6831deb19d5"
+        },
+        {
+          "file": "hmi.mharp_720s.1287.20120106_010000_TAI.bitmap.fits",
+          "bytes": 34560,
+          "sha256": "c61e4ad031f8bab17bcb1bfebf0a634177895989d7e39e90f17ed474777398e0"
+        },
+        {
+          "file": "hmi.mharp_720s.1291.20120106_010000_TAI.bitmap.fits",
+          "bytes": 28800,
+          "sha256": "5ba5b76a02d1818d27a1643335e1c22f5fad99b1a96ddaff6cd820dd5a96718f"
+        },
+        {
+          "file": "hmi.mharp_720s.1292.20120106_010000_TAI.bitmap.fits",
+          "bytes": 20160,
+          "sha256": "374f2292cb940183faf60d374c786b352dc4e6111d3cb14ab6b8037ef078cbe3"
+        },
+        {
+          "file": "hmi.mharp_720s.1293.20120106_010000_TAI.bitmap.fits",
+          "bytes": 57600,
+          "sha256": "55d0d55ffc821f55dc91e9d0cdf24b5d684de73fa862862bc48844fe24742579"
+        },
+        {
+          "file": "hmi.mharp_720s.1294.20120106_010000_TAI.bitmap.fits",
+          "bytes": 20160,
+          "sha256": "155731f7be1077d46175860dcd420c23cf5d409167586afb279ec17ad2316ec8"
+        },
+        {
+          "file": "hmi.mharp_720s.1295.20120106_010000_TAI.bitmap.fits",
+          "bytes": 60480,
+          "sha256": "83352320f91c07a99575108de92856bc91bfe025e7cb2ff4450038097e8c4c08"
+        },
+        {
+          "file": "hmi.mharp_720s.1298.20120106_010000_TAI.bitmap.fits",
+          "bytes": 17280,
+          "sha256": "ffab56e2b6c01fab821a77ed36c2b6fe6be92003cdd28b1e613a9f117045041d"
+        },
+        {
+          "file": "hmi.mharp_720s.1299.20120106_010000_TAI.bitmap.fits",
+          "bytes": 17280,
+          "sha256": "5a26b2b36ccfa87922630d26729d39af33cf8504a3321a6d7167714962908043"
+        }
+      ],
+      "settings": {
+        "version": "0.4.0.dev2",
+        "source_sha256": "07587a8df8763fe2d27548bf9811b6c41a905d26bc9a60ada84b4bc08c466ffe",
+        "source": "real_hmi",
+        "workload": "read"
+      },
+      "model": null
+    },
+    {
+      "workload": "test_hmi_preprocessing[read-and-prepare]",
+      "seconds": 16.99351684200019,
+      "round": 1,
+      "before": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": null
+        },
+        "available_ram_bytes": 9020719104,
+        "load_average": [
+          1.4189453125,
+          3.1025390625,
+          1.9228515625
+        ]
+      },
+      "after": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": null
+        },
+        "available_ram_bytes": 8965951488,
+        "load_average": [
+          1.298828125,
+          2.96533203125,
+          1.90185546875
+        ]
+      },
+      "stages": {},
+      "output_bytes": 0,
+      "peak_process_rss_bytes": 1469255680,
+      "inputs": [
+        {
+          "file": "hmi.ic_45s.20120106_010000_TAI.2.continuum.fits",
+          "bytes": 16545600,
+          "sha256": "5bd6d51887810b8a59dc30596ecd14c62486ed642799bb07d7eaf362a3fd859b"
+        },
+        {
+          "file": "hmi.m_45s.20120106_010000_TAI.2.magnetogram.fits",
+          "bytes": 15874560,
+          "sha256": "19a2946a4158480208cff20a9fe0aeef9ae732a6a72edd3377d0af6313ac4fae"
+        },
+        {
+          "file": "hmi.mharp_720s.1237.20120106_010000_TAI.bitmap.fits",
+          "bytes": 60480,
+          "sha256": "0a76ca093da4c35d09a890e7e8f74e60043f99cbee087dee6ec1f7cbe901036d"
+        },
+        {
+          "file": "hmi.mharp_720s.1249.20120106_010000_TAI.bitmap.fits",
+          "bytes": 95040,
+          "sha256": "11ceb641df55fb70136fb99d525ceb1158eda0a398314fcc04d5e2bbb8ce4c42"
+        },
+        {
+          "file": "hmi.mharp_720s.1256.20120106_010000_TAI.bitmap.fits",
+          "bytes": 915840,
+          "sha256": "c9aee2a76ef324c79b7f7ae50d6cb8e681a86684c880504c233406ae30b416a2"
+        },
+        {
+          "file": "hmi.mharp_720s.1270.20120106_010000_TAI.bitmap.fits",
+          "bytes": 77760,
+          "sha256": "b9f640cf02fabe463eb249c8b261391b0ccb8db87cb6d7750daf26f80acdfbc5"
+        },
+        {
+          "file": "hmi.mharp_720s.1271.20120106_010000_TAI.bitmap.fits",
+          "bytes": 169920,
+          "sha256": "a615f5baa825deb03773c0b9b8a696a95c6d0b460e744f02e37566c21d7a6ad2"
+        },
+        {
+          "file": "hmi.mharp_720s.1273.20120106_010000_TAI.bitmap.fits",
+          "bytes": 23040,
+          "sha256": "7ac606d5d1ce08343d03f282eee01bd039ae890fdf6b4e6756204b96277a2e2b"
+        },
+        {
+          "file": "hmi.mharp_720s.1274.20120106_010000_TAI.bitmap.fits",
+          "bytes": 48960,
+          "sha256": "07a6074189a1786b398cab35afd857b2b7d3a5179b18b2ffceecedb399673953"
+        },
+        {
+          "file": "hmi.mharp_720s.1275.20120106_010000_TAI.bitmap.fits",
+          "bytes": 426240,
+          "sha256": "5fe89a467b75cf53f9b0f3ed53239b4806b17154cb839f2907fdb62e0b8fcc7d"
+        },
+        {
+          "file": "hmi.mharp_720s.1278.20120106_010000_TAI.bitmap.fits",
+          "bytes": 322560,
+          "sha256": "cae56b3b5700dca23b3b82797013172d432fd02b96a0f069be3969ba90dc76eb"
+        },
+        {
+          "file": "hmi.mharp_720s.1279.20120106_010000_TAI.bitmap.fits",
+          "bytes": 66240,
+          "sha256": "fc2b951a764aa10fbe82f8e3f9c35dc57480d53c8899bf8b67cd0752f2c51e86"
+        },
+        {
+          "file": "hmi.mharp_720s.1282.20120106_010000_TAI.bitmap.fits",
+          "bytes": 25920,
+          "sha256": "adf7ebdb997dcfd214dcd92a32e453fecda313d4cd13fc70272f7c0a6537b767"
+        },
+        {
+          "file": "hmi.mharp_720s.1284.20120106_010000_TAI.bitmap.fits",
+          "bytes": 43200,
+          "sha256": "769a220f6f34dfefb5942aea90d643bdfa884ce4c5ab0fdedc9ff6831deb19d5"
+        },
+        {
+          "file": "hmi.mharp_720s.1287.20120106_010000_TAI.bitmap.fits",
+          "bytes": 34560,
+          "sha256": "c61e4ad031f8bab17bcb1bfebf0a634177895989d7e39e90f17ed474777398e0"
+        },
+        {
+          "file": "hmi.mharp_720s.1291.20120106_010000_TAI.bitmap.fits",
+          "bytes": 28800,
+          "sha256": "5ba5b76a02d1818d27a1643335e1c22f5fad99b1a96ddaff6cd820dd5a96718f"
+        },
+        {
+          "file": "hmi.mharp_720s.1292.20120106_010000_TAI.bitmap.fits",
+          "bytes": 20160,
+          "sha256": "374f2292cb940183faf60d374c786b352dc4e6111d3cb14ab6b8037ef078cbe3"
+        },
+        {
+          "file": "hmi.mharp_720s.1293.20120106_010000_TAI.bitmap.fits",
+          "bytes": 57600,
+          "sha256": "55d0d55ffc821f55dc91e9d0cdf24b5d684de73fa862862bc48844fe24742579"
+        },
+        {
+          "file": "hmi.mharp_720s.1294.20120106_010000_TAI.bitmap.fits",
+          "bytes": 20160,
+          "sha256": "155731f7be1077d46175860dcd420c23cf5d409167586afb279ec17ad2316ec8"
+        },
+        {
+          "file": "hmi.mharp_720s.1295.20120106_010000_TAI.bitmap.fits",
+          "bytes": 60480,
+          "sha256": "83352320f91c07a99575108de92856bc91bfe025e7cb2ff4450038097e8c4c08"
+        },
+        {
+          "file": "hmi.mharp_720s.1298.20120106_010000_TAI.bitmap.fits",
+          "bytes": 17280,
+          "sha256": "ffab56e2b6c01fab821a77ed36c2b6fe6be92003cdd28b1e613a9f117045041d"
+        },
+        {
+          "file": "hmi.mharp_720s.1299.20120106_010000_TAI.bitmap.fits",
+          "bytes": 17280,
+          "sha256": "5a26b2b36ccfa87922630d26729d39af33cf8504a3321a6d7167714962908043"
+        }
+      ],
+      "settings": {
+        "version": "0.4.0.dev2",
+        "source_sha256": "07587a8df8763fe2d27548bf9811b6c41a905d26bc9a60ada84b4bc08c466ffe",
+        "source": "real_hmi",
+        "workload": "read-and-prepare"
+      },
+      "model": null
+    },
+    {
+      "workload": "test_hmi_preprocessing[read-and-prepare]",
+      "seconds": 16.158821421000084,
+      "round": 2,
+      "before": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": null
+        },
+        "available_ram_bytes": 8991326208,
+        "load_average": [
+          1.298828125,
+          2.96533203125,
+          1.90185546875
+        ]
+      },
+      "after": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": null
+        },
+        "available_ram_bytes": 9009135616,
+        "load_average": [
+          1.2314453125,
+          2.86865234375,
+          1.88720703125
+        ]
+      },
+      "stages": {},
+      "output_bytes": 0,
+      "peak_process_rss_bytes": 1469345792,
+      "inputs": [
+        {
+          "file": "hmi.ic_45s.20120106_010000_TAI.2.continuum.fits",
+          "bytes": 16545600,
+          "sha256": "5bd6d51887810b8a59dc30596ecd14c62486ed642799bb07d7eaf362a3fd859b"
+        },
+        {
+          "file": "hmi.m_45s.20120106_010000_TAI.2.magnetogram.fits",
+          "bytes": 15874560,
+          "sha256": "19a2946a4158480208cff20a9fe0aeef9ae732a6a72edd3377d0af6313ac4fae"
+        },
+        {
+          "file": "hmi.mharp_720s.1237.20120106_010000_TAI.bitmap.fits",
+          "bytes": 60480,
+          "sha256": "0a76ca093da4c35d09a890e7e8f74e60043f99cbee087dee6ec1f7cbe901036d"
+        },
+        {
+          "file": "hmi.mharp_720s.1249.20120106_010000_TAI.bitmap.fits",
+          "bytes": 95040,
+          "sha256": "11ceb641df55fb70136fb99d525ceb1158eda0a398314fcc04d5e2bbb8ce4c42"
+        },
+        {
+          "file": "hmi.mharp_720s.1256.20120106_010000_TAI.bitmap.fits",
+          "bytes": 915840,
+          "sha256": "c9aee2a76ef324c79b7f7ae50d6cb8e681a86684c880504c233406ae30b416a2"
+        },
+        {
+          "file": "hmi.mharp_720s.1270.20120106_010000_TAI.bitmap.fits",
+          "bytes": 77760,
+          "sha256": "b9f640cf02fabe463eb249c8b261391b0ccb8db87cb6d7750daf26f80acdfbc5"
+        },
+        {
+          "file": "hmi.mharp_720s.1271.20120106_010000_TAI.bitmap.fits",
+          "bytes": 169920,
+          "sha256": "a615f5baa825deb03773c0b9b8a696a95c6d0b460e744f02e37566c21d7a6ad2"
+        },
+        {
+          "file": "hmi.mharp_720s.1273.20120106_010000_TAI.bitmap.fits",
+          "bytes": 23040,
+          "sha256": "7ac606d5d1ce08343d03f282eee01bd039ae890fdf6b4e6756204b96277a2e2b"
+        },
+        {
+          "file": "hmi.mharp_720s.1274.20120106_010000_TAI.bitmap.fits",
+          "bytes": 48960,
+          "sha256": "07a6074189a1786b398cab35afd857b2b7d3a5179b18b2ffceecedb399673953"
+        },
+        {
+          "file": "hmi.mharp_720s.1275.20120106_010000_TAI.bitmap.fits",
+          "bytes": 426240,
+          "sha256": "5fe89a467b75cf53f9b0f3ed53239b4806b17154cb839f2907fdb62e0b8fcc7d"
+        },
+        {
+          "file": "hmi.mharp_720s.1278.20120106_010000_TAI.bitmap.fits",
+          "bytes": 322560,
+          "sha256": "cae56b3b5700dca23b3b82797013172d432fd02b96a0f069be3969ba90dc76eb"
+        },
+        {
+          "file": "hmi.mharp_720s.1279.20120106_010000_TAI.bitmap.fits",
+          "bytes": 66240,
+          "sha256": "fc2b951a764aa10fbe82f8e3f9c35dc57480d53c8899bf8b67cd0752f2c51e86"
+        },
+        {
+          "file": "hmi.mharp_720s.1282.20120106_010000_TAI.bitmap.fits",
+          "bytes": 25920,
+          "sha256": "adf7ebdb997dcfd214dcd92a32e453fecda313d4cd13fc70272f7c0a6537b767"
+        },
+        {
+          "file": "hmi.mharp_720s.1284.20120106_010000_TAI.bitmap.fits",
+          "bytes": 43200,
+          "sha256": "769a220f6f34dfefb5942aea90d643bdfa884ce4c5ab0fdedc9ff6831deb19d5"
+        },
+        {
+          "file": "hmi.mharp_720s.1287.20120106_010000_TAI.bitmap.fits",
+          "bytes": 34560,
+          "sha256": "c61e4ad031f8bab17bcb1bfebf0a634177895989d7e39e90f17ed474777398e0"
+        },
+        {
+          "file": "hmi.mharp_720s.1291.20120106_010000_TAI.bitmap.fits",
+          "bytes": 28800,
+          "sha256": "5ba5b76a02d1818d27a1643335e1c22f5fad99b1a96ddaff6cd820dd5a96718f"
+        },
+        {
+          "file": "hmi.mharp_720s.1292.20120106_010000_TAI.bitmap.fits",
+          "bytes": 20160,
+          "sha256": "374f2292cb940183faf60d374c786b352dc4e6111d3cb14ab6b8037ef078cbe3"
+        },
+        {
+          "file": "hmi.mharp_720s.1293.20120106_010000_TAI.bitmap.fits",
+          "bytes": 57600,
+          "sha256": "55d0d55ffc821f55dc91e9d0cdf24b5d684de73fa862862bc48844fe24742579"
+        },
+        {
+          "file": "hmi.mharp_720s.1294.20120106_010000_TAI.bitmap.fits",
+          "bytes": 20160,
+          "sha256": "155731f7be1077d46175860dcd420c23cf5d409167586afb279ec17ad2316ec8"
+        },
+        {
+          "file": "hmi.mharp_720s.1295.20120106_010000_TAI.bitmap.fits",
+          "bytes": 60480,
+          "sha256": "83352320f91c07a99575108de92856bc91bfe025e7cb2ff4450038097e8c4c08"
+        },
+        {
+          "file": "hmi.mharp_720s.1298.20120106_010000_TAI.bitmap.fits",
+          "bytes": 17280,
+          "sha256": "ffab56e2b6c01fab821a77ed36c2b6fe6be92003cdd28b1e613a9f117045041d"
+        },
+        {
+          "file": "hmi.mharp_720s.1299.20120106_010000_TAI.bitmap.fits",
+          "bytes": 17280,
+          "sha256": "5a26b2b36ccfa87922630d26729d39af33cf8504a3321a6d7167714962908043"
+        }
+      ],
+      "settings": {
+        "version": "0.4.0.dev2",
+        "source_sha256": "07587a8df8763fe2d27548bf9811b6c41a905d26bc9a60ada84b4bc08c466ffe",
+        "source": "real_hmi",
+        "workload": "read-and-prepare"
+      },
+      "model": null
+    },
+    {
+      "workload": "test_hmi_preprocessing[read-and-prepare]",
+      "seconds": 15.69264779299965,
+      "round": 3,
+      "before": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": null
+        },
+        "available_ram_bytes": 9009135616,
+        "load_average": [
+          1.2314453125,
+          2.86865234375,
+          1.88720703125
+        ]
+      },
+      "after": {
+        "environment": {
+          "cpu": "AMD EPYC 9V74 80-Core Processor",
+          "logical_cpus": 9,
+          "affinity": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "ram_bytes": 10451402752,
+          "architecture": "x86_64",
+          "os": "Linux",
+          "kernel": "6.18.64",
+          "python": "3.12.16",
+          "packages": {
+            "sheffield-solar-catalog": "0.4.0.dev2",
+            "numpy": "2.3.5",
+            "scipy": "1.17.0",
+            "astropy": "8.0.3",
+            "sunpy": "8.0.2",
+            "scikit-image": "0.26.0",
+            "pandas": "2.2.3",
+            "pytest-benchmark": "5.3.1",
+            "psutil": "7.2.2",
+            "torch": "2.16.0+cpu"
+          },
+          "limits": {},
+          "threads": {
+            "OMP_NUM_THREADS": "4",
+            "OPENBLAS_NUM_THREADS": "4",
+            "MKL_NUM_THREADS": "4"
+          },
+          "cuda_devices": null
+        },
+        "available_ram_bytes": 9019392000,
+        "load_average": [
+          1.1796875,
+          2.7763671875,
+          1.87255859375
+        ]
+      },
+      "stages": {},
+      "output_bytes": 0,
+      "peak_process_rss_bytes": 1469345792,
+      "inputs": [
+        {
+          "file": "hmi.ic_45s.20120106_010000_TAI.2.continuum.fits",
+          "bytes": 16545600,
+          "sha256": "5bd6d51887810b8a59dc30596ecd14c62486ed642799bb07d7eaf362a3fd859b"
+        },
+        {
+          "file": "hmi.m_45s.20120106_010000_TAI.2.magnetogram.fits",
+          "bytes": 15874560,
+          "sha256": "19a2946a4158480208cff20a9fe0aeef9ae732a6a72edd3377d0af6313ac4fae"
+        },
+        {
+          "file": "hmi.mharp_720s.1237.20120106_010000_TAI.bitmap.fits",
+          "bytes": 60480,
+          "sha256": "0a76ca093da4c35d09a890e7e8f74e60043f99cbee087dee6ec1f7cbe901036d"
+        },
+        {
+          "file": "hmi.mharp_720s.1249.20120106_010000_TAI.bitmap.fits",
+          "bytes": 95040,
+          "sha256": "11ceb641df55fb70136fb99d525ceb1158eda0a398314fcc04d5e2bbb8ce4c42"
+        },
+        {
+          "file": "hmi.mharp_720s.1256.20120106_010000_TAI.bitmap.fits",
+          "bytes": 915840,
+          "sha256": "c9aee2a76ef324c79b7f7ae50d6cb8e681a86684c880504c233406ae30b416a2"
+        },
+        {
+          "file": "hmi.mharp_720s.1270.20120106_010000_TAI.bitmap.fits",
+          "bytes": 77760,
+          "sha256": "b9f640cf02fabe463eb249c8b261391b0ccb8db87cb6d7750daf26f80acdfbc5"
+        },
+        {
+          "file": "hmi.mharp_720s.1271.20120106_010000_TAI.bitmap.fits",
+          "bytes": 169920,
+          "sha256": "a615f5baa825deb03773c0b9b8a696a95c6d0b460e744f02e37566c21d7a6ad2"
+        },
+        {
+          "file": "hmi.mharp_720s.1273.20120106_010000_TAI.bitmap.fits",
+          "bytes": 23040,
+          "sha256": "7ac606d5d1ce08343d03f282eee01bd039ae890fdf6b4e6756204b96277a2e2b"
+        },
+        {
+          "file": "hmi.mharp_720s.1274.20120106_010000_TAI.bitmap.fits",
+          "bytes": 48960,
+          "sha256": "07a6074189a1786b398cab35afd857b2b7d3a5179b18b2ffceecedb399673953"
+        },
+        {
+          "file": "hmi.mharp_720s.1275.20120106_010000_TAI.bitmap.fits",
+          "bytes": 426240,
+          "sha256": "5fe89a467b75cf53f9b0f3ed53239b4806b17154cb839f2907fdb62e0b8fcc7d"
+        },
+        {
+          "file": "hmi.mharp_720s.1278.20120106_010000_TAI.bitmap.fits",
+          "bytes": 322560,
+          "sha256": "cae56b3b5700dca23b3b82797013172d432fd02b96a0f069be3969ba90dc76eb"
+        },
+        {
+          "file": "hmi.mharp_720s.1279.20120106_010000_TAI.bitmap.fits",
+          "bytes": 66240,
+          "sha256": "fc2b951a764aa10fbe82f8e3f9c35dc57480d53c8899bf8b67cd0752f2c51e86"
+        },
+        {
+          "file": "hmi.mharp_720s.1282.20120106_010000_TAI.bitmap.fits",
+          "bytes": 25920,
+          "sha256": "adf7ebdb997dcfd214dcd92a32e453fecda313d4cd13fc70272f7c0a6537b767"
+        },
+        {
+          "file": "hmi.mharp_720s.1284.20120106_010000_TAI.bitmap.fits",
+          "bytes": 43200,
+          "sha256": "769a220f6f34dfefb5942aea90d643bdfa884ce4c5ab0fdedc9ff6831deb19d5"
+        },
+        {
+          "file": "hmi.mharp_720s.1287.20120106_010000_TAI.bitmap.fits",
+          "bytes": 34560,
+          "sha256": "c61e4ad031f8bab17bcb1bfebf0a634177895989d7e39e90f17ed474777398e0"
+        },
+        {
+          "file": "hmi.mharp_720s.1291.20120106_010000_TAI.bitmap.fits",
+          "bytes": 28800,
+          "sha256": "5ba5b76a02d1818d27a1643335e1c22f5fad99b1a96ddaff6cd820dd5a96718f"
+        },
+        {
+          "file": "hmi.mharp_720s.1292.20120106_010000_TAI.bitmap.fits",
+          "bytes": 20160,
+          "sha256": "374f2292cb940183faf60d374c786b352dc4e6111d3cb14ab6b8037ef078cbe3"
+        },
+        {
+          "file": "hmi.mharp_720s.1293.20120106_010000_TAI.bitmap.fits",
+          "bytes": 57600,
+          "sha256": "55d0d55ffc821f55dc91e9d0cdf24b5d684de73fa862862bc48844fe24742579"
+        },
+        {
+          "file": "hmi.mharp_720s.1294.20120106_010000_TAI.bitmap.fits",
+          "bytes": 20160,
+          "sha256": "155731f7be1077d46175860dcd420c23cf5d409167586afb279ec17ad2316ec8"
+        },
+        {
+          "file": "hmi.mharp_720s.1295.20120106_010000_TAI.bitmap.fits",
+          "bytes": 60480,
+          "sha256": "83352320f91c07a99575108de92856bc91bfe025e7cb2ff4450038097e8c4c08"
+        },
+        {
+          "file": "hmi.mharp_720s.1298.20120106_010000_TAI.bitmap.fits",
+          "bytes": 17280,
+          "sha256": "ffab56e2b6c01fab821a77ed36c2b6fe6be92003cdd28b1e613a9f117045041d"
+        },
+        {
+          "file": "hmi.mharp_720s.1299.20120106_010000_TAI.bitmap.fits",
+          "bytes": 17280,
+          "sha256": "5a26b2b36ccfa87922630d26729d39af33cf8504a3321a6d7167714962908043"
+        }
+      ],
+      "settings": {
+        "version": "0.4.0.dev2",
+        "source_sha256": "07587a8df8763fe2d27548bf9811b6c41a905d26bc9a60ada84b4bc08c466ffe",
+        "source": "real_hmi",
+        "workload": "read-and-prepare"
+      },
+      "model": null
+    }
+  ]
+}

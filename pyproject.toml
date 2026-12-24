@@ -13,7 +13,7 @@ authors = [
     {name = "Robertus Erdélyi"},
 ]
 maintainers = [{name = "Norbert G. Gyenge"}]
-version = "0.4.0.dev1"
+version = "0.4.0.dev2"
 description = "Automatic sunspot detection and contouring for SDO/HMI, as a local Python library"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -49,6 +49,7 @@ dependencies = [
 nn = ["torch>=2.6"]
 parquet = ["pyarrow>=14"]
 dev = ["ruff"]
+benchmark = ["pytest-benchmark>=5", "psutil>=5.9"]
 
 [project.scripts]
 ssc = "ssc.cli:main"

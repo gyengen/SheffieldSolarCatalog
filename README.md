@@ -2,7 +2,7 @@
 
 **[Project website and documentation](https://gyengen.github.io/SheffieldSolarCatalog/)**
 
-> **Under development (`0.4.0.dev1`):** Interfaces and schemas may still evolve before `1.0`. All magnetic measurements and potential-field products are experimental.
+> **Under development (`0.4.0.dev2`):** Interfaces and schemas may still evolve before `1.0`. All magnetic measurements and potential-field products are experimental.
 
 The Sheffield Solar Catalog (SSC) is an open-source Python library (Python 3.10+) for the automated identification, segmentation, and characterisation of sunspots in observations from the Helioseismic and Magnetic Imager (HMI) aboard NASA's Solar Dynamics Observatory (SDO).
 
@@ -17,6 +17,7 @@ SSC combines deep-learning whole-spot segmentation (U-Net), deterministic intens
 - CPU and CUDA GPU processing.
 - Reproducible, checksum-verified, and resumable streaming workflows.
 - Integrated verification suites (`ssc self-test`).
+- Optional [benchmarking and profiling guide](https://gyengen.github.io/SheffieldSolarCatalog/performance/) with downloadable reference results.
 
 ## Quick start
 
