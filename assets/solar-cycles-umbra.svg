@@ -3780,8 +3780,8 @@ L 705.728824 291.915572
     </g>
    </g>
    <g id="text_39">
-    <!-- Cycle-to-Cycle Invariance of Umbra Fraction -->
-    <g style="fill: #0f172a" transform="translate(439.43518 17.089326) scale(0.115 -0.115)">
+    <!-- Umbra Fraction Across Solar Cycles -->
+    <g style="fill: #0f172a" transform="translate(439.43518 17.089326) scale(0.115 -0.115)" opacity="0">
      <defs>
       <path id="DejaVuSans-Bold-26" d="M 4288 256 
 Q 3956 84 3597 -3 
@@ -4037,6 +4037,7 @@ z
      <use xlink:href="#DejaVuSans-Bold-15" transform="translate(2309.609375 0)"/>
      <use xlink:href="#DejaVuSans-Bold-c" transform="translate(2379.1875 0)"/>
     </g>
+    <text x="581.7531" y="17.089326" text-anchor="middle" font-family="DejaVu Sans" font-size="11.5" font-weight="bold" fill="#0f172a">Umbra Fraction Across Solar Cycles</text>
    </g>
    <g id="legend_2">
     <g id="patch_20">

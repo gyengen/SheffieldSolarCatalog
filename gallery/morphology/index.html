@@ -1535,10 +1535,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#monotonic-degradation-across-mount-wilson-hale-magnetic-complexity" class="md-nav__link">
+  <a href="#shape-across-mount-wilson-hale-magnetic-complexity" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Monotonic degradation across Mount Wilson / Hale magnetic complexity
+        Shape across Mount Wilson / Hale magnetic complexity
       </span>
     </span>
   </a>
@@ -1557,10 +1557,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#limitations-caveats-and-scope" class="md-nav__link">
+  <a href="#what-we-learn" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Limitations, caveats, and scope
+        What we learn
       </span>
     </span>
   </a>
@@ -2903,10 +2903,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#monotonic-degradation-across-mount-wilson-hale-magnetic-complexity" class="md-nav__link">
+  <a href="#shape-across-mount-wilson-hale-magnetic-complexity" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Monotonic degradation across Mount Wilson / Hale magnetic complexity
+        Shape across Mount Wilson / Hale magnetic complexity
       </span>
     </span>
   </a>
@@ -2925,10 +2925,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#limitations-caveats-and-scope" class="md-nav__link">
+  <a href="#what-we-learn" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Limitations, caveats, and scope
+        What we learn
       </span>
     </span>
   </a>
@@ -2957,453 +2957,87 @@
 
 <h1 id="8-sunspot-morphology-mcintosh-penumbral-symmetry-hale-complexity-and-limb-orientation">8. Sunspot morphology: McIntosh penumbral symmetry, Hale complexity, and limb orientation<a class="headerlink" href="#8-sunspot-morphology-mcintosh-penumbral-symmetry-hale-complexity-and-limb-orientation" title="Permanent link">&para;</a></h1>
 <p><strong>May 2010 – December 2025 (Solar Cycles 24 &amp; 25)</strong> · 53 pre-registered 108-day full-disc SDO/HMI snapshots (<code>47</code> active, <code>5</code> spotless discs, <code>1</code> missing HARP; <code>1,202</code> whole spots across <code>155</code> detected active-region groups; <strong><code>143</code> unique NOAA active regions</strong> matched to independent daily NOAA/SWPC Solar Region Summaries, <strong><code>106</code></strong> within <span class="arithmatex">\(\mu \ge 0.5\)</span>) · <code>ssc 0.4.0.dev1</code> (<code>Schema 2.5</code>)</p>
-<p>SSC measures four image-plane shape and orientation descriptors on every segmented sunspot mask:</p>
-<ul>
-<li><strong><code>circularity</code></strong> (<span class="arithmatex">\(4\pi N / P^2\)</span>) — overall departure from a circle, combining elongation and boundary roughness.</li>
-<li><strong><code>solidity</code></strong> (<span class="arithmatex">\(A / A_{\mathrm{hull}}\)</span>) — how completely the spot fills its convex hull (sensitive to deep bays and multi-lobed penumbrae).</li>
-<li><strong><code>convexity</code></strong> (<span class="arithmatex">\(P_{\mathrm{hull}} / P\)</span>) — ratio of convex-hull perimeter to mask Crofton perimeter (sensitive to jagged or indented outer boundaries).</li>
-<li><strong><code>orientation_deg</code></strong> — principal-axis angle of the image-plane pixel covariance matrix, measured counter-clockwise from solar West (<code>+x</code>) towards solar North (<code>+y</code>) modulo <span class="arithmatex">\(180^\circ\)</span>.</li>
-</ul>
-<p>In <a href="../spot-scaling/">Case Study 6</a>, <code>circularity</code>, <code>solidity</code>, and <code>convexity</code> all decreased monotonically across the full pore-to-spot size range—which is expected, because larger spots have more finely resolved penumbral filaments. That size dependence motivates a more demanding sanity check: <strong>do SSC’s morphology indices separate symmetric from asymmetric sunspots at the same area, and does <code>orientation_deg</code> carry the right image-plane angle and sign convention?</strong></p>
-<p>To evaluate all four parameters against independent external classifications and spherical projection geometry without selecting favourite active regions, we completed a uniform <strong>108-day cadence</strong> (<code>slot_idx % 4 == 0</code>, four solar rotations apart) across the 2010–2025 SDO/HMI mission (<code>53</code> scheduled snapshots), extending the 28 existing stride-4 snapshots from <a href="../solar-cycles/">Case Study 5</a> with 25 newly processed snapshots under <code>ssc 0.4.0.dev1</code>. Because consecutive snapshots sit four solar rotations apart, all <strong><code>143</code> matched active-region groups are distinct NOAA active regions</strong> (zero repeat-rotation appearances).</p>
-<p>Read <a href="../../science/measurements/">3. Area, coordinates, and magnetic flux</a> and the <a href="../../DATA_DICTIONARY/">Data dictionary</a> for the exact definitions of each column.</p>
+<p>Can simple shape descriptors capture the difference between a symmetric sunspot and an irregular, multi-lobed one? And does the orientation of a spot change towards the solar limb as expected?</p>
+<p>SSC measures four image-plane descriptors: <strong>circularity</strong> (area relative to perimeter squared), <strong>solidity</strong> (area relative to the convex hull), <strong>convexity</strong> (convex-hull perimeter relative to mask perimeter), and <strong>orientation</strong> (the major-axis angle, measured counter-clockwise from solar West towards North, modulo 180°). See the <a href="../../DATA_DICTIONARY/">data dictionary</a> for precise definitions.</p>
 <h2 id="sampling-matching-and-statistical-procedure">Sampling, matching, and statistical procedure<a class="headerlink" href="#sampling-matching-and-statistical-procedure" title="Permanent link">&para;</a></h2>
-<p>All statistics, sensitivity checks, and figures are reproduced directly from the archived tables (<a href="../../assets/morphology-spots-stride4.csv">morphology-spots-stride4.csv</a> and <a href="../../assets/morphology-matched-groups.csv">morphology-matched-groups.csv</a>) by the standalone <a href="../../assets/morphology-analysis/">analysis and figure-generation script</a> without modifying SSC algorithms:</p>
-<ul>
-<li><strong>Dominant-spot selection:</strong> For each active-region group <code>(slot_date, noaa)</code>, we evaluate SSC’s morphology indices on the <strong>largest whole spot</strong> in the group—matching the definition of the second McIntosh letter (<code>p</code> in <code>Zpc</code>), which classifies the penumbra of the <em>largest spot</em> in the sunspot group (<a href="https://doi.org/10.1007/BF00158405">McIntosh 1990</a>).</li>
-<li><strong>Independent NOAA/SWPC SRS matching:</strong> Each daily Solar Region Summary issued at <code>00:30 UT</code> on day <span class="arithmatex">\(D+1\)</span> summarises active regions observed on UTC day <span class="arithmatex">\(D\)</span>. Matching on <code>(obs_date, noaa)</code> recovers <strong><code>143 / 155</code> detected groups</strong> (<code>106</code> at <span class="arithmatex">\(\mu \ge 0.5\)</span>, <code>79</code> at <span class="arithmatex">\(\mu \ge 0.7\)</span>). The 12 unmatched HARPs are small or newly emerged/decaying regions absent from the daily operational SRS table.</li>
-<li><strong>Controlling for spot size and foreshortening:</strong> Because spot size and foreshortening affect image-plane geometry, every symmetric (<code>s, h</code>) versus asymmetric (<code>a, k</code>) comparison is evaluated both raw (two-sided Mann–Whitney <span class="arithmatex">\(U\)</span> and rank-biserial ROC-AUC) and <strong>adjusted for <span class="arithmatex">\(\log_{10}(\text{area\_msh})\)</span> and viewing cosine <span class="arithmatex">\(\mu\)</span></strong> via ordinary least squares:
-  $<span class="arithmatex">\(y = \beta_0 + \Delta_{\mathrm{asym}}\,\mathbb{I}(\text{asymmetric}) + \beta_A \log_{10}(\text{area\_msh}) + \beta_\mu\,\mu + \varepsilon\)</span>$
-  paired with a non-parametric Mann–Whitney test on the area-and-<span class="arithmatex">\(\mu\)</span> regression residuals, plus explicit sensitivity checks for heteroscedasticity (HC3 robust standard errors), nonlinear area curvature (<span class="arithmatex">\((\log_{10} A)^2\)</span>), non-parametric rank-transformed ANCOVA, and 5,000-resample bootstrap 95% confidence intervals.</li>
-</ul>
+<p>We extended the archive in <a href="../solar-cycles/">Case Study 5</a> to a fixed 108-day cadence: 53 scheduled snapshots, 1,202 spots and 155 detected groups. Matching the largest spot in each group to NOAA/SWPC daily classifications gave 143 unique NOAA regions, including 106 with viewing cosine <span class="arithmatex">\(\mu \ge 0.5\)</span>. The primary mature-penumbra comparison contains 78 groups.</p>
+<p>Because spot size and foreshortening affect shape, we compare the classes both directly and after adjustment for log area and viewing cosine. The <a href="../../assets/morphology-analysis/">analysis script</a> and <a href="../../assets/morphology-results.json">full statistics</a> include the regression specification, robust standard errors, bootstrap intervals and alternative model checks.</p>
 <h2 id="mcintosh-penumbral-symmetry-p-in-zpc">McIntosh penumbral symmetry (<code>p</code> in <code>Zpc</code>)<a class="headerlink" href="#mcintosh-penumbral-symmetry-p-in-zpc" title="Permanent link">&para;</a></h2>
-<p>In the three-letter modified Zurich / McIntosh classification (<code>Zpc</code>; <a href="https://doi.org/10.1007/BF00158405">McIntosh 1990</a>; <a href="https://doi.org/10.1007/BF00712882">Bornmann &amp; Shaw 1994</a>; <a href="https://doi.org/10.1007/s11207-016-0933-y">McCloskey, Gallagher &amp; Bloomfield 2016</a>), the second letter <code>p</code> encodes both the <strong>symmetry</strong> and the <strong>size</strong> (above or below <span class="arithmatex">\(2.5^\circ\)</span> heliographic diameter) of the largest spot’s penumbra:</p>
-<ul>
-<li><code>x</code> — no penumbra (pores)</li>
-<li><code>r</code> — rudimentary, incomplete penumbra</li>
-<li><code>s</code> — <strong>small, symmetric</strong> mature penumbra (<span class="arithmatex">\(\le 2.5^\circ\)</span> diameter)</li>
-<li><code>a</code> — <strong>small, asymmetric</strong> mature penumbra (<span class="arithmatex">\(\le 2.5^\circ\)</span> diameter)</li>
-<li><code>h</code> — <strong>large, symmetric</strong> mature penumbra (<span class="arithmatex">\(&gt; 2.5^\circ\)</span> diameter)</li>
-<li><code>k</code> — <strong>large, asymmetric</strong> mature penumbra (<span class="arithmatex">\(&gt; 2.5^\circ\)</span> diameter; typically enclosing multiple umbrae and associated with elevated flare rates; <a href="https://doi.org/10.1007/BF00712882">Bornmann &amp; Shaw 1994</a>)</li>
-</ul>
-<p><img alt="SSC dominant-spot circularity, solidity, and convexity grouped by independent NOAA/SWPC McIntosh penumbral class across N = 106 disc-interior active regions." src="../../assets/morphology-mcintosh-symmetry.svg" /></p>
-<p><em>Figure 1. Distributions of SSC dominant-spot <code>circularity</code>, <code>solidity</code>, and <code>convexity</code> grouped by independent NOAA/SWPC McIntosh penumbral class (<code>x</code>, <code>r</code>, <code>s</code>, <code>a</code>, <code>h</code>, <code>k</code>) across <span class="arithmatex">\(N = 106\)</span> disc-interior active regions (<span class="arithmatex">\(\mu \ge 0.5\)</span>). Blue boxes mark symmetric mature penumbrae (<code>s</code>, <code>h</code>); orange boxes mark asymmetric penumbrae (<code>a</code>, <code>k</code>). Subtitles report the area- and <span class="arithmatex">\(\mu\)</span>-controlled OLS asymmetry shift <span class="arithmatex">\(\Delta_{\mathrm{asym}}\)</span> across all mature penumbrae (<span class="arithmatex">\(N = 78\)</span>).</em></p>
+<p>The second letter of the McIntosh classification describes the penumbra of the group's largest spot (<a href="https://doi.org/10.1007/BF00158405">McIntosh 1990</a>). Classes x and r have absent or rudimentary penumbrae, s and h are small and large symmetric penumbrae, and a and k are their asymmetric counterparts. McIntosh's small/large boundary uses the north–south penumbral diameter of 2.5°, distinct from SSC's equivalent circular diameter. In the matched sample, the latter is typically larger for h/k than for s/a (medians 3.04° and 1.41°).</p>
+<p><img alt="SSC circularity, solidity and convexity by McIntosh penumbral class." src="../../assets/morphology-mcintosh-symmetry.svg" /></p>
+<p><em>Figure 1. Shape descriptors for 106 matched disc-interior groups. Blue and orange boxes represent symmetric and asymmetric mature penumbrae, respectively. Subtitles show the adjusted mean difference in the 78 mature groups.</em></p>
+<p>The distributions overlap, especially within the small-spot classes. Nevertheless, all three indices tend to be lower for asymmetric penumbrae after adjusting for size and viewing angle.</p>
 <table>
 <thead>
 <tr>
-<th>McIntosh <code>p</code></th>
-<th>Description</th>
-<th style="text-align: right;"><span class="arithmatex">\(N\)</span></th>
-<th style="text-align: right;">Median <code>area_msh</code></th>
-<th style="text-align: right;">Median eq. diameter</th>
-<th>Median <code>circularity</code> [IQR]</th>
-<th>Median <code>solidity</code> [IQR]</th>
-<th>Median <code>convexity</code> [IQR]</th>
-<th style="text-align: right;">Median <code>umbra_count</code></th>
+<th>Descriptor</th>
+<th style="text-align: right;">Symmetric median</th>
+<th style="text-align: right;">Asymmetric median</th>
+<th style="text-align: right;">Adjusted mean difference ± SE</th>
+<th style="text-align: right;">Adjusted residual AUC</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>x</code></td>
-<td>No penumbra</td>
-<td style="text-align: right;"><code>15</code></td>
-<td style="text-align: right;"><code>3.3</code></td>
-<td style="text-align: right;"><code>0.30°</code></td>
-<td><code>0.851</code> <code>[0.741, 0.921]</code></td>
-<td><code>0.907</code> <code>[0.861, 0.931]</code></td>
-<td><code>1.000</code> <code>[0.964, 1.000]</code></td>
-<td style="text-align: right;"><code>1.0</code></td>
+<td>Circularity</td>
+<td style="text-align: right;">0.714</td>
+<td style="text-align: right;">0.505</td>
+<td style="text-align: right;">−0.155 ± 0.041</td>
+<td style="text-align: right;">0.726</td>
 </tr>
 <tr>
-<td><code>r</code></td>
-<td>Rudimentary</td>
-<td style="text-align: right;"><code>13</code></td>
-<td style="text-align: right;"><code>8.2</code></td>
-<td style="text-align: right;"><code>0.46°</code></td>
-<td><code>0.864</code> <code>[0.710, 0.896]</code></td>
-<td><code>0.923</code> <code>[0.864, 0.935]</code></td>
-<td><code>1.000</code> <code>[0.950, 1.000]</code></td>
-<td style="text-align: right;"><code>1.0</code></td>
+<td>Solidity</td>
+<td style="text-align: right;">0.920</td>
+<td style="text-align: right;">0.879</td>
+<td style="text-align: right;">−0.063 ± 0.018</td>
+<td style="text-align: right;">0.724</td>
 </tr>
 <tr>
-<td><strong><code>s</code></strong></td>
-<td><strong>Small symmetric</strong> (<span class="arithmatex">\(\le 2.5^\circ\)</span>)</td>
-<td style="text-align: right;"><code>37</code></td>
-<td style="text-align: right;"><code>98.5</code></td>
-<td style="text-align: right;"><code>1.61°</code></td>
-<td><strong><code>0.717</code></strong> <code>[0.617, 0.786]</code></td>
-<td><strong><code>0.920</code></strong> <code>[0.897, 0.934]</code></td>
-<td><strong><code>0.903</code></strong> <code>[0.855, 0.949]</code></td>
-<td style="text-align: right;"><code>1.0</code></td>
-</tr>
-<tr>
-<td><strong><code>a</code></strong></td>
-<td><strong>Small asymmetric</strong> (<span class="arithmatex">\(\le 2.5^\circ\)</span>)</td>
-<td style="text-align: right;"><code>26</code></td>
-<td style="text-align: right;"><code>48.1</code></td>
-<td style="text-align: right;"><code>1.12°</code></td>
-<td><strong><code>0.640</code></strong> <code>[0.341, 0.791]</code></td>
-<td><strong><code>0.886</code></strong> <code>[0.801, 0.923]</code></td>
-<td><strong><code>0.868</code></strong> <code>[0.721, 0.948]</code></td>
-<td style="text-align: right;"><code>1.0</code></td>
-</tr>
-<tr>
-<td><strong><code>h</code></strong></td>
-<td><strong>Large symmetric</strong> (<span class="arithmatex">\(&gt; 2.5^\circ\)</span>)</td>
-<td style="text-align: right;"><code>3</code></td>
-<td style="text-align: right;"><code>350.2</code></td>
-<td style="text-align: right;"><code>3.03°</code></td>
-<td><strong><code>0.634</code></strong> <code>[0.460, 0.641]</code></td>
-<td><strong><code>0.921</code></strong> <code>[0.854, 0.925]</code></td>
-<td><strong><code>0.839</code></strong> <code>[0.746, 0.857]</code></td>
-<td style="text-align: right;"><code>2.0</code></td>
-</tr>
-<tr>
-<td><strong><code>k</code></strong></td>
-<td><strong>Large asymmetric</strong> (<span class="arithmatex">\(&gt; 2.5^\circ\)</span>)</td>
-<td style="text-align: right;"><code>12</code></td>
-<td style="text-align: right;"><code>355.8</code></td>
-<td style="text-align: right;"><code>3.06°</code></td>
-<td><strong><code>0.320</code></strong> <code>[0.222, 0.494]</code></td>
-<td><strong><code>0.853</code></strong> <code>[0.779, 0.895]</code></td>
-<td><strong><code>0.652</code></strong> <code>[0.589, 0.754]</code></td>
-<td style="text-align: right;"><code>4.0</code></td>
+<td>Convexity</td>
+<td style="text-align: right;">0.896</td>
+<td style="text-align: right;">0.808</td>
+<td style="text-align: right;">−0.090 ± 0.023</td>
+<td style="text-align: right;">0.734</td>
 </tr>
 </tbody>
 </table>
-<p>Three consistent patterns emerge:</p>
-<ol>
-<li><strong>McIntosh’s <span class="arithmatex">\(2.5^\circ\)</span> size threshold:</strong> Using SSC’s equivalent circular diameter (<span class="arithmatex">\(D_{\mathrm{deg}} = \text{diameter\_km} / 12\,142.3\,\mathrm{km\,deg}^{-1}\)</span>), small mature classes (<code>s</code>, <code>a</code>; <span class="arithmatex">\(N = 63\)</span>) have median diameter <strong><code>1.41°</code></strong> (<code>76.0 MSH</code>), well below <span class="arithmatex">\(2.5^\circ\)</span>, whereas large mature classes (<code>h</code>, <code>k</code>; <span class="arithmatex">\(N = 15\)</span>) have median diameter <strong><code>3.04°</code></strong> (<code>352.5 MSH</code>), cleanly above <span class="arithmatex">\(2.5^\circ\)</span> (Mann–Whitney <span class="arithmatex">\(p = 3.0 \times 10^{-8}\)</span>).</li>
-<li><strong>Consistent symmetric vs. asymmetric separation across all three metrics:</strong> On the primary disc-interior mature sample (<span class="arithmatex">\(\mu \ge 0.5\)</span>, <span class="arithmatex">\(N = 78\)</span>: <code>40</code> symmetric vs. <code>38</code> asymmetric, whose median spot areas are already matched at <code>117.5</code> vs. <code>102.6 MSH</code>, <span class="arithmatex">\(p = 0.95\)</span>), every metric drops in asymmetric penumbrae and strengthens further once area and <span class="arithmatex">\(\mu\)</span> are controlled:</li>
-</ol>
-<table>
-<thead>
-<tr>
-<th>Sample &amp; metric</th>
-<th><span class="arithmatex">\(N_{\mathrm{sym}}\)</span> / <span class="arithmatex">\(N_{\mathrm{asym}}\)</span></th>
-<th>Raw medians (sym vs. asym)</th>
-<th>Raw MW <span class="arithmatex">\(p\)</span> (AUC)</th>
-<th style="text-align: right;">Area + <span class="arithmatex">\(\mu\)</span> OLS <span class="arithmatex">\(\Delta_{\mathrm{asym}}\)</span></th>
-<th>OLS <span class="arithmatex">\(p\)</span> (HC3 <span class="arithmatex">\(p\)</span>)</th>
-<th>Residual MW <span class="arithmatex">\(p\)</span> (AUC)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Primary (<span class="arithmatex">\(\mu \ge 0.5\)</span>): <code>circularity</code></strong></td>
-<td><code>40 / 38</code></td>
-<td><code>0.714</code> vs. <code>0.505</code></td>
-<td><code>0.0063</code> (<code>0.680</code>)</td>
-<td style="text-align: right;"><strong><code>-0.155 ± 0.041</code></strong></td>
-<td><strong><code>2.6 × 10⁻⁴</code></strong> (<code>3.6 × 10⁻⁴</code>)</td>
-<td><code>6.0 × 10⁻⁴</code> (<code>0.726</code>)</td>
-</tr>
-<tr>
-<td><strong>Primary (<span class="arithmatex">\(\mu \ge 0.5\)</span>): <code>solidity</code></strong></td>
-<td><code>40 / 38</code></td>
-<td><code>0.920</code> vs. <code>0.879</code></td>
-<td><code>0.0019</code> (<code>0.705</code>)</td>
-<td style="text-align: right;"><strong><code>-0.063 ± 0.018</code></strong></td>
-<td><strong><code>8.7 × 10⁻⁴</code></strong> (<code>1.2 × 10⁻³</code>)</td>
-<td><code>6.9 × 10⁻⁴</code> (<code>0.724</code>)</td>
-</tr>
-<tr>
-<td><strong>Primary (<span class="arithmatex">\(\mu \ge 0.5\)</span>): <code>convexity</code></strong></td>
-<td><code>40 / 38</code></td>
-<td><code>0.896</code> vs. <code>0.808</code></td>
-<td><code>0.0075</code> (<code>0.676</code>)</td>
-<td style="text-align: right;"><strong><code>-0.090 ± 0.023</code></strong></td>
-<td><strong><code>2.6 × 10⁻⁴</code></strong> (<code>3.5 × 10⁻⁴</code>)</td>
-<td><code>3.9 × 10⁻⁴</code> (<code>0.734</code>)</td>
-</tr>
-<tr>
-<td><em>Near disc centre (<span class="arithmatex">\(\mu \ge 0.7\)</span>): <code>circularity</code></em></td>
-<td><code>29 / 29</code></td>
-<td><code>0.717</code> vs. <code>0.526</code></td>
-<td><code>0.0040</code> (<code>0.721</code>)</td>
-<td style="text-align: right;"><strong><code>-0.197 ± 0.047</code></strong></td>
-<td><strong><code>1.2 × 10⁻⁴</code></strong> (<code>1.8 × 10⁻⁴</code>)</td>
-<td><code>7.4 × 10⁻⁴</code> (<code>0.759</code>)</td>
-</tr>
-<tr>
-<td><em>Near disc centre (<span class="arithmatex">\(\mu \ge 0.7\)</span>): <code>solidity</code></em></td>
-<td><code>29 / 29</code></td>
-<td><code>0.927</code> vs. <code>0.883</code></td>
-<td><code>0.0010</code> (<code>0.751</code>)</td>
-<td style="text-align: right;"><strong><code>-0.083 ± 0.022</code></strong></td>
-<td><strong><code>4.5 × 10⁻⁴</code></strong> (<code>9.4 × 10⁻⁴</code>)</td>
-<td><code>6.6 × 10⁻⁴</code> (<code>0.761</code>)</td>
-</tr>
-<tr>
-<td><em>Near disc centre (<span class="arithmatex">\(\mu \ge 0.7\)</span>): <code>convexity</code></em></td>
-<td><code>29 / 29</code></td>
-<td><code>0.903</code> vs. <code>0.816</code></td>
-<td><code>0.0051</code> (<code>0.715</code>)</td>
-<td style="text-align: right;"><strong><code>-0.107 ± 0.027</code></strong></td>
-<td><strong><code>1.9 × 10⁻⁴</code></strong> (<code>3.2 × 10⁻⁴</code>)</td>
-<td><code>6.6 × 10⁻⁴</code> (<code>0.761</code>)</td>
-</tr>
-<tr>
-<td><em>All <span class="arithmatex">\(\mu\)</span> (no limb cut): <code>circularity</code></em></td>
-<td><code>60 / 49</code></td>
-<td><code>0.649</code> vs. <code>0.483</code></td>
-<td><code>0.0072</code> (<code>0.650</code>)</td>
-<td style="text-align: right;"><code>-0.120 ± 0.032</code></td>
-<td><code>3.1 × 10⁻⁴</code> (<code>5.4 × 10⁻⁴</code>)</td>
-<td><code>1.4 × 10⁻³</code> (<code>0.679</code>)</td>
-</tr>
-<tr>
-<td><em>All <span class="arithmatex">\(\mu\)</span> (no limb cut): <code>solidity</code></em></td>
-<td><code>60 / 49</code></td>
-<td><code>0.915</code> vs. <code>0.856</code></td>
-<td><code>0.0013</code> (<code>0.679</code>)</td>
-<td style="text-align: right;"><code>-0.057 ± 0.015</code></td>
-<td><code>1.9 × 10⁻⁴</code> (<code>3.2 × 10⁻⁴</code>)</td>
-<td><code>8.7 × 10⁻⁴</code> (<code>0.686</code>)</td>
-</tr>
-<tr>
-<td><em>All <span class="arithmatex">\(\mu\)</span> (no limb cut): <code>convexity</code></em></td>
-<td><code>60 / 49</code></td>
-<td><code>0.905</code> vs. <code>0.828</code></td>
-<td><code>0.0026</code> (<code>0.668</code>)</td>
-<td style="text-align: right;"><code>-0.073 ± 0.019</code></td>
-<td><code>2.8 × 10⁻⁴</code> (<code>4.1 × 10⁻⁴</code>)</td>
-<td><code>5.7 × 10⁻⁴</code> (<code>0.693</code>)</td>
-</tr>
-<tr>
-<td><em>Small only (<code>s</code> vs. <code>a</code>, <span class="arithmatex">\(\mu \ge 0.5\)</span>): <code>circularity</code></em></td>
-<td><code>37 / 26</code></td>
-<td><code>0.717</code> vs. <code>0.640</code></td>
-<td><code>0.152</code> (<code>0.607</code>)</td>
-<td style="text-align: right;"><strong><code>-0.136 ± 0.047</code></strong></td>
-<td><strong><code>0.0052</code></strong> (<code>0.0067</code>)</td>
-<td><code>0.023</code> (<code>0.669</code>)</td>
-</tr>
-<tr>
-<td><em>Small only (<code>s</code> vs. <code>a</code>, <span class="arithmatex">\(\mu \ge 0.5\)</span>): <code>solidity</code></em></td>
-<td><code>37 / 26</code></td>
-<td><code>0.920</code> vs. <code>0.886</code></td>
-<td><code>0.026</code> (<code>0.666</code>)</td>
-<td style="text-align: right;"><strong><code>-0.056 ± 0.020</code></strong></td>
-<td><strong><code>0.0067</code></strong> (<code>0.015</code>)</td>
-<td><code>0.044</code> (<code>0.651</code>)</td>
-</tr>
-<tr>
-<td><em>Small only (<code>s</code> vs. <code>a</code>, <span class="arithmatex">\(\mu \ge 0.5\)</span>): <code>convexity</code></em></td>
-<td><code>37 / 26</code></td>
-<td><code>0.903</code> vs. <code>0.868</code></td>
-<td><code>0.173</code> (<code>0.602</code>)</td>
-<td style="text-align: right;"><strong><code>-0.074 ± 0.026</code></strong></td>
-<td><strong><code>0.0072</code></strong> (<code>0.012</code>)</td>
-<td><code>0.014</code> (<code>0.683</code>)</td>
-</tr>
-<tr>
-<td><em>Large only (<code>h</code> vs. <code>k</code>, all <span class="arithmatex">\(\mu\)</span>): <code>circularity</code></em></td>
-<td><code>5 / 16</code></td>
-<td><code>0.601</code> vs. <code>0.286</code></td>
-<td><strong><code>0.032</code></strong> (<code>0.825</code>)</td>
-<td style="text-align: right;"><code>-0.175 ± 0.084</code></td>
-<td><code>0.051</code> (<code>0.137</code>)</td>
-<td><code>0.075</code> (<code>0.775</code>)</td>
-</tr>
-<tr>
-<td><em>Large only (<code>h</code> vs. <code>k</code>, all <span class="arithmatex">\(\mu\)</span>): <code>solidity</code></em></td>
-<td><code>5 / 16</code></td>
-<td><code>0.921</code> vs. <code>0.845</code></td>
-<td><strong><code>0.050</code></strong> (<code>0.800</code>)</td>
-<td style="text-align: right;"><code>-0.079 ± 0.049</code></td>
-<td><code>0.126</code> (<code>0.147</code>)</td>
-<td><code>0.109</code> (<code>0.750</code>)</td>
-</tr>
-<tr>
-<td><em>Large only (<code>h</code> vs. <code>k</code>, all <span class="arithmatex">\(\mu\)</span>): <code>convexity</code></em></td>
-<td><code>5 / 16</code></td>
-<td><code>0.852</code> vs. <code>0.674</code></td>
-<td><strong><code>0.040</code></strong> (<code>0.812</code>)</td>
-<td style="text-align: right;"><code>-0.116 ± 0.058</code></td>
-<td><code>0.062</code> (<code>0.062</code>)</td>
-<td><strong><code>0.025</code></strong> (<code>0.838</code>)</td>
-</tr>
-</tbody>
-</table>
-<ol>
-<li><strong>Size confounding, solidity behaviour, and regression sensitivity:</strong></li>
-<li>Within small mature penumbrae (<span class="arithmatex">\(\mu \ge 0.5\)</span>), <code>s</code> spots in our sample happen to be <strong>twice as large</strong> as <code>a</code> spots (<code>98.5</code> vs. <code>48.1 MSH</code>, <span class="arithmatex">\(p = 0.024\)</span>). Because larger spots typically have lower <code>circularity</code> and <code>convexity</code>, that size imbalance masks the unadjusted <code>s</code> vs. <code>a</code> gap (<span class="arithmatex">\(p = 0.15\text{–}0.17\)</span>); controlling for spot area and <span class="arithmatex">\(\mu\)</span> recovers the asymmetry penalty across all three indices (<span class="arithmatex">\(p = 0.005\text{–}0.007\)</span>). Conversely, in large spots (<code>h</code> vs. <code>k</code>, area-matched at <code>350</code> vs. <code>339 MSH</code>), the raw medians separate strongly (<code>circularity</code> <code>0.601</code> vs. <code>0.286</code>, AUC <code>0.825</code>), while parametric precision is limited by the natural rarity of <code>h</code> spots (<span class="arithmatex">\(N = 5\)</span>).</li>
-<li><strong>Solidity within mature penumbrae:</strong> Within this mature-penumbra sample and linear regression specification (<span class="arithmatex">\(\mu \ge 0.5\)</span>, <span class="arithmatex">\(N = 78\)</span>), <code>solidity</code> appears less sensitive to spot size (<span class="arithmatex">\(\beta_A = -0.018 \pm 0.017\)</span> HC3 SE, <span class="arithmatex">\(p = 0.29\)</span>) than <code>circularity</code> (<span class="arithmatex">\(\beta_A = -0.187 \pm 0.036\)</span>, <span class="arithmatex">\(p &lt; 10^{-5}\)</span>) or <code>convexity</code> (<span class="arithmatex">\(\beta_A = -0.132 \pm 0.024\)</span>, <span class="arithmatex">\(p &lt; 10^{-5}\)</span>)—making it the least size-confounded of the three indices across mature penumbrae (whereas across the full pore-to-spot range in <a href="../spot-scaling/">Case Study 6</a>, all three metrics decline with area).</li>
-<li><strong>Bounded-outcome and specification sensitivity (<span class="arithmatex">\(\mu \ge 0.5\)</span>, <span class="arithmatex">\(N = 78\)</span>):</strong> Because shape indices are bounded near <code>1</code> and skewed, we verified the primary asymmetry shifts under four alternative specifications—all give closely consistent results:<ul>
-<li><strong><code>circularity</code>:</strong> 5,000-resample bootstrap 95% CI <code>[-0.241, -0.078]</code>; quadratic <span class="arithmatex">\((\log_{10} A)^2\)</span> <span class="arithmatex">\(\Delta_{\mathrm{asym}} = -0.154\)</span> (HC3 <span class="arithmatex">\(p = 4.2 \times 10^{-4}\)</span>); rank-transformed OLS ANCOVA <span class="arithmatex">\(p = 2.4 \times 10^{-3}\)</span>.</li>
-<li><strong><code>solidity</code>:</strong> bootstrap 95% CI <code>[-0.102, -0.029]</code>; quadratic <span class="arithmatex">\(\Delta_{\mathrm{asym}} = -0.063\)</span> (HC3 <span class="arithmatex">\(p = 1.5 \times 10^{-3}\)</span>); rank-OLS <span class="arithmatex">\(p = 1.7 \times 10^{-3}\)</span>.</li>
-<li><strong><code>convexity</code>:</strong> bootstrap 95% CI <code>[-0.134, -0.044]</code>; quadratic <span class="arithmatex">\(\Delta_{\mathrm{asym}} = -0.089\)</span> (HC3 <span class="arithmatex">\(p = 3.5 \times 10^{-4}\)</span>); rank-OLS <span class="arithmatex">\(p = 1.7 \times 10^{-3}\)</span>.</li>
-</ul>
-</li>
-</ol>
-<h2 id="monotonic-degradation-across-mount-wilson-hale-magnetic-complexity">Monotonic degradation across Mount Wilson / Hale magnetic complexity<a class="headerlink" href="#monotonic-degradation-across-mount-wilson-hale-magnetic-complexity" title="Permanent link">&para;</a></h2>
-<p>In <a href="../cross-catalog/">Case Study 7</a>, SSC’s photospheric PIL length and near-PIL magnetic flux increased monotonically across NOAA’s Mount Wilson / Hale magnetic classes (<span class="arithmatex">\(\alpha \rightarrow \beta \rightarrow \beta\gamma \rightarrow \delta\)</span>). Here we test whether <strong>purely white-light morphology</strong> of the dominant sunspot shows the complementary geometric progression—from compact, round spots in simple <span class="arithmatex">\(\alpha\)</span> and <span class="arithmatex">\(\beta\)</span> regions to deeply indented, multi-umbrae penumbrae in complex <span class="arithmatex">\(\beta\gamma\)</span> and <span class="arithmatex">\(\delta\)</span> configurations.</p>
-<p><img alt="Solidity versus dominant whole-spot area comparing symmetric and asymmetric McIntosh classes, alongside median circularity, solidity, and convexity across NOAA Hale magnetic classes Alpha, Beta, Beta-Gamma, and Delta." src="../../assets/morphology-area-and-hale.svg" /></p>
-<p><em>Figure 2. (a) Dominant-spot <code>solidity</code> versus <code>area_msh</code> for symmetric (<code>s, h</code>, blue circles) and asymmetric (<code>a, k</code>, orange triangles) penumbrae (<span class="arithmatex">\(\mu \ge 0.5\)</span>, <span class="arithmatex">\(N = 78\)</span>), with parallel area-and-<span class="arithmatex">\(\mu\)</span>-adjusted OLS trend lines evaluated at median <span class="arithmatex">\(\mu\)</span> and the McIntosh <span class="arithmatex">\(2.5^\circ\)</span> diameter scale (<code>~250 MSH</code>, dotted vertical line). (b) Median and interquartile range of <code>circularity</code>, <code>solidity</code>, and <code>convexity</code> across independent NOAA/SWPC Hale magnetic classes (<span class="arithmatex">\(\mu \ge 0.5\)</span>, <span class="arithmatex">\(N = 106\)</span>).</em></p>
-<table>
-<thead>
-<tr>
-<th>SSC morphology metric (<span class="arithmatex">\(\mu \ge 0.5\)</span>)</th>
-<th><span class="arithmatex">\(\alpha\)</span> (<span class="arithmatex">\(N = 28\)</span>)</th>
-<th><span class="arithmatex">\(\beta\)</span> (<span class="arithmatex">\(N = 61\)</span>)</th>
-<th><span class="arithmatex">\(\beta\gamma\)</span> (<span class="arithmatex">\(N = 12\)</span>)</th>
-<th><span class="arithmatex">\(\delta\)</span>-class (<span class="arithmatex">\(N = 5\)</span>)</th>
-<th>Kruskal–Wallis <span class="arithmatex">\(H\)</span> (<span class="arithmatex">\(p\)</span>)</th>
-<th style="text-align: right;">Simple (<span class="arithmatex">\(\alpha,\beta\)</span>) vs. Complex (<span class="arithmatex">\(\beta\gamma,\delta\)</span>) <span class="arithmatex">\(p\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>circularity</code></td>
-<td><code>0.741</code> <code>[0.621, 0.804]</code></td>
-<td><code>0.720</code> <code>[0.612, 0.831]</code></td>
-<td><code>0.366</code> <code>[0.283, 0.744]</code></td>
-<td><strong><code>0.159</code></strong> <code>[0.145, 0.190]</code></td>
-<td><code>21.9</code> (<span class="arithmatex">\(6.8 \times 10^{-5}\)</span>)</td>
-<td style="text-align: right;"><span class="arithmatex">\(1.6 \times 10^{-5}\)</span></td>
-</tr>
-<tr>
-<td><code>solidity</code></td>
-<td><code>0.918</code> <code>[0.879, 0.940]</code></td>
-<td><code>0.913</code> <code>[0.864, 0.930]</code></td>
-<td><code>0.860</code> <code>[0.780, 0.912]</code></td>
-<td><strong><code>0.688</code></strong> <code>[0.596, 0.711]</code></td>
-<td><code>18.1</code> (<span class="arithmatex">\(4.1 \times 10^{-4}\)</span>)</td>
-<td style="text-align: right;"><span class="arithmatex">\(3.5 \times 10^{-4}\)</span></td>
-</tr>
-<tr>
-<td><code>convexity</code></td>
-<td><code>0.925</code> <code>[0.879, 0.968]</code></td>
-<td><code>0.934</code> <code>[0.855, 1.000]</code></td>
-<td><code>0.700</code> <code>[0.652, 0.943]</code></td>
-<td><strong><code>0.549</code></strong> <code>[0.542, 0.602]</code></td>
-<td><code>21.2</code> (<span class="arithmatex">\(9.5 \times 10^{-5}\)</span>)</td>
-<td style="text-align: right;"><span class="arithmatex">\(2.3 \times 10^{-5}\)</span></td>
-</tr>
-<tr>
-<td><em>Reference: <code>area_msh</code></em></td>
-<td><code>81.0</code></td>
-<td><code>23.1</code></td>
-<td><code>168.6</code></td>
-<td><code>359.2</code></td>
-<td><code>17.9</code> (<span class="arithmatex">\(4.6 \times 10^{-4}\)</span>)</td>
-<td style="text-align: right;"><span class="arithmatex">\(5.8 \times 10^{-5}\)</span></td>
-</tr>
-</tbody>
-</table>
-<p>All three morphology parameters drop sharply between simple (<span class="arithmatex">\(\alpha, \beta\)</span>) and complex (<span class="arithmatex">\(\beta\gamma, \delta\)</span>) active regions (<span class="arithmatex">\(p = 1.6 \times 10^{-5}\)</span> to <span class="arithmatex">\(3.5 \times 10^{-4}\)</span>; across all <span class="arithmatex">\(\mu\)</span>, <span class="arithmatex">\(N = 143\)</span>: <span class="arithmatex">\(p = 6.4 \times 10^{-7}\)</span> to <span class="arithmatex">\(3.7 \times 10^{-5}\)</span>), with <span class="arithmatex">\(\delta\)</span>-class spots dropping to median <strong><code>circularity = 0.159</code></strong>, <strong><code>solidity = 0.688</code></strong>, and <strong><code>convexity = 0.549</code></strong>.</p>
-<p><strong>Area-and-<span class="arithmatex">\(\mu\)</span> sensitivity check on Hale complexity (<span class="arithmatex">\(\mu \ge 0.5\)</span>, <span class="arithmatex">\(N = 106\)</span>):</strong> Because complex <span class="arithmatex">\(\beta\gamma\)</span> and <span class="arithmatex">\(\delta\)</span> spots are also substantially larger (<code>169–359 MSH</code> vs. <code>23–81 MSH</code>), we tested whether the complex-versus-simple drop persists after controlling for <span class="arithmatex">\(\log_{10}(\text{area\_msh})\)</span> and <span class="arithmatex">\(\mu\)</span>. It remains strongly significant across all three metrics: <strong><code>circularity</code> <span class="arithmatex">\(\Delta_{\mathrm{complex}} = -0.206 \pm 0.064\)</span></strong> (HC3 <span class="arithmatex">\(p = 1.8 \times 10^{-3}\)</span>, OLS <span class="arithmatex">\(p = 3.0 \times 10^{-5}\)</span>), <strong><code>solidity</code> <span class="arithmatex">\(\Delta_{\mathrm{complex}} = -0.107 \pm 0.034\)</span></strong> (HC3 <span class="arithmatex">\(p = 1.9 \times 10^{-3}\)</span>, OLS <span class="arithmatex">\(p = 6.9 \times 10^{-7}\)</span>), and <strong><code>convexity</code> <span class="arithmatex">\(\Delta_{\mathrm{complex}} = -0.121 \pm 0.039\)</span></strong> (HC3 <span class="arithmatex">\(p = 2.5 \times 10^{-3}\)</span>, OLS <span class="arithmatex">\(p = 7.8 \times 10^{-6}\)</span>).</p>
+<p>AUC values around 0.72–0.73 indicate useful but moderate separation, not a reliable classifier of individual spots. The values describe this adjusted sample, not out-of-sample predictive performance. The same direction is seen in the near-disc-centre sensitivity check (<span class="arithmatex">\(\mu \ge 0.7\)</span>).</p>
+<h2 id="shape-across-mount-wilson-hale-magnetic-complexity">Shape across Mount Wilson / Hale magnetic complexity<a class="headerlink" href="#shape-across-mount-wilson-hale-magnetic-complexity" title="Permanent link">&para;</a></h2>
+<p><img alt="Solidity versus spot area by penumbral class, and shape indices by Hale class." src="../../assets/morphology-area-and-hale.svg" /></p>
+<p><em>Figure 2. Left: Solidity against spot area with fitted trends evaluated at fixed viewing cosine; the dotted vertical line marks an approximate equivalent-area scale associated with the McIntosh diameter threshold. Right: Median shape indices and IQRs across Hale classes.</em></p>
+<p>Solidity is less strongly size-dependent than the other two descriptors in this mature-penumbra sample. The fitted lines are separated on average, with appreciable overlap among individual spots.</p>
+<p>When grouped by magnetic complexity, dominant spots in beta-gamma and delta-class regions tend to be more irregular than those in alpha and beta regions. For example, median circularity falls from 0.741 (alpha) to 0.159 (delta). The complex-versus-simple difference persists after adjustment for log area and viewing cosine in this sample. The categories are not a continuous scale, and the rarest categories are small: just three large symmetric penumbrae and five delta-class regions in the disc-interior comparison.</p>
 <h2 id="spherical-limb-tangent-alignment-and-sign-inversion-control-for-orientation_deg">Spherical limb-tangent alignment and sign-inversion control for <code>orientation_deg</code><a class="headerlink" href="#spherical-limb-tangent-alignment-and-sign-inversion-control-for-orientation_deg" title="Permanent link">&para;</a></h2>
-<p>While <a href="../spot-scaling/">Case Study 6</a> verified that SSC’s image-plane <code>eccentricity</code> tracks the spherical projection floor <span class="arithmatex">\(e(\mu) = \sqrt{1 - \mu^2}\)</span>, <code>eccentricity</code> alone does not test the <strong>axis direction</strong> or <strong>sign convention</strong> of the best-fit ellipse. Spherical foreshortening provides a direct, parameter-free geometric check of <code>orientation_deg</code>:</p>
-<ol>
-<li>Near disc centre (<span class="arithmatex">\(\mu \rightarrow 1\)</span>), projection is nearly isotropic, so the major-axis offset relative to the local limb tangent should approach a uniform distribution on <span class="arithmatex">\([0^\circ, 90^\circ]\)</span> (expected median <code>45.0°</code>, expected fraction within <span class="arithmatex">\(20^\circ\)</span> equal to <code>22.2%</code>, axial alignment index <span class="arithmatex">\(\langle\cos 2\Delta\phi_{\mathrm{tan}}\rangle \approx 0\)</span>).</li>
-<li>Toward the solar limb (<span class="arithmatex">\(\mu \rightarrow 0\)</span>), foreshortening compresses every spot radially by a factor <span class="arithmatex">\(\mu\)</span> while leaving its tangential width unchanged. Therefore the image-plane major axis (<code>orientation_deg</code>, measured counter-clockwise from <code>+x</code> towards <code>+y</code> modulo <span class="arithmatex">\(180^\circ\)</span>) must align with the <strong>local limb tangent</strong>:
-   $<span class="arithmatex">\(\phi_{\mathrm{tan}} = (\theta_{\mathrm{deg}} + 90^\circ) \bmod 180^\circ, \qquad \Delta\phi_{\mathrm{tan}} = \min\!\Big(\lvert\phi - \phi_{\mathrm{tan}}\rvert \bmod 180^\circ,\; 180^\circ - \lvert\phi - \phi_{\mathrm{tan}}\rvert \bmod 180^\circ\Big) \in [0^\circ, 90^\circ]\)</span>$</li>
-<li><strong>Intentional sign-inversion fault-injection control:</strong> Injecting an artificial sign flip (<code>180° − orientation_deg</code>, mimicking a reversed image row axis or clockwise angle convention) must visibly break the limb-tangent alignment at mid-latitude active belts.</li>
-</ol>
-<p><img alt="Major-axis offset from the exact solar limb tangent versus viewing cosine mu, and near-limb versus disc-centre alignment histograms with sign-flip control across N = 386 spots &gt;= 5 MSH." src="../../assets/morphology-limb-orientation.svg" /></p>
-<p><em>Figure 3. (a) Angular offset <span class="arithmatex">\(\Delta\phi_{\mathrm{tan}}\)</span> between SSC <code>orientation_deg</code> and the local limb tangent <span class="arithmatex">\((\theta_{\mathrm{deg}} + 90^\circ) \bmod 180^\circ\)</span> versus viewing cosine <span class="arithmatex">\(\mu\)</span> for all whole spots <span class="arithmatex">\(\ge 5\,\mathrm{MSH}\)</span> (<span class="arithmatex">\(N = 386\)</span>), with binned medians and interquartile ranges (orange) and the isotropic <span class="arithmatex">\(45^\circ\)</span> expectation (dashed grey). (b) Distribution of <span class="arithmatex">\(\Delta\phi_{\mathrm{tan}}\)</span> near the limb (<span class="arithmatex">\(\mu &lt; 0.5\)</span>, orange), near disc centre (<span class="arithmatex">\(\mu \ge 0.85\)</span>, blue), and under the intentional sign-inversion control <code>180° − orientation_deg</code> at the limb (black dotted histogram).</em></p>
+<p>Foreshortening compresses the radial dimension of a spot near the limb. Its apparent major axis should therefore tend to align with the local limb tangent, at angle <span class="arithmatex">\((\theta_{\mathrm{deg}}+90^\circ)\bmod180^\circ\)</span>. We compare the smallest axial angle between the measured major axis and that tangent (0° to 90°). Near disc centre, projection is weak and intrinsic shape becomes more important; a uniform distribution is a useful reference, not a requirement.</p>
+<p><img alt="Major-axis offset from the limb tangent and distributions near the limb and disc centre, including an intentionally reflected angle." src="../../assets/morphology-limb-orientation.svg" /></p>
+<p><em>Figure 3. Left: 386 whole spots above 5 MSH, with binned medians and interquartile ranges. Right: Offset distributions near the limb, near disc centre, and for intentionally sign-reflected near-limb angles.</em></p>
 <table>
 <thead>
 <tr>
-<th>Sample &amp; <span class="arithmatex">\(\mu\)</span> bin</th>
-<th style="text-align: right;"><span class="arithmatex">\(N\)</span></th>
-<th>Median <span class="arithmatex">\(\Delta\phi_{\mathrm{tan}}\)</span> [IQR]</th>
-<th style="text-align: right;">Fraction <span class="arithmatex">\(&lt; 20^\circ\)</span></th>
-<th style="text-align: right;"><span class="arithmatex">\(\langle\cos 2\Delta\phi_{\mathrm{tan}}\rangle\)</span></th>
-<th style="text-align: right;">Sign-flip control median</th>
-<th style="text-align: right;">KS test vs. Uniform<span class="arithmatex">\([0^\circ, 90^\circ]\)</span> <span class="arithmatex">\(p\)</span></th>
+<th>Viewing position</th>
+<th style="text-align: right;">Spots</th>
+<th style="text-align: right;">Median tangent offset</th>
+<th style="text-align: right;">Within 20°</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Spots <span class="arithmatex">\(\ge 5\,\mathrm{MSH}\)</span> (<span class="arithmatex">\(N = 386\)</span>; <span class="arithmatex">\(\rho = +0.473\)</span>, <span class="arithmatex">\(p = 6.0 \times 10^{-23}\)</span>)</strong></td>
-<td style="text-align: right;"></td>
-<td></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-</tr>
-<tr>
 <td>Near limb (<span class="arithmatex">\(\mu &lt; 0.5\)</span>)</td>
-<td style="text-align: right;"><code>66</code></td>
-<td><strong><code>4.6°</code></strong> <code>[2.4°, 9.4°]</code></td>
-<td style="text-align: right;"><strong><code>90.9%</code></strong></td>
-<td style="text-align: right;"><strong><code>+0.887</code></strong></td>
-<td style="text-align: right;"><code>32.0°</code></td>
-<td style="text-align: right;"><span class="arithmatex">\(1.3 \times 10^{-34}\)</span></td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">4.6°</td>
+<td style="text-align: right;">90.9%</td>
 </tr>
 <tr>
-<td>Mid-outer (<span class="arithmatex">\(0.5 \le \mu &lt; 0.7\)</span>)</td>
-<td style="text-align: right;"><code>68</code></td>
-<td><code>19.6°</code> <code>[9.7°, 40.3°]</code></td>
-<td style="text-align: right;"><code>50.0%</code></td>
-<td style="text-align: right;"><code>+0.516</code></td>
-<td style="text-align: right;"><code>44.2°</code></td>
-<td style="text-align: right;"><span class="arithmatex">\(1.8 \times 10^{-8}\)</span></td>
-</tr>
-<tr>
-<td>Mid-inner (<span class="arithmatex">\(0.7 \le \mu &lt; 0.85\)</span>)</td>
-<td style="text-align: right;"><code>75</code></td>
-<td><code>19.2°</code> <code>[9.0°, 44.1°]</code></td>
-<td style="text-align: right;"><code>50.7%</code></td>
-<td style="text-align: right;"><code>+0.428</code></td>
-<td style="text-align: right;"><code>43.3°</code></td>
-<td style="text-align: right;"><span class="arithmatex">\(3.1 \times 10^{-6}\)</span></td>
-</tr>
-<tr>
-<td>Disc centre (<span class="arithmatex">\(\mu \ge 0.85\)</span>)</td>
-<td style="text-align: right;"><code>177</code></td>
-<td><strong><code>40.7°</code></strong> <code>[22.7°, 65.3°]</code></td>
-<td style="text-align: right;"><strong><code>24.3%</code></strong></td>
-<td style="text-align: right;"><code>+0.051</code></td>
-<td style="text-align: right;"><code>47.1°</code></td>
-<td style="text-align: right;"><code>0.38</code> <em>(isotropic)</em></td>
-</tr>
-<tr>
-<td><strong>Mature spots <span class="arithmatex">\(\ge 20\,\mathrm{MSH}\)</span> (<span class="arithmatex">\(N = 189\)</span>; <span class="arithmatex">\(\rho = +0.488\)</span>, <span class="arithmatex">\(p = 1.1 \times 10^{-12}\)</span>)</strong></td>
-<td style="text-align: right;"></td>
-<td></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-</tr>
-<tr>
-<td>Near limb (<span class="arithmatex">\(\mu &lt; 0.5\)</span>)</td>
-<td style="text-align: right;"><code>38</code></td>
-<td><strong><code>3.9°</code></strong> <code>[1.6°, 7.4°]</code></td>
-<td style="text-align: right;"><strong><code>92.1%</code></strong></td>
-<td style="text-align: right;"><strong><code>+0.924</code></strong></td>
-<td style="text-align: right;"><code>32.2°</code></td>
-<td style="text-align: right;"><span class="arithmatex">\(2.0 \times 10^{-22}\)</span></td>
-</tr>
-<tr>
-<td>Disc centre (<span class="arithmatex">\(\mu \ge 0.85\)</span>)</td>
-<td style="text-align: right;"><code>78</code></td>
-<td><code>38.5°</code> <code>[18.1°, 61.9°]</code></td>
-<td style="text-align: right;"><code>28.2%</code></td>
-<td style="text-align: right;"><code>+0.148</code></td>
-<td style="text-align: right;"><code>49.4°</code></td>
-<td style="text-align: right;"><code>0.028</code></td>
+<td>Near disc centre (<span class="arithmatex">\(\mu \ge 0.85\)</span>)</td>
+<td style="text-align: right;">177</td>
+<td style="text-align: right;">40.7°</td>
+<td style="text-align: right;">24.3%</td>
 </tr>
 </tbody>
 </table>
-<ul>
-<li><strong>Limb-tangent collapse on both solar limbs:</strong> Near the limb (<span class="arithmatex">\(\mu &lt; 0.5\)</span>), <code>orientation_deg</code> aligns with the local spherical limb tangent to a median offset of <strong><code>4.6°</code></strong> (<strong><code>90.9%</code></strong> within <span class="arithmatex">\(20^\circ\)</span>, <span class="arithmatex">\(\langle\cos 2\Delta\phi_{\mathrm{tan}}\rangle = +0.887\)</span>; <strong><code>3.9°</code></strong> and <strong><code>92.1%</code></strong> for mature spots <span class="arithmatex">\(\ge 20\,\mathrm{MSH}\)</span>). Splitting by hemisphere confirms symmetric behaviour on <strong>both</strong> limbs: <strong>East limb</strong> (<span class="arithmatex">\(\text{lcm} &lt; 0\)</span>, <span class="arithmatex">\(N = 52\)</span>): median <code>5.1°</code>, <code>90.4% &lt; 20°</code>, <span class="arithmatex">\(\langle\cos 2\Delta\phi_{\mathrm{tan}}\rangle = +0.871\)</span>; <strong>West limb</strong> (<span class="arithmatex">\(\text{lcm} &gt; 0\)</span>, <span class="arithmatex">\(N = 14\)</span>): median <code>2.3°</code>, <code>92.9% &lt; 20°</code>, <span class="arithmatex">\(\langle\cos 2\Delta\phi_{\mathrm{tan}}\rangle = +0.945\)</span>.</li>
-<li><strong>Disc-centre isotropy &amp; eccentricity sensitivity:</strong> Near disc centre (<span class="arithmatex">\(\mu \ge 0.85\)</span>), <span class="arithmatex">\(\Delta\phi_{\mathrm{tan}}\)</span> relaxes to an approximately uniform distribution (<code>40.7°</code>, <code>24.3% &lt; 20°</code>, <span class="arithmatex">\(\langle\cos 2\Delta\phi_{\mathrm{tan}}\rangle = +0.051\)</span>, KS <span class="arithmatex">\(p = 0.38\)</span>). Restricting to intrinsically elongated disc-centre spots (<code>eccentricity &gt;= 0.5</code>, <span class="arithmatex">\(N = 148\)</span>) gives <code>median = 39.3°</code>, <code>25.7% &lt; 20°</code>, and <span class="arithmatex">\(\langle\cos 2\Delta\phi_{\mathrm{tan}}\rangle = +0.098\)</span>, confirming that disc-centre isotropy is not an artefact of noisy angles on near-circular masks. Including all <code>1,174</code> spots with defined <code>orientation_deg</code> still yields <span class="arithmatex">\(\rho = +0.341\)</span> (<span class="arithmatex">\(p = 2.6 \times 10^{-33}\)</span>, near-limb median <code>7.6°</code>).</li>
-<li><strong>Sign-inversion fault-injection control:</strong> Reflecting <code>orientation_deg → 180° − orientation_deg</code> degrades the near-limb median offset from <strong><code>4.6°</code></strong> to <strong><code>32.0°</code></strong> (dropping <span class="arithmatex">\(\rho\)</span> from <code>+0.473</code> to <code>+0.149</code>), confirming the counter-clockwise <code>+x → +y</code> handedness. The reflected median remains slightly below <code>45°</code> only because solar active latitudes cluster around <span class="arithmatex">\(\lvert\text{lat}\rvert \approx 10^\circ\text{–}25^\circ\)</span>, where East/West limb tangents lie near <span class="arithmatex">\(90^\circ\)</span> (vertical) and are partially invariant under vertical reflection.</li>
-<li><strong>Expected <code>NaN</code> behaviour on isotropic masks:</strong> Across all <code>1,202</code> whole spots, <code>28</code> (<code>2.3%</code>) have <code>orientation_deg = NaN</code>—every one is a tiny isotropic pore (<code>n_pixels &lt;= 21</code>), matching SSC’s documented definition.</li>
-</ul>
-<h2 id="limitations-caveats-and-scope">Limitations, caveats, and scope<a class="headerlink" href="#limitations-caveats-and-scope" title="Permanent link">&para;</a></h2>
-<ol>
-<li><strong>Modest sample sizes for naturally rare classes (<code>h</code> and <span class="arithmatex">\(\delta\)</span>):</strong> Even across a uniform 15.5-year archive (<code>143</code> unique NOAA active regions), large symmetric spots (<code>h</code>: <span class="arithmatex">\(N = 5\)</span> all <span class="arithmatex">\(\mu\)</span>, <span class="arithmatex">\(N = 3\)</span> at <span class="arithmatex">\(\mu \ge 0.5\)</span>) and <span class="arithmatex">\(\delta\)</span>-class regions (<span class="arithmatex">\(N = 6\)</span> all <span class="arithmatex">\(\mu\)</span>, <span class="arithmatex">\(N = 5\)</span> at <span class="arithmatex">\(\mu \ge 0.5\)</span>) are inherently rare on the Sun. Their directional separation from <code>k</code> and <span class="arithmatex">\(\alpha/\beta\)</span> is large (<code>AUC = 0.80–0.83</code>), but fine parametric estimates within <code>h</code> vs. <code>k</code> remain sample-limited.</li>
-<li><strong>Operational NOAA SRS timing offset and human classification scatter:</strong> NOAA/SWPC SRS tables are issued once daily (<code>00:30 UT</code>) from ground-based SOON observations, whereas SSC analyses a single <code>12:00 TAI</code> SDO/HMI snapshot—an inherent <code>~12 hr</code> evolution window—and manual McIntosh classifications carry documented inter-observer differences (<a href="https://doi.org/10.1051/swsc/2025007">Janssens et al. 2025</a>). The observed <code>0.72–0.76</code> residual ROC-AUC therefore represents a conservative lower bound on the underlying morphological separation.</li>
-<li><strong>Pixel-digitisation ceiling on <code>circularity</code> for tiny pores:</strong> Because SSC computes <code>circularity = 4πN / P²</code> from the four-direction Crofton perimeter on a discrete pixel grid, tiny compact pores can exceed <code>1.0</code> (observed on <code>284 / 1,202</code> whole spots with median size <code>7 px</code> / <code>0.36 MSH</code>, max <code>1.199</code>; only <code>1 / 106</code> matched dominant spots—NOAA <code>12847</code>, <code>p = x</code>, <code>3.6 MSH</code>, <code>1.031</code>—and <code>0</code> mature penumbral spots), matching the documented caveat in the <a href="../../DATA_DICTIONARY/">Data dictionary</a>.</li>
-<li><strong>What this sanity check does <em>not</em> establish:</strong> Reproducing McIntosh penumbral symmetry, Hale complexity ordering, and spherical limb-tangent alignment confirms that <code>circularity</code>, <code>solidity</code>, <code>convexity</code>, and <code>orientation_deg</code> behave consistently with established visual morphology and projection geometry. It does <strong>not</strong> establish solar flare forecasting skill, replace multi-wavelength magnetic complexity metrics, or validate filament-scale penumbral shapes.</li>
-</ol>
+<p>The near-limb alignment is striking. The deliberately incorrect sign convention (<span class="arithmatex">\(180^\circ-\mathrm{orientation}\)</span>) increases the near-limb median offset from 4.6° to 32.0°. This is a useful check of the relative angle convention, not a guarantee of absolute accuracy for every mask. Scatter near disc centre is expected. In 28 tiny isotropic pores, orientation is undefined and recorded as missing.</p>
+<h2 id="what-we-learn">What we learn<a class="headerlink" href="#what-we-learn" title="Permanent link">&para;</a></h2>
+<p>SSC's shape descriptors capture meaningful differences between visually defined penumbral classes, and the orientation measurement follows the expected projection trend. The results are population-level checks, not a new McIntosh classifier or a test of flare forecasting. Daily operational NOAA classifications are not strictly simultaneous with SSC's HMI observations and may differ between observers. Tiny pores can also have circularity slightly above one because of pixel discretisation; see the <a href="../../DATA_DICTIONARY/">data dictionary</a>. Detailed results and the matched data are available below for further exploration.</p>
 <p><a href="../../assets/morphology-spots-stride4.csv">Download the 53-slot whole-spot table (CSV)</a> · <a href="../../assets/morphology-matched-groups.csv">Download the 143-region matched NOAA SRS table (CSV)</a> · <a href="../../assets/morphology-results.json">Download the full statistical results (JSON)</a> · <a href="../../assets/morphology-analysis/">Download the reproducible analysis script (Python)</a></p>
 <p><strong>References.</strong>
 - P. S. McIntosh (1990), <a href="https://doi.org/10.1007/BF00158405">The classification of sunspot groups</a>, <em>Solar Physics</em> 125, 251–267.

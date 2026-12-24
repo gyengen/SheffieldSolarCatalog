@@ -3043,8 +3043,8 @@ z
     </g>
    </g>
    <g id="text_38">
-    <!-- Anti-Hale Rate Decreases With Region Flux -->
-    <g style="fill: #0f172a" transform="translate(436.58494 17.089326) scale(0.115 -0.115)">
+    <!-- Anti-Hale Fraction by Region Flux -->
+    <g style="fill: #0f172a" transform="translate(436.58494 17.089326) scale(0.115 -0.115)" opacity="0">
      <defs>
       <path id="DejaVuSans-Bold-10" d="M 347 2297 
 L 2309 2297 
@@ -3312,6 +3312,7 @@ z
      <use xlink:href="#DejaVuSans-Bold-8" transform="translate(2056.5 0)"/>
      <use xlink:href="#DejaVuSans-Bold-c" transform="translate(2156.703125 0)"/>
     </g>
+    <text x="576.5193" y="17.089326" text-anchor="middle" font-family="DejaVu Sans" font-size="11.5" font-weight="bold" fill="#0f172a">Anti-Hale Fraction by Region Flux</text>
    </g>
    <g id="LineCollection_1">
     <path d="M 445.251334 192.77747 
