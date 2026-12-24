@@ -42,15 +42,15 @@ In `ssc 0.3.1.dev1`, SSC identifies active magnetic flux where the mesoscale smo
 
 ## Critical height tracks polarity separation
 
-Every one of the 28 active regions produced a clean native SSC `h15_mm` crossing, closely following the published empirical trend.
+All 28 regions produced an SSC `h15_mm` crossing. The sample follows the published trend on average, with appreciable region-to-region scatter.
 
-![Native SSC critical heights across 28 bipolar active regions closely follow the published linear relations of James et al. (2022) and James et al. (2024).](../assets/critical-height-separation.svg)
+![Native SSC critical heights across 28 bipolar active regions compared with the published linear relations of James et al. (2022) and James et al. (2024).](../assets/critical-height-separation.svg)
 
 *Figure 1. Blue points show native SSC (`0.3.1.dev1`) measurements of `h15_mm` versus `polarity_separation_mm` for all 28 active regions. Filled circles lie within SSC’s planar curvature warning limit ($0.1\,R_\odot \approx 69.6\,\mathrm{Mm}$, $n = 25$); open circles mark the three regions at or above it (`NOAA 13134`, `NOAA 13479`, and wide `NOAA 13282` at `70.1 Mm`). The orange line and shaded band show the least-squares fit and 95% confidence band across all 28 regions.*
 
-Across all 28 active regions, SSC’s least-squares fit is **$h_{1.5} = (0.54 \pm 0.07)\,d + (4.4 \pm 4.9)\,\mathrm{Mm}$** ($r = 0.82$, median $h_{1.5} / d = 0.58$; robust least-absolute-deviation fit $0.48\,d + 5.8\,\mathrm{Mm}$). That matches James et al. (2022)’s bipolar relation (`0.52 d + 4.55`) and James et al. (2024)’s solar-cycle relation (`0.50 d + 7.35`) with a mean bias of just **+1.0 Mm** and **−0.6 Mm** (root-mean-square deviation **11.4 Mm** against both).
+Across all 28 active regions, SSC’s least-squares fit is **$h_{1.5} = (0.54 \pm 0.07)\,d + (4.4 \pm 4.9)\,\mathrm{Mm}$** ($r = 0.82$, median $h_{1.5} / d = 0.58$; robust least-absolute-deviation fit $0.48\,d + 5.8\,\mathrm{Mm}$). The fitted relation is close to James et al. (2022)’s bipolar relation (`0.52 d + 4.55`) and James et al. (2024)’s solar-cycle relation (`0.50 d + 7.35`) with mean offsets of **+1.0 Mm** and **−0.6 Mm** (root-mean-square deviation **11.4 Mm** against both). The shaded band describes uncertainty in the fitted mean, not the expected range of individual active regions.
 
-Two weak, diffuse regions (`NOAA 13134` at `83.1 Mm` and `NOAA 13479` at `96.9 Mm`) sit well above the line and above SSC’s `69.6 Mm` planar curvature limit—matching the elevated critical heights James et al. (2024) noted in near-quiet-Sun regions. Among the 25 regions below `69.6 Mm`, the correlation tightens to **$r = 0.89$**.
+Two weak, diffuse regions (`NOAA 13134` at `83.1 Mm` and `NOAA 13479` at `96.9 Mm`) sit well above the line and above SSC’s `69.6 Mm` planar curvature limit; their behaviour resembles the elevated critical heights James et al. (2024) noted in near-quiet-Sun regions, but SSC's planar approximation is less reliable at these heights. Among the 25 regions below `69.6 Mm`, the correlation tightens to **$r = 0.89$**.
 
 ## Watching the decay index rise with height
 
@@ -66,13 +66,13 @@ To see why wider sunspot pairs reach instability higher in the corona, Figures 2
 
 When opposite magnetic polarities sit close together (`NOAA 12823`), their connecting arches stay low and weaken rapidly with height, crossing $n = 1.5$ at just **20.2 Mm**. Pull the polarities four times further apart (`NOAA 13282`), and the overlying field arches much higher into the corona, delaying `h15_mm` to **70.1 Mm**—right at the edge of SSC’s planar curvature limit.
 
-## What this sanity check verifies
+## What we learn
 
-Native `ssc 0.3.1.dev1` potential-field diagnostics (`polarity_separation_mm`, `decay_index`, and `h15_mm`) reproduce the published critical-height versus polarity-separation relationship closely across 28 independent bipolar active regions. An independent check on analytical buried-monopole bipoles also confirms that SSC’s FFT solver recovers exact midpoint critical heights to **better than 1%** (`0.01–0.49 Mm`) and remains invariant to quiet-Sun background noise.
+SSC's potential-field diagnostics recover the expected population-level relationship between critical height and polarity separation in these 28 bipoles. The average relation is useful for comparing samples; a single region can depart substantially from it. An independent check on analytical buried-monopole bipoles also confirms that SSC’s FFT solver recovers exact midpoint critical heights to **better than 1%** (`0.01–0.49 Mm`) and remains invariant to quiet-Sun background noise.
 
-**Methodological note.** SSC computes $n(h)$ from the horizontal field averaged along the active PIL ($\overline{B}_h(h)$), whereas James et al. (2022, 2024) find the critical height above each PIL pixel first and then average those heights. Cross-checking both averaging orders on the same central PILs across all 28 regions yields a mean difference of less than `0.1 Mm`, confirming that SSC’s faster PIL-mean diagnostic is directly comparable once quiet-Sun background is excluded.
+**Methodological note.** SSC computes $n(h)$ from the horizontal field averaged along the active PIL ($\overline{B}_h(h)$), whereas James et al. (2022, 2024) find the critical height above each PIL pixel first and then average those heights. Cross-checking both averaging orders on the same central PILs across all 28 regions yields a mean difference of less than `0.1 Mm`, suggesting the two averaging orders are comparable on average for this selected sample; the mean difference alone does not establish agreement for every PIL.
 
-**What this comparison does not establish.** Both SSC and the reference studies use planar potential-field models driven by photospheric HMI magnetograms. Agreement confirms that SSC’s implementation is consistent with published modelling studies; it does not independently prove the accuracy of reconstructed coronal magnetic fields, validity in complex or non-potential active regions, true eruption onset heights, or flare and CME prediction skill.
+**Scope.** The comparison is between potential-field modelling studies driven by photospheric magnetograms. The comparison supports consistency with published modelling studies; it does not independently prove the accuracy of reconstructed coronal magnetic fields, validity in complex or non-potential active regions, true eruption onset heights, or flare and CME prediction skill.
 
 [Download the 28-region SSC measurements (CSV)](../assets/critical-height-measurements.csv) · [4. Magnetic structure and potential fields](../POTENTIAL.md#data-products-and-model-quality-flags)
 

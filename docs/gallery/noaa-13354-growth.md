@@ -22,9 +22,9 @@ We fitted the same formula to the **total area of the whole group**. At each obs
 
 The measured area grew from **9 MSH on 26 June to 1,119 MSH on 29 June**, then remained near 1,100 MSH through 30 June. The root-mean-square difference between the fitted curve and the measurements was **21.4 MSH**, or **1.9% of the largest measured area**.
 
-## What this verifies
+## What we learn
 
-SSC recovered the rapid growth and subsequent levelling off of NOAA 13354 in close agreement with the published empirical profile. This provides a sanity check on SSC measurements during the growth of one group. The observations end before the full decay phase.
+SSC captures the rapid growth and levelling off of this group, and the published functional form describes the 19 measurements well. The 1.9% residual measures goodness of fit to these same data, not the accuracy of the measured areas. This is an example of how SSC can support growth studies, not a validation of the full growth-and-decay law: our observations end before the full decay phase.
 
 [Download the measurements and fitted areas (CSV)](../assets/noaa-13354-growth.csv) · [Watch the image sequence](../guide/segmentation.md#visualising-active-region-evolution)
 
