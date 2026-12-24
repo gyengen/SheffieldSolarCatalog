@@ -18,7 +18,7 @@ We fixed a 27-day cadence from May 2010 through December 2025 (212 scheduled slo
 
 The two butterfly wings are clearly visible. Average absolute latitude decreases by **1.63° per year in Cycle 24** and **1.96° per year in Cycle 25** in the magnetic-region sample. The smaller spot catalogue shows a similar drift. The smoothed flux reaches a minimum in November 2019, close to the official December 2019 solar minimum ([Hathaway 2015](https://doi.org/10.1007/lrsp-2015-4) provides background on the cycle).
 
-The 26 matched area and flux snapshots have a correlation of $r = 0.85$, rising to $0.97$ when both quantities are restricted to the same non-withheld HARPs. They trace the same broad activity cycle, but measure different things. With all-withheld dates treated as missing, the Cycle 25 flux peak is about 1.29 times Cycle 24's peak; the disc-interior-only comparison gives 1.25. These are sample-based activity estimates, not complete full-disc flux measurements.
+The 26 matched area and flux snapshots have a correlation of $r = 0.85$, rising to $0.97$ when both quantities are restricted to the same non-withheld HARPs. They trace the same broad activity cycle, but measure different things. With all-withheld dates treated as missing, the Cycle 25 flux peak is about 1.29 times Cycle 24's peak; the disc-interior-only comparison gives 1.25. These are sample-based activity estimates, not complete full-disc flux measurements. Separate internal checks on all 466 spots found complete valid flux coverage, WCS alignment below 6.5 × 10⁻¹⁰ pixels and agreement between SSC’s two area estimators within 4.1 × 10⁻⁵ relative difference. These checks do not measure segmentation accuracy.
 
 ## Hale’s polarity law across hemispheres and cycles
 
