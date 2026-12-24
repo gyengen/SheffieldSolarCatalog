@@ -16,7 +16,7 @@ $$
 \Phi = (2.68 \pm 0.06) \times 10^{19} S^{0.998 \pm 0.010}\,\mathrm{Mx},
 $$
 
-where $S$ is area in MSH ($r = 0.980$). [Muñoz-Jaramillo et al. (2015)](https://doi.org/10.1088/0004-637X/800/1/48) report a similar exponent of 0.98, but a lower prefactor (1.95 × 10¹⁹). Part of the strong association is expected: flux is integrated over the measured area. This is a joint physical consistency check, not an independent accuracy test of either quantity.
+where $S$ is area in MSH ($r = 0.980$). [Muñoz-Jaramillo et al. (2015)](https://doi.org/10.1088/0004-637X/800/1/48) report a similar exponent of 0.98, but a lower prefactor (1.95 × 10¹⁹). Part of the strong association is expected: flux is integrated over the measured area. This is a joint physical consistency check, not an independent accuracy test of either quantity. The median effective field over the 399 spots is 980 G (IQR 825–1,068 G). Multiplying SSC’s flux by the viewing cosine as a LOS proxy reduces the fitted prefactor to 2.18 × 10¹⁹; the effect is illustrative, not a calibration.
 
 The right panel is particularly useful. The median estimated radial field of mature spots rises from **711 G near disc centre to about 1,010 G near $\mu = 0.6$** ($\rho = -0.63$). This is consistent with a limitation of the line-of-sight radial approximation $B_z \approx B_{\mathrm{LOS}}/\mu$, especially for inclined penumbral fields. Prefer near-disc-centre measurements ($\mu \ge 0.8$) for spot-mask radial flux comparisons.
 
@@ -30,7 +30,7 @@ The unsigned flux equals positive flux plus the magnitude of negative flux to ma
 
 Larger and more strongly magnetised spots tend to be darker. Across 399 spots, minimum relative intensity has Spearman correlations of −0.84 with flux and −0.81 with size. Median intensity falls from 0.602 below 20 MSH to 0.164 above 100 MSH. The darkest spot in this sample reaches 0.055 of the quiet-Sun intensity.
 
-For mature spots, the fitted brightness–flux exponent is **−0.396 ± 0.042**, compared with **−0.586 ± 0.017** in [Kiess et al. (2014)](https://doi.org/10.1051/0004-6361/201321119). SSC captures the direction of the relation, but the exponents differ substantially. Spot selection, multi-umbra morphology, magnetic-field products and the radial approximation are possible contributors; this comparison does not isolate them. The minimum intensity is also sensitive to resolution and the number of pixels sampled.
+For mature spots, the fitted brightness–flux exponent is **−0.396 ± 0.042**, compared with **−0.586 ± 0.017** in [Kiess et al. (2014)](https://doi.org/10.1051/0004-6361/201321119). SSC captures the direction of the relation, but the exponents differ substantially. Spot selection, multi-umbra morphology, magnetic-field products and the radial approximation are possible contributors; this comparison does not isolate them. The minimum intensity is also sensitive to resolution and the number of pixels sampled. The equivalent-diameter fit has exponent −0.73 ± 0.08; mean relative intensity has a weaker association with area ($\rho = -0.329$).
 
 For mature spots, the cycle medians (0.250 and 0.241; 20 and 35 spots) are similar ($p = 0.95$). There is no detected cycle difference here, rather than proof of invariance.
 
