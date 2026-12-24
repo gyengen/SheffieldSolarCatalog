@@ -29,7 +29,7 @@ While [1. Configuration reference](CONFIGURATION.md) covers persistent defaults 
 | Parameter | Default | Allowed values | What it controls |
 | --- | --- | --- | --- |
 | `formats` | configured (`("csv", "png")`) | Subset of `"csv"`, `"sqlite"`, `"parquet"`, `"fits"`, `"png"`, `"pdf"`, `"html"` (or `()`) | Output products to write alongside the streaming index. Passing `()` writes only `.ssc/index.sqlite` and metadata files. |
-| `columns` | configured (`"basic"`) | `"basic"`, `"morphology"`, `"magnetic"`, `"quality"`, `"all"`, or list of column names | Measurement columns exported to CSV, SQLite, Parquet, and HTML (the streaming index always stores all 70 columns). See [3. Data dictionary](DATA_DICTIONARY.md#column-presets). |
+| `columns` | configured (`"basic"`) | `"basic"`, `"morphology"`, `"magnetic"`, `"quality"`, `"all"`, or list of column names | Measurement columns exported to CSV, SQLite, Parquet, and HTML (the streaming index always stores all 69 columns). See [3. Data dictionary](DATA_DICTIONARY.md#column-presets). |
 | `include_regions` | `True` | `True` or `False` | Write active-region summary tables (`regions.csv`, `regions.parquet`, and the SQLite `regions` table) alongside feature tables. |
 | `full_disk` | `False` | `True` or `False` | Render full-disc overview figures with all numbered active regions outlined (when `"png"` or `"pdf"` is in `formats`) and switch magnetogram radial conversion to full-disc mode. |
 | `style` | `None` | `ssc.PlotStyle` or `None` | Customise figure size, DPI, grid spacing, colours, colormaps, and watermarks (`None` uses default `PlotStyle()` when figures are generated). |

@@ -6,7 +6,7 @@ The examples use the `research-july/` catalogue created in Step 2. The reference
 
 ## 1. Explore available measurements
 
-SSC provides 70 feature-level catalogue columns, including measurements of sunspot geometry, morphology, intensity and magnetic properties. The [Data dictionary](../DATA_DICTIONARY.md) lists their names, scientific definitions and units. You can also discover the available columns directly in Python:
+SSC provides 69 feature-level catalogue columns, including measurements of sunspot geometry, morphology, intensity and magnetic properties. The [Data dictionary](../DATA_DICTIONARY.md) lists their names, scientific definitions and units. You can also discover the available columns directly in Python:
 
 ```python
 import ssc

@@ -9,7 +9,7 @@ Check your installation, inspect recorded test-suite results, review known scien
 | [**1. Verification results**](../VERIFICATION.md) | Recorded suite outcomes | Recorded test outcomes across the 7 verification objectives (current suite: `165` cases), interpretation, and historical geometry checks. |
 | [**2. Running the test suite**](../TESTING.md) | `ssc self-test` and `pytest` | Self-test modes (`--offline`, `--data-dir`, `--refresh`, `--suite`), report files, developer `pytest` suites, and optional raw-HMI or CUDA checks. |
 | [**3. Known limitations**](../KNOWN_ISSUES.md) | Scope and caveats | Readiness summary, checkpoint constraints, pending scientific validation, preprocessing sensitivity, and untested regimes. |
-| [**4. Parameter validation**](parameters.md) | Literature check tracker | Tracks SSC’s 56 scientific catalogue parameters (including external identifiers) and 36 optional potential-field parameters against published-study reproductions, equivalent checks, and automated tests. |
+| [**4. Parameter validation**](parameters.md) | Literature check tracker | Tracks SSC’s 55 scientific catalogue parameters (including external identifiers) and 36 optional potential-field parameters against published-study reproductions, equivalent checks, and automated tests. |
 
 ## What the evidence covers
 

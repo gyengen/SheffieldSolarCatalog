@@ -36,7 +36,7 @@ FIELD = FLUX + [
     "field_skewness",
     "field_excess_kurtosis",
 ]
-SHAPE += ["solidity", "convexity", "boundary_box_dimension"]
+SHAPE += ["solidity", "convexity"]
 EXTRA = (
     FIELD
     + SHAPE
@@ -78,17 +78,6 @@ def magnetic(field, area, mask, origin, unit):
     return result
 
 
-def boundary_dimension(mask):
-    """Box-counting slope on a fixed dyadic grid. Small masks have too few scales."""
-    if min(mask.shape) < 16:
-        return np.nan
-    edge = mask & ~binary_erosion(mask)
-    y, x = np.nonzero(edge)
-    scales = 2 ** np.arange(int(np.log2(min(mask.shape) // 2)) + 1)
-    counts = [np.unique((y // s) * mask.shape[1] + x // s).size for s in scales]
-    return -np.polyfit(np.log(scales), np.log(counts), 1)[0]
-
-
 def morphology(group, box, mask, centre, feature, parent):
     y, x = np.nonzero(mask)
     # Eigenvectors of the pixel-centre covariance in image coordinates.
@@ -105,7 +94,6 @@ def morphology(group, box, mask, centre, feature, parent):
         perimeter_px=perimeter,
         solidity=len(x) / hull.sum(),
         convexity=perimeter_crofton(hull, directions=4) / perimeter,
-        boundary_box_dimension=boundary_dimension(mask),
         circularity=4 * np.pi * len(x) / perimeter**2,
         eccentricity=np.sqrt(1 - np.clip(vals[0] / vals[1], 0, 1)) if vals[1] > 0 else np.nan,
         orientation_deg=np.degrees(np.arctan2(*vec[::-1, 1])) % 180

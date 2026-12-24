@@ -39,7 +39,7 @@ if preview["blockers"]:
 Key options in this request:
 
 - **`formats`** selects the exported files (tables, SQLite database, contour figures, and HTML report).
-- **`columns="basic"`** selects the 13-column default preset (including experimental `unsigned_flux_mx`; the streaming index still stores all 70 columns internally).
+- **`columns="basic"`** selects the 13-column default preset (including experimental `unsigned_flux_mx`; the streaming index still stores all 69 columns internally).
 - **`quality="flag"`** retains observations with nonzero HMI `QUALITY` or `ARM_QUAL` FITS headers and records those warnings in `catalog.coverage()["flags"]` *(distinct from per-feature `quality_flags` in spot tables; pass `quality="strict"` to reject flagged exposures)*.
 
 For all run options (including optional potential-field extrapolation), see [2. Parameters reference](../PARAMETERS.md).

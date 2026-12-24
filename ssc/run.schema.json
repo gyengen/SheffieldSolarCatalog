@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Sheffield Solar Catalog streamed run 2.4",
+  "title": "Sheffield Solar Catalog streamed run 2.5",
   "type": "object",
   "required": ["software","software_version","schema_version","run_id","created_utc","updated_utc","method","detections","field_definitions","model","segments","settings","execution","status","coverage","gaps","observations","inventory","queries","files"],
   "properties": {
     "software":{"const":"Sheffield Solar Catalog"},
     "software_version":{"type":"string"},
-    "schema_version":{"const":"2.4"},
+    "schema_version":{"const":"2.5"},
     "run_id":{"type":"string","pattern":"^[a-f0-9]{32}$"},
     "status":{"enum":["complete","partial","interrupted"]},
     "execution":{"enum":["finished","interrupted"]},
