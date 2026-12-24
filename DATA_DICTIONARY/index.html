@@ -3191,7 +3191,7 @@
 
 
 <h1 id="3-data-dictionary">3. Data dictionary<a class="headerlink" href="#3-data-dictionary" title="Permanent link">&para;</a></h1>
-<p>Schema 2.4 defines <strong>70 feature columns</strong>, active-region summaries, coverage diagnostics, optional potential-field model tables, and FITS image extensions. Use <code>ssc.describe("area_msh")</code> for one definition or <code>ssc.describe()</code> for all fields in Python.</p>
+<p>Schema 2.5 defines <strong>69 feature columns</strong>, active-region summaries, coverage diagnostics, optional potential-field model tables, and FITS image extensions. Use <code>ssc.describe("area_msh")</code> for one definition or <code>ssc.describe()</code> for all fields in Python.</p>
 <table>
 <thead>
 <tr>
@@ -3246,7 +3246,7 @@
 <p><strong>Evidence status:</strong> Position and area have numerical tests conditional on the mask and WCS. Independent umbral boundary validation remains open. <strong>All magnetic quantities</strong> (magnetogram statistics, fluxes, and potential-field products) are <strong>experimental</strong>.</p>
 </blockquote>
 <h2 id="column-presets">Column presets<a class="headerlink" href="#column-presets" title="Permanent link">&para;</a></h2>
-<p>The streaming index (<code>.ssc/index.sqlite</code>) always stores all 70 feature columns. Passing <code>columns=</code> selects which columns are written to <code>catalog.csv</code>, <code>catalog.sqlite</code>, <code>catalog.parquet</code>, and <code>report.html</code> (identifiers and <code>area_method</code> are always retained; pass <code>"all"</code> for all 70 columns, or pass an explicit list of column names).</p>
+<p>The streaming index (<code>.ssc/index.sqlite</code>) always stores all 69 feature columns. Passing <code>columns=</code> selects which columns are written to <code>catalog.csv</code>, <code>catalog.sqlite</code>, <code>catalog.parquet</code>, and <code>report.html</code> (identifiers and <code>area_method</code> are always retained; pass <code>"all"</code> for all 69 columns, or pass an explicit list of column names).</p>
 <table>
 <thead>
 <tr>
@@ -3263,8 +3263,8 @@
 </tr>
 <tr>
 <td><code>"morphology"</code></td>
-<td style="text-align: right;">25</td>
-<td>Identifiers + <code>area_msh</code>, <code>diameter_km</code>, <code>perimeter_px</code>, <code>circularity</code>, <code>eccentricity</code>, <code>orientation_deg</code>, <code>x_px</code>, <code>y_px</code>, <code>umbra_count</code>, <code>umbra_fraction</code>, <code>solidity</code>, <code>convexity</code>, <code>boundary_box_dimension</code>, <code>intensity_contrast</code>, <code>boundary_intensity</code>, <code>intensity_skewness</code>, <code>intensity_excess_kurtosis</code>, <code>quality_flags</code>, <code>area_method</code></td>
+<td style="text-align: right;">24</td>
+<td>Identifiers + <code>area_msh</code>, <code>diameter_km</code>, <code>perimeter_px</code>, <code>circularity</code>, <code>eccentricity</code>, <code>orientation_deg</code>, <code>x_px</code>, <code>y_px</code>, <code>umbra_count</code>, <code>umbra_fraction</code>, <code>solidity</code>, <code>convexity</code>, <code>intensity_contrast</code>, <code>boundary_intensity</code>, <code>intensity_skewness</code>, <code>intensity_excess_kurtosis</code>, <code>quality_flags</code>, <code>area_method</code></td>
 </tr>
 <tr>
 <td><code>"magnetic"</code></td>
@@ -3465,10 +3465,6 @@
 <tr>
 <td><code>solidity</code>, <code>convexity</code></td>
 <td>Image-plane mask area divided by convex hull area, and convex hull perimeter divided by mask perimeter (four-direction Crofton perimeters).</td>
-</tr>
-<tr>
-<td><code>boundary_box_dimension</code></td>
-<td>Exploratory box-counting slope of the inner mask boundary on a dyadic grid anchored at the bounding box (requires at least 16 pixels on the shorter side).</td>
 </tr>
 <tr>
 <td><code>umbra_count</code>, <code>has_umbra</code>, <code>umbra_fraction</code></td>
