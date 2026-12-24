@@ -1,5 +1,9 @@
 # Changes
 
+## 0.4.0.dev3 · 24 December 2026
+
+- Reorganise eight case studies into ten, from solar-cycle comparisons to individual sunspot and magnetic modelling studies. Split the scaling and cross-catalogue studies into focused pages; add explicit evaluated-parameter lists, clarify the critical-height explanation and repair magnetic autocorrelation notation. Update navigation and parameter evidence links. Archived data, figures, original analysis versions and numerical evidence are retained; earlier changelog entries use their original numbering.
+
 ## 0.4.0.dev2 · 24 December 2026
 
 - Add an optional `benchmark` dependency extra and packaged workloads using pytest-benchmark and psutil. Record timing distributions, existing SSC stage timings, hardware snapshots, process high-water RSS, generated storage, and portable input/model provenance. Reports are informational (HTML, JSON and CSV), independent of scientific verification.

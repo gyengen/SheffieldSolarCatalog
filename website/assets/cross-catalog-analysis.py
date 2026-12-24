@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Case Study 7: Cross-Catalogue Comparison Across Debrecen (HMIDD & DPD),
+Case Studies 2 and 8: Cross-Catalogue Comparison Across Debrecen (HMIDD & DPD),
 NOAA/SWPC Solar Region Summaries (SRS), and WDC-SILSO V2.0 (2010–2025).
 
 Reproducible analysis and figure-generation script operating on the archived
@@ -1217,7 +1217,7 @@ def run_analysis(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Reproduce Case Study 7 cross-catalogue statistics and SVG figures."
+        description="Reproduce Case Studies 2 and 8 cross-catalogue statistics and SVG figures."
     )
     parser.add_argument(
         "--archive-dir",
@@ -1258,7 +1258,7 @@ def main() -> None:
         repo_dir=args.repo_dir,
     )
     print(
-        f"Completed Case Study 7: {results['hmidd_2010_2014']['n_matched']} HMIDD, "
+        f"Completed Case Studies 2 and 8: {results['hmidd_2010_2014']['n_matched']} HMIDD, "
         f"{results['dpd_2010_2018']['n_matched']} DPD, "
         f"{results['noaa_srs_2010_2025']['n_matched_tier2']} SRS Tier-2, "
         f"{results['noaa_srs_2010_2025']['n_matched_tier1_60_hale_finite']} Hale finite "

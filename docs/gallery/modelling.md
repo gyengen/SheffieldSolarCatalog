@@ -1,8 +1,12 @@
-# 3. Magnetic field extrapolation: Critical height and polarity separation
+# 9. Magnetic field extrapolation: Critical height and polarity separation
 
 **28 bipolar NOAA active regions (2012–2024)** · 28 SDO/HMI magnetograms · Potential-field modelling (`ssc 0.3.1.dev1`)
 
-Solar eruptions often begin when a twisted magnetic structure rises into a layer of the corona where the overlying magnetic field weakens too rapidly to hold it down. For a simple active region made of two opposite magnetic polarities separated by distance $d$, that tipping point—the *critical height* $h_{1.5}$—lies near half the separation, $h_{\mathrm{crit}} \approx d / 2$.
+**SSC parameters evaluated:** `polarity_separation_mm`, `pil_length_mm`, `pil_mean_bh`, `decay_index`, `h15_mm` (equivalent crossing checks for `h10_mm` and `h20_mm` are numerical).
+
+In the figures and text, r denotes the Pearson correlation coefficient and ρ the Spearman rank correlation coefficient, where used.
+
+Solar eruptions often begin when a twisted magnetic structure rises into a layer of the corona where the overlying magnetic field weakens too rapidly to hold it down. In a simple bipolar active region, magnetic field models predict that the critical height is approximately half the distance between the positive and negative magnetic polarities.
 
 We tested whether SSC’s built-in potential-field diagnostics (`polarity_separation_mm`, `decay_index`, and `h15_mm` in `ssc 0.3.1.dev1`) reproduce the empirical relationship reported by [Wang et al. (2017)](https://doi.org/10.3847/2041-8213/aa7898) and [James et al. (2022](https://doi.org/10.1051/0004-6361/202243652), [2024)](https://arxiv.org/abs/2409.02695) across 28 simple bipolar active regions. One megametre (Mm) equals 1,000 km.
 
@@ -18,15 +22,15 @@ $$
 
 In the ideal torus-instability model, an embedded magnetic flux rope becomes unstable to runaway expansion once it reaches the height where $n(h)$ crosses **$1.5$**.
 
-Three published SDO/HMI potential-field studies measured how that critical height scales with the separation $d$ between opposite magnetic polarities:
+In the notation below, d is the polarity separation and the critical height is the height at which the decay index reaches 1.5. Three published SDO/HMI potential-field studies measured how that critical height scales with the separation $d$ between opposite magnetic polarities:
 
 - **Wang et al. (2017)** studied 60 M- and X-class flaring regions and found a linear slope of **0.54** overall, matching the rule of thumb $h_{\mathrm{crit}} \simeq d / 2$.
 - **James et al. (2022)** followed 42 active regions across the solar disc and fitted **$h_c = (0.52 \pm 0.04)\,d + (4.55 \pm 2.27)\,\mathrm{Mm}$** for 34 bipolar regions.
-- **James et al. (2024)** extended the analysis to 21,584 daily HMI and MDI magnetograms and reported **$h_c = 0.50\,d + 7.35\,\mathrm{Mm}$** ($r = 0.854$).
+- **James et al. (2024)** extended the analysis to 21,584 daily HMI and MDI magnetograms and reported **$h_c = 0.50\,d + 7.35\,\mathrm{Mm}$** (Pearson correlation coefficient r = 0.854).
 
 ## Testing SSC on 28 bipolar active regions
 
-Before running any extrapolations, we selected **28 independent, simple bipolar (`BETA`) NOAA active regions** from 2012–2015 and 2021–2024 (excluding NOAA 13354, used in Case Studies 1 and 2). Every region sat within $30^\circ$ of disc centre, had clean HMI quality flags, occupied its own HARP patch, and spanned a broad range of sizes from compact ($d = 14.9\,\mathrm{Mm}$) to wide ($d = 132.9\,\mathrm{Mm}$). Four further candidates were excluded during photospheric screening—before any modelling—because they exceeded $30^\circ$, were strongly flux-imbalanced, or lacked a clear bipolar layout.
+Before running any extrapolations, we selected **28 independent, simple bipolar (`BETA`) NOAA active regions** from 2012–2015 and 2021–2024 (excluding NOAA 13354, used in Case Studies 3 and 4). Every region sat within $30^\circ$ of disc centre, had clean HMI quality flags, occupied its own HARP patch, and spanned a broad range of sizes from compact ($d = 14.9\,\mathrm{Mm}$) to wide ($d = 132.9\,\mathrm{Mm}$). Four further candidates were excluded during photospheric screening—before any modelling—because they exceeded $30^\circ$, were strongly flux-imbalanced, or lacked a clear bipolar layout.
 
 For each region, we ran SSC’s planar FFT potential-field extrapolation directly on a 2 Mm height grid (`0, 1, 2, 4, …, 120 Mm`) and read `polarity_separation_mm`, `decay_index`, and `h15_mm` straight from SSC’s `magnetic_structure` and `decay_index` tables:
 
@@ -83,4 +87,4 @@ SSC's potential-field diagnostics recover the expected population-level relation
 
 Observations courtesy of NASA/SDO and the HMI science team.
 
-[All case studies](index.md) · [← Sunspot group growth](noaa-13354-growth.md) · [Next → Magnetic flux, polarity separation, and critical height](flux-scaling.md)
+[All case studies](index.md) · [← Magnetic complexity and polarity inversion lines](magnetic-complexity.md) · [Next → Magnetic flux, polarity separation, and critical height](flux-scaling.md)
