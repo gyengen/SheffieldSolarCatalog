@@ -327,6 +327,8 @@
       
         
       
+        
+      
     
     
     
@@ -1196,6 +1198,8 @@
       
         
       
+        
+      
     
     
     
@@ -1426,6 +1430,33 @@
     
   
   7. Cross-catalogue comparison: Debrecen, NOAA/SWPC, and WDC-SILSO
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gallery/morphology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  8. Sunspot morphology: McIntosh penumbral symmetry, Hale complexity, and limb orientation
 
     
   </span>
@@ -3197,10 +3228,10 @@
 <tr>
 <td>Spot &amp; umbra catalogue (<code>catalog.*</code>)</td>
 <td style="text-align: right;"><strong>55</strong></td>
-<td style="text-align: right;">25</td>
+<td style="text-align: right;">29</td>
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">7</td>
-<td style="text-align: right;">13</td>
+<td style="text-align: right;">9</td>
 </tr>
 <tr>
 <td><code>magnetic_structure</code> (potential-field model)</td>
@@ -3229,10 +3260,10 @@
 <tr>
 <td><strong>Total tracked parameters</strong></td>
 <td style="text-align: right;"><strong>91</strong></td>
-<td style="text-align: right;"><strong>36</strong></td>
+<td style="text-align: right;"><strong>40</strong></td>
 <td style="text-align: right;"><strong>16</strong></td>
 <td style="text-align: right;"><strong>16</strong></td>
-<td style="text-align: right;"><strong>23</strong></td>
+<td style="text-align: right;"><strong>19</strong></td>
 </tr>
 </tbody>
 </table>
@@ -3422,9 +3453,9 @@
 </tr>
 <tr>
 <td><code>circularity</code></td>
-<td>Not yet tested</td>
-<td><a href="../../gallery/spot-scaling/">Case Study 6</a></td>
-<td>Shows strong monotonic decrease with spot area (<span class="arithmatex">\(\rho = -0.837\)</span>, <span class="arithmatex">\(N = 399\)</span>) and lower values in mixed-polarity spots (<code>0.77</code> vs. <code>0.91</code>); awaits direct published benchmark slope.</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/spot-scaling/">Case Study 6</a>, <a href="../../gallery/morphology/">8</a></td>
+<td>Separates independent NOAA/SWPC McIntosh symmetric (<code>s/h</code>) from asymmetric (<code>a/k</code>) penumbrae after controlling for spot area and <span class="arithmatex">\(\mu\)</span> (<span class="arithmatex">\(\Delta_{\mathrm{asym}} = -0.155 \pm 0.041\)</span>, OLS <span class="arithmatex">\(p = 2.6 \times 10^{-4}\)</span>, HC3 <span class="arithmatex">\(p = 3.6 \times 10^{-4}\)</span>, <span class="arithmatex">\(N = 78\)</span>; residual AUC <code>0.726</code>) and orders Hale classes <span class="arithmatex">\(\alpha \rightarrow \beta \rightarrow \beta\gamma \rightarrow \delta\)</span> (<span class="arithmatex">\(H = 21.9\)</span>, <span class="arithmatex">\(p = 6.8 \times 10^{-5}\)</span>, <span class="arithmatex">\(N = 106\)</span>).</td>
 </tr>
 <tr>
 <td><code>eccentricity</code></td>
@@ -3434,9 +3465,9 @@
 </tr>
 <tr>
 <td><code>orientation_deg</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Major-axis orientation angle.</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/morphology/">Case Study 8</a></td>
+<td>Image-plane major axis collapses onto the local spherical limb tangent <span class="arithmatex">\((\theta_{\mathrm{deg}} + 90^\circ) \bmod 180^\circ\)</span> toward the limb (<span class="arithmatex">\(\rho = +0.473\)</span>, <span class="arithmatex">\(p = 6.0 \times 10^{-23}\)</span>, <span class="arithmatex">\(N = 386\)</span> spots <span class="arithmatex">\(\ge 5\,\mathrm{MSH}\)</span>; near-limb median offset <code>4.6°</code>, <code>90.9% &lt; 20°</code>, East <code>5.1°</code> / West <code>2.3°</code>) and relaxes to isotropy at disc centre (<code>40.7°</code>, KS <span class="arithmatex">\(p = 0.38\)</span>); sign-inversion fault-injection control confirms handedness (<code>4.6° → 32.0°</code>).</td>
 </tr>
 <tr>
 <td><code>umbra_count</code></td>
@@ -3458,15 +3489,15 @@
 </tr>
 <tr>
 <td><code>solidity</code></td>
-<td>Not yet tested</td>
-<td><a href="../../gallery/spot-scaling/">Case Study 6</a></td>
-<td>Decreases monotonically with spot area (<span class="arithmatex">\(\rho = -0.703\)</span>, <span class="arithmatex">\(N = 399\)</span>); awaits direct published benchmark comparison.</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/spot-scaling/">Case Study 6</a>, <a href="../../gallery/morphology/">8</a></td>
+<td>Separates McIntosh symmetric (<code>s/h</code>) from asymmetric (<code>a/k</code>) penumbrae after controlling for area and <span class="arithmatex">\(\mu\)</span> (<span class="arithmatex">\(\Delta_{\mathrm{asym}} = -0.063 \pm 0.018\)</span>, OLS <span class="arithmatex">\(p = 8.7 \times 10^{-4}\)</span>, HC3 <span class="arithmatex">\(p = 1.2 \times 10^{-3}\)</span>, <span class="arithmatex">\(N = 78\)</span>; less size-sensitive within mature penumbrae than <code>circularity</code> or <code>convexity</code>) and orders Hale classes <span class="arithmatex">\(\alpha \rightarrow \beta \rightarrow \beta\gamma \rightarrow \delta\)</span> (<span class="arithmatex">\(H = 18.1\)</span>, <span class="arithmatex">\(p = 4.1 \times 10^{-4}\)</span>, <span class="arithmatex">\(N = 106\)</span>).</td>
 </tr>
 <tr>
 <td><code>convexity</code></td>
-<td>Not yet tested</td>
-<td><a href="../../gallery/spot-scaling/">Case Study 6</a></td>
-<td>Decreases monotonically with spot area (<span class="arithmatex">\(\rho = -0.778\)</span>, <span class="arithmatex">\(N = 399\)</span>); awaits direct published benchmark comparison.</td>
+<td>Literature sanity check</td>
+<td><a href="../../gallery/spot-scaling/">Case Study 6</a>, <a href="../../gallery/morphology/">8</a></td>
+<td>Separates McIntosh symmetric (<code>s/h</code>) from asymmetric (<code>a/k</code>) penumbrae after controlling for area and <span class="arithmatex">\(\mu\)</span> (<span class="arithmatex">\(\Delta_{\mathrm{asym}} = -0.090 \pm 0.023\)</span>, OLS <span class="arithmatex">\(p = 2.6 \times 10^{-4}\)</span>, HC3 <span class="arithmatex">\(p = 3.5 \times 10^{-4}\)</span>, <span class="arithmatex">\(N = 78\)</span>; residual AUC <code>0.734</code>) and orders Hale classes <span class="arithmatex">\(\alpha \rightarrow \beta \rightarrow \beta\gamma \rightarrow \delta\)</span> (<span class="arithmatex">\(H = 21.2\)</span>, <span class="arithmatex">\(p = 9.5 \times 10^{-5}\)</span>, <span class="arithmatex">\(N = 106\)</span>).</td>
 </tr>
 </tbody>
 </table>
