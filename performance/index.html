@@ -2391,6 +2391,72 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#reference-cpu-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reference CPU environment
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#baseline-a-controlled-offline-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Baseline A — controlled offline workflow
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#baseline-b-real-full-resolution-hmi-load-and-preparation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Baseline B — real full-resolution HMI load and preparation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#full-resolution-inference-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Full-resolution inference status
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproduce-the-benchmarks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reproduce the benchmarks
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#profile-a-particular-research-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Profile a particular research workflow
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#estimating-runtime-for-a-study-today" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2406,17 +2472,6 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Practical levers for faster runs
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#planned-fixed-observation-benchmark" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Planned fixed-observation benchmark
       </span>
     </span>
   </a>
@@ -2823,6 +2878,72 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#reference-cpu-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reference CPU environment
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#baseline-a-controlled-offline-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Baseline A — controlled offline workflow
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#baseline-b-real-full-resolution-hmi-load-and-preparation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Baseline B — real full-resolution HMI load and preparation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#full-resolution-inference-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Full-resolution inference status
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproduce-the-benchmarks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reproduce the benchmarks
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#profile-a-particular-research-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Profile a particular research workflow
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#estimating-runtime-for-a-study-today" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2838,17 +2959,6 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Practical levers for faster runs
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#planned-fixed-observation-benchmark" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Planned fixed-observation benchmark
       </span>
     </span>
   </a>
@@ -2876,20 +2986,199 @@
 
 
 <h1 id="performance">Performance<a class="headerlink" href="#performance" title="Permanent link">&para;</a></h1>
-<p><strong>Standard cross-machine benchmarking is planned.</strong> SSC already records per-stage timings for every streamed run and supports runtime estimation inside <code>ssc.plan()</code> and <code>ssc plan</code>.</p>
+<p>SSC publishes computational reference measurements to help researchers estimate time and resources and to enable repeatable profiling. These are <strong>informational baselines</strong>, not scientific accuracy checks, hardware requirements or performance pass/fail tests. Timing results vary with hardware, allocation, software, workload, cache state and the selected output formats.</p>
+<h2 id="reference-cpu-environment">Reference CPU environment<a class="headerlink" href="#reference-cpu-environment" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Measured configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Processor</td>
+<td>AMD EPYC 9V74, 9 logical CPUs available (affinity 0–8)</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>9.73 GiB (no GPU exposed)</td>
+</tr>
+<tr>
+<td>Platform</td>
+<td>Virtualised x86-64 Linux, kernel 6.18.64</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>3.12.16</td>
+</tr>
+<tr>
+<td>SSC</td>
+<td>0.4.0.dev2</td>
+</tr>
+<tr>
+<td>Dependencies</td>
+<td>NumPy 2.3.5, SciPy 1.17.0, SunPy 8.0.2, Astropy 8.0.3, PyTorch 2.16.0+cpu, pytest-benchmark 5.3.1, psutil 7.2.2</td>
+</tr>
+</tbody>
+</table>
+<p>The environment is shared/virtualised; exclusive CPU time and host scheduling are not guaranteed. Hardware, dependency, affinity and accessible cgroup limits are recorded before and after each trial. Available memory and load averages are retained where available. Hardware descriptors agreed throughout the synthetic run; this does not prove equal host load.</p>
+<h2 id="baseline-a-controlled-offline-workflow">Baseline A — controlled offline workflow<a class="headerlink" href="#baseline-a-controlled-offline-workflow" title="Permanent link">&para;</a></h2>
+<p>SSC's existing 96 × 96 synthetic FITS fixture (one standard spot per observation) exercises the actual streaming, geometry, K-means, physical measurements, potential-field and export pipeline. The fixture supplies a threshold mask instead of U-Net inference; these results <strong>must not be extrapolated to full-resolution HMI</strong>. Input preparation and a warm-up are excluded. Each of three measured rounds uses a new output directory, all catalogue columns, CSV/SQLite, and potential-field modelling (default basic profiles). Numerical library thread settings were four.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Observations</th>
+<th style="text-align: right;">Median wall time (s)</th>
+<th style="text-align: right;">IQR (s)</th>
+<th style="text-align: right;">Min–max (s)</th>
+<th style="text-align: right;">Median s/observation</th>
+<th style="text-align: right;">Median output (bytes)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.880</td>
+<td style="text-align: right;">0.121</td>
+<td style="text-align: right;">0.875–1.037</td>
+<td style="text-align: right;">0.880</td>
+<td style="text-align: right;">222,452</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5.149</td>
+<td style="text-align: right;">1.313</td>
+<td style="text-align: right;">4.750–6.501</td>
+<td style="text-align: right;">1.030</td>
+<td style="text-align: right;">552,414</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10.222</td>
+<td style="text-align: right;">0.934</td>
+<td style="text-align: right;">9.831–11.076</td>
+<td style="text-align: right;">1.022</td>
+<td style="text-align: right;">933,129</td>
+</tr>
+</tbody>
+</table>
+<p>Observed median processing time per observation is similar across the 5- and 10-observation workloads. The small sample and restricted synthetic input do not establish large-scale performance. The process-lifetime peak resident memory across the suite was approximately 0.485 GiB, including Python and its dependencies; it is <strong>not</strong> per-observation memory.</p>
+<p>Median accumulated component timings (seconds):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Observations</th>
+<th style="text-align: right;">Read</th>
+<th style="text-align: right;">Prepare/align</th>
+<th style="text-align: right;">Segmentation (includes prepare and fixture inference)</th>
+<th style="text-align: right;">Measure</th>
+<th style="text-align: right;">Potential field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.016</td>
+<td style="text-align: right;">0.066</td>
+<td style="text-align: right;">0.072</td>
+<td style="text-align: right;">0.167</td>
+<td style="text-align: right;">0.230</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.097</td>
+<td style="text-align: right;">0.309</td>
+<td style="text-align: right;">0.342</td>
+<td style="text-align: right;">1.132</td>
+<td style="text-align: right;">1.461</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.179</td>
+<td style="text-align: right;">0.620</td>
+<td style="text-align: right;">0.702</td>
+<td style="text-align: right;">1.758</td>
+<td style="text-align: right;">2.773</td>
+</tr>
+</tbody>
+</table>
+<p>These existing per-stage timers are nested in places and do not account for all streaming overhead (for example publication, database commits and garbage collection). Do not sum them as an exclusive pie chart.</p>
+<p><strong>Recorded results:</strong> <a href="../assets/performance/0.4.0.dev2/synthetic/report.html">HTML report</a> · <a href="../assets/performance/0.4.0.dev2/synthetic/results.json">JSON with all trial provenance</a> · <a href="../assets/performance/0.4.0.dev2/synthetic/measurements.csv">CSV stage measurements</a>.</p>
+<h2 id="baseline-b-real-full-resolution-hmi-load-and-preparation">Baseline B — real full-resolution HMI load and preparation<a class="headerlink" href="#baseline-b-real-full-resolution-hmi-load-and-preparation" title="Permanent link">&para;</a></h2>
+<p>A local archive of the HMI observation at <strong>2012-01-06 01:00:00 TAI (00:59:26 UTC)</strong> contains one 4096 × 4096 continuum image, one magnetogram and twenty HARP bitmaps (22 FITS files, 34,951,680 bytes). Each workload was warmed once, followed by three measured rounds with four numerical-library threads. The read-and-prepare workload includes FITS reading, continuum preprocessing, LOS magnetogram preparation and pair verification. It does not include radial conversion, segmentation or catalogue generation.</p>
+<table>
+<thead>
+<tr>
+<th>Workload</th>
+<th style="text-align: right;">Median wall time (s)</th>
+<th style="text-align: right;">IQR (s)</th>
+<th style="text-align: right;">Min–max (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read matched FITS files</td>
+<td style="text-align: right;">0.858</td>
+<td style="text-align: right;">0.183</td>
+<td style="text-align: right;">0.820–1.064</td>
+</tr>
+<tr>
+<td>Read, prepare continuum and magnetogram, verify pair</td>
+<td style="text-align: right;">16.159</td>
+<td style="text-align: right;">0.976</td>
+<td style="text-align: right;">15.693–16.994</td>
+</tr>
+</tbody>
+</table>
+<p>Both workloads completed all measured rounds; the recorded hardware descriptors were consistent throughout, and CPU, affinity, RAM, OS kernel and dependency versions matched Baseline A. CUDA devices were not queried because this preprocessing workload does not import PyTorch. The process-lifetime peak RSS was approximately 1.37 GiB, including warm-ups and both workloads. Files were read from potentially warm OS caches; these measurements are not cold-storage throughput.</p>
+<p><strong>Recorded results:</strong> <a href="../assets/performance/0.4.0.dev2/hmi-preprocessing/results.json">JSON with timing samples, input digests and hardware snapshots</a> · <a href="../assets/performance/0.4.0.dev2/hmi-preprocessing/measurements.csv">CSV trial measurements</a>.</p>
+<p>To repeat this component benchmark, clone the SSC repository, install the benchmark extra, and stage the same FITS slot (the JSON lists exact filenames and SHA-256 digests). Run from the repository root:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">SSC_BENCHMARK_DATA</span><span class="o">=</span>/path/to/single-hmi-slot<span class="w"> </span><span class="nv">OMP_NUM_THREADS</span><span class="o">=</span><span class="m">4</span><span class="w"> </span><span class="nv">OPENBLAS_NUM_THREADS</span><span class="o">=</span><span class="m">4</span><span class="w"> </span><span class="nv">MKL_NUM_THREADS</span><span class="o">=</span><span class="m">4</span><span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>benchmarks/hmi_preprocessing.py<span class="w"> </span>--benchmark-only<span class="w"> </span>--benchmark-save-data<span class="w"> </span>--benchmark-json<span class="o">=</span>hmi-preprocessing.json
+</span></code></pre></div>
+<p>The standard pytest-benchmark output gives the timing distributions; the native JSON includes machine-specific metadata and the recorded environmental snapshots. The published portable JSON removes unnecessary machine identity metadata.</p>
+<h2 id="full-resolution-inference-status">Full-resolution inference status<a class="headerlink" href="#full-resolution-inference-status" title="Permanent link">&para;</a></h2>
+<p>A complete 4096 × 4096 HMI observation at 2012-01-06 01:00:00 TAI (00:59:26 UTC) and the released, verified U-Net checkpoint were staged locally. The CPU full-pipeline warm-up with eight numerical-library threads was interrupted after approximately five minutes without a completed observation. There are <strong>no valid wall-time or memory measurements for the complete real-HMI pipeline</strong> from that attempt. This is a feasibility limitation of the reference session, not a U-Net accuracy assessment. No peak-memory, throughput or scaling claims are made from the interrupted run.</p>
+<h2 id="reproduce-the-benchmarks">Reproduce the benchmarks<a class="headerlink" href="#reproduce-the-benchmarks" title="Permanent link">&para;</a></h2>
+<p>Install the optional tools in the existing SSC environment:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"sheffield-solar-catalog[benchmark] @ git+https://github.com/gyengen/SheffieldSolarCatalog.git@master"</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nv">OMP_NUM_THREADS</span><span class="o">=</span><span class="m">4</span><span class="w"> </span><span class="nv">OPENBLAS_NUM_THREADS</span><span class="o">=</span><span class="m">4</span><span class="w"> </span><span class="nv">MKL_NUM_THREADS</span><span class="o">=</span><span class="m">4</span><span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>ssc.benchmarking<span class="w"> </span>--out-dir<span class="w"> </span>synthetic-benchmark<span class="w"> </span>--rounds<span class="w"> </span><span class="m">3</span><span class="w"> </span>--sizes<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="m">10</span><span class="w"> </span>--extrapolation
+</span></code></pre></div>
+<p>The example shows the shell syntax on Linux/macOS. On Windows set the corresponding environment variables in your shell before execution. Use a fresh output directory. Set <code>--activity quiet</code> or <code>--activity crowded</code> to investigate synthetic complexity separately. The packaged benchmark suite is intentionally not collected by normal pytest or SSC verification.</p>
+<p>To benchmark real HMI data, stage the continuum, magnetogram and HARP FITS files in the local layout documented in <a href="../CONFIGURATION/">Configuration</a>, install the <code>nn</code> extra and run <code>ssc download-model</code> first. The runner refuses to start real-data inference without the local checkpoint; the benchmark does not include JSOC downloading.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>-m<span class="w"> </span>ssc.benchmarking<span class="w"> </span>--out-dir<span class="w"> </span>hmi-benchmark<span class="w"> </span>--data-dir<span class="w"> </span>path/to/local-fits<span class="w"> </span>--start<span class="w"> </span><span class="s2">"2012-01-06 00:59:26"</span><span class="w"> </span>--cadence<span class="w"> </span><span class="m">60</span><span class="w"> </span>--sizes<span class="w"> </span><span class="m">1</span><span class="w"> </span>--rounds<span class="w"> </span><span class="m">5</span><span class="w"> </span>--device<span class="w"> </span>cpu<span class="w"> </span>--extrapolation
+</span></code></pre></div>
+<p>Specify a start time that is present in your staged data (UTC) and use only sizes/cadences for which you have complete matched observations. Every measured trial uses an empty output directory; the model is loaded and the cache warmed before timing. File-system cache is not forcibly flushed. <code>--device</code> selects neural inference; the optional potential-field modelling uses its default automatic device selection. To profile GPU inference, select <code>--device cuda</code> on a suitable installation.</p>
+<p>The runner uses <a href="https://pytest-benchmark.readthedocs.io/">pytest-benchmark</a> for statistics and <a href="https://psutil.readthedocs.io/">psutil</a> for resource metadata; SSC reuses its own existing streaming timers. Reports include:</p>
+<ul>
+<li><code>report.html</code>: summary tables, measured rounds, and reference environment.</li>
+<li><code>results.json</code>: full timing samples, input checksums, model metadata, settings, per-stage totals and hardware snapshots.</li>
+<li><code>measurements.csv</code>: one row per trial, with stage times and storage.</li>
+<li><code>pytest-benchmark.json</code>: native local benchmark output (may include machine identifiers or paths; inspect/redact before sharing).</li>
+</ul>
+<p>Peak RSS on Linux/macOS is a process-lifetime high-water mark including earlier workloads and warm-up, not a resettable per-trial peak or GPU allocation. Unsupported OS values are blank. Use a separate process per workload for a cleaner peak-memory measurement.</p>
+<h2 id="profile-a-particular-research-workflow">Profile a particular research workflow<a class="headerlink" href="#profile-a-particular-research-workflow" title="Permanent link">&para;</a></h2>
+<p>Use established profiling software instead of a new SSC profiler. Profile separately from reference timing, since instrumentation adds overhead:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>-m<span class="w"> </span>cProfile<span class="w"> </span>-o<span class="w"> </span>ssc-cpu.prof<span class="w"> </span>my_research_workflow.py
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>python<span class="w"> </span>-m<span class="w"> </span>pstats<span class="w"> </span>ssc-cpu.prof
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>memray
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>python<span class="w"> </span>-m<span class="w"> </span>memray<span class="w"> </span>run<span class="w"> </span>-o<span class="w"> </span>ssc-memory.bin<span class="w"> </span>my_research_workflow.py
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>python<span class="w"> </span>-m<span class="w"> </span>memray<span class="w"> </span>flamegraph<span class="w"> </span>ssc-memory.bin
+</span></code></pre></div>
+<p><a href="https://bloomberg.github.io/memray/">Memray</a> is optional on supported Linux/macOS platforms. <a href="https://docs.pytorch.org/docs/stable/profiler.html">PyTorch Profiler</a> can investigate tensor operations and GPU memory. Neither is required for catalogue generation.</p>
 <h2 id="estimating-runtime-for-a-study-today">Estimating runtime for a study today<a class="headerlink" href="#estimating-runtime-for-a-study-today" title="Permanent link">&para;</a></h2>
 <p>Processing time depends on active-region count, spot complexity, compute device (CPU vs. CUDA), optional potential-field modelling, and figure exports. For a long time series, run a short representative sample first, read its elapsed time per slot from <code>catalog_metadata.json</code> (<code>observations[].seconds</code>) or <code>report.html</code>, and pass that rate into <code>summary(seconds_per_slot=...)</code>:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">request</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-07-01 11:59:23"</span><span class="p">,</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-07-03 11:59:23"</span><span class="p">,</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">cadence</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">out_dir</span><span class="o">=</span><span class="s2">"study-run"</span><span class="p">,</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">)</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c1"># Estimate total runtime using a measured rate (for example, 18 seconds per slot)</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">preview</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">summary</span><span class="p">(</span><span class="n">seconds_per_slot</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Slots:"</span><span class="p">,</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"slots"</span><span class="p">],</span> <span class="s2">"Estimated seconds:"</span><span class="p">,</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"estimated_remaining_seconds"</span><span class="p">])</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">request</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-07-01 11:59:23"</span><span class="p">,</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-07-03 11:59:23"</span><span class="p">,</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">cadence</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">out_dir</span><span class="o">=</span><span class="s2">"study-run"</span><span class="p">,</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="p">)</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="c1"># Estimate total runtime using a measured rate (for example, 18 seconds per slot)</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="n">preview</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">summary</span><span class="p">(</span><span class="n">seconds_per_slot</span><span class="o">=</span><span class="mi">18</span><span class="p">)</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"Slots:"</span><span class="p">,</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"slots"</span><span class="p">],</span> <span class="s2">"Estimated seconds:"</span><span class="p">,</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"estimated_remaining_seconds"</span><span class="p">])</span>
 </span></code></pre></div>
 <p>From the command line, pass <code>--seconds-per-slot 18</code> to <code>ssc plan</code>. When resuming an existing run directory, <code>request.summary()</code> automatically estimates the rate from up to 24 previously completed observations.</p>
 <h2 id="practical-levers-for-faster-runs">Practical levers for faster runs<a class="headerlink" href="#practical-levers-for-faster-runs" title="Permanent link">&para;</a></h2>
@@ -2899,36 +3188,7 @@
 <li><strong>Lighter output formats:</strong> For large multi-day runs, prefer <code>"csv"</code>, <code>"parquet"</code>, or <code>"sqlite"</code> over per-region <code>"png"</code>, <code>"pdf"</code>, and <code>"fits"</code> exports unless images are needed.</li>
 <li><strong>Memory &amp; thread control:</strong> Use <code>OMP_NUM_THREADS</code> / <code>OPENBLAS_NUM_THREADS</code> on shared HPC nodes, and call <code>ssc.clear_model_cache()</code> to release in-memory PyTorch model references when switching workloads.</li>
 </ul>
-<h2 id="planned-fixed-observation-benchmark">Planned fixed-observation benchmark<a class="headerlink" href="#planned-fixed-observation-benchmark" title="Permanent link">&para;</a></h2>
-<p>A standardised benchmark using the <a href="../science/measurements/#reference-observation">1 July 2023 SDO/HMI reference observation</a> (one 4096 × 4096 continuum image, one magnetogram, and 17 HARP bitmaps including 10 numbered patches) is planned to report comparable numbers across hardware:</p>
-<table>
-<thead>
-<tr>
-<th>Question</th>
-<th>Planned measurement</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>How long does processing take?</td>
-<td>Elapsed time and per-stage breakdown (<code>prepare_and_align</code>, <code>inference</code>, measurement, export)</td>
-</tr>
-<tr>
-<td>How much memory is needed?</td>
-<td>Peak process RAM and GPU memory</td>
-</tr>
-<tr>
-<td>How much does CUDA help?</td>
-<td>CPU vs. CUDA timings on identical local inputs, with output agreement checked</td>
-</tr>
-<tr>
-<td>How much storage is needed?</td>
-<td>Disk usage for a standard set of table and image outputs</td>
-</tr>
-</tbody>
-</table>
-<p>Inputs and weights will be staged locally before timing starts so JSOC queue delays and network speed are excluded, and one-time model loading will be reported separately from repeated processing.</p>
-<p>Note that durations in <a href="../VERIFICATION/">1. Verification results</a> include test setup and assertions and do not predict real-observation throughput.</p>
+<p>Verification suite durations include setup and assertions and are not estimates of research throughput. Full multi-activity real-HMI scaling, controlled CPU-count comparisons, sustained runs and CPU/CUDA comparison require additional measurements; they are not established by the synthetic baseline.</p>
 
 
 
