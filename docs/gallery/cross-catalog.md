@@ -154,4 +154,4 @@ Comparing the unchanged 2010–2025 `ssc 0.3.2.dev1` archive symmetrically acros
 
 Observations courtesy of NASA/SDO and the HMI science team, Debrecen Heliophysical Observatory, NOAA/SWPC, and WDC-SILSO (Royal Observatory of Belgium).
 
-[All case studies](index.md) · [← Sunspot scaling: Magnetic flux, darkness, morphology, and foreshortening](spot-scaling.md) · [Next → Scientific methods](../science/index.md)
+[All case studies](index.md) · [← Sunspot scaling: Magnetic flux, darkness, morphology, and foreshortening](spot-scaling.md) · [Next → Sunspot morphology: McIntosh penumbral symmetry, Hale complexity, and limb orientation](morphology.md)

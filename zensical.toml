@@ -35,7 +35,8 @@ nav = [
     { "4. Magnetic flux, polarity separation, and critical height" = "gallery/flux-scaling.md" },
     { "5. Two solar cycles: Butterfly diagram, Hale's law, and Joy's law" = "gallery/solar-cycles.md" },
     { "6. Sunspot scaling: Magnetic flux, darkness, morphology, and foreshortening" = "gallery/spot-scaling.md" },
-    { "7. Cross-catalogue comparison: Debrecen, NOAA/SWPC, and WDC-SILSO" = "gallery/cross-catalog.md" }
+    { "7. Cross-catalogue comparison: Debrecen, NOAA/SWPC, and WDC-SILSO" = "gallery/cross-catalog.md" },
+    { "8. Sunspot morphology: McIntosh penumbral symmetry, Hale complexity, and limb orientation" = "gallery/morphology.md" }
   ] },
   { "Scientific methods" = [
     { "Overview" = "science/index.md" },

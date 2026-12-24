@@ -22,11 +22,11 @@ The long-term goal is to evaluate every scientific parameter and external identi
 
 | Table / group | Tracked parameters | Literature sanity check | Equivalent check | Numerical / unit check only | Not yet tested |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Spot & umbra catalogue (`catalog.*`) | **55** | 25 | 10 | 7 | 13 |
+| Spot & umbra catalogue (`catalog.*`) | **55** | 29 | 10 | 7 | 9 |
 | `magnetic_structure` (potential-field model) | **14** | 8 | 4 | 2 | 0 |
 | `potential_field` (elevated profiles) | **17** | 0 | 0 | 7 | 10 |
 | `decay_index` (PIL height profiles) | **5** | 3 | 2 | 0 | 0 |
-| **Total tracked parameters** | **91** | **36** | **16** | **16** | **23** |
+| **Total tracked parameters** | **91** | **40** | **16** | **16** | **19** |
 
 *Note: [Case Study 1](../gallery/noaa-13354.md) (Abramenko & Suleymanova 2026) reproduced NOAA 13354’s unsigned magnetic flux (> 18 G) and spatial autocorrelation using SSC-prepared magnetograms with separate analysis code; spot-level `signed_flux_mx` was tested in [Case Study 5](../gallery/solar-cycles.md) via Hale’s polarity law, and spot-level `unsigned_flux_mx`, `positive_flux_mx`, `negative_flux_mx`, and `flux_imbalance` in [Case Study 6](../gallery/spot-scaling.md).*
 
@@ -72,14 +72,14 @@ The long-term goal is to evaluate every scientific parameter and external identi
 | `area_disagreement` | Numerical / unit check | [Verification](../VERIFICATION.md), [Case Study 5](../gallery/solar-cycles.md) | Relative difference between Jacobian and spherical-corner estimators (max `4.1 × 10⁻⁵` across 466 whole spots in 2010–2025). |
 | `diameter_km` | Literature sanity check | [Case Study 6](../gallery/spot-scaling.md) | Equivalent circular diameter reproduced umbral core darkening ($I_{\min}/I_{\mathrm{qs}} \propto D^{-0.73 \pm 0.08}$, $\rho = -0.813$) and foreshortening invariance above `5 MSH` ($\rho = -0.039$, $p = 0.67$) against Kiess et al. (2014) and Mathew et al. (2007). |
 | `perimeter_px` | Literature sanity check | [Case Study 6](../gallery/spot-scaling.md) | Ensemble Crofton perimeter–area scaling yields $D_{\mathrm{PA}} = 1.145 \pm 0.019$ ($r = 0.979$, $N = 162$ spots $\ge 50$ px) against Meunier (1999) and Criscuoli et al. (2007). |
-| `circularity` | Not yet tested | [Case Study 6](../gallery/spot-scaling.md) | Shows strong monotonic decrease with spot area ($\rho = -0.837$, $N = 399$) and lower values in mixed-polarity spots (`0.77` vs. `0.91`); awaits direct published benchmark slope. |
+| `circularity` | Literature sanity check | [Case Study 6](../gallery/spot-scaling.md), [8](../gallery/morphology.md) | Separates independent NOAA/SWPC McIntosh symmetric (`s/h`) from asymmetric (`a/k`) penumbrae after controlling for spot area and $\mu$ ($\Delta_{\mathrm{asym}} = -0.155 \pm 0.041$, OLS $p = 2.6 \times 10^{-4}$, HC3 $p = 3.6 \times 10^{-4}$, $N = 78$; residual AUC `0.726`) and orders Hale classes $\alpha \rightarrow \beta \rightarrow \beta\gamma \rightarrow \delta$ ($H = 21.9$, $p = 6.8 \times 10^{-5}$, $N = 106$). |
 | `eccentricity` | Literature sanity check | [Case Study 6](../gallery/spot-scaling.md) | Image-plane best-fit ellipse eccentricity tracks exact spherical foreshortening $e = \sqrt{1 - \mu^2}$ across $N = 71$ mature spots ($\rho = -0.500$, $p = 9.1 \times 10^{-6}$; near-limb median `0.906` vs. `0.923`). |
-| `orientation_deg` | Not yet tested | — | Major-axis orientation angle. |
+| `orientation_deg` | Literature sanity check | [Case Study 8](../gallery/morphology.md) | Image-plane major axis collapses onto the local spherical limb tangent $(\theta_{\mathrm{deg}} + 90^\circ) \bmod 180^\circ$ toward the limb ($\rho = +0.473$, $p = 6.0 \times 10^{-23}$, $N = 386$ spots $\ge 5\,\mathrm{MSH}$; near-limb median offset `4.6°`, `90.9% < 20°`, East `5.1°` / West `2.3°`) and relaxes to isotropy at disc centre (`40.7°`, KS $p = 0.38$); sign-inversion fault-injection control confirms handedness (`4.6° → 32.0°`). |
 | `umbra_count` | Literature sanity check | [Case Study 5](../gallery/solar-cycles.md), [6](../gallery/spot-scaling.md) | Group umbra count scales as $N_{\mathrm{umbrae}} \propto A_{\mathrm{group}}^{0.51 \pm 0.19}$ ($p = 0.014$, $N = 31$), consistent with Mandal et al. (2021) (`0.58`). |
 | `umbra_fraction` | Literature sanity check | [Case Study 5](../gallery/solar-cycles.md), [7](../gallery/cross-catalog.md) | Reproduced cycle-to-cycle consistency (`0.211` C24 vs. `0.222` C25 for spots $\ge 100\,\mathrm{MSH}$, $N = 209$) and size decrease ($\rho = -0.716$); mature group umbral areas converge within ~1% of both HMIDD (`1.01×`) and DPD (`1.01×`), while catalogue-dependent penumbral boundaries shift absolute $A_u / A_{\mathrm{ws}}$ (`DPD 0.142 → HMIDD 0.206 → SSC 0.277` across 17 common groups). |
 | `has_umbra` | Equivalent check | [Verification](../VERIFICATION.md), [Case Study 5](../gallery/solar-cycles.md), [6](../gallery/spot-scaling.md), [7](../gallery/cross-catalog.md) | Exact boolean indicator (`umbra_count > 0`) of `umbra_count` and `umbra_fraction`; verified in segmentation tests. |
-| `solidity` | Not yet tested | [Case Study 6](../gallery/spot-scaling.md) | Decreases monotonically with spot area ($\rho = -0.703$, $N = 399$); awaits direct published benchmark comparison. |
-| `convexity` | Not yet tested | [Case Study 6](../gallery/spot-scaling.md) | Decreases monotonically with spot area ($\rho = -0.778$, $N = 399$); awaits direct published benchmark comparison. |
+| `solidity` | Literature sanity check | [Case Study 6](../gallery/spot-scaling.md), [8](../gallery/morphology.md) | Separates McIntosh symmetric (`s/h`) from asymmetric (`a/k`) penumbrae after controlling for area and $\mu$ ($\Delta_{\mathrm{asym}} = -0.063 \pm 0.018$, OLS $p = 8.7 \times 10^{-4}$, HC3 $p = 1.2 \times 10^{-3}$, $N = 78$; less size-sensitive within mature penumbrae than `circularity` or `convexity`) and orders Hale classes $\alpha \rightarrow \beta \rightarrow \beta\gamma \rightarrow \delta$ ($H = 18.1$, $p = 4.1 \times 10^{-4}$, $N = 106$). |
+| `convexity` | Literature sanity check | [Case Study 6](../gallery/spot-scaling.md), [8](../gallery/morphology.md) | Separates McIntosh symmetric (`s/h`) from asymmetric (`a/k`) penumbrae after controlling for area and $\mu$ ($\Delta_{\mathrm{asym}} = -0.090 \pm 0.023$, OLS $p = 2.6 \times 10^{-4}$, HC3 $p = 3.5 \times 10^{-4}$, $N = 78$; residual AUC `0.734`) and orders Hale classes $\alpha \rightarrow \beta \rightarrow \beta\gamma \rightarrow \delta$ ($H = 21.2$, $p = 9.5 \times 10^{-5}$, $N = 106$). |
 
 ### Intensity and photometry (10)
 
