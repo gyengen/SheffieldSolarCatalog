@@ -2858,8 +2858,8 @@ z
     </g>
    </g>
    <g id="text_18">
-    <!-- (a) Area Foreshortening Invariance -->
-    <g transform="translate(82.080059 16.055) scale(0.115 -0.115)">
+    <!-- (a) Corrected Area vs. Viewing Angle -->
+    <g transform="translate(82.080059 16.055) scale(0.115 -0.115)" opacity="0">
      <defs>
       <path id="DejaVuSans-24" d="M 2188 4044 
 L 1331 1722 
@@ -2962,6 +2962,7 @@ z
      <use xlink:href="#DejaVuSans-46" transform="translate(1623.765625 0)"/>
      <use xlink:href="#DejaVuSans-48" transform="translate(1678.75 0)"/>
     </g>
+    <text x="182.1372" y="16.055" text-anchor="middle" font-family="DejaVu Sans" font-size="11.5" font-weight="normal" fill="#000000">(a) Corrected Area vs. Viewing Angle</text>
    </g>
    <g id="legend_1">
     <g id="patch_6">
