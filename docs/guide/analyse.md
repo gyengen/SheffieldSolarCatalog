@@ -231,13 +231,13 @@ Here, flux is summed over the detected whole spots, not the entire magnetogram p
 
 ### Example: extended temporal evolution
 
-The following figure uses the 19 SSC observations from [Case Study 2: Sunspot group growth](../gallery/noaa-13354-growth.md), sampled every six hours between 26 and 30 June 2023.
+The following figure uses the 19 SSC observations from [Case Study 3: Sunspot group growth](../gallery/noaa-13354-growth.md), sampled every six hours between 26 and 30 June 2023.
 
 ![SSC measured total sunspot area increasing from about 9 MSH to over 1100 MSH over five days](../assets/analysis-area-evolution.svg)
 
-*Figure 3. Actual measured whole-sunspot areas from Case Study 2, without its empirical fitted curve. Times are nominal HMI record times in TAI. Only spots south of 20° N in HARP 9729 are included to distinguish NOAA 13354 from neighbouring NOAA 13351.*
+*Figure 3. Actual measured whole-sunspot areas from Case Study 3, without its empirical fitted curve. Times are nominal HMI record times in TAI. Only spots south of 20° N in HARP 9729 are included to distinguish NOAA 13354 from neighbouring NOAA 13351.*
 
-The longer sequence shows rapid growth followed by relatively stable area. Download the [Case Study 2 measurements (CSV)](../assets/noaa-13354-growth.csv) to reproduce this plot independently of the shorter tutorial run:
+The longer sequence shows rapid growth followed by relatively stable area. Download the [Case Study 3 measurements (CSV)](../assets/noaa-13354-growth.csv) to reproduce this plot independently of the shorter tutorial run:
 
 ```python
 import pandas as pd

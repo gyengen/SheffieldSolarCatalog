@@ -29,14 +29,16 @@ nav = [
   ] },
   { "Case studies" = [
     { "Overview" = "gallery/index.md" },
-    { "1. Magnetic evolution of NOAA 13354" = "gallery/noaa-13354.md" },
-    { "2. Sunspot group growth" = "gallery/noaa-13354-growth.md" },
-    { "3. Magnetic field extrapolation: Critical height and polarity separation" = "gallery/modelling.md" },
-    { "4. Magnetic flux, polarity separation, and critical height" = "gallery/flux-scaling.md" },
-    { "5. Two solar cycles: Butterfly diagram, Hale's law, and Joy's law" = "gallery/solar-cycles.md" },
-    { "6. Sunspot scaling: Magnetic flux, darkness, morphology, and foreshortening" = "gallery/spot-scaling.md" },
-    { "7. Cross-catalogue comparison: Debrecen, NOAA/SWPC, and WDC-SILSO" = "gallery/cross-catalog.md" },
-    { "8. Sunspot morphology: McIntosh penumbral symmetry, Hale complexity, and limb orientation" = "gallery/morphology.md" }
+    { "1. Two solar cycles: Butterfly diagram, Hale’s law, and Joy’s law" = "gallery/solar-cycles.md" },
+    { "2. Cross-catalogue comparison: Debrecen, NOAA/SWPC, and WDC-SILSO" = "gallery/cross-catalog.md" },
+    { "3. Sunspot group growth" = "gallery/noaa-13354-growth.md" },
+    { "4. Magnetic evolution of NOAA 13354" = "gallery/noaa-13354.md" },
+    { "5. Sunspot magnetic flux and brightness" = "gallery/spot-scaling.md" },
+    { "6. Sunspot shape and viewing geometry" = "gallery/spot-geometry.md" },
+    { "7. Sunspot morphology: McIntosh penumbral symmetry, Hale complexity, and limb orientation" = "gallery/morphology.md" },
+    { "8. Magnetic complexity and polarity inversion lines" = "gallery/magnetic-complexity.md" },
+    { "9. Magnetic field extrapolation: Critical height and polarity separation" = "gallery/modelling.md" },
+    { "10. Magnetic flux, polarity separation, and critical height" = "gallery/flux-scaling.md" }
   ] },
   { "Scientific methods" = [
     { "Overview" = "science/index.md" },

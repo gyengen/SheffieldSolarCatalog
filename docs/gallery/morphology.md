@@ -1,6 +1,8 @@
-# 8. Sunspot morphology: McIntosh penumbral symmetry, Hale complexity, and limb orientation
+# 7. Sunspot morphology: McIntosh penumbral symmetry, Hale complexity, and limb orientation
 
 **May 2010 – December 2025 (Solar Cycles 24 & 25)** · 53 pre-registered 108-day full-disc SDO/HMI snapshots (`47` active, `5` spotless discs, `1` missing HARP; `1,202` whole spots across `155` detected active-region groups; **`143` unique NOAA active regions** matched to independent daily NOAA/SWPC Solar Region Summaries, **`106`** within $\mu \ge 0.5$) · `ssc 0.4.0.dev1` (`Schema 2.5`)
+
+**SSC parameters evaluated:** `circularity`, `solidity`, `convexity`, `orientation_deg`.
 
 Can simple shape descriptors capture the difference between a symmetric sunspot and an irregular, multi-lobed one? And does the orientation of a spot change towards the solar limb as expected?
 
@@ -8,7 +10,7 @@ SSC measures four image-plane descriptors: **circularity** (area relative to per
 
 ## Sampling, matching, and statistical procedure
 
-We extended the archive in [Case Study 5](solar-cycles.md) to a fixed 108-day cadence: 53 scheduled snapshots, 1,202 spots and 155 detected groups. Matching the largest spot in each group to NOAA/SWPC daily classifications gave 143 unique NOAA regions, including 106 with viewing cosine $\mu \ge 0.5$. The primary mature-penumbra comparison contains 78 groups.
+We extended the archive in [Case Study 1](solar-cycles.md) to a fixed 108-day cadence: 53 scheduled snapshots, 1,202 spots and 155 detected groups. Matching the largest spot in each group to NOAA/SWPC daily classifications gave 143 unique NOAA regions, including 106 with viewing cosine $\mu \ge 0.5$. The primary mature-penumbra comparison contains 78 groups.
 
 Because spot size and foreshortening affect shape, we compare the classes both directly and after adjustment for log area and viewing cosine. The [analysis script](../assets/morphology-analysis.py) and [full statistics](../assets/morphology-results.json) include the regression specification, robust standard errors, bootstrap intervals and alternative model checks.
 
@@ -69,4 +71,4 @@ SSC's shape descriptors capture meaningful differences between visually defined 
 
 Observations courtesy of NASA/SDO and the HMI science team; daily active-region classifications courtesy of NOAA/SWPC Solar Region Summaries.
 
-[All case studies](index.md) · [← Cross-catalogue comparison: Debrecen, NOAA/SWPC, and WDC-SILSO](cross-catalog.md) · [Next → Scientific methods](../science/index.md)
+[All case studies](index.md) · [← Sunspot shape and viewing geometry](spot-geometry.md) · [Next → Magnetic complexity and polarity inversion lines](magnetic-complexity.md)

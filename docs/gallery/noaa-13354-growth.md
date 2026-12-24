@@ -1,6 +1,8 @@
-# 2. Sunspot group growth
+# 3. Sunspot group growth
 
 **NOAA 13354 · 26–30 June 2023** · 19 SDO/HMI continuum images · Six-hour sampling
+
+**SSC parameters evaluated:** `area_msh` (group sum), `lat_deg`, observation times and NOAA region identifiers.
 
 ## How do sunspot groups grow?
 
@@ -32,4 +34,4 @@ SSC captures the rapid growth and levelling off of this group, and the published
 
 Observations courtesy of NASA/SDO and the HMI science team.
 
-[← Magnetic evolution of NOAA 13354](noaa-13354.md) · [Next → Critical height and polarity separation](modelling.md)
+[All case studies](index.md) · [← Cross-catalogue comparison: Debrecen, NOAA/SWPC, and WDC-SILSO](cross-catalog.md) · [Next → Magnetic evolution of NOAA 13354](noaa-13354.md)

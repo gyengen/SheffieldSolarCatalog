@@ -1,6 +1,10 @@
-# 5. Two solar cycles: Butterfly diagram, Hale’s law, and Joy’s law
+# 1. Two solar cycles: Butterfly diagram, Hale’s law, and Joy’s law
 
 **May 2010 – December 2025 (Solar Cycles 24 & 25)** · 212 Carrington-rotation snapshots (1,046 numbered HARPs; 1,032 unique NOAA active regions) + 27 full-SSC U-Net snapshots (466 whole spots, 419 umbrae) · `ssc 0.3.2.dev1`
+
+**SSC parameters evaluated:** `magnetic_structure.latitude_deg`, `longitude_deg`, `tilt_deg`, `active_unsigned_flux_mx`, and spot `lat_deg`, `lcm_deg`, `mu`, `area_msh`, `signed_flux_mx`, `umbra_fraction`, `umbra_count` (plus equivalent area and flux columns).
+
+In the figures and text, r denotes the Pearson correlation coefficient and ρ the Spearman rank correlation coefficient, where used.
 
 What happens if we run SSC at regular intervals across nearly 16 years of observations? The resulting catalogue reveals familiar patterns of solar activity: sunspot belts move towards the equator, magnetic polarities reverse between cycles, and the average tilt of bipolar regions changes with latitude. These patterns offer useful checks on SSC's coordinates, magnetic measurements and spot masks.
 
@@ -8,13 +12,13 @@ See [Area, coordinates, and magnetic flux](../science/measurements.md) and [Magn
 
 ## A pre-registered 15.7-year sampling plan
 
-We fixed a 27-day cadence from May 2010 through December 2025 (212 scheduled slots at 12:00 TAI, with a deterministic ±1–12 hour fallback for non-nominal HMI quality), using HMI magnetograms and numbered HARPs. Every eighth slot (27 snapshots, 216 days apart) also used SSC's full U-Net and K-means segmentation. The data contain 20 confirmed spotless discs and four data gaps; the latter are missing observations, not zeros. On active dates, 141 slots have partially withheld magnetic regions and 15 have all regions withheld. See the [withholding audit in Case Study 7](cross-catalog.md#solar-cycle-consistency-with-wdc-silso-v20-and-missing-magnetic-data-audit).
+We fixed a 27-day cadence from May 2010 through December 2025 (212 scheduled slots at 12:00 TAI, with a deterministic ±1–12 hour fallback for non-nominal HMI quality), using HMI magnetograms and numbered HARPs. Every eighth slot (27 snapshots, 216 days apart) also used SSC's full U-Net and K-means segmentation. The data contain 20 confirmed spotless discs and four data gaps; the latter are missing observations, not zeros. On active dates, 141 slots have partially withheld magnetic regions and 15 have all regions withheld. See the [withholding audit in Case Study 2](cross-catalog.md#solar-cycle-consistency-with-wdc-silso-v20-and-missing-magnetic-data-audit).
 
 ## Spörer’s butterfly diagram and solar-cycle timing
 
 ![SSC magnetic butterfly diagram and solar-cycle evolution across 212 scheduled snapshots.](../assets/solar-cycles-butterfly.svg)
 
-*Figure 1. Top: Region latitude against time; marker size indicates measured active unsigned flux and colour indicates leading polarity (grey denotes near-limb or unipolar regions). Bottom: The 13-rotation smoothed flux series and sunspot areas from the 26 valid U-Net snapshots. The flux panel is the original series; the missing-data treatment is explored below and in Case Study 7.*
+*Figure 1. Top: Region latitude against time; marker size indicates measured active unsigned flux and colour indicates leading polarity (grey denotes near-limb or unipolar regions). Bottom: The 13-rotation smoothed flux series and sunspot areas from the 26 valid U-Net snapshots. The flux panel is the original series; the missing-data treatment is explored below and in Case Study 2.*
 
 The two butterfly wings are clearly visible. Average absolute latitude decreases by **1.63° per year in Cycle 24** and **1.96° per year in Cycle 25** in the magnetic-region sample. The smaller spot catalogue shows a similar drift. The smoothed flux reaches a minimum in November 2019, close to the official December 2019 solar minimum ([Hathaway 2015](https://doi.org/10.1007/lrsp-2015-4) provides background on the cycle).
 
@@ -50,7 +54,7 @@ somewhat shallower than the $32.1^\circ \sin|\lambda|$ reported by [Stenflo & Ko
 
 *Figure 4. Left: Umbra fraction in 209 resolved spots ($\mu \ge 0.5$), with binned medians and interquartile ranges. Right: Area-weighted umbra fractions by size and cycle.*
 
-Larger spots tend to devote a smaller fraction of their area to the dark umbra. For spots above 100 MSH, SSC finds area-weighted fractions of **0.211 and 0.222** in Cycles 24 and 25 (22 spots combined). These values are similar in this sample, but do not establish cycle-to-cycle invariance. For 55 spots above 20 MSH no significant centre-to-limb trend was detected ($p = 0.25$). The combined large-spot value of 0.217 lies within the cited high-resolution continuum range and above the historical photographic catalogue range (0.14–0.17). [Case Study 7](cross-catalog.md) explores possible methodological explanations.
+Larger spots tend to devote a smaller fraction of their area to the dark umbra. For spots above 100 MSH, SSC finds area-weighted fractions of **0.211 and 0.222** in Cycles 24 and 25 (22 spots combined). These values are similar in this sample, but do not establish cycle-to-cycle invariance. For 55 spots above 20 MSH no significant centre-to-limb trend was detected ($p = 0.25$). The combined large-spot value of 0.217 lies within the cited high-resolution continuum range and above the historical photographic catalogue range (0.14–0.17). [Case Study 2](cross-catalog.md) explores possible methodological explanations.
 
 For small spots, the two-class K-means split is particularly sensitive to intensity definitions; unresolved spots are not included in the resolved-umbra comparison.
 
@@ -72,4 +76,4 @@ SSC recovers the broad timing, latitude migration and magnetic polarity patterns
 
 Observations courtesy of NASA/SDO and the HMI science team.
 
-[All case studies](index.md) · [← Magnetic flux, polarity separation, and critical height](flux-scaling.md) · [Next → Sunspot scaling: Magnetic flux, darkness, morphology, and foreshortening](spot-scaling.md)
+[All case studies](index.md) · [Next → Cross-catalogue comparison: Debrecen, NOAA/SWPC, and WDC-SILSO](cross-catalog.md)

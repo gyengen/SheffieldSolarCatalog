@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Case Study 8: Sunspot Morphology — McIntosh Penumbral Symmetry,
+Case Study 7: Sunspot Morphology — McIntosh Penumbral Symmetry,
 Mount Wilson / Hale Magnetic Complexity, and Spherical Limb Orientation.
 
 Standalone, reproducible analysis and figure-generation script operating
@@ -606,7 +606,7 @@ def run_analysis(data_dir: Path, out_dir: Path, write_figures: bool = True) -> d
 
 def main() -> None:
     here = Path(__file__).resolve().parent
-    parser = argparse.ArgumentParser(description="Reproduce Case Study 8 morphology statistics and figures.")
+    parser = argparse.ArgumentParser(description="Reproduce Case Study 7 morphology statistics and figures.")
     parser.add_argument("--data-dir", type=Path, default=here, help="Directory with archived morphology CSVs.")
     parser.add_argument("--out-dir", type=Path, default=here, help="Output directory for JSON and SVG figures.")
     parser.add_argument("--no-figures", action="store_true", help="Skip regenerating SVG figures.")
