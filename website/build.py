@@ -295,7 +295,12 @@ def main():
         content = (ROOT / (name + ".md")).read_text(encoding="utf-8")
         if name == "CHANGELOG":
             # Website release history displays versions, not release dates.
-            content = re.sub(r"^(## \d+\.\d+\.\d+(?:\.dev\d+)?) · [^\n]+$", r"\1", content, flags=re.MULTILINE)
+            content = re.sub(
+                r"^(## \d+\.\d+\.\d+(?:(?:a|b|rc)\d+|\.post\d+|\.dev\d+)?) · [^\n]+$",
+                r"\1",
+                content,
+                flags=re.MULTILINE,
+            )
         (DOCS / (name + ".md")).write_text(content, encoding="utf-8")
 
     # Render the same licence shipped in the source archive and wheel.
