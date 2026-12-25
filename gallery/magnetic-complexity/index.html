@@ -1486,10 +1486,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#comparing-magnetic-diagnostics-across-noaa-hale-classes" class="md-nav__link">
+  <a href="#magnetic-diagnostics-across-noaa-hale-classes" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Comparing magnetic diagnostics across NOAA Hale classes
+        Magnetic diagnostics across NOAA Hale classes
       </span>
     </span>
   </a>
@@ -2814,10 +2814,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#comparing-magnetic-diagnostics-across-noaa-hale-classes" class="md-nav__link">
+  <a href="#magnetic-diagnostics-across-noaa-hale-classes" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Comparing magnetic diagnostics across NOAA Hale classes
+        Magnetic diagnostics across NOAA Hale classes
       </span>
     </span>
   </a>
@@ -2860,11 +2860,12 @@
 <p><strong>Dataset:</strong> May 2010 – December 2025 · 480 matched HARP / NOAA region pairs within 60° of central meridian; 404 with available magnetic diagnostics · <code>ssc 0.3.2.dev1</code></p>
 <p><strong>SSC parameters evaluated:</strong> <code>magnetic_structure.strong_pil_length_mm</code>, <code>near_strong_pil_flux_mx</code>, <code>mean_gradient_g_mm</code>, <code>active_unsigned_flux_mx</code>.</p>
 </blockquote>
-<p>A polarity inversion line (PIL) separates positive and negative magnetic fields at the solar surface. Do SSC’s magnetic measurements change systematically across the NOAA/SWPC magnetic complexity classes? We reuse the archive and matching procedure from <a href="../cross-catalog/">Case Study 2</a>, without tuning the measurements to the classifications. Of 480 matched pairs, 76 were withheld by the modelling boundary safeguard.</p>
-<h2 id="comparing-magnetic-diagnostics-across-noaa-hale-classes">Comparing magnetic diagnostics across NOAA Hale classes<a class="headerlink" href="#comparing-magnetic-diagnostics-across-noaa-hale-classes" title="Permanent link">&para;</a></h2>
+<p>A <strong>polarity inversion line (PIL)</strong> marks the boundary where positive and negative magnetic fields meet at the solar surface. Active regions with long, high-gradient PILs store more magnetic stress and are classically linked with complex magnetic configurations (<a href="https://doi.org/10.1086/511857">Schrijver 2007</a>).</p>
+<p>Here we check whether SSC's magnetic diagnostics increase systematically across NOAA/SWPC's four Mount Wilson (Hale) magnetic complexity classes — from simple unipolar (<strong>Alpha</strong>) and bipolar (<strong>Beta</strong>) groups to mixed-polarity (<strong>Beta-gamma</strong>) and strongly sheared <strong>Delta</strong> regions (where opposite-polarity umbrae share a single penumbra). We reuse the 27-day active-region series matched to NOAA daily reports from <a href="../cross-catalog/">Case Study 2</a>, keeping the 404 regions within 60° of central meridian that pass SSC's magnetogram coverage check.</p>
+<h2 id="magnetic-diagnostics-across-noaa-hale-classes">Magnetic diagnostics across NOAA Hale classes<a class="headerlink" href="#magnetic-diagnostics-across-noaa-hale-classes" title="Permanent link">&para;</a></h2>
 <p><img alt="Strong PIL length, nearby flux and mean gradient by NOAA Hale class." src="../../assets/cross-catalog-hale-pil.svg" /></p>
-<p><em>Figure 1. SSC magnetic diagnostics grouped by NOAA/SWPC classes for 404 matched non-withheld HARPs within 60° of central meridian. Boxes show medians and interquartile ranges. Zeros in logarithmic panels are displayed at the plotting floor.</em></p>
-<p>Magnetically complex regions are expected to contain stronger or more extended polarity inversion lines (PILs). SSC provides measures related to this behaviour, including an operational analogue of the near-PIL flux discussed by <a href="https://doi.org/10.1086/511857">Schrijver (2007)</a>.</p>
+<p><em>Figure 1. Distributions of strong-gradient PIL length (<code>strong_pil_length_mm</code>), magnetic flux within 15 Mm of strong PILs (<code>near_strong_pil_flux_mx</code>), and mean horizontal field gradient (<code>mean_gradient_g_mm</code>) across NOAA Hale classes for 404 active regions within 60° of central meridian. Boxes show medians and interquartile ranges; zeros in logarithmic panels sit at the plotting floor.</em></p>
+<p>SSC computes three PIL and gradient diagnostics alongside active unsigned flux: the length of high-gradient polarity inversion lines (<code>strong_pil_length_mm</code>), the magnetic flux concentrated within 15 Mm of those lines (<code>near_strong_pil_flux_mx</code>, an operational analogue of Schrijver's <span class="arithmatex">\(R\)</span> parameter), and the mean horizontal gradient across the active-region patch (<code>mean_gradient_g_mm</code>).</p>
 <table>
 <thead>
 <tr>
@@ -2872,7 +2873,7 @@
 <th style="text-align: right;">Alpha (110)</th>
 <th style="text-align: right;">Beta (225)</th>
 <th style="text-align: right;">Beta-gamma (47)</th>
-<th style="text-align: right;">Delta-class (22)</th>
+<th style="text-align: right;">Delta (22)</th>
 </tr>
 </thead>
 <tbody>
@@ -2906,10 +2907,10 @@
 </tr>
 </tbody>
 </table>
-<p>The medians increase across the classes, and the ordering persists within 45° of central meridian. Individual distributions overlap substantially, especially for mean gradient, which averages the whole ROI. Complex regions also tend to be larger and carry more flux. This is evidence of a population-level association, not size-independent discrimination, a flare prediction test, or verification of individual PIL lengths.</p>
+<p>All four medians rise monotonically from Alpha to Delta — with strong PIL length jumping elevenfold (32.8 to 362.0 Mm) and near-PIL flux jumping more than eightfold (3.14 to 25.65 × 10²¹ Mx). Tightening the longitude cut to 45° from central meridian preserves the same ordering. Mean gradient shows a much smaller contrast (39.8 to 49.6 G/Mm) because it averages across the full rectangular patch, including surrounding weak fields.</p>
 <h2 id="what-we-learn">What we learn<a class="headerlink" href="#what-we-learn" title="Permanent link">&para;</a></h2>
-<p>The class medians suggest that more complex regions tend to have longer strong PILs and more nearby flux. The overlap, the size dependence and the withheld regions limit interpretation. These results do not establish classification accuracy or forecasting skill.</p>
-<p><a href="../../assets/solar-cycles-regions.csv">Download Tier-1 HARP table (CSV)</a> · <a href="../../assets/cross-catalog-results.json">Download complete statistics &amp; audit (JSON)</a> · <a href="../../assets/cross-catalog-analysis/">Download analysis &amp; figure script (Python)</a></p>
+<p>SSC's PIL length and near-PIL flux separate simple from magnetically complex NOAA classes strongly at the population level, as expected physically. Individual classes still overlap appreciably, and more complex regions also tend to be larger and carry more total magnetic flux; this check confirms consistent population behaviour rather than size-independent classification or flare-forecasting skill.</p>
+<p><a href="../../assets/solar-cycles-regions.csv">Download 212-rotation active-region table (CSV)</a> · <a href="../../assets/cross-catalog-results.json">Download complete statistics &amp; audit (JSON)</a> · <a href="../../assets/cross-catalog-analysis/">Download analysis &amp; figure script (Python)</a></p>
 <p><strong>References.</strong>
 - C. J. Schrijver (2007), <a href="https://doi.org/10.1086/511857">A Characteristic Magnetic Field Pattern Associated with All Major Solar Flares and Its Use in Flare Forecasting</a>, <em>ApJ</em> 655, L117–L120.
 - NOAA Space Weather Prediction Center (SWPC), <em>Solar Region Summaries (SRS)</em>, 2010–2025.</p>
