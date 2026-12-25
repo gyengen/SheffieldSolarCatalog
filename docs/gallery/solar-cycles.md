@@ -8,57 +8,62 @@ What happens if we run SSC at regular intervals across nearly 16 years of observ
 
 See [Area, coordinates, and magnetic flux](../science/measurements.md) and [Magnetic structure and potential fields](../POTENTIAL.md) for measurement definitions.
 
-## A pre-registered 15.7-year sampling plan
+## Sampling across two solar cycles
 
-We fixed a 27-day cadence from May 2010 through December 2025 (212 scheduled slots at 12:00 TAI, with a deterministic ±1–12 hour fallback for non-nominal HMI quality), using HMI magnetograms and numbered HARPs. Every eighth slot (27 snapshots, 216 days apart) also used SSC's full U-Net and K-means segmentation. The data contain 20 confirmed spotless discs and four data gaps; the latter are missing observations, not zeros. On active dates, 141 slots have partially withheld magnetic regions and 15 have all regions withheld. See the [withholding audit in Case Study 2](cross-catalog.md#solar-cycle-consistency-with-wdc-silso-v20-and-missing-magnetic-data-audit).
+We sampled SDO/HMI from May 2010 to December 2025 at two cadences to keep runtime and downloads manageable:
+
+- **Magnetic active regions (every 27 days, 212 dates):** Measured from HMI line-of-sight magnetograms and HARP patches. Used here for the **butterfly diagram, magnetic flux cycle, Hale's law, and Joy's law**.
+- **Segmented sunspots (every 216 days, 27 dates):** Adds HMI continuum images and SSC's U-Net and K-means segmentation to outline whole spots and umbrae. Used here for the **sunspot area cycle, spot-level Hale check, and umbra-to-whole-spot ratio**.
 
 ## Spörer’s butterfly diagram and solar-cycle timing
 
 ![SSC magnetic butterfly diagram and solar-cycle evolution across 212 scheduled snapshots.](../assets/solar-cycles-butterfly.svg)
 
-*Figure 1. Top: Region latitude against time; marker size indicates measured active unsigned flux and colour indicates leading polarity (grey denotes near-limb or unipolar regions). Bottom: The 13-rotation smoothed flux series and sunspot areas from the 26 valid U-Net snapshots. The flux panel is the original series; the missing-data treatment is explored below and in Case Study 2.*
+*Figure 1. Top: Heliographic latitude of each active region (HARP patch centre) over time; marker size indicates active unsigned magnetic flux and colour indicates leading magnetic polarity (grey marks near-limb or unipolar regions). Bottom: The solar cycle tracked with two measurements — total active-region unsigned magnetic flux across the disc (13-rotation running mean, left axis, from the 27-day series) and total U-Net sunspot area across the disc (right axis, from the 26 valid snapshots of the 216-day series).*
 
-The two butterfly wings are clearly visible. Average absolute latitude decreases by **1.63° per year in Cycle 24** and **1.96° per year in Cycle 25** in the magnetic-region sample. The smaller spot catalogue shows a similar drift. The smoothed flux reaches a minimum in November 2019, close to the official December 2019 solar minimum ([Hathaway 2015](https://doi.org/10.1007/lrsp-2015-4) provides background on the cycle).
-
-The 26 matched area and flux snapshots have a Pearson correlation $r = 0.85$, rising to $0.97$ when both quantities are restricted to the same non-withheld HARPs. They trace the same broad activity cycle, but measure different things. With all-withheld dates treated as missing, the Cycle 25 flux peak is about 1.29 times Cycle 24's peak; the disc-interior-only comparison gives 1.25. These are sample-based activity estimates, not complete full-disc flux measurements. Separate internal checks on all 466 spots found complete valid flux coverage, World Coordinate System (WCS) alignment below 6.5 × 10⁻¹⁰ pixels and agreement between SSC’s two area estimators within 4.1 × 10⁻⁵ relative difference. These checks do not measure segmentation accuracy.
+The two butterfly wings are clearly visible. Average absolute latitude drifts towards the equator at **1.63° per year in Cycle 24** and **1.96° per year in Cycle 25** in the active-region sample, with the smaller U-Net sunspot catalogue showing a similar drift. The smoothed magnetic flux reaches a minimum in November 2019, close to the official December 2019 solar minimum ([Hathaway 2015](https://doi.org/10.1007/lrsp-2015-4)), and the U-Net sunspot areas follow the same rise and fall across both cycles.
 
 ## Hale’s polarity law across hemispheres and cycles
 
 ![Leading-polarity reversal and anti-Hale fraction by magnetic flux.](../assets/solar-cycles-hale.svg)
 
-*Figure 2. Left: Leading polarity by hemisphere and cycle for 427 balanced bipolar regions. Right: Anti-Hale fractions across flux bins for 501 bipoles (without the flux-imbalance cut), with published reference levels and sampling uncertainty.*
+*Figure 2. Left: Percentage of balanced bipolar active regions ($N = 427$) whose leading polarity is positive or negative, grouped by hemisphere and solar cycle. Right: Percentage of anti-Hale regions (regions with reversed leading polarity) binned by active unsigned magnetic flux ($N = 501$), compared with published solar-cycle averages.*
 
-Regions were assigned to cycles using time and latitude (before 2019: Cycle 24; from 2021: Cycle 25; in the overlap, absolute latitude at least 16°: Cycle 25; otherwise Cycle 24). The broader disc-interior sample comprises 510 bipolar regions within 60° of central meridian; restricting to absolute latitude at least 3° and polarity separation at least 10 Mm (where 1 Mm = 1,000 km) yields 501 regions, and adding an absolute active flux imbalance of no more than 0.5 yields the 427 balanced regions. The expected polarity reversal appears in both hemispheres. **96.0%** of balanced bipoles follow Hale's law (427 regions), compared with 92.9% of the broader 510-region sample. The result is consistent with published estimates for differently selected samples ([Wang & Sheeley 1989](https://doi.org/10.1007/BF00146521); [Li & Ulrich 2012](https://doi.org/10.1088/0004-637X/758/2/115); McClintock, Norton, & Li 2014).
+Under Hale's polarity law, the leading magnetic polarity of bipolar active regions is opposite in the northern and southern hemispheres and reverses from one solar cycle to the next. To test whether SSC recovers this reversal, we selected bipolar active regions within 60° of central meridian and assigned them to Cycle 24 or Cycle 25 by date (splitting the 2019–2020 overlap at 16° latitude).
 
-The anti-Hale fraction generally falls with increasing flux, although the highest-flux bin rises again and has large uncertainty. Using only spot-catalogue fluxes and positions, 31 of 33 bipolar spot groups follow Hale's law. These checks are useful for assessing polarity and coordinate conventions, not for classifying every region.
+Among 427 well-balanced bipolar regions (latitude at least 3°, polarity separation at least 10 Mm, and flux imbalance within ±0.5), **96.0%** follow Hale's law across all four hemisphere–cycle combinations, switching polarity cleanly between Cycles 24 and 25 in both hemispheres.
 
-## Joy’s tilt law from native `magnetic_structure.tilt_deg`
+A small fraction of active regions always disobey Hale's law — known as **anti-Hale regions**, where the leading and following polarities are reversed. Including less balanced bipoles ($N = 501$) so weaker regions are well represented, the right panel shows how the percentage of anti-Hale regions varies with magnetic flux. As reported in published solar-cycle studies ([Wang & Sheeley 1989](https://doi.org/10.1007/BF00146521); [Li & Ulrich 2012](https://doi.org/10.1088/0004-637X/758/2/115); McClintock, Norton, & Li 2014), smaller, weaker regions are more likely to be anti-Hale, and the anti-Hale percentage generally falls as magnetic flux increases (with larger uncertainty in the highest-flux bin, which contains fewer regions). As an independent spot-level check on the 216-day U-Net series, 31 of 33 bipolar sunspot groups (93.9%) also follow Hale's law using spot-mask fluxes and positions alone.
+
+## Joy’s tilt law
 
 ![Individual SSC tilts, binned Joy-law means, and hemispheric tilt distributions.](../assets/solar-cycles-joy.svg)
 
-*Figure 3. Left: Individual tilts of 410 balanced, Hale-obeying regions, binned means with standard errors, and SSC's sine fit compared with Stenflo & Kosovichev (2012). Right: Raw tilt distributions by hemisphere.*
+*Figure 3. Left: Joy tilt angle $\gamma = -\operatorname{sign}(\lambda)\cdot\text{tilt\_deg}$ versus absolute heliographic latitude $|\lambda|$ for the 410 Hale-obeying balanced regions, showing binned means with standard errors, SSC's sine fit, and Stenflo & Kosovichev (2012). Right: Raw `magnetic_structure.tilt_deg` distributions in the northern and southern hemispheres.*
 
-Joy's law describes the **average** tilt of bipolar regions. Individual tilts vary widely, as the figure shows. SSC's fit is
+Joy's law states that the leading polarity of a bipolar active region lies closer to the solar equator than the following polarity, with the average tilt increasing towards higher latitudes. Because individual regions vary widely, the relationship emerges only as a population average.
+
+Fitting SSC's native `magnetic_structure.tilt_deg` across the 410 Hale-obeying regions gives
 
 $$
 \gamma = (24.7 \pm 3.3)^\circ \sin|\lambda|,
 $$
 
-somewhat shallower than the $32.1^\circ \sin|\lambda|$ reported by [Stenflo & Kosovichev (2012)](https://doi.org/10.1088/0004-637X/745/2/129). The northern and southern mean raw tilts are −6.3° and +6.7°, respectively, while 32% of individual regions have anti-Joy tilts. The broad scatter is expected in a population relationship; the direction of the mean trend and hemispheric sign are the useful sanity checks here.
+somewhat shallower than the $32.1^\circ \sin|\lambda|$ reported by [Stenflo & Kosovichev (2012)](https://doi.org/10.1088/0004-637X/745/2/129) for SOHO/MDI magnetograms. Raw tilts mirror cleanly across the equator, averaging **−6.3° in the northern hemisphere** and **+6.7° in the southern hemisphere**, while 32% of individual regions have anti-Joy tilts.
 
-## Umbra-to-whole-spot ratio (`umbra_fraction`) across Cycles 24 & 25
+## Umbra-to-whole-spot ratio across Cycles 24 & 25
 
 ![Umbra fraction against spot size and comparison of area-weighted fractions between cycles.](../assets/solar-cycles-umbra.svg)
 
-*Figure 4. Left: Umbra fraction in 209 resolved spots (viewing cosine $\mu \ge 0.5$), with binned medians and interquartile ranges. Right: Area-weighted umbra fractions by size and cycle.*
+*Figure 4. Left: Umbra-to-whole-spot area fraction (`umbra_fraction`) versus whole-spot area for 209 resolved spots within viewing cosine $\mu \ge 0.5$, with binned medians and interquartile ranges. Right: Area-weighted umbra fractions by spot size and solar cycle, compared with historical white-light plate catalogues.*
 
-Larger spots tend to devote a smaller fraction of their area to the dark umbra. For spots above 100 millionths of a solar hemisphere (MSH), SSC finds area-weighted fractions of **0.211 and 0.222** in Cycles 24 and 25 (22 spots combined). These values are similar in this sample, but do not establish cycle-to-cycle invariance. For 55 spots above 20 MSH no significant centre-to-limb trend was detected ($p = 0.25$). The combined large-spot value of 0.217 lies within the high-resolution continuum range (Brandt et al. 1990; Martínez Pillet et al. 1993) and above the historical photographic catalogue range of 0.14–0.17 ([Hathaway 2013](https://doi.org/10.1007/s11207-013-0291-y); [Jha et al. 2019](https://doi.org/10.1007/s11207-019-1462-2)). [Case Study 2](cross-catalog.md) explores possible methodological explanations.
+Using the 216-day U-Net sunspot series, we checked how the fraction of a sunspot's area occupied by its dark umbra (`umbra_fraction`) varies with spot size and across both cycles. Larger spots devote a smaller share of their area to the umbra, with no statistically significant centre-to-limb trend detected above 20 millionths of a solar hemisphere (MSH; $p = 0.25$, 55 spots).
 
-For small spots, the two-class K-means split is particularly sensitive to intensity definitions; unresolved spots are not included in the resolved-umbra comparison.
+For large spots (at least 100 MSH, 22 spots combined), SSC measures area-weighted umbra fractions of **0.211 in Cycle 24** and **0.222 in Cycle 25** (0.217 combined). That sits within the range of high-resolution continuum studies (Brandt et al. 1990; Martínez Pillet et al. 1993) and above historical photographic plate catalogues such as RGO and Kodaikanal (0.14–0.17; [Hathaway 2013](https://doi.org/10.1007/s11207-013-0291-y); [Jha et al. 2019](https://doi.org/10.1007/s11207-019-1462-2)) — a methodological offset explored further in [Case Study 2](cross-catalog.md).
 
 ## What we learn
 
-SSC recovers the broad timing, latitude migration and magnetic polarity patterns of two solar cycles, as well as the expected average tilt and umbra-size relationships. The figures illustrate population behaviour, not the accuracy of individual spot measurements. The sparse cadence cannot resolve individual emergence or decay histories, or active-longitude migration. In magnetic time series, always distinguish withheld regions and missing data from genuine zero activity.
+Across nearly 16 years of SDO/HMI data, SSC reproduces the major population-level patterns of Solar Cycles 24 and 25: equatorward butterfly drift, solar-minimum timing, Hale's hemispheric polarity reversal, Joy's latitude-dependent tilt, and the size dependence of the umbral area fraction. Because these are sparse, population-level checks, they verify SSC's coordinate conventions, magnetic polarities, and broad segmentation behaviour rather than the accuracy of individual spot boundaries or day-to-day active-region evolution.
 
 [Download the 212-rotation region table (CSV)](../assets/solar-cycles-regions.csv) · [Download the 27-snapshot U-Net spot table (CSV)](../assets/solar-cycles-spots.csv)
 
