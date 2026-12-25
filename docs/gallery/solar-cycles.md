@@ -1,10 +1,8 @@
 # 1. Two solar cycles: Butterfly diagram, Hale’s law, and Joy’s law
 
-**May 2010 – December 2025 (Solar Cycles 24 & 25)** · 212 Carrington-rotation snapshots (1,046 numbered HARPs; 1,032 unique NOAA active regions) + 27 full-SSC U-Net snapshots (466 whole spots, 419 umbrae) · `ssc 0.3.2.dev1`
-
-**SSC parameters evaluated:** `magnetic_structure.latitude_deg`, `longitude_deg`, `tilt_deg`, `active_unsigned_flux_mx`, and spot `lat_deg`, `lcm_deg`, `mu`, `area_msh`, `signed_flux_mx`, `umbra_fraction`, `umbra_count` (plus equivalent area and flux columns).
-
-In the figures and text, r denotes the Pearson correlation coefficient and ρ the Spearman rank correlation coefficient, where used.
+> **Dataset:** May 2010 – December 2025 (Solar Cycles 24 & 25) · 212 Carrington-rotation snapshots (1,046 numbered HARPs; 1,032 unique NOAA active regions) + 27 full-SSC U-Net snapshots (466 whole spots, 419 umbrae) · `ssc 0.3.2.dev1`
+>
+> **SSC parameters evaluated:** `magnetic_structure.latitude_deg`, `longitude_deg`, `tilt_deg`, `active_unsigned_flux_mx`, and spot `lat_deg`, `lcm_deg`, `mu`, `area_msh`, `signed_flux_mx`, `umbra_fraction`, `umbra_count` (plus equivalent area and flux columns).
 
 What happens if we run SSC at regular intervals across nearly 16 years of observations? The resulting catalogue reveals familiar patterns of solar activity: sunspot belts move towards the equator, magnetic polarities reverse between cycles, and the average tilt of bipolar regions changes with latitude. These patterns offer useful checks on SSC's coordinates, magnetic measurements and spot masks.
 
@@ -22,7 +20,7 @@ We fixed a 27-day cadence from May 2010 through December 2025 (212 scheduled slo
 
 The two butterfly wings are clearly visible. Average absolute latitude decreases by **1.63° per year in Cycle 24** and **1.96° per year in Cycle 25** in the magnetic-region sample. The smaller spot catalogue shows a similar drift. The smoothed flux reaches a minimum in November 2019, close to the official December 2019 solar minimum ([Hathaway 2015](https://doi.org/10.1007/lrsp-2015-4) provides background on the cycle).
 
-The 26 matched area and flux snapshots have a correlation of $r = 0.85$, rising to $0.97$ when both quantities are restricted to the same non-withheld HARPs. They trace the same broad activity cycle, but measure different things. With all-withheld dates treated as missing, the Cycle 25 flux peak is about 1.29 times Cycle 24's peak; the disc-interior-only comparison gives 1.25. These are sample-based activity estimates, not complete full-disc flux measurements. Separate internal checks on all 466 spots found complete valid flux coverage, World Coordinate System (WCS) alignment below 6.5 × 10⁻¹⁰ pixels and agreement between SSC’s two area estimators within 4.1 × 10⁻⁵ relative difference. These checks do not measure segmentation accuracy.
+The 26 matched area and flux snapshots have a Pearson correlation $r = 0.85$, rising to $0.97$ when both quantities are restricted to the same non-withheld HARPs. They trace the same broad activity cycle, but measure different things. With all-withheld dates treated as missing, the Cycle 25 flux peak is about 1.29 times Cycle 24's peak; the disc-interior-only comparison gives 1.25. These are sample-based activity estimates, not complete full-disc flux measurements. Separate internal checks on all 466 spots found complete valid flux coverage, World Coordinate System (WCS) alignment below 6.5 × 10⁻¹⁰ pixels and agreement between SSC’s two area estimators within 4.1 × 10⁻⁵ relative difference. These checks do not measure segmentation accuracy.
 
 ## Hale’s polarity law across hemispheres and cycles
 

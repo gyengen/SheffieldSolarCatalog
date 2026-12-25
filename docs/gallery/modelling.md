@@ -1,10 +1,8 @@
 # 9. Magnetic field extrapolation: Critical height and polarity separation
 
-**28 bipolar NOAA active regions (2012–2024)** · 28 SDO/HMI magnetograms · Potential-field modelling (`ssc 0.3.1.dev1`)
-
-**SSC parameters evaluated:** `polarity_separation_mm`, `pil_length_mm`, `pil_mean_bh`, `decay_index`, `h15_mm` (equivalent crossing checks for `h10_mm` and `h20_mm` are numerical).
-
-In the figures and text, r denotes the Pearson correlation coefficient and ρ the Spearman rank correlation coefficient, where used.
+> **Dataset:** 28 bipolar NOAA active regions (2012–2024) · 28 SDO/HMI magnetograms · Potential-field modelling (`ssc 0.3.1.dev1`)
+>
+> **SSC parameters evaluated:** `polarity_separation_mm`, `pil_length_mm`, `pil_mean_bh`, `decay_index`, `h15_mm` (equivalent crossing checks for `h10_mm` and `h20_mm` are numerical).
 
 Solar eruptions often begin when a twisted magnetic structure rises into a layer of the corona where the overlying magnetic field weakens too rapidly to hold it down. In a simple bipolar active region, magnetic field models predict that the critical height is approximately half the distance between the positive and negative magnetic polarities.
 
@@ -22,11 +20,11 @@ $$
 
 In the ideal torus-instability model, an embedded magnetic flux rope becomes unstable to runaway expansion once it reaches the height where $n(h)$ crosses **$1.5$**.
 
-In the notation below, d is the polarity separation and the critical height is the height at which the decay index reaches 1.5. Three published SDO/HMI potential-field studies measured how that critical height scales with the separation $d$ between opposite magnetic polarities:
+In the notation below, $d$ is the polarity separation and the critical height is the height at which the decay index reaches 1.5. Three published SDO/HMI potential-field studies measured how that critical height scales with the separation $d$ between opposite magnetic polarities:
 
 - **Wang et al. (2017)** studied 60 M- and X-class flaring regions and found a linear slope of **0.54** overall, matching the rule of thumb $h_{\mathrm{crit}} \simeq d / 2$.
 - **James et al. (2022)** followed 42 active regions across the solar disc and fitted **$h_c = (0.52 \pm 0.04)\,d + (4.55 \pm 2.27)\,\mathrm{Mm}$** for 34 bipolar regions.
-- **James et al. (2024)** extended the analysis to 21,584 daily HMI and MDI magnetograms and reported **$h_c = 0.50\,d + 7.35\,\mathrm{Mm}$** (Pearson correlation coefficient r = 0.854).
+- **James et al. (2024)** extended the analysis to 21,584 daily HMI and MDI magnetograms and reported **$h_c = 0.50\,d + 7.35\,\mathrm{Mm}$** (Pearson correlation $r = 0.854$).
 
 ## Testing SSC on 28 bipolar active regions
 
@@ -52,9 +50,9 @@ All 28 regions produced an SSC `h15_mm` crossing. The sample follows the publish
 
 *Figure 1. Blue points show native SSC (`0.3.1.dev1`) measurements of `h15_mm` versus `polarity_separation_mm` for all 28 active regions. Filled circles lie within SSC’s planar curvature warning limit ($0.1\,R_\odot \approx 69.6\,\mathrm{Mm}$, $n = 25$); open circles mark the three regions at or above it (`NOAA 13134`, `NOAA 13479`, and wide `NOAA 13282` at `70.1 Mm`). The orange line and shaded band show the least-squares fit and 95% confidence band across all 28 regions.*
 
-Across all 28 active regions, SSC’s least-squares fit is **$h_{1.5} = (0.54 \pm 0.07)\,d + (4.4 \pm 4.9)\,\mathrm{Mm}$** ($r = 0.82$, median $h_{1.5} / d = 0.58$; robust least-absolute-deviation fit $0.48\,d + 5.8\,\mathrm{Mm}$). The fitted relation is close to James et al. (2022)’s bipolar relation (`0.52 d + 4.55`) and James et al. (2024)’s solar-cycle relation (`0.50 d + 7.35`) with mean offsets of **+1.0 Mm** and **−0.6 Mm** (root-mean-square deviation **11.4 Mm** against both). The shaded band describes uncertainty in the fitted mean, not the expected range of individual active regions.
+Across all 28 active regions, SSC’s least-squares fit is **$h_{1.5} = (0.54 \pm 0.07)\,d + (4.4 \pm 4.9)\,\mathrm{Mm}$** (Pearson correlation $r = 0.82$, median $h_{1.5} / d = 0.58$; robust least-absolute-deviation fit $0.48\,d + 5.8\,\mathrm{Mm}$). The fitted relation is close to James et al. (2022)’s bipolar relation (`0.52 d + 4.55`) and James et al. (2024)’s solar-cycle relation (`0.50 d + 7.35`) with mean offsets of **+1.0 Mm** and **−0.6 Mm** (root-mean-square deviation **11.4 Mm** against both). The shaded band describes uncertainty in the fitted mean, not the expected range of individual active regions.
 
-Two weak, diffuse regions (`NOAA 13134` at `83.1 Mm` and `NOAA 13479` at `96.9 Mm`) sit well above the line and above SSC’s `69.6 Mm` planar curvature limit; their behaviour resembles the elevated critical heights James et al. (2024) noted in near-quiet-Sun regions, but SSC's planar approximation is less reliable at these heights. Among the 25 regions below `69.6 Mm`, the correlation tightens to **$r = 0.89$**.
+Two weak, diffuse regions (`NOAA 13134` at `83.1 Mm` and `NOAA 13479` at `96.9 Mm`) sit well above the line and above SSC’s `69.6 Mm` planar curvature limit; their behaviour resembles the elevated critical heights James et al. (2024) noted in near-quiet-Sun regions, but SSC's planar approximation is less reliable at these heights. Among the 25 regions below `69.6 Mm`, the Pearson correlation tightens to **$r = 0.89$**.
 
 ## Watching the decay index rise with height
 

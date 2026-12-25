@@ -1,8 +1,8 @@
 # 7. Sunspot morphology: McIntosh penumbral symmetry, Hale complexity, and limb orientation
 
-**May 2010 – December 2025 (Solar Cycles 24 & 25)** · 53 pre-registered 108-day full-disc SDO/HMI snapshots (`47` active, `5` spotless discs, `1` missing HARP; `1,202` whole spots across `155` detected active-region groups; **`143` unique NOAA active regions** matched to independent daily NOAA/SWPC Solar Region Summaries, **`106`** within $\mu \ge 0.5$) · `ssc 0.4.0.dev1` (`Schema 2.5`)
-
-**SSC parameters evaluated:** `circularity`, `solidity`, `convexity`, `orientation_deg`.
+> **Dataset:** May 2010 – December 2025 (Solar Cycles 24 & 25) · 53 pre-registered 108-day full-disc SDO/HMI snapshots (`47` active, `5` spotless discs, `1` missing HARP; `1,202` whole spots across `155` detected active-region groups; **`143` unique NOAA active regions** matched to independent daily NOAA/SWPC Solar Region Summaries, **`106`** within $\mu \ge 0.5$) · `ssc 0.4.0.dev1` (`Schema 2.5`)
+>
+> **SSC parameters evaluated:** `circularity`, `solidity`, `convexity`, `orientation_deg`.
 
 Can simple shape descriptors capture the difference between a symmetric sunspot and an irregular, multi-lobed one? And does the orientation of a spot change towards the solar limb as expected?
 

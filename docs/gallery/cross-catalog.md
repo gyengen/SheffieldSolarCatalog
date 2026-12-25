@@ -1,10 +1,8 @@
 # 2. Cross-catalogue comparison: Debrecen, NOAA/SWPC, and WDC-SILSO
 
-**May 2010 – December 2025 (Solar Cycles 24 & 25)** · 27 full-SSC U-Net snapshots (`66` NOAA active-region groups across `466` whole spots) + 208 valid Tier-1 HARP snapshots (`1,046` region rows) compared with Debrecen HMIDD (`N = 17` co-temporal HMI pairs), Debrecen DPD (`N = 26` white-light / `N = 408` HARP pairs), NOAA/SWPC SRS (`N = 61` white-light), and WDC-SILSO V2.0 (`N = 193` non-withheld daily slots; `15` all-withheld slots audited separately) · `ssc 0.3.2.dev1`
-
-**SSC parameters evaluated:** `lat_deg`, `lon_deg`, `lcm_deg`, `r_arcsec`, `limb_distance_arcsec` (joint normalised-radius check), `area_msh`, `umbra_fraction`, `magnetic_structure.latitude_deg`, `active_unsigned_flux_mx`, and observation/region identifiers.
-
-In the figures and text, r denotes the Pearson correlation coefficient and ρ the Spearman rank correlation coefficient, where used.
+> **Dataset:** May 2010 – December 2025 (Solar Cycles 24 & 25) · 27 full-SSC U-Net snapshots (`66` NOAA active-region groups across `466` whole spots) + 208 valid Tier-1 HARP snapshots (`1,046` region rows) compared with Debrecen HMIDD (`N = 17` co-temporal HMI pairs), Debrecen DPD (`N = 26` white-light / `N = 408` HARP pairs), NOAA/SWPC SRS (`N = 61` white-light), and WDC-SILSO V2.0 (`N = 193` non-withheld daily slots; `15` all-withheld slots audited separately) · `ssc 0.3.2.dev1`
+>
+> **SSC parameters evaluated:** `lat_deg`, `lon_deg`, `lcm_deg`, `r_arcsec`, `limb_distance_arcsec` (joint normalised-radius check), `area_msh`, `umbra_fraction`, `magnetic_structure.latitude_deg`, `active_unsigned_flux_mx`, and observation/region identifiers.
 
 Different solar catalogues see the same Sun through different instruments, segmentation methods and group definitions. How similar are their measurements? We compare SSC with Debrecen HMIDD (hourly HMI images, 2010–2014), Debrecen DPD (daily ground-based white-light observations, 2010–2018), NOAA/SWPC Solar Region Summaries (daily operational reports, 2010–2025), and WDC-SILSO daily Sunspot Number V2.0 (2010–2025).
 
@@ -30,7 +28,7 @@ Typical coordinate offsets are small, particularly for nearly simultaneous HMIDD
 | DPD | 26 | +0.29° | 1.28° | −0.01° |
 | NOAA/SWPC | 61 | −0.28° | 2.72° | +0.03° |
 
-Three HMIDD longitude differences reach 3–4°. They involve small or dispersed groups and near-limb observations; group membership and timing may contribute. Across the broader 408 matched Tier-1 HARP/DPD region pairs (2010–2018), `magnetic_structure.latitude_deg` agrees with DPD latitude with median offset +0.01°, MAD 0.94°, RMS difference 2.14°, and $r = 0.990$. The fractional disc radius $r_{\mathrm{arcsec}}/(r_{\mathrm{arcsec}}+d_{\mathrm{limb}})$ has median offset −0.0013 and RMS difference 0.023 solar radii against HMIDD. This supports consistency of the normalised coordinate; it does not independently establish absolute accuracy of both contributing distances.
+Three HMIDD longitude differences reach 3–4°. They involve small or dispersed groups and near-limb observations; group membership and timing may contribute. Across the broader 408 matched Tier-1 HARP/DPD region pairs (2010–2018), `magnetic_structure.latitude_deg` agrees with DPD latitude with median offset +0.01°, MAD 0.94°, RMS difference 2.14°, and Pearson correlation $r = 0.990$. The fractional disc radius $r_{\mathrm{arcsec}}/(r_{\mathrm{arcsec}}+d_{\mathrm{limb}})$ has median offset −0.0013 and RMS difference 0.023 solar radii against HMIDD. This supports consistency of the normalised coordinate; it does not independently establish absolute accuracy of both contributing distances.
 
 ## Whole-spot versus umbral areas: why the two behave so differently
 
@@ -66,9 +64,9 @@ The related comparison of magnetic diagnostics with NOAA Hale classes is present
 
 *Figure 3. Left: 13-rotation rolling means of SSC's available active flux and SILSO sunspot number. Right: Unsmoothed matched dates; red crosses mark 15 all-withheld dates at the plotting baseline, not measured zero flux.*
 
-SSC's full-disc spot area and available-region magnetic flux follow the broad solar cycle seen in SILSO. Across 26 U-Net dates, area and sunspot number correlate at $r = 0.898$; for 193 valid magnetic slots (including genuine zeros), $r = 0.838$. Area, flux and sunspot number are different measures of activity, not interchangeable quantities.
+SSC's full-disc spot area and available-region magnetic flux follow the broad solar cycle seen in SILSO. Across 26 U-Net dates, area and sunspot number have a Pearson correlation $r = 0.898$; for 193 valid magnetic slots (including genuine zeros), Pearson correlation $r = 0.838$. Area, flux and sunspot number are different measures of activity, not interchangeable quantities.
 
-As a further comparison, SSC active unsigned flux and DPD area correlate at log–log $r = 0.810$ (275 disc-interior HARPs). The archive also illustrates an important limitation. Of 1,046 numbered HARPs, 380 had magnetic models withheld. In 141 active slots some regions were omitted; in 15 all were omitted. Those 15 should be treated as missing, rather than zero flux. The 20 confirmed spotless discs and six valid weak-field slots with genuine zero above-threshold flux are retained. The [full audit](../assets/cross-catalog-results.json) includes the data-gap accounting and the effect of tightening the longitude cut.
+As a further comparison, SSC active unsigned flux and DPD area have a log–log Pearson correlation $r = 0.810$ (275 disc-interior HARPs). The archive also illustrates an important limitation. Of 1,046 numbered HARPs, 380 had magnetic models withheld. In 141 active slots some regions were omitted; in 15 all were omitted. Those 15 should be treated as missing, rather than zero flux. The 20 confirmed spotless discs and six valid weak-field slots with genuine zero above-threshold flux are retained. The [full audit](../assets/cross-catalog-results.json) includes the data-gap accounting and the effect of tightening the longitude cut.
 
 ## What we learn
 
