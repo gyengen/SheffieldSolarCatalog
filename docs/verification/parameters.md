@@ -1,32 +1,32 @@
-# 4. Parameter validation
+# 4. Parameter verification and scientific evidence
 
-This page tracks SSC’s **91 checkable scientific parameters and external identifiers**—**55** from the spot and umbra catalogue and **36** across the optional potential-field model tables—against published scientific studies, equivalent checks, and automated numerical tests.
+This page tracks SSC’s **91 checkable scientific parameters and external identifiers**—**55** from the spot and umbra catalogue and **36** across the optional potential-field model tables—across complementary forms of scientific evidence: independent literature consistency checks, mathematically equivalent checks, and automated numerical verification.
 
-Internal schema definitions, pipeline configuration labels, and data-completeness bookkeeping fields are excluded from the validation tables below (they are still covered by automated schema and unit tests in [1. Verification results](../VERIFICATION.md)):
+Internal schema definitions, pipeline configuration labels, and data-completeness bookkeeping fields are excluded from the parameter tables below (they remain covered by automated schema and unit tests in [1. Verification results](../VERIFICATION.md)):
 
 - **Catalogue schema, flags, and completeness (`14` of `69` columns in `ssc.output_columns("all")`):** `spot_key`, `feature_id`, `obs_type`, `quantity`, `unit`, `feature`, `spot_id`, `parent_spot_id`, `area_method`, `touches_boundary`, `quality_flags`, `n_valid`, `valid_fraction`, `flux_valid_fraction`.
 - **Optional model configuration and completeness (`4` fields):** `magnetic_structure.step_mm`, `magnetic_structure.valid_fraction`, `magnetic_structure.context_fraction`, and `decay_index.height_mm` (alongside the table keys, `device`, and `quality_flags` already omitted from the model summaries).
 
-The long-term goal is to evaluate every scientific parameter and external identifier against independent published studies so users can see exactly what has been reproduced, on what sample, and what remains open.
+Numerical verification, equivalent checks, and literature sanity checks serve distinct, complementary roles. A parameter with a known mathematical definition or governing equation is appropriately verified numerically against analytical solutions and controlled inputs, whereas empirical solar relationships and cross-catalogue comparisons are evaluated in the [case studies](../gallery/index.md).
 
 ## Evidence levels
 
 | Status | Meaning |
 | --- | --- |
 | **Literature sanity check** | Evaluated against a published result or independently produced catalogue in an SSC case study. Evidence may be a direct measurement comparison, a population-level relationship, or a qualitative reproduction; it does not establish accuracy of individual measurements. Discrepancies and scope are described in the linked study. |
-| **Equivalent check** | Exact unit conversion, mathematically identical expression, or numerically equivalent secondary estimator (verified by automated tests) of a parameter already evaluated in a **Literature sanity check**—no separate case study is needed. |
-| **Numerical / unit check** | Verified on controlled synthetic inputs, analytical solutions, or one archived HMI exposure in [1. Verification results](../VERIFICATION.md), with no published-study reproduction yet. |
-| **Not yet tested** | Implemented and schema-checked (or awaiting a published-paper comparison). |
+| **Equivalent check** | Exact unit conversion, mathematically identical expression, or numerically equivalent secondary estimator (verified by automated tests) of a parameter already evaluated in a **Literature sanity check**. |
+| **Numerical verification** | Verified by automated tests against analytical solutions, independent reference implementations, prescribed synthetic inputs, or archived HMI geometry in [1. Verification results](../VERIFICATION.md). Establishes mathematical and numerical correctness under the stated definitions and model assumptions; does not by itself establish observational accuracy or physical realism on the Sun. |
+| **Not yet tested** | Implemented and schema-checked, awaiting numerical verification or external comparison. |
 
 ## Summary of current coverage
 
-| Table / group | Tracked parameters | Literature sanity check | Equivalent check | Numerical / unit check only | Not yet tested |
+| Table / group | Tracked parameters | Literature sanity check | Equivalent check | Numerical verification | Not yet tested |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Spot & umbra catalogue (`catalog.*`) | **55** | 29 | 10 | 7 | 9 |
+| Spot & umbra catalogue (`catalog.*`) | **55** | 29 | 10 | 16 | 0 |
 | `magnetic_structure` (potential-field model) | **14** | 8 | 4 | 2 | 0 |
-| `potential_field` (elevated profiles) | **17** | 0 | 0 | 7 | 10 |
+| `potential_field` (elevated profiles) | **17** | 0 | 0 | 17 | 0 |
 | `decay_index` (PIL height profiles) | **5** | 3 | 2 | 0 | 0 |
-| **Total tracked parameters** | **91** | **40** | **16** | **16** | **19** |
+| **Total tracked parameters** | **91** | **40** | **16** | **35** | **0** |
 
 *Note: [Case Study 4](../gallery/noaa-13354.md) (Abramenko & Suleymanova 2026) reproduced NOAA 13354’s unsigned magnetic flux (> 18 G) and spatial autocorrelation using SSC-prepared magnetograms with separate analysis code; spot-level `signed_flux_mx` was tested in [Case Study 1](../gallery/solar-cycles.md) via Hale’s polarity law, and spot-level `unsigned_flux_mx`, `positive_flux_mx`, `negative_flux_mx`, and `flux_imbalance` in [Case Study 5](../gallery/spot-scaling.md).*
 
@@ -41,7 +41,7 @@ The long-term goal is to evaluate every scientific parameter and external identi
 | `time` | Literature sanity check | [Case Study 4](../gallery/noaa-13354.md), [3](../gallery/noaa-13354-growth.md), [10](../gallery/flux-scaling.md), [1](../gallery/solar-cycles.md), [2](../gallery/cross-catalog.md) | Exposure UTC timestamp (`DATE-OBS`) matched within `0.01 min` against Debrecen HMIDD ($N = 17$) and aligned across Debrecen DPD, NOAA SRS, WDC-SILSO, and HMI SHARP. |
 | `noaa` | Literature sanity check | [Case Study 4](../gallery/noaa-13354.md), [3](../gallery/noaa-13354-growth.md), [9](../gallery/modelling.md), [1](../gallery/solar-cycles.md), [2](../gallery/cross-catalog.md) | NOAA active-region assignment from HARP metadata cross-checked against independent NOAA/SWPC SRS (`61` regions), Debrecen DPD (`26` / `408` regions), and HMIDD (`17` regions), confirming co-located latitudes (`-0.01°` to `-0.11°` median, $r = 0.993\text{–}0.9994$). |
 | `harpnum` | Literature sanity check | [Case Study 4](../gallery/noaa-13354.md), [3](../gallery/noaa-13354-growth.md), [9](../gallery/modelling.md), [10](../gallery/flux-scaling.md), [1](../gallery/solar-cycles.md), [2](../gallery/cross-catalog.md) | JSOC HMI Active Region Patch identifier cross-checked directly against `hmi.sharp_720s` vector SHARP records (`USFLUX`, $r = 0.98$, $N = 28$ in Case Study 10) and HARP-to-NOAA mapping in Case Studies 1 and 2. |
-| `n_pixels` | Numerical / unit check | [Verification](../VERIFICATION.md), [Case Study 6](../gallery/spot-geometry.md) | Mask pixel count checked in controlled-input tests and used in ensemble perimeter–area scaling ($N = 162$ spots $\ge 50$ px). |
+| `n_pixels` | Numerical verification | [Verification](../VERIFICATION.md), [Case Study 6](../gallery/spot-geometry.md) | Mask pixel count checked in controlled-input tests and used in ensemble perimeter–area scaling ($N = 162$ spots $\ge 50$ px). |
 
 ### Position and viewing geometry (11)
 
@@ -69,7 +69,7 @@ The long-term goal is to evaluate every scientific parameter and external identi
 | `spherical_area_msh` | Equivalent check | [Verification](../VERIFICATION.md), [Case Study 1](../gallery/solar-cycles.md) | Secondary spherical-corner area estimator agreeing with Jacobian `area_msh` within `4.1 × 10⁻⁵` across 466 spots (Case Study 1) and `0.014%` across 10 HARPs. |
 | `spherical_area_deg2` | Equivalent check | [Verification](../VERIFICATION.md), [Case Study 1](../gallery/solar-cycles.md) | Exact constant-factor unit conversion of `spherical_area_msh` / `area_msh`. |
 | `spherical_area_km2` | Equivalent check | [Verification](../VERIFICATION.md), [Case Study 1](../gallery/solar-cycles.md), [5](../gallery/spot-scaling.md) | Exact constant-factor unit conversion of `spherical_area_msh` / `area_km2`. |
-| `area_disagreement` | Numerical / unit check | [Verification](../VERIFICATION.md), [Case Study 1](../gallery/solar-cycles.md) | Relative difference between Jacobian and spherical-corner estimators (max `4.1 × 10⁻⁵` across 466 whole spots in 2010–2025). |
+| `area_disagreement` | Numerical verification | [Verification](../VERIFICATION.md), [Case Study 1](../gallery/solar-cycles.md) | Relative difference between Jacobian and spherical-corner estimators (max `4.1 × 10⁻⁵` across 466 whole spots in 2010–2025). |
 | `diameter_km` | Literature sanity check | [Case Study 5](../gallery/spot-scaling.md), [6](../gallery/spot-geometry.md) | Equivalent circular diameter reproduced umbral core darkening ($I_{\min}/I_{\mathrm{qs}} \propto D^{-0.73 \pm 0.08}$, $\rho = -0.813$) and no detected viewing-angle trend above `5 MSH` ($\rho = -0.039$, $p = 0.67$) against Kiess et al. (2014) and Mathew et al. (2007). |
 | `perimeter_px` | Literature sanity check | [Case Study 6](../gallery/spot-geometry.md) | Ensemble Crofton perimeter–area scaling yields $D_{\mathrm{PA}} = 1.145 \pm 0.019$ ($r = 0.979$, $N = 162$ spots $\ge 50$ px) against Meunier (1999) and Criscuoli et al. (2007). |
 | `circularity` | Literature sanity check | [Case Study 6](../gallery/spot-geometry.md), [7](../gallery/morphology.md) | Shows a group-level difference between independent NOAA/SWPC McIntosh symmetric (`s/h`) from asymmetric (`a/k`) penumbrae after controlling for spot area and $\mu$ ($\Delta_{\mathrm{asym}} = -0.155 \pm 0.041$, OLS $p = 2.6 \times 10^{-4}$, HC3 $p = 3.6 \times 10^{-4}$, $N = 78$; residual AUC `0.726`) and varies across Hale classes $\alpha \rightarrow \beta \rightarrow \beta\gamma \rightarrow \delta$ ($H = 21.9$, $p = 6.8 \times 10^{-5}$, $N = 106$). |
@@ -85,16 +85,16 @@ The long-term goal is to evaluate every scientific parameter and external identi
 
 | Parameter | Status | Case study / reference | Notes |
 | --- | --- | --- | --- |
-| `sum` | Numerical / unit check | [Verification](../VERIFICATION.md) | Summed pixel values verified in controlled-input tests. |
+| `sum` | Numerical verification | [Verification](../VERIFICATION.md) | Summed pixel values verified in controlled-input tests. |
 | `mean` | Literature sanity check | [Case Study 5](../gallery/spot-scaling.md) | Mean relative continuum intensity (`mean / background_intensity`) darkens monotonically with spot area ($\rho = -0.329$, $p = 1.5 \times 10^{-11}$, $N = 399$; Mathew et al. 2007). |
 | `min` | Literature sanity check | [Case Study 5](../gallery/spot-scaling.md) | Minimum relative intensity (`min / background_intensity`) reproduces core darkening with flux ($\rho = -0.842$) and size ($\rho = -0.813$), darkest observed value `0.055 I_qs`, and no detected Cycle 24/25 difference ($p = 0.95$) vs. Kiess et al. (2014) and Mathew et al. (2007). |
-| `max` | Numerical / unit check | [Verification](../VERIFICATION.md) | Maximum intensity/field verified in controlled-input tests. |
-| `std` | Numerical / unit check | [Verification](../VERIFICATION.md) | Standard deviation verified in controlled-input tests. |
+| `max` | Numerical verification | [Verification](../VERIFICATION.md) | Maximum intensity/field verified in controlled-input tests. |
+| `std` | Numerical verification | [Verification](../VERIFICATION.md) | Standard deviation verified in controlled-input tests. |
 | `background_intensity` | Literature sanity check | [Case Study 5](../gallery/spot-scaling.md) | Local quiet-Sun reference enables comparison of $I_{\min}/I_{\mathrm{qs}}$ with Kiess et al. (2014) (`0.055` vs. `0.06` darkest observed values; no detected cycle difference, $p = 0.95$); fitted brightness–flux exponents differ. |
 | `intensity_contrast` | Literature sanity check | [Case Study 1](../gallery/solar-cycles.md), [5](../gallery/spot-scaling.md) | Relative continuum contrast reproduces expected darkening with increasing spot area ($\rho = -0.329$, $p = 1.5 \times 10^{-11}$, median `-0.300`, $N = 399$). |
-| `boundary_intensity` | Numerical / unit check | [Verification](../VERIFICATION.md) | Mean intensity along feature perimeter; checked in roundtrip tests. |
-| `intensity_skewness` | Not yet tested | — | Third standardised moment of continuum intensity. |
-| `intensity_excess_kurtosis` | Not yet tested | — | Excess kurtosis of continuum intensity. |
+| `boundary_intensity` | Numerical verification | [Verification](../VERIFICATION.md) | Mean intensity along feature perimeter; checked in roundtrip tests. |
+| `intensity_skewness` | Numerical verification | [Verification](../VERIFICATION.md) (`measurements::test_statistical_moments`) | Population skewness verified to `< 1e-12` against analytical asymmetric distributions, affine scaling, NaN exclusion, and independent SciPy (`bias=True`) on controlled masks and `measure_group()` rows; remains undefined (`NaN`) for constant distributions or fewer than 4 finite pixels. |
+| `intensity_excess_kurtosis` | Numerical verification | [Verification](../VERIFICATION.md) (`measurements::test_statistical_moments`) | Fisher population excess kurtosis verified to `< 1e-12` against analytical values (`-2/3`), affine scaling, NaN exclusion, and SciPy (`fisher=True, bias=True`); remains undefined (`NaN`) for constant distributions or fewer than 4 finite pixels. |
 
 ### Photospheric magnetic measurements on spot masks (11)
 
@@ -104,20 +104,20 @@ The long-term goal is to evaluate every scientific parameter and external identi
 | `negative_flux_mx` | Literature sanity check | [Case Study 5](../gallery/spot-scaling.md) | Exact conservation with `positive_flux_mx` and `unsigned_flux_mx` (`0.0` relative error) and single-spot unipolarity across $N = 399$ disc-interior spots. |
 | `signed_flux_mx` | Literature sanity check | [Case Study 1](../gallery/solar-cycles.md) | Net signed flux inside spot masks reproduced Hale’s polarity law across Cycles 24 & 25 (`31/33 = 93.9%` Hale-obeying bipolar spot groups, `90.0%` agreement with magnetogram centroids). |
 | `unsigned_flux_mx` | Literature sanity check | [Case Study 5](../gallery/spot-scaling.md) | Reproduced near-linear flux–area scaling $\Phi = (2.68 \pm 0.06) \times 10^{19}\,S^{0.998 \pm 0.010}\,\mathrm{Mx}$ ($r = 0.980$, $N = 399$) vs. Muñoz-Jaramillo et al. (2015) and Tlatov & Pevtsov (2014); radial-approximation limb over-correction ($\rho = -0.63$) documented. |
-| `magnetic_x_px` | Not yet tested | — | Flux-weighted x-centroid inside feature mask. |
-| `magnetic_y_px` | Not yet tested | — | Flux-weighted y-centroid inside feature mask. |
+| `magnetic_x_px` | Numerical verification | [Verification](../VERIFICATION.md) (`measurements::test_flux_and_weighted_centre`, `test_magnetic_centroids_and_offset`) | Absolute-flux-weighted full-disc x-centroid verified to `< 1e-12` (`< 1e-11` end-to-end) for symmetric, asymmetric mixed-polarity, purely negative, non-uniform pixel-area, and offset masks; stays `NaN` for zero unsigned flux or partial `NaN` coverage. |
+| `magnetic_y_px` | Numerical verification | [Verification](../VERIFICATION.md) (`measurements::test_flux_and_weighted_centre`, `test_magnetic_centroids_and_offset`) | Absolute-flux-weighted full-disc y-centroid verified to `< 1e-12` (`< 1e-11` end-to-end) across the same controlled and end-to-end configurations; stays `NaN` for zero unsigned flux or partial `NaN` coverage. |
 | `flux_imbalance` | Literature sanity check | [Case Study 5](../gallery/spot-scaling.md) | Confirmed `94.7%` single-spot unipolarity ($\lvert\text{FI}\rvert > 0.8$, median `1.000`); `2.8%` mixed-polarity ($\delta$-like) spots show reduced circularity (`0.77` vs. `0.91`). |
-| `centroid_offset_px` | Not yet tested | [Case Study 6](../gallery/spot-geometry.md) | Scales strongly with spot size ($\rho = +0.856$, $N = 399$, median `0.13 px`); awaits direct published benchmark comparison. |
-| `boundary_field_g` | Numerical / unit check | [Verification](../VERIFICATION.md) | Mean field along feature boundary; positivity checked in roundtrip tests. |
-| `field_skewness` | Not yet tested | — | Third standardised moment of magnetic field inside feature mask. |
-| `field_excess_kurtosis` | Not yet tested | — | Excess kurtosis of magnetic field inside feature mask. |
+| `centroid_offset_px` | Numerical verification | [Verification](../VERIFICATION.md) (`measurements::test_magnetic_centroids_and_offset`), [Case Study 6](../gallery/spot-geometry.md) | Image-plane Euclidean offset between geometric and magnetic centroids verified to `< 1e-12` (`0.0 px` symmetric; exact asymmetric mixed-polarity, negative-polarity, and `measure_group()` checks; `NaN` when unsigned flux is zero or incomplete). Also scales with spot size ($\rho = +0.856$, $N = 399$). |
+| `boundary_field_g` | Numerical verification | [Verification](../VERIFICATION.md) | Mean field along feature boundary; positivity checked in roundtrip tests. |
+| `field_skewness` | Numerical verification | [Verification](../VERIFICATION.md) (`measurements::test_statistical_moments`) | Signed magnetic-field population skewness verified to `< 1e-12` on symmetric (`0.0`), leptokurtic asymmetric, sign-flipped (`s(-B) = -s(B)`), and `measure_group()` arrays against SciPy (`bias=True`); `NaN` for constant arrays or `< 4` finite pixels. |
+| `field_excess_kurtosis` | Numerical verification | [Verification](../VERIFICATION.md) (`measurements::test_statistical_moments`) | Signed magnetic-field Fisher population excess kurtosis verified to `< 1e-12` on symmetric two-point (`-2.0`), leptokurtic (`> 3`), sign-flipped (`k(-B) = k(B)`), and `measure_group()` arrays against SciPy (`fisher=True, bias=True`); `NaN` for constant arrays or `< 4` finite pixels. |
 
 ### Neural diagnostics (2)
 
 | Parameter | Status | Case study / reference | Notes |
 | --- | --- | --- | --- |
-| `nn_mean_probability` | Not yet tested | — | Mean U-Net whole-spot probability inside feature mask. |
-| `nn_boundary_probability` | Not yet tested | — | Mean U-Net probability along feature boundary. |
+| `nn_mean_probability` | Numerical verification | [Verification](../VERIFICATION.md) (`segmentation::test_nn_probability_diagnostics`, `measurements::test_probability_and_shape`) | Mean probability over the feature mask verified to `< 1e-12` on controlled probability maps (holed non-rectangular masks, thin strips, and `whole_spot`/`umbra`/`penumbra_only` rows), remaining omitted when no probability map is attached. Verifies calculation only, not segmentation accuracy or calibration. |
+| `nn_boundary_probability` | Numerical verification | [Verification](../VERIFICATION.md) (`segmentation::test_nn_probability_diagnostics`, `measurements::test_probability_and_shape`) | Mean probability along the four-connected inner boundary verified to `< 1e-12` against an independent 4-connected boundary routine (confirming diagonal-only hole corners remain interior) and omitted when no probability map is attached. Verifies calculation only, not probability calibration. |
 
 ---
 
@@ -136,33 +136,35 @@ The long-term goal is to evaluate every scientific parameter and external identi
 | `strong_pil_length_mm` | Literature sanity check | [Verification](../VERIFICATION.md), [Case Study 8](../gallery/magnetic-complexity.md) | Fine-scale ($\lvert\nabla_h B_z\rvert \ge 50\,\text{G/Mm}$) PIL length has increasing medians across NOAA/SWPC Hale complexity classes ($\alpha \to \beta \to \beta\gamma \to \delta$, $N = 404$ non-withheld HARPs within $\lvert\mathrm{lon}\rvert \le 60^\circ$: Kruskal–Wallis $H = 137.2$, $p = 1.5 \times 10^{-29}$, `11.0×` jump `32.8 → 362.0 Mm`; Schrijver 2007); robust to $\lvert\mathrm{lon}\rvert \le 45^\circ$ withholding check (`12.3×`, `4.6%` withheld). |
 | `near_strong_pil_flux_mx` | Literature sanity check | [Verification](../VERIFICATION.md), [Case Study 8](../gallery/magnetic-complexity.md) | Operational analogue of Schrijver (2007)’s $R$ (flux within `15 Mm` of strong PIL): has increasing medians across NOAA Hale classes ($N = 404$, $H = 131.8$, $p = 2.2 \times 10^{-28}$, `8.2×` jump `3.14 → 25.65 × 10²¹ Mx`; `8.4×` for $\lvert\mathrm{lon}\rvert \le 45^\circ$); tests complexity ordering rather than flare-forecast skill. |
 | `tilt_deg` | Literature sanity check | [Case Study 1](../gallery/solar-cycles.md) | Directly reproduced Joy’s law across $N = 410$ Hale-obeying bipolar ARs ($\gamma = (24.7 \pm 3.3)^\circ \sin\lvert\lambda\rvert$, raw North mean `-6.3°` vs. South `+6.7°`, 32.0% anti-Joy; Wang & Sheeley 1989; Stenflo & Kosovichev 2012; Li & Ulrich 2012). |
-| `flux_imbalance` | Numerical / unit check | [Verification](../VERIFICATION.md) | Full-ROI flux imbalance verified in `test_pil`. |
-| `domain_imbalance` | Numerical / unit check | [Verification](../VERIFICATION.md) | Padded-domain flux imbalance checked against `flux_imbalance` warning threshold (`0.1`). |
+| `flux_imbalance` | Numerical verification | [Verification](../VERIFICATION.md) | Full-ROI flux imbalance verified in `test_pil`. |
+| `domain_imbalance` | Numerical verification | [Verification](../VERIFICATION.md) | Padded-domain flux imbalance checked against `flux_imbalance` warning threshold (`0.1`). |
 | `mean_gradient_g_mm` | Literature sanity check | [Case Study 8](../gallery/magnetic-complexity.md) | Mean horizontal gradient of unsmoothed $B_z$ over the HARP ROI has increasing medians across NOAA Hale classes ($N = 404$, $H = 85.8$, $p = 1.8 \times 10^{-18}$, `39.8 → 49.6 G/Mm`, `1.25×`; Schrijver 2007); dynamic range is compressed by full-ROI quiet-Sun averaging compared with PIL-restricted metrics. |
 | `latitude_deg` | Literature sanity check | [Case Study 1](../gallery/solar-cycles.md), [2](../gallery/cross-catalog.md) | Remapped plane centre Stonyhurst latitude reproduced Spörer’s butterfly diagram & equatorward drift across Cycles 24 (`-1.63 ± 0.11 °/yr`) and 25 (`-1.96 ± 0.21 °/yr`, $N = 1,045$; Hathaway 2015) and agrees with Debrecen DPD (`+0.01°` median, $r = 0.990$, $N = 408$). |
 | `longitude_deg` | Equivalent check | [Verification](../VERIFICATION.md), [Case Study 1](../gallery/solar-cycles.md), [2](../gallery/cross-catalog.md) | Remapped plane centre Stonyhurst longitude from the exact same `pixel_to_world(...).heliographic_stonyhurst` transform as `catalog.lcm_deg` and `magnetic_structure.latitude_deg` (used for $\lvert\mathrm{lon}\rvert \le 60^\circ$ and $\le 45^\circ$ disc-interior selection). |
 
 ### `potential_field` (17)
 
+*Scope: Numerical verification below establishes correctness of the planar potential-field FFT solver and fixed-footprint profile extraction against analytical solutions under the stated model assumptions (`test_diagnostics_controlled_vectors`, `test_potential_field_fourier_diagnostics`, and `test_potential_field_buried_bipole_and_footprints` in `tests/magnetic_modelling/test_potential_field.py`). It does not establish observational accuracy or physical realism of extrapolated coronal magnetic fields.*
+
 | Parameter | Status | Case study / reference | Notes |
 | --- | --- | --- | --- |
-| `mean_bz` | Numerical / unit check | [Verification](../VERIFICATION.md) | Exact Fourier mode, DC mode, and lower-boundary recovery verified to $< 2 \times 10^{-13}$. |
-| `mean_bh` | Numerical / unit check | [Verification](../VERIFICATION.md) | Horizontal field components verified against analytic harmonics and divergence/curl residuals. |
-| `mean_b` | Numerical / unit check | [Verification](../VERIFICATION.md) | Total potential field magnitude derived from verified `(Bx, By, Bz)`. |
-| `mean_abs_bz` | Not yet tested | — | Mean $\lvert B_z(h)\rvert$ over footprint. |
-| `max_b` | Not yet tested | — | Peak total field magnitude at height $h$. |
-| `std_b` | Not yet tested | — | Standard deviation of $\lvert B(h)\rvert$ over footprint. |
-| `positive_flux_mx` | Not yet tested | — | Unthresholded positive vertical flux through fixed column at height $h$. |
-| `negative_flux_mx` | Not yet tested | — | Unthresholded negative vertical flux through fixed column at height $h$. |
-| `signed_flux_mx` | Not yet tested | — | Net vertical flux through fixed column at height $h$. |
-| `unsigned_flux_mx` | Not yet tested | [Case Study 10](../gallery/flux-scaling.md) | Unthresholded fixed-column unsigned vertical flux at height $h$ (includes ~42% median quiet-Sun floor across the rectangular HARP ROI at $h = 0$; use `magnetic_structure.active_unsigned_flux_mx` for active-region flux). |
-| `flux_imbalance` | Not yet tested | — | Flux imbalance at height $h$. |
-| `inclination_deg` | Not yet tested | — | Mean acute inclination angle to local vertical at height $h$. |
-| `energy_density` | Numerical / unit check | [Verification](../VERIFICATION.md) | Mean $B^2/(8\pi)$ checked in roundtrip energy monotonicity tests. |
-| `magnetic_pressure` | Numerical / unit check | [Verification](../VERIFICATION.md) | Identical to `energy_density` in Gaussian cgs. |
-| `potential_energy_erg` | Numerical / unit check | [Verification](../VERIFICATION.md) | Monotonic trapezoidal height integral verified in `test_model_roundtrip`. |
-| `polarity_separation_mm` | Not yet tested | — | Unthresholded opposite-polarity centroid separation at height $h$. |
-| `mean_gradient_g_mm` | Numerical / unit check | [Verification](../VERIFICATION.md) | Mean $\lvert\nabla_h B_z(h)\rvert$ over footprint; gradient derivatives verified in `test_boundary_divergence_and_curl`. |
+| `mean_bz` | Numerical verification | [Verification](../VERIFICATION.md) (`magnetic_modelling::test_harmonic_and_dc`, `test_boundary_divergence_and_curl`) | Exact Fourier mode, DC mode, and lower-boundary recovery verified to $< 2 \times 10^{-13}$. |
+| `mean_bh` | Numerical verification | [Verification](../VERIFICATION.md) (`magnetic_modelling::test_harmonic_and_dc`, `test_boundary_divergence_and_curl`) | Horizontal field components verified against analytic harmonics and divergence/curl residuals. |
+| `mean_b` | Numerical verification | [Verification](../VERIFICATION.md) (`magnetic_modelling::test_harmonic_and_dc`, `test_potential_field_buried_bipole_and_footprints`) | Total potential field magnitude derived from verified `(Bx, By, Bz)`. |
+| `mean_abs_bz` | Numerical verification | [Verification](../VERIFICATION.md) (`magnetic_modelling::test_diagnostics_controlled_vectors`, `test_potential_field_fourier_diagnostics`, `test_potential_field_buried_bipole_and_footprints`) | Mean $\lvert B_z(h)\rvert$ over footprint verified to `< 1e-12` on controlled vectors, `< 1e-11` on exact Fourier modes across $h = 0\text{–}10\,\mathrm{Mm}$ (full and restricted footprints), and `< 0.5%` on an asymmetric buried-monopole bipole. |
+| `max_b` | Numerical verification | [Verification](../VERIFICATION.md) (`magnetic_modelling::test_diagnostics_controlled_vectors`, `test_potential_field_fourier_diagnostics`, `test_potential_field_buried_bipole_and_footprints`) | Peak total field magnitude $\max\lvert\mathbf{B}(h)\rvert$ verified to `< 1e-12` on controlled vectors, `< 1e-11` on balanced (`A e^{-kh}`) and unbalanced Fourier modes, `< 0.5%` on an asymmetric buried bipole, and `max_b >= mean_b` across catalog targets. |
+| `std_b` | Numerical verification | [Verification](../VERIFICATION.md) (`magnetic_modelling::test_diagnostics_controlled_vectors`, `test_potential_field_fourier_diagnostics`, `test_potential_field_buried_bipole_and_footprints`) | Population standard deviation (`ddof=0`) of $\lvert\mathbf{B}(h)\rvert$ verified to `< 1e-12` on uniform (`0.0`) and non-uniform vectors, `< 1e-11` on balanced (`0.0`) and unbalanced Fourier modes, and `< 0.5%` on an asymmetric buried bipole. |
+| `positive_flux_mx` | Numerical verification | [Verification](../VERIFICATION.md) (`magnetic_modelling::test_diagnostics_controlled_vectors`, `test_potential_field_fourier_diagnostics`, `test_potential_field_buried_bipole_and_footprints`) | Independent positive vertical flux integration $\sum_{B_z > 0} B_z\,d^2 \cdot 10^{16}\,\mathrm{Mx}$ verified across `0.5` and `0.75 Mm` grid spacings (`< 1e-12`), Fourier modes (`< 1e-11`), and buried bipole (`< 0.5%`). |
+| `negative_flux_mx` | Numerical verification | [Verification](../VERIFICATION.md) (`magnetic_modelling::test_diagnostics_controlled_vectors`, `test_potential_field_fourier_diagnostics`, `test_potential_field_buried_bipole_and_footprints`) | Independent negative vertical flux integration (retaining sign) verified across `0.5` and `0.75 Mm` grid spacings (`< 1e-12`), Fourier modes (`< 1e-11`), and buried bipole (`< 0.5%`). |
+| `signed_flux_mx` | Numerical verification | [Verification](../VERIFICATION.md) (`magnetic_modelling::test_diagnostics_controlled_vectors`, `test_potential_field_fourier_diagnostics`, `test_potential_field_buried_bipole_and_footprints`) | Net vertical flux (`positive_flux_mx + negative_flux_mx`) verified to `< 1e-12` on controlled vectors, conserved on full periodic Fourier domains (`< 1e-11`), and verified to vary with height on restricted sub-footprints and buried-bipole ROIs due to lateral flux escape (`< 0.5%`). |
+| `unsigned_flux_mx` | Numerical verification | [Verification](../VERIFICATION.md) (`magnetic_modelling::test_diagnostics_controlled_vectors`, `test_potential_field_fourier_diagnostics`, `test_potential_field_buried_bipole_and_footprints`), [Case Study 10](../gallery/flux-scaling.md) | Unthresholded fixed-column unsigned flux (`positive_flux_mx - negative_flux_mx`) verified to `< 1e-12` on controlled vectors, `< 1e-11` on Fourier modes, and `< 0.5%` on an asymmetric buried bipole (note: includes ~42% median quiet-Sun floor across rectangular HARP ROIs at $h = 0$; use `magnetic_structure.active_unsigned_flux_mx` for active-region flux). |
+| `flux_imbalance` | Numerical verification | [Verification](../VERIFICATION.md) (`magnetic_modelling::test_diagnostics_controlled_vectors`, `test_potential_field_fourier_diagnostics`, `test_potential_field_buried_bipole_and_footprints`) | Ratio `signed_flux_mx / unsigned_flux_mx` verified across balanced (`0.0`), unipolar (`+1.0` / `-1.0`), unbalanced Fourier/bipole (`< 1e-11` / `< 0.5%`), and zero-vertical-flux (`NaN`) configurations. |
+| `inclination_deg` | Numerical verification | [Verification](../VERIFICATION.md) (`magnetic_modelling::test_diagnostics_controlled_vectors`, `test_potential_field_fourier_diagnostics`, `test_potential_field_buried_bipole_and_footprints`) | Mean acute inclination $\arctan2(B_h, \lvert B_z\rvert)$ over $B > 0$ pixels verified for purely vertical (`0°` for $\pm B_z$), horizontal (`90°`), prescribed `30°/45°/60°` vectors with zero-field exclusion (`45.0°`), all-zero fields (`NaN`), Fourier modes (`< 1e-11`), and buried bipole (`< 0.5%`). |
+| `energy_density` | Numerical verification | [Verification](../VERIFICATION.md) | Mean $B^2/(8\pi)$ checked in roundtrip energy monotonicity tests. |
+| `magnetic_pressure` | Numerical verification | [Verification](../VERIFICATION.md) | Identical to `energy_density` in Gaussian cgs. |
+| `potential_energy_erg` | Numerical verification | [Verification](../VERIFICATION.md) | Monotonic trapezoidal height integral verified in `test_model_roundtrip`. |
+| `polarity_separation_mm` | Numerical verification | [Verification](../VERIFICATION.md) (`magnetic_modelling::test_diagnostics_controlled_vectors`, `test_potential_field_fourier_diagnostics`, `test_potential_field_buried_bipole_and_footprints`) | Unthresholded opposite-polarity flux-weighted centroid separation verified to `< 1e-12` across `0.5` and `0.75 Mm` grids, `< 1e-11` on Fourier modes, `< 0.5%` (with monotonic spreading across $h = 0\text{–}10\,\mathrm{Mm}$) on an asymmetric buried bipole, and `NaN` on unipolar or zero-field footprints. |
+| `mean_gradient_g_mm` | Numerical verification | [Verification](../VERIFICATION.md) | Mean $\lvert\nabla_h B_z(h)\rvert$ over footprint; gradient derivatives verified in `test_boundary_divergence_and_curl`. |
 
 ### `decay_index` (5)
 

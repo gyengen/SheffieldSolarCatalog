@@ -66,7 +66,7 @@ nav = [
     { "1. Verification results" = "VERIFICATION.md" },
     { "2. Running the test suite" = "TESTING.md" },
     { "3. Known limitations" = "KNOWN_ISSUES.md" },
-    { "4. Parameter validation" = "verification/parameters.md" }
+    { "4. Parameter verification and scientific evidence" = "verification/parameters.md" }
   ] },
   { "Known issues" = [
     { "1. Dark-umbra U-Net dropout" = "issues/dark-umbra-dropout.md" },

@@ -8,7 +8,7 @@ import pytest
 
 import ssc
 from ssc.cli import resume
-from ssc.potential import decay, layers, structure
+from ssc.potential import decay, diagnostics, layers, structure
 
 
 @pytest.mark.parametrize(
@@ -336,3 +336,302 @@ def test_cuda_device_routing(tmp_path, monkeypatch):
     indexed_profiles = c.extrapolate(heights_mm=[2], targets=["region"], device="cuda:1")
     assert indexed_profiles.measure()["device"].eq("cuda:1").all()
     assert seen_layers == ["cuda:0", "cuda:1"]
+
+
+def test_diagnostics_controlled_vectors(request):
+    """Isolate potential_field parameter extraction from the FFT solver."""
+    zeros = np.zeros((4, 4), dtype=float)
+    all_coords = np.nonzero(np.ones((4, 4), dtype=bool))
+    step = 0.5
+    pixel = step * step * 1e16
+
+    # 1. Purely vertical +500 G, -300 G, purely horizontal 500 G, and all-zero fields.
+    up = diagnostics(zeros, zeros, np.full((4, 4), 500.0), zeros, all_coords, step)
+    assert up["mean_abs_bz"] == pytest.approx(500.0, abs=1e-12)
+    assert up["max_b"] == pytest.approx(500.0, abs=1e-12)
+    assert up["std_b"] == pytest.approx(0.0, abs=1e-12)
+    assert up["positive_flux_mx"] == pytest.approx(500.0 * 16 * pixel, rel=1e-12)
+    assert up["negative_flux_mx"] == 0.0
+    assert up["signed_flux_mx"] == pytest.approx(up["positive_flux_mx"], rel=1e-12)
+    assert up["unsigned_flux_mx"] == pytest.approx(up["positive_flux_mx"], rel=1e-12)
+    assert up["flux_imbalance"] == pytest.approx(1.0, abs=1e-12)
+    assert up["inclination_deg"] == pytest.approx(0.0, abs=1e-12)
+    assert np.isnan(up["polarity_separation_mm"])
+
+    down = diagnostics(zeros, zeros, np.full((4, 4), -300.0), zeros, all_coords, step)
+    assert down["mean_abs_bz"] == pytest.approx(300.0, abs=1e-12)
+    assert down["positive_flux_mx"] == 0.0
+    assert down["negative_flux_mx"] == pytest.approx(-300.0 * 16 * pixel, rel=1e-12)
+    assert down["signed_flux_mx"] == pytest.approx(down["negative_flux_mx"], rel=1e-12)
+    assert down["unsigned_flux_mx"] == pytest.approx(-down["negative_flux_mx"], rel=1e-12)
+    assert down["flux_imbalance"] == pytest.approx(-1.0, abs=1e-12)
+    assert down["inclination_deg"] == pytest.approx(0.0, abs=1e-12)
+    assert np.isnan(down["polarity_separation_mm"])
+
+    horiz = diagnostics(
+        np.full((4, 4), 300.0), np.full((4, 4), -400.0), zeros, zeros, all_coords, step
+    )
+    assert horiz["mean_abs_bz"] == 0.0
+    assert horiz["max_b"] == pytest.approx(500.0, abs=1e-12)
+    assert horiz["std_b"] == pytest.approx(0.0, abs=1e-12)
+    assert horiz["unsigned_flux_mx"] == 0.0 and horiz["signed_flux_mx"] == 0.0
+    assert np.isnan(horiz["flux_imbalance"]) and np.isnan(horiz["polarity_separation_mm"])
+    assert horiz["inclination_deg"] == pytest.approx(90.0, abs=1e-12)
+
+    null = diagnostics(zeros, zeros, zeros, zeros, all_coords, step)
+    assert null["max_b"] == 0.0 and null["std_b"] == 0.0
+    assert (
+        np.isnan(null["inclination_deg"])
+        and np.isnan(null["flux_imbalance"])
+        and np.isnan(null["polarity_separation_mm"])
+    )
+
+    # 2. Known acute inclinations (30, 45, 60 deg) with mixed Bz sign and one zero-B pixel
+    #    (zero-magnitude pixel must be excluded from inclination_deg mean).
+    angles_deg = np.array([30.0, 45.0, 60.0])
+    mags = np.array([200.0, 400.0, 600.0])
+    signs = np.array([1.0, -1.0, 1.0])
+    az_rad = np.deg2rad([20.0, 135.0, 250.0])
+    bh_vec = mags * np.sin(np.deg2rad(angles_deg))
+    bz_vec = signs * mags * np.cos(np.deg2rad(angles_deg))
+    bx_arr = np.array([[bh_vec[0] * np.cos(az_rad[0]), bh_vec[1] * np.cos(az_rad[1])], [bh_vec[2] * np.cos(az_rad[2]), 0.0]])
+    by_arr = np.array([[bh_vec[0] * np.sin(az_rad[0]), bh_vec[1] * np.sin(az_rad[1])], [bh_vec[2] * np.sin(az_rad[2]), 0.0]])
+    bz_arr = np.array([[bz_vec[0], bz_vec[1]], [bz_vec[2], 0.0]])
+    c2 = np.nonzero(np.ones((2, 2), dtype=bool))
+    inc_diag = diagnostics(bx_arr, by_arr, bz_arr, np.zeros((2, 2)), c2, step)
+    assert inc_diag["inclination_deg"] == pytest.approx(45.0, abs=1e-12)
+
+    # 3. Asymmetric non-uniform bipolar vector array verified across two grid spacings
+    #    (d = 0.5 Mm and d = 0.75 Mm) to test physical unit conversions and centroids.
+    bx = np.array([[0.0, 30.0, 0.0, 40.0], [10.0, 0.0, 60.0, 0.0], [0.0, 20.0, 0.0, 50.0]])
+    by = np.array([[40.0, 0.0, 20.0, 0.0], [0.0, 80.0, 0.0, 30.0], [10.0, 0.0, 20.0, 0.0]])
+    bz = np.array([[100.0, 300.0, 0.0, -100.0], [200.0, 0.0, -200.0, -300.0], [0.0, 0.0, -100.0, 150.0]])
+    mask = np.array([[True, True, True, True], [True, False, True, True], [False, True, True, True]])
+    coords = np.nonzero(mask)
+    max_rel = 0.0
+    for d in (0.5, 0.75):
+        out = diagnostics(bx, by, bz, np.zeros_like(bz), coords, d)
+        yy, xx = coords
+        v = bz[coords]
+        h = np.sqrt(bx[coords] ** 2 + by[coords] ** 2)
+        b = np.sqrt(v**2 + h**2)
+        px_area_cm2 = (d * 1e8) ** 2
+        pos_mx = float(v[v > 0].sum() * px_area_cm2)
+        neg_mx = float(v[v < 0].sum() * px_area_cm2)
+        signed_mx = pos_mx + neg_mx
+        unsigned_mx = pos_mx - neg_mx
+        xp = float(np.sum(xx[v > 0] * d * v[v > 0]) / np.sum(v[v > 0]))
+        yp = float(np.sum(yy[v > 0] * d * v[v > 0]) / np.sum(v[v > 0]))
+        xn = float(np.sum(xx[v < 0] * d * (-v[v < 0])) / np.sum(-v[v < 0]))
+        yn = float(np.sum(yy[v < 0] * d * (-v[v < 0])) / np.sum(-v[v < 0]))
+        expected = {
+            "mean_abs_bz": float(np.mean(np.abs(v))),
+            "max_b": float(np.max(b)),
+            "std_b": float(np.sqrt(np.mean((b - np.mean(b)) ** 2))),
+            "positive_flux_mx": pos_mx,
+            "negative_flux_mx": neg_mx,
+            "signed_flux_mx": signed_mx,
+            "unsigned_flux_mx": unsigned_mx,
+            "flux_imbalance": signed_mx / unsigned_mx,
+            "inclination_deg": float(np.mean(np.degrees(np.arctan2(h[b > 0], np.abs(v[b > 0]))))),
+            "polarity_separation_mm": float(np.hypot(xp - xn, yp - yn)),
+        }
+        for key, want in expected.items():
+            rel = abs(out[key] - want) / max(abs(want), 1e-12)
+            max_rel = max(max_rel, rel)
+            assert out[key] == pytest.approx(want, rel=1e-12, abs=1e-12)
+
+    request.node.user_properties.extend(
+        [
+            ("Maximum relative error across 10 diagnostics", float(max_rel)),
+            ("Inclined test mean inclination (deg)", float(inc_diag["inclination_deg"])),
+        ]
+    )
+
+
+def test_potential_field_fourier_diagnostics(request):
+    """Verify all 10 potential_field parameters against exact Fourier modes across heights."""
+    ny, nx = 64, 64
+    step = 0.5
+    yy, xx = np.indices((ny, nx), dtype=float)
+    x_mm, y_mm = xx * step, yy * step
+    lx, ly = nx * step, ny * step
+    heights = [0.0, 2.0, 5.0, 10.0]
+
+    # 1. Balanced 1D Fourier mode: Bz(x, 0) = A cos(kx x) -> |B(x, y, z)| = A exp(-k z) is uniform.
+    kx_1d = 2.0 * np.pi / lx
+    amp_1d = 400.0
+    bz0_bal = amp_1d * np.cos(kx_1d * x_mm)
+    full_coords = np.nonzero(np.ones((ny, nx), dtype=bool))
+    max_rel_err = 0.0
+    for h, (bx, by, bz) in zip(heights, layers(bz0_bal, step, heights, pad=False), strict=True):
+        out = diagnostics(bx, by, bz, np.zeros_like(bz), full_coords, step)
+        peak = amp_1d * np.exp(-kx_1d * h)
+        assert out["max_b"] == pytest.approx(peak, rel=1e-11, abs=1e-11)
+        assert out["std_b"] == pytest.approx(0.0, abs=1e-11)
+        assert out["signed_flux_mx"] == pytest.approx(0.0, abs=1e-8 * out["unsigned_flux_mx"])
+        assert out["flux_imbalance"] == pytest.approx(0.0, abs=1e-11)
+        assert out["positive_flux_mx"] == pytest.approx(-out["negative_flux_mx"], rel=1e-11)
+
+    # 2. Unbalanced oblique 2D Fourier mode: Bz(x, y, 0) = B0 + A cos(kx x + ky y)
+    #    evaluated on BOTH the full periodic domain and an asymmetric restricted sub-footprint.
+    kx = 2.0 * np.pi / lx
+    ky = 2.0 * np.pi / ly
+    k = float(np.hypot(kx, ky))
+    phase = kx * x_mm + ky * y_mm
+    b0, amp = 150.0, 400.0
+    bz0_unbal = b0 + amp * np.cos(phase)
+
+    sub_mask = np.zeros((ny, nx), dtype=bool)
+    sub_mask[8:36, 4:40] = True
+    sub_coords = np.nonzero(sub_mask)
+
+    target_keys = (
+        "mean_abs_bz",
+        "max_b",
+        "std_b",
+        "positive_flux_mx",
+        "negative_flux_mx",
+        "signed_flux_mx",
+        "unsigned_flux_mx",
+        "flux_imbalance",
+        "inclination_deg",
+        "polarity_separation_mm",
+    )
+    full_signed = []
+    sub_signed = []
+    full_imbalance = []
+    for h, (bx, by, bz) in zip(heights, layers(bz0_unbal, step, heights, pad=False), strict=True):
+        decay_f = np.exp(-k * h)
+        abx = (kx / k) * amp * np.sin(phase) * decay_f
+        aby = (ky / k) * amp * np.sin(phase) * decay_f
+        abz = b0 + amp * np.cos(phase) * decay_f
+        for coords, collector in ((full_coords, full_signed), (sub_coords, sub_signed)):
+            num = diagnostics(bx, by, bz, np.zeros_like(bz), coords, step)
+            ana = diagnostics(abx, aby, abz, np.zeros_like(abz), coords, step)
+            collector.append(num["signed_flux_mx"])
+            if coords is full_coords:
+                full_imbalance.append(num["flux_imbalance"])
+            for key in target_keys:
+                if np.isnan(ana[key]):
+                    assert np.isnan(num[key])
+                else:
+                    if abs(ana[key]) > 1e-10:
+                        rel = abs(num[key] - ana[key]) / abs(ana[key])
+                        max_rel_err = max(max_rel_err, rel)
+                    assert num[key] == pytest.approx(ana[key], rel=1e-11, abs=1e-11)
+
+    # Full periodic domain conserves signed flux across heights (exact B0 * Lx * Ly * 1e16 Mx)
+    # and transitions to unipolar (+1 imbalance, NaN separation) once A exp(-k h) < B0 (at h=10 Mm).
+    want_full_signed = b0 * lx * ly * 1e16
+    np.testing.assert_allclose(full_signed, want_full_signed, rtol=1e-11)
+    assert full_imbalance[0] < full_imbalance[1] < full_imbalance[-1]
+    assert full_imbalance[-1] == pytest.approx(1.0, abs=1e-12)
+    # Restricted sub-footprint must NOT stay constant in signed flux because field lines cross walls.
+    assert abs(sub_signed[-1] - sub_signed[0]) / abs(sub_signed[0]) > 0.05
+
+    request.node.user_properties.extend(
+        [
+            ("Maximum Fourier diagnostic relative error", float(max_rel_err)),
+            ("Full-domain imbalance at h=0 Mm", float(full_imbalance[0])),
+            ("Full-domain imbalance at h=10 Mm", float(full_imbalance[-1])),
+        ]
+    )
+
+
+def test_potential_field_buried_bipole_and_footprints(tmp_path, request):
+    """Verify all 10 potential_field parameters on an asymmetric buried bipole and catalog targets."""
+    step = 1.0
+    ny, nx = 160, 160
+    yy, xx = np.indices((ny, nx), dtype=float)
+    xc, yc = (xx - nx / 2.0) * step, (yy - ny / 2.0) * step
+    z0, half = 6.0, 10.0
+    qp, qm = 1500.0 * z0**2, -900.0 * z0**2
+
+    def analytic_bipole(z):
+        r1 = np.sqrt((xc - half) ** 2 + yc**2 + (z + z0) ** 2)
+        r2 = np.sqrt((xc + half) ** 2 + yc**2 + (z + z0) ** 2)
+        bx = qp * (xc - half) / r1**3 + qm * (xc + half) / r2**3
+        by = qp * yc / r1**3 + qm * yc / r2**3
+        bz = qp * (z + z0) / r1**3 + qm * (z + z0) / r2**3
+        return bx, by, bz
+
+    _, _, bz0 = analytic_bipole(0.0)
+    roi = (np.abs(xc) <= 30.0) & (np.abs(yc) <= 30.0)
+    pos_lobe = ((xc - half) ** 2 + yc**2) <= 5.0**2
+    roi_coords = np.nonzero(roi)
+    pos_coords = np.nonzero(pos_lobe)
+
+    heights = [0.0, 2.0, 5.0, 10.0]
+    target_keys = (
+        "mean_abs_bz",
+        "max_b",
+        "std_b",
+        "positive_flux_mx",
+        "negative_flux_mx",
+        "signed_flux_mx",
+        "unsigned_flux_mx",
+        "flux_imbalance",
+        "inclination_deg",
+        "polarity_separation_mm",
+    )
+    max_rel_err = 0.0
+    roi_signed = []
+    roi_unsigned = []
+    roi_sep = []
+    for h, (bx, by, bz) in zip(heights, layers(bz0, step, heights, pad=True), strict=True):
+        abx, aby, abz = analytic_bipole(h)
+        num = diagnostics(bx, by, bz, np.zeros_like(bz), roi_coords, step)
+        ana = diagnostics(abx, aby, abz, np.zeros_like(abz), roi_coords, step)
+        roi_signed.append(num["signed_flux_mx"])
+        roi_unsigned.append(num["unsigned_flux_mx"])
+        roi_sep.append(num["polarity_separation_mm"])
+        for key in target_keys:
+            rel = abs(num[key] - ana[key]) / max(abs(ana[key]), 1e-12)
+            max_rel_err = max(max_rel_err, rel)
+            assert rel < 5e-3, f"h={h} Mm, {key}: rel={rel:.4%}"
+
+        # Unipolar sub-footprint centred on the positive pole yields +1 imbalance and NaN separation.
+        uni = diagnostics(bx, by, bz, np.zeros_like(bz), pos_coords, step)
+        assert uni["flux_imbalance"] == pytest.approx(1.0, abs=1e-12)
+        assert np.isnan(uni["polarity_separation_mm"])
+
+    # Lateral flux escape reduces both signed and unsigned flux through a fixed interior footprint
+    # while opposite-polarity centroids spread apart with height.
+    assert roi_signed[0] > roi_signed[1] > roi_signed[2] > roi_signed[3] > 0.0
+    assert roi_unsigned[0] > roi_unsigned[1] > roi_unsigned[2] > roi_unsigned[3] > 0.0
+    assert roi_sep[0] < roi_sep[1] < roi_sep[2] < roi_sep[3]
+
+    # End-to-end check across region, whole_spot and umbra footprints via Catalog.extrapolate().
+    c = ssc.example(tmp_path, formats=("csv",))
+    pf = c.extrapolate(
+        heights_mm=[2.0, 5.0],
+        columns="all",
+        targets=["region", "whole_spot", "umbra"],
+        device="cpu",
+    ).measure()
+    assert set(pf["feature"]) == {"region", "whole_spot", "umbra"}
+    for _, row in pf.iterrows():
+        assert row["positive_flux_mx"] + row["negative_flux_mx"] == pytest.approx(
+            row["signed_flux_mx"], rel=1e-12, abs=1e-6
+        )
+        assert row["positive_flux_mx"] - row["negative_flux_mx"] == pytest.approx(
+            row["unsigned_flux_mx"], rel=1e-12, abs=1e-6
+        )
+        assert row["flux_imbalance"] == pytest.approx(
+            row["signed_flux_mx"] / row["unsigned_flux_mx"], rel=1e-12
+        )
+        assert 0.0 <= row["inclination_deg"] <= 90.0
+        assert row["std_b"] >= 0.0
+        assert row["max_b"] >= row["mean_b"] >= row["mean_abs_bz"] >= abs(row["mean_bz"])
+    px_by_feat = pf[pf["height_mm"] == 0.0].set_index("feature")["n_pixels"]
+    assert px_by_feat["region"] > px_by_feat["whole_spot"] > px_by_feat["umbra"]
+
+    request.node.user_properties.extend(
+        [
+            ("Maximum buried-bipole relative error (h <= 10 Mm)", float(max_rel_err)),
+            ("Bipole polarity separation at h=0 Mm (Mm)", float(roi_sep[0])),
+            ("Bipole polarity separation at h=10 Mm (Mm)", float(roi_sep[-1])),
+        ]
+    )
+

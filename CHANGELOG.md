@@ -1,5 +1,14 @@
 # Changes
 
+## 0.4.0.dev4 · 25 December 2026
+
+- **Complete Phase 1 numerical verification across all 91 tracked scientific parameters (`40` literature sanity checks, `16` equivalent checks, `35` numerical verifications, `0` untested):**
+  - Add `test_statistical_moments` and `test_magnetic_centroids_and_offset` to `tests/measurements/test_measurements_and_exports.py`, verifying `intensity_skewness`, `intensity_excess_kurtosis`, `field_skewness`, `field_excess_kurtosis`, `magnetic_x_px`, `magnetic_y_px`, and `centroid_offset_px` against analytical formulas, independent SciPy population moments (`bias=True`), affine/sign-flip symmetries, NaN handling, constant/zero-flux undefined edges, and end-to-end `measure_group()` outputs.
+  - Add `test_nn_probability_diagnostics` to `tests/segmentation/test_mask_refinement_and_inference.py`, verifying `nn_mean_probability` and four-connected inner-boundary `nn_boundary_probability` on controlled probability maps without requiring PyTorch, model weights, or a GPU.
+  - Add `test_diagnostics_controlled_vectors`, `test_potential_field_fourier_diagnostics`, and `test_potential_field_buried_bipole_and_footprints` to `tests/magnetic_modelling/test_potential_field.py`, isolating `ssc.potential.diagnostics()` and verifying all 10 remaining `potential_field` parameters (`mean_abs_bz`, `max_b`, `std_b`, `positive_flux_mx`, `negative_flux_mx`, `signed_flux_mx`, `unsigned_flux_mx`, `flux_imbalance`, `inclination_deg`, `polarity_separation_mm`) against controlled vector arrays, balanced and unbalanced analytical Fourier modes, an asymmetric buried-monopole bipole across heights `0–10 Mm` (capturing lateral flux escape on restricted footprints), and multi-target catalog extrapolations.
+- Register all 6 new checks in `ssc/verification/metadata.json` (`174` total cases across 7 verification objectives) so they run automatically under `ssc self-test --offline` and per-suite runs.
+- Rename **4. Parameter validation** to **4. Parameter verification and scientific evidence** (`docs/verification/parameters.md`, preserving URL), clarify complementary scientific evidence levels, and update `docs/verification/index.md`, `VERIFICATION.md`, `TESTING.md`, `tests/README.md`, and suite READMEs. No changes to measurement algorithms, schemas, or historical case-study/benchmark records.
+
 ## 0.4.0.dev3 · 24 December 2026
 
 - Reorganise eight case studies into ten, from solar-cycle comparisons to individual sunspot and magnetic modelling studies. Split the scaling and cross-catalogue studies into focused pages; add explicit evaluated-parameter lists, clarify the critical-height explanation and repair magnetic autocorrelation notation. Update navigation and parameter evidence links. Archived data, figures, original analysis versions and numerical evidence are retained; earlier changelog entries use their original numbering.

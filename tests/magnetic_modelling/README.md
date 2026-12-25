@@ -4,11 +4,11 @@ Does the optional potential-field solver reproduce known mathematical solutions?
 
 ## Method
 
-Compare harmonic and uniform inputs with analytical solutions. Check the boundary, divergence, curl, inversion lines and archived outputs.
+Verify the potential-field FFT solver and extracted height-profile diagnostics both in isolation (controlled uniform, inclined and bipolar vector arrays) and coupled across heights and footprints against analytical Fourier modes and buried-monopole bipoles. Check boundary recovery, divergence, curl, active-region PILs and flux, critical heights, and archived outputs.
 
 ## Reference and acceptance criteria
 
-Use uniform and harmonic boundary fields, known polarity inversion lines and analytic height profiles. Reconstructed boundary values and layer solutions must meet the tolerances in each test. Archived layers must reopen with the expected shapes and values. CPU cases run without a GPU.
+Use controlled vector arrays, uniform and oblique Fourier-mode boundary fields, asymmetric buried-monopole bipoles, known polarity inversion lines and analytic height profiles. Isolated diagnostics and periodic Fourier solutions must meet `1e-12`–`1e-11` relative tolerances; buried-bipole interior profiles across `0–10 Mm` must agree within `0.5%` while capturing lateral flux escape through restricted footprints. Archived layers must reopen with the expected shapes and values. CPU cases run without a GPU.
 
 ## Limits
 
