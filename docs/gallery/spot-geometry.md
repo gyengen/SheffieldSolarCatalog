@@ -1,10 +1,8 @@
 # 6. Sunspot shape and viewing geometry
 
-**May 2010 – December 2025 (Solar Cycles 24 & 25)** · 27 full-SSC U-Net snapshots (`466` whole spots across `66` unique NOAA active regions; `399` disc-interior spots with $\mu \ge 0.5$) + 212 Tier-1 HARP snapshots (`725` HARPs within 60° of central meridian) · `ssc 0.3.2.dev1`
-
-**SSC parameters evaluated:** `n_pixels`, `perimeter_px`, `area_msh`, `circularity`, `solidity`, `convexity`, `eccentricity`, `mu`, `lcm_deg`, `magnetic_structure.longitude_deg`, `umbra_count`, `centroid_offset_px` (exploratory for centroid offset).
-
-In the figures and text, r denotes the Pearson correlation coefficient and ρ the Spearman rank correlation coefficient, where used.
+> **Dataset:** May 2010 – December 2025 (Solar Cycles 24 & 25) · 27 full-SSC U-Net snapshots (`466` whole spots across `66` unique NOAA active regions; `399` disc-interior spots with $\mu \ge 0.5$) + 212 Tier-1 HARP snapshots (`725` HARPs within 60° of central meridian) · `ssc 0.3.2.dev1`
+>
+> **SSC parameters evaluated:** `n_pixels`, `perimeter_px`, `area_msh`, `circularity`, `solidity`, `convexity`, `eccentricity`, `mu`, `lcm_deg`, `magnetic_structure.longitude_deg`, `umbra_count`, `centroid_offset_px` (exploratory for centroid offset).
 
 How does a sunspot’s measured shape change with size and viewing position? We use the observations from [Case Study 1](solar-cycles.md) to explore shape, group structure and foreshortening.
 
@@ -14,7 +12,7 @@ How does a sunspot’s measured shape change with size and viewing position? We 
 
 *Figure 1. Left: Crofton perimeter against pixel count for 162 resolved spots (at least 50 pixels). Centre: Median circularity, solidity and convexity by size. Right: The largest-spot fraction in 26 multi-spot groups of at least 30 MSH.*
 
-Perimeter grows somewhat faster than for geometrically similar circles ($P \propto A^{D_{\mathrm{PA}}/2}$, $D_{\mathrm{PA}} = 1.145 \pm 0.019$). Larger spots also tend to have lower shape indices and larger geometric-to-magnetic centroid offsets (Spearman $\rho = +0.856$). Resolution, pixel size and projection affect these measurements; the ensemble exponent is not a fractal-dimension measurement of each boundary.
+Perimeter grows somewhat faster than for geometrically similar circles ($P \propto A^{D_{\mathrm{PA}}/2}$, $D_{\mathrm{PA}} = 1.145 \pm 0.019$). Larger spots also tend to have lower shape indices and larger geometric-to-magnetic centroid offsets (Spearman rank correlation $\rho = +0.856$). Resolution, pixel size and projection affect these measurements; the ensemble exponent is not a fractal-dimension measurement of each boundary.
 
 The largest spot occupies a median **0.589** of group area, remarkably close to the Debrecen median of 0.59 reported by [Mandal et al. (2021)](https://arxiv.org/abs/2104.03534). The SSC distribution is broad (IQR 0.452–0.882), and the sample contains only 26 groups. Umbra count increases with group area (exponent $0.51 \pm 0.19$, 31 groups), consistent with the direction of the published relationship.
 
@@ -28,8 +26,8 @@ The largest spot occupies a median **0.589** of group area, remarkably close to 
 
 Foreshortening reduces the radial extent of features towards the limb. For an intrinsically circular spot in the local tangent-plane approximation, image-plane eccentricity follows $e = \sqrt{1-\mu^2}$; intrinsically elongated spots need not follow this curve.
 
-- For the 120 detected spots above 5 MSH and $\mu \ge 0.5$, corrected area has no detected monotonic dependence on $\mu$ ($\rho = -0.039$, $p = 0.67$). Smaller features are more sensitive to detection and pixel sampling. The 5 MSH cut is a practical sample restriction, not a proven completeness threshold.
-- Eccentricity tends to increase towards the limb ($\rho = -0.50$). Median eccentricity is 0.906 at $\mu < 0.5$, compared with 0.923 for the circular reference. Individual differences are large, particularly near disc centre where intrinsic shapes dominate.
+- For the 120 detected spots above 5 MSH and $\mu \ge 0.5$, corrected area has no detected monotonic dependence on $\mu$ (Spearman rank correlation $\rho = -0.039$, $p = 0.67$). Smaller features are more sensitive to detection and pixel sampling. The 5 MSH cut is a practical sample restriction, not a proven completeness threshold.
+- Eccentricity tends to increase towards the limb (Spearman rank correlation $\rho = -0.50$). Median eccentricity is 0.906 at $\mu < 0.5$, compared with 0.923 for the circular reference. Individual differences are large, particularly near disc centre where intrinsic shapes dominate.
 - East–west counts (381 vs. 344 HARPs; 191 vs. 211 spots) show no statistically significant asymmetry in this sample.
 
 These are checks for obvious population-level geometry problems. A cross-sectional sample cannot demonstrate that the corrected area of an individual spot stays constant as it crosses the disc.

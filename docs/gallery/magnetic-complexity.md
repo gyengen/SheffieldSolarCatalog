@@ -1,8 +1,8 @@
 # 8. Magnetic complexity and polarity inversion lines
 
-**May 2010 – December 2025** · 480 matched HARP / NOAA region pairs within 60° of central meridian; 404 with available magnetic diagnostics · `ssc 0.3.2.dev1`
-
-**SSC parameters evaluated:** `magnetic_structure.strong_pil_length_mm`, `near_strong_pil_flux_mx`, `mean_gradient_g_mm`, `active_unsigned_flux_mx`.
+> **Dataset:** May 2010 – December 2025 · 480 matched HARP / NOAA region pairs within 60° of central meridian; 404 with available magnetic diagnostics · `ssc 0.3.2.dev1`
+>
+> **SSC parameters evaluated:** `magnetic_structure.strong_pil_length_mm`, `near_strong_pil_flux_mx`, `mean_gradient_g_mm`, `active_unsigned_flux_mx`.
 
 A polarity inversion line (PIL) separates positive and negative magnetic fields at the solar surface. Do SSC’s magnetic measurements change systematically across the NOAA/SWPC magnetic complexity classes? We reuse the archive and matching procedure from [Case Study 2](cross-catalog.md), without tuning the measurements to the classifications. Of 480 matched pairs, 76 were withheld by the modelling boundary safeguard.
 
