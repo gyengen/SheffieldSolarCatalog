@@ -170,3 +170,19 @@ body[data-md-color-primary] { --md-primary-fg-color: #0c607a; --md-accent-fg-col
 .md-typeset .ssc-ai-principles svg {flex:0 0 1.25rem;width:1.25rem;height:1.25rem;margin-top:.16rem;color:var(--md-typeset-a-color)}
 .md-typeset .ssc-ai-principles strong {display:block}
 .md-typeset .ssc-ai-principles p {margin:.15rem 0 0}
+
+/* Compact metadata box at the top of case studies. */
+.md-typeset h1 + blockquote {
+  margin: .8rem 0 1.5rem;
+  padding: .75rem 1rem;
+  border-left: 3px solid var(--md-typeset-a-color);
+  border-radius: 0 8px 8px 0;
+  background: var(--md-code-bg-color);
+  color: var(--md-default-fg-color--light);
+  font-size: .78rem;
+  line-height: 1.55;
+}
+.md-typeset h1 + blockquote > p {margin: 0}
+.md-typeset h1 + blockquote > p + p {margin-top: .4rem}
+.md-typeset h1 + blockquote strong {color: var(--md-default-fg-color)}
+
