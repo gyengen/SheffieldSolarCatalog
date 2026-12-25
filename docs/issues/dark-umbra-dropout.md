@@ -1,11 +1,10 @@
-# 1. Dark-umbra U-Net dropout
+# 5. Dark-umbra U-Net dropout
 
-**Scientific trade-off** · Introduced in SSC `0.2.0.dev28` · Verified on 21 real SDO/HMI observations across Solar Cycles 24 and 25
+**Scientific trade-off** · Introduced in SSC `0.2.0.dev28` · Audited on 21 real SDO/HMI observations across Solar Cycles 24 and 25
 
 When a large sunspot has a very dark umbra, the pre-trained U-Net can mistake the centre of the umbra for the black off-disc background outside the solar limb, punching a hole inside the segmented spot. This page explains why that happens, shows how SSC prevents it with a coordinate-gated input uplift (`soft_25_35`), and documents the trade-offs we considered.
 
-!!! warning "Using `unet_model.pth` without SSC core"
-    The `soft_25_35` uplift is applied inside SSC's inference preprocessing (`ssc/neural.py`). If you download and run the published `unet_model.pth` weights standalone—outside SSC core—the raw model will still drop very dark umbral cores, especially near the limb and in giant active regions. Standalone users must implement an equivalent input floor or mitigation in their own workflow.
+> **Warning — using `unet_model.pth` without SSC core:** The `soft_25_35` uplift is applied inside SSC's inference preprocessing (`ssc/neural.py`). If you download and run the published `unet_model.pth` weights standalone—outside SSC core—the raw model will still drop very dark umbral cores, especially near the limb and in giant active regions. Standalone users must implement an equivalent input floor or mitigation in their own workflow.
 
 ## The problem: dark umbral cores mistaken for outer space
 
@@ -22,7 +21,7 @@ Two coupled effects trigger the dropout on real SDO/HMI continuum images:
 
 ## The SSC solution: coordinate-gated `soft_25_35` input uplift
 
-Before running the U-Net, SSC already knows which pixels lie inside the solar disc ($r \le 0.99\,R_\odot$, finite) and which lie outside ($r > 0.99\,R_\odot$, `NaN`). In `ssc/neural.py` (`_normalise`), SSC applies a monotonic floor **strictly to the temporary 8-bit copy passed to the U-Net**:
+Before running the U-Net, SSC already knows which pixels lie inside the solar disc ($r \le 0.99\,R_\odot$, finite) and which lie outside ($r > 0.99\,R_\odot$, `NaN`). In `ssc/neural.py` (`_normalise`), SSC applies a monotonic floor **strictly to the temporary copy passed to the U-Net (before 8-bit scaling)**:
 
 - **Outside the solar disc ($r > 0.99\,R_\odot$):** Pixels remain strictly `0.0` (pitch black), preserving the exact limb-tile `GroupNorm` regime the U-Net was trained on.
 - **Inside the solar disc, at or above $0.35\,I_{\text{QS}}$:** Every quiet-Sun pixel, penumbral filament, light bridge, and bright cavity is **completely untouched** (where $I_{\text{QS}}$ is the on-disc median continuum intensity).
@@ -34,8 +33,7 @@ $$
 
 Lifting only deep on-disc umbrae above $0.25\,I_{\text{QS}}$ keeps them clearly separated from black off-disc space (`0.0`) so the U-Net scores them with high confidence ($p > 0.93$) without altering penumbrae, pores, or bright cavities.
 
-!!! note "Segmentation input only — zero effect on pixel measurements"
-    The `soft_25_35` uplift is discarded immediately after the U-Net produces the whole-spot mask. Downstream K-means umbra separation (`ssc.detect.separate_umbrae`) and all brightness, contrast, and continuum statistics continue to read the **original, unmodified** limb-darkening-corrected floating-point continuum intensities.
+> **Note — segmentation input only (zero effect on pixel measurements):** The `soft_25_35` uplift is discarded immediately after the U-Net produces the whole-spot mask. Downstream K-means umbra separation (`ssc.detect.separate_umbrae`) and all brightness, contrast, and continuum statistics continue to read the **original, unmodified** limb-darkening-corrected floating-point continuum intensities.
 
 ## Examples across giant active regions
 
@@ -59,4 +57,4 @@ By contrast, `soft_25_35` removes the intensity collision *before* inference so 
 
 ---
 
-**See also:** [2. Sunspot segmentation](../MODEL_CARD.md) · [3. Known limitations](../KNOWN_ISSUES.md) · [3. Inspect the segmentation](../guide/segmentation.md#visualising-active-region-evolution)
+**See also:** [2. Sunspot segmentation](../MODEL_CARD.md) · [3. Known limitations](../KNOWN_ISSUES.md) · [6. Limitations of magnetic field extrapolation](magnetic-extrapolation.md) · [3. Inspect the segmentation](../guide/segmentation.md#visualising-active-region-evolution)

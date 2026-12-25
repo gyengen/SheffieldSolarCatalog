@@ -19,7 +19,7 @@ SSC uses semantic release numbering with Python-compatible PEP 440 pre-release a
 
 ## Cite your analysis
 
-Record the package version, `source_sha256`, checkpoint SHA-256 (`model.checkpoint_sha256`), and `run_id` from `catalog_metadata.json`. A catalogue citation identifies the run separately from the software. To obtain the software citation for your installed version, run:
+Record `software_version`, `settings.source_sha256`, `model.checkpoint_sha256`, and `run_id` from `catalog_metadata.json`. A catalogue citation identifies the run separately from the software. To obtain the software citation for your installed version, run:
 
 ```python
 import ssc

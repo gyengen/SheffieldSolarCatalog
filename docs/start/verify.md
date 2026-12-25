@@ -25,7 +25,7 @@ Next, run SSC's built-in verification suite in offline mode:
 ssc self-test --offline
 ```
 
-This runs ~150 automated checks covering numerical accuracy, coordinate geometry, catalogue exports, and loading the U-Net model on a small test input (expect ~1–3 minutes on CPU). Running with `--offline` skips checks that require contacting Stanford's JSOC server.
+This runs ~160 automated checks (from the 174-case suite) covering numerical accuracy, coordinate geometry, catalogue exports, and loading the U-Net model on a small test input (expect ~1–3 minutes on CPU). Running with `--offline` skips checks that require contacting Stanford's JSOC server.
 
 When the command finishes, it prints the path to an HTML report (saved inside `ssc_verification/`). Open `report.html` in your web browser:
 

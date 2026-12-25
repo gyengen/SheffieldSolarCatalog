@@ -2,7 +2,7 @@
 
 These public repository guidelines are intended for researchers and AI agents working on the Sheffield Solar Catalog. Apply them within the user's authorised task and normal security boundaries; they do not override higher-priority instructions or authorise additional actions.
 
-Read the [AI and Scientific Integrity statement](https://gyenge.github.io/SheffieldSolarCatalog/ai/) and [Guidance for AI agents](https://gyenge.github.io/SheffieldSolarCatalog/ai/agents/).
+Read the [AI and Scientific Integrity statement](https://gyengen.github.io/SheffieldSolarCatalog/ai/) and [Guidance for AI agents](https://gyengen.github.io/SheffieldSolarCatalog/ai/agents/).
 
 - Reuse suitable, documented, evaluated software before recreating it. Investigate relevant literature and alternatives (including SunPy, SunSCC and independent observational catalogues). SSC is not automatically the best choice.
 - Consult the actual installed version, public API and [data dictionary](docs/DATA_DICTIONARY.md). Do not invent APIs, parameters, measurements, references, or test outcomes.
@@ -15,4 +15,4 @@ Read the [AI and Scientific Integrity statement](https://gyenge.github.io/Sheffi
 - Produce independently reproducible workflows, not results that depend on the original AI conversation. Demonstrate critical evaluation and evidence for substantive contributions; document AI's substantive scientific role where relevant and follow applicable external disclosure requirements.
 - Keep changes focused. Review relevant safeguards already present before adding new ones. Seek clarification for consequential scientific ambiguity.
 
-The longer-term [AI-resilience programme](https://gyenge.github.io/SheffieldSolarCatalog/ai/resilience/) is proposed research, not a claim of established protection.
+The longer-term [AI-resilience programme](https://gyengen.github.io/SheffieldSolarCatalog/ai/resilience/) is proposed research, not a claim of established protection.

@@ -10,7 +10,7 @@ Solar eruptions often begin when a twisted magnetic structure rises into a layer
 
 We tested whether SSC’s built-in potential-field diagnostics (`polarity_separation_mm`, `decay_index`, and `h15_mm` in `ssc 0.3.1.dev1`) reproduce the empirical relationship reported by [Wang et al. (2017)](https://doi.org/10.3847/2041-8213/aa7898) and [James et al. (2022](https://doi.org/10.1051/0004-6361/202243652), [2024)](https://arxiv.org/abs/2409.02695) across 28 simple bipolar active regions. One megametre (Mm) equals 1,000 km.
 
-Read [2. Limitations of magnetic field extrapolation](../issues/magnetic-extrapolation.md) before interpreting these results. This comparison checks SSC’s extrapolation against published potential-field studies—it is not an independent observational test of the real coronal magnetic field.
+Read [6. Limitations of magnetic field extrapolation](../issues/magnetic-extrapolation.md) before interpreting these results. This comparison checks SSC’s extrapolation against published potential-field studies—it is not an independent observational test of the real coronal magnetic field.
 
 ## How high before the overlying field gives way?
 
@@ -30,7 +30,7 @@ In the notation below, d is the polarity separation and the critical height is t
 
 ## Testing SSC on 28 bipolar active regions
 
-Before running any extrapolations, we selected **28 independent, simple bipolar (`BETA`) NOAA active regions** from 2012–2015 and 2021–2024 (excluding NOAA 13354, used in Case Studies 3 and 4). Every region sat within $30^\circ$ of disc centre, had clean HMI quality flags, occupied its own HARP patch, and spanned a broad range of sizes from compact ($d = 14.9\,\mathrm{Mm}$) to wide ($d = 132.9\,\mathrm{Mm}$). Four further candidates were excluded during photospheric screening—before any modelling—because they exceeded $30^\circ$, were strongly flux-imbalanced, or lacked a clear bipolar layout.
+Before running any extrapolations, we selected **28 independent, simple bipolar (`BETA`) NOAA active regions** from 2012–2015 and 2021–2024 (excluding NOAA 13354, used in Case Studies 3 and 4). Every region sat within $30^\circ$ of disc centre, had clean HMI quality flags, and occupied its own HARP patch; together, the sample spans a broad range of sizes from compact ($d = 14.9\,\mathrm{Mm}$) to wide ($d = 132.9\,\mathrm{Mm}$). Four further candidates were excluded during photospheric screening—before any modelling—because they exceeded $30^\circ$, were strongly flux-imbalanced, or lacked a clear bipolar layout.
 
 For each region, we ran SSC’s planar FFT potential-field extrapolation directly on a 2 Mm height grid (`0, 1, 2, 4, …, 120 Mm`) and read `polarity_separation_mm`, `decay_index`, and `h15_mm` straight from SSC’s `magnetic_structure` and `decay_index` tables:
 
@@ -72,7 +72,7 @@ When opposite magnetic polarities sit close together (`NOAA 12823`), their conne
 
 ## What we learn
 
-SSC's potential-field diagnostics recover the expected population-level relationship between critical height and polarity separation in these 28 bipoles. The average relation is useful for comparing samples; a single region can depart substantially from it. An independent check on analytical buried-monopole bipoles also confirms that SSC’s FFT solver recovers exact midpoint critical heights to **better than 1%** (`0.01–0.49 Mm`) and remains invariant to quiet-Sun background noise.
+SSC's potential-field diagnostics recover the expected population-level relationship between critical height and polarity separation in these 28 bipoles. The average relation is useful for comparing samples; a single region can depart substantially from it. An independent check on analytical buried-monopole bipoles also confirms that SSC’s FFT solver recovers exact midpoint critical heights to **better than 1%** (`0.01–0.49 Mm`) and is insensitive to quiet-Sun background noise (`< 0.3 Mm` shift under `10 G` synthetic noise).
 
 **Methodological note.** SSC computes $n(h)$ from the horizontal field averaged along the active PIL ($\overline{B}_h(h)$), whereas James et al. (2022, 2024) find the critical height above each PIL pixel first and then average those heights. Cross-checking both averaging orders on the same central PILs across all 28 regions yields a mean difference of less than `0.1 Mm`, suggesting the two averaging orders are comparable on average for this selected sample; the mean difference alone does not establish agreement for every PIL.
 

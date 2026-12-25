@@ -22,15 +22,15 @@ We fixed a 27-day cadence from May 2010 through December 2025 (212 scheduled slo
 
 The two butterfly wings are clearly visible. Average absolute latitude decreases by **1.63° per year in Cycle 24** and **1.96° per year in Cycle 25** in the magnetic-region sample. The smaller spot catalogue shows a similar drift. The smoothed flux reaches a minimum in November 2019, close to the official December 2019 solar minimum ([Hathaway 2015](https://doi.org/10.1007/lrsp-2015-4) provides background on the cycle).
 
-The 26 matched area and flux snapshots have a correlation of $r = 0.85$, rising to $0.97$ when both quantities are restricted to the same non-withheld HARPs. They trace the same broad activity cycle, but measure different things. With all-withheld dates treated as missing, the Cycle 25 flux peak is about 1.29 times Cycle 24's peak; the disc-interior-only comparison gives 1.25. These are sample-based activity estimates, not complete full-disc flux measurements. Separate internal checks on all 466 spots found complete valid flux coverage, WCS alignment below 6.5 × 10⁻¹⁰ pixels and agreement between SSC’s two area estimators within 4.1 × 10⁻⁵ relative difference. These checks do not measure segmentation accuracy.
+The 26 matched area and flux snapshots have a correlation of $r = 0.85$, rising to $0.97$ when both quantities are restricted to the same non-withheld HARPs. They trace the same broad activity cycle, but measure different things. With all-withheld dates treated as missing, the Cycle 25 flux peak is about 1.29 times Cycle 24's peak; the disc-interior-only comparison gives 1.25. These are sample-based activity estimates, not complete full-disc flux measurements. Separate internal checks on all 466 spots found complete valid flux coverage, World Coordinate System (WCS) alignment below 6.5 × 10⁻¹⁰ pixels and agreement between SSC’s two area estimators within 4.1 × 10⁻⁵ relative difference. These checks do not measure segmentation accuracy.
 
 ## Hale’s polarity law across hemispheres and cycles
 
 ![Leading-polarity reversal and anti-Hale fraction by magnetic flux.](../assets/solar-cycles-hale.svg)
 
-*Figure 2. Left: Leading polarity by hemisphere and cycle for 427 balanced bipolar regions. Right: Anti-Hale fractions across flux bins for 501 bipoles, with published reference levels and sampling uncertainty.*
+*Figure 2. Left: Leading polarity by hemisphere and cycle for 427 balanced bipolar regions. Right: Anti-Hale fractions across flux bins for 501 bipoles (without the flux-imbalance cut), with published reference levels and sampling uncertainty.*
 
-Regions were assigned to cycles using time and latitude (before 2019: Cycle 24; from 2021: Cycle 25; in the overlap, absolute latitude at least 16°: Cycle 25). The balanced sample uses longitude within 60°, absolute latitude at least 3°, polarity separation at least 10 Mm and absolute active flux imbalance no more than 0.5. The expected polarity reversal appears in both hemispheres. **96.0%** of balanced bipoles follow Hale's law (427 regions), compared with 92.9% of the broader 510-region sample. The result is consistent with published estimates for differently selected samples ([Wang & Sheeley 1989](https://doi.org/10.1007/BF00146521); [Li & Ulrich 2012](https://doi.org/10.1088/0004-637X/758/2/115)).
+Regions were assigned to cycles using time and latitude (before 2019: Cycle 24; from 2021: Cycle 25; in the overlap, absolute latitude at least 16°: Cycle 25; otherwise Cycle 24). The broader disc-interior sample comprises 510 bipolar regions within 60° of central meridian; restricting to absolute latitude at least 3° and polarity separation at least 10 Mm (where 1 Mm = 1,000 km) yields 501 regions, and adding an absolute active flux imbalance of no more than 0.5 yields the 427 balanced regions. The expected polarity reversal appears in both hemispheres. **96.0%** of balanced bipoles follow Hale's law (427 regions), compared with 92.9% of the broader 510-region sample. The result is consistent with published estimates for differently selected samples ([Wang & Sheeley 1989](https://doi.org/10.1007/BF00146521); [Li & Ulrich 2012](https://doi.org/10.1088/0004-637X/758/2/115); McClintock, Norton, & Li 2014).
 
 The anti-Hale fraction generally falls with increasing flux, although the highest-flux bin rises again and has large uncertainty. Using only spot-catalogue fluxes and positions, 31 of 33 bipolar spot groups follow Hale's law. These checks are useful for assessing polarity and coordinate conventions, not for classifying every region.
 
@@ -52,9 +52,9 @@ somewhat shallower than the $32.1^\circ \sin|\lambda|$ reported by [Stenflo & Ko
 
 ![Umbra fraction against spot size and comparison of area-weighted fractions between cycles.](../assets/solar-cycles-umbra.svg)
 
-*Figure 4. Left: Umbra fraction in 209 resolved spots ($\mu \ge 0.5$), with binned medians and interquartile ranges. Right: Area-weighted umbra fractions by size and cycle.*
+*Figure 4. Left: Umbra fraction in 209 resolved spots (viewing cosine $\mu \ge 0.5$), with binned medians and interquartile ranges. Right: Area-weighted umbra fractions by size and cycle.*
 
-Larger spots tend to devote a smaller fraction of their area to the dark umbra. For spots above 100 MSH, SSC finds area-weighted fractions of **0.211 and 0.222** in Cycles 24 and 25 (22 spots combined). These values are similar in this sample, but do not establish cycle-to-cycle invariance. For 55 spots above 20 MSH no significant centre-to-limb trend was detected ($p = 0.25$). The combined large-spot value of 0.217 lies within the cited high-resolution continuum range and above the historical photographic catalogue range (0.14–0.17). [Case Study 2](cross-catalog.md) explores possible methodological explanations.
+Larger spots tend to devote a smaller fraction of their area to the dark umbra. For spots above 100 millionths of a solar hemisphere (MSH), SSC finds area-weighted fractions of **0.211 and 0.222** in Cycles 24 and 25 (22 spots combined). These values are similar in this sample, but do not establish cycle-to-cycle invariance. For 55 spots above 20 MSH no significant centre-to-limb trend was detected ($p = 0.25$). The combined large-spot value of 0.217 lies within the high-resolution continuum range (Brandt et al. 1990; Martínez Pillet et al. 1993) and above the historical photographic catalogue range of 0.14–0.17 ([Hathaway 2013](https://doi.org/10.1007/s11207-013-0291-y); [Jha et al. 2019](https://doi.org/10.1007/s11207-019-1462-2)). [Case Study 2](cross-catalog.md) explores possible methodological explanations.
 
 For small spots, the two-class K-means split is particularly sensitive to intensity definitions; unresolved spots are not included in the resolved-umbra comparison.
 
@@ -67,9 +67,12 @@ SSC recovers the broad timing, latitude migration and magnetic polarity patterns
 **References.**
 - G. E. Hale, F. Ellerman, S. B. Nicholson, & A. H. Joy (1919), [The Magnetic Polarity of Sun-Spots](https://doi.org/10.1086/142452), *ApJ* 49, 153.
 - Y.-M. Wang & N. R. Sheeley Jr. (1989), [Average properties of bipolar magnetic regions during sunspot cycle 21](https://doi.org/10.1007/BF00146521), *Solar Physics* 124, 81–100.
+- P. N. Brandt, W. Schmidt, & M. Steinegger (1990), On the umbra-penumbra area ratio of sunspots, *Solar Physics* 129, 191–194.
+- V. Martínez Pillet, F. Moreno-Insertis, & M. Vázquez (1993), The distribution of sunspot decay rates, *A&A* 274, 521–532.
 - J. O. Stenflo & A. G. Kosovichev (2012), [Bipolar Magnetic Regions on the Sun: Global Analysis of the SOHO/MDI Data Set](https://doi.org/10.1088/0004-637X/745/2/129), *ApJ* 745, 129.
 - J. Li & R. K. Ulrich (2012), [Long-Term Measurements of Sunspot Magnetic Tilt Angles](https://doi.org/10.1088/0004-637X/758/2/115), *ApJ* 758, 115.
 - D. H. Hathaway (2013), [A Curious History of Sunspot Penumbrae](https://doi.org/10.1007/s11207-013-0291-y), *Solar Physics* 286, 347–356.
+- B. H. McClintock, A. A. Norton, & J. Li (2014), Re-examining sunspot tilt angle to include anti-Hale statistics, *ApJ* 797, 130.
 - D. H. Hathaway (2015), [The Solar Cycle](https://doi.org/10.1007/lrsp-2015-4), *Living Reviews in Solar Physics* 12, 4.
 - V. M. S. Carrasco, J. M. Vaquero, R. M. Trigo, & M. C. Gallego (2018), [A Curious History of Sunspot Penumbrae: An Update](https://doi.org/10.1007/s11207-018-1328-z), *Solar Physics* 293, 104.
 - B. K. Jha, S. Mandal, & D. Banerjee (2019), [Study of Sunspot Penumbra to Umbra Area Ratio Using Kodaikanal White-Light Digitised Data](https://doi.org/10.1007/s11207-019-1462-2), *Solar Physics* 294, 72.

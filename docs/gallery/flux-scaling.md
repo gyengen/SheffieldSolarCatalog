@@ -20,25 +20,25 @@ For the next two comparisons we use half the total unsigned flux, matching the s
 
 ## Do regions with wider polarity separations carry more magnetic flux?
 
-![Native SSC single-polarity active flux scales with polarity separation as d^0.96 within the planar limit (r = 0.65), compared with James et al. (2024).](../assets/flux-vs-separation.svg)
+![Native SSC single-polarity active flux scales with polarity separation as d^0.96 within the planar limit (log–log r = 0.65), compared with James et al. (2024).](../assets/flux-vs-separation.svg)
 
 *Figure 2. Single-polarity mean active flux $\bar{\Phi} = \text{active\_unsigned\_flux\_mx} / 2$ versus SSC photospheric polarity separation $d$. Filled navy circles lie within SSC’s planar curvature limit ($h_{1.5} < 69.6\,\mathrm{Mm}$, $n = 25$); open circles mark the three regions at or above it. Subtle grey diamonds show how unthresholded rectangular-ROI flux shifts upward (`1.46×` median above James et al. 2024) as box area grows.*
 
-[James et al. (2024)](https://arxiv.org/abs/2409.02695) reported a power-law exponent of 1.14 for NOAA active regions. Across all 28 SSC regions our exponent is 0.76 ± 0.25 (r = 0.51). For the 25 regions whose critical height lies below the 69.6 Mm planar modelling warning limit, it is 0.96 ± 0.23 (r = 0.65). The HMI vector SHARP flux gives a similar result. Two dispersed, decaying regions have relatively little flux despite their wide separation; excluding just those two gives an exponent of 1.02 ± 0.21. The sample selection matters, and the height limit is not itself a validity cut for photospheric flux.
+[James et al. (2024)](https://arxiv.org/abs/2409.02695) reported a power-law exponent of 1.14 for NOAA active regions. Across all 28 SSC regions our exponent is 0.76 ± 0.25 (log–log $r = 0.51$). For the 25 regions whose critical height lies below the 69.6 Mm planar modelling warning limit, it is 0.96 ± 0.23 (log–log $r = 0.65$). The HMI vector SHARP flux gives a similar result. Two dispersed, decaying regions have relatively little flux despite their wide separation; excluding just those two gives an exponent of 1.02 ± 0.21. The sample selection matters, and the height limit is not itself a validity cut for photospheric flux.
 
 ## Do regions with more magnetic flux have higher critical heights?
 
-![Native SSC critical heights scale with active magnetic flux as Phi^0.34 within the planar limit (r = 0.66, RMSD 9.8 Mm), compared with James et al. (2024)'s Phi^0.31 law.](../assets/critical-height-vs-flux.svg)
+![Native SSC critical heights scale with active magnetic flux as Phi^0.34 within the planar limit (log–log r = 0.66, RMSD 9.8 Mm), compared with James et al. (2024)'s Phi^0.31 law.](../assets/critical-height-vs-flux.svg)
 
-*Figure 3. Native SSC `h15_mm` versus single-polarity active magnetic flux $\bar{\Phi} = \text{active\_unsigned\_flux\_mx} / 2$. Filled navy circles lie within SSC’s planar curvature limit ($n = 25$), yielding $h_{1.5} \propto \bar{\Phi}^{0.34 \pm 0.08}$ ($r = 0.66$); open circles mark the three regions at or above `69.6 Mm`.*
+*Figure 3. Native SSC `h15_mm` versus single-polarity active magnetic flux $\bar{\Phi} = \text{active\_unsigned\_flux\_mx} / 2$. Filled navy circles lie within SSC’s planar curvature limit ($n = 25$), yielding $h_{1.5} \propto \bar{\Phi}^{0.34 \pm 0.08}$ (log–log $r = 0.66$); open circles mark the three regions at or above `69.6 Mm`.*
 
-The published critical-height–flux exponent is 0.31. SSC finds 0.34 ± 0.08 (r = 0.66) for the 25 regions below the planar warning limit, with an RMS difference of 9.8 Mm relative to the published fit. Across all 28 regions the exponent falls to 0.19 ± 0.11 (r = 0.32). Two decaying regions have modelled heights 4.6 and 4.8 times the published expectation, both beyond SSC's planar warning limit. The spread in Figure 3 is therefore important: the selected sample shows a similar trend, but flux alone is a poor predictor of an individual critical height.
+The published critical-height–flux exponent is 0.31. SSC finds 0.34 ± 0.08 (log–log $r = 0.66$) for the 25 regions below the planar warning limit, with an RMS difference of 9.8 Mm relative to the published fit. Across all 28 regions the exponent falls to 0.19 ± 0.11 (log–log $r = 0.32$). Two decaying regions have modelled heights 4.6 and 4.8 times the published expectation, both beyond SSC's planar warning limit. The spread in Figure 3 is therefore important: the selected sample shows a similar trend, but flux alone is a poor predictor of an individual critical height.
 
 ## What we learn
 
 SSC's active-region flux is broadly consistent with the separate HMI vector product for this near-disc-centre sample. The fitted scaling relationships are sensitive to sample selection, especially for critical height. These comparisons do not verify the actual coronal field, extrapolations in complex regions, or radial flux near the limb. For photospheric flux comparisons use `magnetic_structure.active_unsigned_flux_mx`, not the unthresholded `potential_field.unsigned_flux_mx`.
 
-Read [Limitations of magnetic field extrapolation](../issues/magnetic-extrapolation.md) for the modelling assumptions.
+Read [6. Limitations of magnetic field extrapolation](../issues/magnetic-extrapolation.md) for the modelling assumptions.
 
 [Download the 28-region flux scaling measurements (CSV)](../assets/flux-scaling-measurements.csv) · [4. Magnetic structure and potential fields](../POTENTIAL.md#pil-diagnostics-and-decay-index)
 

@@ -108,7 +108,7 @@ python -m memray flamegraph ssc-memory.bin
 
 ## Estimating runtime for a study today
 
-Processing time depends on active-region count, spot complexity, compute device (CPU vs. CUDA), optional potential-field modelling, and figure exports. For a long time series, run a short representative sample first, read its elapsed time per slot from `catalog_metadata.json` (`observations[].seconds`) or `report.html`, and pass that rate into `summary(seconds_per_slot=...)`:
+Processing time depends on active-region count, spot complexity, compute device (CPU vs. CUDA), optional potential-field modelling, and figure exports. For a long time series, run a short representative sample first, measure its elapsed wall time per slot (from `report.html`, or from `catalog_metadata.json` `observations[].seconds` by summing top-level stages and excluding nested `prepare_and_align` and `inference` sub-timers inside `segmentation`), and pass that rate into `summary(seconds_per_slot=...)`:
 
 ```python
 import ssc
