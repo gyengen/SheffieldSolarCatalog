@@ -148,13 +148,6 @@ body[data-md-color-primary] { --md-primary-fg-color: #0c607a; --md-accent-fg-col
 .md-typeset td code {overflow-wrap:normal;word-break:normal}
 .md-typeset div.arithmatex {max-width:100%;overflow-x:auto}
 
-/* Development status is visible on every landing page, including deep links. */
-.md-banner {background:#fff1d9;color:#492504}
-.md-banner .md-banner__inner {display:flex;align-items:baseline;justify-content:center;gap:4px 14px;flex-wrap:wrap;text-align:center;font-size:.7rem;line-height:1.45;padding:10px 16px;margin:0 auto}
-.md-banner strong {font-weight:700;color:#893600}
-@media(max-width:600px) {
-  .md-banner .md-banner__inner {font-size:.65rem;padding:8px 15px}
-}
 .md-nav__source .md-source {color:var(--md-default-fg-color)}
 [data-md-color-scheme="default"] .md-nav--primary .md-nav__link--active {color:#075a74}
 
