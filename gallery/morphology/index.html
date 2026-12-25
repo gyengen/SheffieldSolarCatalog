@@ -324,6 +324,8 @@
       
         
       
+        
+      
     
     
     
@@ -1175,6 +1177,8 @@
       
         
       
+        
+      
     
     
     
@@ -1591,6 +1595,33 @@
     
   
   10. Magnetic flux, polarity separation, and critical height
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../umbra-fraction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  11. Umbra-to-whole-spot ratio across Cycles 24 & 25
 
     
   </span>
@@ -2929,7 +2960,7 @@
 <p>Can simple geometric shape indices tell a round, symmetric sunspot apart from an irregular, multi-lobed one? And does a sunspot's measured major axis align with the solar limb as foreshortening predicts?</p>
 <p>SSC measures four image-plane shape descriptors: <strong>circularity</strong> (how close the outline is to a circle), <strong>solidity</strong> (how tightly the spot fills its convex hull), <strong>convexity</strong> (how smooth the outline is relative to its convex hull), and <strong>orientation</strong> (the major-axis angle, measured anticlockwise from solar west towards north, modulo 180°). Exact formulas are in the <a href="../../DATA_DICTIONARY/">data dictionary</a>.</p>
 <h2 id="sample-and-matching">Sample and matching<a class="headerlink" href="#sample-and-matching" title="Permanent link">&para;</a></h2>
-<p>To build a larger morphological sample, we doubled the U-Net cadence from <a href="../solar-cycles/">Case Study 1</a> to every 108 days across 2010–2025 (53 dates, yielding 1,202 spots in 155 groups). Matching the largest spot in each group to NOAA/SWPC daily classifications gave 143 unique active regions, including 106 within viewing cosine <span class="arithmatex">\(\mu \ge 0.5\)</span> and 78 with mature penumbrae. Because spot size and viewing angle both affect shape, we compare classes both directly and after adjusting for log spot area and <span class="arithmatex">\(\mu\)</span> (full regression details are in the <a href="../../assets/morphology-analysis/">analysis script</a> and <a href="../../assets/morphology-results.json">results JSON</a>).</p>
+<p>To build a larger morphological sample, we doubled the 216-day U-Net cadence from <a href="../umbra-fraction/">Case Study 11</a> to every 108 days across 2010–2025 (53 dates, yielding 1,202 spots in 155 groups). Matching the largest spot in each group to NOAA/SWPC daily classifications gave 143 unique active regions, including 106 within viewing cosine <span class="arithmatex">\(\mu \ge 0.5\)</span> and 78 with mature penumbrae. Because spot size and viewing angle both affect shape, we compare classes both directly and after adjusting for log spot area and <span class="arithmatex">\(\mu\)</span> (full regression details are in the <a href="../../assets/morphology-analysis/">analysis script</a> and <a href="../../assets/morphology-results.json">results JSON</a>).</p>
 <h2 id="mcintosh-penumbral-symmetry-p-in-zpc">McIntosh penumbral symmetry (<code>p</code> in <code>Zpc</code>)<a class="headerlink" href="#mcintosh-penumbral-symmetry-p-in-zpc" title="Permanent link">&para;</a></h2>
 <p>The second letter of the McIntosh classification describes the penumbra of a group's largest spot (<a href="https://doi.org/10.1007/BF00158405">McIntosh 1990</a>): <code>x</code> and <code>r</code> denote absent or rudimentary penumbrae, <code>s</code> and <code>h</code> denote small and large <strong>symmetric</strong> penumbrae, and <code>a</code> and <code>k</code> denote their <strong>asymmetric</strong> counterparts. McIntosh separates small from large at a 2.5° north–south penumbral diameter; SSC's equivalent circular diameter tracks that split well (medians 1.41° for <code>s</code>/<code>a</code> versus 3.04° for <code>h</code>/<code>k</code>).</p>
 <p><img alt="SSC circularity, solidity and convexity by McIntosh penumbral class." src="../../assets/morphology-mcintosh-symmetry.svg" /></p>

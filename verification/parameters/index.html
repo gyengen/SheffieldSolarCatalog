@@ -322,6 +322,8 @@
       
         
       
+        
+      
     
     
     
@@ -1173,6 +1175,8 @@
       
         
       
+        
+      
     
     
     
@@ -1484,6 +1488,33 @@
     
   
   10. Magnetic flux, polarity separation, and critical height
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gallery/umbra-fraction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  11. Umbra-to-whole-spot ratio across Cycles 24 & 25
 
     
   </span>
@@ -3329,7 +3360,7 @@
 <tr>
 <td><code>mu</code></td>
 <td>Literature sanity check</td>
-<td><a href="../../gallery/solar-cycles/">Case Study 1</a>, <a href="../../gallery/spot-geometry/">6</a></td>
+<td><a href="../../gallery/umbra-fraction/">Case Study 11</a>, <a href="../../gallery/spot-geometry/">6</a></td>
 <td>Foreshortening cosine <span class="arithmatex">\(\cos\theta\)</span> showed no statistically significant trend in <code>umbra_fraction</code> (<span class="arithmatex">\(p = 0.25\)</span>, <span class="arithmatex">\(N = 55\)</span>) or de-projected <code>area_msh</code> above <code>5 MSH</code> (<span class="arithmatex">\(p = 0.67\)</span>, <span class="arithmatex">\(N = 120\)</span>), while observing the expected trend in projected <code>eccentricity</code> <span class="arithmatex">\(\sqrt{1 - \mu^2}\)</span> (<span class="arithmatex">\(\rho = -0.500\)</span>, <span class="arithmatex">\(p = 9.1 \times 10^{-6}\)</span>).</td>
 </tr>
 <tr>
@@ -3366,13 +3397,13 @@
 <tr>
 <td><code>area_msh</code></td>
 <td>Literature sanity check</td>
-<td><a href="../../gallery/noaa-13354-growth/">Case Study 3</a>, <a href="../../gallery/solar-cycles/">1</a>, <a href="../../gallery/spot-scaling/">5</a>, <a href="../../gallery/spot-geometry/">6</a>, <a href="../../gallery/cross-catalog/">2</a></td>
+<td><a href="../../gallery/noaa-13354-growth/">Case Study 3</a>, <a href="../../gallery/solar-cycles/">1</a>, <a href="../../gallery/spot-scaling/">5</a>, <a href="../../gallery/spot-geometry/">6</a>, <a href="../../gallery/cross-catalog/">2</a>, <a href="../../gallery/umbra-fraction/">11</a></td>
 <td>Fitted Muraközy et al. (2014)’s growth profile, flux tracking (<span class="arithmatex">\(r = 0.85\)</span>), Mandal et al. (2021) group dominance (<span class="arithmatex">\(R = 0.589\)</span>), no detected area–viewing cosine trend (<span class="arithmatex">\(p = 0.67\)</span>), WDC-SILSO <span class="arithmatex">\(S_N\)</span> tracking (<span class="arithmatex">\(r = 0.898\)</span>, <span class="arithmatex">\(N = 26\)</span>), and linear cross-catalogue correlation (<span class="arithmatex">\(r = 0.934–0.983\)</span>; absolute scale catalogue-dependent: <code>0.95×</code> NOAA, <code>0.65×</code> HMIDD, <code>0.62×</code> DPD).</td>
 </tr>
 <tr>
 <td><code>area_deg2</code></td>
 <td>Equivalent check</td>
-<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/noaa-13354-growth/">Case Study 3</a>, <a href="../../gallery/solar-cycles/">1</a>, <a href="../../gallery/spot-scaling/">5</a>, <a href="../../gallery/spot-geometry/">6</a>, <a href="../../gallery/cross-catalog/">2</a></td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/noaa-13354-growth/">Case Study 3</a>, <a href="../../gallery/solar-cycles/">1</a>, <a href="../../gallery/spot-scaling/">5</a>, <a href="../../gallery/spot-geometry/">6</a>, <a href="../../gallery/cross-catalog/">2</a>, <a href="../../gallery/umbra-fraction/">11</a></td>
 <td>Exact constant-factor unit conversion of <code>area_msh</code>; verified on controlled inputs.</td>
 </tr>
 <tr>
@@ -3384,25 +3415,25 @@
 <tr>
 <td><code>spherical_area_msh</code></td>
 <td>Equivalent check</td>
-<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/solar-cycles/">Case Study 1</a></td>
-<td>Secondary spherical-corner area estimator agreeing with Jacobian <code>area_msh</code> within <code>4.1 × 10⁻⁵</code> across 466 spots (Case Study 1) and <code>0.014%</code> across 10 HARPs.</td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/umbra-fraction/">Case Study 11</a></td>
+<td>Secondary spherical-corner area estimator agreeing with Jacobian <code>area_msh</code> within <code>4.1 × 10⁻⁵</code> across 466 spots (27-snapshot U-Net archive) and <code>0.014%</code> across 10 HARPs.</td>
 </tr>
 <tr>
 <td><code>spherical_area_deg2</code></td>
 <td>Equivalent check</td>
-<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/solar-cycles/">Case Study 1</a></td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/umbra-fraction/">Case Study 11</a></td>
 <td>Exact constant-factor unit conversion of <code>spherical_area_msh</code> / <code>area_msh</code>.</td>
 </tr>
 <tr>
 <td><code>spherical_area_km2</code></td>
 <td>Equivalent check</td>
-<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/solar-cycles/">Case Study 1</a>, <a href="../../gallery/spot-scaling/">5</a></td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/umbra-fraction/">Case Study 11</a>, <a href="../../gallery/spot-scaling/">5</a></td>
 <td>Exact constant-factor unit conversion of <code>spherical_area_msh</code> / <code>area_km2</code>.</td>
 </tr>
 <tr>
 <td><code>area_disagreement</code></td>
 <td>Numerical verification</td>
-<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/solar-cycles/">Case Study 1</a></td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/umbra-fraction/">Case Study 11</a></td>
 <td>Relative difference between Jacobian and spherical-corner estimators (max <code>4.1 × 10⁻⁵</code> across 466 whole spots in 2010–2025).</td>
 </tr>
 <tr>
@@ -3438,19 +3469,19 @@
 <tr>
 <td><code>umbra_count</code></td>
 <td>Literature sanity check</td>
-<td><a href="../../gallery/solar-cycles/">Case Study 1</a>, <a href="../../gallery/spot-geometry/">6</a></td>
+<td><a href="../../gallery/spot-geometry/">Case Study 6</a>, <a href="../../gallery/umbra-fraction/">11</a></td>
 <td>Group umbra count scales as <span class="arithmatex">\(N_{\mathrm{umbrae}} \propto A_{\mathrm{group}}^{0.51 \pm 0.19}\)</span> (<span class="arithmatex">\(p = 0.014\)</span>, <span class="arithmatex">\(N = 31\)</span>), consistent with Mandal et al. (2021) (<code>0.58</code>).</td>
 </tr>
 <tr>
 <td><code>umbra_fraction</code></td>
 <td>Literature sanity check</td>
-<td><a href="../../gallery/solar-cycles/">Case Study 1</a>, <a href="../../gallery/cross-catalog/">2</a></td>
+<td><a href="../../gallery/umbra-fraction/">Case Study 11</a>, <a href="../../gallery/cross-catalog/">2</a></td>
 <td>Observed similar area-weighted fractions between cycles (<code>0.211</code> C24 vs. <code>0.222</code> C25 for spots <span class="arithmatex">\(\ge 100\,\mathrm{MSH}\)</span>, <span class="arithmatex">\(N = 22\)</span> large spots) and size decrease (<span class="arithmatex">\(\rho = -0.716\)</span>); mature-group median umbral area ratios are near 1.01 for HMIDD and DPD, with appreciable individual scatter, while catalogue differences in the non-umbral component accompany differences in <span class="arithmatex">\(A_u / A_{\mathrm{ws}}\)</span> (<code>DPD 0.142 → HMIDD 0.206 → SSC 0.277</code> across 17 common groups).</td>
 </tr>
 <tr>
 <td><code>has_umbra</code></td>
 <td>Equivalent check</td>
-<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/solar-cycles/">Case Study 1</a>, <a href="../../gallery/spot-geometry/">6</a>, <a href="../../gallery/cross-catalog/">2</a></td>
+<td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/umbra-fraction/">Case Study 11</a>, <a href="../../gallery/spot-geometry/">6</a>, <a href="../../gallery/cross-catalog/">2</a></td>
 <td>Exact boolean indicator (<code>umbra_count &gt; 0</code>) of <code>umbra_count</code> and <code>umbra_fraction</code>; verified in segmentation tests.</td>
 </tr>
 <tr>
@@ -3904,7 +3935,7 @@
 </table>
 <hr />
 <h2 id="contributing-a-parameter-check">Contributing a parameter check<a class="headerlink" href="#contributing-a-parameter-check" title="Permanent link">&para;</a></h2>
-<p>New sanity checks against published literature are welcome under the same scientific standards as <a href="../../gallery/">Case Studies 1–10</a>: verify the original paper’s definitions directly, document observation selection before checking agreement, report discrepancies openly, and record the exact SSC version, commit, and inputs. See <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md">Contributing</a> and <a href="../../ai/agents/">3. Guidance for AI agents</a>.</p>
+<p>New sanity checks against published literature are welcome under the same scientific standards as <a href="../../gallery/">Case Studies 1–11</a>: verify the original paper’s definitions directly, document observation selection before checking agreement, report discrepancies openly, and record the exact SSC version, commit, and inputs. See <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md">Contributing</a> and <a href="../../ai/agents/">3. Guidance for AI agents</a>.</p>
 <p><a href="../">Verification overview</a> · <a href="../../KNOWN_ISSUES/">← Known limitations</a> · <a href="../../issues/dark-umbra-dropout/">Dark-umbra U-Net dropout →</a></p>
 
 
