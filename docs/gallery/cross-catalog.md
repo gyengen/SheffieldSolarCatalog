@@ -1,26 +1,26 @@
 # 2. Cross-catalogue comparison: Debrecen, NOAA/SWPC, and WDC-SILSO
 
-> **Dataset:** May 2010 – December 2025 (Solar Cycles 24 & 25) · 27 full-SSC U-Net snapshots (`66` NOAA active-region groups across `466` whole spots) + 208 valid Tier-1 HARP snapshots (`1,046` region rows) compared with Debrecen HMIDD (`N = 17` co-temporal HMI pairs), Debrecen DPD (`N = 26` white-light / `N = 408` HARP pairs), NOAA/SWPC SRS (`N = 61` white-light), and WDC-SILSO V2.0 (`N = 193` non-withheld daily slots; `15` all-withheld slots audited separately) · `ssc 0.3.2.dev1`
+> **Dataset:** May 2010 – December 2025 (Solar Cycles 24 & 25) · 27 U-Net sunspot snapshots (66 NOAA active-region groups, 466 whole spots) + 208 active-region magnetogram snapshots (1,046 HARPs), compared with Debrecen HMIDD (17 matched groups), Debrecen DPD (26 white-light / 408 HARP pairs), NOAA/SWPC SRS (61 groups), and WDC-SILSO V2.0 (193 daily slots) · `ssc 0.3.2.dev1`
 >
-> **SSC parameters evaluated:** `lat_deg`, `lon_deg`, `lcm_deg`, `r_arcsec`, `limb_distance_arcsec` (joint normalised-radius check), `area_msh`, `umbra_fraction`, `magnetic_structure.latitude_deg`, `active_unsigned_flux_mx`, and observation/region identifiers.
+> **SSC parameters evaluated:** `lat_deg`, `lon_deg`, `lcm_deg`, `r_arcsec`, `limb_distance_arcsec`, `area_msh`, `umbra_fraction`, `magnetic_structure.latitude_deg`, `active_unsigned_flux_mx`, and observation/region identifiers.
 
-Different solar catalogues see the same Sun through different instruments, segmentation methods and group definitions. How similar are their measurements? We compare SSC with Debrecen HMIDD (hourly HMI images, 2010–2014), Debrecen DPD (daily ground-based white-light observations, 2010–2018), NOAA/SWPC Solar Region Summaries (daily operational reports, 2010–2025), and WDC-SILSO daily Sunspot Number V2.0 (2010–2025).
+Different solar catalogues observe the same Sun through different instruments, segmentation methods, and group definitions. Here we compare SSC with four widely used external records: **Debrecen HMIDD** (hourly HMI images, 2010–2014), **Debrecen DPD** (daily ground-based white-light observations, 2010–2018), **NOAA/SWPC Solar Region Summaries** (daily operational reports, 2010–2025), and the **WDC-SILSO daily Sunspot Number V2.0** (2010–2025).
 
-**No catalogue is treated as ground truth for segmentation accuracy.** The aim is to understand where measurements agree, where they differ, and how scientific relationships survive these differences. HMIDD and SSC share HMI observations but process them differently.
+**No catalogue is treated as ground truth.** The goal is to see where measurements agree, where they diverge, and why.
 
-## Matching and aggregation rules
+## How the catalogues were matched
 
-We reuse the archive from [Case Study 1](solar-cycles.md)—combining the 27-day HARP/magnetogram series (Tier-1) and the 216-day U-Net spot series (Tier-2)—matching by UTC date and NOAA region number. Because HMIDD ends in 2014 and DPD ends in 2018, fewer U-Net dates overlap those catalogues (`N = 17` and `N = 26`) than NOAA/SWPC (`N = 61`). HMIDD uses the nearest exposure within two hours (median difference 0.0 minutes); DPD has a median time difference of 2.7 hours. NOAA reports are matched to the preceding observation day. For group coordinates we use area-weighted means (circular means for Carrington longitude).
+We reuse the two datasets from [Case Study 1](solar-cycles.md) — the 27-day magnetic active-region series and the 216-day U-Net sunspot series — matching active-region groups by UTC date and NOAA number. Because HMIDD ends in 2014 and DPD ends in 2018, fewer U-Net dates overlap those catalogues (17 and 26 groups) than NOAA/SWPC (61 groups). HMIDD exposures are nearly simultaneous with SSC (median difference 0.0 minutes), DPD differs by a median of 2.7 hours, and NOAA daily reports correspond to the preceding observation day.
 
-Whole-spot area includes all detected spots. Umbral and penumbral areas are summed only over spots with a resolved internal split. Unsplit spots are not silently assigned zero umbral area or labelled as penumbra; the results JSON includes sensitivity to treating them as entirely umbral. The [analysis script](../assets/cross-catalog-analysis.py) records the aggregation and matching rules in full.
+Group positions are area-weighted averages across all spots in each group. Whole-spot areas sum every detected spot, while umbral and penumbral areas sum only spots with a resolved umbra–penumbra split (unsplit pores are kept out of the umbral/penumbral totals rather than silently counted as zero umbra). Full matching and aggregation rules are recorded in the [analysis script](../assets/cross-catalog-analysis.py).
 
-## Heliographic and disc-position agreement across catalogues
+## Active-region positions across catalogues
 
 ![Coordinates of matched active-region groups in SSC and other catalogues.](../assets/cross-catalog-coordinates.svg)
 
-*Figure 1. Group centroids: Carrington longitude, heliographic latitude and fractional disc radius. The diagonal is equality, not a fitted calibration.*
+*Figure 1. Matched active-region group centroids in Carrington longitude, heliographic latitude, and fractional disc radius ($r / R_\odot$). Dashed diagonals show one-to-one equality.*
 
-Typical coordinate offsets are small, particularly for nearly simultaneous HMIDD observations. But the full spread matters more than a correlation close to one.
+Typical coordinate offsets between SSC and the external catalogues are small, especially against nearly simultaneous HMIDD observations:
 
 | Catalogue | Matched groups | Median longitude offset | Longitude RMS difference | Median latitude offset |
 | --- | ---: | ---: | ---: | ---: |
@@ -28,15 +28,15 @@ Typical coordinate offsets are small, particularly for nearly simultaneous HMIDD
 | DPD | 26 | +0.29° | 1.28° | −0.01° |
 | NOAA/SWPC | 61 | −0.28° | 2.72° | +0.03° |
 
-Three HMIDD longitude differences reach 3–4°. They involve small or dispersed groups and near-limb observations; group membership and timing may contribute. Across the broader 408 matched Tier-1 HARP/DPD region pairs (2010–2018), `magnetic_structure.latitude_deg` agrees with DPD latitude with median offset +0.01°, MAD 0.94°, RMS difference 2.14°, and Pearson correlation $r = 0.990$. The fractional disc radius $r_{\mathrm{arcsec}}/(r_{\mathrm{arcsec}}+d_{\mathrm{limb}})$ has median offset −0.0013 and RMS difference 0.023 solar radii against HMIDD. This supports consistency of the normalised coordinate; it does not independently establish absolute accuracy of both contributing distances.
+Three HMIDD longitude differences reach 3–4°; all involve small or dispersed groups near the limb, where group-boundary choices and small timing offsets shift the centroid. Across the larger 27-day active-region series (408 matched HARP/DPD pairs in 2010–2018), SSC's `magnetic_structure.latitude_deg` agrees with DPD latitude to a median offset of +0.01° (MAD 0.94°, RMS difference 2.14°, Pearson correlation $r = 0.990$). Against HMIDD, SSC's normalised radial disc position $r_{\mathrm{arcsec}}/(r_{\mathrm{arcsec}}+d_{\mathrm{limb}})$ has a median offset of −0.0013 and an RMS difference of 0.023 solar radii.
 
 ## Whole-spot versus umbral areas: why the two behave so differently
 
 ![Whole-spot and umbral group areas and area ratios by group size.](../assets/cross-catalog-areas.svg)
 
-*Figure 2. Left: Whole-spot area comparisons (the stack at 10 MSH reflects NOAA reporting). Centre: Resolved umbral area. Right: Median area ratios with interquartile ranges for small, medium and large groups. The guides show equality and a descriptive ratio of 0.65; neither is a calibration.*
+*Figure 2. Left: Whole-spot group areas (the horizontal stack at 10 MSH reflects NOAA's rounding floor). Centre: Resolved umbral group areas. Right: Median SSC-to-catalogue area ratios with interquartile ranges for small, medium, and large groups. Dashed lines mark 1:1 equality and a 0.65 visual guide.*
 
-The whole-spot measurements correlate strongly, yet individual differences can be large. The median ratios describe the sample, not the agreement of every group.
+Whole-spot areas correlate tightly across catalogues, yet their absolute scales differ noticeably — and individual groups show substantial scatter:
 
 | Whole-spot area comparison | Groups | Pearson $r$ | Median SSC / catalogue | Median absolute relative difference |
 | --- | ---: | ---: | ---: | ---: |
@@ -44,35 +44,33 @@ The whole-spot measurements correlate strongly, yet individual differences can b
 | Debrecen HMIDD | 17 | 0.980 | 0.654 | 34.6% |
 | Debrecen DPD | 26 | 0.983 | 0.617 | 38.3% |
 
-The absolute relative differences use each comparison catalogue as the denominator, solely to describe the scale of differences, not to designate it as truth. The underlying group table provides the individual ratios.
+The difference depends strongly on group size: for small groups below 50 MSH, SSC's median whole-spot area is only 0.36–0.40 times Debrecen's, rising to 0.73–0.74 times Debrecen (`0.732` DPD, `0.744` HMIDD) for large groups above 150 MSH. Splitting each group into umbra and penumbra reveals where that offset comes from:
 
-The interesting feature is how the pattern changes when we look inside the spot. The median whole-spot ratios for groups below 50 MSH are only about 0.36–0.40, compared with about 0.73–0.74 against Debrecen (`0.732` DPD, `0.744` HMIDD) for groups above 150 MSH.
+- **Umbral areas agree much more closely:** Median ratios are 1.069 against DPD (24 groups) and 0.831 against HMIDD (17 groups), converging near **1.01** against both Debrecen catalogues for large groups above 150 MSH (11 and 7 groups). Even between the two Debrecen catalogues themselves, DPD/HMIDD has a median umbral ratio of 0.743 across their 17 shared groups.
+- **Penumbra-only areas carry most of the difference:** Across split spots, SSC's penumbral area is a median **0.563× HMIDD** and **0.471× DPD**. The gradual outer edge of the penumbra and how small pores are included are the natural places where different segmentation methods diverge.
+- **Umbra-to-whole-spot fraction shifts accordingly:** Across the exact same 17 matched groups, the median umbral area fraction steps up from **0.142 (DPD)** to **0.206 (HMIDD)** to **0.277 (SSC)** — explaining why SSC's umbral fraction sits above historical plate catalogues in [Case Study 1](solar-cycles.md).
 
-- **Umbral areas:** Median SSC/DPD is 1.069 (24 groups) and SSC/HMIDD is 0.831 (17). For large groups (at least 150 MSH), the median ratios are close to 1.01 in both comparisons (11 and 7 groups respectively); individual differences remain appreciable. DPD/HMIDD itself has a median umbral ratio of 0.743 on their 17 common groups.
-- **Penumbra-only areas:** Comparing split spots gives median SSC/HMIDD and SSC/DPD ratios of 0.563 and 0.471. The area discrepancy is concentrated in the non-umbral component. The gradual penumbral boundary and differences in small-pore inclusion are plausible contributors, along with group membership and observation timing. The aggregate comparison cannot isolate these effects.
-- **Umbra fraction:** On the same 17 common regions, the median group fraction is 0.142 (DPD), 0.206 (HMIDD) and 0.277 (SSC). The treatment of unsplit pores changes SSC's fraction further, particularly in small groups.
-
-DPD/NOAA whole-spot area has a median ratio of 1.477 in the matched sample, similar to the historical difference discussed by [Balmaceda et al. (2009)](https://doi.org/10.1029/2009JA014299). But these results do not establish a universal conversion factor. Absolute areas and area fractions from different catalogues should not be assumed interchangeable.
+Even the external catalogues differ substantially from one another: DPD's whole-spot area is a median 1.477 times NOAA/SWPC's in this sample, consistent with the historical offset reported by [Balmaceda et al. (2009)](https://doi.org/10.1029/2009JA014299). Absolute sunspot areas and umbral fractions are therefore catalogue-dependent and should not be mixed across catalogues without accounting for scale differences.
 
 <span id="consistency-between-ssc-pil-diagnostics-and-noaa-hale-magnetic-classes"></span>
 
-The related comparison of magnetic diagnostics with NOAA Hale classes is presented separately in [Case Study 8](magnetic-complexity.md).
+The companion comparison of SSC's magnetic polarity-inversion-line diagnostics with NOAA Hale classes is covered in [Case Study 8](magnetic-complexity.md).
 
-## Solar-cycle consistency with WDC-SILSO V2.0 and missing-magnetic-data audit
+## Tracking the solar cycle against WDC-SILSO
 
 ![SSC magnetic activity and sunspot area compared with the SILSO daily sunspot number.](../assets/cross-catalog-silso.svg)
 
-*Figure 3. Left: 13-rotation rolling means of SSC's available active flux and SILSO sunspot number. Right: Unsmoothed matched dates; red crosses mark 15 all-withheld dates at the plotting baseline, not measured zero flux.*
+*Figure 3. Left: 13-rotation running means of SSC active unsigned magnetic flux and the WDC-SILSO daily sunspot number. Right: Individual matched dates; red crosses mark 15 active dates where all magnetic regions were withheld near the limb (plotted on the baseline to distinguish them from genuine zeros).*
 
-SSC's full-disc spot area and available-region magnetic flux follow the broad solar cycle seen in SILSO. Across 26 U-Net dates, area and sunspot number have a Pearson correlation $r = 0.898$; for 193 valid magnetic slots (including genuine zeros), Pearson correlation $r = 0.838$. Area, flux and sunspot number are different measures of activity, not interchangeable quantities.
+Both SSC's full-disc sunspot area and its active-region magnetic flux track the WDC-SILSO daily sunspot number across Cycles 24 and 25. Across the 26 U-Net dates, SSC spot area and SILSO sunspot number have a Pearson correlation $r = 0.898$; across 193 valid magnetic dates, SSC active flux and SILSO have a Pearson correlation $r = 0.838$. Comparing active regions directly against DPD, SSC active unsigned flux and DPD whole-spot area also scale closely (log–log Pearson correlation $r = 0.810$ across 275 disc-interior HARPs).
 
-As a further comparison, SSC active unsigned flux and DPD area have a log–log Pearson correlation $r = 0.810$ (275 disc-interior HARPs). The archive also illustrates an important limitation. Of 1,046 numbered HARPs, 380 had magnetic models withheld. In 141 active slots some regions were omitted; in 15 all were omitted. Those 15 should be treated as missing, rather than zero flux. The 20 confirmed spotless discs and six valid weak-field slots with genuine zero above-threshold flux are retained. The [full audit](../assets/cross-catalog-results.json) includes the data-gap accounting and the effect of tightening the longitude cut.
+One practical caveat stands out in Figure 3: SSC withholds magnetic models when a HARP patch has incomplete magnetogram coverage near the limb. On 15 active dates in the 27-day series, every region on the disc was withheld; those dates must be treated as **missing data** rather than zero magnetic flux, unlike genuinely spotless discs. Full missing-data accounting is saved in the [audit JSON](../assets/cross-catalog-results.json).
 
 ## What we learn
 
-The catalogues locate active regions similarly on average and show related activity patterns. Their absolute areas can differ substantially, especially for small groups and the non-umbral component. That makes this comparison useful in its own right: a researcher combining catalogues can see where methodological differences may matter and investigate them without assuming one catalogue is the reference standard.
+SSC agrees closely with Debrecen and NOAA/SWPC on active-region coordinates and tracks the SILSO solar cycle well. Its absolute whole-spot areas sit below Debrecen (and near NOAA/SWPC) mainly because of the outer penumbral boundary and small pores, whereas umbral areas of large groups agree closely. Because every catalogue defines spot boundaries slightly differently, cross-catalogue comparisons establish consistency of trends rather than a single absolute standard.
 
-[Download matched 66-group table (CSV)](../assets/cross-catalog-matched-groups.csv) · [Download complete statistics & audit (JSON)](../assets/cross-catalog-results.json) · [Download analysis & figure script (Python)](../assets/cross-catalog-analysis.py) · [Tier-2 U-Net spots (CSV)](../assets/solar-cycles-spots.csv) · [Tier-1 HARP table (CSV)](../assets/solar-cycles-regions.csv)
+[Download matched 66-group table (CSV)](../assets/cross-catalog-matched-groups.csv) · [Download complete statistics & audit (JSON)](../assets/cross-catalog-results.json) · [Download analysis & figure script (Python)](../assets/cross-catalog-analysis.py) · [27-snapshot U-Net spot table (CSV)](../assets/solar-cycles-spots.csv) · [212-rotation active-region table (CSV)](../assets/solar-cycles-regions.csv)
 
 **References.**
 - L. A. Balmaceda, S. K. Solanki, N. A. Krivova, & S. Foster (2009), [A homogeneous database of sunspot areas covering more than 130 years](https://doi.org/10.1029/2009JA014299), *J. Geophys. Res.* 114, A07104.

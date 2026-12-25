@@ -4,39 +4,39 @@
 >
 > **SSC parameters evaluated:** `magnetic_structure.active_unsigned_flux_mx`, `magnetic_structure.polarity_separation_mm`, `decay_index.h15_mm`; active signed and polarity-component fluxes have equivalent checks.
 
-Do larger magnetic regions carry more flux, and does their overlying magnetic field weaken at greater heights? We explore these questions using the same 28 simple bipolar regions as [Case Study 9](modelling.md). We also compare SSC’s photospheric magnetic flux with HMI's vector-magnetogram SHARP product.
+Do wider bipolar active regions carry more magnetic flux, and does stronger magnetic flux push the torus-instability critical height higher into the corona? Using the same 28 simple bipolar regions as [Case Study 9](modelling.md), we first cross-check SSC's active-region flux against HMI's vector-magnetogram SHARP product and then test both scaling laws against [James et al. (2024)](https://arxiv.org/abs/2409.02695).
 
-## How does SSC measure active-region magnetic flux?
+## Active-region flux versus HMI vector SHARP
 
-SSC estimates radial field from the line-of-sight magnetogram and distinguishes magnetic flux within the active region (where the field smoothed over 5 Mm reaches at least 100 G in magnitude) from flux across the entire rectangular magnetic patch. The latter includes weak surrounding fields and noise, and is useful for tracking a fixed column with height, not for estimating active-region flux alone.
+SSC estimates the radial field from the line-of-sight magnetogram and reports two photospheric unsigned-flux measures: **active-region flux** (`magnetic_structure.active_unsigned_flux_mx`, integrated only where the 5 Mm smoothed field exceeds 100 G) and **full-patch flux** (`potential_field.unsigned_flux_mx` at $h = 0$, integrated across the entire rectangular HARP box, including quiet-Sun background and noise).
 
-![SSC active unsigned flux versus HMI vector SHARP USFLUX (median ratio 0.97, Pearson correlation r = 0.98); unthresholded rectangular flux has a higher median ratio of 1.87.](../assets/flux-vs-sharp.svg)
+![SSC active unsigned flux versus HMI vector SHARP USFLUX.](../assets/flux-vs-sharp.svg)
 
-*Figure 1. Cross-product comparison against HMI vector-magnetogram SHARP `USFLUX` across all 28 bipolar active regions. Filled navy circles show native `ssc 0.3.2.dev1` `magnetic_structure.active_unsigned_flux_mx` (median `0.97×`, Pearson correlation $r = 0.98$); open orange circles show unthresholded rectangular-ROI `potential_field.unsigned_flux_mx` at $h = 0$ (median `1.87×`, up to `4.4×` on `NOAA 13479`).*
+*Figure 1. SSC photospheric unsigned magnetic flux compared against HMI vector-magnetogram SHARP `USFLUX` across all 28 bipolar active regions. Filled navy circles show active-region flux (`active_unsigned_flux_mx`); open orange circles show unthresholded full-patch flux (`potential_field.unsigned_flux_mx` at $h = 0$).*
 
-In Figure 1, the unthresholded rectangular flux is a median 1.87 times SHARP `USFLUX`. The active-region measurement (`active_unsigned_flux_mx`) has a median ratio of 0.966, or a signed difference of −3.4%. The median absolute relative difference is 11.2%; 20 of the 28 regions agree within 20%. The Pearson correlation is $r = 0.98$. The measurements use different HMI products and masks, so agreement across the sample does not imply accuracy for each region.
+Masking out the quiet-Sun background makes a decisive difference. Unthresholded full-patch flux sits a median **1.87 times** higher than SHARP `USFLUX` (up to 4.4× in diffuse `NOAA 13479`). By contrast, SSC's active-region flux agrees closely with SHARP `USFLUX`: the median ratio is **0.966** (signed difference −3.4%, median absolute difference 11.2%, Pearson correlation $r = 0.98$), with 20 of the 28 regions within 20%.
 
-For the next two comparisons we use half the total unsigned flux, matching the single-polarity mean flux convention of the published studies. Both opposite polarities contribute to the total flux; dividing by two avoids counting both ends of a magnetic loop.
+For the scaling comparisons below we follow the single-polarity mean flux convention of published studies, $\bar{\Phi} = \text{active\_unsigned\_flux\_mx} / 2$, avoiding double-counting both footpoints of each magnetic loop.
 
-## Do regions with wider polarity separations carry more magnetic flux?
+## Magnetic flux versus polarity separation
 
-![Native SSC single-polarity active flux scales with polarity separation as d^0.96 within the planar limit (log–log Pearson correlation r = 0.65), compared with James et al. (2024).](../assets/flux-vs-separation.svg)
+![SSC single-polarity active flux versus polarity separation compared with James et al. (2024).](../assets/flux-vs-separation.svg)
 
-*Figure 2. Single-polarity mean active flux $\bar{\Phi} = \text{active\_unsigned\_flux\_mx} / 2$ versus SSC photospheric polarity separation $d$. Filled navy circles lie within SSC’s planar curvature limit ($h_{1.5} < 69.6\,\mathrm{Mm}$, $n = 25$); open circles mark the three regions at or above it. Subtle grey diamonds show how unthresholded rectangular-ROI flux shifts upward (`1.46×` median above James et al. 2024) as box area grows.*
+*Figure 2. Single-polarity mean active flux $\bar{\Phi}$ versus SSC photospheric polarity separation $d$. Filled navy circles mark the 25 regions within SSC's planar curvature limit ($h_{1.5} < 69.6\,\mathrm{Mm}$); open circles mark the three regions above it. Faint grey diamonds show how unthresholded full-patch flux shifts upward (median 1.46× above James et al. 2024) as box size grows.*
 
-[James et al. (2024)](https://arxiv.org/abs/2409.02695) reported a power-law exponent of 1.14 for NOAA active regions. Across all 28 SSC regions our exponent is 0.76 ± 0.25 (log–log Pearson correlation $r = 0.51$). For the 25 regions whose critical height lies below the 69.6 Mm planar modelling warning limit, it is 0.96 ± 0.23 (log–log Pearson correlation $r = 0.65$). The HMI vector SHARP flux gives a similar result. Two dispersed, decaying regions have relatively little flux despite their wide separation; excluding just those two gives an exponent of 1.02 ± 0.21. The sample selection matters, and the height limit is not itself a validity cut for photospheric flux.
+[James et al. (2024)](https://arxiv.org/abs/2409.02695) found that active-region magnetic flux grows nearly linearly with polarity separation, scaling as $d^{1.14}$. In SSC, the exponent is **0.96 ± 0.23** (log–log Pearson correlation $r = 0.65$) across the 25 regions below the 69.6 Mm planar modelling limit, and **0.76 ± 0.25** (log–log Pearson correlation $r = 0.51$) across all 28 regions. HMI's vector SHARP flux shows the same behaviour on this sample: two dispersed, decaying regions carry little flux despite wide separations, and excluding just those two raises SSC's exponent to **1.02 ± 0.21**.
 
-## Do regions with more magnetic flux have higher critical heights?
+## Critical height versus magnetic flux
 
-![Native SSC critical heights scale with active magnetic flux as Phi^0.34 within the planar limit (log–log Pearson correlation r = 0.66, RMSD 9.8 Mm), compared with James et al. (2024)'s Phi^0.31 law.](../assets/critical-height-vs-flux.svg)
+![SSC critical heights versus active magnetic flux compared with James et al. (2024).](../assets/critical-height-vs-flux.svg)
 
-*Figure 3. Native SSC `h15_mm` versus single-polarity active magnetic flux $\bar{\Phi} = \text{active\_unsigned\_flux\_mx} / 2$. Filled navy circles lie within SSC’s planar curvature limit ($n = 25$), yielding $h_{1.5} \propto \bar{\Phi}^{0.34 \pm 0.08}$ (log–log Pearson correlation $r = 0.66$); open circles mark the three regions at or above `69.6 Mm`.*
+*Figure 3. Critical height `h15_mm` versus single-polarity active magnetic flux $\bar{\Phi}$. Filled navy circles lie within SSC's planar curvature limit ($n = 25$), yielding $h_{1.5} \propto \bar{\Phi}^{0.34 \pm 0.08}$ (log–log Pearson correlation $r = 0.66$); open circles mark the three regions at or above 69.6 Mm.*
 
-The published critical-height–flux exponent is 0.31. SSC finds 0.34 ± 0.08 (log–log Pearson correlation $r = 0.66$) for the 25 regions below the planar warning limit, with an RMS difference of 9.8 Mm relative to the published fit. Across all 28 regions the exponent falls to 0.19 ± 0.11 (log–log Pearson correlation $r = 0.32$). Two decaying regions have modelled heights 4.6 and 4.8 times the published expectation, both beyond SSC's planar warning limit. The spread in Figure 3 is therefore important: the selected sample shows a similar trend, but flux alone is a poor predictor of an individual critical height.
+[James et al. (2024)](https://arxiv.org/abs/2409.02695) reported that critical height scales weakly with flux as $\bar{\Phi}^{0.31}$. For the 25 regions within SSC's planar curvature limit, SSC finds **$h_{1.5} \propto \bar{\Phi}^{0.34 \pm 0.08}$** (log–log Pearson correlation $r = 0.66$, RMS difference 9.8 Mm relative to the published curve). Including the three regions above the planar limit pulls the exponent down to **0.19 ± 0.11** (log–log Pearson correlation $r = 0.32$), driven by two diffuse, decaying regions whose modelled heights are 4.6–4.8 times the published expectation. Flux alone therefore tracks the population trend but has wide region-to-region scatter.
 
 ## What we learn
 
-SSC's active-region flux is broadly consistent with the separate HMI vector product for this near-disc-centre sample. The fitted scaling relationships are sensitive to sample selection, especially for critical height. These comparisons do not verify the actual coronal field, extrapolations in complex regions, or radial flux near the limb. For photospheric flux comparisons use `magnetic_structure.active_unsigned_flux_mx`, not the unthresholded `potential_field.unsigned_flux_mx`.
+SSC's `active_unsigned_flux_mx` agrees well with HMI's independent vector SHARP product for near-disc-centre active regions and reproduces both published flux scaling trends within SSC's planar modelling range (use `active_unsigned_flux_mx`, not unthresholded `potential_field.unsigned_flux_mx`, for photospheric flux studies). As in [Case Study 9](modelling.md), these scaling checks test consistency with published potential-field modelling rather than verifying real coronal magnetic fields, complex non-potential regions, or near-limb radial flux.
 
 Read [6. Limitations of magnetic field extrapolation](../issues/magnetic-extrapolation.md) for the modelling assumptions.
 

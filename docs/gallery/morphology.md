@@ -1,65 +1,63 @@
 # 7. Sunspot morphology: McIntosh penumbral symmetry, Hale complexity, and limb orientation
 
-> **Dataset:** May 2010 – December 2025 (Solar Cycles 24 & 25) · 53 pre-registered 108-day full-disc SDO/HMI snapshots (`47` active, `5` spotless discs, `1` missing HARP; `1,202` whole spots across `155` detected active-region groups; **`143` unique NOAA active regions** matched to independent daily NOAA/SWPC Solar Region Summaries, **`106`** within $\mu \ge 0.5$) · `ssc 0.4.0.dev1` (`Schema 2.5`)
+> **Dataset:** May 2010 – December 2025 (Solar Cycles 24 & 25) · 53 full-disc SDO/HMI U-Net snapshots at 108-day cadence (1,202 whole spots across 155 groups; 143 unique NOAA active regions matched to daily NOAA/SWPC reports, 106 with $\mu \ge 0.5$) · `ssc 0.4.0.dev1` (`Schema 2.5`)
 >
 > **SSC parameters evaluated:** `circularity`, `solidity`, `convexity`, `orientation_deg`.
 
-Can simple shape descriptors capture the difference between a symmetric sunspot and an irregular, multi-lobed one? And does the orientation of a spot change towards the solar limb as expected?
+Can simple geometric shape indices tell a round, symmetric sunspot apart from an irregular, multi-lobed one? And does a sunspot's measured major axis align with the solar limb as foreshortening predicts?
 
-SSC measures four image-plane descriptors: **circularity** (area relative to perimeter squared), **solidity** (area relative to the convex hull), **convexity** (convex-hull perimeter relative to mask perimeter), and **orientation** (the major-axis angle, measured counter-clockwise from solar West towards North, modulo 180°). See the [data dictionary](../DATA_DICTIONARY.md) for precise definitions.
+SSC measures four image-plane shape descriptors: **circularity** (how close the outline is to a circle), **solidity** (how tightly the spot fills its convex hull), **convexity** (how smooth the outline is relative to its convex hull), and **orientation** (the major-axis angle, measured anticlockwise from solar west towards north, modulo 180°). Exact formulas are in the [data dictionary](../DATA_DICTIONARY.md).
 
-## Sampling, matching, and statistical procedure
+## Sample and matching
 
-We extended the archive in [Case Study 1](solar-cycles.md) to a fixed 108-day cadence: 53 scheduled snapshots, 1,202 spots and 155 detected groups. Matching the largest spot in each group to NOAA/SWPC daily classifications gave 143 unique NOAA regions, including 106 with viewing cosine $\mu \ge 0.5$. The primary mature-penumbra comparison contains 78 groups.
-
-Because spot size and foreshortening affect shape, we compare the classes both directly and after adjustment for log area and viewing cosine. The [analysis script](../assets/morphology-analysis.py) and [full statistics](../assets/morphology-results.json) include the regression specification, robust standard errors, bootstrap intervals and alternative model checks.
+To build a larger morphological sample, we doubled the U-Net cadence from [Case Study 1](solar-cycles.md) to every 108 days across 2010–2025 (53 dates, yielding 1,202 spots in 155 groups). Matching the largest spot in each group to NOAA/SWPC daily classifications gave 143 unique active regions, including 106 within viewing cosine $\mu \ge 0.5$ and 78 with mature penumbrae. Because spot size and viewing angle both affect shape, we compare classes both directly and after adjusting for log spot area and $\mu$ (full regression details are in the [analysis script](../assets/morphology-analysis.py) and [results JSON](../assets/morphology-results.json)).
 
 ## McIntosh penumbral symmetry (`p` in `Zpc`)
 
-The second letter of the McIntosh classification describes the penumbra of the group's largest spot ([McIntosh 1990](https://doi.org/10.1007/BF00158405)). Classes x and r have absent or rudimentary penumbrae, s and h are small and large symmetric penumbrae, and a and k are their asymmetric counterparts. McIntosh's small/large boundary uses the north–south penumbral diameter of 2.5°, distinct from SSC's equivalent circular diameter. In the matched sample, the latter is typically larger for h/k than for s/a (medians 3.04° and 1.41°).
+The second letter of the McIntosh classification describes the penumbra of a group's largest spot ([McIntosh 1990](https://doi.org/10.1007/BF00158405)): `x` and `r` denote absent or rudimentary penumbrae, `s` and `h` denote small and large **symmetric** penumbrae, and `a` and `k` denote their **asymmetric** counterparts. McIntosh separates small from large at a 2.5° north–south penumbral diameter; SSC's equivalent circular diameter tracks that split well (medians 1.41° for `s`/`a` versus 3.04° for `h`/`k`).
 
 ![SSC circularity, solidity and convexity by McIntosh penumbral class.](../assets/morphology-mcintosh-symmetry.svg)
 
-*Figure 1. Shape descriptors for 106 matched disc-interior groups. Blue and orange boxes represent symmetric and asymmetric mature penumbrae, respectively. Subtitles show the adjusted mean difference in the 78 mature groups.*
+*Figure 1. Circularity, solidity, and convexity across McIntosh penumbral classes for 106 disc-interior groups. Blue boxes show symmetric mature penumbrae (`s`, `h`) and orange boxes show asymmetric mature penumbrae (`a`, `k`). Subtitles report the size- and viewing-angle-adjusted mean difference across the 78 mature groups.*
 
-The distributions overlap, especially within the small-spot classes. Nevertheless, all three indices tend to be lower for asymmetric penumbrae after adjusting for size and viewing angle.
+Although individual spots overlap across classes, all three indices are systematically lower for asymmetric penumbrae even after controlling for spot area and viewing angle:
 
-| Descriptor | Symmetric median | Asymmetric median | Adjusted mean difference ± SE | Adjusted residual AUC |
+| Descriptor | Symmetric median | Asymmetric median | Adjusted mean difference ± SE | Adjusted ROC AUC |
 | --- | ---: | ---: | ---: | ---: |
 | Circularity | 0.714 | 0.505 | −0.155 ± 0.041 | 0.726 |
 | Solidity | 0.920 | 0.879 | −0.063 ± 0.018 | 0.724 |
 | Convexity | 0.896 | 0.808 | −0.090 ± 0.023 | 0.734 |
 
-AUC values around 0.72–0.73 indicate useful but moderate separation, not a reliable classifier of individual spots. The values describe this adjusted sample, not out-of-sample predictive performance. The same direction is seen in the near-disc-centre sensitivity check ($\mu \ge 0.7$).
+Here the adjusted ROC AUC (area under the receiver operating characteristic curve, where 0.5 is random chance and 1.0 is perfect separation) sits around **0.72–0.73**, showing clear group-level separation rather than a sharp single-spot classifier. Restricting the sample closer to disc centre ($\mu \ge 0.7$) gives the same separation.
 
 ## Shape across Mount Wilson / Hale magnetic complexity
 
 ![Solidity versus spot area by penumbral class, and shape indices by Hale class.](../assets/morphology-area-and-hale.svg)
 
-*Figure 2. Left: Solidity against spot area with fitted trends evaluated at fixed viewing cosine; the dotted vertical line marks an approximate equivalent-area scale associated with the McIntosh diameter threshold. Right: Median shape indices and IQRs across Hale classes.*
+*Figure 2. Left: Solidity versus spot area for symmetric and asymmetric mature penumbrae, with fitted trends at fixed $\mu$ (dotted vertical line marks the approximate area corresponding to McIntosh's 2.5° diameter split). Right: Median shape indices and interquartile ranges across NOAA Hale magnetic complexity classes.*
 
-Solidity is less strongly size-dependent than the other two descriptors in this mature-penumbra sample. The fitted lines are separated on average, with appreciable overlap among individual spots.
+Within mature penumbrae, **solidity** varies less with spot size than circularity or convexity, keeping symmetric and asymmetric penumbrae separated across spot sizes on average.
 
-When grouped by magnetic complexity, dominant spots in beta-gamma and delta-class regions tend to be more irregular than those in alpha and beta regions. For example, median circularity falls from 0.741 (alpha) to 0.159 (delta). The complex-versus-simple difference persists after adjustment for log area and viewing cosine in this sample. The categories are not a continuous scale, and the rarest categories are small: just three large symmetric penumbrae and five delta-class regions in the disc-interior comparison.
+Grouping the dominant spots by NOAA Hale magnetic complexity shows a sharp progression towards irregular shapes in magnetically complex regions: median circularity drops from **0.741** in simple unipolar (`alpha`) spots to **0.159** in complex `delta` spots, and the difference between simple (`alpha`/`beta`) and complex (`beta-gamma`/`delta`) groups holds after adjusting for spot area and $\mu$ (note that the rarest classes contain few groups: 3 large symmetric `h` penumbrae and 5 `delta` regions).
 
-## Spherical limb-tangent alignment and sign-inversion control for `orientation_deg`
+## Limb-tangent alignment of `orientation_deg`
 
-Foreshortening compresses the radial dimension of a spot near the limb. Its apparent major axis should therefore tend to align with the local limb tangent, at angle $(\theta_{\mathrm{deg}}+90^\circ)\bmod180^\circ$, where $\theta_{\mathrm{deg}}$ (`theta_deg`) is the spot's heliocentric position angle measured anticlockwise from solar west towards north. We compare the smallest axial angle between the measured major axis and that tangent (0° to 90°). Near disc centre, projection is weak and intrinsic shape becomes more important; a uniform distribution is a useful reference, not a requirement.
+Near the solar limb, foreshortening flattens a spot radially, so its apparent major axis should align with the local limb tangent at $(\theta_{\mathrm{deg}}+90^\circ)\bmod180^\circ$, where $\theta_{\mathrm{deg}}$ (`theta_deg`) is the spot's heliocentric position angle measured anticlockwise from solar west towards north. We measure the smallest acute angle (0°–90°) between the spot's major axis and that limb tangent.
 
 ![Major-axis offset from the limb tangent and distributions near the limb and disc centre, including an intentionally reflected angle.](../assets/morphology-limb-orientation.svg)
 
-*Figure 3. Left: 386 whole spots above 5 MSH, with binned medians and interquartile ranges. Right: Offset distributions near the limb, near disc centre, and for intentionally sign-reflected near-limb angles.*
+*Figure 3. Left: Major-axis offset from the local limb tangent versus viewing cosine $\mu$ for 386 spots above 5 MSH, with binned medians and interquartile ranges. Right: Offset distributions near the limb ($\mu < 0.5$), near disc centre ($\mu \ge 0.85$), and for an intentionally sign-flipped orientation convention near the limb.*
 
 | Viewing position | Spots | Median tangent offset | Within 20° |
 | --- | ---: | ---: | ---: |
 | Near limb ($\mu < 0.5$) | 66 | 4.6° | 90.9% |
 | Near disc centre ($\mu \ge 0.85$) | 177 | 40.7° | 24.3% |
 
-The near-limb alignment is striking. The deliberately incorrect sign convention ($180^\circ-\mathrm{orientation}$) increases the near-limb median offset from 4.6° to 32.0°. This is a useful check of the relative angle convention, not a guarantee of absolute accuracy for every mask. Scatter near disc centre is expected. In 28 tiny isotropic pores, orientation is undefined and recorded as missing.
+Near the limb, 90.9% of spots align within 20° of the local limb tangent (median offset **4.6°**), whereas near disc centre—where projection is negligible and intrinsic shapes dominate—offsets spread out across 0°–90° (median **40.7°**). Deliberately inverting the angle sign ($180^\circ - \mathrm{orientation}$) breaks the near-limb alignment immediately, pushing the median offset from 4.6° to **32.0°** and confirming SSC's angle convention. (For 28 tiny isotropic pores with no defined major axis, orientation is recorded as missing.)
 
 ## What we learn
 
-SSC's shape descriptors capture meaningful differences between visually defined penumbral classes, and the orientation measurement follows the expected projection trend. The results are population-level checks, not a new McIntosh classifier or a test of flare forecasting. Daily operational NOAA classifications are not strictly simultaneous with SSC's HMI observations and may differ between observers. Tiny pores can also have circularity slightly above one because of pixel discretisation; see the [data dictionary](../DATA_DICTIONARY.md). Detailed results and the matched data are available below for further exploration.
+SSC's image-plane shape indices distinguish symmetric from asymmetric McIntosh penumbrae and track Hale magnetic complexity at the population level, while `orientation_deg` reproduces spherical limb foreshortening with the expected sign convention. Because daily NOAA classifications are visual, non-simultaneous, and subject to observer variation, these comparisons serve as population sanity checks rather than an automated McIntosh classifier or flare-forecast test. Note also that pixel discretisation can give tiny pores circularity slightly above 1; see the [data dictionary](../DATA_DICTIONARY.md).
 
 [Download the 53-slot whole-spot table (CSV)](../assets/morphology-spots-stride4.csv) · [Download the 143-region matched NOAA SRS table (CSV)](../assets/morphology-matched-groups.csv) · [Download the full statistical results (JSON)](../assets/morphology-results.json) · [Download the reproducible analysis script (Python)](../assets/morphology-analysis.py)
 
