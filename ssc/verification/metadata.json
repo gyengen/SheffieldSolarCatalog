@@ -97,7 +97,7 @@
     "title": "Feature identification and segmentation",
     "method": "Check relative contrast, mask containment, numerical optimisation and tiled inference using controlled inputs.",
     "criterion": "Masks, parent associations or numerical predictions agree with the reference for this case.",
-    "count": 19,
+    "count": 20,
     "cases": {
       "test_screen_inclusive_limits": "Check whether the relative contrast permits an umbral split",
       "test_exact_two_means_matches_brute_force": "Compare K-means with the minimum over every possible split",
@@ -108,6 +108,7 @@
       "test_blend_against_reference": "Compare blended prediction tiles with the numerical reference",
       "test_checkpoint_download_mock": "Verify a simulated checkpoint transfer",
       "test_normalise_soft_umbra_floor_preserves_offdisk_and_bright_pixels": "Check the coordinate-gated U-Net umbral floor preserves off-disc zeros and bright pixels",
+      "test_nn_probability_diagnostics": "Verify mean and four-connected inner-boundary probability diagnostics on controlled maps",
       "test_invalid_and_uniform_rejection": "Reject invalid and constant intensities",
       "test_multiple_cores_different_parents_and_background": "Associate multiple cores with their own parent spots",
       "test_rejected_components_do_not_gain_false_penumbrae": "Keep rejected components free of false penumbrae",
@@ -125,6 +126,7 @@
       "test_blend_against_reference": "Maximum absolute probability error may reach 1e-7 on CPU or 1e-6 on CUDA. Thresholded masks must match exactly.",
       "test_checkpoint_download_mock": "The approved mock transfer must create the expected local checkpoint.",
       "test_normalise_soft_umbra_floor_preserves_offdisk_and_bright_pixels": "Off-disc NaNs must stay at 0, pixels at or above 0.35 I_qs must keep standard scaling, deep on-disc pixels must lift monotonically into [0.25 I_qs, 0.35 I_qs], and the input array must not be modified.",
+      "test_nn_probability_diagnostics": "Mean and four-connected inner-boundary probabilities must match independent calculations within 1e-12 on holed masks, thin strips, and whole-spot/umbra/penumbra_only rows, and remain omitted when no probability map is attached.",
       "test_invalid_and_uniform_rejection": "Return no umbra for constant intensities, a nonpositive brighter mean or invalid input.",
       "test_multiple_cores_different_parents_and_background": "Assign cores to parents 1, 1 and 2, with no unresolved spot.",
       "test_rejected_components_do_not_gain_false_penumbrae": "Preserve one whole spot and zero cores. No penumbra-only pixels may appear.",
@@ -137,12 +139,14 @@
     "title": "Scientific measurements and catalogue generation",
     "method": "Use known shapes and signed fields, then save and reopen the resulting measurements.",
     "criterion": "The expected values, identifiers or product structure were preserved.",
-    "count": 22,
+    "count": 24,
     "cases": {
       "test_flux_and_weighted_centre": "Recover signed and unsigned magnetic flux and the weighted centre",
       "test_preset": "Verify exported columns for the selected preset",
       "test_parquet": "Reopen Parquet measurements",
       "test_magnetic_column_selection": "Use magnetogram statistics consistently for magnetic column views",
+      "test_statistical_moments": "Verify population skewness and excess kurtosis for continuum intensity and magnetic field",
+      "test_magnetic_centroids_and_offset": "Verify absolute-flux-weighted magnetic centroids and geometric-to-magnetic offsets",
       "test_parent_ids": "Associate each umbra with its parent spot",
       "test_disk_edge_hole_and_noise": "Distinguish a spot boundary from holes and noise",
       "test_refinement": "Refine the spot mask while preserving its structure",
@@ -163,6 +167,8 @@
       "test_preset": "Every preset column must exist and unknown column names must be rejected.",
       "test_parquet": "Reopened magnetic columns must match the preset and the region must have one spot.",
       "test_magnetic_column_selection": "Magnetic presets and explicit magnetic column lists must report magnetogram quantity, unit and statistics while continuum and mixed views retain continuum statistics.",
+      "test_statistical_moments": "Population skewness and Fisher excess kurtosis must agree with analytical values and SciPy (bias=True) within 1e-12 across asymmetric, symmetric, leptokurtic, NaN-containing and catalogue rows, and remain undefined for constant arrays or fewer than 4 finite pixels.",
+      "test_magnetic_centroids_and_offset": "Absolute-flux-weighted magnetic_x_px, magnetic_y_px and centroid_offset_px must match independent calculations within 1e-12 (1e-11 end-to-end) for symmetric, asymmetric mixed-polarity, purely negative and full-disc offset masks, and remain undefined for zero unsigned flux or partial NaN coverage.",
       "test_parent_ids": "Core parent identifiers must equal 1, 1 and 2 in order.",
       "test_disk_edge_hole_and_noise": "Retain one contour with 52 labelled pixels and exclude the hole and isolated noise.",
       "test_refinement": "Keep one outline inside the outer mask and reject a uniform field.",
@@ -181,9 +187,9 @@
   },
   "magnetic_modelling": {
     "title": "Magnetic field modelling",
-    "method": "Compare the potential-field solver with uniform and harmonic fields and inspect exported layers.",
-    "criterion": "The solver, configuration or saved layer met its analytical or structural checks.",
-    "count": 18,
+    "method": "Compare the potential-field solver and extracted height-profile diagnostics against controlled vector arrays, analytical Fourier modes and buried-monopole bipoles, and inspect exported layers.",
+    "criterion": "The solver, extracted diagnostics, configuration or saved layer met its analytical or structural checks.",
+    "count": 21,
     "cases": {
       "test_harmonic_and_dc": "Compare the uniform and sinusoidal field components at three heights",
       "test_settings": "Reject invalid potential-field settings",
@@ -196,7 +202,10 @@
       "test_reference_heights": "Recover analytical decay indices and critical heights",
       "test_model_roundtrip": "Reopen the saved potential-field model",
       "test_optional_and_custom": "Check optional and custom model settings",
-      "test_parquet_model": "Recover model measurements from Parquet"
+      "test_parquet_model": "Recover model measurements from Parquet",
+      "test_diagnostics_controlled_vectors": "Verify potential-field diagnostics in isolation on controlled uniform, inclined and bipolar vector arrays",
+      "test_potential_field_fourier_diagnostics": "Verify all ten elevated potential-field diagnostics against exact balanced and unbalanced Fourier modes across heights and footprints",
+      "test_potential_field_buried_bipole_and_footprints": "Verify elevated potential-field diagnostics on an asymmetric buried-monopole bipole and multi-target catalog footprints"
     },
     "criteria": {
       "test_harmonic_and_dc": "Compare all three components at heights 0, 1 and 4 with the harmonic solution using atol 2e-13 and rtol 1e-7.",
@@ -210,7 +219,10 @@
       "test_reference_heights": "Critical heights must reproduce exp(t) for t = 1, 1.5 and 2. Invalid profiles must yield NaN.",
       "test_model_roundtrip": "Recover 20 field rows, five layer files and four valid decay indices.",
       "test_optional_and_custom": "Default processing must omit the potential field product and respect selected columns.",
-      "test_parquet_model": "Reopen region, whole spot and umbra records with verified file integrity."
+      "test_parquet_model": "Reopen region, whole spot and umbra records with verified file integrity.",
+      "test_diagnostics_controlled_vectors": "All ten potential_field diagnostics must match independent calculations within rtol=1e-12 across vertical, horizontal, inclined, zero-field and non-uniform asymmetric bipolar arrays at 0.5 and 0.75 Mm grid spacing, returning NaN where undefined.",
+      "test_potential_field_fourier_diagnostics": "All ten potential_field diagnostics must agree with exact Fourier-mode solutions within rtol=1e-11 across heights 0–10 Mm on full and restricted footprints; full-domain signed flux must stay constant while restricted-footprint signed flux varies by more than 5%.",
+      "test_potential_field_buried_bipole_and_footprints": "All ten potential_field diagnostics on an asymmetric buried-monopole bipole must match the 3D analytical solution within 0.5% across heights 0–10 Mm, show lateral flux escape and increasing polarity separation, yield NaN separation on a unipolar lobe, and satisfy exact flux/bounds identities across region, whole_spot and umbra targets."
     }
   },
   "reliability": {

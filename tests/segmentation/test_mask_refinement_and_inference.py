@@ -178,3 +178,119 @@ def test_normalise_soft_umbra_floor_preserves_offdisk_and_bright_pixels():
     assert normalised[3, 3] == pytest.approx(floor_val, abs=1e-6)
     assert normalised[3, 1] == pytest.approx(mid_val, abs=1e-6)
     assert 0.0 < normalised[3, 3] < normalised[3, 2] < normalised[3, 1] < normalised[3, 0]
+
+
+def test_nn_probability_diagnostics(tmp_path, request):
+    from ssc.measure import measure_group
+    from ssc.metrics import morphology
+
+    def four_connected_inner_boundary(mask):
+        """Independent 4-connected inner boundary without calling binary_erosion."""
+        padded = np.pad(mask.astype(bool), 1, constant_values=False)
+        interior = (
+            padded[1:-1, 1:-1]
+            & padded[:-2, 1:-1]
+            & padded[2:, 1:-1]
+            & padded[1:-1, :-2]
+            & padded[1:-1, 2:]
+        )
+        return mask & ~interior
+
+    # 1. Non-rectangular mask with an interior hole inside a larger probability map.
+    #    Distinguishes 4-connected inner boundary pixels from diagonal-only interior corners
+    #    and ensures outside-mask probabilities never leak into either diagnostic.
+    probs = np.full((12, 12), 0.05, dtype=float)
+    mask_full = np.zeros((12, 12), dtype=bool)
+    mask_full[2:9, 2:9] = True  # 7x7 square
+    mask_full[5, 5] = False  # 1-pixel interior hole
+    box = (slice(2, 9), slice(2, 9))
+    mask = mask_full[box]
+    ref_bnd = four_connected_inner_boundary(mask)
+    ref_int = mask & ~ref_bnd
+
+    # Diagonal neighbour of the (3, 3) hole inside the 7x7 box is (2, 2): strictly interior
+    # under 4-connectivity (would be boundary under 8-connectivity).
+    assert ref_int[2, 2] and not ref_bnd[2, 2]
+
+    sub_probs = np.full(mask.shape, 0.05, dtype=float)
+    sub_probs[ref_int] = 0.94
+    sub_probs[ref_bnd] = 0.62
+    # Give the 4-connected hole rim a distinct probability from the outer rim.
+    hole_rim = np.zeros_like(mask)
+    hole_rim[2, 3] = hole_rim[4, 3] = hole_rim[3, 2] = hole_rim[3, 4] = True
+    assert np.all(ref_bnd[hole_rim])
+    sub_probs[hole_rim] = 0.44
+    probs[box] = sub_probs
+
+    proxy = type(
+        "_Group",
+        (),
+        {"shape": probs.shape, "probabilities": probs, "umbra_parent_ids": [1]},
+    )()
+    diag = morphology(proxy, box, mask, (5.0, 5.0), "whole_spot", 1)
+    want_mean = float(sub_probs[mask].mean())
+    want_bnd = float(sub_probs[ref_bnd].mean())
+    assert diag["nn_mean_probability"] == pytest.approx(want_mean, abs=1e-12)
+    assert diag["nn_boundary_probability"] == pytest.approx(want_bnd, abs=1e-12)
+
+    # 2. All-boundary thin strip (1-pixel tall): every pixel is a 4-connected boundary pixel.
+    strip_probs = np.array([[0.2, 0.6, 0.8, 0.9, 0.5]])
+    strip_mask = np.ones((1, 5), dtype=bool)
+    strip_proxy = type(
+        "_Group",
+        (),
+        {"shape": strip_probs.shape, "probabilities": strip_probs, "umbra_parent_ids": []},
+    )()
+    strip_diag = morphology(
+        strip_proxy, (slice(0, 1), slice(0, 5)), strip_mask, (2.0, 0.0), "whole_spot", 1
+    )
+    assert strip_diag["nn_mean_probability"] == pytest.approx(0.6, abs=1e-12)
+    assert strip_diag["nn_boundary_probability"] == pytest.approx(0.6, abs=1e-12)
+
+    # 3. Absent probability map leaves both diagnostics omitted (not fabricated as zero).
+    none_proxy = type(
+        "_Group",
+        (),
+        {"shape": probs.shape, "probabilities": None, "umbra_parent_ids": [1]},
+    )()
+    none_diag = morphology(none_proxy, box, mask, (5.0, 5.0), "whole_spot", 1)
+    assert "nn_mean_probability" not in none_diag and "nn_boundary_probability" not in none_diag
+
+    # 4. End-to-end propagation through measure_group() on a controlled synthetic group.
+    index = _run_example(tmp_path, ("csv",), False, None, ["standard"])
+    group = index[0]
+    yy, xx = np.indices(group.shape, dtype=float)
+    ctrl_prob = np.clip(0.2 + 0.7 * (xx / max(group.shape[1] - 1, 1)), 0.0, 1.0)
+    group.probabilities = ctrl_prob
+    rows = measure_group(group)
+    e2e_errs = []
+    for feat in ("whole_spot", "umbra", "penumbra_only"):
+        f_mask = group.label_mask(feat) == 1
+        ys, xs = np.nonzero(f_mask)
+        f_box = (slice(ys.min(), ys.max() + 1), slice(xs.min(), xs.max() + 1))
+        local = f_mask[f_box]
+        local_p = ctrl_prob[f_box]
+        exp_mean = float(local_p[local].mean())
+        exp_bnd = float(local_p[four_connected_inner_boundary(local)].mean())
+        row = next(r for r in rows if r["obs_type"] == "continuum" and r["feature"] == feat)
+        e2e_errs.extend(
+            [
+                abs(row["nn_mean_probability"] - exp_mean),
+                abs(row["nn_boundary_probability"] - exp_bnd),
+            ]
+        )
+        assert row["nn_mean_probability"] == pytest.approx(exp_mean, abs=1e-12)
+        assert row["nn_boundary_probability"] == pytest.approx(exp_bnd, abs=1e-12)
+
+    max_err = max(
+        abs(diag["nn_mean_probability"] - want_mean),
+        abs(diag["nn_boundary_probability"] - want_bnd),
+        *e2e_errs,
+    )
+    request.node.user_properties.extend(
+        [
+            ("Maximum probability diagnostic error", float(max_err)),
+            ("Controlled mask mean probability", float(diag["nn_mean_probability"])),
+            ("Controlled mask boundary probability", float(diag["nn_boundary_probability"])),
+        ]
+    )

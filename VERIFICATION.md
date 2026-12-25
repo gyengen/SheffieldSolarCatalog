@@ -4,7 +4,7 @@ Run `ssc self-test` to check your own installation (`--offline` skips acquisitio
 
 ## Verification by objective
 
-> **Snapshot note:** The recorded installed-wheel results below are from **SSC `0.2.0.dev14`** (164 cases across 7 objectives and 14 modules). Subsequent updates refined umbral separation to 15% relative contrast (`0.2.0.dev18`), added `ssc.download_model()` verification (`0.2.0.dev20`), removed the optional AGPL-3.0 YOLO check (`0.2.0.dev22`), and added regression checks for indexed CUDA potential-field routing, magnetic column selection, and `resume()` preference handling (`0.2.0.dev23`, bringing the current suite to **165 cases**: 49 geometry, 22 measurements, 16 magnetic modelling, and 47 reliability cases). Run `ssc self-test` on your machine to verify the installed version directly.
+> **Snapshot note:** The recorded installed-wheel results below are from **SSC `0.2.0.dev14`** (164 cases across 7 objectives and 14 modules). Subsequent updates refined umbral separation to 15% relative contrast (`0.2.0.dev18`), added `ssc.download_model()` verification (`0.2.0.dev20`), removed the optional AGPL-3.0 YOLO check (`0.2.0.dev22`), added regression checks for indexed CUDA potential-field routing, magnetic column selection, and `resume()` preference handling (`0.2.0.dev23`), added active-region PIL/flux noise-invariance and soft umbral-floor checks (`0.3.1.dev1`–`0.3.2.dev1`), and completed Phase 1 numerical verification across all 91 tracked scientific parameters—adding statistical moments, magnetic centroids/offsets, controlled neural probability diagnostics, and isolated + analytical potential-field profile checks (`0.4.0.dev4`, bringing the current suite to **174 cases**: 6 environment, 7 acquisition, 49 geometry, 20 segmentation, 24 measurements, 21 magnetic modelling, and 47 reliability cases). Run `ssc self-test` on your machine to verify the installed version directly.
 
 Both recorded runs used Python 3.12.16 on Linux with CPU PyTorch and PyArrow. Neither had failures, blocked cases, or execution errors.
 
@@ -13,11 +13,11 @@ Both recorded runs used Python 3.12.16 on Linux with CPU PyTorch and PyArrow. Ne
 | [Installation and computational environment](tests/environment/) | 6 | 4 | 2 | 5 | 1 |
 | [Data acquisition and connectivity](tests/acquisition/) | 7 | 0 | 7 | 2 | 5 |
 | [Geometrical and spatial consistency](tests/geometry/) | 50 *(now 49)* | 46 | 4 | 50 | 0 |
-| [Feature identification and segmentation](tests/segmentation/) | 18 | 17 | 1 | 17 | 1 |
-| [Scientific measurements and catalogue generation](tests/measurements/) | 21 *(now 22)* | 21 | 0 | 21 | 0 |
-| [Magnetic field modelling](tests/magnetic_modelling/) | 15 *(now 16)* | 14 | 1 | 14 | 1 |
+| [Feature identification and segmentation](tests/segmentation/) | 18 *(now 20)* | 17 | 1 | 17 | 1 |
+| [Scientific measurements and catalogue generation](tests/measurements/) | 21 *(now 24)* | 21 | 0 | 21 | 0 |
+| [Magnetic field modelling](tests/magnetic_modelling/) | 15 *(now 21)* | 14 | 1 | 14 | 1 |
 | [Reproducibility and operational reliability](tests/reliability/) | 47 | 47 | 0 | 47 | 0 |
-| **Total** | **164** *(now 165)* | **149** | **15** | **156** | **8** |
+| **Total** | **164** *(now 174)* | **149** | **15** | **156** | **8** |
 
 ## Interpretation
 

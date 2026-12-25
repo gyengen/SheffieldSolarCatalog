@@ -1,15 +1,15 @@
 # Verification
 
-Check your installation, inspect recorded test-suite results, review known scientific limitations, and track parameter validation against published studies.
+Check your installation, inspect recorded test-suite results, review known scientific limitations, and inspect numerical verification and literature evidence across all 91 tracked parameters.
 
 ## Verification guide
 
 | Step | Topic | What it covers |
 | --- | --- | --- |
-| [**1. Verification results**](../VERIFICATION.md) | Recorded suite outcomes | Recorded test outcomes across the 7 verification objectives (current suite: `165` cases), interpretation, and historical geometry checks. |
+| [**1. Verification results**](../VERIFICATION.md) | Recorded suite outcomes | Recorded test outcomes across the 7 verification objectives (current suite: `174` cases), interpretation, and historical geometry checks. |
 | [**2. Running the test suite**](../TESTING.md) | `ssc self-test` and `pytest` | Self-test modes (`--offline`, `--data-dir`, `--refresh`, `--suite`), report files, developer `pytest` suites, and optional raw-HMI or CUDA checks. |
 | [**3. Known limitations**](../KNOWN_ISSUES.md) | Scope and caveats | Readiness summary, checkpoint constraints, pending scientific validation, preprocessing sensitivity, and untested regimes. |
-| [**4. Parameter validation**](parameters.md) | Literature check tracker | Tracks SSC’s 55 scientific catalogue parameters (including external identifiers) and 36 optional potential-field parameters against published-study reproductions, equivalent checks, and automated tests. |
+| [**4. Parameter verification and scientific evidence**](parameters.md) | Parameter evidence register | Tracks all 91 checkable SSC parameters (`55` catalogue + `36` optional potential-field) across complementary evidence: literature sanity checks (`40`), equivalent checks (`16`), and automated numerical verification (`35`). |
 
 ## What the evidence covers
 
