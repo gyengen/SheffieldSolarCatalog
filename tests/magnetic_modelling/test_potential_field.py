@@ -394,8 +394,18 @@ def test_diagnostics_controlled_vectors(request):
     az_rad = np.deg2rad([20.0, 135.0, 250.0])
     bh_vec = mags * np.sin(np.deg2rad(angles_deg))
     bz_vec = signs * mags * np.cos(np.deg2rad(angles_deg))
-    bx_arr = np.array([[bh_vec[0] * np.cos(az_rad[0]), bh_vec[1] * np.cos(az_rad[1])], [bh_vec[2] * np.cos(az_rad[2]), 0.0]])
-    by_arr = np.array([[bh_vec[0] * np.sin(az_rad[0]), bh_vec[1] * np.sin(az_rad[1])], [bh_vec[2] * np.sin(az_rad[2]), 0.0]])
+    bx_arr = np.array(
+        [
+            [bh_vec[0] * np.cos(az_rad[0]), bh_vec[1] * np.cos(az_rad[1])],
+            [bh_vec[2] * np.cos(az_rad[2]), 0.0],
+        ]
+    )
+    by_arr = np.array(
+        [
+            [bh_vec[0] * np.sin(az_rad[0]), bh_vec[1] * np.sin(az_rad[1])],
+            [bh_vec[2] * np.sin(az_rad[2]), 0.0],
+        ]
+    )
     bz_arr = np.array([[bz_vec[0], bz_vec[1]], [bz_vec[2], 0.0]])
     c2 = np.nonzero(np.ones((2, 2), dtype=bool))
     inc_diag = diagnostics(bx_arr, by_arr, bz_arr, np.zeros((2, 2)), c2, step)
@@ -405,8 +415,12 @@ def test_diagnostics_controlled_vectors(request):
     #    (d = 0.5 Mm and d = 0.75 Mm) to test physical unit conversions and centroids.
     bx = np.array([[0.0, 30.0, 0.0, 40.0], [10.0, 0.0, 60.0, 0.0], [0.0, 20.0, 0.0, 50.0]])
     by = np.array([[40.0, 0.0, 20.0, 0.0], [0.0, 80.0, 0.0, 30.0], [10.0, 0.0, 20.0, 0.0]])
-    bz = np.array([[100.0, 300.0, 0.0, -100.0], [200.0, 0.0, -200.0, -300.0], [0.0, 0.0, -100.0, 150.0]])
-    mask = np.array([[True, True, True, True], [True, False, True, True], [False, True, True, True]])
+    bz = np.array(
+        [[100.0, 300.0, 0.0, -100.0], [200.0, 0.0, -200.0, -300.0], [0.0, 0.0, -100.0, 150.0]]
+    )
+    mask = np.array(
+        [[True, True, True, True], [True, False, True, True], [False, True, True, True]]
+    )
     coords = np.nonzero(mask)
     max_rel = 0.0
     for d in (0.5, 0.75):
@@ -634,4 +648,3 @@ def test_potential_field_buried_bipole_and_footprints(tmp_path, request):
             ("Bipole polarity separation at h=10 Mm (Mm)", float(roi_sep[-1])),
         ]
     )
-

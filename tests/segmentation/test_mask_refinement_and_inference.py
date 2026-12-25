@@ -294,4 +294,3 @@ def test_nn_probability_diagnostics(tmp_path, request):
             ("Controlled mask boundary probability", float(diag["nn_boundary_probability"])),
         ]
     )
-

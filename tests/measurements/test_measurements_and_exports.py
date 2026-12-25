@@ -252,7 +252,9 @@ def test_statistical_moments(demo, request):
     # 5. Constant distributions (std == 0) and insufficient samples (n_valid < 4) stay undefined.
     const_row_i = run_enrich(np.full((2, 3), 500.0), np.ones((2, 3), dtype=bool), "continuum")
     const_row_b = run_enrich(np.full((2, 3), -800.0), np.ones((2, 3), dtype=bool), "magnetogram")
-    assert "intensity_skewness" not in const_row_i and "intensity_excess_kurtosis" not in const_row_i
+    assert (
+        "intensity_skewness" not in const_row_i and "intensity_excess_kurtosis" not in const_row_i
+    )
     assert "field_skewness" not in const_row_b and "field_excess_kurtosis" not in const_row_b
 
     small_vals = np.array([[1.0, 2.0], [9.0, 0.0]])
@@ -409,7 +411,10 @@ def test_magnetic_centroids_and_offset(demo, request):
     partial_field[1, 1] = np.nan
     partial_row = enrich_mag(partial_field, asym_area, asym_mask, origin)
     assert np.isnan(partial_row["magnetic_x_px"]) and np.isnan(partial_row["magnetic_y_px"])
-    assert "centroid_offset_px" not in partial_row and "flux_unavailable" in partial_row["quality_flags"]
+    assert (
+        "centroid_offset_px" not in partial_row
+        and "flux_unavailable" in partial_row["quality_flags"]
+    )
 
     # 6. End-to-end check on demo SunspotGroup via measure_group().
     table = pd.DataFrame(measure_group(g))
@@ -440,4 +445,3 @@ def test_magnetic_centroids_and_offset(demo, request):
             ("Symmetric centroid offset (px)", float(sym_row["centroid_offset_px"])),
         ]
     )
-
