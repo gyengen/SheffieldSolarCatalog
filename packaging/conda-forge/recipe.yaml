@@ -1,0 +1,93 @@
+# Conda-forge v1 recipe template (CEP 13 / rattler-build) for Sheffield Solar Catalog.
+#
+# Do NOT submit pre-release versions (dev/a/b/rc) to conda-forge/staged-recipes.
+# Submit this recipe once the first formal release (0.4.0) is live on PyPI:
+#   1. Replace `version` with the published PyPI version (e.g. "0.4.0").
+#   2. Replace `sha256` with the SHA-256 of sheffield_solar_catalog-<version>.tar.gz
+#      from PyPI (also published in SHA256SUMS.txt on the GitHub Release).
+#   3. Open a pull request adding `recipes/sheffield-solar-catalog/recipe.yaml`
+#      to https://github.com/conda-forge/staged-recipes.
+#
+# Once merged into `conda-forge/sheffield-solar-catalog-feedstock`, conda-forge's
+# regro-cf-autotick-bot automatically opens version-bump PRs whenever a new
+# release is published from GitHub to PyPI.
+
+schema_version: 1
+
+context:
+  name: sheffield-solar-catalog
+  version: "0.4.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/sheffield_solar_catalog-${{ version }}.tar.gz
+  sha256: REPLACE_WITH_PYPI_SDIST_SHA256
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - ssc = ssc.cli:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools >=77
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - numpy >=1.23
+    - scipy >=1.10
+    - scikit-image >=0.20
+    - pandas >=2
+    - matplotlib-base >=3.6
+    - astropy-base >=5.0
+    # conda-forge's sunpy package bundles the sunpy[map] extra dependencies
+    # (contourpy, matplotlib-base, mpl_animators, reproject, scipy).
+    - sunpy >=5.0
+    - drms >=0.6
+    - tqdm >=4.64
+    - pytest >=7
+    - jsonschema >=4.18
+    - platformdirs >=3
+
+tests:
+  - python:
+      imports:
+        - ssc
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+      pip_check: true
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+    script:
+      - ssc --version
+      - ssc --help
+      - ssc self-test --offline --suite environment
+      - ssc self-test --offline --suite geometry
+
+about:
+  homepage: https://gyengen.github.io/SheffieldSolarCatalog/
+  repository: https://github.com/gyengen/SheffieldSolarCatalog
+  documentation: https://gyengen.github.io/SheffieldSolarCatalog/start/
+  summary: Automatic sunspot detection and contouring for SDO/HMI, as a local Python library
+  description: |
+    The Sheffield Solar Catalog (SSC) is an open-source Python library for the
+    automated identification, segmentation, and characterisation of sunspots in
+    observations from the Helioseismic and Magnetic Imager (HMI) aboard NASA's
+    Solar Dynamics Observatory (SDO).
+  license: BSD-2-Clause AND BSD-3-Clause
+  license_file:
+    - LICENSE
+    - THIRD_PARTY_NOTICES.md
+
+extra:
+  recipe-maintainers:
+    - gyengen

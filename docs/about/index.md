@@ -15,7 +15,7 @@ A spot count alone cannot show where a boundary was drawn, which umbrae share a 
 
 ## Versioning
 
-SSC uses semantic release numbering with Python-compatible development suffixes. Minor versions identify substantial improvements, patch versions identify compatible fixes, and `.devN` identifies development snapshots towards a release. Before 1.0, incompatible API or catalogue schema changes are identified through minor version increases and documented explicitly. See the [versioning policy](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md#versioning-and-releases) and [release history](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CHANGELOG.md).
+SSC uses semantic release numbering with Python-compatible PEP 440 pre-release and development suffixes. Minor versions identify substantial improvements, patch versions identify compatible fixes, `.devN` identifies development snapshots, and `aN`/`bN`/`rcN` identify pre-release candidates towards a formal release. Before 1.0, incompatible API or catalogue schema changes are identified through minor version increases and documented explicitly. See the [versioning policy](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md#versioning-and-releases) and [release history](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CHANGELOG.md).
 
 ## Cite your analysis
 

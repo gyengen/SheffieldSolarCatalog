@@ -11,7 +11,7 @@ permissions:
 jobs:
   build-and-verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     outputs:
       version: ${{ steps.meta.outputs.version }}
       prerelease: ${{ steps.meta.outputs.prerelease }}
@@ -22,40 +22,77 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install build twine cffconvert
-      - name: Verify release version and metadata
+      - run: python -m pip install build twine ruff uv cffconvert packaging
+      - name: Verify release version, lint, lockfile, and metadata
         id: meta
         run: |
+          ruff check ssc tests examples
+          ruff format --check ssc tests examples
+          uv lock --check
           cffconvert --validate
           python - <<'PY'
-          import os, re, tomllib
+          import json, os, re, tomllib
           from pathlib import Path
+          from packaging.version import Version
 
           version = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+          parsed = Version(version)
+          assert str(parsed) == version, f"Non-canonical PEP 440 version: {version}"
           init_match = re.search(r'^__version__\s*=\s*"([^"]+)"', Path("ssc/__init__.py").read_text(encoding="utf-8"), re.M)
           assert init_match and init_match.group(1) == version, "ssc/__init__.py version mismatch"
           cff_match = re.search(r'^version:\s*["\']?([^\s"\']+)["\']?', Path("CITATION.cff").read_text(encoding="utf-8"), re.M)
           assert cff_match and cff_match.group(1) == version, "CITATION.cff version mismatch"
           bib = Path("CITATION.bib").read_text(encoding="utf-8")
+          expected_key = f"ssc{version.replace('.', '')}"
+          assert f"@misc{{{expected_key}," in bib, f"CITATION.bib key mismatch (expected {expected_key})"
           assert f"version = {{{version}}}" in bib, "CITATION.bib version mismatch"
+          assert f"howpublished = {{Computer software, version {version}}}" in bib, "CITATION.bib howpublished mismatch"
+          changelog = Path("CHANGELOG.md").read_text(encoding="utf-8")
+          assert re.search(rf"^## {re.escape(version)}(?:\s|·|$)", changelog, re.M), (
+              f"CHANGELOG.md missing heading for {version}"
+          )
+          json.loads(Path(".zenodo.json").read_text(encoding="utf-8"))
 
           ref = os.environ.get("GITHUB_REF", "")
           if ref.startswith("refs/tags/v"):
               tag_version = ref.removeprefix("refs/tags/v")
               assert tag_version == version, f"Tag v{tag_version} does not match package version {version}"
 
-          prerelease = bool(re.search(r"(dev|a|b|rc)[0-9]*$", version))
+          prerelease = parsed.is_prerelease or parsed.is_devrelease
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
               fh.write(f"version={version}\n")
               fh.write(f"prerelease={'true' if prerelease else 'false'}\n")
           print(f"Verified version {version} (prerelease={prerelease})")
           PY
-      - name: Build sdist and wheel
+      - name: Build and inspect sdist and wheel
         run: |
           python -m build
           twine check --strict dist/*
+          python - <<'PY'
+          import glob, tarfile, zipfile
+
+          sdist = glob.glob("dist/*.tar.gz")[0]
+          with tarfile.open(sdist) as tf:
+              names = tf.getnames()
+          for forbidden in (".DS_Store", "uv.lock", "test-results/", ".github/", "website/", "packaging/"):
+              hits = [n for n in names if forbidden in n]
+              assert not hits, f"Unexpected entries in sdist: {hits}"
+          print(f"sdist clean ({len(names)} entries)")
+
+          wheel = glob.glob("dist/*.whl")[0]
+          with zipfile.ZipFile(wheel) as zf:
+              wnames = zf.namelist()
+          for required in (
+              ".dist-info/licenses/LICENSE",
+              ".dist-info/licenses/THIRD_PARTY_NOTICES.md",
+              "ssc/verification/metadata.json",
+              "ssc/verification/resources/tests/data/hmi-20230701.npz",
+          ):
+              assert any(n.endswith(required) for n in wnames), f"Missing {required} in wheel"
+          print(f"wheel verified ({len(wnames)} entries)")
+          PY
           sha256sum dist/*.whl dist/*.tar.gz
-      - name: Smoke-test both wheel and sdist installs
+      - name: Verify both wheel and sdist installs
         run: |
           for kind in wheel sdist; do
             venv="$RUNNER_TEMP/verify-$kind"
@@ -68,10 +105,16 @@ jobs:
             (
               cd "$RUNNER_TEMP"
               "$venv/bin/ssc" --version
-              "$venv/bin/ssc" self-test --offline --suite environment
-              "$venv/bin/ssc" self-test --offline --suite geometry
+              if [ "$kind" = "wheel" ]; then
+                "$venv/bin/ssc" self-test --offline --out-dir "$RUNNER_TEMP/ssc-verification-wheel"
+              else
+                "$venv/bin/ssc" self-test --offline --suite environment
+                "$venv/bin/ssc" self-test --offline --suite geometry
+              fi
               "$venv/bin/ssc" example "smoke-$kind"
               "$venv/bin/ssc" verify "smoke-$kind"
+              "$venv/bin/ssc" replay "smoke-$kind/run_config.json" --out-dir "replay-$kind"
+              "$venv/bin/ssc" verify "replay-$kind"
             )
           done
       - uses: actions/upload-artifact@v4

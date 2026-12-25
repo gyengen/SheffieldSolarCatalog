@@ -16,11 +16,11 @@ SSC uses [Semantic Versioning](https://semver.org/) principles with [PEP 440](ht
 
 - Minor releases (`0.4.0`, for example) introduce meaningful new functionality or substantial improvements; before 1.0, use a minor increase for incompatible public API or catalogue schema changes.
 - Patch releases (`0.3.1`, for example) contain compatible bug fixes. Explicitly document any resulting change to scientific measurements and preserve prior reference results.
-- Development suffixes (`.dev1`, `.dev2`) identify successive development snapshots towards the same target release. Reset the suffix when the release number changes. Do not increment it for every commit; use Git history to track routine edits.
+- Development suffixes (`.dev1`, `.dev2`) identify successive development snapshots towards the same target release; PEP 440 pre-release suffixes (`a1`, `b1`, `rc1`) identify feature-frozen pre-release candidates for release-pipeline and distribution testing. Reset the suffix when the release number changes. Do not increment it for every commit; use Git history to track routine edits.
 - Documentation-only website edits do not automatically require a package version bump. If publishing a changed package artifact, give it a unique version; never overwrite a released version.
 - Version `1.0.0` marks the first stable public API. After 1.0, incompatible API changes require a major version increase.
 
-For each release, update package metadata, the runtime version, the lockfile, citation metadata, README and changelog consistently. Record changes to physical definitions, units, coordinate conventions and scientific outputs regardless of the size of the version increment. Preserve historical version identifiers, source revisions and verification records.
+For each release, update package metadata, the runtime version, the lockfile, citation metadata (`CITATION.cff` and `CITATION.bib`), README and changelog consistently. Record changes to physical definitions, units, coordinate conventions and scientific outputs regardless of the size of the version increment. Preserve historical version identifiers, source revisions and verification records. GitHub is the canonical source of truth for releases; see [packaging/RELEASING.md](packaging/RELEASING.md) for the automated tag-to-PyPI, Zenodo and conda-forge publishing workflow.
 
 ## Documentation build and maintenance
 

@@ -1,5 +1,15 @@
 # Changes
 
+## 0.4.0rc1 · 25 December 2026
+
+- **Phase 2 pre-release readiness check (transition from `.devN` to PEP 440 release candidate `0.4.0rc1`):**
+  - Move website and repository status metadata from under development to pre-release, removing the top under-development banner from the website.
+  - Fix the stale BibTeX entry key in `CITATION.bib` (`@misc{ssc040rc1,`) to match `ssc.cite("bibtex")` and enforce key, version, and changelog consistency in CI and release workflows.
+  - Fix `website/build.py` changelog date stripping to recognise PEP 440 pre-release (`aN`, `bN`, `rcN`) and post-release suffixes in addition to `.devN`.
+  - Harden `.github/workflows/release.yml` as the GitHub-anchored release pipeline (validating PEP 440 canonical versions, changelog entry presence, lockfile and citation metadata, clean sdist/wheel packaging, bundled licence files, and full offline `ssc self-test --offline` on the built wheel before creating a GitHub Release and publishing via OIDC Trusted Publishing to TestPyPI for pre-releases or PyPI for stable releases).
+  - Add a conda-forge v1 recipe template (`packaging/conda-forge/recipe.yaml`) and maintainer publishing guide (`packaging/RELEASING.md`) covering GitHub as the single source of truth feeding TestPyPI/PyPI, Zenodo DOI archiving, and conda-forge (`staged-recipes` and `regro-cf-autotick-bot`), excluding `packaging/` from the Python sdist.
+  - No changes to scientific algorithms, measurement definitions, or catalogue schemas (`Schema 2.5`).
+
 ## 0.4.0.dev4 · 25 December 2026
 
 - **Complete Phase 1 numerical verification across all 91 tracked scientific parameters (`40` literature sanity checks, `16` equivalent checks, `35` numerical verifications, `0` untested):**

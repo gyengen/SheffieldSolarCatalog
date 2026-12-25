@@ -9,4 +9,5 @@ prune test-results
 prune .github
 prune website
 prune build
+prune packaging
 global-exclude *.py[cod] .DS_Store

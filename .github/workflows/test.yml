@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install build twine ruff uv cffconvert
+      - run: python -m pip install build twine ruff uv cffconvert packaging
       - name: Lint, format, lockfile, citation, and version metadata
         run: |
           ruff check ssc tests examples
@@ -30,33 +30,56 @@ jobs:
           uv lock --check
           cffconvert --validate
           python - <<'PY'
-          import re, tomllib
+          import json, re, tomllib
           from pathlib import Path
+          from packaging.version import Version
 
           pyproject = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
           version = pyproject["project"]["version"]
+          parsed = Version(version)
+          assert str(parsed) == version, f"Non-canonical PEP 440 version: {version}"
           init_match = re.search(r'^__version__\s*=\s*"([^"]+)"', Path("ssc/__init__.py").read_text(encoding="utf-8"), re.M)
           assert init_match and init_match.group(1) == version, "ssc/__init__.py version mismatch"
           cff_match = re.search(r'^version:\s*["\']?([^\s"\']+)["\']?', Path("CITATION.cff").read_text(encoding="utf-8"), re.M)
           assert cff_match and cff_match.group(1) == version, "CITATION.cff version mismatch"
           bib = Path("CITATION.bib").read_text(encoding="utf-8")
+          expected_key = f"ssc{version.replace('.', '')}"
+          assert f"@misc{{{expected_key}," in bib, f"CITATION.bib key mismatch (expected {expected_key})"
           assert f"version = {{{version}}}" in bib, "CITATION.bib version mismatch"
-          print(f"Version metadata consistent: {version}")
+          assert f"howpublished = {{Computer software, version {version}}}" in bib, "CITATION.bib howpublished mismatch"
+          changelog = Path("CHANGELOG.md").read_text(encoding="utf-8")
+          assert re.search(rf"^## {re.escape(version)}(?:\s|·|$)", changelog, re.M), (
+              f"CHANGELOG.md missing heading for {version}"
+          )
+          json.loads(Path(".zenodo.json").read_text(encoding="utf-8"))
+          print(f"Version metadata consistent: {version} (prerelease={parsed.is_prerelease or parsed.is_devrelease})")
           PY
-      - name: Build distributions and validate sdist install
+      - name: Build distributions and validate sdist and wheel contents
         run: |
           python -m build
           twine check --strict dist/*
           python - <<'PY'
-          import glob, tarfile
+          import glob, tarfile, zipfile
 
           sdist = glob.glob("dist/*.tar.gz")[0]
           with tarfile.open(sdist) as tf:
               names = tf.getnames()
-          for forbidden in (".DS_Store", "uv.lock", "test-results/", ".github/", "website/"):
+          for forbidden in (".DS_Store", "uv.lock", "test-results/", ".github/", "website/", "packaging/"):
               hits = [n for n in names if forbidden in n]
               assert not hits, f"Unexpected entries in sdist: {hits}"
           print(f"sdist clean ({len(names)} entries)")
+
+          wheel = glob.glob("dist/*.whl")[0]
+          with zipfile.ZipFile(wheel) as zf:
+              wnames = zf.namelist()
+          for required in (
+              ".dist-info/licenses/LICENSE",
+              ".dist-info/licenses/THIRD_PARTY_NOTICES.md",
+              "ssc/verification/metadata.json",
+              "ssc/verification/resources/tests/data/hmi-20230701.npz",
+          ):
+              assert any(n.endswith(required) for n in wnames), f"Missing {required} in wheel"
+          print(f"wheel verified ({len(wnames)} entries)")
           PY
           python -m venv "$RUNNER_TEMP/sdist-venv"
           "$RUNNER_TEMP/sdist-venv/bin/python" -m pip install dist/*.tar.gz
