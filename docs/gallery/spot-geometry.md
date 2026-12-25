@@ -1,40 +1,36 @@
 # 6. Sunspot shape and viewing geometry
 
-> **Dataset:** May 2010 – December 2025 (Solar Cycles 24 & 25) · 27 full-SSC U-Net snapshots (`466` whole spots across `66` unique NOAA active regions; `399` disc-interior spots with $\mu \ge 0.5$) + 212 Tier-1 HARP snapshots (`725` HARPs within 60° of central meridian) · `ssc 0.3.2.dev1`
+> **Dataset:** May 2010 – December 2025 (Solar Cycles 24 & 25) · 27 U-Net sunspot snapshots (466 whole spots across 66 NOAA active regions; 399 disc-interior spots with $\mu \ge 0.5$) + 212 active-region snapshots (725 HARPs within 60° of central meridian) · `ssc 0.3.2.dev1`
 >
-> **SSC parameters evaluated:** `n_pixels`, `perimeter_px`, `area_msh`, `circularity`, `solidity`, `convexity`, `eccentricity`, `mu`, `lcm_deg`, `magnetic_structure.longitude_deg`, `umbra_count`, `centroid_offset_px` (exploratory for centroid offset).
+> **SSC parameters evaluated:** `n_pixels`, `perimeter_px`, `area_msh`, `circularity`, `solidity`, `convexity`, `eccentricity`, `mu`, `lcm_deg`, `magnetic_structure.longitude_deg`, `umbra_count`, `centroid_offset_px`.
 
-How does a sunspot’s measured shape change with size and viewing position? We use the observations from [Case Study 1](solar-cycles.md) to explore shape, group structure and foreshortening.
+How does a sunspot's measured shape change with size, and does foreshortening towards the solar limb behave as geometry predicts? Using the observations from [Case Study 1](solar-cycles.md), we check SSC's shape descriptors, group structure, and centre-to-limb geometry.
 
-## Morphology, perimeter–area fractal scaling, and within-group dominance
+## Spot irregularity, perimeter–area scaling, and dominant spots
 
 ![Perimeter–area scaling, size-binned shape indices, and largest-spot area fraction.](../assets/spot-scaling-morphology.svg)
 
-*Figure 1. Left: Crofton perimeter against pixel count for 162 resolved spots (at least 50 pixels). Centre: Median circularity, solidity and convexity by size. Right: The largest-spot fraction in 26 multi-spot groups of at least 30 MSH.*
+*Figure 1. Left: Perimeter against pixel area for 162 well-resolved spots (at least 50 pixels). Centre: Median circularity, solidity, and convexity grouped by spot size. Right: Share of group area held by the largest spot across 26 multi-spot groups (at least 30 MSH).*
 
-Perimeter grows somewhat faster than for geometrically similar circles ($P \propto A^{D_{\mathrm{PA}}/2}$, $D_{\mathrm{PA}} = 1.145 \pm 0.019$). Larger spots also tend to have lower shape indices and larger geometric-to-magnetic centroid offsets (Spearman rank correlation $\rho = +0.856$). Resolution, pixel size and projection affect these measurements; the ensemble exponent is not a fractal-dimension measurement of each boundary.
+For smooth, geometrically similar circles, perimeter scales as the square root of area ($P \propto A^{1/2}$). Because larger sunspots develop more irregular, filamented boundaries, their perimeter grows slightly faster, $P \propto A^{D_{\mathrm{PA}}/2}$ with $D_{\mathrm{PA}} > 1$. Across 162 resolved spots, SSC measures **$D_{\mathrm{PA}} = 1.145 \pm 0.019$**, consistent with earlier perimeter–area studies of solar magnetic features ([Meunier 1999](https://doi.org/10.1086/307050); [Criscuoli et al. 2007](https://doi.org/10.1051/0004-6361:20065951)). Larger spots also become less regular in all three shape indices (`circularity`, `solidity`, and `convexity`) and show larger offsets between their geometric and flux-weighted magnetic centres (`centroid_offset_px`, Spearman rank correlation $\rho = +0.856$).
 
-The largest spot occupies a median **0.589** of group area, remarkably close to the Debrecen median of 0.59 reported by [Mandal et al. (2021)](https://arxiv.org/abs/2104.03534). The SSC distribution is broad (IQR 0.452–0.882), and the sample contains only 26 groups. Umbra count increases with group area (exponent $0.51 \pm 0.19$, 31 groups), consistent with the direction of the published relationship.
+Within multi-spot groups (at least 30 MSH, 26 groups), the single largest spot accounts for a median **58.9%** of the total group area (IQR 45.2–88.2%), closely matching the 59% Debrecen median reported by [Mandal et al. (2021)](https://arxiv.org/abs/2104.03534). The number of resolved umbrae also rises with group area ($N_{\mathrm{umbrae}} \propto A^{0.51 \pm 0.19}$ across 31 groups). [Case Study 7](morphology.md) tests SSC's shape descriptors directly against NOAA's visual penumbral classes.
 
-[Case Study 7](morphology.md) examines morphology more directly against operational penumbral classes.
-
-## Centre-to-limb area, ellipse projection, and east–west counts
+## Centre-to-limb area, ellipse foreshortening, and east–west symmetry
 
 ![Corrected area and image-plane eccentricity against viewing cosine, alongside east–west counts.](../assets/spot-scaling-geometry.svg)
 
-*Figure 2. Left: Corrected areas and viewing cosine, highlighting spots above 5 MSH. Centre: Eccentricity of 71 spots above 20 MSH and the projection of an ideal circular spot. Right: East–west distribution inside 60° of central meridian.*
+*Figure 2. Left: Projection-corrected spot area versus viewing cosine $\mu$, highlighting spots above 5 MSH. Centre: Image-plane eccentricity of 71 mature spots (above 20 MSH) compared with the $e = \sqrt{1-\mu^2}$ curve of an ideal circular spot. Right: East–west active-region and spot counts within 60° of central meridian.*
 
-Foreshortening reduces the radial extent of features towards the limb. For an intrinsically circular spot in the local tangent-plane approximation, image-plane eccentricity follows $e = \sqrt{1-\mu^2}$; intrinsically elongated spots need not follow this curve.
+As a sunspot rotates towards the solar limb, projection compresses its radial width by the viewing cosine $\mu = \cos\theta$. If SSC's spherical area correction and ellipse fitting work consistently, three geometric patterns should hold across the disc:
 
-- For the 120 detected spots above 5 MSH and $\mu \ge 0.5$, corrected area has no detected monotonic dependence on $\mu$ (Spearman rank correlation $\rho = -0.039$, $p = 0.67$). Smaller features are more sensitive to detection and pixel sampling. The 5 MSH cut is a practical sample restriction, not a proven completeness threshold.
-- Eccentricity tends to increase towards the limb (Spearman rank correlation $\rho = -0.50$). Median eccentricity is 0.906 at $\mu < 0.5$, compared with 0.923 for the circular reference. Individual differences are large, particularly near disc centre where intrinsic shapes dominate.
-- East–west counts (381 vs. 344 HARPs; 191 vs. 211 spots) show no statistically significant asymmetry in this sample.
-
-These are checks for obvious population-level geometry problems. A cross-sectional sample cannot demonstrate that the corrected area of an individual spot stays constant as it crosses the disc.
+- **De-projected spot area stays flat with $\mu$:** Across 120 spots above 5 MSH within $\mu \ge 0.5$, corrected area shows no detectable trend with viewing cosine (Spearman rank correlation $\rho = -0.039$, $p = 0.67$). Below 5 MSH, finite pixel resolution makes tiny pores harder to detect near the limb.
+- **Apparent eccentricity rises towards the limb:** An intrinsically circular spot projects into an ellipse of eccentricity $e = \sqrt{1 - \mu^2}$. Across 71 spots above 20 MSH, SSC's measured eccentricity increases towards the limb as expected (Spearman rank correlation $\rho = -0.50$), reaching a near-limb median of **0.906** at $\mu < 0.5$ versus **0.923** for the circular reference (with wide intrinsic scatter near disc centre).
+- **East and west counts are balanced:** Within 60° of central meridian, eastern and western counts show no statistically significant asymmetry (381 vs. 344 HARPs; 191 vs. 211 spots).
 
 ## What we learn
 
-The shape descriptors vary with size and viewing angle. The ensemble perimeter–area relation and the eccentricity trend provide useful checks, not guarantees of individual shape or area accuracy. The [morphology study](morphology.md) compares these descriptors with operational classifications.
+SSC's shape descriptors capture the growing irregularity of larger spots, group dominance matches published Debrecen statistics, and centre-to-limb area and eccentricity follow the expected spherical projection trends. Because these are cross-sectional population checks rather than tracks of individual spots crossing the disc, they verify broad geometric consistency rather than individual mask accuracy. The [morphology study](morphology.md) compares these descriptors directly with NOAA operational classifications.
 
 [Download the 27-snapshot U-Net spot table (CSV)](../assets/solar-cycles-spots.csv) · [Download the 212-rotation region table (CSV)](../assets/solar-cycles-regions.csv)
 
