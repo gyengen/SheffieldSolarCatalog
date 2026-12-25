@@ -2818,6 +2818,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#040rc1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.4.0rc1
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#040dev4" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3282,6 +3293,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#040rc1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.4.0rc1
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#040dev4" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3709,6 +3731,16 @@
 
 
 <h1 id="changes">Changes<a class="headerlink" href="#changes" title="Permanent link">&para;</a></h1>
+<h2 id="040rc1">0.4.0rc1<a class="headerlink" href="#040rc1" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Phase 2 pre-release readiness check (transition from <code>.devN</code> to PEP 440 release candidate <code>0.4.0rc1</code>):</strong></li>
+<li>Move website and repository status metadata from under development to pre-release, removing the top under-development banner from the website.</li>
+<li>Fix the stale BibTeX entry key in <code>CITATION.bib</code> (<code>@misc{ssc040rc1,</code>) to match <code>ssc.cite("bibtex")</code> and enforce key, version, and changelog consistency in CI and release workflows.</li>
+<li>Fix <code>website/build.py</code> changelog date stripping to recognise PEP 440 pre-release (<code>aN</code>, <code>bN</code>, <code>rcN</code>) and post-release suffixes in addition to <code>.devN</code>.</li>
+<li>Harden <code>.github/workflows/release.yml</code> as the GitHub-anchored release pipeline (validating PEP 440 canonical versions, changelog entry presence, lockfile and citation metadata, clean sdist/wheel packaging, bundled licence files, and full offline <code>ssc self-test --offline</code> on the built wheel before creating a GitHub Release and publishing via OIDC Trusted Publishing to TestPyPI for pre-releases or PyPI for stable releases).</li>
+<li>Add a conda-forge v1 recipe template (<code>packaging/conda-forge/recipe.yaml</code>) and maintainer publishing guide (<code>packaging/RELEASING.md</code>) covering GitHub as the single source of truth feeding TestPyPI/PyPI, Zenodo DOI archiving, and conda-forge (<code>staged-recipes</code> and <code>regro-cf-autotick-bot</code>), excluding <code>packaging/</code> from the Python sdist.</li>
+<li>No changes to scientific algorithms, measurement definitions, or catalogue schemas (<code>Schema 2.5</code>).</li>
+</ul>
 <h2 id="040dev4">0.4.0.dev4<a class="headerlink" href="#040dev4" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Complete Phase 1 numerical verification across all 91 tracked scientific parameters (<code>40</code> literature sanity checks, <code>16</code> equivalent checks, <code>35</code> numerical verifications, <code>0</code> untested):</strong></li>
