@@ -468,6 +468,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -477,34 +481,6 @@
           
   
   Verification
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-      
-        
-      
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../issues/dark-umbra-dropout/" class="md-tabs__link">
-          
-  
-  Known issues
 
         </a>
       </li>
@@ -2215,6 +2191,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2376,71 +2356,6 @@
 
                 
               
-            </ul>
-          </nav>
-        
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
-        
-          
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Known issues
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_9">
-              <span class="md-nav__icon md-icon"></span>
-              
-  
-  Known issues
-
-            </label>
-            <ul class="md-nav__list" data-md-scrollfix>
-              
                 
                   
   
@@ -2455,7 +2370,7 @@
   <span class="md-ellipsis">
     
   
-  1. Dark-umbra U-Net dropout
+  5. Dark-umbra U-Net dropout
 
     
   </span>
@@ -2482,7 +2397,7 @@
   <span class="md-ellipsis">
     
   
-  2. Limitations of magnetic field extrapolation
+  6. Limitations of magnetic field extrapolation
 
     
   </span>
@@ -2565,7 +2480,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2586,15 +2501,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_11">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2778,7 +2693,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2799,15 +2714,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_12">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_11">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2990,7 +2905,7 @@
 <p>SSC uses the <a href="https://github.com/cjing00923/Automated-Sunspot-Segmentation">reference U-Net</a> (<code>unet_model.pth</code>) to detect whole sunspots on single-channel 4096 × 4096 HMI continuum images. Repeated CPU inference on the 1 July 2023 reference observation produces deterministic whole-spot masks across all 10 numbered HARPs; independent accuracy against external annotations and the original training split remain unconfirmed (see <a href="../MODEL_RELEASE/">5. Model provenance and checks</a>).</p>
 <p>Preprocessing and tiling steps:</p>
 <ol>
-<li><strong>Prepare continuum:</strong> Rotate the 4096 × 4096 continuum image north up, apply limb-darkening correction, mask pixels beyond <span class="arithmatex">\(0.99\,R_\odot\)</span>, softly lift deep finite on-disc intensities (<span class="arithmatex">\(&lt; 0.35\,I_{\text{QS}}\)</span>) into <span class="arithmatex">\([0.25\,I_{\text{QS}},\,0.35\,I_{\text{QS}}]\)</span> on the temporary U-Net input copy (<code>soft_25_35</code>, see <a href="../issues/dark-umbra-dropout/">1. Dark-umbra U-Net dropout</a>), fill invalid off-disc pixels with <code>0.0</code>, scale to 8-bit grayscale (<code>0–255</code>), and flip vertically to match the U-Net training orientation. Raw floating-point continuum intensities used downstream for K-means and photometry are not modified.</li>
+<li><strong>Prepare continuum:</strong> Rotate the 4096 × 4096 continuum image north up, apply limb-darkening correction, mask pixels beyond <span class="arithmatex">\(0.99\,R_\odot\)</span>, softly lift deep finite on-disc intensities (<span class="arithmatex">\(&lt; 0.35\,I_{\text{QS}}\)</span>, where <span class="arithmatex">\(I_{\text{QS}}\)</span> is the on-disc median intensity) into <span class="arithmatex">\([0.25\,I_{\text{QS}},\,0.35\,I_{\text{QS}}]\)</span> on the temporary U-Net input copy (<code>soft_25_35</code>, see <a href="../issues/dark-umbra-dropout/">5. Dark-umbra U-Net dropout</a>), fill invalid (non-finite) pixels with <code>0.0</code>, scale to 8-bit greyscale (<code>0–255</code>), and flip vertically to match the U-Net training orientation. Raw floating-point continuum intensities used downstream for K-means and photometry are not modified.</li>
 <li><strong>Tiled inference &amp; blending:</strong> Tile the image with a 1024-pixel stride and 256-pixel overlap (16 tiles: 1152 × 1152 at corners, 1152 × 1280 along edges, 1280 × 1280 in the interior), merge overlapping predictions with a cosine-weighted 32-bit floating-point (<code>FP32</code>) mean, flip back, and threshold strictly at probability <span class="arithmatex">\(&gt; 0.5\)</span>. <em>(Note: SSC's cosine-weighted mean can differ slightly from the upstream maximum-merge implementation.)</em></li>
 <li><strong>HARP filtering &amp; labelling:</strong> Intersect the binary mask with finite continuum samples and <a href="../ALIGNMENT/">HARP member pixels</a> (<code>codes 33 and 34</code>) for each NOAA-numbered patch. Retain 8-connected components with <strong>at least 2 pixels</strong> and contour area <span class="arithmatex">\(&gt; 1\,\text{px}^2\)</span>.</li>
 </ol>

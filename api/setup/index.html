@@ -468,6 +468,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -477,34 +481,6 @@
           
   
   Verification
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-      
-        
-      
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../issues/dark-umbra-dropout/" class="md-tabs__link">
-          
-  
-  Known issues
 
         </a>
       </li>
@@ -2237,6 +2213,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2398,71 +2378,6 @@
 
                 
               
-            </ul>
-          </nav>
-        
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
-        
-          
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Known issues
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_9">
-              <span class="md-nav__icon md-icon"></span>
-              
-  
-  Known issues
-
-            </label>
-            <ul class="md-nav__list" data-md-scrollfix>
-              
                 
                   
   
@@ -2477,7 +2392,7 @@
   <span class="md-ellipsis">
     
   
-  1. Dark-umbra U-Net dropout
+  5. Dark-umbra U-Net dropout
 
     
   </span>
@@ -2504,7 +2419,7 @@
   <span class="md-ellipsis">
     
   
-  2. Limitations of magnetic field extrapolation
+  6. Limitations of magnetic field extrapolation
 
     
   </span>
@@ -2587,7 +2502,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2608,15 +2523,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_11">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2800,7 +2715,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2821,15 +2736,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_12">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_11">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -3048,7 +2963,7 @@
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">path</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">download_model</span><span class="p">()</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
 </span></code></pre></div>
-<p><strong>If the download fails</strong> check your network connection, disable offline mode (<code>offline=True</code> raises <code>RuntimeError</code>), or set <code>SSC_UNET_CHECKPOINT</code> to an existing verified file. A SHA-256 mismatch, non-HTTPS URL, or empty download raises <code>ValueError</code>; transfer or disk errors raise <code>OSError</code>. See <a href="../../start/install/#3-download-the-u-net-model">1. Install SSC and model</a>.</p>
+<p><strong>If the download fails</strong> check your network connection, disable offline mode (when <code>offline=True</code> is configured, <code>download_model()</code> raises <code>RuntimeError</code>), or set <code>SSC_UNET_CHECKPOINT</code> to an existing verified file. A SHA-256 mismatch, non-HTTPS URL, or empty download raises <code>ValueError</code>; transfer or disk errors raise <code>OSError</code>. See <a href="../../start/install/#3-download-the-u-net-model">1. Install SSC and model</a>.</p>
 <h2 id="ssc.check_environment">ssc.check_environment<a class="headerlink" href="#ssc.check_environment" title="Permanent link">&para;</a></h2>
 <p><strong>Check the device and weights</strong></p>
 <p><code>ssc.check_environment(device='auto')</code></p>

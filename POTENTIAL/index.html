@@ -468,6 +468,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -477,34 +481,6 @@
           
   
   Verification
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-      
-        
-      
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../issues/dark-umbra-dropout/" class="md-tabs__link">
-          
-  
-  Known issues
 
         </a>
       </li>
@@ -2215,6 +2191,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2376,71 +2356,6 @@
 
                 
               
-            </ul>
-          </nav>
-        
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
-        
-          
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Known issues
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_9">
-              <span class="md-nav__icon md-icon"></span>
-              
-  
-  Known issues
-
-            </label>
-            <ul class="md-nav__list" data-md-scrollfix>
-              
                 
                   
   
@@ -2455,7 +2370,7 @@
   <span class="md-ellipsis">
     
   
-  1. Dark-umbra U-Net dropout
+  5. Dark-umbra U-Net dropout
 
     
   </span>
@@ -2482,7 +2397,7 @@
   <span class="md-ellipsis">
     
   
-  2. Limitations of magnetic field extrapolation
+  6. Limitations of magnetic field extrapolation
 
     
   </span>
@@ -2565,7 +2480,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2586,15 +2501,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_11">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2778,7 +2693,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2799,15 +2714,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_12">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_11">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2987,7 +2902,7 @@
 <h1 id="4-magnetic-structure-and-potential-fields">4. Magnetic structure and potential fields<a class="headerlink" href="#4-magnetic-structure-and-potential-fields" title="Permanent link">&para;</a></h1>
 <p><strong>Experimental.</strong> All photospheric magnetic diagnostics and modelled coronal fields are subject to the caveats in <a href="../KNOWN_ISSUES/#scientific-validation">3. Known limitations</a>.</p>
 <p>This optional research preview estimates a local current-free (potential) magnetic field above an active region from the radial approximation to HMI line-of-sight magnetograms. Every elevated field value is a model prediction—geometric heights do not correspond to specific spectral emission layers, and fixed footprints do not trace magnetic field lines.</p>
-<p>Before selecting observations or interpreting height-dependent diagnostics, read <a href="../issues/magnetic-extrapolation/">2. Limitations of magnetic field extrapolation</a>, including the recommended viewing-angle and magnetic-complexity selection criteria.</p>
+<p>Before selecting observations or interpreting height-dependent diagnostics, read <a href="../issues/magnetic-extrapolation/">6. Limitations of magnetic field extrapolation</a>, including the recommended viewing-angle and magnetic-complexity selection criteria.</p>
 <h2 id="planar-potential-field-equations">Planar potential-field equations<a class="headerlink" href="#planar-potential-field-equations" title="Permanent link">&para;</a></h2>
 <p>In a current-free half-space above a plane, writing <span class="arithmatex">\(\mathbf{B} = -\nabla \psi\)</span> with <span class="arithmatex">\(\nabla \cdot \mathbf{B} = 0\)</span> yields Laplace's equation <span class="arithmatex">\(\nabla^2 \psi = 0\)</span>. Taking the 2D horizontal Fast Fourier Transform (FFT) of the lower-boundary vertical field <span class="arithmatex">\(B_z(x, y, 0)\)</span> with horizontal wavevector <span class="arithmatex">\(\mathbf{k} = (k_x, k_y)\)</span> and <span class="arithmatex">\(k = |\mathbf{k}|\)</span>:</p>
 <div class="arithmatex">\[
@@ -2996,7 +2911,7 @@
 \hat{B}_y(\mathbf{k}, h) = -i\,\frac{k_y}{k}\,\hat{B}_z(\mathbf{k}, h)
 \]</div>
 <p>Shorter spatial scales decay exponentially faster with height <span class="arithmatex">\(h\)</span> (in megametres, Mm). The uniform (<span class="arithmatex">\(k = 0\)</span>) vertical mode is retained and persists aloft, making results sensitive to net flux in the padded domain; self-conjugate Nyquist derivative terms are zeroed. A potential field cannot measure electric currents or free magnetic energy.</p>
-<p>For a quantitative sanity check against published potential-field studies, see <a href="../gallery/modelling/">3. Magnetic field extrapolation: Critical height and polarity separation</a>, and for configuration options see <a href="../api/types/#ssc.PotentialField"><code>ssc.PotentialField</code></a>.</p>
+<p>For a quantitative sanity check against published potential-field studies, see <a href="../gallery/modelling/">9. Magnetic field extrapolation: Critical height and polarity separation</a>, and for configuration options see <a href="../api/types/#ssc.PotentialField"><code>ssc.PotentialField</code></a>.</p>
 <h2 id="local-orthographic-grid-and-boundary-conditions">Local orthographic grid and boundary conditions<a class="headerlink" href="#local-orthographic-grid-and-boundary-conditions" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Grid &amp; context margin:</strong> SSC remaps the HARP and surrounding magnetogram onto a local west–north orthographic grid with <code>0.5 Mm</code> pixels (using the same IAU 2015 nominal solar radius <span class="arithmatex">\(R_\odot = 695.7\,\text{Mm}\)</span> as photospheric areas and fluxes), requesting up to a <code>100 Mm</code> margin on each side (including both polarities outside spots). Mask labels use nearest-neighbour interpolation; magnetic field values use bilinear interpolation. <em>(In streaming regional mode, <span class="arithmatex">\(B_{\text{LOS}}\)</span> is interpolated before radial conversion, whereas reopened prepared maps reverse that order—small interpolation differences are possible.)</em></li>
@@ -3027,7 +2942,7 @@ n(h) = -\frac{\mathrm{d}\ln \overline{B}_h(h)}{\mathrm{d}\ln h}
 </tr>
 <tr>
 <td><code>partial_context</code></td>
-<td>Less than the full <code>100 Mm</code> surrounding margin was available.</td>
+<td>One or more pixels in the remapped model boundary (ROI or surrounding context margin) were missing or excluded (e.g. off-disc or <span class="arithmatex">\(p \le 0.2\)</span>).</td>
 </tr>
 <tr>
 <td><code>model_withheld</code></td>

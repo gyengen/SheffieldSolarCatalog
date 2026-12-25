@@ -468,6 +468,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -477,34 +481,6 @@
           
   
   Verification
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-      
-        
-      
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../issues/dark-umbra-dropout/" class="md-tabs__link">
-          
-  
-  Known issues
 
         </a>
       </li>
@@ -2259,6 +2235,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2420,71 +2400,6 @@
 
                 
               
-            </ul>
-          </nav>
-        
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
-        
-          
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Known issues
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_9">
-              <span class="md-nav__icon md-icon"></span>
-              
-  
-  Known issues
-
-            </label>
-            <ul class="md-nav__list" data-md-scrollfix>
-              
                 
                   
   
@@ -2499,7 +2414,7 @@
   <span class="md-ellipsis">
     
   
-  1. Dark-umbra U-Net dropout
+  5. Dark-umbra U-Net dropout
 
     
   </span>
@@ -2526,7 +2441,7 @@
   <span class="md-ellipsis">
     
   
-  2. Limitations of magnetic field extrapolation
+  6. Limitations of magnetic field extrapolation
 
     
   </span>
@@ -2609,7 +2524,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2630,15 +2545,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_11">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2822,7 +2737,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2843,15 +2758,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_12">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_11">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -3119,7 +3034,7 @@
 <h2 id="ssc.plan">ssc.plan<a class="headerlink" href="#ssc.plan" title="Permanent link">&para;</a></h2>
 <p><strong>Check a request before running it</strong></p>
 <p><code>ssc.plan(start, end=None, **kwargs)</code></p>
-<p><strong>Returns</strong> a <code>Plan</code> object with <code>summary(seconds_per_slot=None)</code>, <code>save_config(path)</code>, and <code>run()</code>. Pass the same keyword options as <a href="#ssc.run">run</a>. Calling <code>summary()</code> previews slot counts, estimated download size, runtime estimates, and blockers without submitting exports or running inference.</p>
+<p><strong>Returns</strong> a <code>Plan</code> object with <code>summary(*, seconds_per_slot=None, benchmark=None)</code>, <code>save_config(path)</code>, and <code>run()</code>. Pass the same keyword options as <a href="#ssc.run">run</a>. Calling <code>summary()</code> previews slot counts, estimated download size, runtime estimates, and blockers without submitting exports or running inference.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">request</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">plan</span><span class="p">(</span><span class="s2">"2023-07-01 11:59:23"</span><span class="p">,</span> <span class="n">local</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">data_dir</span><span class="o">=</span><span class="s2">"hmi"</span><span class="p">)</span>
@@ -3225,7 +3140,7 @@
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">replay</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">load_config</span><span class="p">(</span><span class="s2">"first-example/run_config.json"</span><span class="p">,</span> <span class="n">out_dir</span><span class="o">=</span><span class="s2">"replay"</span><span class="p">)</span>
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">replay</span><span class="o">.</span><span class="n">summary</span><span class="p">()[</span><span class="s2">"slots"</span><span class="p">])</span>
 </span></code></pre></div>
-<p><strong>If replay is rejected</strong> check that your SSC version, source digest, and model checkpoint match the saved run. A missing file raises <code>FileNotFoundError</code> and incompatible recipes raise <code>ValueError</code>. See <a href="../../REPRODUCIBILITY/">5. Reproduce and share</a>.</p>
+<p><strong>If replay is rejected</strong> check that your SSC version, source digest, and model checkpoint match the saved run. A missing file raises <code>FileNotFoundError</code> and incompatible recipes raise <code>ValueError</code>. See <a href="../../REPRODUCIBILITY/">6. Reproduce and share</a>.</p>
 <h2 id="ssc.clear_model_cache">ssc.clear_model_cache<a class="headerlink" href="#ssc.clear_model_cache" title="Permanent link">&para;</a></h2>
 <p><strong>Release in-memory model references</strong></p>
 <p><code>ssc.clear_model_cache()</code></p>

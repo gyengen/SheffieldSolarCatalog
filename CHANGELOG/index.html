@@ -464,6 +464,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -473,34 +477,6 @@
           
   
   Verification
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-      
-        
-      
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../issues/dark-umbra-dropout/" class="md-tabs__link">
-          
-  
-  Known issues
 
         </a>
       </li>
@@ -2117,6 +2093,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2278,71 +2258,6 @@
 
                 
               
-            </ul>
-          </nav>
-        
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
-        
-          
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Known issues
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_9">
-              <span class="md-nav__icon md-icon"></span>
-              
-  
-  Known issues
-
-            </label>
-            <ul class="md-nav__list" data-md-scrollfix>
-              
                 
                   
   
@@ -2357,7 +2272,7 @@
   <span class="md-ellipsis">
     
   
-  1. Dark-umbra U-Net dropout
+  5. Dark-umbra U-Net dropout
 
     
   </span>
@@ -2384,7 +2299,7 @@
   <span class="md-ellipsis">
     
   
-  2. Limitations of magnetic field extrapolation
+  6. Limitations of magnetic field extrapolation
 
     
   </span>
@@ -2467,7 +2382,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2488,15 +2403,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_11">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2685,7 +2600,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -2706,15 +2621,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="">
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="true">
-            <label class="md-nav__title" for="__nav_12">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_11">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -3775,7 +3690,7 @@
 </ul>
 <h2 id="031dev1">0.3.1.dev1<a class="headerlink" href="#031dev1" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Fix quiet-Sun contamination in photospheric polarity inversion line (<code>pil</code>, <code>pil_length_mm</code>, <code>h10_mm</code>, <code>h15_mm</code>, <code>h20_mm</code>) and active-region centroid (<code>polarity_separation_mm</code>, <code>tilt_deg</code>) diagnostics in <code>ssc.potential.structure</code>: restrict active PIL detection and photospheric polarity centroids to the mesoscale active magnetic region (<code>|B_smooth| &gt;= 100 G</code> after <span class="arithmatex">\(\sigma = 5\,\mathrm{Mm}\)</span> Gaussian smoothing, using the convex hull of active opposite-polarity flux as the PIL domain). Quiet-Sun noise outside the active group no longer generates spurious zero-crossings that inflate <code>pil_length_mm</code> or bias <code>h15_mm</code> upward; unipolar or quiet-Sun patches now cleanly report <code>no_pil</code> and <code>NaN</code> separation. Full-ROI <code>flux_imbalance</code> and fine-scale (<code>\sigma = 1 Mm</code>, <span class="arithmatex">\(|\nabla_h B_z| \ge 50\,\mathrm{G/Mm}\)</span>) strong-PIL metrics (<code>strong_pil_length_mm</code>, <code>near_strong_pil_flux_mx</code>) are preserved.</li>
+<li>Fix quiet-Sun contamination in photospheric polarity inversion line (<code>pil</code>, <code>pil_length_mm</code>, <code>h10_mm</code>, <code>h15_mm</code>, <code>h20_mm</code>) and active-region centroid (<code>polarity_separation_mm</code>, <code>tilt_deg</code>) diagnostics in <code>ssc.potential.structure</code>: restrict active PIL detection and photospheric polarity centroids to the mesoscale active magnetic region (<code>|B_smooth| &gt;= 100 G</code> after <span class="arithmatex">\(\sigma = 5\,\mathrm{Mm}\)</span> Gaussian smoothing, using the convex hull of active opposite-polarity flux as the PIL domain). Quiet-Sun noise outside the active group no longer generates spurious zero-crossings that inflate <code>pil_length_mm</code> or bias <code>h15_mm</code> upward; unipolar or quiet-Sun patches now cleanly report <code>no_pil</code> and <code>NaN</code> separation. Full-ROI <code>flux_imbalance</code> and fine-scale (<span class="arithmatex">\(\sigma = 1\,\mathrm{Mm}\)</span>, <span class="arithmatex">\(|\nabla_h B_z| \ge 50\,\mathrm{G/Mm}\)</span>) strong-PIL metrics (<code>strong_pil_length_mm</code>, <code>near_strong_pil_flux_mx</code>) are preserved.</li>
 <li>Add unit and analytic buried-monopole regression tests for active-region PIL detection, quiet-Sun/unipolar rejection, and noise invariance in <code>tests/magnetic_modelling/test_potential_field.py</code>.</li>
 <li>Update Case Study 3 (<code>docs/gallery/modelling.md</code>), <code>docs/POTENTIAL.md</code>, and <code>docs/DATA_DICTIONARY.md</code> to use native SSC <code>0.3.1.dev1</code> <code>polarity_separation_mm</code>, <code>decay_index</code>, and <code>h15_mm</code> outputs directly against published critical-height relationships.</li>
 <li>Add <strong>5. Parameter validation</strong> (<code>docs/verification/parameters.md</code>) under Verification to track literature sanity checks and numerical verification across all 70 catalogue measurement columns and 36 optional potential-field parameters.</li>

@@ -468,6 +468,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -477,34 +481,6 @@
           
   
   Verification
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-      
-        
-      
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../issues/dark-umbra-dropout/" class="md-tabs__link">
-          
-  
-  Known issues
 
         </a>
       </li>
@@ -2121,6 +2097,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2376,71 +2356,6 @@
 
                 
               
-            </ul>
-          </nav>
-        
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
-        
-          
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Known issues
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_9">
-              <span class="md-nav__icon md-icon"></span>
-              
-  
-  Known issues
-
-            </label>
-            <ul class="md-nav__list" data-md-scrollfix>
-              
                 
                   
   
@@ -2455,7 +2370,7 @@
   <span class="md-ellipsis">
     
   
-  1. Dark-umbra U-Net dropout
+  5. Dark-umbra U-Net dropout
 
     
   </span>
@@ -2482,7 +2397,7 @@
   <span class="md-ellipsis">
     
   
-  2. Limitations of magnetic field extrapolation
+  6. Limitations of magnetic field extrapolation
 
     
   </span>
@@ -2565,7 +2480,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2586,15 +2501,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_11">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2778,7 +2693,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2799,15 +2714,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_12">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_11">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2988,7 +2903,7 @@
 <p>Run <code>ssc self-test</code> to check your own installation (<code>--offline</code> skips acquisition; <code>--refresh</code> requests a fresh JSOC export) and open the generated <code>report.html</code>. See the <a href="../verification/">Verification overview</a> for what the evidence covers and its limits.</p>
 <h2 id="verification-by-objective">Verification by objective<a class="headerlink" href="#verification-by-objective" title="Permanent link">&para;</a></h2>
 <blockquote>
-<p><strong>Snapshot note:</strong> The recorded installed-wheel results below are from <strong>SSC <code>0.2.0.dev14</code></strong> (164 cases across 7 objectives and 14 modules). Subsequent updates refined umbral separation to 15% relative contrast (<code>0.2.0.dev18</code>), added <code>ssc.download_model()</code> verification (<code>0.2.0.dev20</code>), removed the optional AGPL-3.0 YOLO check (<code>0.2.0.dev22</code>), added regression checks for indexed CUDA potential-field routing, magnetic column selection, and <code>resume()</code> preference handling (<code>0.2.0.dev23</code>), added active-region PIL/flux noise-invariance and soft umbral-floor checks (<code>0.3.1.dev1</code>–<code>0.3.2.dev1</code>), and completed Phase 1 numerical verification across all 91 tracked scientific parameters—adding statistical moments, magnetic centroids/offsets, controlled neural probability diagnostics, and isolated + analytical potential-field profile checks (<code>0.4.0.dev4</code>, bringing the current suite to <strong>174 cases</strong>: 6 environment, 7 acquisition, 49 geometry, 20 segmentation, 24 measurements, 21 magnetic modelling, and 47 reliability cases). Run <code>ssc self-test</code> on your machine to verify the installed version directly.</p>
+<p><strong>Snapshot note:</strong> The recorded installed-wheel results below are from <strong>SSC <code>0.2.0.dev14</code></strong> (164 cases across 7 objectives and 14 modules). Subsequent updates refined umbral separation to 15% relative contrast (<code>0.2.0.dev18</code>), added <code>ssc.download_model()</code> verification (<code>0.2.0.dev20</code>), removed the optional AGPL-3.0 YOLO check (<code>0.2.0.dev22</code>), added regression checks for indexed CUDA potential-field routing, magnetic column selection, and <code>resume()</code> preference handling (<code>0.2.0.dev23</code>), added soft umbral-floor checks (<code>0.2.0.dev28</code>), added active-region PIL and flux noise-invariance checks (<code>0.3.1.dev1</code>–<code>0.3.2.dev1</code>), and completed Phase 1 numerical verification across all 91 tracked scientific parameters—adding statistical moments, magnetic centroids/offsets, controlled neural probability diagnostics, and isolated + analytical potential-field profile checks (<code>0.4.0.dev4</code>, bringing the current suite to <strong>174 cases</strong>: 6 environment, 7 acquisition, 49 geometry, 20 segmentation, 24 measurements, 21 magnetic modelling, and 47 reliability cases). Run <code>ssc self-test</code> on your machine to verify the installed version directly.</p>
 </blockquote>
 <p>Both recorded runs used Python 3.12.16 on Linux with CPU PyTorch and PyArrow. Neither had failures, blocked cases, or execution errors.</p>
 <table>
@@ -3072,7 +2987,7 @@
 <h2 id="interpretation">Interpretation<a class="headerlink" href="#interpretation" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>How cases are counted:</strong> The seven objectives span 14 modules; parameterised inputs count separately. A skip means that a case did not run in that environment (for example, CUDA checks on a CPU machine). Acceptance criteria and measured values are recorded in <code>report.html</code> and <code>report.json</code> (64 recorded measurements in the local HMI run).</li>
-<li><strong>Local HMI + weights run:</strong> Used the original 1 July 2023 12:00 TAI continuum image, magnetogram, and 17 HARP bitmaps. All 50 geometry cases passed, including full-resolution registration within 0.5 pixel, area comparisons at five disc positions with absolute relative differences below <span class="arithmatex">\(10^{-4}\)</span>, and exact replay. The 8 skips were 5 network stages and 3 CUDA checks. The published U-Net checkpoint passed SHA-256 verification, strict loading, and a CPU forward pass on a controlled 64 × 64 ramp (exercised separately from the HMI geometry checks).</li>
+<li><strong>Local HMI + weights run:</strong> Used the original 1 July 2023 12:00 TAI continuum image, magnetogram, and 17 HARP bitmaps. All 50 geometry cases in the <code>dev14</code> run passed, including full-resolution registration within 0.5 pixel, area comparisons at five disc positions with absolute relative differences below <span class="arithmatex">\(10^{-4}\)</span>, and exact replay. The 8 skips were 5 network stages and 3 CUDA checks. The published U-Net checkpoint passed SHA-256 verification, strict loading, and a CPU forward pass on a controlled 64 × 64 ramp (exercised separately from the HMI geometry checks).</li>
 <li><strong>Fresh JSOC export and base install:</strong> A separately retrieved JSOC export reproduced all 19 decoded arrays (including NaN positions) and selected headers (<code>155</code> passed, <code>9</code> skipped, <code>0</code> failed; exact byte-hash replay was skipped because file hashes differed). A negative control perturbing <code>CRLN_OBS</code> by 0.25° in a disposable HARP bitmap failed the metadata check while keeping its pixel digest. A minimal offline install without PyTorch or PyArrow recorded <code>142</code> passed, <code>22</code> skipped, and <code>0</code> failed.</li>
 <li><strong>Scope:</strong> These results establish numerical consistency and reproducibility on controlled inputs and one archived observation. Observational completeness and trained-model accuracy require independent validation.</li>
 </ul>
@@ -3080,7 +2995,7 @@
 <p>The earlier <code>dev8</code> geometry study compared the local spherical Jacobian and spherical-corner area estimators on five 32 × 32 HMI patches. Their relative differences were below 0.0005%, whereas the retired gradient-product estimator differed by +22.40% at latitude 35.21° and +199.39% at latitude 70.42°. Across ten numbered HARP footprints, the largest total-area difference between the two corrected estimators was 0.0141%. These are historical geometry checks, not independent segmentation validation or new release results. See the <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/ec0307afe2e93eb0370914c344f6f221621c9867/docs/VALIDATION.md">original geometry evidence</a> for the formulae and inputs.</p>
 <h2 id="verification-artefacts">Verification artefacts<a class="headerlink" href="#verification-artefacts" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Current repository records:</strong> <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/test-results/verification.json">Combined JSON</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/test-results/suites-offline.xml">Offline JUnit</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/test-results/suites-hmi.xml">Local HMI JUnit</a></li>
+<li><strong>Recorded snapshot artefacts (<code>0.2.0.dev14</code>):</strong> <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/test-results/verification.json">Combined JSON</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/test-results/suites-offline.xml">Offline JUnit</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/test-results/suites-hmi.xml">Local HMI JUnit</a></li>
 <li><strong>Historical archives:</strong> <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/01b4c732b8b857da61ffe167bc7362d22e0b1ad1/test-results/cases.md">Case index</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/01b4c732b8b857da61ffe167bc7362d22e0b1ad1/test-results/verification.md">Detailed acquisition notes</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/tree/ec0307afe2e93eb0370914c344f6f221621c9867/test-results/archive/">Earlier verification reports</a></li>
 </ul>
 

@@ -468,6 +468,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -477,34 +481,6 @@
           
   
   Verification
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-      
-        
-      
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../issues/dark-umbra-dropout/" class="md-tabs__link">
-          
-  
-  Known issues
 
         </a>
       </li>
@@ -2121,6 +2097,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2398,71 +2378,6 @@
 
                 
               
-            </ul>
-          </nav>
-        
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
-        
-          
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Known issues
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_9">
-              <span class="md-nav__icon md-icon"></span>
-              
-  
-  Known issues
-
-            </label>
-            <ul class="md-nav__list" data-md-scrollfix>
-              
                 
                   
   
@@ -2477,7 +2392,7 @@
   <span class="md-ellipsis">
     
   
-  1. Dark-umbra U-Net dropout
+  5. Dark-umbra U-Net dropout
 
     
   </span>
@@ -2504,7 +2419,7 @@
   <span class="md-ellipsis">
     
   
-  2. Limitations of magnetic field extrapolation
+  6. Limitations of magnetic field extrapolation
 
     
   </span>
@@ -2587,7 +2502,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2608,15 +2523,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_11">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2800,7 +2715,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2821,15 +2736,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_12">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_11">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -3076,14 +2991,14 @@
 <li><strong>Active-region scope:</strong> Only NOAA-numbered HARPs are processed; unnumbered HARPs are ignored. SSC has no instance-separation network for merged adjoining spots and no scientifically validated minimum spot-size cutoff beyond the contour-area floor.</li>
 </ul>
 <h2 id="preprocessing-and-intensity-sensitivity">Preprocessing and intensity sensitivity<a class="headerlink" href="#preprocessing-and-intensity-sensitivity" title="Permanent link">&para;</a></h2>
-<p>The U-Net uses per-image min/max scaling and can be sensitive to extreme pixel values. The <a href="../MODEL_CARD/#umbra-separation">15% relative-contrast K-means check</a> uses only each individual spot's intensities, so intensity gradients or outliers can create apparent splits while small cores can lose contrast through spatial averaging. Report the <code>unsplit</code> fraction by spot size and disc position in population studies.</p>
+<p>The U-Net uses per-image min/max scaling and can be sensitive to extreme pixel values. In very dark umbral cores, the unmodified U-Net can confuse dark pixels with black off-disc space; SSC mitigates this via the <code>soft_25_35</code> inference input uplift (see <a href="../issues/dark-umbra-dropout/">5. Dark-umbra U-Net dropout</a> for root cause, empirical audit, and standalone-weight caveats). The <a href="../MODEL_CARD/#umbra-separation">15% relative-contrast K-means check</a> uses only each individual spot's intensities, so intensity gradients or outliers can create apparent splits while small cores can lose contrast through spatial averaging. Report the <code>unsplit</code> fraction by spot size and disc position in population studies.</p>
 <h2 id="geometry-and-magnetic-field-conventions">Geometry and magnetic field conventions<a class="headerlink" href="#geometry-and-magnetic-field-conventions" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Carrington longitude:</strong> SSC corrects SDO's observer-longitude parallax (<code>HGLN_OBS</code>) via <span class="arithmatex">\((\text{lcm\_deg} - \text{HGLN\_OBS} + \text{CRLN\_OBS}) \bmod 360^\circ\)</span>, matching SunPy's <code>HeliographicCarrington</code> frame (see <a href="../science/measurements/#interpret-the-coordinates">3. Area, coordinates, and magnetic flux</a>). Record the observation timestamp and coordinate convention when comparing external catalogues.</li>
 <li><strong>Solar radius convention:</strong> Physical areas (<code>area_km2</code>), magnetic fluxes, and orthographic potential-field grids all use the IAU 2015 nominal solar radius (<span class="arithmatex">\(695{,}700\,\text{km}\)</span>, recorded in <code>AREARAD</code> and <code>solar_radius_km</code>), while WCS pixel-to-sky transforms use each FITS header's <code>RSUN_REF</code> (<code>696,000 km</code> for HMI). Expect a <code>0.086%</code> difference in <code>area_km2</code> and flux compared with <code>696,000 km</code> catalogues such as HMI SHARP (<code>area_msh</code> and <code>area_deg2</code> are radius-independent).</li>
 <li><strong>Magnetic projection:</strong> Line-of-sight-to-radial conversion uses a parallel-ray approximation (<span class="arithmatex">\(p\)</span>) at each pixel, while the finite-distance centroid cosine (<span class="arithmatex">\(\mu\)</span>) is stored separately (see <a href="../science/measurements/#from-the-los-magnetogram-to-flux">3. Area, coordinates, and magnetic flux</a>). In mature sunspots (<span class="arithmatex">\(\ge 20\,\text{MSH}\)</span>), the <span class="arithmatex">\(1/\mu\)</span> factor over-corrects inclined penumbral fields away from disc centre (<span class="arithmatex">\(\rho = -0.63\)</span> between <span class="arithmatex">\(\mu\)</span> and <span class="arithmatex">\(\Phi/A\)</span> in <a href="../gallery/spot-scaling/">Case Study 5</a>); restrict spot-mask radial-flux comparisons to near disc centre (<span class="arithmatex">\(\mu \ge 0.8\)</span>).</li>
 </ul>
-<p>For practical observation selection, temporal studies and the limits of potential fields in complex or flaring active regions, see <a href="../issues/magnetic-extrapolation/">2. Limitations of magnetic field extrapolation</a>.</p>
+<p>For practical observation selection, temporal studies and the limits of potential fields in complex or flaring active regions, see <a href="../issues/magnetic-extrapolation/">6. Limitations of magnetic field extrapolation</a>.</p>
 <h2 id="what-remains-to-be-tested">What remains to be tested<a class="headerlink" href="#what-remains-to-be-tested" title="Permanent link">&para;</a></h2>
 <p>The <a href="../guide/analyse/">reference measurements</a> demonstrate a single exposure (1 July 2023) and cannot establish completeness, false-detection rates, or population biases. Evaluate those separately against independent annotations across spot sizes, viewing angles, and active regions, keeping unresolved (<code>unsplit</code>) detections distinct from missed detections and noting how reference catalogues treat pores and shared penumbrae.</p>
 <p>See <a href="../VERIFICATION/#interpretation">1. Verification results</a> for the scope of recorded checks and <a href="../TESTING/">2. Running the test suite</a> to inspect skipped checks on your machine.</p>

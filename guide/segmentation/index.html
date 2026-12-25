@@ -468,6 +468,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -477,34 +481,6 @@
           
   
   Verification
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-      
-        
-      
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../issues/dark-umbra-dropout/" class="md-tabs__link">
-          
-  
-  Known issues
 
         </a>
       </li>
@@ -2254,6 +2230,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2415,71 +2395,6 @@
 
                 
               
-            </ul>
-          </nav>
-        
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
-        
-          
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Known issues
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_9">
-              <span class="md-nav__icon md-icon"></span>
-              
-  
-  Known issues
-
-            </label>
-            <ul class="md-nav__list" data-md-scrollfix>
-              
                 
                   
   
@@ -2494,7 +2409,7 @@
   <span class="md-ellipsis">
     
   
-  1. Dark-umbra U-Net dropout
+  5. Dark-umbra U-Net dropout
 
     
   </span>
@@ -2521,7 +2436,7 @@
   <span class="md-ellipsis">
     
   
-  2. Limitations of magnetic field extrapolation
+  6. Limitations of magnetic field extrapolation
 
     
   </span>
@@ -2604,7 +2519,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2625,15 +2540,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_11">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2817,7 +2732,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2838,15 +2753,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_12">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_11">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -3228,7 +3143,7 @@
 <ul>
 <li><strong>Continuum</strong> shows corrected intensity from SDO/HMI.</li>
 <li><strong>Magnetogram</strong> uses the separately downloaded SHARP vector radial field, <code>Br</code>. The SSC cutout in the code above instead estimates the radial field from the line-of-sight measurement.</li>
-<li><strong>Segmentation</strong> shows umbrae in yellow, penumbrae in turquoise and unsplit spots in purple. A dark gap appears inside the largest umbra on 1 July around 17:00 UTC in this pre-<code>dev28</code> movie; the continuum remains dark there. See <a href="../../issues/dark-umbra-dropout/">1. Dark-umbra U-Net dropout</a> for the root cause and the <code>soft_25_35</code> mitigation introduced in <code>0.2.0.dev28</code>.</li>
+<li><strong>Segmentation</strong> shows umbrae in yellow, penumbrae in turquoise and unsplit spots in purple. A dark gap appears inside the largest umbra on 1 July around 17:00 UTC in this pre-<code>dev28</code> movie; the continuum remains dark there. See <a href="../../issues/dark-umbra-dropout/">5. Dark-umbra U-Net dropout</a> for the root cause and the <code>soft_25_35</code> mitigation introduced in <code>0.2.0.dev28</code>.</li>
 </ul>
 <p>Each observation lasts one sixth of a second. The sampling interval changes from six hours to one hour on 1 July at 00:00 TAI. The movie therefore covers less solar time per second after that point. Timestamps show nominal record times converted to UTC.</p>
 <p><em>Observations courtesy of NASA/SDO and the HMI science team.</em></p>

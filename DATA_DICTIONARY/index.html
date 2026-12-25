@@ -468,6 +468,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -477,34 +481,6 @@
           
   
   Verification
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-      
-        
-      
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../issues/dark-umbra-dropout/" class="md-tabs__link">
-          
-  
-  Known issues
 
         </a>
       </li>
@@ -2359,6 +2335,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2520,71 +2500,6 @@
 
                 
               
-            </ul>
-          </nav>
-        
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
-        
-          
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Known issues
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_9">
-              <span class="md-nav__icon md-icon"></span>
-              
-  
-  Known issues
-
-            </label>
-            <ul class="md-nav__list" data-md-scrollfix>
-              
                 
                   
   
@@ -2599,7 +2514,7 @@
   <span class="md-ellipsis">
     
   
-  1. Dark-umbra U-Net dropout
+  5. Dark-umbra U-Net dropout
 
     
   </span>
@@ -2626,7 +2541,7 @@
   <span class="md-ellipsis">
     
   
-  2. Limitations of magnetic field extrapolation
+  6. Limitations of magnetic field extrapolation
 
     
   </span>
@@ -2709,7 +2624,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2730,15 +2645,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_11">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2922,7 +2837,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2943,15 +2858,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_12">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_11">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -3403,7 +3318,7 @@
 </table>
 <p>Coverage rows record these diagnostic fields:</p>
 <ul>
-<li><strong>Timestamp columns:</strong> In SQLite <code>coverage</code> and exported <code>coverage.csv</code>, the columns are named <code>slot</code> (requested UTC) and <code>actual</code> (matched continuum exposure). In Python, <code>catalog.coverage()</code> renames them to <code>requested_utc</code> and <code>time_utc</code> and appends <code>regions</code>, <code>measurements</code>, and <code>device</code>.</li>
+<li><strong>Timestamp columns:</strong> In SQLite <code>coverage</code> and <code>coverage.csv</code> (written by <code>CatalogIndex.export()</code>), the columns are named <code>slot</code> (requested UTC) and <code>actual</code> (matched continuum exposure). In Python, <code>catalog.coverage()</code> renames them to <code>requested_utc</code> and <code>time_utc</code> and appends <code>regions</code>, <code>measurements</code>, and <code>device</code>.</li>
 <li><strong><code>flags</code>:</strong> JSON list of HMI FITS header warnings. The default <code>quality="flag"</code> policy records nonzero or unknown <code>QUALITY</code> and nonzero <code>ARM_QUAL</code>; <code>quality="strict"</code> rejects those slots as <code>rejected_quality</code> (missing <code>ARM_QUAL</code> alone is allowed).</li>
 <li><strong><code>stage</code> / <code>reason</code> / <code>stale</code>:</strong> Failure stage and message (<code>catalog_metadata.json</code> stores <code>reason</code> as <code>error</code>). <code>stale=1</code> preserves a prior result after an unsuccessful retry.</li>
 <li><strong>HARP completeness:</strong> Partial HARP lists can be indistinguishable from complete downloads without an independent JSOC record census.</li>
@@ -3730,7 +3645,7 @@
 </tr>
 <tr>
 <td><code>valid_fraction</code>, <code>context_fraction</code></td>
-<td>Usable boundary pixel fraction inside the region footprint and in the surrounding context margin.</td>
+<td>Usable boundary pixel fraction inside the region footprint and across the full remapped model boundary (footprint plus surrounding context margin), respectively.</td>
 </tr>
 <tr>
 <td><code>latitude_deg</code>, <code>longitude_deg</code>, <code>step_mm</code></td>

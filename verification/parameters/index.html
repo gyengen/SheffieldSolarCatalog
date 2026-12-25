@@ -468,6 +468,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -477,34 +481,6 @@
           
   
   Verification
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-      
-      
-        
-      
-        
-      
-    
-    
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../issues/dark-umbra-dropout/" class="md-tabs__link">
-          
-  
-  Known issues
 
         </a>
       </li>
@@ -2121,6 +2097,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -2498,71 +2478,6 @@
 
                 
               
-            </ul>
-          </nav>
-        
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
-        
-          
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  Known issues
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_9">
-              <span class="md-nav__icon md-icon"></span>
-              
-  
-  Known issues
-
-            </label>
-            <ul class="md-nav__list" data-md-scrollfix>
-              
                 
                   
   
@@ -2577,7 +2492,7 @@
   <span class="md-ellipsis">
     
   
-  1. Dark-umbra U-Net dropout
+  5. Dark-umbra U-Net dropout
 
     
   </span>
@@ -2604,7 +2519,7 @@
   <span class="md-ellipsis">
     
   
-  2. Limitations of magnetic field extrapolation
+  6. Limitations of magnetic field extrapolation
 
     
   </span>
@@ -2687,7 +2602,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2708,15 +2623,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_11">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -2900,7 +2815,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2921,15 +2836,15 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
         
-          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
-            <label class="md-nav__title" for="__nav_12">
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_11">
               <span class="md-nav__icon md-icon"></span>
               
   
@@ -3233,7 +3148,7 @@
 <p>Internal schema definitions, pipeline configuration labels, and data-completeness bookkeeping fields are excluded from the parameter tables below (they remain covered by automated schema and unit tests in <a href="../../VERIFICATION/">1. Verification results</a>):</p>
 <ul>
 <li><strong>Catalogue schema, flags, and completeness (<code>14</code> of <code>69</code> columns in <code>ssc.output_columns("all")</code>):</strong> <code>spot_key</code>, <code>feature_id</code>, <code>obs_type</code>, <code>quantity</code>, <code>unit</code>, <code>feature</code>, <code>spot_id</code>, <code>parent_spot_id</code>, <code>area_method</code>, <code>touches_boundary</code>, <code>quality_flags</code>, <code>n_valid</code>, <code>valid_fraction</code>, <code>flux_valid_fraction</code>.</li>
-<li><strong>Optional model configuration and completeness (<code>4</code> fields):</strong> <code>magnetic_structure.step_mm</code>, <code>magnetic_structure.valid_fraction</code>, <code>magnetic_structure.context_fraction</code>, and <code>decay_index.height_mm</code> (alongside the table keys, <code>device</code>, and <code>quality_flags</code> already omitted from the model summaries).</li>
+<li><strong>Optional model configuration and completeness (<code>6</code> fields):</strong> <code>magnetic_structure.step_mm</code>, <code>magnetic_structure.valid_fraction</code>, <code>magnetic_structure.context_fraction</code>, <code>potential_field.height_mm</code>, <code>potential_field.n_pixels</code>, and <code>decay_index.height_mm</code> (alongside the table keys, <code>device</code>, and <code>quality_flags</code> already omitted from the model summaries).</li>
 </ul>
 <p>Numerical verification, equivalent checks, and literature sanity checks serve distinct, complementary roles. A parameter with a known mathematical definition or governing equation is appropriately verified numerically against analytical solutions and controlled inputs, whereas empirical solar relationships and cross-catalogue comparisons are evaluated in the <a href="../../gallery/">case studies</a>.</p>
 <h2 id="evidence-levels">Evidence levels<a class="headerlink" href="#evidence-levels" title="Permanent link">&para;</a></h2>
@@ -3336,7 +3251,7 @@
 <td><code>time</code></td>
 <td>Literature sanity check</td>
 <td><a href="../../gallery/noaa-13354/">Case Study 4</a>, <a href="../../gallery/noaa-13354-growth/">3</a>, <a href="../../gallery/flux-scaling/">10</a>, <a href="../../gallery/solar-cycles/">1</a>, <a href="../../gallery/cross-catalog/">2</a></td>
-<td>Exposure UTC timestamp (<code>DATE-OBS</code>) matched within <code>0.01 min</code> against Debrecen HMIDD (<span class="arithmatex">\(N = 17\)</span>) and aligned across Debrecen DPD, NOAA SRS, WDC-SILSO, and HMI SHARP.</td>
+<td>Exposure UTC timestamp (<code>DATE-OBS</code>) matched with a median offset of <code>0.0 min</code> against Debrecen HMIDD (<span class="arithmatex">\(N = 17\)</span>) and aligned across Debrecen DPD, NOAA SRS, WDC-SILSO, and HMI SHARP.</td>
 </tr>
 <tr>
 <td><code>noaa</code></td>
@@ -3379,7 +3294,7 @@
 <td><code>lon_deg</code></td>
 <td>Literature sanity check</td>
 <td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/cross-catalog/">Case Study 2</a></td>
-<td>Observer-corrected Carrington longitude agrees with SunPy (<code>-0.0034°</code> SDO parallax) and independently with Debrecen HMIDD at <code>0.01 min</code> cadence (<code>+0.17°</code> median, <code>0.32°</code> MAD, <span class="arithmatex">\(N = 17\)</span>), DPD (<code>+0.29°</code>, <code>0.45°</code> MAD, <span class="arithmatex">\(N = 26\)</span>), and NOAA SRS (<code>-0.28°</code>, <code>1.36°</code> MAD, <span class="arithmatex">\(N = 61\)</span>); modest matched sample, with <code>3°–4°</code> grouping-boundary shifts on 3 dispersed HMIDD groups.</td>
+<td>Observer-corrected Carrington longitude agrees with SunPy (<code>-0.0034°</code> SDO parallax) and independently with Debrecen HMIDD at <code>0.0 min</code> median time offset (<code>+0.17°</code> median, <code>0.32°</code> MAD, <span class="arithmatex">\(N = 17\)</span>), DPD (<code>+0.29°</code>, <code>0.45°</code> MAD, <span class="arithmatex">\(N = 26\)</span>), and NOAA SRS (<code>-0.28°</code>, <code>1.36°</code> MAD, <span class="arithmatex">\(N = 61\)</span>); modest matched sample, with <code>3°–4°</code> grouping-boundary shifts on 3 dispersed HMIDD groups.</td>
 </tr>
 <tr>
 <td><code>lcm_deg</code></td>
@@ -3506,7 +3421,7 @@
 <td><code>circularity</code></td>
 <td>Literature sanity check</td>
 <td><a href="../../gallery/spot-geometry/">Case Study 6</a>, <a href="../../gallery/morphology/">7</a></td>
-<td>Shows a group-level difference between independent NOAA/SWPC McIntosh symmetric (<code>s/h</code>) from asymmetric (<code>a/k</code>) penumbrae after controlling for spot area and <span class="arithmatex">\(\mu\)</span> (<span class="arithmatex">\(\Delta_{\mathrm{asym}} = -0.155 \pm 0.041\)</span>, OLS <span class="arithmatex">\(p = 2.6 \times 10^{-4}\)</span>, HC3 <span class="arithmatex">\(p = 3.6 \times 10^{-4}\)</span>, <span class="arithmatex">\(N = 78\)</span>; residual AUC <code>0.726</code>) and varies across Hale classes <span class="arithmatex">\(\alpha \rightarrow \beta \rightarrow \beta\gamma \rightarrow \delta\)</span> (<span class="arithmatex">\(H = 21.9\)</span>, <span class="arithmatex">\(p = 6.8 \times 10^{-5}\)</span>, <span class="arithmatex">\(N = 106\)</span>).</td>
+<td>Shows a group-level difference between independent NOAA/SWPC McIntosh symmetric (<code>s/h</code>) and asymmetric (<code>a/k</code>) penumbrae after controlling for spot area and <span class="arithmatex">\(\mu\)</span> (<span class="arithmatex">\(\Delta_{\mathrm{asym}} = -0.155 \pm 0.041\)</span>, OLS <span class="arithmatex">\(p = 2.6 \times 10^{-4}\)</span>, HC3 <span class="arithmatex">\(p = 3.6 \times 10^{-4}\)</span>, <span class="arithmatex">\(N = 78\)</span>; residual AUC <code>0.726</code>) and varies across Hale classes <span class="arithmatex">\(\alpha \rightarrow \beta \rightarrow \beta\gamma \rightarrow \delta\)</span> (<span class="arithmatex">\(H = 21.9\)</span>, <span class="arithmatex">\(p = 6.8 \times 10^{-5}\)</span>, <span class="arithmatex">\(N = 106\)</span>).</td>
 </tr>
 <tr>
 <td><code>eccentricity</code></td>
@@ -3542,13 +3457,13 @@
 <td><code>solidity</code></td>
 <td>Literature sanity check</td>
 <td><a href="../../gallery/spot-geometry/">Case Study 6</a>, <a href="../../gallery/morphology/">7</a></td>
-<td>Shows a group-level difference between McIntosh symmetric (<code>s/h</code>) from asymmetric (<code>a/k</code>) penumbrae after controlling for area and <span class="arithmatex">\(\mu\)</span> (<span class="arithmatex">\(\Delta_{\mathrm{asym}} = -0.063 \pm 0.018\)</span>, OLS <span class="arithmatex">\(p = 8.7 \times 10^{-4}\)</span>, HC3 <span class="arithmatex">\(p = 1.2 \times 10^{-3}\)</span>, <span class="arithmatex">\(N = 78\)</span>; less size-sensitive within mature penumbrae than <code>circularity</code> or <code>convexity</code>) and varies across Hale classes <span class="arithmatex">\(\alpha \rightarrow \beta \rightarrow \beta\gamma \rightarrow \delta\)</span> (<span class="arithmatex">\(H = 18.1\)</span>, <span class="arithmatex">\(p = 4.1 \times 10^{-4}\)</span>, <span class="arithmatex">\(N = 106\)</span>).</td>
+<td>Shows a group-level difference between McIntosh symmetric (<code>s/h</code>) and asymmetric (<code>a/k</code>) penumbrae after controlling for area and <span class="arithmatex">\(\mu\)</span> (<span class="arithmatex">\(\Delta_{\mathrm{asym}} = -0.063 \pm 0.018\)</span>, OLS <span class="arithmatex">\(p = 8.7 \times 10^{-4}\)</span>, HC3 <span class="arithmatex">\(p = 1.2 \times 10^{-3}\)</span>, <span class="arithmatex">\(N = 78\)</span>; less size-sensitive within mature penumbrae than <code>circularity</code> or <code>convexity</code>) and varies across Hale classes <span class="arithmatex">\(\alpha \rightarrow \beta \rightarrow \beta\gamma \rightarrow \delta\)</span> (<span class="arithmatex">\(H = 18.1\)</span>, <span class="arithmatex">\(p = 4.1 \times 10^{-4}\)</span>, <span class="arithmatex">\(N = 106\)</span>).</td>
 </tr>
 <tr>
 <td><code>convexity</code></td>
 <td>Literature sanity check</td>
 <td><a href="../../gallery/spot-geometry/">Case Study 6</a>, <a href="../../gallery/morphology/">7</a></td>
-<td>Shows a group-level difference between McIntosh symmetric (<code>s/h</code>) from asymmetric (<code>a/k</code>) penumbrae after controlling for area and <span class="arithmatex">\(\mu\)</span> (<span class="arithmatex">\(\Delta_{\mathrm{asym}} = -0.090 \pm 0.023\)</span>, OLS <span class="arithmatex">\(p = 2.6 \times 10^{-4}\)</span>, HC3 <span class="arithmatex">\(p = 3.5 \times 10^{-4}\)</span>, <span class="arithmatex">\(N = 78\)</span>; residual AUC <code>0.734</code>) and varies across Hale classes <span class="arithmatex">\(\alpha \rightarrow \beta \rightarrow \beta\gamma \rightarrow \delta\)</span> (<span class="arithmatex">\(H = 21.2\)</span>, <span class="arithmatex">\(p = 9.5 \times 10^{-5}\)</span>, <span class="arithmatex">\(N = 106\)</span>).</td>
+<td>Shows a group-level difference between McIntosh symmetric (<code>s/h</code>) and asymmetric (<code>a/k</code>) penumbrae after controlling for area and <span class="arithmatex">\(\mu\)</span> (<span class="arithmatex">\(\Delta_{\mathrm{asym}} = -0.090 \pm 0.023\)</span>, OLS <span class="arithmatex">\(p = 2.6 \times 10^{-4}\)</span>, HC3 <span class="arithmatex">\(p = 3.5 \times 10^{-4}\)</span>, <span class="arithmatex">\(N = 78\)</span>; residual AUC <code>0.734</code>) and varies across Hale classes <span class="arithmatex">\(\alpha \rightarrow \beta \rightarrow \beta\gamma \rightarrow \delta\)</span> (<span class="arithmatex">\(H = 21.2\)</span>, <span class="arithmatex">\(p = 9.5 \times 10^{-5}\)</span>, <span class="arithmatex">\(N = 106\)</span>).</td>
 </tr>
 </tbody>
 </table>
@@ -3609,7 +3524,7 @@
 <td><code>boundary_intensity</code></td>
 <td>Numerical verification</td>
 <td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Mean intensity along feature perimeter; checked in roundtrip tests.</td>
+<td>Mean corrected continuum intensity over umbral pixels with a four-connected penumbral neighbour; checked in round-trip tests.</td>
 </tr>
 <tr>
 <td><code>intensity_skewness</code></td>
@@ -3688,7 +3603,7 @@
 <td><code>boundary_field_g</code></td>
 <td>Numerical verification</td>
 <td><a href="../../VERIFICATION/">Verification</a></td>
-<td>Mean field along feature boundary; positivity checked in roundtrip tests.</td>
+<td>Mean absolute estimated radial field over umbral pixels with a four-connected penumbral neighbour; positivity checked in round-trip tests.</td>
 </tr>
 <tr>
 <td><code>field_skewness</code></td>
@@ -3868,7 +3783,7 @@
 <td><code>max_b</code></td>
 <td>Numerical verification</td>
 <td><a href="../../VERIFICATION/">Verification</a> (<code>magnetic_modelling::test_diagnostics_controlled_vectors</code>, <code>test_potential_field_fourier_diagnostics</code>, <code>test_potential_field_buried_bipole_and_footprints</code>)</td>
-<td>Peak total field magnitude <span class="arithmatex">\(\max\lvert\mathbf{B}(h)\rvert\)</span> verified to <code>&lt; 1e-12</code> on controlled vectors, <code>&lt; 1e-11</code> on balanced (<code>A e^{-kh}</code>) and unbalanced Fourier modes, <code>&lt; 0.5%</code> on an asymmetric buried bipole, and <code>max_b &gt;= mean_b</code> across catalog targets.</td>
+<td>Peak total field magnitude <span class="arithmatex">\(\max\lvert\mathbf{B}(h)\rvert\)</span> verified to <code>&lt; 1e-12</code> on controlled vectors, <code>&lt; 1e-11</code> on balanced (<code>A e^{-kh}</code>) and unbalanced Fourier modes, <code>&lt; 0.5%</code> on an asymmetric buried bipole, and <code>max_b &gt;= mean_b</code> across catalogue targets.</td>
 </tr>
 <tr>
 <td><code>std_b</code></td>
@@ -3910,7 +3825,7 @@
 <td><code>inclination_deg</code></td>
 <td>Numerical verification</td>
 <td><a href="../../VERIFICATION/">Verification</a> (<code>magnetic_modelling::test_diagnostics_controlled_vectors</code>, <code>test_potential_field_fourier_diagnostics</code>, <code>test_potential_field_buried_bipole_and_footprints</code>)</td>
-<td>Mean acute inclination <span class="arithmatex">\(\arctan2(B_h, \lvert B_z\rvert)\)</span> over <span class="arithmatex">\(B &gt; 0\)</span> pixels verified for purely vertical (<code>0°</code> for <span class="arithmatex">\(\pm B_z\)</span>), horizontal (<code>90°</code>), prescribed <code>30°/45°/60°</code> vectors with zero-field exclusion (<code>45.0°</code>), all-zero fields (<code>NaN</code>), Fourier modes (<code>&lt; 1e-11</code>), and buried bipole (<code>&lt; 0.5%</code>).</td>
+<td>Mean acute inclination <span class="arithmatex">\(\operatorname{atan2}(B_h, \lvert B_z\rvert)\)</span> over <span class="arithmatex">\(B &gt; 0\)</span> pixels verified for purely vertical (<code>0°</code> for <span class="arithmatex">\(\pm B_z\)</span>), horizontal (<code>90°</code>), prescribed <code>30°/45°/60°</code> vectors with zero-field exclusion (<code>45.0°</code>), all-zero fields (<code>NaN</code>), Fourier modes (<code>&lt; 1e-11</code>), and buried bipole (<code>&lt; 0.5%</code>).</td>
 </tr>
 <tr>
 <td><code>energy_density</code></td>
@@ -3990,7 +3905,7 @@
 <hr />
 <h2 id="contributing-a-parameter-check">Contributing a parameter check<a class="headerlink" href="#contributing-a-parameter-check" title="Permanent link">&para;</a></h2>
 <p>New sanity checks against published literature are welcome under the same scientific standards as <a href="../../gallery/">Case Studies 1–10</a>: verify the original paper’s definitions directly, document observation selection before checking agreement, report discrepancies openly, and record the exact SSC version, commit, and inputs. See <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md">Contributing</a> and <a href="../../ai/agents/">3. Guidance for AI agents</a>.</p>
-<p><a href="../">Verification overview</a> · <a href="../../KNOWN_ISSUES/">← Known limitations</a></p>
+<p><a href="../">Verification overview</a> · <a href="../../KNOWN_ISSUES/">← Known limitations</a> · <a href="../../issues/dark-umbra-dropout/">Dark-umbra U-Net dropout →</a></p>
 
 
 
