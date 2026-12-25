@@ -1,4 +1,4 @@
-# 9. Magnetic field extrapolation: Critical height and polarity separation
+# 11. Magnetic field extrapolation: Critical height and polarity separation
 
 > **Dataset:** 28 bipolar NOAA active regions (2012–2024) · 28 SDO/HMI magnetograms · Potential-field modelling (`ssc 0.3.1.dev1`)
 >
@@ -28,7 +28,7 @@ In the notation below, $d$ is the polarity separation and the critical height is
 
 ## Testing SSC on 28 bipolar active regions
 
-Before running any extrapolations, we selected **28 independent, simple bipolar (`BETA`) NOAA active regions** from 2012–2015 and 2021–2024 (excluding NOAA 13354, used in Case Studies 3 and 4). Every region sat within $30^\circ$ of disc centre, had clean HMI quality flags, and occupied its own HARP patch; together, the sample spans a broad range of sizes from compact ($d = 14.9\,\mathrm{Mm}$) to wide ($d = 132.9\,\mathrm{Mm}$). Four further candidates were excluded during photospheric screening—before any modelling—because they exceeded $30^\circ$, were strongly flux-imbalanced, or lacked a clear bipolar layout.
+Before running any extrapolations, we selected **28 independent, simple bipolar (`BETA`) NOAA active regions** from 2012–2015 and 2021–2024 (excluding NOAA 13354, used in Case Studies 4 and 5). Every region sat within $30^\circ$ of disc centre, had clean HMI quality flags, and occupied its own HARP patch; together, the sample spans a broad range of sizes from compact ($d = 14.9\,\mathrm{Mm}$) to wide ($d = 132.9\,\mathrm{Mm}$). Four further candidates were excluded during photospheric screening—before any modelling—because they exceeded $30^\circ$, were strongly flux-imbalanced, or lacked a clear bipolar layout.
 
 For each region, we ran SSC’s planar FFT potential-field extrapolation directly on a 2 Mm height grid (`0, 1, 2, 4, …, 120 Mm`) and read `polarity_separation_mm`, `decay_index`, and `h15_mm` straight from SSC’s `magnetic_structure` and `decay_index` tables:
 

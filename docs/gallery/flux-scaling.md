@@ -1,10 +1,10 @@
-# 10. Magnetic flux, polarity separation, and critical height
+# 12. Magnetic flux, polarity separation, and critical height
 
 > **Dataset:** 28 bipolar NOAA active regions (2012–2024) · 28 SDO/HMI magnetograms · Active-region photospheric flux & potential-field modelling (`ssc 0.3.2.dev1`)
 >
 > **SSC parameters evaluated:** `magnetic_structure.active_unsigned_flux_mx`, `magnetic_structure.polarity_separation_mm`, `decay_index.h15_mm`; active signed and polarity-component fluxes have equivalent checks.
 
-Do wider bipolar active regions carry more magnetic flux, and does stronger magnetic flux push the torus-instability critical height higher into the corona? Using the same 28 simple bipolar regions as [Case Study 9](modelling.md), we first cross-check SSC's active-region flux against HMI's vector-magnetogram SHARP product and then test both scaling laws against [James et al. (2024)](https://arxiv.org/abs/2409.02695).
+Do wider bipolar active regions carry more magnetic flux, and does stronger magnetic flux push the torus-instability critical height higher into the corona? Using the same 28 simple bipolar regions as [Case Study 11](modelling.md), we first cross-check SSC's active-region flux against HMI's vector-magnetogram SHARP product and then test both scaling laws against [James et al. (2024)](https://arxiv.org/abs/2409.02695).
 
 ## Active-region flux versus HMI vector SHARP
 
@@ -36,7 +36,7 @@ For the scaling comparisons below we follow the single-polarity mean flux conven
 
 ## What we learn
 
-SSC's `active_unsigned_flux_mx` agrees well with HMI's independent vector SHARP product for near-disc-centre active regions and reproduces both published flux scaling trends within SSC's planar modelling range (use `active_unsigned_flux_mx`, not unthresholded `potential_field.unsigned_flux_mx`, for photospheric flux studies). As in [Case Study 9](modelling.md), these scaling checks test consistency with published potential-field modelling rather than verifying real coronal magnetic fields, complex non-potential regions, or near-limb radial flux.
+SSC's `active_unsigned_flux_mx` agrees well with HMI's independent vector SHARP product for near-disc-centre active regions and reproduces both published flux scaling trends within SSC's planar modelling range (use `active_unsigned_flux_mx`, not unthresholded `potential_field.unsigned_flux_mx`, for photospheric flux studies). As in [Case Study 11](modelling.md), these scaling checks test consistency with published potential-field modelling rather than verifying real coronal magnetic fields, complex non-potential regions, or near-limb radial flux.
 
 Read [6. Limitations of magnetic field extrapolation](../issues/magnetic-extrapolation.md) for the modelling assumptions.
 
@@ -50,4 +50,4 @@ Read [6. Limitations of magnetic field extrapolation](../issues/magnetic-extrapo
 
 Observations courtesy of NASA/SDO and the HMI science team.
 
-[All case studies](index.md) · [← Magnetic field extrapolation: Critical height and polarity separation](modelling.md) · [Next → Umbra-to-whole-spot ratio across Cycles 24 & 25](umbra-fraction.md)
+[All case studies](index.md) · [← Magnetic field extrapolation: Critical height and polarity separation](modelling.md) · [Next → Scientific methods](../science/index.md)
