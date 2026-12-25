@@ -64,4 +64,4 @@ Across nearly 16 years of 27-day SDO/HMI magnetogram snapshots, SSC reproduces t
 
 Observations courtesy of NASA/SDO and the HMI science team.
 
-[All case studies](index.md) · [Next → Cross-catalogue comparison: Debrecen, NOAA/SWPC, and WDC-SILSO](cross-catalog.md)
+[All case studies](index.md) · [Next → Cross-catalogue comparison: Debrecen and NOAA/SWPC](cross-catalog.md)

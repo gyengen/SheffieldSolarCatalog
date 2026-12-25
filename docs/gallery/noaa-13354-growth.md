@@ -34,4 +34,4 @@ SSC captures the rapid growth and levelling off of this group, and the published
 
 Observations courtesy of NASA/SDO and the HMI science team.
 
-[All case studies](index.md) · [← Cross-catalogue comparison: Debrecen, NOAA/SWPC, and WDC-SILSO](cross-catalog.md) · [Next → Magnetic evolution of NOAA 13354](noaa-13354.md)
+[All case studies](index.md) · [← Cross-catalogue comparison: Debrecen and NOAA/SWPC](cross-catalog.md) · [Next → Magnetic evolution of NOAA 13354](noaa-13354.md)
