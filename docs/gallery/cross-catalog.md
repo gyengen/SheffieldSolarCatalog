@@ -1,10 +1,10 @@
-# 2. Cross-catalogue comparison: Debrecen, NOAA/SWPC, and WDC-SILSO
+# 2. Cross-catalogue comparison: Debrecen and NOAA/SWPC
 
-> **Dataset:** May 2010 – December 2025 (Solar Cycles 24 & 25) · 27 U-Net sunspot snapshots (66 NOAA active-region groups, 466 whole spots) + 208 active-region magnetogram snapshots (1,046 HARPs), compared with Debrecen HMIDD (17 matched groups), Debrecen DPD (26 white-light / 408 HARP pairs), NOAA/SWPC SRS (61 groups), and WDC-SILSO V2.0 (193 daily slots) · `ssc 0.3.2.dev1`
+> **Dataset:** May 2010 – December 2025 (Solar Cycles 24 & 25) · 27 U-Net sunspot snapshots (66 NOAA active-region groups, 466 whole spots) + 208 active-region magnetogram snapshots (1,046 HARPs), compared with Debrecen HMIDD (17 matched groups), Debrecen DPD (26 white-light / 408 HARP pairs), and NOAA/SWPC SRS (61 groups) · `ssc 0.3.2.dev1`
 >
-> **SSC parameters evaluated:** `lat_deg`, `lon_deg`, `lcm_deg`, `r_arcsec`, `limb_distance_arcsec`, `area_msh`, `umbra_fraction`, `magnetic_structure.latitude_deg`, `active_unsigned_flux_mx`, and observation/region identifiers.
+> **SSC parameters evaluated:** `lat_deg`, `lon_deg`, `lcm_deg`, `r_arcsec`, `limb_distance_arcsec`, `area_msh`, `umbra_fraction`, `magnetic_structure.latitude_deg`, and observation/region identifiers.
 
-Different solar catalogues observe the same Sun through different instruments, segmentation methods, and group definitions. Here we compare SSC with four widely used external records: **Debrecen HMIDD** (hourly HMI images, 2010–2014), **Debrecen DPD** (daily ground-based white-light observations, 2010–2018), **NOAA/SWPC Solar Region Summaries** (daily operational reports, 2010–2025), and the **WDC-SILSO daily Sunspot Number V2.0** (2010–2025).
+Different solar catalogues observe the same Sun through different instruments, segmentation methods, and group definitions. Here we compare SSC with three widely used active-region catalogues: **Debrecen HMIDD** (hourly HMI images, 2010–2014), **Debrecen DPD** (daily ground-based white-light observations, 2010–2018), and **NOAA/SWPC Solar Region Summaries** (daily operational reports, 2010–2025).
 
 **No catalogue is treated as ground truth.** The goal is to see where measurements agree, where they diverge, and why.
 
@@ -52,34 +52,18 @@ The difference depends strongly on group size: for small groups below 50 MSH, SS
 
 Even the external catalogues differ substantially from one another: DPD's whole-spot area is a median 1.477 times NOAA/SWPC's in this sample, consistent with the historical offset reported by [Balmaceda et al. (2009)](https://doi.org/10.1029/2009JA014299). Absolute sunspot areas and umbral fractions are therefore catalogue-dependent and should not be mixed across catalogues without accounting for scale differences.
 
-<span id="consistency-between-ssc-pil-diagnostics-and-noaa-hale-magnetic-classes"></span>
-
-The companion comparison of SSC's magnetic polarity-inversion-line diagnostics with NOAA Hale classes is covered in [Case Study 8](magnetic-complexity.md).
-
-## Tracking the solar cycle against WDC-SILSO
-
-![SSC magnetic activity and sunspot area compared with the SILSO daily sunspot number.](../assets/cross-catalog-silso.svg)
-
-*Figure 3. Left: 13-rotation running means of SSC active unsigned magnetic flux and the WDC-SILSO daily sunspot number. Right: Individual matched dates; red crosses mark 15 active dates where all magnetic regions were withheld near the limb (plotted on the baseline to distinguish them from genuine zeros).*
-
-Both SSC's full-disc sunspot area and its active-region magnetic flux track the WDC-SILSO daily sunspot number across Cycles 24 and 25. Across the 26 U-Net dates, SSC spot area and SILSO sunspot number have a Pearson correlation $r = 0.898$; across 193 valid magnetic dates, SSC active flux and SILSO have a Pearson correlation $r = 0.838$. Comparing active regions directly against DPD, SSC active unsigned flux and DPD whole-spot area also scale closely (log–log Pearson correlation $r = 0.810$ across 275 disc-interior HARPs).
-
-One practical caveat stands out in Figure 3: SSC withholds magnetic models when a HARP patch has incomplete magnetogram coverage near the limb. On 15 active dates in the 27-day series, every region on the disc was withheld; those dates must be treated as **missing data** rather than zero magnetic flux, unlike genuinely spotless discs. Full missing-data accounting is saved in the [audit JSON](../assets/cross-catalog-results.json).
-
 ## What we learn
 
-SSC agrees closely with Debrecen and NOAA/SWPC on active-region coordinates and tracks the SILSO solar cycle well. Its absolute whole-spot areas sit below Debrecen (and near NOAA/SWPC) mainly because of the outer penumbral boundary and small pores, whereas umbral areas of large groups agree closely. Because every catalogue defines spot boundaries slightly differently, cross-catalogue comparisons establish consistency of trends rather than a single absolute standard.
+SSC agrees closely with Debrecen and NOAA/SWPC on active-region coordinates. Its absolute whole-spot areas sit below Debrecen (and near NOAA/SWPC) mainly because of the outer penumbral boundary and small pores, whereas umbral areas of large groups agree closely. Because every catalogue defines spot boundaries slightly differently, cross-catalogue comparisons establish consistency of trends rather than a single absolute standard. For solar-cycle tracking against WDC-SILSO V2.0, see [Case Study 12](silso-cycle.md).
 
 [Download matched 66-group table (CSV)](../assets/cross-catalog-matched-groups.csv) · [Download complete statistics & audit (JSON)](../assets/cross-catalog-results.json) · [Download analysis & figure script (Python)](../assets/cross-catalog-analysis.py) · [27-snapshot U-Net spot table (CSV)](../assets/solar-cycles-spots.csv) · [212-rotation active-region table (CSV)](../assets/solar-cycles-regions.csv)
 
 **References.**
 - L. A. Balmaceda, S. K. Solanki, N. A. Krivova, & S. Foster (2009), [A homogeneous database of sunspot areas covering more than 130 years](https://doi.org/10.1029/2009JA014299), *J. Geophys. Res.* 114, A07104.
-- F. Clette & L. Lefèvre (2015), SILSO World Data Center (2010–2025), [Sunspot Number Version 2.0](https://doi.org/10.24414/qnza-ac80), Royal Observatory of Belgium.
-- D. H. Hathaway (2015), [The Solar Cycle](https://doi.org/10.1007/lrsp-2015-4), *Living Reviews in Solar Physics* 12, 4.
 - T. Baranyi, L. Győri, & A. Ludmány (2016), [On-line Tools for Solar Data Compiled at the Debrecen Observatory and Their Extensions with the Greenwich Sunspot Data](https://arxiv.org/abs/1606.00669), *Solar Physics* 291, 3081–3102.
 - L. Győri, A. Ludmány, & T. Baranyi (2017), [Comparative analysis of Debrecen sunspot catalogues](https://doi.org/10.1093/mnras/stw2667), *MNRAS* 465, 1259–1273.
 - NOAA Space Weather Prediction Center (SWPC), *Solar Region Summaries (SRS)*, 2010–2025.
 
-Observations courtesy of NASA/SDO and the HMI science team, Debrecen Heliophysical Observatory, NOAA/SWPC, and WDC-SILSO (Royal Observatory of Belgium).
+Observations courtesy of NASA/SDO and the HMI science team, Debrecen Heliophysical Observatory, and NOAA/SWPC.
 
 [All case studies](index.md) · [← Two solar cycles: Butterfly diagram, Hale’s law, and Joy’s law](solar-cycles.md) · [Next → Sunspot group growth](noaa-13354-growth.md)

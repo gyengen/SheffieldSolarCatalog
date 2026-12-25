@@ -37,4 +37,4 @@ Across Solar Cycles 24 and 25, SSC's U-Net and K-means pipeline reproduces the e
 
 Observations courtesy of NASA/SDO and the HMI science team.
 
-[All case studies](index.md) · [← Magnetic flux, polarity separation, and critical height](flux-scaling.md) · [Next → Scientific methods](../science/index.md)
+[All case studies](index.md) · [← Magnetic flux, polarity separation, and critical height](flux-scaling.md) · [Next → Tracking the solar cycle against WDC-SILSO](silso-cycle.md)
