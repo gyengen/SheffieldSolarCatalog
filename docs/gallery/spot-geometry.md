@@ -4,7 +4,7 @@
 >
 > **SSC parameters evaluated:** `n_pixels`, `perimeter_px`, `area_msh`, `circularity`, `solidity`, `convexity`, `eccentricity`, `mu`, `lcm_deg`, `magnetic_structure.longitude_deg`, `umbra_count`, `centroid_offset_px`.
 
-How does a sunspot's measured shape change with size, and does foreshortening towards the solar limb behave as geometry predicts? Using the observations from [Case Study 1](solar-cycles.md), we check SSC's shape descriptors, group structure, and centre-to-limb geometry.
+How does a sunspot's measured shape change with size, and does foreshortening towards the solar limb behave as geometry predicts? Using the active-region and U-Net sunspot observations from [Case Study 1](solar-cycles.md) and [Case Study 11](umbra-fraction.md), we check SSC's shape descriptors, group structure, and centre-to-limb geometry.
 
 ## Spot irregularity, perimeter–area scaling, and dominant spots
 

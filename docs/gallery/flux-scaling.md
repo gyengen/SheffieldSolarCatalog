@@ -50,4 +50,4 @@ Read [6. Limitations of magnetic field extrapolation](../issues/magnetic-extrapo
 
 Observations courtesy of NASA/SDO and the HMI science team.
 
-[All case studies](index.md) · [← Magnetic field extrapolation: Critical height and polarity separation](modelling.md) · [Next → Scientific methods](../science/index.md)
+[All case studies](index.md) · [← Magnetic field extrapolation: Critical height and polarity separation](modelling.md) · [Next → Umbra-to-whole-spot ratio across Cycles 24 & 25](umbra-fraction.md)

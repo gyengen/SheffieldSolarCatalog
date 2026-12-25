@@ -38,7 +38,8 @@ nav = [
     { "7. Sunspot morphology: McIntosh penumbral symmetry, Hale complexity, and limb orientation" = "gallery/morphology.md" },
     { "8. Magnetic complexity and polarity inversion lines" = "gallery/magnetic-complexity.md" },
     { "9. Magnetic field extrapolation: Critical height and polarity separation" = "gallery/modelling.md" },
-    { "10. Magnetic flux, polarity separation, and critical height" = "gallery/flux-scaling.md" }
+    { "10. Magnetic flux, polarity separation, and critical height" = "gallery/flux-scaling.md" },
+    { "11. Umbra-to-whole-spot ratio across Cycles 24 & 25" = "gallery/umbra-fraction.md" }
   ] },
   { "Scientific methods" = [
     { "Overview" = "science/index.md" },

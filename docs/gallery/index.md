@@ -6,7 +6,7 @@ The studies progress from solar-cycle and catalogue comparisons to individual re
 
 | Case study | Objective |
 | --- | --- |
-| [**1. Two solar cycles: Butterfly diagram, Hale’s law, and Joy’s law**](solar-cycles.md) | Explore solar-cycle patterns, polarity, tilt and umbra fractions. |
+| [**1. Two solar cycles: Butterfly diagram, Hale’s law, and Joy’s law**](solar-cycles.md) | Explore solar-cycle butterfly drift, magnetic polarity reversals, and bipolar tilt angles. |
 | [**2. Cross-catalogue comparison: Debrecen, NOAA/SWPC, and WDC-SILSO**](cross-catalog.md) | Compare positions, areas and activity indicators without treating any catalogue as ground truth. |
 | [**3. Sunspot group growth**](noaa-13354-growth.md) | Follow the measured growth of a single sunspot group. |
 | [**4. Magnetic evolution of NOAA 13354**](noaa-13354.md) | Reproduce changes in the spatial organisation of its magnetic field. |
@@ -16,5 +16,6 @@ The studies progress from solar-cycle and catalogue comparisons to individual re
 | [**8. Magnetic complexity and polarity inversion lines**](magnetic-complexity.md) | Compare PIL length, nearby flux and mean gradient across NOAA magnetic classes. |
 | [**9. Magnetic field extrapolation: Critical height and polarity separation**](modelling.md) | Compare modelled critical height with polarity separation. |
 | [**10. Magnetic flux, polarity separation, and critical height**](flux-scaling.md) | Compare region flux with SHARP and published scaling relations. |
+| [**11. Umbra-to-whole-spot ratio across Cycles 24 & 25**](umbra-fraction.md) | Examine how umbral area fraction varies with spot size and across Cycles 24 & 25. |
 
 For instructions on processing observations, inspecting labels, and analysing the catalogue, follow the [Research workflow](../guide/index.md).

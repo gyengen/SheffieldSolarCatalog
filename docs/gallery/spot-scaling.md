@@ -4,7 +4,7 @@
 >
 > **SSC parameters evaluated:** `area_msh`, `area_km2`, `diameter_km`, `mu`, `unsigned_flux_mx`, `positive_flux_mx`, `negative_flux_mx`, `flux_imbalance`, `min`, `mean`, `background_intensity`, `intensity_contrast`.
 
-Do larger sunspots contain more magnetic flux, and are their cores darker? Using the 216-day U-Net sunspot catalogue from [Case Study 1](solar-cycles.md) (399 spots within viewing cosine $\mu \ge 0.5$), we compare SSC's flux, area, and continuum brightness measurements with published sunspot scaling laws.
+Do larger sunspots contain more magnetic flux, and are their cores darker? Using the 216-day U-Net sunspot catalogue from [Case Study 11](umbra-fraction.md) (399 spots within viewing cosine $\mu \ge 0.5$), we compare SSC's flux, area, and continuum brightness measurements with published sunspot scaling laws.
 
 ## Do larger spots contain more magnetic flux?
 
