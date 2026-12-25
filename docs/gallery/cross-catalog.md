@@ -6,13 +6,13 @@
 
 In the figures and text, r denotes the Pearson correlation coefficient and ρ the Spearman rank correlation coefficient, where used.
 
-Different solar catalogues see the same Sun through different instruments, segmentation methods and group definitions. How similar are their measurements? We compare SSC with Debrecen HMIDD (hourly HMI images), Debrecen DPD (daily ground-based white-light observations), NOAA/SWPC Solar Region Summaries (daily operational reports), and WDC-SILSO daily Sunspot Number V2.0.
+Different solar catalogues see the same Sun through different instruments, segmentation methods and group definitions. How similar are their measurements? We compare SSC with Debrecen HMIDD (hourly HMI images, 2010–2014), Debrecen DPD (daily ground-based white-light observations, 2010–2018), NOAA/SWPC Solar Region Summaries (daily operational reports, 2010–2025), and WDC-SILSO daily Sunspot Number V2.0 (2010–2025).
 
 **No catalogue is treated as ground truth for segmentation accuracy.** The aim is to understand where measurements agree, where they differ, and how scientific relationships survive these differences. HMIDD and SSC share HMI observations but process them differently.
 
 ## Matching and aggregation rules
 
-We reuse the archive from [Case Study 1](solar-cycles.md), matching by UTC date and NOAA region number. HMIDD uses the nearest exposure within two hours (median difference 0.01 minutes); DPD has a median time difference of 2.7 hours. NOAA reports are matched to the preceding observation day. For group coordinates we use area-weighted means (circular means for Carrington longitude).
+We reuse the archive from [Case Study 1](solar-cycles.md)—combining the 27-day HARP/magnetogram series (Tier-1) and the 216-day U-Net spot series (Tier-2)—matching by UTC date and NOAA region number. Because HMIDD ends in 2014 and DPD ends in 2018, fewer U-Net dates overlap those catalogues (`N = 17` and `N = 26`) than NOAA/SWPC (`N = 61`). HMIDD uses the nearest exposure within two hours (median difference 0.0 minutes); DPD has a median time difference of 2.7 hours. NOAA reports are matched to the preceding observation day. For group coordinates we use area-weighted means (circular means for Carrington longitude).
 
 Whole-spot area includes all detected spots. Umbral and penumbral areas are summed only over spots with a resolved internal split. Unsplit spots are not silently assigned zero umbral area or labelled as penumbra; the results JSON includes sensitivity to treating them as entirely umbral. The [analysis script](../assets/cross-catalog-analysis.py) records the aggregation and matching rules in full.
 
@@ -30,7 +30,7 @@ Typical coordinate offsets are small, particularly for nearly simultaneous HMIDD
 | DPD | 26 | +0.29° | 1.28° | −0.01° |
 | NOAA/SWPC | 61 | −0.28° | 2.72° | +0.03° |
 
-Three HMIDD longitude differences reach 3–4°. They involve small or dispersed groups and near-limb observations; group membership and timing may contribute. The fractional disc radius $r_{\mathrm{arcsec}}/(r_{\mathrm{arcsec}}+d_{\mathrm{limb}})$ has median offset −0.0013 and RMS difference 0.023 solar radii against HMIDD. This supports consistency of the normalised coordinate; it does not independently establish absolute accuracy of both contributing distances.
+Three HMIDD longitude differences reach 3–4°. They involve small or dispersed groups and near-limb observations; group membership and timing may contribute. Across the broader 408 matched Tier-1 HARP/DPD region pairs (2010–2018), `magnetic_structure.latitude_deg` agrees with DPD latitude with median offset +0.01°, MAD 0.94°, RMS difference 2.14°, and $r = 0.990$. The fractional disc radius $r_{\mathrm{arcsec}}/(r_{\mathrm{arcsec}}+d_{\mathrm{limb}})$ has median offset −0.0013 and RMS difference 0.023 solar radii against HMIDD. This supports consistency of the normalised coordinate; it does not independently establish absolute accuracy of both contributing distances.
 
 ## Whole-spot versus umbral areas: why the two behave so differently
 
@@ -48,7 +48,7 @@ The whole-spot measurements correlate strongly, yet individual differences can b
 
 The absolute relative differences use each comparison catalogue as the denominator, solely to describe the scale of differences, not to designate it as truth. The underlying group table provides the individual ratios.
 
-The interesting feature is how the pattern changes when we look inside the spot. The median whole-spot ratios for groups below 50 MSH are only about 0.36–0.40, compared with about 0.74–0.75 against Debrecen for groups above 150 MSH.
+The interesting feature is how the pattern changes when we look inside the spot. The median whole-spot ratios for groups below 50 MSH are only about 0.36–0.40, compared with about 0.73–0.74 against Debrecen (`0.732` DPD, `0.744` HMIDD) for groups above 150 MSH.
 
 - **Umbral areas:** Median SSC/DPD is 1.069 (24 groups) and SSC/HMIDD is 0.831 (17). For large groups (at least 150 MSH), the median ratios are close to 1.01 in both comparisons (11 and 7 groups respectively); individual differences remain appreciable. DPD/HMIDD itself has a median umbral ratio of 0.743 on their 17 common groups.
 - **Penumbra-only areas:** Comparing split spots gives median SSC/HMIDD and SSC/DPD ratios of 0.563 and 0.471. The area discrepancy is concentrated in the non-umbral component. The gradual penumbral boundary and differences in small-pore inclusion are plausible contributors, along with group membership and observation timing. The aggregate comparison cannot isolate these effects.

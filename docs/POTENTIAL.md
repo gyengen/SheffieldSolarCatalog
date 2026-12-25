@@ -4,7 +4,7 @@
 
 This optional research preview estimates a local current-free (potential) magnetic field above an active region from the radial approximation to HMI line-of-sight magnetograms. Every elevated field value is a model prediction—geometric heights do not correspond to specific spectral emission layers, and fixed footprints do not trace magnetic field lines.
 
-Before selecting observations or interpreting height-dependent diagnostics, read [2. Limitations of magnetic field extrapolation](issues/magnetic-extrapolation.md), including the recommended viewing-angle and magnetic-complexity selection criteria.
+Before selecting observations or interpreting height-dependent diagnostics, read [6. Limitations of magnetic field extrapolation](issues/magnetic-extrapolation.md), including the recommended viewing-angle and magnetic-complexity selection criteria.
 
 ## Planar potential-field equations
 
@@ -18,7 +18,7 @@ $$
 
 Shorter spatial scales decay exponentially faster with height $h$ (in megametres, Mm). The uniform ($k = 0$) vertical mode is retained and persists aloft, making results sensitive to net flux in the padded domain; self-conjugate Nyquist derivative terms are zeroed. A potential field cannot measure electric currents or free magnetic energy.
 
-For a quantitative sanity check against published potential-field studies, see [3. Magnetic field extrapolation: Critical height and polarity separation](gallery/modelling.md), and for configuration options see [`ssc.PotentialField`](api/types.md#ssc.PotentialField).
+For a quantitative sanity check against published potential-field studies, see [9. Magnetic field extrapolation: Critical height and polarity separation](gallery/modelling.md), and for configuration options see [`ssc.PotentialField`](api/types.md#ssc.PotentialField).
 
 ## Local orthographic grid and boundary conditions
 
@@ -43,7 +43,7 @@ When `extrapolation` is enabled, SSC writes three model tables—`magnetic_struc
 | Model quality flag | Meaning |
 | --- | --- |
 | `incomplete_boundary` | Missing or invalid pixels inside the boundary footprint. |
-| `partial_context` | Less than the full `100 Mm` surrounding margin was available. |
+| `partial_context` | One or more pixels in the remapped model boundary (ROI or surrounding context margin) were missing or excluded (e.g. off-disc or $p \le 0.2$). |
 | `model_withheld` | Footprint coverage fell below 99%, so modelled values were withheld. |
 | `unresolved_footprint` | Target mask was too small to resolve on the `0.5 Mm` orthographic grid. |
 | `limited_context` | Requested height $h$ exceeds the smallest available surrounding margin. |

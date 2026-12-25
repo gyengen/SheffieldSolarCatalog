@@ -22,7 +22,7 @@ path = ssc.download_model()
 print(path)
 ```
 
-**If the download fails** check your network connection, disable offline mode (`offline=True` raises `RuntimeError`), or set `SSC_UNET_CHECKPOINT` to an existing verified file. A SHA-256 mismatch, non-HTTPS URL, or empty download raises `ValueError`; transfer or disk errors raise `OSError`. See [1. Install SSC and model](../start/install.md#3-download-the-u-net-model).
+**If the download fails** check your network connection, disable offline mode (when `offline=True` is configured, `download_model()` raises `RuntimeError`), or set `SSC_UNET_CHECKPOINT` to an existing verified file. A SHA-256 mismatch, non-HTTPS URL, or empty download raises `ValueError`; transfer or disk errors raise `OSError`. See [1. Install SSC and model](../start/install.md#3-download-the-u-net-model).
 
 ## check_environment | Check the device and weights
 
@@ -105,7 +105,7 @@ print([obs.time for obs in observations])
 
 ## plan | Check a request before running it
 
-**Returns** a `Plan` object with `summary(seconds_per_slot=None)`, `save_config(path)`, and `run()`. Pass the same keyword options as [run](#ssc.run). Calling `summary()` previews slot counts, estimated download size, runtime estimates, and blockers without submitting exports or running inference.
+**Returns** a `Plan` object with `summary(*, seconds_per_slot=None, benchmark=None)`, `save_config(path)`, and `run()`. Pass the same keyword options as [run](#ssc.run). Calling `summary()` previews slot counts, estimated download size, runtime estimates, and blockers without submitting exports or running inference.
 
 ```python
 import ssc
@@ -177,7 +177,7 @@ replay = ssc.load_config("first-example/run_config.json", out_dir="replay")
 print(replay.summary()["slots"])
 ```
 
-**If replay is rejected** check that your SSC version, source digest, and model checkpoint match the saved run. A missing file raises `FileNotFoundError` and incompatible recipes raise `ValueError`. See [5. Reproduce and share](../REPRODUCIBILITY.md).
+**If replay is rejected** check that your SSC version, source digest, and model checkpoint match the saved run. A missing file raises `FileNotFoundError` and incompatible recipes raise `ValueError`. See [6. Reproduce and share](../REPRODUCIBILITY.md).
 
 ## clear_model_cache | Release in-memory model references
 
@@ -299,7 +299,7 @@ A missing bitmap image raises `ValueError` when reading a patch. See [1. Image a
 
 ## PlotStyle | Change the appearance of figures
 
-Pass a `PlotStyle` to `plan()`, `run()`, `example()`, `Catalog.save()`, `CatalogIndex.export()`, `SunspotGroup.plot()`, or `plot_full_disk()` to customise figure size, DPI, grid spacing, colours, colormaps, and watermarks. Use `style.replace(...)` to derive modified copies.
+Pass a `PlotStyle` to `plan()`, `run()`, `example()`, `Catalog.save()`, `CatalogIndex.export()`, `SunspotGroup.plot()`, `Catalog.plot_full_disk()`, or `CatalogIndex.plot_full_disk()` to customise figure size, DPI, grid spacing, colours, colour maps, and watermarks. Use `style.replace(...)` to derive modified copies.
 
 ```python
 import ssc

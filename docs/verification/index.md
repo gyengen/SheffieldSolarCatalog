@@ -6,10 +6,12 @@ Check your installation, inspect recorded test-suite results, review known scien
 
 | Step | Topic | What it covers |
 | --- | --- | --- |
-| [**1. Verification results**](../VERIFICATION.md) | Recorded suite outcomes | Recorded test outcomes across the 7 verification objectives (current suite: `174` cases), interpretation, and historical geometry checks. |
-| [**2. Running the test suite**](../TESTING.md) | `ssc self-test` and `pytest` | Self-test modes (`--offline`, `--data-dir`, `--refresh`, `--suite`), report files, developer `pytest` suites, and optional raw-HMI or CUDA checks. |
+| [**1. Verification results**](../../VERIFICATION.md) | Recorded suite outcomes | Recorded test outcomes across the 7 verification objectives (current suite: `174` cases), interpretation, and historical geometry checks. |
+| [**2. Running the test suite**](../../TESTING.md) | `ssc self-test` and `pytest` | Self-test modes (`--offline`, `--data-dir`, `--refresh`, `--suite`), report files, developer `pytest` suites, and optional raw-HMI or CUDA checks. |
 | [**3. Known limitations**](../KNOWN_ISSUES.md) | Scope and caveats | Readiness summary, checkpoint constraints, pending scientific validation, preprocessing sensitivity, and untested regimes. |
 | [**4. Parameter verification and scientific evidence**](parameters.md) | Parameter evidence register | Tracks all 91 checkable SSC parameters (`55` catalogue + `36` optional potential-field) across complementary evidence: literature sanity checks (`40`), equivalent checks (`16`), and automated numerical verification (`35`). |
+| [**5. Dark-umbra U-Net dropout**](../issues/dark-umbra-dropout.md) | Segmentation failure mode & mitigation | Why the pre-trained U-Net drops very dark umbral cores, how SSC's `soft_25_35` input uplift prevents it, and caveats for standalone weight use. |
+| [**6. Limitations of magnetic field extrapolation**](../issues/magnetic-extrapolation.md) | Experimental model boundaries | Current-free planar FFT assumptions, viewing-angle selection criteria, and why LOS extrapolations cannot reconstruct shear or free energy. |
 
 ## What the evidence covers
 
@@ -20,4 +22,4 @@ Check your installation, inspect recorded test-suite results, review known scien
 | Released checkpoint | Digest, strict loading, and finite output on a controlled ramp | Training provenance, calibration, and performance against independent masks |
 | Operational checks | Configuration, acquisition paths, interruption, and recovery | Remote service availability and hardware-specific checks skipped in each run |
 
-The [Research workflow](../guide/index.md) illustrates real HMI measurements and the resulting products separately from the counted cases in [1. Verification results](../VERIFICATION.md).
+The [Research workflow](../guide/index.md) illustrates real HMI measurements and the resulting products separately from the counted cases in [1. Verification results](../../VERIFICATION.md).

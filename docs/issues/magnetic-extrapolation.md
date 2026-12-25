@@ -1,4 +1,4 @@
-# 2. Limitations of magnetic field extrapolation
+# 6. Limitations of magnetic field extrapolation
 
 **Scientific limitation — experimental model.** The potential-field extrapolation provides a computationally efficient reference configuration, not a reconstruction of all magnetic structures or currents.
 
@@ -43,7 +43,7 @@ As a conservative starting point, SSC recommends restricting quantitative magnet
 | Above 45° to 60° | Significant projection concerns |
 | Beyond 60° | Avoid quantitative interpretation without independent validation |
 
-These are recommended selection guidelines, not experimentally established SSC accuracy thresholds or automatic software cutoffs. Use the heliocentric viewing angle, not central meridian distance alone; latitude also matters. The catalogue centroid viewing cosine `mu` gives the angle through $\\theta = \\arccos(\\mu)$; inspect coverage across extended regions as well. The numerical projection cutoff described in the [model documentation](../POTENTIAL.md#local-orthographic-grid-and-boundary-conditions) does not certify scientific accuracy.
+These are recommended selection guidelines, not experimentally established SSC accuracy thresholds or automatic software cutoffs. Use the heliocentric viewing angle, not central meridian distance alone; latitude also matters. The catalogue centroid viewing cosine `mu` gives the angle through $\theta = \arccos(\mu)$; inspect coverage across extended regions as well. The numerical projection cutoff described in the [model documentation](../POTENTIAL.md#local-orthographic-grid-and-boundary-conditions) does not certify scientific accuracy.
 
 Long-duration magnetic tracking studies extending towards the limb should preferentially use vector magnetograms. Even these require suitable quality and viewing-angle checks.
 
@@ -85,4 +85,6 @@ SSC prioritises computational accessibility and reproducibility. Extrapolated fi
 - Wiegelmann & Sakurai (2021). [Solar force-free magnetic fields](https://doi.org/10.1007/s41116-020-00027-4). *Living Reviews in Solar Physics*, 18, 1.
 - Leka, Barnes & Wagner (2017). [Evaluating (and Improving) Estimates of the Solar Radial Magnetic Field Component from Line-of-Sight Magnetograms](https://arxiv.org/abs/1701.04836).
 
-[Magnetic structure and potential fields](../POTENTIAL.md) · [Critical height and polarity separation case study](../gallery/modelling.md)
+---
+
+**See also:** [3. Known limitations](../KNOWN_ISSUES.md) · [5. Dark-umbra U-Net dropout](dark-umbra-dropout.md) · [4. Magnetic structure and potential fields](../POTENTIAL.md) · [9. Magnetic field extrapolation case study](../gallery/modelling.md)

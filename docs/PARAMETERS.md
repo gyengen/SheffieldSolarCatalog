@@ -32,7 +32,7 @@ While [1. Configuration reference](CONFIGURATION.md) covers persistent defaults 
 | `columns` | configured (`"basic"`) | `"basic"`, `"morphology"`, `"magnetic"`, `"quality"`, `"all"`, or list of column names | Measurement columns exported to CSV, SQLite, Parquet, and HTML (the streaming index always stores all 69 columns). See [3. Data dictionary](DATA_DICTIONARY.md#column-presets). |
 | `include_regions` | `True` | `True` or `False` | Write active-region summary tables (`regions.csv`, `regions.parquet`, and the SQLite `regions` table) alongside feature tables. |
 | `full_disk` | `False` | `True` or `False` | Render full-disc overview figures with all numbered active regions outlined (when `"png"` or `"pdf"` is in `formats`) and switch magnetogram radial conversion to full-disc mode. |
-| `style` | `None` | `ssc.PlotStyle` or `None` | Customise figure size, DPI, grid spacing, colours, colormaps, and watermarks (`None` uses default `PlotStyle()` when figures are generated). |
+| `style` | `None` | `ssc.PlotStyle` or `None` | Customise figure size, DPI, grid spacing, colours, colour maps, and watermarks (`None` uses default `PlotStyle()` when figures are generated). |
 | `extrapolation` | `False` | `False`, `True`, or `ssc.PotentialField` | Enable experimental local potential-field extrapolation (`True` uses default `PotentialField()` heights and targets). Requires `streaming=True`. See [4. Magnetic structure and potential fields](POTENTIAL.md). |
 
 ## Fixed segmentation settings

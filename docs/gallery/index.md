@@ -1,6 +1,6 @@
 # Case studies
 
-These case studies demonstrate how SSC can support solar physics research using real SDO/HMI observations. We explore established scientific relationships, compare measurements across solar catalogues, and highlight both agreements and methodological differences. The accompanying figures and downloadable datasets provide practical examples for researchers wishing to explore SSC’s scientific capabilities.
+These case studies demonstrate how SSC can support solar physics research using real SDO/HMI observations. We explore established scientific relationships, compare measurements across solar catalogues, and highlight both agreements and methodological differences. The accompanying figures and, where applicable, downloadable datasets provide practical examples for researchers wishing to explore SSC’s scientific capabilities.
 
 The studies progress from solar-cycle and catalogue comparisons to individual regions, sunspot measurements, and magnetic modelling. A recovered trend is a scientific consistency check, not a guarantee of accuracy for every observation.
 

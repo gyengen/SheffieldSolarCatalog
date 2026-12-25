@@ -50,7 +50,7 @@ Choose the appropriate level of analysis:
 | `umbrae()` | An individual detected umbral core at one observation time |
 | `regions()` | A numbered active-region patch (NOAA/HARP) at one observation time |
 
-The first two methods accept `columns="all"` or a list of parameter names; `regions()` returns regional summaries. In contrast, `catalog.measure()` returns the full raw table, including whole-spot, umbra and penumbra-only rows in both image channels. Use `spots()` or `umbrae()` when counting individual features.
+The first two methods accept a named column preset (such as `"basic"`, `"magnetic"`, or `"all"`) or a list of parameter names; `regions()` returns regional summaries. In contrast, `catalog.measure()` returns the full raw table, including whole-spot, umbra and penumbra-only rows in both image channels. Use `spots()` or `umbrae()` when counting individual features.
 
 For morphology, `parent_spot_id` in the umbral table identifies the enclosing whole sunspot within the same observation and HARP. The local IDs are not tracking identifiers across observations.
 

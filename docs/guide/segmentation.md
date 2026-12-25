@@ -151,7 +151,7 @@ The panels share a 250 × 110 Mm field centred at Carrington longitude 166° and
 
 - **Continuum** shows corrected intensity from SDO/HMI.
 - **Magnetogram** uses the separately downloaded SHARP vector radial field, `Br`. The SSC cutout in the code above instead estimates the radial field from the line-of-sight measurement.
-- **Segmentation** shows umbrae in yellow, penumbrae in turquoise and unsplit spots in purple. A dark gap appears inside the largest umbra on 1 July around 17:00 UTC in this pre-`dev28` movie; the continuum remains dark there. See [1. Dark-umbra U-Net dropout](../issues/dark-umbra-dropout.md) for the root cause and the `soft_25_35` mitigation introduced in `0.2.0.dev28`.
+- **Segmentation** shows umbrae in yellow, penumbrae in turquoise and unsplit spots in purple. A dark gap appears inside the largest umbra on 1 July around 17:00 UTC in this pre-`dev28` movie; the continuum remains dark there. See [5. Dark-umbra U-Net dropout](../issues/dark-umbra-dropout.md) for the root cause and the `soft_25_35` mitigation introduced in `0.2.0.dev28`.
 
 Each observation lasts one sixth of a second. The sampling interval changes from six hours to one hour on 1 July at 00:00 TAI. The movie therefore covers less solar time per second after that point. Timestamps show nominal record times converted to UTC.
 

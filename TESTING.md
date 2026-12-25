@@ -91,7 +91,7 @@ python -m pytest -ra --junitxml=local-results.xml
 
 ### Offline notebooks
 
-To validate and execute both notebooks in [examples/](examples/) inside isolated temporary directories (requires `ipython` and `nbformat`):
+To validate and execute the example notebook in [examples/](examples/) inside an isolated temporary directory (requires `ipython` and `nbformat`):
 
 ```bash
 python examples/check_notebooks.py
@@ -154,8 +154,8 @@ python -m pytest -m torch -v
 python -m pytest -m cuda -v
 ```
 
-To rebuild candidate numerical geometry fixtures for review without overwriting stored files, run `python tests/build_hmi_fixture.py "$SSC_TEST_DATA" rebuilt-geometry`. To reproduce the isolated installed-wheel verification runs outside a source checkout, clear `SSC_TEST_DATA`/`SSC_UNET_CHECKPOINT`/`SSC_UNET_MODEL_SHA256`, point `SSC_MODEL_CACHE_DIR` at a fresh temp directory, and run `ssc self-test --offline` and `ssc self-test --data-dir "$HMI_ROOT"` (see [5. Reproduce and share](docs/REPRODUCIBILITY.md)).
+To rebuild candidate numerical geometry fixtures for review without overwriting stored files, run `python tests/build_hmi_fixture.py "$SSC_TEST_DATA" rebuilt-geometry`. To reproduce the isolated installed-wheel verification runs outside a source checkout, clear `SSC_TEST_DATA`/`SSC_UNET_CHECKPOINT`/`SSC_UNET_MODEL_SHA256`, point `SSC_MODEL_CACHE_DIR` at a fresh temp directory, and run `ssc self-test --offline` and `ssc self-test --data-dir "$HMI_ROOT"` (see [6. Reproduce and share](docs/REPRODUCIBILITY.md)).
 
 ### Continuous integration
 
-The [CI workflow](.github/workflows/test.yml) builds the wheel, tests it outside the source checkout, runs the offline self-test and example notebooks, and archives JUnit and self-test reports. The full matrix runs on Linux; Windows and macOS smoke jobs run the `environment` and `geometry` suites on Python 3.12.
+The [CI workflow](.github/workflows/test.yml) builds the wheel, tests it outside the source checkout, runs the offline self-test and example notebook, and archives JUnit and self-test reports. The full matrix runs on Linux; Windows and macOS smoke jobs run the `environment` and `geometry` suites on Python 3.12.

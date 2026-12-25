@@ -27,7 +27,7 @@ The medians increase across the classes, and the ordering persists within 45° o
 
 The class medians suggest that more complex regions tend to have longer strong PILs and more nearby flux. The overlap, the size dependence and the withheld regions limit interpretation. These results do not establish classification accuracy or forecasting skill.
 
-[Download matched 66-group table (CSV)](../assets/cross-catalog-matched-groups.csv) · [Download complete statistics & audit (JSON)](../assets/cross-catalog-results.json) · [Download analysis & figure script (Python)](../assets/cross-catalog-analysis.py) · [Tier-2 U-Net spots (CSV)](../assets/solar-cycles-spots.csv) · [Tier-1 HARP table (CSV)](../assets/solar-cycles-regions.csv)
+[Download Tier-1 HARP table (CSV)](../assets/solar-cycles-regions.csv) · [Download complete statistics & audit (JSON)](../assets/cross-catalog-results.json) · [Download analysis & figure script (Python)](../assets/cross-catalog-analysis.py)
 
 **References.**
 - C. J. Schrijver (2007), [A Characteristic Magnetic Field Pattern Associated with All Major Solar Flares and Its Use in Flare Forecasting](https://doi.org/10.1086/511857), *ApJ* 655, L117–L120.

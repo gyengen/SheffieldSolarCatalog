@@ -1,6 +1,6 @@
 # 3. Sunspot group growth
 
-**NOAA 13354 · 26–30 June 2023** · 19 SDO/HMI continuum images · Six-hour sampling
+**NOAA 13354 · 26–30 June 2023** · 19 SDO/HMI continuum images · Six-hour sampling · `ssc 0.2.0.dev26`
 
 **SSC parameters evaluated:** `area_msh` (group sum), `lat_deg`, observation times and NOAA region identifiers.
 

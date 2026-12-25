@@ -46,7 +46,7 @@ Requested slots are `start + i × cadence` before the exclusive `end`. SSC match
 
 Coverage rows record these diagnostic fields:
 
-- **Timestamp columns:** In SQLite `coverage` and exported `coverage.csv`, the columns are named `slot` (requested UTC) and `actual` (matched continuum exposure). In Python, `catalog.coverage()` renames them to `requested_utc` and `time_utc` and appends `regions`, `measurements`, and `device`.
+- **Timestamp columns:** In SQLite `coverage` and `coverage.csv` (written by `CatalogIndex.export()`), the columns are named `slot` (requested UTC) and `actual` (matched continuum exposure). In Python, `catalog.coverage()` renames them to `requested_utc` and `time_utc` and appends `regions`, `measurements`, and `device`.
 - **`flags`:** JSON list of HMI FITS header warnings. The default `quality="flag"` policy records nonzero or unknown `QUALITY` and nonzero `ARM_QUAL`; `quality="strict"` rejects those slots as `rejected_quality` (missing `ARM_QUAL` alone is allowed).
 - **`stage` / `reason` / `stale`:** Failure stage and message (`catalog_metadata.json` stores `reason` as `error`). `stale=1` preserves a prior result after an unsuccessful retry.
 - **HARP completeness:** Partial HARP lists can be indistinguishable from complete downloads without an independent JSOC record census.
@@ -184,7 +184,7 @@ Calculated on the remapped photospheric grid inside the HARP footprint. Active P
 | `tilt_deg`, `polarity_separation_mm` | Undirected bipolar tilt from local west towards north in $[-90^\circ, 90^\circ)$ and distance between opposite-polarity flux-weighted centroids on unsmoothed $B_z$ within the $\lvert B_{\text{smooth}}\rvert \ge 100\,\text{G}$ active mask (undefined for unipolar or quiet-Sun patches). |
 | `flux_imbalance`, `domain_imbalance` | Signed/unsigned flux imbalance over the full HARP footprint and over the full padded model domain. |
 | `mean_gradient_g_mm` | Mean horizontal gradient magnitude of the unsmoothed vertical field in G/Mm. |
-| `valid_fraction`, `context_fraction` | Usable boundary pixel fraction inside the region footprint and in the surrounding context margin. |
+| `valid_fraction`, `context_fraction` | Usable boundary pixel fraction inside the region footprint and across the full remapped model boundary (footprint plus surrounding context margin), respectively. |
 | `latitude_deg`, `longitude_deg`, `step_mm` | Remapped grid centre (Stonyhurst degrees) and pixel spacing (0.5 Mm). |
 | `device`, `quality_flags` | Solver device (`"cpu"` or `"cuda:N"`) and pipe-separated model warnings. |
 

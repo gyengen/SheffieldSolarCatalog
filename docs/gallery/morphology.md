@@ -44,7 +44,7 @@ When grouped by magnetic complexity, dominant spots in beta-gamma and delta-clas
 
 ## Spherical limb-tangent alignment and sign-inversion control for `orientation_deg`
 
-Foreshortening compresses the radial dimension of a spot near the limb. Its apparent major axis should therefore tend to align with the local limb tangent, at angle $(\theta_{\mathrm{deg}}+90^\circ)\bmod180^\circ$. We compare the smallest axial angle between the measured major axis and that tangent (0° to 90°). Near disc centre, projection is weak and intrinsic shape becomes more important; a uniform distribution is a useful reference, not a requirement.
+Foreshortening compresses the radial dimension of a spot near the limb. Its apparent major axis should therefore tend to align with the local limb tangent, at angle $(\theta_{\mathrm{deg}}+90^\circ)\bmod180^\circ$, where $\theta_{\mathrm{deg}}$ (`theta_deg`) is the spot's heliocentric position angle measured anticlockwise from solar west towards north. We compare the smallest axial angle between the measured major axis and that tangent (0° to 90°). Near disc centre, projection is weak and intrinsic shape becomes more important; a uniform distribution is a useful reference, not a requirement.
 
 ![Major-axis offset from the limb tangent and distributions near the limb and disc centre, including an intentionally reflected angle.](../assets/morphology-limb-orientation.svg)
 

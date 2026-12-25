@@ -1,10 +1,10 @@
 # Contributing
 
-AI-assisted contributions are welcome under the same scientific, engineering, licensing and review standards as other contributions. Contributors and maintainers should explain how substantive changes were critically evaluated, including evidence and limitations, rather than supply a generic AI usage declaration. Document AI's substantive scientific role where relevant and comply with applicable external disclosure requirements. See [AGENTS.md](AGENTS.md) and the [AI and Scientific Integrity statement](https://gyenge.github.io/SheffieldSolarCatalog/ai/).
+AI-assisted contributions are welcome under the same scientific, engineering, licensing and review standards as other contributions. Contributors and maintainers should explain how substantive changes were critically evaluated, including evidence and limitations, rather than supply a generic AI usage declaration. Document AI's substantive scientific role where relevant and comply with applicable external disclosure requirements. See [AGENTS.md](AGENTS.md) and the [AI and Scientific Integrity statement](https://gyengen.github.io/SheffieldSolarCatalog/ai/).
 
 Contribute original SSC core code under [BSD-2-Clause](LICENSE). Identify any third-party code, weights or data and provide the applicable permissions and notices for review. See the [component guide](docs/about/licensing.md) and our [Code of Conduct](CODE_OF_CONDUCT.md).
 
-Use a separate environment and install `python -m pip install ".[dev]"`. Run `python -m pytest` and `ruff check ssc tests`. See [Testing](TESTING.md) for per-case instructions and [Reproducibility](docs/REPRODUCIBILITY.md) for optional PyTorch and real-data checks.
+Use a separate environment and install `python -m pip install ".[dev]"`. Run `python -m pytest`, `ruff check ssc tests examples`, and `ruff format --check ssc tests examples`. See [Testing](TESTING.md) for per-case instructions and [Reproducibility](docs/REPRODUCIBILITY.md) for optional PyTorch and real-data checks.
 
 For a bug report include the SSC version, failing stage, relevant flags, a minimal reproducer and a redacted traceback. Avoid sharing credentials, signed URLs or private paths. For a scientific change include a labelled comparison or an independent analytic test. Document effects on polarity, units, coordinate frames, mask boundaries and downstream keys. Version any change in scientific meaning and preserve prior reference results.
 
@@ -46,13 +46,13 @@ Edit navigation in `zensical.toml`, content in `docs/` and styling and interacti
 
 Edit `website/api.md` for explanations and examples. Each entry starts with `## name | Task description` and includes a fenced Python example. Keep the public name in exactly one group in `website/build.py`. The build checks coverage against the installed package's `ssc.__all__` (excluding the version constant), derives call signatures with `inspect` and includes class members from mkdocstrings.
 
-The builder checks direct `ssc.name(...)` calls for valid argument names and counts. These static checks do not run the examples or validate values, forwarded options or method calls. Exercise changed examples separately in a temporary working directory. The download example contacts JSOC. The HMI examples use the file layout and output directory from Configuration and the User guide.
+The builder checks direct `ssc.name(...)` calls for valid argument names and counts. These static checks do not run the examples or validate values, forwarded options or method calls. Exercise changed examples separately in a temporary working directory. The download example contacts JSOC. The HMI examples use the file layout and output directory from 1. Configuration reference and Research workflow.
 
-The build executes both trusted notebooks in `examples/` with the installed package in separate temporary directories. It captures figures, tables and printed results, and distributes the unexecuted source notebooks. The examples use generated data. The build needs no JSOC credentials, model weights, GPU or FITS archive.
+The build executes the trusted notebook in `examples/` (`01_catalogue.ipynb`) with the installed package in a separate temporary directory. It captures figures, tables and printed results, and distributes the unexecuted source notebook. The example uses generated data. The build needs no JSOC credentials, model weights, GPU or FITS archive.
 
-### Reproducing the homepage figures
+### Reproducing the reference solar figures
 
-The checked-in solar images are derived from the [July 2023 SDO/HMI reference observation](docs/science/measurements.md#reference-observation). To regenerate them, install the neural dependencies with `python -m pip install ".[nn]"`, set `SSC_UNET_CHECKPOINT` to the verified [U-Net checkpoint](docs/MODEL_RELEASE.md) and prepare a directory containing only that slot, with observations under `obs/` and bitmaps under `harp/`.
+The checked-in solar images (`disc.jpg` on the homepage, plus `masks.png` and `field.png` in the documentation) are derived from the [July 2023 SDO/HMI reference observation](docs/science/measurements.md#reference-observation). To regenerate them, install the neural dependencies with `python -m pip install ".[nn]"`, set `SSC_UNET_CHECKPOINT` to the verified [U-Net checkpoint](docs/MODEL_RELEASE.md) and prepare a directory containing only that slot, with observations under `obs/` and bitmaps under `harp/`.
 
 ```bash
 python website/figures.py /path/to/one_slot
@@ -60,10 +60,10 @@ python website/figures.py /path/to/one_slot
 
 The script verifies the input checksums, runs CPU inference and replaces four assets. Review the image changes and rebuild. The disc is rotated for display, contrast enhanced, binned and coloured. The region images share the SSC crop. The colours and outlines are for visual inspection. Use the original masks and calibrated data for measurements.
 
-### HMI examples
+### HMI examples and case studies
 
-The research workflow contains worked Python examples and reference results from the July 2023 catalogue. Recheck their values and figures against the corresponding catalogue and recorded settings when measurements change. The exploratory magnetic-field modelling case study uses five `height_mm` and `mean_bh` pairs from the regional CPU example. Recheck the values, quality flags and figure together if the model changes.
+The research workflow contains worked Python examples and reference results from the July 2023 catalogue. Recheck their values and figures against the corresponding catalogue and recorded settings when measurements change. When scientific definitions or potential-field algorithms change, recheck the affected case studies (for example, Case Studies 9 and 10 for potential-field modelling) and preserve historical version records alongside any updated archived data and figures.
 
-The main navigation contains 36 pages. The build compares the titles, order and destinations of the homepage links with the rendered navigation, excluding Home. The strict build also checks that the feature tables cover the installed package's complete output column list.
+The main navigation contains 58 pages across 11 top-level sections. The build compares the titles, order and destinations of the homepage links with the rendered navigation, excluding Home. The strict build also checks that the feature tables cover the installed package's complete output column list.
 
-After review, verify the approved GitHub Pages build, navigation, notebook downloads and pre-release status metadata. The source branch and the deployed site have separate histories.
+After review, verify the approved GitHub Pages build, navigation, notebook download and pre-release status metadata. The source branch and the deployed site have separate histories.

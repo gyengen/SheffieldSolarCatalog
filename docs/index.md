@@ -81,8 +81,7 @@ hide: [navigation, toc]
 <a href="science/"><strong>Scientific methods</strong>Follow the image alignment, segmentation and measurement calculations.</a>
 <a href="api/"><strong>Python API</strong>Find public functions, classes, signatures and worked examples.</a>
 <a href="reference/"><strong>Reference</strong>Configuration options, run parameters and data dictionary definitions.</a>
-<a href="verification/"><strong>Verification</strong>Check your installation and review the evidence and its limits.</a>
-<a href="issues/dark-umbra-dropout/"><strong>Known issues</strong>Scientific trade-offs, failure modes and documented mitigations in SSC.</a>
+<a href="verification/"><strong>Verification</strong>Check your installation, inspect parameter evidence, and review known limitations and mitigations.</a>
 <a href="performance/"><strong>Performance</strong><span>Benchmarking and profiling</span> Inspect measured reference workloads and reproduce them on your hardware.</a>
 <a href="ai/"><strong>AI and Scientific Integrity</strong>Promote FAIR research, scientific rigour and responsible AI-assisted use.</a>
 <a href="about/"><strong>About</strong>Find project information, citations, licensing and release history.</a>
