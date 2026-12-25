@@ -10,7 +10,7 @@ SSC measures four image-plane shape descriptors: **circularity** (how close the 
 
 ## Sample and matching
 
-To build a larger morphological sample, we doubled the U-Net cadence from [Case Study 1](solar-cycles.md) to every 108 days across 2010–2025 (53 dates, yielding 1,202 spots in 155 groups). Matching the largest spot in each group to NOAA/SWPC daily classifications gave 143 unique active regions, including 106 within viewing cosine $\mu \ge 0.5$ and 78 with mature penumbrae. Because spot size and viewing angle both affect shape, we compare classes both directly and after adjusting for log spot area and $\mu$ (full regression details are in the [analysis script](../assets/morphology-analysis.py) and [results JSON](../assets/morphology-results.json)).
+To build a larger morphological sample, we doubled the 216-day U-Net cadence from [Case Study 11](umbra-fraction.md) to every 108 days across 2010–2025 (53 dates, yielding 1,202 spots in 155 groups). Matching the largest spot in each group to NOAA/SWPC daily classifications gave 143 unique active regions, including 106 within viewing cosine $\mu \ge 0.5$ and 78 with mature penumbrae. Because spot size and viewing angle both affect shape, we compare classes both directly and after adjusting for log spot area and $\mu$ (full regression details are in the [analysis script](../assets/morphology-analysis.py) and [results JSON](../assets/morphology-results.json)).
 
 ## McIntosh penumbral symmetry (`p` in `Zpc`)
 
