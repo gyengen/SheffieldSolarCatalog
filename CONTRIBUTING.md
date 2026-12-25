@@ -62,7 +62,7 @@ The script verifies the input checksums, runs CPU inference and replaces four as
 
 ### HMI examples and case studies
 
-The research workflow contains worked Python examples and reference results from the July 2023 catalogue. Recheck their values and figures against the corresponding catalogue and recorded settings when measurements change. When scientific definitions or potential-field algorithms change, recheck the affected case studies (for example, Case Studies 9 and 10 for potential-field modelling) and preserve historical version records alongside any updated archived data and figures.
+The research workflow contains worked Python examples and reference results from the July 2023 catalogue. Recheck their values and figures against the corresponding catalogue and recorded settings when measurements change. When scientific definitions or potential-field algorithms change, recheck the affected case studies (for example, Case Studies 11 and 12 for potential-field modelling) and preserve historical version records alongside any updated archived data and figures.
 
 The main navigation contains 60 pages across 11 top-level sections. The build compares the titles, order and destinations of the homepage links with the rendered navigation, excluding Home. The strict build also checks that the feature tables cover the installed package's complete output column list.
 

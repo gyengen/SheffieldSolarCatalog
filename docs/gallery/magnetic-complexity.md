@@ -1,4 +1,4 @@
-# 8. Magnetic complexity and polarity inversion lines
+# 10. Magnetic complexity and polarity inversion lines
 
 > **Dataset:** May 2010 – December 2025 · 480 matched HARP / NOAA region pairs within 60° of central meridian; 404 with available magnetic diagnostics · `ssc 0.3.2.dev1`
 >
@@ -6,7 +6,7 @@
 
 A **polarity inversion line (PIL)** marks the boundary where positive and negative magnetic fields meet at the solar surface. Active regions with long, high-gradient PILs store more magnetic stress and are classically linked with complex magnetic configurations ([Schrijver 2007](https://doi.org/10.1086/511857)).
 
-Here we check whether SSC's magnetic diagnostics increase systematically across NOAA/SWPC's four Mount Wilson (Hale) magnetic complexity classes — from simple unipolar (**Alpha**) and bipolar (**Beta**) groups to mixed-polarity (**Beta-gamma**) and strongly sheared **Delta** regions (where opposite-polarity umbrae share a single penumbra). We reuse the 27-day active-region series matched to NOAA daily reports from [Case Study 2](cross-catalog.md), keeping the 404 regions within 60° of central meridian that pass SSC's magnetogram coverage check.
+Here we check whether SSC's magnetic diagnostics increase systematically across NOAA/SWPC's four Mount Wilson (Hale) magnetic complexity classes — from simple unipolar (**Alpha**) and bipolar (**Beta**) groups to mixed-polarity (**Beta-gamma**) and strongly sheared **Delta** regions (where opposite-polarity umbrae share a single penumbra). We reuse the 27-day active-region series matched to NOAA daily reports from [Case Study 3](cross-catalog.md), keeping the 404 regions within 60° of central meridian that pass SSC's magnetogram coverage check.
 
 ## Magnetic diagnostics across NOAA Hale classes
 

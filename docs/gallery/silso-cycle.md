@@ -1,4 +1,4 @@
-# 12. Tracking the solar cycle against WDC-SILSO
+# 2. Tracking the solar cycle against WDC-SILSO
 
 > **Dataset:** May 2010 – December 2025 (Solar Cycles 24 & 25) · 27 U-Net sunspot snapshots (26 valid dates) + 212 Carrington-rotation active-region snapshots (193 valid magnetic dates; 15 all-withheld dates) compared against WDC-SILSO daily Sunspot Number V2.0 (2010–2025) and Debrecen DPD (275 disc-interior HARP pairs, 2010–2018) · `ssc 0.3.2.dev1`
 >
@@ -6,7 +6,7 @@
 
 Can SSC's full-disc sunspot area and active-region magnetic flux track the international benchmark of solar activity — the **WDC-SILSO daily Sunspot Number V2.0** ([Clette & Lefèvre 2015](https://doi.org/10.24414/qnza-ac80)) — across Solar Cycles 24 and 25?
 
-We reuse the 27-day active-region magnetic series from [Case Study 1](solar-cycles.md) and the 216-day U-Net sunspot series from [Case Study 11](umbra-fraction.md), matching each observation by UTC date to the SILSO daily sunspot number, and add a direct active-region flux comparison against Debrecen DPD whole-spot areas (2010–2018).
+We reuse the 27-day active-region magnetic series from [Case Study 1](solar-cycles.md) and the 216-day U-Net sunspot series from [Case Study 6](umbra-fraction.md), matching each observation by UTC date to the SILSO daily sunspot number, and add a direct active-region flux comparison against Debrecen DPD whole-spot areas (2010–2018).
 
 ## Solar-cycle activity against WDC-SILSO
 
@@ -35,4 +35,4 @@ SSC's full-disc sunspot area and active-region magnetic flux both trace the rise
 
 Observations courtesy of NASA/SDO and the HMI science team, WDC-SILSO (Royal Observatory of Belgium), and Debrecen Heliophysical Observatory.
 
-[All case studies](index.md) · [← Umbra-to-whole-spot ratio across Cycles 24 & 25](umbra-fraction.md) · [Next → Scientific methods](../science/index.md)
+[All case studies](index.md) · [← Two solar cycles: Butterfly diagram, Hale’s law, and Joy’s law](solar-cycles.md) · [Next → Cross-catalogue comparison: Debrecen and NOAA/SWPC](cross-catalog.md)

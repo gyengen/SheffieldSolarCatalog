@@ -1,10 +1,10 @@
-# 5. Sunspot magnetic flux and brightness
+# 7. Sunspot magnetic flux and brightness
 
 > **Dataset:** May 2010 – December 2025 (Solar Cycles 24 & 25) · 27 full-SSC U-Net snapshots (`466` whole spots across `66` unique NOAA active regions; `399` disc-interior spots with $\mu \ge 0.5$) · `ssc 0.3.2.dev1`
 >
 > **SSC parameters evaluated:** `area_msh`, `area_km2`, `diameter_km`, `mu`, `unsigned_flux_mx`, `positive_flux_mx`, `negative_flux_mx`, `flux_imbalance`, `min`, `mean`, `background_intensity`, `intensity_contrast`.
 
-Do larger sunspots contain more magnetic flux, and are their cores darker? Using the 216-day U-Net sunspot catalogue from [Case Study 11](umbra-fraction.md) (399 spots within viewing cosine $\mu \ge 0.5$), we compare SSC's flux, area, and continuum brightness measurements with published sunspot scaling laws.
+Do larger sunspots contain more magnetic flux, and are their cores darker? Using the 216-day U-Net sunspot catalogue from [Case Study 6](umbra-fraction.md) (399 spots within viewing cosine $\mu \ge 0.5$), we compare SSC's flux, area, and continuum brightness measurements with published sunspot scaling laws.
 
 ## Do larger spots contain more magnetic flux?
 
@@ -34,7 +34,7 @@ Quantitatively, SSC's brightness–flux slope for mature spots is **−0.396 ± 
 
 ## What we learn
 
-SSC recovers the expected flux–area linearity and umbral core darkening across two solar cycles, while revealing two practical limitations: the line-of-sight radial approximation inflates spot-mask fields towards the limb, and the fitted brightness–flux exponent is shallower than in Kiess et al. (2014). Because flux is integrated over the measured spot area, these population trends test physical consistency rather than proving absolute accuracy of individual spot measurements. See [Case Study 6](spot-geometry.md) for the companion shape and geometry checks.
+SSC recovers the expected flux–area linearity and umbral core darkening across two solar cycles, while revealing two practical limitations: the line-of-sight radial approximation inflates spot-mask fields towards the limb, and the fitted brightness–flux exponent is shallower than in Kiess et al. (2014). Because flux is integrated over the measured spot area, these population trends test physical consistency rather than proving absolute accuracy of individual spot measurements. See [Case Study 8](spot-geometry.md) for the companion shape and geometry checks.
 
 [Download the 27-snapshot U-Net spot table (CSV)](../assets/solar-cycles-spots.csv)
 
@@ -46,4 +46,4 @@ SSC recovers the expected flux–area linearity and umbral core darkening across
 
 Observations courtesy of NASA/SDO and the HMI science team.
 
-[All case studies](index.md) · [← Magnetic evolution of NOAA 13354](noaa-13354.md) · [Next → Sunspot shape and viewing geometry](spot-geometry.md)
+[All case studies](index.md) · [← Umbra-to-whole-spot ratio across Cycles 24 & 25](umbra-fraction.md) · [Next → Sunspot shape and viewing geometry](spot-geometry.md)

@@ -1,4 +1,4 @@
-# 11. Umbra-to-whole-spot ratio across Cycles 24 & 25
+# 6. Umbra-to-whole-spot ratio across Cycles 24 & 25
 
 > **Dataset:** May 2010 – December 2025 (Solar Cycles 24 & 25) · 27 full-disc SDO/HMI U-Net continuum snapshots (216-day cadence; 466 whole spots, 419 umbrae; 209 resolved disc-interior spots with $\mu \ge 0.5$) · `ssc 0.3.2.dev1`
 >
@@ -20,7 +20,7 @@ We ran SSC's full continuum U-Net and K-means segmentation on 27 full-disc SDO/H
 
 Larger sunspots devote a smaller share of their total area to the dark umbra (Spearman rank correlation $\rho = -0.716$ across the 209 resolved spots), because mature spots develop extensive filamentary penumbrae around their umbral cores. Among the 55 resolved spots above 20 millionths of a solar hemisphere (MSH), there is no statistically significant centre-to-limb trend with viewing cosine $\mu$ ($p = 0.25$).
 
-For large spots (at least 100 MSH, 22 spots combined), SSC measures area-weighted umbra fractions of **0.211 in Cycle 24** and **0.222 in Cycle 25** (**0.217** combined). That sits squarely within the range reported by high-resolution continuum studies (Brandt et al. 1990; Martínez Pillet et al. 1993) and above the 0.14–0.17 range typical of historical photographic plate catalogues such as RGO and Kodaikanal ([Hathaway 2013](https://doi.org/10.1007/s11207-013-0291-y); [Carrasco et al. 2018](https://doi.org/10.1007/s11207-018-1328-z); [Jha et al. 2019](https://doi.org/10.1007/s11207-019-1462-2)). [Case Study 2](cross-catalog.md) examines how differences in the outer penumbral boundary explain much of that offset between catalogues.
+For large spots (at least 100 MSH, 22 spots combined), SSC measures area-weighted umbra fractions of **0.211 in Cycle 24** and **0.222 in Cycle 25** (**0.217** combined). That sits squarely within the range reported by high-resolution continuum studies (Brandt et al. 1990; Martínez Pillet et al. 1993) and above the 0.14–0.17 range typical of historical photographic plate catalogues such as RGO and Kodaikanal ([Hathaway 2013](https://doi.org/10.1007/s11207-013-0291-y); [Carrasco et al. 2018](https://doi.org/10.1007/s11207-018-1328-z); [Jha et al. 2019](https://doi.org/10.1007/s11207-019-1462-2)). [Case Study 3](cross-catalog.md) examines how differences in the outer penumbral boundary explain much of that offset between catalogues.
 
 ## What we learn
 
@@ -37,4 +37,4 @@ Across Solar Cycles 24 and 25, SSC's U-Net and K-means pipeline reproduces the e
 
 Observations courtesy of NASA/SDO and the HMI science team.
 
-[All case studies](index.md) · [← Magnetic flux, polarity separation, and critical height](flux-scaling.md) · [Next → Tracking the solar cycle against WDC-SILSO](silso-cycle.md)
+[All case studies](index.md) · [← Magnetic evolution of NOAA 13354](noaa-13354.md) · [Next → Sunspot magnetic flux and brightness](spot-scaling.md)

@@ -1,4 +1,4 @@
-# 3. Sunspot group growth
+# 4. Sunspot group growth
 
 > **Dataset:** NOAA 13354 · 26–30 June 2023 · 19 SDO/HMI continuum images · Six-hour sampling · `ssc 0.2.0.dev26`
 >

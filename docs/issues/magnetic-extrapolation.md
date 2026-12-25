@@ -87,4 +87,4 @@ SSC prioritises computational accessibility and reproducibility. Extrapolated fi
 
 ---
 
-**See also:** [3. Known limitations](../KNOWN_ISSUES.md) · [5. Dark-umbra U-Net dropout](dark-umbra-dropout.md) · [4. Magnetic structure and potential fields](../POTENTIAL.md) · [9. Magnetic field extrapolation case study](../gallery/modelling.md)
+**See also:** [3. Known limitations](../KNOWN_ISSUES.md) · [5. Dark-umbra U-Net dropout](dark-umbra-dropout.md) · [4. Magnetic structure and potential fields](../POTENTIAL.md) · [11. Magnetic field extrapolation case study](../gallery/modelling.md)

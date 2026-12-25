@@ -18,7 +18,7 @@ $$
 
 Shorter spatial scales decay exponentially faster with height $h$ (in megametres, Mm). The uniform ($k = 0$) vertical mode is retained and persists aloft, making results sensitive to net flux in the padded domain; self-conjugate Nyquist derivative terms are zeroed. A potential field cannot measure electric currents or free magnetic energy.
 
-For a quantitative sanity check against published potential-field studies, see [9. Magnetic field extrapolation: Critical height and polarity separation](gallery/modelling.md), and for configuration options see [`ssc.PotentialField`](api/types.md#ssc.PotentialField).
+For a quantitative sanity check against published potential-field studies, see [11. Magnetic field extrapolation: Critical height and polarity separation](gallery/modelling.md), and for configuration options see [`ssc.PotentialField`](api/types.md#ssc.PotentialField).
 
 ## Local orthographic grid and boundary conditions
 

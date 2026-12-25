@@ -1,10 +1,10 @@
-# 6. Sunspot shape and viewing geometry
+# 8. Sunspot shape and viewing geometry
 
 > **Dataset:** May 2010 – December 2025 (Solar Cycles 24 & 25) · 27 U-Net sunspot snapshots (466 whole spots across 66 NOAA active regions; 399 disc-interior spots with $\mu \ge 0.5$) + 212 active-region snapshots (725 HARPs within 60° of central meridian) · `ssc 0.3.2.dev1`
 >
 > **SSC parameters evaluated:** `n_pixels`, `perimeter_px`, `area_msh`, `circularity`, `solidity`, `convexity`, `eccentricity`, `mu`, `lcm_deg`, `magnetic_structure.longitude_deg`, `umbra_count`, `centroid_offset_px`.
 
-How does a sunspot's measured shape change with size, and does foreshortening towards the solar limb behave as geometry predicts? Using the active-region and U-Net sunspot observations from [Case Study 1](solar-cycles.md) and [Case Study 11](umbra-fraction.md), we check SSC's shape descriptors, group structure, and centre-to-limb geometry.
+How does a sunspot's measured shape change with size, and does foreshortening towards the solar limb behave as geometry predicts? Using the active-region and U-Net sunspot observations from [Case Study 1](solar-cycles.md) and [Case Study 6](umbra-fraction.md), we check SSC's shape descriptors, group structure, and centre-to-limb geometry.
 
 ## Spot irregularity, perimeter–area scaling, and dominant spots
 
@@ -14,7 +14,7 @@ How does a sunspot's measured shape change with size, and does foreshortening to
 
 For smooth, geometrically similar circles, perimeter scales as the square root of area ($P \propto A^{1/2}$). Because larger sunspots develop more irregular, filamented boundaries, their perimeter grows slightly faster, $P \propto A^{D_{\mathrm{PA}}/2}$ with $D_{\mathrm{PA}} > 1$. Across 162 resolved spots, SSC measures **$D_{\mathrm{PA}} = 1.145 \pm 0.019$**, consistent with earlier perimeter–area studies of solar magnetic features ([Meunier 1999](https://doi.org/10.1086/307050); [Criscuoli et al. 2007](https://doi.org/10.1051/0004-6361:20065951)). Larger spots also become less regular in all three shape indices (`circularity`, `solidity`, and `convexity`) and show larger offsets between their geometric and flux-weighted magnetic centres (`centroid_offset_px`, Spearman rank correlation $\rho = +0.856$).
 
-Within multi-spot groups (at least 30 MSH, 26 groups), the single largest spot accounts for a median **58.9%** of the total group area (IQR 45.2–88.2%), closely matching the 59% Debrecen median reported by [Mandal et al. (2021)](https://arxiv.org/abs/2104.03534). The number of resolved umbrae also rises with group area ($N_{\mathrm{umbrae}} \propto A^{0.51 \pm 0.19}$ across 31 groups). [Case Study 7](morphology.md) tests SSC's shape descriptors directly against NOAA's visual penumbral classes.
+Within multi-spot groups (at least 30 MSH, 26 groups), the single largest spot accounts for a median **58.9%** of the total group area (IQR 45.2–88.2%), closely matching the 59% Debrecen median reported by [Mandal et al. (2021)](https://arxiv.org/abs/2104.03534). The number of resolved umbrae also rises with group area ($N_{\mathrm{umbrae}} \propto A^{0.51 \pm 0.19}$ across 31 groups). [Case Study 9](morphology.md) tests SSC's shape descriptors directly against NOAA's visual penumbral classes.
 
 ## Centre-to-limb area, ellipse foreshortening, and east–west symmetry
 
