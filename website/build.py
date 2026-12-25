@@ -253,8 +253,8 @@ def check_links(root):
             if not tabs or tabs != routes:
                 raise ValueError(f"Homepage sections differ from navigation: {tabs} vs {routes}")
         banner = s.select_one(".md-banner")
-        if not banner or "Under development" not in banner.get_text():
-            raise ValueError(f"Missing development notice on {f}")
+        if banner and banner.get_text(strip=True):
+            raise ValueError(f"Unexpected announcement banner on {f}")
         pages[f] = {t["id"] for t in s.select("[id]")}
         for t in s.select("a[href],img[src],script[src],iframe[src],video[src],link[rel=stylesheet]"):
             u = urlsplit(
