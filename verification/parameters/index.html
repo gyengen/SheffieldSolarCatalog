@@ -31,7 +31,7 @@
     
     
       
-        <title>4. Parameter validation - Sheffield Solar Catalog</title>
+        <title>4. Parameter verification and scientific evidence - Sheffield Solar Catalog</title>
       
     
     
@@ -126,7 +126,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              4. Parameter validation
+              4. Parameter verification and scientific evidence
             
           </span>
         </div>
@@ -2292,7 +2292,7 @@
   <span class="md-ellipsis">
     
   
-  4. Parameter validation
+  4. Parameter verification and scientific evidence
 
     
   </span>
@@ -2309,7 +2309,7 @@
   <span class="md-ellipsis">
     
   
-  4. Parameter validation
+  4. Parameter verification and scientific evidence
 
     
   </span>
@@ -3239,14 +3239,14 @@
   
 
 
-<h1 id="4-parameter-validation">4. Parameter validation<a class="headerlink" href="#4-parameter-validation" title="Permanent link">&para;</a></h1>
-<p>This page tracks SSC’s <strong>91 checkable scientific parameters and external identifiers</strong>—<strong>55</strong> from the spot and umbra catalogue and <strong>36</strong> across the optional potential-field model tables—against published scientific studies, equivalent checks, and automated numerical tests.</p>
-<p>Internal schema definitions, pipeline configuration labels, and data-completeness bookkeeping fields are excluded from the validation tables below (they are still covered by automated schema and unit tests in <a href="../../VERIFICATION/">1. Verification results</a>):</p>
+<h1 id="4-parameter-verification-and-scientific-evidence">4. Parameter verification and scientific evidence<a class="headerlink" href="#4-parameter-verification-and-scientific-evidence" title="Permanent link">&para;</a></h1>
+<p>This page tracks SSC’s <strong>91 checkable scientific parameters and external identifiers</strong>—<strong>55</strong> from the spot and umbra catalogue and <strong>36</strong> across the optional potential-field model tables—across complementary forms of scientific evidence: independent literature consistency checks, mathematically equivalent checks, and automated numerical verification.</p>
+<p>Internal schema definitions, pipeline configuration labels, and data-completeness bookkeeping fields are excluded from the parameter tables below (they remain covered by automated schema and unit tests in <a href="../../VERIFICATION/">1. Verification results</a>):</p>
 <ul>
 <li><strong>Catalogue schema, flags, and completeness (<code>14</code> of <code>69</code> columns in <code>ssc.output_columns("all")</code>):</strong> <code>spot_key</code>, <code>feature_id</code>, <code>obs_type</code>, <code>quantity</code>, <code>unit</code>, <code>feature</code>, <code>spot_id</code>, <code>parent_spot_id</code>, <code>area_method</code>, <code>touches_boundary</code>, <code>quality_flags</code>, <code>n_valid</code>, <code>valid_fraction</code>, <code>flux_valid_fraction</code>.</li>
 <li><strong>Optional model configuration and completeness (<code>4</code> fields):</strong> <code>magnetic_structure.step_mm</code>, <code>magnetic_structure.valid_fraction</code>, <code>magnetic_structure.context_fraction</code>, and <code>decay_index.height_mm</code> (alongside the table keys, <code>device</code>, and <code>quality_flags</code> already omitted from the model summaries).</li>
 </ul>
-<p>The long-term goal is to evaluate every scientific parameter and external identifier against independent published studies so users can see exactly what has been reproduced, on what sample, and what remains open.</p>
+<p>Numerical verification, equivalent checks, and literature sanity checks serve distinct, complementary roles. A parameter with a known mathematical definition or governing equation is appropriately verified numerically against analytical solutions and controlled inputs, whereas empirical solar relationships and cross-catalogue comparisons are evaluated in the <a href="../../gallery/">case studies</a>.</p>
 <h2 id="evidence-levels">Evidence levels<a class="headerlink" href="#evidence-levels" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3262,15 +3262,15 @@
 </tr>
 <tr>
 <td><strong>Equivalent check</strong></td>
-<td>Exact unit conversion, mathematically identical expression, or numerically equivalent secondary estimator (verified by automated tests) of a parameter already evaluated in a <strong>Literature sanity check</strong>—no separate case study is needed.</td>
+<td>Exact unit conversion, mathematically identical expression, or numerically equivalent secondary estimator (verified by automated tests) of a parameter already evaluated in a <strong>Literature sanity check</strong>.</td>
 </tr>
 <tr>
-<td><strong>Numerical / unit check</strong></td>
-<td>Verified on controlled synthetic inputs, analytical solutions, or one archived HMI exposure in <a href="../../VERIFICATION/">1. Verification results</a>, with no published-study reproduction yet.</td>
+<td><strong>Numerical verification</strong></td>
+<td>Verified by automated tests against analytical solutions, independent reference implementations, prescribed synthetic inputs, or archived HMI geometry in <a href="../../VERIFICATION/">1. Verification results</a>. Establishes mathematical and numerical correctness under the stated definitions and model assumptions; does not by itself establish observational accuracy or physical realism on the Sun.</td>
 </tr>
 <tr>
 <td><strong>Not yet tested</strong></td>
-<td>Implemented and schema-checked (or awaiting a published-paper comparison).</td>
+<td>Implemented and schema-checked, awaiting numerical verification or external comparison.</td>
 </tr>
 </tbody>
 </table>
@@ -3282,7 +3282,7 @@
 <th style="text-align: right;">Tracked parameters</th>
 <th style="text-align: right;">Literature sanity check</th>
 <th style="text-align: right;">Equivalent check</th>
-<th style="text-align: right;">Numerical / unit check only</th>
+<th style="text-align: right;">Numerical verification</th>
 <th style="text-align: right;">Not yet tested</th>
 </tr>
 </thead>
@@ -3292,8 +3292,8 @@
 <td style="text-align: right;"><strong>55</strong></td>
 <td style="text-align: right;">29</td>
 <td style="text-align: right;">10</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">9</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr>
 <td><code>magnetic_structure</code> (potential-field model)</td>
@@ -3308,8 +3308,8 @@
 <td style="text-align: right;"><strong>17</strong></td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">10</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr>
 <td><code>decay_index</code> (PIL height profiles)</td>
@@ -3324,8 +3324,8 @@
 <td style="text-align: right;"><strong>91</strong></td>
 <td style="text-align: right;"><strong>40</strong></td>
 <td style="text-align: right;"><strong>16</strong></td>
-<td style="text-align: right;"><strong>16</strong></td>
-<td style="text-align: right;"><strong>19</strong></td>
+<td style="text-align: right;"><strong>35</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
 </tr>
 </tbody>
 </table>
@@ -3363,7 +3363,7 @@
 </tr>
 <tr>
 <td><code>n_pixels</code></td>
-<td>Numerical / unit check</td>
+<td>Numerical verification</td>
 <td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/spot-geometry/">Case Study 6</a></td>
 <td>Mask pixel count checked in controlled-input tests and used in ensemble perimeter–area scaling (<span class="arithmatex">\(N = 162\)</span> spots <span class="arithmatex">\(\ge 50\)</span> px).</td>
 </tr>
@@ -3497,7 +3497,7 @@
 </tr>
 <tr>
 <td><code>area_disagreement</code></td>
-<td>Numerical / unit check</td>
+<td>Numerical verification</td>
 <td><a href="../../VERIFICATION/">Verification</a>, <a href="../../gallery/solar-cycles/">Case Study 1</a></td>
 <td>Relative difference between Jacobian and spherical-corner estimators (max <code>4.1 × 10⁻⁵</code> across 466 whole spots in 2010–2025).</td>
 </tr>
@@ -3576,7 +3576,7 @@
 <tbody>
 <tr>
 <td><code>sum</code></td>
-<td>Numerical / unit check</td>
+<td>Numerical verification</td>
 <td><a href="../../VERIFICATION/">Verification</a></td>
 <td>Summed pixel values verified in controlled-input tests.</td>
 </tr>
@@ -3594,13 +3594,13 @@
 </tr>
 <tr>
 <td><code>max</code></td>
-<td>Numerical / unit check</td>
+<td>Numerical verification</td>
 <td><a href="../../VERIFICATION/">Verification</a></td>
 <td>Maximum intensity/field verified in controlled-input tests.</td>
 </tr>
 <tr>
 <td><code>std</code></td>
-<td>Numerical / unit check</td>
+<td>Numerical verification</td>
 <td><a href="../../VERIFICATION/">Verification</a></td>
 <td>Standard deviation verified in controlled-input tests.</td>
 </tr>
@@ -3618,21 +3618,21 @@
 </tr>
 <tr>
 <td><code>boundary_intensity</code></td>
-<td>Numerical / unit check</td>
+<td>Numerical verification</td>
 <td><a href="../../VERIFICATION/">Verification</a></td>
 <td>Mean intensity along feature perimeter; checked in roundtrip tests.</td>
 </tr>
 <tr>
 <td><code>intensity_skewness</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Third standardised moment of continuum intensity.</td>
+<td>Numerical verification</td>
+<td><a href="../../VERIFICATION/">Verification</a> (<code>measurements::test_statistical_moments</code>)</td>
+<td>Population skewness verified to <code>&lt; 1e-12</code> against analytical asymmetric distributions, affine scaling, NaN exclusion, and independent SciPy (<code>bias=True</code>) on controlled masks and <code>measure_group()</code> rows; remains undefined (<code>NaN</code>) for constant distributions or fewer than 4 finite pixels.</td>
 </tr>
 <tr>
 <td><code>intensity_excess_kurtosis</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Excess kurtosis of continuum intensity.</td>
+<td>Numerical verification</td>
+<td><a href="../../VERIFICATION/">Verification</a> (<code>measurements::test_statistical_moments</code>)</td>
+<td>Fisher population excess kurtosis verified to <code>&lt; 1e-12</code> against analytical values (<code>-2/3</code>), affine scaling, NaN exclusion, and SciPy (<code>fisher=True, bias=True</code>); remains undefined (<code>NaN</code>) for constant distributions or fewer than 4 finite pixels.</td>
 </tr>
 </tbody>
 </table>
@@ -3673,15 +3673,15 @@
 </tr>
 <tr>
 <td><code>magnetic_x_px</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Flux-weighted x-centroid inside feature mask.</td>
+<td>Numerical verification</td>
+<td><a href="../../VERIFICATION/">Verification</a> (<code>measurements::test_flux_and_weighted_centre</code>, <code>test_magnetic_centroids_and_offset</code>)</td>
+<td>Absolute-flux-weighted full-disc x-centroid verified to <code>&lt; 1e-12</code> (<code>&lt; 1e-11</code> end-to-end) for symmetric, asymmetric mixed-polarity, purely negative, non-uniform pixel-area, and offset masks; stays <code>NaN</code> for zero unsigned flux or partial <code>NaN</code> coverage.</td>
 </tr>
 <tr>
 <td><code>magnetic_y_px</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Flux-weighted y-centroid inside feature mask.</td>
+<td>Numerical verification</td>
+<td><a href="../../VERIFICATION/">Verification</a> (<code>measurements::test_flux_and_weighted_centre</code>, <code>test_magnetic_centroids_and_offset</code>)</td>
+<td>Absolute-flux-weighted full-disc y-centroid verified to <code>&lt; 1e-12</code> (<code>&lt; 1e-11</code> end-to-end) across the same controlled and end-to-end configurations; stays <code>NaN</code> for zero unsigned flux or partial <code>NaN</code> coverage.</td>
 </tr>
 <tr>
 <td><code>flux_imbalance</code></td>
@@ -3691,27 +3691,27 @@
 </tr>
 <tr>
 <td><code>centroid_offset_px</code></td>
-<td>Not yet tested</td>
-<td><a href="../../gallery/spot-geometry/">Case Study 6</a></td>
-<td>Scales strongly with spot size (<span class="arithmatex">\(\rho = +0.856\)</span>, <span class="arithmatex">\(N = 399\)</span>, median <code>0.13 px</code>); awaits direct published benchmark comparison.</td>
+<td>Numerical verification</td>
+<td><a href="../../VERIFICATION/">Verification</a> (<code>measurements::test_magnetic_centroids_and_offset</code>), <a href="../../gallery/spot-geometry/">Case Study 6</a></td>
+<td>Image-plane Euclidean offset between geometric and magnetic centroids verified to <code>&lt; 1e-12</code> (<code>0.0 px</code> symmetric; exact asymmetric mixed-polarity, negative-polarity, and <code>measure_group()</code> checks; <code>NaN</code> when unsigned flux is zero or incomplete). Also scales with spot size (<span class="arithmatex">\(\rho = +0.856\)</span>, <span class="arithmatex">\(N = 399\)</span>).</td>
 </tr>
 <tr>
 <td><code>boundary_field_g</code></td>
-<td>Numerical / unit check</td>
+<td>Numerical verification</td>
 <td><a href="../../VERIFICATION/">Verification</a></td>
 <td>Mean field along feature boundary; positivity checked in roundtrip tests.</td>
 </tr>
 <tr>
 <td><code>field_skewness</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Third standardised moment of magnetic field inside feature mask.</td>
+<td>Numerical verification</td>
+<td><a href="../../VERIFICATION/">Verification</a> (<code>measurements::test_statistical_moments</code>)</td>
+<td>Signed magnetic-field population skewness verified to <code>&lt; 1e-12</code> on symmetric (<code>0.0</code>), leptokurtic asymmetric, sign-flipped (<code>s(-B) = -s(B)</code>), and <code>measure_group()</code> arrays against SciPy (<code>bias=True</code>); <code>NaN</code> for constant arrays or <code>&lt; 4</code> finite pixels.</td>
 </tr>
 <tr>
 <td><code>field_excess_kurtosis</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Excess kurtosis of magnetic field inside feature mask.</td>
+<td>Numerical verification</td>
+<td><a href="../../VERIFICATION/">Verification</a> (<code>measurements::test_statistical_moments</code>)</td>
+<td>Signed magnetic-field Fisher population excess kurtosis verified to <code>&lt; 1e-12</code> on symmetric two-point (<code>-2.0</code>), leptokurtic (<code>&gt; 3</code>), sign-flipped (<code>k(-B) = k(B)</code>), and <code>measure_group()</code> arrays against SciPy (<code>fisher=True, bias=True</code>); <code>NaN</code> for constant arrays or <code>&lt; 4</code> finite pixels.</td>
 </tr>
 </tbody>
 </table>
@@ -3728,15 +3728,15 @@
 <tbody>
 <tr>
 <td><code>nn_mean_probability</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Mean U-Net whole-spot probability inside feature mask.</td>
+<td>Numerical verification</td>
+<td><a href="../../VERIFICATION/">Verification</a> (<code>segmentation::test_nn_probability_diagnostics</code>, <code>measurements::test_probability_and_shape</code>)</td>
+<td>Mean probability over the feature mask verified to <code>&lt; 1e-12</code> on controlled probability maps (holed non-rectangular masks, thin strips, and <code>whole_spot</code>/<code>umbra</code>/<code>penumbra_only</code> rows), remaining omitted when no probability map is attached. Verifies calculation only, not segmentation accuracy or calibration.</td>
 </tr>
 <tr>
 <td><code>nn_boundary_probability</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Mean U-Net probability along feature boundary.</td>
+<td>Numerical verification</td>
+<td><a href="../../VERIFICATION/">Verification</a> (<code>segmentation::test_nn_probability_diagnostics</code>, <code>measurements::test_probability_and_shape</code>)</td>
+<td>Mean probability along the four-connected inner boundary verified to <code>&lt; 1e-12</code> against an independent 4-connected boundary routine (confirming diagonal-only hole corners remain interior) and omitted when no probability map is attached. Verifies calculation only, not probability calibration.</td>
 </tr>
 </tbody>
 </table>
@@ -3809,13 +3809,13 @@
 </tr>
 <tr>
 <td><code>flux_imbalance</code></td>
-<td>Numerical / unit check</td>
+<td>Numerical verification</td>
 <td><a href="../../VERIFICATION/">Verification</a></td>
 <td>Full-ROI flux imbalance verified in <code>test_pil</code>.</td>
 </tr>
 <tr>
 <td><code>domain_imbalance</code></td>
-<td>Numerical / unit check</td>
+<td>Numerical verification</td>
 <td><a href="../../VERIFICATION/">Verification</a></td>
 <td>Padded-domain flux imbalance checked against <code>flux_imbalance</code> warning threshold (<code>0.1</code>).</td>
 </tr>
@@ -3840,6 +3840,7 @@
 </tbody>
 </table>
 <h3 id="potential_field-17"><code>potential_field</code> (17)<a class="headerlink" href="#potential_field-17" title="Permanent link">&para;</a></h3>
+<p><em>Scope: Numerical verification below establishes correctness of the planar potential-field FFT solver and fixed-footprint profile extraction against analytical solutions under the stated model assumptions (<code>test_diagnostics_controlled_vectors</code>, <code>test_potential_field_fourier_diagnostics</code>, and <code>test_potential_field_buried_bipole_and_footprints</code> in <code>tests/magnetic_modelling/test_potential_field.py</code>). It does not establish observational accuracy or physical realism of extrapolated coronal magnetic fields.</em></p>
 <table>
 <thead>
 <tr>
@@ -3852,103 +3853,103 @@
 <tbody>
 <tr>
 <td><code>mean_bz</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
+<td>Numerical verification</td>
+<td><a href="../../VERIFICATION/">Verification</a> (<code>magnetic_modelling::test_harmonic_and_dc</code>, <code>test_boundary_divergence_and_curl</code>)</td>
 <td>Exact Fourier mode, DC mode, and lower-boundary recovery verified to <span class="arithmatex">\(&lt; 2 \times 10^{-13}\)</span>.</td>
 </tr>
 <tr>
 <td><code>mean_bh</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
+<td>Numerical verification</td>
+<td><a href="../../VERIFICATION/">Verification</a> (<code>magnetic_modelling::test_harmonic_and_dc</code>, <code>test_boundary_divergence_and_curl</code>)</td>
 <td>Horizontal field components verified against analytic harmonics and divergence/curl residuals.</td>
 </tr>
 <tr>
 <td><code>mean_b</code></td>
-<td>Numerical / unit check</td>
-<td><a href="../../VERIFICATION/">Verification</a></td>
+<td>Numerical verification</td>
+<td><a href="../../VERIFICATION/">Verification</a> (<code>magnetic_modelling::test_harmonic_and_dc</code>, <code>test_potential_field_buried_bipole_and_footprints</code>)</td>
 <td>Total potential field magnitude derived from verified <code>(Bx, By, Bz)</code>.</td>
 </tr>
 <tr>
 <td><code>mean_abs_bz</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Mean <span class="arithmatex">\(\lvert B_z(h)\rvert\)</span> over footprint.</td>
+<td>Numerical verification</td>
+<td><a href="../../VERIFICATION/">Verification</a> (<code>magnetic_modelling::test_diagnostics_controlled_vectors</code>, <code>test_potential_field_fourier_diagnostics</code>, <code>test_potential_field_buried_bipole_and_footprints</code>)</td>
+<td>Mean <span class="arithmatex">\(\lvert B_z(h)\rvert\)</span> over footprint verified to <code>&lt; 1e-12</code> on controlled vectors, <code>&lt; 1e-11</code> on exact Fourier modes across <span class="arithmatex">\(h = 0\text{–}10\,\mathrm{Mm}\)</span> (full and restricted footprints), and <code>&lt; 0.5%</code> on an asymmetric buried-monopole bipole.</td>
 </tr>
 <tr>
 <td><code>max_b</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Peak total field magnitude at height <span class="arithmatex">\(h\)</span>.</td>
+<td>Numerical verification</td>
+<td><a href="../../VERIFICATION/">Verification</a> (<code>magnetic_modelling::test_diagnostics_controlled_vectors</code>, <code>test_potential_field_fourier_diagnostics</code>, <code>test_potential_field_buried_bipole_and_footprints</code>)</td>
+<td>Peak total field magnitude <span class="arithmatex">\(\max\lvert\mathbf{B}(h)\rvert\)</span> verified to <code>&lt; 1e-12</code> on controlled vectors, <code>&lt; 1e-11</code> on balanced (<code>A e^{-kh}</code>) and unbalanced Fourier modes, <code>&lt; 0.5%</code> on an asymmetric buried bipole, and <code>max_b &gt;= mean_b</code> across catalog targets.</td>
 </tr>
 <tr>
 <td><code>std_b</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Standard deviation of <span class="arithmatex">\(\lvert B(h)\rvert\)</span> over footprint.</td>
+<td>Numerical verification</td>
+<td><a href="../../VERIFICATION/">Verification</a> (<code>magnetic_modelling::test_diagnostics_controlled_vectors</code>, <code>test_potential_field_fourier_diagnostics</code>, <code>test_potential_field_buried_bipole_and_footprints</code>)</td>
+<td>Population standard deviation (<code>ddof=0</code>) of <span class="arithmatex">\(\lvert\mathbf{B}(h)\rvert\)</span> verified to <code>&lt; 1e-12</code> on uniform (<code>0.0</code>) and non-uniform vectors, <code>&lt; 1e-11</code> on balanced (<code>0.0</code>) and unbalanced Fourier modes, and <code>&lt; 0.5%</code> on an asymmetric buried bipole.</td>
 </tr>
 <tr>
 <td><code>positive_flux_mx</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Unthresholded positive vertical flux through fixed column at height <span class="arithmatex">\(h\)</span>.</td>
+<td>Numerical verification</td>
+<td><a href="../../VERIFICATION/">Verification</a> (<code>magnetic_modelling::test_diagnostics_controlled_vectors</code>, <code>test_potential_field_fourier_diagnostics</code>, <code>test_potential_field_buried_bipole_and_footprints</code>)</td>
+<td>Independent positive vertical flux integration <span class="arithmatex">\(\sum_{B_z &gt; 0} B_z\,d^2 \cdot 10^{16}\,\mathrm{Mx}\)</span> verified across <code>0.5</code> and <code>0.75 Mm</code> grid spacings (<code>&lt; 1e-12</code>), Fourier modes (<code>&lt; 1e-11</code>), and buried bipole (<code>&lt; 0.5%</code>).</td>
 </tr>
 <tr>
 <td><code>negative_flux_mx</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Unthresholded negative vertical flux through fixed column at height <span class="arithmatex">\(h\)</span>.</td>
+<td>Numerical verification</td>
+<td><a href="../../VERIFICATION/">Verification</a> (<code>magnetic_modelling::test_diagnostics_controlled_vectors</code>, <code>test_potential_field_fourier_diagnostics</code>, <code>test_potential_field_buried_bipole_and_footprints</code>)</td>
+<td>Independent negative vertical flux integration (retaining sign) verified across <code>0.5</code> and <code>0.75 Mm</code> grid spacings (<code>&lt; 1e-12</code>), Fourier modes (<code>&lt; 1e-11</code>), and buried bipole (<code>&lt; 0.5%</code>).</td>
 </tr>
 <tr>
 <td><code>signed_flux_mx</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Net vertical flux through fixed column at height <span class="arithmatex">\(h\)</span>.</td>
+<td>Numerical verification</td>
+<td><a href="../../VERIFICATION/">Verification</a> (<code>magnetic_modelling::test_diagnostics_controlled_vectors</code>, <code>test_potential_field_fourier_diagnostics</code>, <code>test_potential_field_buried_bipole_and_footprints</code>)</td>
+<td>Net vertical flux (<code>positive_flux_mx + negative_flux_mx</code>) verified to <code>&lt; 1e-12</code> on controlled vectors, conserved on full periodic Fourier domains (<code>&lt; 1e-11</code>), and verified to vary with height on restricted sub-footprints and buried-bipole ROIs due to lateral flux escape (<code>&lt; 0.5%</code>).</td>
 </tr>
 <tr>
 <td><code>unsigned_flux_mx</code></td>
-<td>Not yet tested</td>
-<td><a href="../../gallery/flux-scaling/">Case Study 10</a></td>
-<td>Unthresholded fixed-column unsigned vertical flux at height <span class="arithmatex">\(h\)</span> (includes ~42% median quiet-Sun floor across the rectangular HARP ROI at <span class="arithmatex">\(h = 0\)</span>; use <code>magnetic_structure.active_unsigned_flux_mx</code> for active-region flux).</td>
+<td>Numerical verification</td>
+<td><a href="../../VERIFICATION/">Verification</a> (<code>magnetic_modelling::test_diagnostics_controlled_vectors</code>, <code>test_potential_field_fourier_diagnostics</code>, <code>test_potential_field_buried_bipole_and_footprints</code>), <a href="../../gallery/flux-scaling/">Case Study 10</a></td>
+<td>Unthresholded fixed-column unsigned flux (<code>positive_flux_mx - negative_flux_mx</code>) verified to <code>&lt; 1e-12</code> on controlled vectors, <code>&lt; 1e-11</code> on Fourier modes, and <code>&lt; 0.5%</code> on an asymmetric buried bipole (note: includes ~42% median quiet-Sun floor across rectangular HARP ROIs at <span class="arithmatex">\(h = 0\)</span>; use <code>magnetic_structure.active_unsigned_flux_mx</code> for active-region flux).</td>
 </tr>
 <tr>
 <td><code>flux_imbalance</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Flux imbalance at height <span class="arithmatex">\(h\)</span>.</td>
+<td>Numerical verification</td>
+<td><a href="../../VERIFICATION/">Verification</a> (<code>magnetic_modelling::test_diagnostics_controlled_vectors</code>, <code>test_potential_field_fourier_diagnostics</code>, <code>test_potential_field_buried_bipole_and_footprints</code>)</td>
+<td>Ratio <code>signed_flux_mx / unsigned_flux_mx</code> verified across balanced (<code>0.0</code>), unipolar (<code>+1.0</code> / <code>-1.0</code>), unbalanced Fourier/bipole (<code>&lt; 1e-11</code> / <code>&lt; 0.5%</code>), and zero-vertical-flux (<code>NaN</code>) configurations.</td>
 </tr>
 <tr>
 <td><code>inclination_deg</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Mean acute inclination angle to local vertical at height <span class="arithmatex">\(h\)</span>.</td>
+<td>Numerical verification</td>
+<td><a href="../../VERIFICATION/">Verification</a> (<code>magnetic_modelling::test_diagnostics_controlled_vectors</code>, <code>test_potential_field_fourier_diagnostics</code>, <code>test_potential_field_buried_bipole_and_footprints</code>)</td>
+<td>Mean acute inclination <span class="arithmatex">\(\arctan2(B_h, \lvert B_z\rvert)\)</span> over <span class="arithmatex">\(B &gt; 0\)</span> pixels verified for purely vertical (<code>0°</code> for <span class="arithmatex">\(\pm B_z\)</span>), horizontal (<code>90°</code>), prescribed <code>30°/45°/60°</code> vectors with zero-field exclusion (<code>45.0°</code>), all-zero fields (<code>NaN</code>), Fourier modes (<code>&lt; 1e-11</code>), and buried bipole (<code>&lt; 0.5%</code>).</td>
 </tr>
 <tr>
 <td><code>energy_density</code></td>
-<td>Numerical / unit check</td>
+<td>Numerical verification</td>
 <td><a href="../../VERIFICATION/">Verification</a></td>
 <td>Mean <span class="arithmatex">\(B^2/(8\pi)\)</span> checked in roundtrip energy monotonicity tests.</td>
 </tr>
 <tr>
 <td><code>magnetic_pressure</code></td>
-<td>Numerical / unit check</td>
+<td>Numerical verification</td>
 <td><a href="../../VERIFICATION/">Verification</a></td>
 <td>Identical to <code>energy_density</code> in Gaussian cgs.</td>
 </tr>
 <tr>
 <td><code>potential_energy_erg</code></td>
-<td>Numerical / unit check</td>
+<td>Numerical verification</td>
 <td><a href="../../VERIFICATION/">Verification</a></td>
 <td>Monotonic trapezoidal height integral verified in <code>test_model_roundtrip</code>.</td>
 </tr>
 <tr>
 <td><code>polarity_separation_mm</code></td>
-<td>Not yet tested</td>
-<td>—</td>
-<td>Unthresholded opposite-polarity centroid separation at height <span class="arithmatex">\(h\)</span>.</td>
+<td>Numerical verification</td>
+<td><a href="../../VERIFICATION/">Verification</a> (<code>magnetic_modelling::test_diagnostics_controlled_vectors</code>, <code>test_potential_field_fourier_diagnostics</code>, <code>test_potential_field_buried_bipole_and_footprints</code>)</td>
+<td>Unthresholded opposite-polarity flux-weighted centroid separation verified to <code>&lt; 1e-12</code> across <code>0.5</code> and <code>0.75 Mm</code> grids, <code>&lt; 1e-11</code> on Fourier modes, <code>&lt; 0.5%</code> (with monotonic spreading across <span class="arithmatex">\(h = 0\text{–}10\,\mathrm{Mm}\)</span>) on an asymmetric buried bipole, and <code>NaN</code> on unipolar or zero-field footprints.</td>
 </tr>
 <tr>
 <td><code>mean_gradient_g_mm</code></td>
-<td>Numerical / unit check</td>
+<td>Numerical verification</td>
 <td><a href="../../VERIFICATION/">Verification</a></td>
 <td>Mean <span class="arithmatex">\(\lvert\nabla_h B_z(h)\rvert\)</span> over footprint; gradient derivatives verified in <code>test_boundary_divergence_and_curl</code>.</td>
 </tr>

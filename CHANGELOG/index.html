@@ -2276,7 +2276,7 @@
   <span class="md-ellipsis">
     
   
-  4. Parameter validation
+  4. Parameter verification and scientific evidence
 
     
   </span>
@@ -2829,6 +2829,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#040dev4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.4.0.dev4
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#040dev3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3282,6 +3293,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#040dev4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.4.0.dev4
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#040dev3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3698,6 +3720,15 @@
 
 
 <h1 id="changes">Changes<a class="headerlink" href="#changes" title="Permanent link">&para;</a></h1>
+<h2 id="040dev4">0.4.0.dev4<a class="headerlink" href="#040dev4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Complete Phase 1 numerical verification across all 91 tracked scientific parameters (<code>40</code> literature sanity checks, <code>16</code> equivalent checks, <code>35</code> numerical verifications, <code>0</code> untested):</strong></li>
+<li>Add <code>test_statistical_moments</code> and <code>test_magnetic_centroids_and_offset</code> to <code>tests/measurements/test_measurements_and_exports.py</code>, verifying <code>intensity_skewness</code>, <code>intensity_excess_kurtosis</code>, <code>field_skewness</code>, <code>field_excess_kurtosis</code>, <code>magnetic_x_px</code>, <code>magnetic_y_px</code>, and <code>centroid_offset_px</code> against analytical formulas, independent SciPy population moments (<code>bias=True</code>), affine/sign-flip symmetries, NaN handling, constant/zero-flux undefined edges, and end-to-end <code>measure_group()</code> outputs.</li>
+<li>Add <code>test_nn_probability_diagnostics</code> to <code>tests/segmentation/test_mask_refinement_and_inference.py</code>, verifying <code>nn_mean_probability</code> and four-connected inner-boundary <code>nn_boundary_probability</code> on controlled probability maps without requiring PyTorch, model weights, or a GPU.</li>
+<li>Add <code>test_diagnostics_controlled_vectors</code>, <code>test_potential_field_fourier_diagnostics</code>, and <code>test_potential_field_buried_bipole_and_footprints</code> to <code>tests/magnetic_modelling/test_potential_field.py</code>, isolating <code>ssc.potential.diagnostics()</code> and verifying all 10 remaining <code>potential_field</code> parameters (<code>mean_abs_bz</code>, <code>max_b</code>, <code>std_b</code>, <code>positive_flux_mx</code>, <code>negative_flux_mx</code>, <code>signed_flux_mx</code>, <code>unsigned_flux_mx</code>, <code>flux_imbalance</code>, <code>inclination_deg</code>, <code>polarity_separation_mm</code>) against controlled vector arrays, balanced and unbalanced analytical Fourier modes, an asymmetric buried-monopole bipole across heights <code>0–10 Mm</code> (capturing lateral flux escape on restricted footprints), and multi-target catalog extrapolations.</li>
+<li>Register all 6 new checks in <code>ssc/verification/metadata.json</code> (<code>174</code> total cases across 7 verification objectives) so they run automatically under <code>ssc self-test --offline</code> and per-suite runs.</li>
+<li>Rename <strong>4. Parameter validation</strong> to <strong>4. Parameter verification and scientific evidence</strong> (<code>docs/verification/parameters.md</code>, preserving URL), clarify complementary scientific evidence levels, and update <code>docs/verification/index.md</code>, <code>VERIFICATION.md</code>, <code>TESTING.md</code>, <code>tests/README.md</code>, and suite READMEs. No changes to measurement algorithms, schemas, or historical case-study/benchmark records.</li>
+</ul>
 <h2 id="040dev3">0.4.0.dev3<a class="headerlink" href="#040dev3" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Reorganise eight case studies into ten, from solar-cycle comparisons to individual sunspot and magnetic modelling studies. Split the scaling and cross-catalogue studies into focused pages; add explicit evaluated-parameter lists, clarify the critical-height explanation and repair magnetic autocorrelation notation. Update navigation and parameter evidence links. Archived data, figures, original analysis versions and numerical evidence are retained; earlier changelog entries use their original numbering.</li>
