@@ -4,7 +4,7 @@
 >
 > **SSC parameters evaluated:** `area_msh`, `area_km2`, `diameter_km`, `mu`, `unsigned_flux_mx`, `positive_flux_mx`, `negative_flux_mx`, `flux_imbalance`, `min`, `mean`, `background_intensity`, `intensity_contrast`.
 
-Do larger sunspots contain more magnetic flux, and are their cores darker? Using the 216-day U-Net sunspot catalogue from [Case Study 6](umbra-fraction.md) (399 spots within viewing cosine $\mu \ge 0.5$), we compare SSC's flux, area, and continuum brightness measurements with published sunspot scaling laws.
+Do larger sunspots contain more magnetic flux, and are their cores darker? Across 399 disc-interior sunspots (viewing cosine $\mu \ge 0.5$) from the 216-day U-Net catalogue, we compare SSC's flux, area, and continuum brightness measurements with published sunspot scaling laws.
 
 ## Do larger spots contain more magnetic flux?
 
@@ -34,7 +34,7 @@ Quantitatively, SSC's brightness–flux slope for mature spots is **−0.396 ± 
 
 ## What we learn
 
-SSC recovers the expected flux–area linearity and umbral core darkening across two solar cycles, while revealing two practical limitations: the line-of-sight radial approximation inflates spot-mask fields towards the limb, and the fitted brightness–flux exponent is shallower than in Kiess et al. (2014). Because flux is integrated over the measured spot area, these population trends test physical consistency rather than proving absolute accuracy of individual spot measurements. See [Case Study 8](spot-geometry.md) for the companion shape and geometry checks.
+SSC recovers the expected flux–area linearity and umbral core darkening across two solar cycles, while revealing two practical limitations: the line-of-sight radial approximation inflates spot-mask fields towards the limb, and the fitted brightness–flux exponent is shallower than in Kiess et al. (2014). Because flux is integrated over the measured spot area, these population trends test physical consistency rather than proving absolute accuracy of individual spot measurements.
 
 [Download the 27-snapshot U-Net spot table (CSV)](../assets/solar-cycles-spots.csv)
 

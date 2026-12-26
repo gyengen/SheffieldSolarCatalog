@@ -6,7 +6,7 @@
 
 Can SSC's full-disc sunspot area and active-region magnetic flux track the international benchmark of solar activity — the **WDC-SILSO daily Sunspot Number V2.0** ([Clette & Lefèvre 2015](https://doi.org/10.24414/qnza-ac80)) — across Solar Cycles 24 and 25?
 
-We reuse the 27-day active-region magnetic series from [Case Study 1](solar-cycles.md) and the 216-day U-Net sunspot series from [Case Study 6](umbra-fraction.md), matching each observation by UTC date to the SILSO daily sunspot number, and add a direct active-region flux comparison against Debrecen DPD whole-spot areas (2010–2018).
+We match the 27-day active-region magnetic series and 216-day U-Net sunspot series by UTC date to the SILSO daily sunspot number, and add a direct active-region flux comparison against Debrecen DPD whole-spot areas (2010–2018).
 
 ## Solar-cycle activity against WDC-SILSO
 

@@ -50,7 +50,7 @@ somewhat shallower than the $32.1^\circ \sin|\lambda|$ reported by [Stenflo & Ko
 
 ## What we learn
 
-Across nearly 16 years of 27-day SDO/HMI magnetogram snapshots, SSC reproduces the major population-level magnetic patterns of Solar Cycles 24 and 25: equatorward butterfly drift, solar-minimum timing, Hale's hemispheric polarity reversal, and Joy's latitude-dependent tilt. Because this is a sparse, population-level active-region check, it verifies SSC's coordinate conventions and magnetic-structure measurements rather than day-to-day active-region evolution. For the companion sunspot-mask analysis of umbral area fractions across the same two cycles, see [Case Study 6](umbra-fraction.md).
+Across nearly 16 years of 27-day SDO/HMI magnetogram snapshots, SSC reproduces the major population-level magnetic patterns of Solar Cycles 24 and 25: equatorward butterfly drift, solar-minimum timing, Hale's hemispheric polarity reversal, and Joy's latitude-dependent tilt. Because this is a sparse, population-level active-region check, it verifies SSC's coordinate conventions and magnetic-structure measurements rather than day-to-day active-region evolution.
 
 [Download the 212-rotation active-region table (CSV)](../assets/solar-cycles-regions.csv)
 
