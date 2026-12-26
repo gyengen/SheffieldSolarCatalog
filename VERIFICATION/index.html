@@ -2285,10 +2285,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#verification-by-objective" class="md-nav__link">
+  <a href="#verification-by-objective-040rc1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Verification by objective
+        Verification by objective (<code>0.4.0rc1</code>)
       </span>
     </span>
   </a>
@@ -2307,10 +2307,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#historical-numerical-evidence" class="md-nav__link">
+  <a href="#historical-reference-checks" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Historical numerical evidence
+        Historical reference checks
       </span>
     </span>
   </a>
@@ -2898,10 +2898,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#verification-by-objective" class="md-nav__link">
+  <a href="#verification-by-objective-040rc1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Verification by objective
+        Verification by objective (<code>0.4.0rc1</code>)
       </span>
     </span>
   </a>
@@ -2920,10 +2920,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#historical-numerical-evidence" class="md-nav__link">
+  <a href="#historical-reference-checks" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Historical numerical evidence
+        Historical reference checks
       </span>
     </span>
   </a>
@@ -2963,102 +2963,85 @@
 
 <h1 id="1-verification-results">1. Verification results<a class="headerlink" href="#1-verification-results" title="Permanent link">&para;</a></h1>
 <p>Run <code>ssc self-test</code> to check your own installation (<code>--offline</code> skips acquisition; <code>--refresh</code> requests a fresh JSOC export) and open the generated <code>report.html</code>. See the <a href="../verification/">Verification overview</a> for what the evidence covers and its limits.</p>
-<h2 id="verification-by-objective">Verification by objective<a class="headerlink" href="#verification-by-objective" title="Permanent link">&para;</a></h2>
-<blockquote>
-<p><strong>Snapshot note:</strong> The recorded installed-wheel results below are from <strong>SSC <code>0.2.0.dev14</code></strong> (164 cases across 7 objectives and 14 modules). Subsequent updates refined umbral separation to 15% relative contrast (<code>0.2.0.dev18</code>), added <code>ssc.download_model()</code> verification (<code>0.2.0.dev20</code>), removed the optional AGPL-3.0 YOLO check (<code>0.2.0.dev22</code>), added regression checks for indexed CUDA potential-field routing, magnetic column selection, and <code>resume()</code> preference handling (<code>0.2.0.dev23</code>), added soft umbral-floor checks (<code>0.2.0.dev28</code>), added active-region PIL and flux noise-invariance checks (<code>0.3.1.dev1</code>–<code>0.3.2.dev1</code>), and completed Phase 1 numerical verification across all 91 tracked scientific parameters—adding statistical moments, magnetic centroids/offsets, controlled neural probability diagnostics, and isolated + analytical potential-field profile checks (<code>0.4.0.dev4</code>, bringing the current suite to <strong>174 cases</strong>: 6 environment, 7 acquisition, 49 geometry, 20 segmentation, 24 measurements, 21 magnetic modelling, and 47 reliability cases). Run <code>ssc self-test</code> on your machine to verify the installed version directly.</p>
-</blockquote>
-<p>Both recorded runs used Python 3.12.16 on Linux with CPU PyTorch and PyArrow. Neither had failures, blocked cases, or execution errors.</p>
+<h2 id="verification-by-objective-040rc1">Verification by objective (<code>0.4.0rc1</code>)<a class="headerlink" href="#verification-by-objective-040rc1" title="Permanent link">&para;</a></h2>
+<p>Recorded from clean wheel installs of <strong>SSC <code>0.4.0rc1</code></strong> on <strong>26 December 2026</strong> (Python 3.12.16, Linux x86_64; <strong>174 cases</strong> across 7 objectives and 14 modules). Both runs finished with <strong>zero failures, zero blocked cases, and zero execution errors</strong>.</p>
 <table>
 <thead>
 <tr>
 <th>Verification objective</th>
-<th style="text-align: right;">Recorded cases (<code>dev14</code>)</th>
-<th style="text-align: right;">Offline passed</th>
-<th style="text-align: right;">Skipped</th>
-<th style="text-align: right;">Local HMI + weights passed</th>
-<th style="text-align: right;">Skipped</th>
+<th style="text-align: right;">Cases</th>
+<th style="text-align: right;">Offline + CPU PyTorch, PyArrow &amp; weights (passed / skipped)</th>
+<th style="text-align: right;">Base install offline (passed / skipped)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a href="https://github.com/gyengen/SheffieldSolarCatalog/tree/master/tests/environment">Installation and computational environment</a></td>
 <td style="text-align: right;">6</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">1</td>
+<td style="text-align: right;">5 / 1</td>
+<td style="text-align: right;">3 / 3</td>
 </tr>
 <tr>
 <td><a href="https://github.com/gyengen/SheffieldSolarCatalog/tree/master/tests/acquisition">Data acquisition and connectivity</a></td>
 <td style="text-align: right;">7</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">5</td>
+<td style="text-align: right;">0 / 7</td>
+<td style="text-align: right;">0 / 7</td>
 </tr>
 <tr>
 <td><a href="https://github.com/gyengen/SheffieldSolarCatalog/tree/master/tests/geometry">Geometrical and spatial consistency</a></td>
-<td style="text-align: right;">50 <em>(now 49)</em></td>
-<td style="text-align: right;">46</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">50</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">45 / 4</td>
+<td style="text-align: right;">45 / 4</td>
 </tr>
 <tr>
 <td><a href="https://github.com/gyengen/SheffieldSolarCatalog/tree/master/tests/segmentation">Feature identification and segmentation</a></td>
-<td style="text-align: right;">18 <em>(now 20)</em></td>
-<td style="text-align: right;">17</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">17</td>
-<td style="text-align: right;">1</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">19 / 1</td>
+<td style="text-align: right;">17 / 3</td>
 </tr>
 <tr>
 <td><a href="https://github.com/gyengen/SheffieldSolarCatalog/tree/master/tests/measurements">Scientific measurements and catalogue generation</a></td>
-<td style="text-align: right;">21 <em>(now 24)</em></td>
-<td style="text-align: right;">21</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">21</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">24 / 0</td>
+<td style="text-align: right;">23 / 1</td>
 </tr>
 <tr>
 <td><a href="https://github.com/gyengen/SheffieldSolarCatalog/tree/master/tests/magnetic_modelling">Magnetic field modelling</a></td>
-<td style="text-align: right;">15 <em>(now 21)</em></td>
-<td style="text-align: right;">14</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">14</td>
-<td style="text-align: right;">1</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">20 / 1</td>
+<td style="text-align: right;">19 / 2</td>
 </tr>
 <tr>
 <td><a href="https://github.com/gyengen/SheffieldSolarCatalog/tree/master/tests/reliability">Reproducibility and operational reliability</a></td>
 <td style="text-align: right;">47</td>
-<td style="text-align: right;">47</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">47</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">47 / 0</td>
+<td style="text-align: right;">47 / 0</td>
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td style="text-align: right;"><strong>164</strong> <em>(now 174)</em></td>
-<td style="text-align: right;"><strong>149</strong></td>
-<td style="text-align: right;"><strong>15</strong></td>
-<td style="text-align: right;"><strong>156</strong></td>
-<td style="text-align: right;"><strong>8</strong></td>
+<td style="text-align: right;"><strong>174</strong></td>
+<td style="text-align: right;"><strong>160 / 14</strong></td>
+<td style="text-align: right;"><strong>154 / 20</strong></td>
 </tr>
 </tbody>
 </table>
 <h2 id="interpretation">Interpretation<a class="headerlink" href="#interpretation" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>How cases are counted:</strong> The seven objectives span 14 modules; parameterised inputs count separately. A skip means that a case did not run in that environment (for example, CUDA checks on a CPU machine). Acceptance criteria and measured values are recorded in <code>report.html</code> and <code>report.json</code> (64 recorded measurements in the local HMI run).</li>
-<li><strong>Local HMI + weights run:</strong> Used the original 1 July 2023 12:00 TAI continuum image, magnetogram, and 17 HARP bitmaps. All 50 geometry cases in the <code>dev14</code> run passed, including full-resolution registration within 0.5 pixel, area comparisons at five disc positions with absolute relative differences below <span class="arithmatex">\(10^{-4}\)</span>, and exact replay. The 8 skips were 5 network stages and 3 CUDA checks. The published U-Net checkpoint passed SHA-256 verification, strict loading, and a CPU forward pass on a controlled 64 × 64 ramp (exercised separately from the HMI geometry checks).</li>
-<li><strong>Fresh JSOC export and base install:</strong> A separately retrieved JSOC export reproduced all 19 decoded arrays (including NaN positions) and selected headers (<code>155</code> passed, <code>9</code> skipped, <code>0</code> failed; exact byte-hash replay was skipped because file hashes differed). A negative control perturbing <code>CRLN_OBS</code> by 0.25° in a disposable HARP bitmap failed the metadata check while keeping its pixel digest. A minimal offline install without PyTorch or PyArrow recorded <code>142</code> passed, <code>22</code> skipped, and <code>0</code> failed.</li>
-<li><strong>Scope:</strong> These results establish numerical consistency and reproducibility on controlled inputs and one archived observation. Observational completeness and trained-model accuracy require independent validation.</li>
+<li><strong>Offline + CPU PyTorch, PyArrow &amp; pinned weights (<code>160</code> passed, <code>14</code> skipped; <code>189</code> recorded measurements):</strong> Ran with <code>torch 2.16.0+cpu</code>, <code>pyarrow 27.0.0</code>, and the published U-Net checkpoint (which passed SHA-256 verification, strict loading, and CPU forward-pass checks). The 14 skips were strictly environmental or offline scope: <strong>7</strong> JSOC network acquisition stages (<code>--offline</code>), <strong>4</strong> full-disc 19-file HMI FITS slot checks (require <code>--data-dir</code> or live JSOC acquisition), and <strong>3</strong> CUDA checks on a CPU-only machine. On the same installed wheel, <code>ssc example</code> → <code>ssc verify</code> → <code>ssc replay</code> → <code>ssc verify</code> passed all 12 archive checks with zero errors.</li>
+<li><strong>Base install offline (<code>154</code> passed, <code>20</code> skipped; <code>180</code> recorded measurements):</strong> Installed without PyTorch or PyArrow. The 6 additional skips are the expected optional-dependency cases (PyTorch/checkpoint environment checks, U-Net inference checks, and Parquet export checks).</li>
+<li><strong>Automated CI coverage (<code>0.4.0rc1</code>):</strong> Every pull request runs <code>pytest</code> + lint/format checks on Linux, installed-wheel verification across Python 3.10–3.13, and installed-wheel portability checks on macOS and Windows.</li>
+<li><strong>Checks not executed in this snapshot:</strong> Live JSOC acquisition (<code>7</code> cases), full 19-file local HMI FITS registration/replay (<code>4</code> cases), and CUDA GPU parity (<code>3</code> cases) were not re-run in this offline CPU-only environment. Run <code>ssc self-test</code> with a registered <code>JSOC_EMAIL</code> (or <code>--data-dir</code> pointing to a complete 1 July 2023 HMI slot) and a CUDA-capable GPU to exercise them directly.</li>
+<li><strong>Scope:</strong> These results establish numerical consistency, schema compliance, and reproducibility on controlled inputs and archived reference fixtures. Observational completeness and trained-model accuracy require independent validation (see <a href="../verification/parameters/">4. Parameter verification and scientific evidence</a>).</li>
 </ul>
-<h2 id="historical-numerical-evidence">Historical numerical evidence<a class="headerlink" href="#historical-numerical-evidence" title="Permanent link">&para;</a></h2>
-<p>The earlier <code>dev8</code> geometry study compared the local spherical Jacobian and spherical-corner area estimators on five 32 × 32 HMI patches. Their relative differences were below 0.0005%, whereas the retired gradient-product estimator differed by +22.40% at latitude 35.21° and +199.39% at latitude 70.42°. Across ten numbered HARP footprints, the largest total-area difference between the two corrected estimators was 0.0141%. These are historical geometry checks, not independent segmentation validation or new release results. See the <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/ec0307afe2e93eb0370914c344f6f221621c9867/docs/VALIDATION.md">original geometry evidence</a> for the formulae and inputs.</p>
+<h2 id="historical-reference-checks">Historical reference checks<a class="headerlink" href="#historical-reference-checks" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Local 19-file HMI + fresh JSOC export (<code>0.2.0.dev14</code>, 18 December 2026):</strong> Using the original 1 July 2023 12:00 TAI continuum image, magnetogram, and 17 HARP bitmaps, all 50 geometry cases in the <code>dev14</code> suite passed (<code>156</code> passed, <code>8</code> skipped, <code>0</code> failed; full-resolution registration within 0.5 pixel, five-patch area agreement below <span class="arithmatex">\(10^{-4}\)</span>, and exact replay). A fresh JSOC export reproduced all 19 decoded arrays and selected headers (<code>155</code> passed, <code>9</code> skipped, <code>0</code> failed; exact byte-hash replay skipped because file hashes differed), and a negative control perturbing <code>CRLN_OBS</code> by 0.25° failed the metadata check as expected.</li>
+<li><strong>Area estimator geometry study (<code>0.2.0.dev8</code>):</strong> Compared the local spherical Jacobian and spherical-corner area estimators on five 32 × 32 HMI patches (relative differences below 0.0005%, versus +22.40% at 35.21° and +199.39% at 70.42° for the retired gradient-product estimator; largest total-area difference 0.0141% across ten numbered HARP footprints). See the <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/ec0307afe2e93eb0370914c344f6f221621c9867/docs/VALIDATION.md">original geometry evidence</a> for the formulae and inputs.</li>
+</ul>
 <h2 id="verification-artefacts">Verification artefacts<a class="headerlink" href="#verification-artefacts" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Recorded snapshot artefacts (<code>0.2.0.dev14</code>):</strong> <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/test-results/verification.json">Combined JSON</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/test-results/suites-offline.xml">Offline JUnit</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/test-results/suites-hmi.xml">Local HMI JUnit</a></li>
-<li><strong>Historical archives:</strong> <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/01b4c732b8b857da61ffe167bc7362d22e0b1ad1/test-results/cases.md">Case index</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/01b4c732b8b857da61ffe167bc7362d22e0b1ad1/test-results/verification.md">Detailed acquisition notes</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/tree/ec0307afe2e93eb0370914c344f6f221621c9867/test-results/archive/">Earlier verification reports</a></li>
+<li><strong>Current snapshot (<code>0.4.0rc1</code>, 26 December 2026):</strong> <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/test-results/verification.json">Combined JSON</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/test-results/suites-offline.xml">Offline + PyTorch/PyArrow JUnit</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/test-results/suites-base-offline.xml">Base install offline JUnit</a></li>
+<li><strong>Historical archives:</strong> <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/test-results/suites-hmi.xml">Local HMI JUnit (<code>0.2.0.dev14</code>)</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/01b4c732b8b857da61ffe167bc7362d22e0b1ad1/test-results/cases.md">Case index (<code>0.2.0.dev14</code>)</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/01b4c732b8b857da61ffe167bc7362d22e0b1ad1/test-results/verification.md">Detailed acquisition notes (<code>0.2.0.dev14</code>)</a> · <a href="https://github.com/gyengen/SheffieldSolarCatalog/tree/ec0307afe2e93eb0370914c344f6f221621c9867/test-results/archive/">Earlier verification reports</a></li>
 </ul>
 
 
