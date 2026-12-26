@@ -7,7 +7,6 @@ First identify which step failed. Installation, model loading, JSOC access, and 
 | Symptom | What to do |
 | --- | --- |
 | `python` or `ssc` is missing | Return to `ssc-work` and activate the Conda environment from [Step 1](install.md#1-create-a-workspace-and-conda-environment). Run `python -m pip show sheffield-solar-catalog` to check which environment contains SSC. |
-| Git cannot be found | Install Git and reopen the terminal. Check `git --version` before retrying the GitHub installation. |
 | Python or a build dependency is too old | Check `python --version` (Python 3.10+ required). Create a fresh Python 3.12 Conda environment and update pip with `python -m pip install --upgrade pip`. |
 | Import works, but SSC functions are missing | Check `ssc.__file__` in Python (`import ssc; print(ssc.__file__)`). Rename any local `ssc.py` or `ssc/` folder that shadows the installed package. |
 | `Passed with limitations` | Open `report.html` in `ssc_verification/`. Check whether the skipped capabilities (JSOC, CUDA, Parquet, or external HMI) matter for your planned run. |

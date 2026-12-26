@@ -22,11 +22,13 @@ Once activated, your terminal prompt will show `(ssc)` at the beginning. Keep th
 
 ## 2. Install SSC
 
-Now install the `sheffield-solar-catalog` package from GitHub. Including `[nn]` tells `pip` to also install PyTorch, which SSC needs to run the U-Net segmentation model on real solar images:
+Now install the `sheffield-solar-catalog` package from PyPI. Including `[nn]` tells `pip` to also install PyTorch, which SSC needs to run the U-Net segmentation model on real solar images:
 
 ```bash
-python -m pip install "sheffield-solar-catalog[nn] @ git+https://github.com/gyengen/SheffieldSolarCatalog.git@master"
+python -m pip install "sheffield-solar-catalog[nn]"
 ```
+
+*(Omit `[nn]` if you only need the lightweight core without neural segmentation, or use `sheffield-solar-catalog[nn,parquet]` to add Parquet output support.)*
 
 This download can be ~1–2.5 GB (mostly PyTorch) and may take several minutes while `pip` installs PyTorch alongside `astropy`, `sunpy`, `numpy`, and `pandas`. *(On Windows, PyPI installs a CPU-only PyTorch build by default; if you want NVIDIA GPU acceleration on Windows, install a CUDA-enabled PyTorch build from [pytorch.org](https://pytorch.org/get-started/locally/) in the same `ssc` environment.)*
 

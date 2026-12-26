@@ -69,7 +69,7 @@ A complete 4096 × 4096 HMI observation at 2012-01-06 01:00:00 TAI (00:59:26 UTC
 Install the optional tools in the existing SSC environment:
 
 ```bash
-python -m pip install "sheffield-solar-catalog[benchmark] @ git+https://github.com/gyengen/SheffieldSolarCatalog.git@master"
+python -m pip install "sheffield-solar-catalog[benchmark]"
 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 python -m ssc.benchmarking --out-dir synthetic-benchmark --rounds 3 --sizes 1 5 10 --extrapolation
 ```
 

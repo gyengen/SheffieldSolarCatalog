@@ -6,7 +6,7 @@ Set up the Sheffield Solar Catalog (SSC) on your computer, verify that your envi
 
 You need:
 
-- **Conda** (Miniconda or Anaconda) and **Git** (SSC requires Python 3.10+; we use Python 3.12 below).
+- **Conda** (Miniconda or Anaconda) — SSC requires Python 3.10+; we use Python 3.12 below.
 - **Internet access** to install Python packages (including PyTorch, ~1–2.5 GB) and download the U-Net segmentation weights (~128 MB).
 - **An email address registered with Stanford's Joint Science Operations Center (JSOC)** at [jsoc.stanford.edu](http://jsoc.stanford.edu/ajax/register_email.html)—only needed in **Step 4** to download real SDO/HMI observations.
 

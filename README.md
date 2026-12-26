@@ -24,7 +24,7 @@ SSC combines deep-learning whole-spot segmentation (U-Net), deterministic intens
 ```bash
 conda create -n ssc python=3.12 -y
 conda activate ssc
-python -m pip install "sheffield-solar-catalog[nn] @ git+https://github.com/gyengen/SheffieldSolarCatalog.git@master"
+python -m pip install "sheffield-solar-catalog[nn]"
 ssc download-model
 ssc doctor
 ```
