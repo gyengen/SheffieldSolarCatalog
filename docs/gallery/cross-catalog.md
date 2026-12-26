@@ -10,7 +10,7 @@ Different solar catalogues observe the same Sun through different instruments, s
 
 ## How the catalogues were matched
 
-We reuse the 27-day magnetic active-region series from [Case Study 1](solar-cycles.md) and the 216-day U-Net sunspot series from [Case Study 6](umbra-fraction.md), matching active-region groups by UTC date and NOAA number. Because HMIDD ends in 2014 and DPD ends in 2018, fewer U-Net dates overlap those catalogues (17 and 26 groups) than NOAA/SWPC (61 groups). HMIDD exposures are nearly simultaneous with SSC (median difference 0.0 minutes), DPD differs by a median of 2.7 hours, and NOAA daily reports correspond to the preceding observation day.
+We match the 27-day active-region magnetogram series and 216-day U-Net sunspot series to each external catalogue by UTC date and NOAA number. Because HMIDD ends in 2014 and DPD ends in 2018, fewer U-Net dates overlap those catalogues (17 and 26 groups) than NOAA/SWPC (61 groups). HMIDD exposures are nearly simultaneous with SSC (median difference 0.0 minutes), DPD differs by a median of 2.7 hours, and NOAA daily reports correspond to the preceding observation day.
 
 Group positions are area-weighted averages across all spots in each group. Whole-spot areas sum every detected spot, while umbral and penumbral areas sum only spots with a resolved umbra–penumbra split (unsplit pores are kept out of the umbral/penumbral totals rather than silently counted as zero umbra). Full matching and aggregation rules are recorded in the [analysis script](../assets/cross-catalog-analysis.py).
 
@@ -48,13 +48,13 @@ The difference depends strongly on group size: for small groups below 50 MSH, SS
 
 - **Umbral areas agree much more closely:** Median ratios are 1.069 against DPD (24 groups) and 0.831 against HMIDD (17 groups), converging near **1.01** against both Debrecen catalogues for large groups above 150 MSH (11 and 7 groups). Even between the two Debrecen catalogues themselves, DPD/HMIDD has a median umbral ratio of 0.743 across their 17 shared groups.
 - **Penumbra-only areas carry most of the difference:** Across split spots, SSC's penumbral area is a median **0.563× HMIDD** and **0.471× DPD**. The gradual outer edge of the penumbra and how small pores are included are the natural places where different segmentation methods diverge.
-- **Umbra-to-whole-spot fraction shifts accordingly:** Across the exact same 17 matched groups, the median umbral area fraction steps up from **0.142 (DPD)** to **0.206 (HMIDD)** to **0.277 (SSC)** — explaining why SSC's umbral fraction sits above historical plate catalogues in [Case Study 6](umbra-fraction.md).
+- **Umbra-to-whole-spot fraction shifts accordingly:** Across the exact same 17 matched groups, the median umbral area fraction steps up from **0.142 (DPD)** to **0.206 (HMIDD)** to **0.277 (SSC)** — explaining why SSC's umbral fraction sits above historical photographic plate catalogues.
 
 Even the external catalogues differ substantially from one another: DPD's whole-spot area is a median 1.477 times NOAA/SWPC's in this sample, consistent with the historical offset reported by [Balmaceda et al. (2009)](https://doi.org/10.1029/2009JA014299). Absolute sunspot areas and umbral fractions are therefore catalogue-dependent and should not be mixed across catalogues without accounting for scale differences.
 
 ## What we learn
 
-SSC agrees closely with Debrecen and NOAA/SWPC on active-region coordinates. Its absolute whole-spot areas sit below Debrecen (and near NOAA/SWPC) mainly because of the outer penumbral boundary and small pores, whereas umbral areas of large groups agree closely. Because every catalogue defines spot boundaries slightly differently, cross-catalogue comparisons establish consistency of trends rather than a single absolute standard. For solar-cycle tracking against WDC-SILSO V2.0, see [Case Study 2](silso-cycle.md).
+SSC agrees closely with Debrecen and NOAA/SWPC on active-region coordinates. Its absolute whole-spot areas sit below Debrecen (and near NOAA/SWPC) mainly because of the outer penumbral boundary and small pores, whereas umbral areas of large groups agree closely. Because every catalogue defines spot boundaries slightly differently, cross-catalogue comparisons establish consistency of trends rather than a single absolute standard.
 
 [Download matched 66-group table (CSV)](../assets/cross-catalog-matched-groups.csv) · [Download complete statistics & audit (JSON)](../assets/cross-catalog-results.json) · [Download analysis & figure script (Python)](../assets/cross-catalog-analysis.py) · [27-snapshot U-Net spot table (CSV)](../assets/solar-cycles-spots.csv) · [212-rotation active-region table (CSV)](../assets/solar-cycles-regions.csv)
 
