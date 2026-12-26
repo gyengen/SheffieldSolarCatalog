@@ -1,6 +1,6 @@
 [project]
 site_name = "Sheffield Solar Catalog"
-site_description = "Pre-release. Measure sunspots, umbrae and magnetic fields from SDO/HMI observations with the Sheffield Solar Catalog Python library."
+site_description = "Measure sunspots, umbrae and magnetic fields from SDO/HMI observations with the Sheffield Solar Catalog Python library."
 site_url = "https://gyengen.github.io/SheffieldSolarCatalog/"
 repo_url = "https://github.com/gyengen/SheffieldSolarCatalog"
 repo_name = "GitHub"

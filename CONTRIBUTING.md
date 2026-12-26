@@ -38,7 +38,7 @@ Open [the local preview](http://127.0.0.1:8000/). The GitHub Actions workflow bu
 
 ### Editing the site
 
-SSC is in its pre-release stage; the top under-development banner has been removed from `website/overrides/main.html`, and the build checks that no unexpected announcement banner is rendered. When moving from pre-release to a formal release, update the site description (`zensical.toml`), homepage release label (`docs/index.md`) and `README.md` status notice together.
+The top under-development banner has been removed from `website/overrides/main.html`, and the build checks that no unexpected announcement banner is rendered. When changing release stage, update the site description (`zensical.toml`), homepage release label (`docs/index.md`) and `README.md` status notice together.
 
 Edit navigation in `zensical.toml`, content in `docs/` and styling and interactions in `website/assets/`. The builder replaces `build/website/` on each run. It stages the existing testing, verification and changelog pages, resolves repository links and generates four reference pages from the public API. Reinstall SSC after changing its source.
 
@@ -66,4 +66,4 @@ The research workflow contains worked Python examples and reference results from
 
 The main navigation contains 60 pages across 11 top-level sections. The build compares the titles, order and destinations of the homepage links with the rendered navigation, excluding Home. The strict build also checks that the feature tables cover the installed package's complete output column list.
 
-After review, verify the approved GitHub Pages build, navigation, notebook download and pre-release status metadata. The source branch and the deployed site have separate histories.
+After review, verify the approved GitHub Pages build, navigation, notebook download and release status metadata. The source branch and the deployed site have separate histories.
