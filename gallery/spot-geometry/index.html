@@ -1494,10 +1494,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#spot-irregularity-perimeterarea-scaling-and-dominant-spots" class="md-nav__link">
+  <a href="#spot-irregularity-and-group-dominance" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Spot irregularity, perimeter–area scaling, and dominant spots
+        Spot irregularity and group dominance
       </span>
     </span>
   </a>
@@ -1505,10 +1505,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#centre-to-limb-area-ellipse-foreshortening-and-eastwest-symmetry" class="md-nav__link">
+  <a href="#centre-to-limb-area-ellipse-foreshortening-and-eastwest-balance" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Centre-to-limb area, ellipse foreshortening, and east–west symmetry
+        Centre-to-limb area, ellipse foreshortening, and east–west balance
       </span>
     </span>
   </a>
@@ -2887,10 +2887,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#spot-irregularity-perimeterarea-scaling-and-dominant-spots" class="md-nav__link">
+  <a href="#spot-irregularity-and-group-dominance" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Spot irregularity, perimeter–area scaling, and dominant spots
+        Spot irregularity and group dominance
       </span>
     </span>
   </a>
@@ -2898,10 +2898,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#centre-to-limb-area-ellipse-foreshortening-and-eastwest-symmetry" class="md-nav__link">
+  <a href="#centre-to-limb-area-ellipse-foreshortening-and-eastwest-balance" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Centre-to-limb area, ellipse foreshortening, and east–west symmetry
+        Centre-to-limb area, ellipse foreshortening, and east–west balance
       </span>
     </span>
   </a>
@@ -2941,29 +2941,30 @@
 
 <h1 id="8-sunspot-shape-and-viewing-geometry">8. Sunspot shape and viewing geometry<a class="headerlink" href="#8-sunspot-shape-and-viewing-geometry" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p><strong>Dataset:</strong> May 2010 – December 2025 (Solar Cycles 24 &amp; 25) · 27 U-Net sunspot snapshots (466 whole spots across 66 NOAA active regions; 399 disc-interior spots with <span class="arithmatex">\(\mu \ge 0.5\)</span>) + 212 active-region snapshots (725 HARPs within 60° of central meridian) · <code>ssc 0.3.2.dev1</code></p>
-<p><strong>SSC parameters evaluated:</strong> <code>n_pixels</code>, <code>perimeter_px</code>, <code>area_msh</code>, <code>circularity</code>, <code>solidity</code>, <code>convexity</code>, <code>eccentricity</code>, <code>mu</code>, <code>lcm_deg</code>, <code>magnetic_structure.longitude_deg</code>, <code>umbra_count</code>, <code>centroid_offset_px</code>.</p>
+<p><strong>Dataset:</strong> May 2010 – December 2025 (Solar Cycles 24 &amp; 25) · 27 U-Net sunspot snapshots (466 whole spots; 399 within viewing cosine <span class="arithmatex">\(\mu \ge 0.5\)</span>) and 212 active-region snapshots (725 regions within 60° of central meridian) · <code>ssc 0.3.2.dev1</code></p>
+<p><strong>SSC parameters evaluated:</strong> <code>n_pixels</code>, <code>perimeter_px</code>, <code>area_msh</code>, <code>circularity</code>, <code>solidity</code>, <code>convexity</code>, <code>eccentricity</code>, <code>mu</code>, <code>lcm_deg</code>, <code>magnetic_structure.longitude_deg</code>, <code>umbra_count</code>.</p>
 </blockquote>
-<p>How does a sunspot's measured shape change with size, and does foreshortening towards the solar limb behave as geometry predicts? Using the active-region and U-Net sunspot observations from <a href="../solar-cycles/">Case Study 1</a> and <a href="../umbra-fraction/">Case Study 6</a>, we check SSC's shape descriptors, group structure, and centre-to-limb geometry.</p>
-<h2 id="spot-irregularity-perimeterarea-scaling-and-dominant-spots">Spot irregularity, perimeter–area scaling, and dominant spots<a class="headerlink" href="#spot-irregularity-perimeterarea-scaling-and-dominant-spots" title="Permanent link">&para;</a></h2>
+<p>Do larger sunspots have more irregular outlines, and do SSC's shape and area measurements behave as spherical projection predicts towards the solar limb? Here we check SSC's shape descriptors, sunspot-group dominance, and centre-to-limb foreshortening across two solar cycles, using <span class="arithmatex">\(\mu = \cos\theta\)</span> (cosine of heliocentric angle from disc centre) and areas in millionths of the solar hemisphere (MSH).</p>
+<h2 id="spot-irregularity-and-group-dominance">Spot irregularity and group dominance<a class="headerlink" href="#spot-irregularity-and-group-dominance" title="Permanent link">&para;</a></h2>
 <p><img alt="Perimeter–area scaling, size-binned shape indices, and largest-spot area fraction." src="../../assets/spot-scaling-morphology.svg" /></p>
-<p><em>Figure 1. Left: Perimeter against pixel area for 162 well-resolved spots (at least 50 pixels). Centre: Median circularity, solidity, and convexity grouped by spot size. Right: Share of group area held by the largest spot across 26 multi-spot groups (at least 30 MSH).</em></p>
-<p>For smooth, geometrically similar circles, perimeter scales as the square root of area (<span class="arithmatex">\(P \propto A^{1/2}\)</span>). Because larger sunspots develop more irregular, filamented boundaries, their perimeter grows slightly faster, <span class="arithmatex">\(P \propto A^{D_{\mathrm{PA}}/2}\)</span> with <span class="arithmatex">\(D_{\mathrm{PA}} &gt; 1\)</span>. Across 162 resolved spots, SSC measures <strong><span class="arithmatex">\(D_{\mathrm{PA}} = 1.145 \pm 0.019\)</span></strong>, consistent with earlier perimeter–area studies of solar magnetic features (<a href="https://doi.org/10.1086/307050">Meunier 1999</a>; <a href="https://doi.org/10.1051/0004-6361:20065951">Criscuoli et al. 2007</a>). Larger spots also become less regular in all three shape indices (<code>circularity</code>, <code>solidity</code>, and <code>convexity</code>) and show larger offsets between their geometric and flux-weighted magnetic centres (<code>centroid_offset_px</code>, Spearman rank correlation <span class="arithmatex">\(\rho = +0.856\)</span>).</p>
-<p>Within multi-spot groups (at least 30 MSH, 26 groups), the single largest spot accounts for a median <strong>58.9%</strong> of the total group area (IQR 45.2–88.2%), closely matching the 59% Debrecen median reported by <a href="https://arxiv.org/abs/2104.03534">Mandal et al. (2021)</a>. The number of resolved umbrae also rises with group area (<span class="arithmatex">\(N_{\mathrm{umbrae}} \propto A^{0.51 \pm 0.19}\)</span> across 31 groups). <a href="../morphology/">Case Study 9</a> tests SSC's shape descriptors directly against NOAA's visual penumbral classes.</p>
-<h2 id="centre-to-limb-area-ellipse-foreshortening-and-eastwest-symmetry">Centre-to-limb area, ellipse foreshortening, and east–west symmetry<a class="headerlink" href="#centre-to-limb-area-ellipse-foreshortening-and-eastwest-symmetry" title="Permanent link">&para;</a></h2>
-<p><img alt="Corrected area and image-plane eccentricity against viewing cosine, alongside east–west counts." src="../../assets/spot-scaling-geometry.svg" /></p>
-<p><em>Figure 2. Left: Projection-corrected spot area versus viewing cosine <span class="arithmatex">\(\mu\)</span>, highlighting spots above 5 MSH. Centre: Image-plane eccentricity of 71 mature spots (above 20 MSH) compared with the <span class="arithmatex">\(e = \sqrt{1-\mu^2}\)</span> curve of an ideal circular spot. Right: East–west active-region and spot counts within 60° of central meridian.</em></p>
-<p>As a sunspot rotates towards the solar limb, projection compresses its radial width by the viewing cosine <span class="arithmatex">\(\mu = \cos\theta\)</span>. If SSC's spherical area correction and ellipse fitting work consistently, three geometric patterns should hold across the disc:</p>
+<p><em>Figure 1. Left: Spot perimeter against pixel area for disc-interior spots (<span class="arithmatex">\(\mu \ge 0.5\)</span>), fitting the perimeter–area slope to 162 resolved spots of at least 50 pixels (dark blue; smaller pores in pale blue) against a smooth circle (<span class="arithmatex">\(D = 1.00\)</span>, dashed). Centre: Median circularity, solidity, and convexity binned by whole-spot area across all 399 disc-interior spots. Right: Fraction of group area held by the largest spot across 26 multi-spot groups (<span class="arithmatex">\(\ge 30\,\mathrm{MSH}\)</span>, <span class="arithmatex">\(\mu \ge 0.5\)</span>), compared with the Debrecen median and interquartile range from Mandal et al. (2021).</em></p>
+<p>For geometrically similar smooth shapes, perimeter grows as the square root of area (<span class="arithmatex">\(P \propto A^{1/2}\)</span>). Larger sunspots develop more intricate, filamented penumbral boundaries, so their perimeter grows faster: <span class="arithmatex">\(P \propto A^{D_{\mathrm{PA}}/2}\)</span>, where <span class="arithmatex">\(D_{\mathrm{PA}}\)</span> is the perimeter–area fractal dimension (<span class="arithmatex">\(D_{\mathrm{PA}} = 1\)</span> for smooth circles). Across 162 well-resolved disc-interior spots (<span class="arithmatex">\(\ge 50\)</span> pixels, <span class="arithmatex">\(\mu \ge 0.5\)</span>), SSC measures <strong><span class="arithmatex">\(D_{\mathrm{PA}} = 1.145 \pm 0.019\)</span></strong>, consistent with earlier perimeter–area measurements of solar magnetic features (<a href="https://doi.org/10.1086/307050">Meunier 1999</a>; <a href="https://doi.org/10.1051/0004-6361:20065951">Criscuoli et al. 2007</a>).</p>
+<p>The three dimensionless shape indices tell the same story across all 399 disc-interior spots, declining steadily from near <code>1</code> for compact pores to lower values for large, complex spots: <strong>circularity</strong> (<span class="arithmatex">\(4\pi A / P^2\)</span>, closeness to a circle; Spearman rank correlation <span class="arithmatex">\(\rho = -0.84\)</span>), <strong>convexity</strong> (convex-hull perimeter divided by spot perimeter; <span class="arithmatex">\(\rho = -0.78\)</span>), and <strong>solidity</strong> (spot area divided by convex-hull area; <span class="arithmatex">\(\rho = -0.70\)</span>). On the smallest spots (<span class="arithmatex">\(&lt; 1\,\mathrm{MSH}\)</span>), discrete pixel-grid perimeter estimates can push circularity slightly above <code>1.0</code>.</p>
+<p>Within multi-spot groups (<span class="arithmatex">\(\ge 30\,\mathrm{MSH}\)</span>, <span class="arithmatex">\(\mu \ge 0.5\)</span>, 26 groups), the single largest spot accounts for a median <strong>58.9%</strong> of the total group area (interquartile range 45.2–88.2%), closely matching the <strong>59%</strong> Debrecen median reported by <a href="https://arxiv.org/abs/2104.03534">Mandal et al. (2021)</a>. Including single-spot groups of at least 30 MSH (31 groups in total), the number of resolved umbrae also rises with group area (<span class="arithmatex">\(N_{\mathrm{umbrae}} \propto A^{0.51 \pm 0.19}\)</span>), consistent with the <span class="arithmatex">\(0.58\)</span> exponent found by Mandal et al. (2021).</p>
+<h2 id="centre-to-limb-area-ellipse-foreshortening-and-eastwest-balance">Centre-to-limb area, ellipse foreshortening, and east–west balance<a class="headerlink" href="#centre-to-limb-area-ellipse-foreshortening-and-eastwest-balance" title="Permanent link">&para;</a></h2>
+<p><img alt="Corrected area and image-plane eccentricity against viewing cosine, alongside east–west longitude distributions." src="../../assets/spot-scaling-geometry.svg" /></p>
+<p><em>Figure 2. Left: Projection-corrected whole-spot area against viewing cosine <span class="arithmatex">\(\mu = \cos\theta\)</span> (<span class="arithmatex">\(\mu = 1\)</span> at disc centre, decreasing towards the limb), highlighting 154 spots above 5 MSH (blue) with their binned median (orange) and the <span class="arithmatex">\(\mu = 0.5\)</span> disc-interior cutoff (dashed). Centre: Image-plane ellipse eccentricity of 71 spots (<span class="arithmatex">\(\ge 20\,\mathrm{MSH}\)</span>) against <span class="arithmatex">\(\mu\)</span>, comparing SSC's binned median (orange) with an ideal foreshortened circle <span class="arithmatex">\(e = \sqrt{1 - \mu^2}\)</span> (dashed red). Right: Central-meridian distance distribution (probability density) for 725 active regions and 402 sunspots within 60° of central meridian compared with a uniform east–west distribution (dotted).</em></p>
+<p>As a sunspot rotates from disc centre (<span class="arithmatex">\(\mu = 1\)</span>) towards the solar limb (<span class="arithmatex">\(\mu \to 0\)</span>), foreshortening compresses its radial width by <span class="arithmatex">\(\mu = \cos\theta\)</span>. If SSC's spherical area correction, ellipse fitting, and detection behave consistently across the disc, three geometric checks should hold:</p>
 <ul>
-<li><strong>De-projected spot area stays flat with <span class="arithmatex">\(\mu\)</span>:</strong> Across 120 spots above 5 MSH within <span class="arithmatex">\(\mu \ge 0.5\)</span>, corrected area shows no detectable trend with viewing cosine (Spearman rank correlation <span class="arithmatex">\(\rho = -0.039\)</span>, <span class="arithmatex">\(p = 0.67\)</span>). Below 5 MSH, finite pixel resolution makes tiny pores harder to detect near the limb.</li>
-<li><strong>Apparent eccentricity rises towards the limb:</strong> An intrinsically circular spot projects into an ellipse of eccentricity <span class="arithmatex">\(e = \sqrt{1 - \mu^2}\)</span>. Across 71 spots above 20 MSH, SSC's measured eccentricity increases towards the limb as expected (Spearman rank correlation <span class="arithmatex">\(\rho = -0.50\)</span>), reaching a near-limb median of <strong>0.906</strong> at <span class="arithmatex">\(\mu &lt; 0.5\)</span> versus <strong>0.923</strong> for the circular reference (with wide intrinsic scatter near disc centre).</li>
-<li><strong>East and west counts are balanced:</strong> Within 60° of central meridian, eastern and western counts show no statistically significant asymmetry (381 vs. 344 HARPs; 191 vs. 211 spots).</li>
+<li><strong>De-projected area stays flat across the interior disc:</strong> Across 120 spots above 5 MSH within <span class="arithmatex">\(\mu \ge 0.5\)</span>, corrected area shows no statistically significant trend with <span class="arithmatex">\(\mu\)</span> (Spearman rank correlation <span class="arithmatex">\(\rho = -0.039\)</span>, <span class="arithmatex">\(p = 0.67\)</span>). Below 5 MSH, finite pixel resolution makes tiny pores harder to detect near the limb, which explains the empty lower-left corner in Figure 2 (left).</li>
+<li><strong>Apparent eccentricity rises towards the limb:</strong> A circular spot viewed at angle <span class="arithmatex">\(\theta\)</span> projects onto the image plane as an ellipse of eccentricity <span class="arithmatex">\(e = \sqrt{1 - \mu^2}\)</span>. Across 71 spots above 20 MSH, SSC's image-plane eccentricity rises as <span class="arithmatex">\(\mu\)</span> decreases towards the limb (Spearman rank correlation <span class="arithmatex">\(\rho = -0.50\)</span>, <span class="arithmatex">\(p = 9.1 \times 10^{-6}\)</span>). Near disc centre (<span class="arithmatex">\(\mu \ge 0.8\)</span>), the median sits above the circular curve (<strong>0.62</strong> vs. <strong>0.46</strong>) because real spots are intrinsically non-circular and eccentricity is bounded below by zero. Closer to the limb (<span class="arithmatex">\(\mu &lt; 0.5\)</span>, 16 spots), foreshortening dominates and SSC's median eccentricity converges towards the circular expectation (<strong>0.906</strong> vs. <strong>0.923</strong>).</li>
+<li><strong>No strong artificial east–west bias:</strong> Visual sunspot catalogues have long noted a subtle eastern excess in spot counts (<a href="https://doi.org/10.1093/mnras/67.7.451">Maunder 1907</a>), making east–west balance a useful check against directional detection bias. Within 60° of central meridian, neither the 212-rotation active-region sample (381 east vs. 344 west, <span class="arithmatex">\(p = 0.18\)</span>) nor the U-Net sunspots (191 east vs. 211 west, <span class="arithmatex">\(p = 0.34\)</span>) shows a statistically significant east–west asymmetry.</li>
 </ul>
 <h2 id="what-we-learn">What we learn<a class="headerlink" href="#what-we-learn" title="Permanent link">&para;</a></h2>
-<p>SSC's shape descriptors capture the growing irregularity of larger spots, group dominance matches published Debrecen statistics, and centre-to-limb area and eccentricity follow the expected spherical projection trends. Because these are cross-sectional population checks rather than tracks of individual spots crossing the disc, they verify broad geometric consistency rather than individual mask accuracy. The <a href="../morphology/">morphology study</a> compares these descriptors directly with NOAA operational classifications.</p>
+<p>SSC's shape descriptors capture the growing irregularity of larger spots, multi-spot group dominance matches published Debrecen statistics, and centre-to-limb area and ellipse eccentricity follow spherical projection geometry without a detectable east–west bias. Because these checks use cross-sectional snapshots rather than tracking individual spots across the disc, they test population-level geometric consistency rather than the accuracy of individual masks.</p>
 <p><a href="../../assets/solar-cycles-spots.csv">Download the 27-snapshot U-Net spot table (CSV)</a> · <a href="../../assets/solar-cycles-regions.csv">Download the 212-rotation region table (CSV)</a></p>
 <p><strong>References.</strong>
-- E. W. Maunder (1907), <em>MNRAS</em> 67, 451.
+- A. S. D. Maunder (1907), <a href="https://doi.org/10.1093/mnras/67.7.451">An Apparent Influence of the Earth on the Numbers and Areas of Sun-spots in the Cycle 1889–1901</a>, <em>MNRAS</em> 67(7), 451–476.
 - N. Meunier (1999), <a href="https://doi.org/10.1086/307050">Fractal Analysis of Michelson Doppler Imager Magnetograms</a>, <em>ApJ</em> 515, 801–811.
 - S. Criscuoli, M. P. Rast, I. Ermolli, &amp; M. Centrone (2007), <a href="https://doi.org/10.1051/0004-6361:20065951">On the reliability of the fractal dimension measure of solar magnetic features and on its variation with solar cycle</a>, <em>A&amp;A</em> 461, 331–341.
 - S. Mandal, N. A. Krivova, R. H. Cameron, &amp; S. K. Solanki (2021), <a href="https://arxiv.org/abs/2104.03534">On the size distribution of spots within sunspot groups</a>, <em>A&amp;A</em> 652, A96.</p>
