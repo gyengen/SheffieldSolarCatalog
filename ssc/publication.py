@@ -26,10 +26,12 @@ ARTICLE_BIBTEX = """@article{Chen2025Sunspot,
 }"""
 
 
-SOFTWARE_AUTHORS_TEXT = "Gyenge, N. G., Chen, J., Wang, Y., Jiang, Y., Liu, J., & Erdélyi, R."
+SOFTWARE_AUTHORS_TEXT = (
+    "Gyenge, N. G., Chen, J., Wang, Y., Jiang, Y., Liu, J., Lin, C., & Erdélyi, R."
+)
 SOFTWARE_AUTHORS_BIBTEX = (
     "Gyenge, Norbert G. and Chen, Jing and Wang, Yimin and "
-    "Jiang, Ye and Liu, Jiajia and Erdélyi, Robertus"
+    "Jiang, Ye and Liu, Jiajia and Lin, Chenghua and Erdélyi, Robertus"
 )
 REPOSITORY_URL = "https://github.com/gyengen/SheffieldSolarCatalog"
 CONCEPT_DOI = "10.5281/zenodo.25655550"

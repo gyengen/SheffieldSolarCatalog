@@ -11,6 +11,7 @@ A spot count alone cannot show where a boundary was drawn, which umbrae share a 
 - **Yimin Wang** ([ORCID](https://orcid.org/0000-0002-8835-3825)) — School of Data Science, Qingdao University of Science and Technology, China
 - **Ye Jiang** ([ORCID](https://orcid.org/0000-0002-6683-0205)) — School of Data Science, Qingdao University of Science and Technology, China
 - **Jiajia Liu** ([ORCID](https://orcid.org/0000-0003-2569-1840)) — University of Science and Technology of China, Hefei, China
+- **Chenghua Lin** ([ORCID](https://orcid.org/0000-0003-3454-2468)) — Department of Computer Science, The University of Manchester, UK
 - **Robertus Erdélyi** ([ORCID](https://orcid.org/0000-0003-3439-4127)) — Solar Physics and Space Plasma Research Centre (SP2RC), School of Mathematical and Physical Sciences, The University of Sheffield, UK
 
 ## Versioning

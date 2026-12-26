@@ -10,6 +10,7 @@ authors = [
     {name = "Yimin Wang"},
     {name = "Ye Jiang"},
     {name = "Jiajia Liu"},
+    {name = "Chenghua Lin"},
     {name = "Robertus Erdélyi"},
 ]
 maintainers = [{name = "Norbert G. Gyenge", email = "n.g.gyenge@sheffield.ac.uk"}]
