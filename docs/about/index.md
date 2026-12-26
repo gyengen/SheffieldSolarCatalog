@@ -27,6 +27,7 @@ import ssc
 print(ssc.cite())
 ```
 
+- **Zenodo archive:** Concept DOI [10.5281/zenodo.25655550](https://doi.org/10.5281/zenodo.25655550) (all versions) · `v0.4.0` DOI [10.5281/zenodo.25655551](https://doi.org/10.5281/zenodo.25655551)
 - [Software citation (CFF)](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CITATION.cff) · [BibTeX](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CITATION.bib)
 - Chen et al. (2025), [A Bias-free Deep Learning Approach for Automated Sunspot Segmentation](https://doi.org/10.3847/1538-4357/adac5e).
 - Wang et al. (2026), [A Deep Learning Approach for Automated Total Sunspot Number Estimation](https://doi.org/10.3847/1538-4357/ae22d6).
@@ -37,4 +38,8 @@ Solar observations courtesy of NASA/SDO and the HMI science team. The project us
 
 See [Licensing and reuse](licensing.md) for copyright, core and model licences, third-party notices, and redistribution terms, and our [Code of Conduct](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CODE_OF_CONDUCT.md) and [Contributing guide](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md) before opening an issue or pull request.
 
-[Report an issue](https://github.com/gyengen/SheffieldSolarCatalog/issues) with your SSC version, platform, observation time, and a minimal reproducer. Remove personal email addresses, private filesystem paths, and credentials before posting.
+## Community and contact
+
+- **Questions, workflows, and results:** Start a thread in [GitHub Discussions](https://github.com/gyengen/SheffieldSolarCatalog/discussions) (Q&A, sharing catalogues or papers, and scientific feedback).
+- **Bug reports and feature requests:** [Open an issue](https://github.com/gyengen/SheffieldSolarCatalog/issues) with your SSC version, platform, observation time, and a minimal reproducer (remove personal email addresses, private filesystem paths, and credentials before posting).
+- **Collaborations and direct enquiries:** Contact the lead maintainer at [n.g.gyenge@sheffield.ac.uk](mailto:n.g.gyenge@sheffield.ac.uk).

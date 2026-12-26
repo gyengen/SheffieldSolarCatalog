@@ -12,7 +12,7 @@ authors = [
     {name = "Jiajia Liu"},
     {name = "Robertus Erdélyi"},
 ]
-maintainers = [{name = "Norbert G. Gyenge"}]
+maintainers = [{name = "Norbert G. Gyenge", email = "n.g.gyenge@sheffield.ac.uk"}]
 version = "0.4.0"
 description = "Automatic sunspot detection and contouring for SDO/HMI, as a local Python library"
 readme = "README.md"
@@ -62,6 +62,7 @@ Changelog = "https://gyengen.github.io/SheffieldSolarCatalog/CHANGELOG/"
 Licensing = "https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/"
 Repository = "https://github.com/gyengen/SheffieldSolarCatalog"
 Issues = "https://github.com/gyengen/SheffieldSolarCatalog/issues"
+Discussions = "https://github.com/gyengen/SheffieldSolarCatalog/discussions"
 
 [tool.setuptools.packages.find]
 include = ["ssc*"]
