@@ -32,10 +32,11 @@ SOFTWARE_AUTHORS_BIBTEX = (
     "Jiang, Ye and Liu, Jiajia and Erdélyi, Robertus"
 )
 REPOSITORY_URL = "https://github.com/gyengen/SheffieldSolarCatalog"
+CONCEPT_DOI = "10.5281/zenodo.25655550"
 
 
 def cite(format="text", *, version=None):
-    """Cite the actual preview. Do not manufacture a publication year or DOI."""
+    """Return a plain-text or BibTeX software citation for the installed SSC version."""
     from . import __version__
 
     version = version or __version__
@@ -44,7 +45,7 @@ def cite(format="text", *, version=None):
     if format == "text":
         return (
             f"{SOFTWARE_AUTHORS_TEXT} Sheffield Solar Catalog (version {version}) "
-            f"[Computer software]. {REPOSITORY_URL}"
+            f"[Computer software]. Zenodo. https://doi.org/{CONCEPT_DOI} · {REPOSITORY_URL}"
         )
     if format == "bibtex":
         return (
@@ -53,6 +54,7 @@ def cite(format="text", *, version=None):
             "  title = {{Sheffield Solar Catalog}},\n"
             "  version = {" + version + "},\n"
             "  howpublished = {Computer software, version " + version + "},\n"
+            "  doi = {" + CONCEPT_DOI + "},\n"
             "  url = {" + REPOSITORY_URL + "}\n}"
         )
     raise ValueError("Choose text or bibtex")

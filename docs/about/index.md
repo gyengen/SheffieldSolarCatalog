@@ -27,6 +27,7 @@ import ssc
 print(ssc.cite())
 ```
 
+- **Zenodo archive:** Concept DOI [10.5281/zenodo.25655550](https://doi.org/10.5281/zenodo.25655550) (all versions) · `v0.4.0` DOI [10.5281/zenodo.25655551](https://doi.org/10.5281/zenodo.25655551)
 - [Software citation (CFF)](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CITATION.cff) · [BibTeX](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CITATION.bib)
 - Chen et al. (2025), [A Bias-free Deep Learning Approach for Automated Sunspot Segmentation](https://doi.org/10.3847/1538-4357/adac5e).
 - Wang et al. (2026), [A Deep Learning Approach for Automated Total Sunspot Number Estimation](https://doi.org/10.3847/1538-4357/ae22d6).

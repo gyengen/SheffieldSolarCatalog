@@ -10,6 +10,14 @@ repository-code: https://github.com/gyengen/SheffieldSolarCatalog
 url: https://gyengen.github.io/SheffieldSolarCatalog/
 date-released: '2026-12-26'
 version: 0.4.0
+doi: 10.5281/zenodo.25655550
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25655550
+    description: Zenodo concept DOI representing all versions of Sheffield Solar Catalog
+  - type: doi
+    value: 10.5281/zenodo.25655551
+    description: Zenodo version DOI for Sheffield Solar Catalog v0.4.0
 authors:
   - family-names: Gyenge
     given-names: Norbert G.

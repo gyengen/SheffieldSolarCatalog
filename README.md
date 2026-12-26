@@ -46,7 +46,9 @@ The [SSC website](https://gyengen.github.io/SheffieldSolarCatalog/) provides Get
 
 ## Citation
 
-If you use SSC in your research, please cite the software using [CITATION.cff](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CITATION.cff) or `ssc.cite(format="bibtex")`.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25655550.svg)](https://doi.org/10.5281/zenodo.25655550)
+
+If you use SSC in your research, please cite the software using the Zenodo concept DOI ([10.5281/zenodo.25655550](https://doi.org/10.5281/zenodo.25655550)), [CITATION.cff](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CITATION.cff), or `ssc.cite(format="bibtex")`.
 
 ## Contributing
 
