@@ -1,5 +1,14 @@
 # Changes
 
+## 0.4.0 · 26 December 2026
+
+- **First formal public release (`0.4.0`, Schema 2.5):**
+  - Completes systematic verification across all 91 tracked scientific parameters and external identifiers (`40` literature sanity checks across 12 solar-physics case studies, `16` equivalent checks, `35` automated numerical verifications, `0` untested) and `174` automated verification cases (`VERIFICATION.md` refreshed from clean installed-wheel runs).
+  - Reorders and polishes all 12 scientific case studies into a self-contained progression from solar-cycle and cross-catalogue checks through single-region evolution, sunspot morphology/geometry, and potential-field modelling (`docs/gallery/`).
+  - Switches user-facing installation documentation (`README.md`, `docs/start/install.md`, `docs/performance.md`) to PyPI `pip install` and removes pre-release status labels across the repository and website.
+  - Publishes via GitHub as the canonical release source feeding PyPI (OIDC Trusted Publishing), Zenodo archival DOI minting, and conda-forge.
+  - No changes to scientific algorithms, measurement definitions, or catalogue schemas relative to `0.4.0rc1` (`Schema 2.5`).
+
 ## 0.4.0rc1 · 25 December 2026
 
 - **Phase 2 pre-release readiness check (transition from `.devN` to PEP 440 release candidate `0.4.0rc1`):**
