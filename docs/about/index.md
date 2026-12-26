@@ -38,4 +38,8 @@ Solar observations courtesy of NASA/SDO and the HMI science team. The project us
 
 See [Licensing and reuse](licensing.md) for copyright, core and model licences, third-party notices, and redistribution terms, and our [Code of Conduct](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CODE_OF_CONDUCT.md) and [Contributing guide](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md) before opening an issue or pull request.
 
-[Report an issue](https://github.com/gyengen/SheffieldSolarCatalog/issues) with your SSC version, platform, observation time, and a minimal reproducer. Remove personal email addresses, private filesystem paths, and credentials before posting.
+## Community and contact
+
+- **Questions, workflows, and results:** Start a thread in [GitHub Discussions](https://github.com/gyengen/SheffieldSolarCatalog/discussions) (Q&A, sharing catalogues or papers, and scientific feedback).
+- **Bug reports and feature requests:** [Open an issue](https://github.com/gyengen/SheffieldSolarCatalog/issues) with your SSC version, platform, observation time, and a minimal reproducer (remove personal email addresses, private filesystem paths, and credentials before posting).
+- **Collaborations and direct enquiries:** Contact the lead maintainer at [n.g.gyenge@sheffield.ac.uk](mailto:n.g.gyenge@sheffield.ac.uk).

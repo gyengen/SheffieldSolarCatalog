@@ -50,9 +50,13 @@ The [SSC website](https://gyengen.github.io/SheffieldSolarCatalog/) provides Get
 
 If you use SSC in your research, please cite the software using the Zenodo concept DOI ([10.5281/zenodo.25655550](https://doi.org/10.5281/zenodo.25655550)), [CITATION.cff](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CITATION.cff), or `ssc.cite(format="bibtex")`.
 
-## Contributing
+## Community and contributing
 
-Contributions, bug reports, and scientific feedback are welcome. See [CONTRIBUTING.md](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md).
+- **Questions, workflows, and scientific feedback:** [GitHub Discussions](https://github.com/gyengen/SheffieldSolarCatalog/discussions)
+- **Bug reports and feature requests:** [GitHub Issues](https://github.com/gyengen/SheffieldSolarCatalog/issues)
+- **Collaborations and direct contact:** [n.g.gyenge@sheffield.ac.uk](mailto:n.g.gyenge@sheffield.ac.uk)
+
+Contributions are welcome — see [CONTRIBUTING.md](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md).
 
 ## Licence
 

@@ -21,6 +21,7 @@ identifiers:
 authors:
   - family-names: Gyenge
     given-names: Norbert G.
+    email: n.g.gyenge@sheffield.ac.uk
     affiliation: "Solar Physics and Space Plasma Research Centre (SP2RC), School of Mathematical and Physical Sciences, The University of Sheffield, UK"
     orcid: https://orcid.org/0000-0003-0464-1537
   - family-names: Chen
