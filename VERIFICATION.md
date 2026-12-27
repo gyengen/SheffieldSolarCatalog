@@ -23,7 +23,7 @@ Recorded from clean wheel installs of **SSC `0.4.0rc1`** on **26 December 2026**
 - **Base install offline (`154` passed, `20` skipped; `180` recorded measurements):** Installed without PyTorch or PyArrow. The 6 additional skips are the expected optional-dependency cases (PyTorch/checkpoint environment checks, U-Net inference checks, and Parquet export checks).
 - **Automated CI coverage (`0.4.0rc1`):** Every pull request runs `pytest` + lint/format checks on Linux, installed-wheel verification across Python 3.10–3.13, and installed-wheel portability checks on macOS and Windows.
 - **Checks not executed in this snapshot:** Live JSOC acquisition (`7` cases), full 19-file local HMI FITS registration/replay (`4` cases), and CUDA GPU parity (`3` cases) were not re-run in this offline CPU-only environment. Run `ssc self-test` with a registered `JSOC_EMAIL` (or `--data-dir` pointing to a complete 1 July 2023 HMI slot) and a CUDA-capable GPU to exercise them directly.
-- **Scope:** These results establish numerical consistency, schema compliance, and reproducibility on controlled inputs and archived reference fixtures. Observational completeness and trained-model accuracy require independent validation (see [4. Parameter verification and scientific evidence](docs/verification/parameters.md)).
+- **Scope:** These results establish numerical consistency, schema compliance, and reproducibility on controlled inputs and archived reference fixtures. Observational completeness and trained-model accuracy require independent validation (see [3. Parameter verification and scientific evidence](docs/verification/parameters.md)).
 
 ## Historical reference checks
 

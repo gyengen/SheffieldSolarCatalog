@@ -1,4 +1,4 @@
-# 5. Dark-umbra U-Net dropout
+# 1. Dark-umbra U-Net dropout
 
 **Scientific trade-off** · Introduced in SSC `0.2.0.dev28` · Audited on 21 real SDO/HMI observations across Solar Cycles 24 and 25
 
@@ -57,4 +57,4 @@ By contrast, `soft_25_35` removes the intensity collision *before* inference so 
 
 ---
 
-**See also:** [2. Sunspot segmentation](../MODEL_CARD.md) · [3. Known limitations](../KNOWN_ISSUES.md) · [6. Limitations of magnetic field extrapolation](magnetic-extrapolation.md) · [3. Inspect the segmentation](../guide/segmentation.md#visualising-active-region-evolution)
+**See also:** [2. Sunspot segmentation](../MODEL_CARD.md) · [Known issues](../KNOWN_ISSUES.md) · [2. Limitations of magnetic field extrapolation](magnetic-extrapolation.md) · [3. Inspect the segmentation](../guide/segmentation.md#visualising-active-region-evolution)

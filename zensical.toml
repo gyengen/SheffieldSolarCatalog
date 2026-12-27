@@ -25,7 +25,8 @@ nav = [
     { "4. Analyse and export" = "guide/analyse.md" },
     { "5. Long runs and recovery" = "STREAMING.md" },
     { "6. Reproduce and share" = "REPRODUCIBILITY.md" },
-    { "7. Example workflow" = "gallery/01_catalogue.ipynb" }
+    { "7. Example workflow" = "gallery/01_catalogue.ipynb" },
+    { "8. Running on HPC and Slurm" = "guide/hpc.md" }
   ] },
   { "Case studies" = [
     { "Overview" = "gallery/index.md" },
@@ -67,11 +68,14 @@ nav = [
     { "Overview" = "verification/index.md" },
     { "1. Verification results" = "VERIFICATION.md" },
     { "2. Running the test suite" = "TESTING.md" },
-    { "3. Known limitations" = "KNOWN_ISSUES.md" },
-    { "4. Parameter verification and scientific evidence" = "verification/parameters.md" },
-    { "5. Dark-umbra U-Net dropout" = "issues/dark-umbra-dropout.md" },
-    { "6. Limitations of magnetic field extrapolation" = "issues/magnetic-extrapolation.md" },
-    { "7. Early-mission HMI HARP header rotation mismatch" = "issues/mharp-header-rotation.md" }
+    { "3. Parameter verification and scientific evidence" = "verification/parameters.md" }
+  ] },
+  { "Known issues" = [
+    { "Overview" = "KNOWN_ISSUES.md" },
+    { "1. Dark-umbra U-Net dropout" = "issues/dark-umbra-dropout.md" },
+    { "2. Limitations of magnetic field extrapolation" = "issues/magnetic-extrapolation.md" },
+    { "3. Early-mission HMI HARP header rotation mismatch" = "issues/mharp-header-rotation.md" },
+    { "4. JSOC bulk export limits and polling reliability" = "issues/jsoc-export-limits.md" }
   ] },
   { Performance = "performance.md" },
   { "AI and Scientific Integrity" = [

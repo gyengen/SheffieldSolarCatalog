@@ -1,4 +1,4 @@
-# 4. Parameter verification and scientific evidence
+# 3. Parameter verification and scientific evidence
 
 This page tracks SSC’s **91 checkable scientific parameters and external identifiers**—**55** from the spot and umbra catalogue and **36** across the optional potential-field model tables—across complementary forms of scientific evidence: independent literature consistency checks, mathematically equivalent checks, and automated numerical verification.
 
@@ -182,4 +182,4 @@ Numerical verification, equivalent checks, and literature sanity checks serve di
 
 New sanity checks against published literature are welcome under the same scientific standards as [Case Studies 1–12](../gallery/index.md): verify the original paper’s definitions directly, document observation selection before checking agreement, report discrepancies openly, and record the exact SSC version, commit, and inputs. See [Contributing](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md) and [3. Guidance for AI agents](../ai/agents.md).
 
-[Verification overview](index.md) · [← Known limitations](../KNOWN_ISSUES.md) · [Dark-umbra U-Net dropout →](../issues/dark-umbra-dropout.md)
+[Verification overview](index.md) · [Known issues](../KNOWN_ISSUES.md) · [1. Dark-umbra U-Net dropout](../issues/dark-umbra-dropout.md)
