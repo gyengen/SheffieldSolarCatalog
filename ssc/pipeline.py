@@ -194,6 +194,8 @@ def run(
     poll_seconds=10,
     max_wait_polls=60,
     harp_tolerance_minutes=12,
+    export_method="url",
+    batch_size=24,
     streaming=True,
     resume=True,
     progress=None,
@@ -206,12 +208,14 @@ def run(
     formats selects files. columns selects a table preset (basic, magnetic,
     morphology, quality or all) or a list of measurement names. Set
     include_regions=False to suppress separate regional summary tables.
+    export_method selects JSOC transfer packaging (``"url"`` or ``"url-tar"``).
+    batch_size sets the number of requested slots per streaming JSOC export batch.
 
     Streaming (default) keeps one observation in memory and returns a
     CatalogIndex. With resume=True, reuse matching committed observations
     from out_dir. A fresh run preserves previous output in its own directory.
     Use streaming=False for the original in-memory Catalog. This mode
-    always processes the full request and ignores resume.
+    always processes the full request and ignores resume and batch_size.
     """
     options = locals().copy()
     from .planning import validate
@@ -236,6 +240,7 @@ def run(
         poll_seconds=poll_seconds,
         max_wait_polls=max_wait_polls,
         harp_tolerance_minutes=harp_tolerance_minutes,
+        export_method=export_method,
     )
     catalog = contour(observations, strict=strict, device=device)
     catalog.save(

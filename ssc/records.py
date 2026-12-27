@@ -91,11 +91,11 @@ def portable(source, requested=None):
     return result
 
 
-def windows(start, end, cadence):
+def windows(start, end, cadence, batch_size=BATCH_SIZE):
     if end is None:
         yield start, None
         return
-    step = timedelta(minutes=BATCH_SIZE * cadence)
+    step = timedelta(minutes=batch_size * cadence)
     while start < end:
         yield start, min(end, start + step)
         start += step
@@ -226,7 +226,7 @@ def match(db, requested, cadence, tolerance):
     return Record(requested, c, m, list(patches.values()))
 
 
-def records(db, start, end, tolerance, *, local, preflight, **options):
+def records(db, start, end, tolerance, *, local, preflight, batch_size=BATCH_SIZE, **options):
     """Persist acquisition independently. Resume only requests the missing slots."""
     cadence = options["cadence"]
     with db:
@@ -268,7 +268,7 @@ def records(db, start, end, tolerance, *, local, preflight, **options):
             )
 
     pending = deque()
-    for left, right in windows(start, end, cadence):
+    for left, right in windows(start, end, cadence, batch_size=batch_size):
         cached = db.execute("SELECT 1 FROM batches WHERE start=?", (left.isoformat(),)).fetchone()
         if not local and not cached:
             acquire(left, right)

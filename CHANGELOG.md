@@ -1,5 +1,13 @@
 # Changes
 
+## 0.4.1 · 27 December 2026
+
+- **Opt-in packaged JSOC exports and configurable streaming batch size:**
+  - Add `export_method` (`"url"` default, or `"url-tar"`) to `ssc.download()`, `ssc.plan()`, `ssc.run()`, and the `ssc plan` / `ssc run` CLI commands (`--export-method`). `"url-tar"` requests one temporary tar archive per series per batch, safely extracts regular `.fits` members into `obs/` and `harp/` (blocking path traversal, symlinks/special files, and duplicate filenames), ignores non-FITS metadata files, and removes the temporary archive immediately.
+  - Add configurable `batch_size` (positive integer, default `24` slots) to `ssc.plan()`, `ssc.run()`, `ssc.records.windows()`, `ssc.records.records()`, and the `ssc plan` / `ssc run` CLI commands (`--batch-size`), updating `Plan.summary()["fresh_exports"]` accordingly.
+  - Neither option alters saved `ssc-plan-1` recipes, resume compatibility keys, scientific algorithms, or catalogue schemas (`Schema 2.5`).
+  - Add mocked offline tests covering `url-tar` extraction/safety, empty tar exports, `batch_size` windowing, and CLI flags (`tests/reliability/test_streaming_and_recovery.py`, registered in `ssc/verification/metadata.json`).
+
 ## 0.4.0 · 26 December 2026
 
 - **First formal public release (`0.4.0`, Schema 2.5):**

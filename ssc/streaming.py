@@ -191,7 +191,17 @@ def run_streaming(*, _predictor=None, _cases=None, **p):
         if _cases:
             cfg["synthetic_cases"] = list(_cases)
     opts = {
-        k: p[k] for k in ("cadence", "email", "data_dir", "poll_seconds", "max_wait_polls", "local")
+        k: p[k]
+        for k in (
+            "cadence",
+            "email",
+            "data_dir",
+            "poll_seconds",
+            "max_wait_polls",
+            "export_method",
+            "batch_size",
+            "local",
+        )
     }
     from tqdm.auto import tqdm
 

@@ -115,6 +115,8 @@ def validate(options):
         raise ValueError("quality must be 'flag' or 'strict'")
     if not p["streaming"] and p["quality"] != "flag":
         raise ValueError("strict quality screening requires streaming")
+    fetch.validate_export_method(p["export_method"])
+    positive(p["batch_size"], "batch_size", integer=True)
     from .analysis import output_columns
     from .potential import config
 
@@ -224,7 +226,6 @@ class Plan:
     def summary(self, *, seconds_per_slot=None, benchmark=None):
         """Estimate storage and processing time using a measured pilot when available."""
         from .provenance import method
-        from .records import BATCH_SIZE
 
         p = self._options
         n = count(p["start"], p["end"], p["cadence"])
@@ -337,7 +338,7 @@ class Plan:
             reusable_before_verification=existing,
             fresh_exports=0
             if p["local"]
-            else 3 * (math.ceil(n / BATCH_SIZE) if p["streaming"] else 1),
+            else 3 * (math.ceil(n / p["batch_size"]) if p["streaming"] else 1),
             estimated_new_raw_MiB=0 if p["local"] else 130 * pending,
             estimated_new_output_MiB=round(
                 pending * (0.25 + 10 * per_image + 10 * bool(p["full_disk"])), 2
