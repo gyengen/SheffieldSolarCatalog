@@ -2992,6 +2992,7 @@
 <ul>
 <li>Use <code>catalog.iter_measurements()</code> instead of <code>catalog.measure()</code> to stream measurement tables in chunks without loading everything into memory.</li>
 <li>Use <code>catalog.iter_files()</code> instead of <code>catalog.files</code> to iterate over exported product paths lazily.</li>
+<li>For large multi-day JSOC downloads, pass <code>export_method="url-tar"</code> (CLI: <code>--export-method url-tar</code>) to fetch each series batch as a single temporary <code>.tar</code> archive instead of individual FITS HTTP requests, and adjust <code>batch_size</code> (default <code>24</code> slots; CLI: <code>--batch-size</code>) to keep each export comfortably below JSOC's automatic size limit while allowing ~2× the single-batch disk space during extraction. The <code>.tar</code> archive is deleted immediately after extraction; remove processed raw FITS files externally once a chunk is verified if scratch disk is limited.</li>
 <li>On HPC clusters (e.g. Slurm), give each worker a distinct time range, a separate <code>out_dir</code>, and either a separate <code>data_dir</code> per worker or pre-downloaded FITS files read with <code>local=True</code> (avoid pointing concurrent JSOC-downloading workers at the same writable <code>data_dir</code>). Combine exported tables after verifying coverage.</li>
 </ul>
 <hr />

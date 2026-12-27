@@ -3005,6 +3005,18 @@
 <td>Maximum time difference allowed when matching HARP bitmaps to a continuum exposure.</td>
 </tr>
 <tr>
+<td><code>export_method</code></td>
+<td><code>"url"</code></td>
+<td><code>"url"</code> or <code>"url-tar"</code></td>
+<td>JSOC export transport. <code>"url-tar"</code> downloads one temporary tar archive per series, safely extracts <code>.fits</code> files into <code>obs/</code> or <code>harp/</code>, and deletes the archive immediately (uses ~2× batch disk space briefly). CLI: <code>--export-method</code>.</td>
+</tr>
+<tr>
+<td><code>batch_size</code></td>
+<td><code>24</code></td>
+<td>Positive integer</td>
+<td>Number of requested slots per streaming JSOC export batch (ignored when <code>streaming=False</code>). CLI: <code>--batch-size</code>.</td>
+</tr>
+<tr>
 <td><code>poll_seconds</code></td>
 <td><code>10</code></td>
 <td>Positive number</td>

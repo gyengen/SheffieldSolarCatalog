@@ -2795,6 +2795,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#041" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.4.1
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#040" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3281,6 +3292,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#041" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.4.1
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#040" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3730,6 +3752,15 @@
 
 
 <h1 id="changes">Changes<a class="headerlink" href="#changes" title="Permanent link">&para;</a></h1>
+<h2 id="041">0.4.1<a class="headerlink" href="#041" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Opt-in packaged JSOC exports and configurable streaming batch size:</strong></li>
+<li>Add <code>export_method</code> (<code>"url"</code> default, or <code>"url-tar"</code>) to <code>ssc.download()</code>, <code>ssc.plan()</code>, <code>ssc.run()</code>, and the <code>ssc plan</code> / <code>ssc run</code> CLI commands (<code>--export-method</code>). <code>"url-tar"</code> requests one temporary tar archive per series per batch, safely extracts regular <code>.fits</code> members into <code>obs/</code> and <code>harp/</code> (blocking path traversal, symlinks/special files, and duplicate filenames), ignores non-FITS metadata files, and removes the temporary archive immediately.</li>
+<li>Add configurable <code>batch_size</code> (positive integer, default <code>24</code> slots) to <code>ssc.plan()</code>, <code>ssc.run()</code>, <code>ssc.records.windows()</code>, <code>ssc.records.records()</code>, and the <code>ssc plan</code> / <code>ssc run</code> CLI commands (<code>--batch-size</code>), updating <code>Plan.summary()["fresh_exports"]</code> accordingly.</li>
+<li>Retry transient <code>URLError</code> / <code>TimeoutError</code> (and HTTP 429/5xx) errors while polling JSOC export status within the existing <code>poll_seconds * max_wait_polls</code> timeout window.</li>
+<li>Neither option alters saved <code>ssc-plan-1</code> recipes, resume compatibility keys, scientific algorithms, or catalogue schemas (<code>Schema 2.5</code>).</li>
+<li>Add mocked offline tests covering <code>url-tar</code> extraction/safety, empty tar exports, transient poll retries, <code>batch_size</code> windowing, and CLI flags (<code>tests/reliability/test_streaming_and_recovery.py</code>, registered in <code>ssc/verification/metadata.json</code>).</li>
+</ul>
 <h2 id="040">0.4.0<a class="headerlink" href="#040" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>First formal public release (<code>0.4.0</code>, Schema 2.5):</strong></li>
