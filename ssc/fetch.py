@@ -15,8 +15,13 @@ from __future__ import annotations
 
 import logging
 import os
+import shutil
+import tarfile
+import tempfile
+import time
+import urllib.error
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from .configuration import preferences, settings
 from .observation import build_observations, find_local_files
@@ -28,6 +33,104 @@ CONTINUUM_SERIES = "hmi.ic_45s"
 MAGNETOGRAM_SERIES = "hmi.m_45s"
 HARP_SERIES = "hmi.Mharp_720s"
 HARP_CADENCE_MIN = 12
+EXPORT_METHODS = ("url", "url-tar")
+
+
+def _wait_for_export(request, name: str, *, timeout: float, sleep: float, retries_notfound: int):
+    """Wait for a JSOC export while retrying transient polling errors until ``timeout``."""
+    deadline = time.monotonic() + timeout
+    while True:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError(f"JSOC export timed out for {name}")
+        try:
+            ready = request.wait(
+                timeout=remaining,
+                sleep=sleep,
+                retries_notfound=retries_notfound,
+            )
+        except (urllib.error.URLError, TimeoutError) as exc:
+            if isinstance(exc, urllib.error.HTTPError) and exc.code not in (
+                429,
+                500,
+                502,
+                503,
+                504,
+            ):
+                raise
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError(f"JSOC export timed out for {name}") from exc
+            delay = min(float(sleep), remaining)
+            log.warning(
+                "Transient JSOC poll error for %s (%s); retrying in %.0f s",
+                name,
+                exc,
+                delay,
+            )
+            time.sleep(delay)
+            continue
+        if ready is False:
+            raise TimeoutError(f"JSOC export timed out for {name}")
+        return
+
+
+def validate_export_method(export_method: str) -> str:
+    """Validate the JSOC export transport method."""
+    if export_method not in EXPORT_METHODS:
+        raise ValueError("export_method must be 'url' or 'url-tar'")
+    return export_method
+
+
+def _extract_tar_fits(tar_path: Path, target_dir: Path) -> list[Path]:
+    """Safely extract regular ``.fits`` files from a JSOC tar archive into ``target_dir``."""
+    root = target_dir.resolve()
+    approved: list[tuple[tarfile.TarInfo, Path]] = []
+    seen: set[str] = set()
+    with tarfile.open(tar_path, "r:*") as archive:
+        for member in archive.getmembers():
+            raw_name = member.name.replace("\\", "/")
+            pure = PurePosixPath(raw_name)
+            has_drive = len(raw_name) >= 2 and raw_name[1] == ":" and raw_name[0].isalpha()
+            if pure.is_absolute() or ".." in pure.parts or has_drive:
+                raise ValueError(f"unsafe archive member {member.name!r}")
+            if member.isdir():
+                continue
+            if not member.isfile():
+                raise ValueError(f"unsafe archive member {member.name!r}")
+            filename = pure.name
+            if not filename.lower().endswith(".fits"):
+                continue
+            if filename in seen:
+                raise ValueError(f"duplicate FITS filename {filename!r} in archive")
+            seen.add(filename)
+            dest = (root / filename).resolve()
+            if dest.parent != root:
+                raise ValueError(f"unsafe archive member {member.name!r}")
+            approved.append((member, dest))
+
+        extracted: list[Path] = []
+        for member, dest in approved:
+            source = archive.extractfile(member)
+            if source is None:
+                raise ValueError(f"cannot read archive member {member.name!r}")
+            tmp_path: Path | None = None
+            try:
+                with (
+                    source,
+                    tempfile.NamedTemporaryFile(
+                        dir=root, prefix=".ssc-", suffix=".part", delete=False
+                    ) as out,
+                ):
+                    tmp_path = Path(out.name)
+                    shutil.copyfileobj(source, out)
+                os.replace(tmp_path, dest)
+                tmp_path = None
+            finally:
+                if tmp_path is not None:
+                    tmp_path.unlink(missing_ok=True)
+            extracted.append(dest)
+    return extracted
 
 
 def to_datetime(value) -> datetime:
@@ -99,6 +202,7 @@ def download(
     poll_seconds=10,
     max_wait_polls=60,
     harp_tolerance_minutes=HARP_CADENCE_MIN,
+    export_method="url",
 ):
     """Download HMI observations and return them as :class:`Observation` objects.
 
@@ -119,6 +223,10 @@ def download(
         prepare the export.
     harp_tolerance_minutes : maximum time offset between an observation and its
         HARP data.
+    export_method : ``"url"`` or ``"url-tar"``, default ``"url"``
+        JSOC export transport. ``"url-tar"`` requests one temporary tar archive
+        per series, safely extracts ``.fits`` files into ``obs/`` or ``harp/``,
+        and deletes the archive immediately (uses ~2× batch disk space briefly).
 
     Returns
     -------
@@ -128,6 +236,7 @@ def download(
     from .planning import ancestor, sampling
 
     start, end = sampling(start, end, cadence, poll_seconds, max_wait_polls, harp_tolerance_minutes)
+    validate_export_method(export_method)
     data_dir = Path(data_dir).expanduser().resolve()
     ancestor(data_dir)
     files = _download_files(
@@ -138,6 +247,7 @@ def download(
         data_dir=data_dir,
         poll_seconds=poll_seconds,
         max_wait_polls=max_wait_polls,
+        export_method=export_method,
     )
     observations = build_observations(
         files["continuum"],
@@ -149,8 +259,19 @@ def download(
     return observations
 
 
-def _download_files(start, end, *, cadence, email, data_dir, poll_seconds, max_wait_polls):
+def _download_files(
+    start,
+    end,
+    *,
+    cadence,
+    email,
+    data_dir,
+    poll_seconds,
+    max_wait_polls,
+    export_method="url",
+):
     """Export raw paths only. The caller decides when to decode the images."""
+    validate_export_method(export_method)
     if settings()["offline"]:
         raise RuntimeError(
             "Offline mode prevents JSOC downloads. Use ssc.load() or configure offline=False."
@@ -180,21 +301,32 @@ def _download_files(start, end, *, cadence, email, data_dir, poll_seconds, max_w
     files = {}
     for name, query in queries.items():
         folder = harp_dir if name == "harp" else obs_dir
-        log.info("JSOC export: %s", query)
-        request = client.export(query, method="url", protocol="fits", email=email)
-        if (
-            request.wait(
-                timeout=poll_seconds * max_wait_polls,
-                sleep=poll_seconds,
-                retries_notfound=max_wait_polls,
-            )
-            is False
-        ):
-            raise TimeoutError(f"JSOC export timed out for {name}")
-        table = request.download(str(folder))
-        if table["download"].isna().any():
-            raise OSError(f"incomplete JSOC download for {name}")
-        files[name] = [Path(p) for p in table["download"].tolist()]
+        log.info("JSOC export (%s): %s", export_method, query)
+        request = client.export(query, method=export_method, protocol="fits", email=email)
+        _wait_for_export(
+            request,
+            name,
+            timeout=poll_seconds * max_wait_polls,
+            sleep=poll_seconds,
+            retries_notfound=max_wait_polls,
+        )
+        if export_method == "url-tar":
+            with tempfile.TemporaryDirectory(dir=folder, prefix=".ssc-tar-") as tmp_dir:
+                table = request.download(tmp_dir)
+                if table["download"].isna().any():
+                    raise OSError(f"incomplete JSOC download for {name}")
+                tar_paths = [Path(p) for p in table["download"].tolist()]
+                if not tar_paths:
+                    files[name] = []
+                elif len(tar_paths) != 1:
+                    raise OSError(f"expected one tar archive for {name}, got {len(tar_paths)}")
+                else:
+                    files[name] = _extract_tar_fits(tar_paths[0], folder)
+        else:
+            table = request.download(str(folder))
+            if table["download"].isna().any():
+                raise OSError(f"incomplete JSOC download for {name}")
+            files[name] = [Path(p) for p in table["download"].tolist()]
         log.info("downloaded %d %s file(s)", len(files[name]), name)
 
     return files

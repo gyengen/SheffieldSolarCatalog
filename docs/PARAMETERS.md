@@ -11,6 +11,8 @@ While [1. Configuration reference](CONFIGURATION.md) covers persistent defaults 
 | `cadence` | `60` | Positive integer (minutes) | Spacing in minutes between requested slots (`start + i × cadence`). |
 | `local` | `False` | `True` or `False` | Read FITS files from `data_dir` without contacting JSOC. Overridden to `True` when `offline=True` is configured. |
 | `harp_tolerance_minutes` | `12` | Non-negative number | Maximum time difference allowed when matching HARP bitmaps to a continuum exposure. |
+| `export_method` | `"url"` | `"url"` or `"url-tar"` | JSOC export transport. `"url-tar"` downloads one temporary tar archive per series, safely extracts `.fits` files into `obs/` or `harp/`, and deletes the archive immediately (uses ~2× batch disk space briefly). CLI: `--export-method`. |
+| `batch_size` | `24` | Positive integer | Number of requested slots per streaming JSOC export batch (ignored when `streaming=False`). CLI: `--batch-size`. |
 | `poll_seconds` | `10` | Positive number | Seconds between JSOC export status polls. |
 | `max_wait_polls` | `60` | Positive integer | Maximum number of JSOC export polls before raising `TimeoutError`. |
 

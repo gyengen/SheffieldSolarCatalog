@@ -112,6 +112,8 @@ def main(argv=None):
         )
         child.add_argument("--no-regions", dest="include_regions", action="store_false")
         child.add_argument("--quality", choices=("flag", "strict"))
+        child.add_argument("--export-method", choices=("url", "url-tar"))
+        child.add_argument("--batch-size", type=int)
         for flag in ("local", "full-disk", "strict"):
             child.add_argument("--" + flag, action="store_true")
         child.add_argument("--fresh", dest="resume", action="store_false")

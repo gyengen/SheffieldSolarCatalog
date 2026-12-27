@@ -1,10 +1,16 @@
 """Exercise the real store, headers, WCS, preprocessing and export code offline."""
 
+import io
 import json
 import shutil
 import sqlite3
+import sys
+import tarfile
+import urllib.error
 from datetime import timedelta
 from importlib import import_module
+from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -46,6 +52,10 @@ def local(tmp_path, n=1, **kwargs):
         dict(style=ssc.PlotStyle(png_dpi=0)),
         dict(device="gpu"),
         dict(resume="true"),
+        dict(export_method="ftp"),
+        dict(batch_size=0),
+        dict(batch_size=False),
+        dict(batch_size=1.5),
     ],
     ids=[
         "boolean_cadence",
@@ -58,6 +68,10 @@ def local(tmp_path, n=1, **kwargs):
         "zero_png_dpi",
         "invalid_device_gpu",
         "string_resume_flag",
+        "invalid_export_method",
+        "zero_batch_size",
+        "boolean_batch_size",
+        "fractional_batch_size",
     ],
 )
 def test_bad_options(opts):
@@ -308,3 +322,229 @@ def test_unsafe_replacement_blocked_before_acquisition(tmp_path, monkeypatch):
         ssc.run(START, out_dir=tmp_path, resume=False)
     assert record == (tmp_path / "catalog.sqlite").read_bytes()
     assert c.verify()["ok"]
+
+
+def _write_tar(path, entries):
+    with tarfile.open(path, "w") as archive:
+        for name, data, kind in entries:
+            info = tarfile.TarInfo(name=name)
+            if kind == "symlink":
+                info.type = tarfile.SYMTYPE
+                info.linkname = data
+                archive.addfile(info)
+            else:
+                payload = data.encode("utf-8")
+                info.size = len(payload)
+                archive.addfile(info, io.BytesIO(payload))
+
+
+def test_jsoc_export_url_tar_and_safety(tmp_path, monkeypatch):
+    calls = []
+    empty_mode = {"on": False}
+
+    class FakeRequest:
+        def __init__(self, query, method):
+            self.query = query
+            self.method = method
+
+        def wait(self, **kwargs):
+            return True
+
+        def download(self, directory):
+            out = Path(directory)
+            if empty_mode["on"]:
+                return pd.DataFrame({"download": []})
+            if self.query.startswith(fetch.CONTINUUM_SERIES):
+                fname, content = "nested/a.continuum.fits", "cont"
+            elif self.query.startswith(fetch.MAGNETOGRAM_SERIES):
+                fname, content = "nested/a.magnetogram.fits", "mag"
+            else:
+                fname, content = "nested/h.bitmap.fits", "harp"
+            if self.method == "url-tar":
+                tar_path = out / "export.tar"
+                _write_tar(
+                    tar_path,
+                    [(fname, content, "file"), ("nested/README.txt", "ignore", "file")],
+                )
+                return pd.DataFrame({"download": [str(tar_path)]})
+            target = out / Path(fname).name
+            target.write_text(content, encoding="utf-8")
+            return pd.DataFrame({"download": [str(target)]})
+
+    class FakeClient:
+        def export(self, query, *, method, protocol, email):
+            calls.append((query, method, protocol))
+            return FakeRequest(query, method)
+
+    monkeypatch.setitem(sys.modules, "drms", SimpleNamespace(Client=FakeClient))
+    monkeypatch.setattr(fetch, "settings", lambda: {"offline": False})
+
+    url_dir = tmp_path / "url"
+    url_files = fetch._download_files(
+        START,
+        None,
+        cadence=60,
+        email="registered@example.org",
+        data_dir=url_dir,
+        poll_seconds=1,
+        max_wait_polls=2,
+    )
+    assert [m for _, m, _ in calls] == ["url", "url", "url"]
+    assert all(p.is_file() for group in url_files.values() for p in group)
+
+    calls.clear()
+    tar_dir = tmp_path / "tar"
+    tar_files = fetch._download_files(
+        START,
+        None,
+        cadence=60,
+        email="registered@example.org",
+        data_dir=tar_dir,
+        poll_seconds=1,
+        max_wait_polls=2,
+        export_method="url-tar",
+    )
+    assert [m for _, m, _ in calls] == ["url-tar", "url-tar", "url-tar"]
+    assert [p.name for p in tar_files["continuum"]] == ["a.continuum.fits"]
+    assert [p.name for p in tar_files["magnetogram"]] == ["a.magnetogram.fits"]
+    assert [p.name for p in tar_files["harp"]] == ["h.bitmap.fits"]
+    assert tar_files["continuum"][0].parent == (tar_dir / "obs").resolve()
+    assert tar_files["harp"][0].parent == (tar_dir / "harp").resolve()
+    assert not list(tar_dir.rglob("*.tar"))
+    assert not list(tar_dir.rglob("*.txt"))
+    assert not list(tar_dir.rglob(".ssc-tar-*"))
+    assert not list(tar_dir.rglob("*.part"))
+
+    empty_mode["on"] = True
+    empty_files = fetch._download_files(
+        START,
+        None,
+        cadence=60,
+        email="registered@example.org",
+        data_dir=tmp_path / "empty",
+        poll_seconds=1,
+        max_wait_polls=2,
+        export_method="url-tar",
+    )
+    assert empty_files == {"continuum": [], "magnetogram": [], "harp": []}
+
+    bad_dir = tmp_path / "extract"
+    bad_dir.mkdir()
+    for idx, entries in enumerate(
+        [
+            [("../escape.fits", "bad", "file")],
+            [("/abs/escape.fits", "bad", "file")],
+            [("link.fits", "/etc/passwd", "symlink")],
+            [("dir1/dup.fits", "a", "file"), ("dir2/dup.fits", "b", "file")],
+        ]
+    ):
+        bad_tar = tmp_path / f"bad_{idx}.tar"
+        _write_tar(bad_tar, entries)
+        with pytest.raises(ValueError, match="unsafe|duplicate"):
+            fetch._extract_tar_fits(bad_tar, bad_dir)
+    assert not list(bad_dir.iterdir())
+
+
+def test_custom_batch_size_windows_and_cli(tmp_path, monkeypatch, capsys):
+    end = START + timedelta(minutes=12 * 25)
+    p = ssc.plan(START, end, cadence=12, batch_size=10, export_method="url-tar")
+    assert p.summary()["fresh_exports"] == 9
+    assert ssc.plan(START, end, cadence=12, batch_size=25).summary()["fresh_exports"] == 3
+
+    calls = []
+    root = tmp_path / "data"
+
+    def download(left, right, **kwargs):
+        calls.append((left, right, dict(kwargs)))
+        assert "batch_size" not in kwargs
+        _fixture(root, left, case="unnumbered")
+        return dict(zip(("continuum", "magnetogram", "harp"), find_local_files(root), strict=True))
+
+    monkeypatch.setattr(fetch, "_download_files", download)
+    monkeypatch.setattr(import_module("ssc.streaming")._Model, "get", lambda self: None)
+    ssc.run(
+        START,
+        START + timedelta(hours=3),
+        cadence=60,
+        batch_size=1,
+        export_method="url-tar",
+        data_dir=root,
+        out_dir=tmp_path / "out",
+        email="registered@example.org",
+        formats=("sqlite",),
+    )
+    assert len(calls) == 3
+    assert all(kw["export_method"] == "url-tar" for _, _, kw in calls)
+    assert [(left, right) for left, right, _ in calls] == [
+        (START + timedelta(hours=i), START + timedelta(hours=i + 1)) for i in range(3)
+    ]
+
+    main(
+        [
+            "plan",
+            START.isoformat(),
+            (START + timedelta(days=1)).isoformat(),
+            "--cadence",
+            "12",
+            "--batch-size",
+            "120",
+            "--export-method",
+            "url-tar",
+            "--no-progress",
+        ]
+    )
+    out = json.loads(capsys.readouterr().out)
+    assert out["slots"] == 120 and out["fresh_exports"] == 3
+
+
+def test_jsoc_poll_retries_transient_timeout(monkeypatch):
+    monkeypatch.setattr(fetch.time, "sleep", lambda _: None)
+    attempts = {"n": 0}
+
+    class TransientRequest:
+        def wait(self, **kwargs):
+            attempts["n"] += 1
+            if attempts["n"] < 3:
+                raise urllib.error.URLError(TimeoutError("timed out"))
+            return True
+
+    fetch._wait_for_export(
+        TransientRequest(), "continuum", timeout=10, sleep=0.1, retries_notfound=2
+    )
+    assert attempts["n"] == 3
+
+    class BadHttpRequest:
+        def wait(self, **kwargs):
+            raise urllib.error.HTTPError("https://example.org", 404, "Not Found", {}, None)
+
+    with pytest.raises(urllib.error.HTTPError):
+        fetch._wait_for_export(
+            BadHttpRequest(), "magnetogram", timeout=10, sleep=0.1, retries_notfound=2
+        )
+
+    class AlwaysTimeoutRequest:
+        def wait(self, **kwargs):
+            raise urllib.error.URLError(TimeoutError("still down"))
+
+    clock = iter([0.0, 0.0, 11.0])
+    monkeypatch.setattr(fetch.time, "monotonic", lambda: next(clock))
+    with pytest.raises(TimeoutError, match="timed out"):
+        fetch._wait_for_export(
+            AlwaysTimeoutRequest(), "harp", timeout=10, sleep=0.1, retries_notfound=2
+        )
+
+    class Http503OnceRequest:
+        def __init__(self):
+            self.calls = 0
+
+        def wait(self, **kwargs):
+            self.calls += 1
+            if self.calls == 1:
+                raise urllib.error.HTTPError("https://example.org", 503, "Busy", {}, None)
+            return True
+
+    req = Http503OnceRequest()
+    clock2 = iter([0.0, 0.0, 1.0, 2.0])
+    monkeypatch.setattr(fetch.time, "monotonic", lambda: next(clock2))
+    fetch._wait_for_export(req, "continuum", timeout=10, sleep=0.1, retries_notfound=2)
+    assert req.calls == 2
