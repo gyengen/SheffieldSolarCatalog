@@ -136,6 +136,9 @@
         <loc>https://gyengen.github.io/SheffieldSolarCatalog/guide/analyse/</loc>
       </url>
       <url>
+        <loc>https://gyengen.github.io/SheffieldSolarCatalog/guide/hpc/</loc>
+      </url>
+      <url>
         <loc>https://gyengen.github.io/SheffieldSolarCatalog/guide/segmentation/</loc>
       </url>
       <url>
@@ -146,6 +149,9 @@
       </url>
       <url>
         <loc>https://gyengen.github.io/SheffieldSolarCatalog/issues/dark-umbra-dropout/</loc>
+      </url>
+      <url>
+        <loc>https://gyengen.github.io/SheffieldSolarCatalog/issues/jsoc-export-limits/</loc>
       </url>
       <url>
         <loc>https://gyengen.github.io/SheffieldSolarCatalog/issues/magnetic-extrapolation/</loc>
