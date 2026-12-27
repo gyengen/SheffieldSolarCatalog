@@ -1,4 +1,4 @@
-# 7. Early-mission HMI HARP header rotation mismatch
+# 3. Early-mission HMI HARP header rotation mismatch
 
 **Upstream data issue** · Observed in JSOC `hmi.Mharp_720s` (2010–2012) · Audited via read-only DRMS metadata queries on 27 December 2026
 
@@ -73,4 +73,4 @@ To estimate prevalence independently, we ran a read-only DRMS metadata census qu
 
 ---
 
-**See also:** [3. Known limitations](../KNOWN_ISSUES.md) · [5. Dark-umbra U-Net dropout](dark-umbra-dropout.md) · [6. Limitations of magnetic field extrapolation](magnetic-extrapolation.md) · [Data dictionary](../DATA_DICTIONARY.md)
+**See also:** [Known issues](../KNOWN_ISSUES.md) · [1. Dark-umbra U-Net dropout](dark-umbra-dropout.md) · [2. Limitations of magnetic field extrapolation](magnetic-extrapolation.md) · [Data dictionary](../DATA_DICTIONARY.md)

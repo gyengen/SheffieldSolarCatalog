@@ -1,4 +1,4 @@
-# 6. Limitations of magnetic field extrapolation
+# 2. Limitations of magnetic field extrapolation
 
 **Scientific limitation — experimental model.** The potential-field extrapolation provides a computationally efficient reference configuration, not a reconstruction of all magnetic structures or currents.
 
@@ -87,4 +87,4 @@ SSC prioritises computational accessibility and reproducibility. Extrapolated fi
 
 ---
 
-**See also:** [3. Known limitations](../KNOWN_ISSUES.md) · [5. Dark-umbra U-Net dropout](dark-umbra-dropout.md) · [4. Magnetic structure and potential fields](../POTENTIAL.md) · [11. Magnetic field extrapolation case study](../gallery/modelling.md)
+**See also:** [Known issues](../KNOWN_ISSUES.md) · [1. Dark-umbra U-Net dropout](dark-umbra-dropout.md) · [4. Magnetic structure and potential fields](../POTENTIAL.md) · [11. Magnetic field extrapolation case study](../gallery/modelling.md)
