@@ -8,6 +8,7 @@ exclude uv.lock zensical.toml
 prune test-results
 prune .github
 prune website
+prune explorer
 prune build
 prune packaging
 global-exclude *.py[cod] .DS_Store
