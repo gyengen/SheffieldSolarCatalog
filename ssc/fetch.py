@@ -18,6 +18,8 @@ import os
 import shutil
 import tarfile
 import tempfile
+import time
+import urllib.error
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 
@@ -32,6 +34,45 @@ MAGNETOGRAM_SERIES = "hmi.m_45s"
 HARP_SERIES = "hmi.Mharp_720s"
 HARP_CADENCE_MIN = 12
 EXPORT_METHODS = ("url", "url-tar")
+
+
+def _wait_for_export(request, name: str, *, timeout: float, sleep: float, retries_notfound: int):
+    """Wait for a JSOC export while retrying transient polling errors until ``timeout``."""
+    deadline = time.monotonic() + timeout
+    while True:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError(f"JSOC export timed out for {name}")
+        try:
+            ready = request.wait(
+                timeout=remaining,
+                sleep=sleep,
+                retries_notfound=retries_notfound,
+            )
+        except (urllib.error.URLError, TimeoutError) as exc:
+            if isinstance(exc, urllib.error.HTTPError) and exc.code not in (
+                429,
+                500,
+                502,
+                503,
+                504,
+            ):
+                raise
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError(f"JSOC export timed out for {name}") from exc
+            delay = min(float(sleep), remaining)
+            log.warning(
+                "Transient JSOC poll error for %s (%s); retrying in %.0f s",
+                name,
+                exc,
+                delay,
+            )
+            time.sleep(delay)
+            continue
+        if ready is False:
+            raise TimeoutError(f"JSOC export timed out for {name}")
+        return
 
 
 def validate_export_method(export_method: str) -> str:
@@ -262,15 +303,13 @@ def _download_files(
         folder = harp_dir if name == "harp" else obs_dir
         log.info("JSOC export (%s): %s", export_method, query)
         request = client.export(query, method=export_method, protocol="fits", email=email)
-        if (
-            request.wait(
-                timeout=poll_seconds * max_wait_polls,
-                sleep=poll_seconds,
-                retries_notfound=max_wait_polls,
-            )
-            is False
-        ):
-            raise TimeoutError(f"JSOC export timed out for {name}")
+        _wait_for_export(
+            request,
+            name,
+            timeout=poll_seconds * max_wait_polls,
+            sleep=poll_seconds,
+            retries_notfound=max_wait_polls,
+        )
         if export_method == "url-tar":
             with tempfile.TemporaryDirectory(dir=folder, prefix=".ssc-tar-") as tmp_dir:
                 table = request.download(tmp_dir)

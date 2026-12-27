@@ -6,6 +6,7 @@ import shutil
 import sqlite3
 import sys
 import tarfile
+import urllib.error
 from datetime import timedelta
 from importlib import import_module
 from pathlib import Path
@@ -494,3 +495,56 @@ def test_custom_batch_size_windows_and_cli(tmp_path, monkeypatch, capsys):
     )
     out = json.loads(capsys.readouterr().out)
     assert out["slots"] == 120 and out["fresh_exports"] == 3
+
+
+def test_jsoc_poll_retries_transient_timeout(monkeypatch):
+    monkeypatch.setattr(fetch.time, "sleep", lambda _: None)
+    attempts = {"n": 0}
+
+    class TransientRequest:
+        def wait(self, **kwargs):
+            attempts["n"] += 1
+            if attempts["n"] < 3:
+                raise urllib.error.URLError(TimeoutError("timed out"))
+            return True
+
+    fetch._wait_for_export(
+        TransientRequest(), "continuum", timeout=10, sleep=0.1, retries_notfound=2
+    )
+    assert attempts["n"] == 3
+
+    class BadHttpRequest:
+        def wait(self, **kwargs):
+            raise urllib.error.HTTPError("https://example.org", 404, "Not Found", {}, None)
+
+    with pytest.raises(urllib.error.HTTPError):
+        fetch._wait_for_export(
+            BadHttpRequest(), "magnetogram", timeout=10, sleep=0.1, retries_notfound=2
+        )
+
+    class AlwaysTimeoutRequest:
+        def wait(self, **kwargs):
+            raise urllib.error.URLError(TimeoutError("still down"))
+
+    clock = iter([0.0, 0.0, 11.0])
+    monkeypatch.setattr(fetch.time, "monotonic", lambda: next(clock))
+    with pytest.raises(TimeoutError, match="timed out"):
+        fetch._wait_for_export(
+            AlwaysTimeoutRequest(), "harp", timeout=10, sleep=0.1, retries_notfound=2
+        )
+
+    class Http503OnceRequest:
+        def __init__(self):
+            self.calls = 0
+
+        def wait(self, **kwargs):
+            self.calls += 1
+            if self.calls == 1:
+                raise urllib.error.HTTPError("https://example.org", 503, "Busy", {}, None)
+            return True
+
+    req = Http503OnceRequest()
+    clock2 = iter([0.0, 0.0, 1.0, 2.0])
+    monkeypatch.setattr(fetch.time, "monotonic", lambda: next(clock2))
+    fetch._wait_for_export(req, "continuum", timeout=10, sleep=0.1, retries_notfound=2)
+    assert req.calls == 2

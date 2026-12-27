@@ -229,7 +229,7 @@
     "title": "Reproducibility and operational reliability",
     "method": "Exercise replay, invalid settings, interruption, recovery and model integrity using isolated temporary files.",
     "criterion": "The expected result was preserved or the unsafe operation was rejected.",
-    "count": 53,
+    "count": 54,
     "cases": {
       "test_bad_options": "Reject invalid processing options before processing",
       "test_plan": "Check the processing plan before acquisition",
@@ -270,7 +270,8 @@
       "test_science_fingerprint": "Distinguish a changed pixel or pointing from a changed comment",
       "test_resume_respects_saved_mode_and_preferences": "Resume in place despite resume=False and block offline JSOC resume",
       "test_jsoc_export_url_tar_and_safety": "Download mocked JSOC tar archives safely and clean up temporary files",
-      "test_custom_batch_size_windows_and_cli": "Apply configurable batch_size and export_method across planning, streaming and CLI"
+      "test_custom_batch_size_windows_and_cli": "Apply configurable batch_size and export_method across planning, streaming and CLI",
+      "test_jsoc_poll_retries_transient_timeout": "Retry transient JSOC polling timeouts within the configured deadline"
     },
     "criteria": {
       "test_bad_options": "Invalid processing options must be rejected before starting a run.",
@@ -312,7 +313,8 @@
       "test_science_fingerprint": "Comments must preserve the signatures. A pointing change must alter the metadata digest and a pixel change the data digest.",
       "test_resume_respects_saved_mode_and_preferences": "resume() must resume in place even when saved resume=False and raise a clear RuntimeError when resuming a JSOC run in offline mode.",
       "test_jsoc_export_url_tar_and_safety": "Default exports must use method='url'; url-tar must flatten regular .fits members into obs/ and harp/, skip non-FITS files, delete temporary archives, handle empty exports, and reject traversal, absolute paths, symlinks and duplicate filenames.",
-      "test_custom_batch_size_windows_and_cli": "Planning estimates, streaming download windows, and CLI flags must honour batch_size and forward export_method without leaking batch_size to the download helper."
+      "test_custom_batch_size_windows_and_cli": "Planning estimates, streaming download windows, and CLI flags must honour batch_size and forward export_method without leaking batch_size to the download helper.",
+      "test_jsoc_poll_retries_transient_timeout": "Transient URLError/TimeoutError and HTTP 429/5xx polling errors must retry until the export deadline, while 4xx errors fail immediately and persistent timeouts raise TimeoutError."
     }
   }
 }
