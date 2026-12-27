@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SSC Explorer — Sheffield Solar Catalog &amp; Helioviewer Overlay</title>
+  <meta name="description" content="Zero-backend static explorer for the Sheffield Solar Catalog (SSC Schema 2.5) powered by DuckDB-Wasm over Zstd Parquet and live SDO/HMI Helioviewer v2 visual context overlays." />
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="./assets/mark.svg" alt="Sheffield Solar Catalog" class="brand-mark" width="36" height="25" />
+        <div class="brand-text">
+          <h1 id="page-title">SSC Explorer</h1>
+          <span class="brand-sub" id="manifest-meta">Schema 2.5 · Loading manifest…</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="status-pill" id="engine-status" aria-live="polite">Initializing DuckDB-Wasm…</span>
+        <button type="button" class="btn btn-ghost" id="btn-open-sql">SQL / Python</button>
+        <a class="btn btn-ghost" id="link-helioviewer" href="https://helioviewer.org/" target="_blank" rel="noopener noreferrer">Helioviewer.org ↗</a>
+        <button type="button" class="btn btn-icon" id="btn-theme" title="Toggle light/dark theme" aria-label="Toggle light or dark theme">
+          <span id="theme-icon" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="banner banner-warn" id="dev-banner" role="note">
+      <div class="banner-body">
+        <strong>Under development:</strong>
+        <span>This interactive SSC Explorer is an active prototype. Features, layouts, and the backing archive mirror may change before the full 16.6-year catalogue release.</span>
+      </div>
+      <a class="banner-link" href="../DATA_DICTIONARY/" target="_blank" rel="noopener noreferrer">Data Dictionary ↗</a>
+    </section>
+
+    <section class="banner banner-info" id="demo-banner" hidden>
+      <div class="banner-body">
+        <strong id="demo-banner-title">Prototype sample dataset</strong>
+        <span id="demo-banner-text"></span>
+      </div>
+    </section>
+
+    <section class="banner banner-warn" id="coverage-banner" role="status" aria-live="polite" hidden>
+      <div class="banner-body">
+        <strong id="coverage-banner-title">Slot coverage notice</strong>
+        <span id="coverage-banner-text"></span>
+      </div>
+    </section>
+
+    <section class="banner banner-error" id="error-banner" role="alert" hidden>
+      <div class="banner-body">
+        <strong>Error loading data</strong>
+        <span id="error-banner-text"></span>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <!-- Primary column: Helioviewer v2 + exact SVG overlay -->
+      <section class="panel viewer-panel" aria-label="Helioviewer solar disk overlay">
+        <div class="viewer-toolbar">
+          <div class="slot-nav">
+            <button type="button" class="btn btn-sm" id="btn-prev-slot" title="Previous available UTC slot" aria-label="Previous UTC slot">‹</button>
+            <select id="select-slot" class="slot-select" aria-label="Select UTC timestamp slot">
+              <option value="">Loading slots…</option>
+            </select>
+            <button type="button" class="btn btn-sm" id="btn-next-slot" title="Next available UTC slot" aria-label="Next UTC slot">›</button>
+            <input type="datetime-local" id="input-utc-snap" class="utc-snap" step="60" title="Jump to nearest available UTC slot" aria-label="Jump to nearest UTC timestamp" />
+          </div>
+
+          <div class="scrubber-row">
+            <label for="slot-scrubber" class="sr-only">Scrub available UTC slots</label>
+            <input type="range" id="slot-scrubber" min="0" max="0" value="0" aria-label="Scrub UTC slots" />
+            <span class="scrubber-readout" id="scrubber-readout">—</span>
+          </div>
+
+          <div class="viewer-controls">
+            <div class="segmented" role="group" aria-label="Helioviewer SDO/HMI layer">
+              <button type="button" class="seg-btn active" id="layer-continuum" data-source-id="18" aria-pressed="true">HMI Continuum [18]</button>
+              <button type="button" class="seg-btn" id="layer-magnetogram" data-source-id="19" aria-pressed="false">HMI Magnetogram [19]</button>
+            </div>
+
+            <div class="overlay-toggles" role="group" aria-label="SVG overlay layers">
+              <label class="toggle-chip"><input type="checkbox" id="toggle-pins" checked /><span>Pins</span></label>
+              <label class="toggle-chip"><input type="checkbox" id="toggle-boxes" checked /><span>Centroid spread</span></label>
+              <label class="toggle-chip"><input type="checkbox" id="toggle-labels" checked /><span>Labels</span></label>
+              <label class="toggle-chip"><input type="checkbox" id="toggle-reticle" /><span>Disk grid</span></label>
+            </div>
+
+            <div class="zoom-controls">
+              <button type="button" class="btn btn-sm" id="btn-reset-zoom">Full disk</button>
+              <label class="zoom-scale-label" for="select-zoom-scale">Zoom:</label>
+              <select id="select-zoom-scale" class="btn-sm select-compact" aria-label="Region zoom image scale">
+                <option value="0.5">0.5″/px</option>
+                <option value="0.75" selected>0.75″/px</option>
+                <option value="1.0">1.0″/px</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-wrap" id="stage-wrap">
+          <div class="stage" id="solar-stage">
+            <img id="hv-image" alt="SDO/HMI observation fetched live from Helioviewer v2" decoding="async" referrerpolicy="no-referrer" />
+            <svg id="overlay-svg" viewBox="0 0 900 900" role="img" aria-label="SSC active region centroid pins and spread boxes overlay"></svg>
+            <div class="stage-loading" id="stage-loading" hidden>
+              <span class="spinner" aria-hidden="true"></span>
+              <span>Fetching Helioviewer v2 PNG…</span>
+            </div>
+            <div class="stage-empty" id="stage-empty" hidden>
+              <p id="stage-empty-text">Helioviewer image could not be loaded.</p>
+              <button type="button" class="btn btn-sm" id="btn-retry-image">Retry</button>
+            </div>
+          </div>
+          <div class="hv-tooltip" id="hv-tooltip" role="tooltip" hidden></div>
+        </div>
+
+        <div class="viewer-meta">
+          <div class="meta-grid">
+            <div><span class="meta-k">SSC Exposure (UTC)</span><strong class="meta-v mono" id="meta-utc">—</strong></div>
+            <div><span class="meta-k">View center (″)</span><strong class="meta-v mono" id="meta-center">(0, 0)</strong></div>
+            <div><span class="meta-k">Scale &amp; PNG</span><strong class="meta-v mono" id="meta-scale">2.42″/px · —</strong></div>
+            <div><span class="meta-k">Frame check</span><strong class="meta-v" id="meta-closest">Nearest JP2 (CORS off)</strong></div>
+          </div>
+          <div class="legend-row">
+            <span class="legend-item"><i class="swatch swatch-pin"></i>Area-weighted centroid</span>
+            <span class="legend-item"><i class="swatch swatch-box"></i>Spot-centroid spread box <em>(not outer pixel bounds)</em></span>
+            <span class="legend-item"><i class="swatch swatch-limb"></i>Near-limb (μ &lt; 0.3)</span>
+            <span class="legend-item"><i class="swatch swatch-selected"></i>Selected region</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Secondary column: Filters + Results Table -->
+      <section class="panel data-panel" aria-label="Region filters and catalogue results">
+        <details class="filters-box" id="filters-details" open>
+          <summary class="filters-summary">
+            <span>Filters</span>
+            <span class="filter-count" id="active-filter-count">0 active</span>
+          </summary>
+          <form id="filter-form" class="filter-grid" autocomplete="off">
+            <div class="field">
+              <label for="filter-noaa">NOAA AR</label>
+              <input type="text" id="filter-noaa" inputmode="numeric" placeholder="e.g. 13190" />
+            </div>
+            <div class="field">
+              <label for="filter-harp">HARPNUM</label>
+              <input type="text" id="filter-harp" inputmode="numeric" placeholder="e.g. 9012" />
+            </div>
+            <div class="field">
+              <label for="filter-min-area">Min area (MSH)</label>
+              <input type="number" id="filter-min-area" min="0" step="1" placeholder="0" />
+            </div>
+            <div class="field">
+              <label for="filter-scope">Table scope</label>
+              <select id="filter-scope">
+                <option value="slot">Selected UTC slot</option>
+                <option value="all">All matching slots</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filter-date-from">From (UTC date)</label>
+              <input type="date" id="filter-date-from" />
+            </div>
+            <div class="field">
+              <label for="filter-date-to">To (UTC date)</label>
+              <input type="date" id="filter-date-to" />
+            </div>
+            <div class="field field-checks">
+              <label class="checkbox-label"><input type="checkbox" id="filter-hide-unsplit" /><span>Hide <code>unsplit</code></span></label>
+              <label class="checkbox-label"><input type="checkbox" id="filter-hide-limb" /><span>Hide <code>near_limb</code></span></label>
+            </div>
+            <div class="field field-buttons">
+              <button type="submit" class="btn btn-primary btn-sm" id="btn-apply-filters">Apply</button>
+              <button type="button" class="btn btn-sm" id="btn-clear-filters">Reset</button>
+            </div>
+          </form>
+        </details>
+
+        <div class="summary-strip" id="summary-strip" aria-live="polite">
+          <div class="stat"><span class="stat-k">Regions</span><strong class="stat-v mono" id="stat-regions">—</strong></div>
+          <div class="stat"><span class="stat-k">Spots</span><strong class="stat-v mono" id="stat-spots">—</strong></div>
+          <div class="stat"><span class="stat-k">Total Area</span><strong class="stat-v mono" id="stat-area">—</strong></div>
+          <div class="stat"><span class="stat-k">Query</span><strong class="stat-v mono" id="stat-query">—</strong></div>
+        </div>
+
+        <div class="table-actions">
+          <div class="table-actions-left">
+            <span class="table-hint" id="table-hint">Click a row or disk pin to inspect &amp; drill down.</span>
+          </div>
+          <div class="table-actions-right">
+            <button type="button" class="btn btn-sm" id="btn-export-csv">Export CSV</button>
+            <button type="button" class="btn btn-sm" id="btn-export-parquet">Export Parquet</button>
+          </div>
+        </div>
+
+        <div class="table-scroll" id="table-scroll">
+          <table class="data-table" id="regions-table">
+            <thead>
+              <tr>
+                <th data-sort="time" class="col-time">UTC</th>
+                <th data-sort="noaa">NOAA</th>
+                <th data-sort="harpnum">HARP</th>
+                <th data-sort="spots" class="num">Spots</th>
+                <th data-sort="umbrae" class="num">Umbrae</th>
+                <th data-sort="area_msh" class="num">Area (MSH)</th>
+                <th data-sort="lat_deg" class="num">Lat° / Lon°</th>
+                <th data-sort="mu_aw" class="num"><span class="no-upper">μ<sub>aw</sub></span></th>
+                <th>Flags</th>
+                <th class="col-action">View</th>
+              </tr>
+            </thead>
+            <tbody id="regions-tbody">
+              <tr><td colspan="10" class="table-empty">Loading regions from Parquet…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Detail drawer for selected region + on-demand spot shard drill-down -->
+    <section class="panel detail-panel" id="detail-panel" aria-label="Selected region details" hidden>
+      <div class="detail-head">
+        <div>
+          <span class="eyebrow">Active Region Detail</span>
+          <h2 id="detail-title">NOAA — · HARP —</h2>
+          <p class="detail-sub mono" id="detail-subtitle">—</p>
+        </div>
+        <div class="detail-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-zoom-selected">Zoom to region</button>
+          <button type="button" class="btn btn-sm" id="btn-close-detail" aria-label="Close detail panel">Close</button>
+        </div>
+      </div>
+
+      <div class="detail-grid" id="detail-grid"></div>
+
+      <div class="drilldown">
+        <div class="drilldown-head">
+          <div>
+            <h3>Individual Whole-Spot Rows (<code>ssc_spots</code> shard drill-down)</h3>
+            <p class="drilldown-note" id="drilldown-note">Prunes to the matching Parquet shard from <code>manifest.json</code> and filters <code>feature = 'whole_spot' AND obs_type = 'continuum'</code>.</p>
+          </div>
+          <button type="button" class="btn btn-sm" id="btn-load-spots">Refresh spots</button>
+        </div>
+        <div class="table-scroll drilldown-scroll">
+          <table class="data-table compact" id="spots-table">
+            <thead>
+              <tr>
+                <th class="num">spot_id</th>
+                <th class="num">Area (MSH)</th>
+                <th class="num">x″, y″</th>
+                <th class="num">Lat° / Lon°</th>
+                <th class="num"><span class="no-upper">μ</span></th>
+                <th class="num">Umbrae</th>
+                <th class="num">Circularity</th>
+                <th class="num">Contrast</th>
+                <th class="num">Unsigned Φ (Mx)*</th>
+                <th>Flags</th>
+              </tr>
+            </thead>
+            <tbody id="spots-tbody">
+              <tr><td colspan="10" class="table-empty">Click an active region above to load its spot-level rows.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="disclaimer-grid">
+        <div>
+          <strong>Visual context only</strong>
+          <p>Helioviewer v2 PNGs are compressed 8-bit display products with <code>watermark=true</code> for attribution. Never measure area, intensity, or magnetic flux from these images.</p>
+        </div>
+        <div>
+          <strong>Experimental magnetics</strong>
+          <p>All magnetic quantities (fluxes, imbalance, mean radial field) are <strong>experimental</strong> parallel-ray estimates; restrict comparisons to near disc centre (μ ≥ 0.8).</p>
+        </div>
+        <div>
+          <strong>Overlay semantics</strong>
+          <p>Dashed boxes indicate the <strong>spot-centroid spread</strong> (<code>x/y_arcsec_min..max</code>), <em>not</em> outer penumbral pixel contours. Quiet patches (<code>spots = 0</code>) have <code>NULL</code> geometry.</p>
+        </div>
+        <div>
+          <strong>Full 16.6-year archive</strong>
+          <p>Browser queries target compact summaries and pruned shards. For multi-year scans, use local Python or DuckDB via the <strong>SQL / Python</strong> modal.</p>
+        </div>
+      </div>
+      <div class="footer-credits">
+        <span>Data: Sheffield Solar Catalog (SSC Schema 2.5) · <span id="footer-doi">DOI pending</span> · Observations courtesy of NASA/SDO and the HMI science team (JSOC) · Imagery via <a href="https://helioviewer.org/" target="_blank" rel="noopener noreferrer">Helioviewer Project</a>.</span>
+        <span>Pinned engine: <code>@duckdb/duckdb-wasm@1.32.0</code> · Source: <a href="https://github.com/gyengen/SheffieldSolarCatalog" target="_blank" rel="noopener noreferrer">gyengen/SheffieldSolarCatalog</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Reproducibility SQL / Python Modal -->
+  <dialog class="modal" id="sql-modal" aria-labelledby="sql-modal-title">
+    <div class="modal-head">
+      <div>
+        <h2 id="sql-modal-title">Reproduce Query (SQL / Python)</h2>
+        <p class="modal-sub">Exact query reflecting your active filters and configured <code>manifest.json</code> / DOI.</p>
+      </div>
+      <button type="button" class="btn btn-sm" id="btn-close-sql" aria-label="Close modal">Close</button>
+    </div>
+    <div class="modal-tabs" role="tablist" aria-label="Query language">
+      <button type="button" class="seg-btn active" role="tab" data-tab="sql" aria-selected="true">DuckDB SQL</button>
+      <button type="button" class="seg-btn" role="tab" data-tab="duckdb-py" aria-selected="false">Python (duckdb)</button>
+      <button type="button" class="seg-btn" role="tab" data-tab="pyarrow" aria-selected="false">Python (pyarrow)</button>
+    </div>
+    <pre class="code-box" id="sql-code"></pre>
+    <div class="modal-foot">
+      <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+      <button type="button" class="btn btn-primary btn-sm" id="btn-copy-code">Copy snippet</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="./assets/app.js"></script>
+</body>
+</html>

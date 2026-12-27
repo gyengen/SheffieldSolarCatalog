@@ -1,0 +1,46 @@
+{
+  "schema_version": "2.5",
+  "ssc_version": "0.4.1",
+  "model_sha256": "d4d03268110740b212e96a269be2632a65a12aa128439a03ada730e15ff53cd2",
+  "zenodo_doi": "PENDING_FULL_RUN_DOI",
+  "data_base_url": "./",
+  "helioviewer_check_closest_image": false,
+  "is_demo": true,
+  "dataset_label": "Case Study 9 sample (42 daily slots, 2010\u20132025, whole_spot continuum only)",
+  "source_file": "website/assets/morphology-spots-stride4.csv",
+  "pilot_note": "The 2023-07-01 00:00\u201304:48 UTC 24-slot pilot is not checked into this repository. Replace explorer/data/ and manifest.json using explorer/scripts/enrich_regions.py once the pilot or full 16.6-year Parquet bundle is hosted.",
+  "duckdb_wasm_version": "1.32.0",
+  "generated_utc": "2026-12-27T20:19:09Z",
+  "files": [
+    {
+      "name": "regions_enriched.parquet",
+      "role": "regions_enriched",
+      "start_utc": "2010-05-01T11:59:07Z",
+      "end_utc": "2025-09-15T11:59:03Z",
+      "rows": 156,
+      "row_groups": 2,
+      "bytes": 43751,
+      "sha256": "63e7f4c90b4db6ede23fac05dc1b7e470ba3bf5ebb3a3c22a1a55b53ba7e80bf"
+    },
+    {
+      "name": "coverage.parquet",
+      "role": "coverage",
+      "start_utc": "2010-05-01T11:59:07Z",
+      "end_utc": "2025-09-15T11:59:03Z",
+      "rows": 42,
+      "row_groups": 1,
+      "bytes": 3005,
+      "sha256": "ba1981269767e0390e7dbc3b501379a1fe984283b152086277b1a43086d54168"
+    },
+    {
+      "name": "ssc_spots_0000.parquet",
+      "role": "spots",
+      "start_utc": "2010-05-01T11:59:07Z",
+      "end_utc": "2025-09-15T11:59:03Z",
+      "rows": 1202,
+      "row_groups": 5,
+      "bytes": 540121,
+      "sha256": "c14a3d674a116dedc979a16b2aeffca0acf750089f13fa984fa05f74d71af1b6"
+    }
+  ]
+}
