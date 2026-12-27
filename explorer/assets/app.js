@@ -1,0 +1,1357 @@
+/* SSC Static Explorer + Helioviewer v2 Overlay (zero-backend, DuckDB-Wasm) */
+
+const DUCKDB_VERSION = "1.32.0";
+const DUCKDB_CDN = `https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@${DUCKDB_VERSION}/dist`;
+const DUCKDB_ESM = `https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@${DUCKDB_VERSION}/+esm`;
+const HV_API_BASE = "https://api.helioviewer.org/v2";
+
+const FULL_DISK_VIEW = { x0: 0, y0: 0, width: 900, height: 900, imageScale: 2.42 };
+const ZOOM_VIEW_SIZE = 600;
+const SCRUB_DEBOUNCE_MS = 400;
+const SOLAR_DISK_RADIUS_ARCSEC_REF = 960; // approximate reference circle for optional reticle only
+
+const EXPORT_COLUMNS = [
+  "time", "noaa", "harpnum", "spots", "umbrae", "unsplit_spots",
+  "area_msh", "area_km2", "largest_spot_fraction",
+  "positive_flux_mx", "negative_flux_mx", "signed_flux_mx", "unsigned_flux_mx", "flux_imbalance",
+  "x_arcsec", "y_arcsec", "r_arcsec", "lat_deg", "lcm_deg", "lon_deg", "mu_aw",
+  "x_arcsec_min", "x_arcsec_max", "y_arcsec_min", "y_arcsec_max",
+  "contrast_aw", "mean_field_g", "quality_flags",
+];
+
+const SORTABLE_COLS = new Set([
+  "time", "noaa", "harpnum", "spots", "umbrae", "area_msh", "lat_deg", "mu_aw",
+]);
+
+const COVERAGE_LABELS = {
+  detections: "Detections recorded",
+  no_spots: "Quiet slot — numbered region processed with no retained detections",
+  no_numbered_harp: "No numbered HARP available at this slot",
+  missing_continuum: "Missing HMI continuum input",
+  missing_magnetogram: "Missing HMI magnetogram input",
+  missing_harp: "Missing HARP bitmap input",
+  rejected_quality: "Excluded by conservative header quality screening",
+  failed: "Processing failed at recorded stage",
+  pending: "Processing did not reach a final decision",
+};
+
+const state = {
+  manifestUrl: null,
+  manifest: null,
+  files: { regions: null, coverage: null, spots: [] },
+  db: null,
+  conn: null,
+  slots: [], // [{ timeIso, timeMs, regions }]
+  selectedSlotIso: null,
+  layerSourceId: 18, // 18 = HMI Continuum, 19 = HMI Magnetogram
+  view: { ...FULL_DISK_VIEW },
+  actualView: { ...FULL_DISK_VIEW },
+  overlay: { pins: true, boxes: true, labels: true, reticle: false },
+  sort: { col: "area_msh", dir: "desc" },
+  slotRows: [], // regions for the currently selected UTC slot (always used for SVG overlay)
+  tableRows: [], // filtered regions matching table scope + filters
+  selectedRegionKey: null, // `${time_iso}|${noaa}|${harpnum}`
+  selectedRegion: null,
+  activeSqlTab: "sql",
+  imageCache: new Map(), // url -> { w, h }
+  activeImageUrl: null,
+  scrubTimer: null,
+  lastQueryMs: null,
+  lastWhereSql: "1 = 1",
+  lastRegionSql: "",
+  hasMagnetogramMean: false,
+};
+
+const $ = (id) => document.getElementById(id);
+
+function escapeHtml(value) {
+  if (value === null || value === undefined) return "";
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function sqlString(value) {
+  return `'${String(value).replace(/'/g, "''")}'`;
+}
+
+function sqlTsExpr(isoUtc) {
+  return `CAST(${sqlString(isoUtc)} AS TIMESTAMPTZ)`;
+}
+
+function slotSecondRangeSql(col, isoUtc) {
+  // Half-open 1-second UTC window matches sub-second DATE-OBS and enables Parquet min/max pruning.
+  const nextIso = new Date(Date.parse(isoUtc) + 1000).toISOString().replace(".000Z", "Z");
+  return `${col} >= ${sqlTsExpr(isoUtc)} AND ${col} < ${sqlTsExpr(nextIso)}`;
+}
+
+function num(value) {
+  if (value === null || value === undefined || value === "") return null;
+  const n = typeof value === "bigint" ? Number(value) : Number(value);
+  return Number.isFinite(n) ? n : null;
+}
+
+function fmt(value, digits = 1) {
+  const n = num(value);
+  return n === null ? "—" : n.toFixed(digits);
+}
+
+function fmtInt(value) {
+  const n = num(value);
+  return n === null ? "—" : Math.round(n).toLocaleString("en-US");
+}
+
+function fmtSci(value) {
+  const n = num(value);
+  if (n === null) return "—";
+  if (n === 0) return "0";
+  return n.toExponential(2);
+}
+
+function fmtShortUtc(iso) {
+  if (!iso) return "—";
+  return iso.replace("T", " ").replace("Z", " UTC");
+}
+
+function regionKey(row) {
+  return `${row.time_iso}|${row.noaa}|${row.harpnum}`;
+}
+
+function hasFlag(flagStr, token) {
+  if (!flagStr) return false;
+  return String(flagStr).split("|").map((s) => s.trim()).includes(token);
+}
+
+function renderFlagChips(flagStr) {
+  if (!flagStr || flagStr === "ok") {
+    return `<span class="flag-chip ok">ok</span>`;
+  }
+  return String(flagStr)
+    .split("|")
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((tok) => {
+      const warn = tok !== "ok" && tok !== "no_spots";
+      return `<span class="flag-chip ${warn ? "warn" : ""}">${escapeHtml(tok)}</span>`;
+    })
+    .join("");
+}
+
+function setEngineStatus(text, kind = "") {
+  const el = $("engine-status");
+  el.textContent = text;
+  el.className = `status-pill ${kind}`.trim();
+}
+
+function showError(message) {
+  $("error-banner-text").textContent = message;
+  $("error-banner").hidden = false;
+  setEngineStatus("Error", "error");
+}
+
+function clearError() {
+  $("error-banner").hidden = true;
+}
+
+function resolveFileUrl(manifestUrl, dataBaseUrl, name) {
+  const base = new URL(dataBaseUrl || "./", manifestUrl);
+  return new URL(name, base).toString();
+}
+
+function parseManifestUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const custom = params.get("manifest");
+  return new URL(custom || "./data/manifest.json", window.location.href).toString();
+}
+
+function rowsFromArrowTable(table) {
+  const fields = table.schema.fields.map((f) => f.name);
+  const out = new Array(table.numRows);
+  for (let i = 0; i < table.numRows; i++) {
+    const obj = {};
+    for (const f of fields) {
+      const v = table.getChild(f).get(i);
+      obj[f] = typeof v === "bigint" ? Number(v) : v;
+    }
+    out[i] = obj;
+  }
+  return out;
+}
+
+async function runQuery(sql) {
+  const t0 = performance.now();
+  const table = await state.conn.query(sql);
+  state.lastQueryMs = performance.now() - t0;
+  return rowsFromArrowTable(table);
+}
+
+async function initDuckDb() {
+  setEngineStatus(`Loading DuckDB-Wasm ${DUCKDB_VERSION}…`);
+  const duckdb = await import(DUCKDB_ESM);
+
+  const bundles = {
+    mvp: {
+      mainModule: `${DUCKDB_CDN}/duckdb-mvp.wasm`,
+      mainWorker: `${DUCKDB_CDN}/duckdb-browser-mvp.worker.js`,
+    },
+    eh: {
+      mainModule: `${DUCKDB_CDN}/duckdb-eh.wasm`,
+      mainWorker: `${DUCKDB_CDN}/duckdb-browser-eh.worker.js`,
+    },
+  };
+  const bundle = await duckdb.selectBundle(bundles);
+
+  // Classic Blob wrapper avoids cross-origin Worker security errors on GitHub Pages.
+  const workerBlob = new Blob([`importScripts("${bundle.mainWorker}");`], {
+    type: "text/javascript",
+  });
+  const workerUrl = URL.createObjectURL(workerBlob);
+  const worker = new Worker(workerUrl);
+  const logger = new duckdb.ConsoleLogger(duckdb.LogLevel.WARNING);
+  const db = new duckdb.AsyncDuckDB(logger, worker);
+  await db.instantiate(bundle.mainModule, bundle.pthreadWorker);
+  URL.revokeObjectURL(workerUrl);
+
+  const conn = await db.connect();
+  state.duckdb = duckdb;
+  state.db = db;
+  state.conn = conn;
+  state.worker = worker;
+}
+
+async function loadManifestAndRegister() {
+  state.manifestUrl = parseManifestUrl();
+  const resp = await fetch(state.manifestUrl, { cache: "no-cache" });
+  if (!resp.ok) {
+    throw new Error(`Failed to fetch manifest (${resp.status}) from ${state.manifestUrl}`);
+  }
+  const manifest = await resp.json();
+  state.manifest = manifest;
+
+  const base = manifest.data_base_url || "./";
+  const files = manifest.files || [];
+  const enriched = files.find((f) => f.role === "regions_enriched" || f.name.includes("regions_enriched") || f.name.includes("regions_geo"));
+  const coverage = files.find((f) => f.role === "coverage" || f.name === "coverage.parquet");
+  const spots = files.filter((f) => f.role === "spots" || f.name.startsWith("ssc_spots_") || f.name === "catalog.parquet");
+
+  if (!enriched) {
+    throw new Error("manifest.json must declare a regions_enriched Parquet file.");
+  }
+
+  state.files = {
+    regions: { ...enriched, url: resolveFileUrl(state.manifestUrl, base, enriched.name) },
+    coverage: coverage ? { ...coverage, url: resolveFileUrl(state.manifestUrl, base, coverage.name) } : null,
+    spots: spots.map((s) => ({ ...s, url: resolveFileUrl(state.manifestUrl, base, s.name) })),
+  };
+
+  // Update UI metadata from manifest
+  $("manifest-meta").textContent = `Schema ${manifest.schema_version || "2.5"} · SSC ${manifest.ssc_version || "—"} · ${manifest.dataset_label || ""}`;
+  const doi = manifest.zenodo_doi && !String(manifest.zenodo_doi).startsWith("PENDING")
+    ? `DOI: ${manifest.zenodo_doi}`
+    : "Zenodo DOI pending full 16.6-yr run";
+  $("footer-doi").textContent = doi;
+
+  if (manifest.is_demo) {
+    $("demo-banner-title").textContent = "Prototype dataset:";
+    $("demo-banner-text").textContent = `${manifest.dataset_label}. ${manifest.pilot_note || ""} Use ?manifest=<url> to load the 24-slot pilot or full archive.`;
+    $("demo-banner").hidden = false;
+  } else {
+    $("demo-banner").hidden = true;
+  }
+
+  if (manifest.helioviewer_check_closest_image) {
+    $("meta-closest").textContent = "Checking getClosestImage…";
+  } else {
+    $("meta-closest").textContent = "Nearest JP2 (CORS disabled on API)";
+  }
+
+  // Register core Parquet URLs using HTTP Range (directIO=true).
+  // (Fallback inside ensureFileReady uses directIO=false only if a host rejects Range.)
+  state.registeredShards = new Set();
+  await state.db.registerFileURL(
+    "regions_enriched.parquet",
+    state.files.regions.url,
+    state.duckdb.DuckDBDataProtocol.HTTP,
+    false
+  );
+  if (state.files.coverage) {
+    await state.db.registerFileURL(
+      "coverage.parquet",
+      state.files.coverage.url,
+      state.duckdb.DuckDBDataProtocol.HTTP,
+      false
+    );
+  }
+  for (const shard of state.files.spots) {
+    await state.db.registerFileURL(
+      shard.name,
+      shard.url,
+      state.duckdb.DuckDBDataProtocol.HTTP,
+      true
+    );
+    state.registeredShards.add(shard.name);
+  }
+
+  // Discover whether optional mean_field_g column exists & has any non-null values
+  try {
+    const colCheck = await runQuery(`SELECT COUNT(mean_field_g) AS n FROM 'regions_enriched.parquet'`);
+    state.hasMagnetogramMean = (colCheck[0]?.n || 0) > 0;
+  } catch {
+    state.hasMagnetogramMean = false;
+  }
+}
+
+async function loadSlots() {
+  const rows = await runQuery(`
+    SELECT
+      strftime(CAST(time AS TIMESTAMP), '%Y-%m-%dT%H:%M:%SZ') AS time_iso,
+      CAST(epoch_ms(CAST(time AS TIMESTAMP)) AS DOUBLE) AS time_ms,
+      COUNT(*) AS regions,
+      COALESCE(SUM(spots), 0) AS spots
+    FROM 'regions_enriched.parquet'
+    GROUP BY time
+    ORDER BY time ASC
+  `);
+  state.slots = rows;
+
+  const select = $("select-slot");
+  select.innerHTML = rows
+    .map((s) => `<option value="${escapeHtml(s.time_iso)}">${escapeHtml(fmtShortUtc(s.time_iso))} (${s.regions} AR · ${s.spots} sp)</option>`)
+    .join("");
+
+  const scrubber = $("slot-scrubber");
+  scrubber.min = "0";
+  scrubber.max = String(Math.max(0, rows.length - 1));
+
+  // Prefer URL ?date=..., else 2023-07-01 if available, else richest Solar Cycle slot.
+  const params = new URLSearchParams(window.location.search);
+  const reqDate = params.get("date");
+  let initial = null;
+  if (reqDate && rows.length) {
+    initial = findNearestSlot(Date.parse(reqDate));
+  }
+  if (!initial) {
+    initial = rows.find((s) => s.time_iso.startsWith("2023-07-01"));
+  }
+  if (!initial && rows.length) {
+    initial = rows.reduce((best, cur) => (cur.regions * 10 + cur.spots > best.regions * 10 + best.spots ? cur : best), rows[0]);
+  }
+
+  // Date bounds for filter inputs
+  if (rows.length) {
+    $("filter-date-from").min = rows[0].time_iso.slice(0, 10);
+    $("filter-date-from").max = rows[rows.length - 1].time_iso.slice(0, 10);
+    $("filter-date-to").min = rows[0].time_iso.slice(0, 10);
+    $("filter-date-to").max = rows[rows.length - 1].time_iso.slice(0, 10);
+  }
+
+  state.selectedSlotIso = initial ? initial.time_iso : null;
+  syncSlotControls();
+}
+
+function findNearestSlot(targetMs) {
+  if (!Number.isFinite(targetMs) || !state.slots.length) return null;
+  let best = state.slots[0];
+  let bestDiff = Math.abs(best.time_ms - targetMs);
+  for (const s of state.slots) {
+    const diff = Math.abs(s.time_ms - targetMs);
+    if (diff < bestDiff) {
+      best = s;
+      bestDiff = diff;
+    }
+  }
+  return best;
+}
+
+function syncSlotControls() {
+  const idx = state.slots.findIndex((s) => s.time_iso === state.selectedSlotIso);
+  if (idx >= 0) {
+    $("select-slot").value = state.selectedSlotIso;
+    $("slot-scrubber").value = String(idx);
+    $("scrubber-readout").textContent = `${idx + 1} / ${state.slots.length}`;
+    $("input-utc-snap").value = state.selectedSlotIso.slice(0, 16);
+    $("btn-prev-slot").disabled = idx === 0;
+    $("btn-next-slot").disabled = idx === state.slots.length - 1;
+  }
+  $("meta-utc").textContent = state.selectedSlotIso ? fmtShortUtc(state.selectedSlotIso) : "—";
+  updateHelioviewerDeepLink();
+}
+
+function getFilterState() {
+  const noaaRaw = $("filter-noaa").value.trim();
+  const harpRaw = $("filter-harp").value.trim();
+  const minAreaRaw = $("filter-min-area").value.trim();
+  const dateFrom = $("filter-date-from").value.trim();
+  const dateTo = $("filter-date-to").value.trim();
+  const hideUnsplit = $("filter-hide-unsplit").checked;
+  const hideLimb = $("filter-hide-limb").checked;
+  const scope = $("filter-scope").value;
+
+  const noaa = /^\d+$/.test(noaaRaw) ? Number(noaaRaw) : null;
+  const harpnum = /^\d+$/.test(harpRaw) ? Number(harpRaw) : null;
+  const minArea = minAreaRaw !== "" && Number.isFinite(Number(minAreaRaw)) ? Number(minAreaRaw) : null;
+
+  return {
+    noaa,
+    harpnum,
+    minArea,
+    dateFrom: /^\d{4}-\d{2}-\d{2}$/.test(dateFrom) ? dateFrom : null,
+    dateTo: /^\d{4}-\d{2}-\d{2}$/.test(dateTo) ? dateTo : null,
+    hideUnsplit,
+    hideLimb,
+    scope,
+  };
+}
+
+function buildWhereClauses(f, forceSlotIso = null) {
+  const clauses = [];
+  if (forceSlotIso) {
+    clauses.push(slotSecondRangeSql("time", forceSlotIso));
+  } else if (f.scope === "slot" && state.selectedSlotIso) {
+    clauses.push(slotSecondRangeSql("time", state.selectedSlotIso));
+  }
+  if (f.noaa !== null) clauses.push(`noaa = ${f.noaa}`);
+  if (f.harpnum !== null) clauses.push(`harpnum = ${f.harpnum}`);
+  if (f.minArea !== null && f.minArea > 0) clauses.push(`area_msh >= ${f.minArea}`);
+  if (f.dateFrom) clauses.push(`time >= ${sqlTsExpr(`${f.dateFrom}T00:00:00Z`)}`);
+  if (f.dateTo) clauses.push(`time <= ${sqlTsExpr(`${f.dateTo}T23:59:59.999999Z`)}`);
+  if (f.hideUnsplit) clauses.push(`COALESCE(unsplit_spots, 0) = 0`);
+  if (f.hideLimb) clauses.push(`NOT contains(COALESCE(quality_flags, ''), 'near_limb')`);
+  return clauses;
+}
+
+function countActiveFilters(f) {
+  let n = 0;
+  if (f.noaa !== null) n++;
+  if (f.harpnum !== null) n++;
+  if (f.minArea !== null && f.minArea > 0) n++;
+  if (f.dateFrom) n++;
+  if (f.dateTo) n++;
+  if (f.hideUnsplit) n++;
+  if (f.hideLimb) n++;
+  return n;
+}
+
+function selectSqlForRegions(whereSql, orderBy = true) {
+  const orderCol = SORTABLE_COLS.has(state.sort.col) ? state.sort.col : "area_msh";
+  const orderDir = state.sort.dir === "asc" ? "ASC" : "DESC";
+  const orderClause = orderBy ? `ORDER BY ${orderCol} ${orderDir} NULLS LAST, noaa ASC` : "";
+  return `
+    SELECT
+      strftime(CAST(time AS TIMESTAMP), '%Y-%m-%dT%H:%M:%SZ') AS time_iso,
+      time,
+      noaa,
+      harpnum,
+      spots,
+      umbrae,
+      unsplit_spots,
+      area_msh,
+      area_km2,
+      largest_spot_fraction,
+      positive_flux_mx,
+      negative_flux_mx,
+      signed_flux_mx,
+      unsigned_flux_mx,
+      flux_imbalance,
+      x_arcsec,
+      y_arcsec,
+      r_arcsec,
+      lat_deg,
+      lcm_deg,
+      lon_deg,
+      mu_aw,
+      x_arcsec_min,
+      x_arcsec_max,
+      y_arcsec_min,
+      y_arcsec_max,
+      contrast_aw,
+      mean_field_g,
+      quality_flags
+    FROM 'regions_enriched.parquet'
+    WHERE ${whereSql}
+    ${orderClause}
+  `.trim();
+}
+
+async function refreshDataAndView({ reloadImage = true } = {}) {
+  if (!state.conn) return;
+  const f = getFilterState();
+  $("active-filter-count").textContent = `${countActiveFilters(f)} active`;
+
+  // 1. Always fetch overlay rows for the currently selected UTC slot (applying attribute filters)
+  const slotClauses = buildWhereClauses(f, state.selectedSlotIso);
+  const slotWhere = slotClauses.length ? slotClauses.join(" AND ") : "1 = 1";
+  state.slotRows = await runQuery(selectSqlForRegions(slotWhere));
+
+  // 2. Fetch table rows according to table scope
+  const tableClauses = buildWhereClauses(f, null);
+  const tableWhere = tableClauses.length ? tableClauses.join(" AND ") : "1 = 1";
+  state.lastWhereSql = tableWhere;
+  state.lastRegionSql = selectSqlForRegions(tableWhere);
+  state.tableRows = f.scope === "slot" ? state.slotRows : await runQuery(state.lastRegionSql);
+
+  updateSummaryStats();
+  renderTable();
+  renderOverlay();
+
+  // Keep selected region in sync if still visible
+  if (state.selectedRegionKey) {
+    const match = state.tableRows.find((r) => regionKey(r) === state.selectedRegionKey)
+      || state.slotRows.find((r) => regionKey(r) === state.selectedRegionKey);
+    if (match) {
+      state.selectedRegion = match;
+      renderDetailCard(match);
+    }
+  }
+
+  await updateCoverageBanner();
+  if (reloadImage) {
+    loadHelioviewerImage();
+    maybeCheckClosestImage();
+  }
+}
+
+async function updateCoverageBanner() {
+  const banner = $("coverage-banner");
+  if (!state.files.coverage || !state.selectedSlotIso) {
+    banner.hidden = true;
+    return;
+  }
+
+  // Optional UI verification query hook (?preview_status=failed|no_spots) — never alters data.
+  const previewStatus = new URLSearchParams(window.location.search).get("preview_status");
+  if (previewStatus && previewStatus !== "detections" && COVERAGE_LABELS[previewStatus]) {
+    $("coverage-banner-title").textContent = `UI preview (${previewStatus}):`;
+    $("coverage-banner-text").textContent = `${COVERAGE_LABELS[previewStatus]}. Illustrative banner preview requested via URL query parameter; underlying Parquet data is unchanged.`;
+    banner.hidden = false;
+    return;
+  }
+
+  const rows = await runQuery(`
+    SELECT
+      strftime(CAST(slot AS TIMESTAMP), '%Y-%m-%dT%H:%M:%SZ') AS slot_iso,
+      strftime(CAST(actual AS TIMESTAMP), '%Y-%m-%dT%H:%M:%SZ') AS actual_iso,
+      status,
+      reason,
+      flags,
+      regions,
+      spots
+    FROM 'coverage.parquet'
+    WHERE ${slotSecondRangeSql("slot", state.selectedSlotIso)}
+    LIMIT 1
+  `);
+
+  if (!rows.length) {
+    banner.hidden = true;
+    return;
+  }
+  const cov = rows[0];
+  let flags = [];
+  try {
+    flags = cov.flags ? JSON.parse(cov.flags) : [];
+  } catch {
+    flags = cov.flags ? [cov.flags] : [];
+  }
+
+  if (cov.status !== "detections" || (Array.isArray(flags) && flags.length > 0)) {
+    const label = COVERAGE_LABELS[cov.status] || cov.status;
+    $("coverage-banner-title").textContent = `Coverage status: ${cov.status}`;
+    const parts = [label];
+    if (cov.reason) parts.push(`Reason: ${cov.reason}`);
+    if (Array.isArray(flags) && flags.length) parts.push(`Flags: ${flags.join(", ")}`);
+    parts.push("Missing/failed slots are never shown as zero measurements.");
+    $("coverage-banner-text").textContent = parts.join(" · ");
+    banner.hidden = false;
+  } else {
+    banner.hidden = true;
+  }
+}
+
+function updateSummaryStats() {
+  const rows = state.tableRows;
+  const totalSpots = rows.reduce((s, r) => s + (num(r.spots) || 0), 0);
+  const allAreasFinite = rows.every((r) => num(r.area_msh) !== null);
+  const totalArea = allAreasFinite ? rows.reduce((s, r) => s + (num(r.area_msh) || 0), 0) : null;
+
+  $("stat-regions").textContent = rows.length.toLocaleString("en-US");
+  $("stat-spots").textContent = totalSpots.toLocaleString("en-US");
+  $("stat-area").textContent = rows.length === 0 ? "0.0 MSH" : totalArea !== null ? `${totalArea.toFixed(1)} MSH` : "incomplete";
+  $("stat-query").textContent = state.lastQueryMs !== null ? `${state.lastQueryMs.toFixed(1)} ms` : "—";
+}
+
+function buildHelioviewerUrl(isoUtc, sourceId, view) {
+  // Helioviewer v2 takeScreenshot() interprets y0 as positive-SOUTH (screen-down),
+  // opposite of helioprojective +y_arcsec North-up (verified on NOAA 13615, 2024-03-24).
+  const apiY0 = view.y0 === 0 ? 0 : -view.y0;
+  const params = new URLSearchParams({
+    date: isoUtc,
+    imageScale: String(view.imageScale),
+    layers: `[${sourceId},1,100]`,
+    events: "",
+    eventLabels: "false",
+    x0: String(Math.round(view.x0 * 100) / 100),
+    y0: String(Math.round(apiY0 * 100) / 100),
+    width: String(Math.round(view.width)),
+    height: String(Math.round(view.height)),
+    display: "true",
+    watermark: "true",
+  });
+  return `${HV_API_BASE}/takeScreenshot/?${params.toString()}`;
+}
+
+function updateHelioviewerDeepLink() {
+  const link = $("link-helioviewer");
+  if (!state.selectedSlotIso) {
+    link.href = "https://helioviewer.org/";
+    return;
+  }
+  const params = new URLSearchParams({
+    date: state.selectedSlotIso,
+    imageScale: String(state.view.imageScale),
+    centerX: String(Math.round(state.view.x0)),
+    centerY: String(Math.round(state.view.y0)),
+    imageLayers: `[SDO,HMI,${state.layerSourceId === 18 ? "continuum" : "magnetogram"},1,100]`,
+  });
+  link.href = `https://helioviewer.org/?${params.toString()}`;
+}
+
+function loadHelioviewerImage() {
+  if (!state.selectedSlotIso) return;
+  const url = buildHelioviewerUrl(state.selectedSlotIso, state.layerSourceId, state.view);
+  state.activeImageUrl = url;
+  updateHelioviewerDeepLink();
+
+  const img = $("hv-image");
+  const loading = $("stage-loading");
+  const empty = $("stage-empty");
+  empty.hidden = true;
+
+  $("meta-center").textContent = `(${Math.round(state.view.x0)}, ${Math.round(state.view.y0)})`;
+  $("meta-scale").textContent = `${state.view.imageScale.toFixed(2)}″/px · loading…`;
+
+  const cached = state.imageCache.get(url);
+  if (cached) {
+    loading.hidden = true;
+    applyActualDimensions(cached.w, cached.h);
+    if (img.src !== url) img.src = url;
+    img.dataset.loaded = "true";
+    return;
+  }
+
+  loading.hidden = false;
+  img.onload = () => {
+    if (state.activeImageUrl !== url) return;
+    loading.hidden = true;
+    empty.hidden = true;
+    img.dataset.loaded = "true";
+    const w = img.naturalWidth || state.view.width;
+    const h = img.naturalHeight || state.view.height;
+    state.imageCache.set(url, { w, h });
+    if (state.imageCache.size > 60) {
+      const oldest = state.imageCache.keys().next().value;
+      state.imageCache.delete(oldest);
+    }
+    applyActualDimensions(w, h);
+  };
+  img.onerror = () => {
+    if (state.activeImageUrl !== url) return;
+    loading.hidden = true;
+    img.dataset.loaded = "false";
+    $("stage-empty-text").textContent = "Helioviewer v2 PNG could not be fetched (network or upstream limit). Table browsing still works.";
+    empty.hidden = false;
+    $("meta-scale").textContent = `${state.view.imageScale.toFixed(2)}″/px · failed`;
+  };
+  img.src = url;
+}
+
+function applyActualDimensions(naturalWidth, naturalHeight) {
+  // Match SVG viewBox to actual PNG dimensions and rescale imageScale if Helioviewer rounds sizes.
+  const scaleFactorX = state.view.width / naturalWidth;
+  state.actualView = {
+    x0: state.view.x0,
+    y0: state.view.y0,
+    width: naturalWidth,
+    height: naturalHeight,
+    imageScale: state.view.imageScale * scaleFactorX,
+  };
+  $("overlay-svg").setAttribute("viewBox", `0 0 ${naturalWidth} ${naturalHeight}`);
+  $("meta-scale").textContent = `${state.actualView.imageScale.toFixed(2)}″/px · ${naturalWidth}×${naturalHeight}`;
+  renderOverlay();
+}
+
+async function maybeCheckClosestImage() {
+  if (!state.manifest?.helioviewer_check_closest_image || !state.selectedSlotIso) return;
+  try {
+    const url = `${HV_API_BASE}/getClosestImage/?date=${encodeURIComponent(state.selectedSlotIso)}&sourceId=${state.layerSourceId}`;
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const data = await resp.json();
+    const matchedIso = `${String(data.date).replace(" ", "T")}Z`;
+    const dtMin = (Date.parse(matchedIso) - Date.parse(state.selectedSlotIso)) / 60000;
+    const warn = Math.abs(dtMin) > 5 ? " ⚠" : "";
+    $("meta-closest").textContent = `Δt = ${dtMin >= 0 ? "+" : ""}${dtMin.toFixed(1)} min (${matchedIso})${warn}`;
+  } catch {
+    $("meta-closest").textContent = "Nearest JP2 (CORS unavailable)";
+  }
+}
+
+// Exact Helioprojective -> SVG mapping (flip Y: +y_arcsec is North/UP, SVG +y is DOWN)
+function arcsecToSvg(x_arcsec, y_arcsec, view) {
+  return {
+    x: view.width / 2 + (x_arcsec - view.x0) / view.imageScale,
+    y: view.height / 2 - (y_arcsec - view.y0) / view.imageScale,
+  };
+}
+
+function renderOverlay() {
+  const svg = $("overlay-svg");
+  const view = state.actualView;
+  const W = view.width;
+  const H = view.height;
+  const parts = [];
+
+  if (state.overlay.reticle) {
+    const c = arcsecToSvg(0, 0, view);
+    const rPx = SOLAR_DISK_RADIUS_ARCSEC_REF / view.imageScale;
+    parts.push(`<circle class="ov-reticle ov-reticle-limb" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${rPx.toFixed(1)}" />`);
+    parts.push(`<line class="ov-reticle" x1="${(c.x - rPx).toFixed(1)}" y1="${c.y.toFixed(1)}" x2="${(c.x + rPx).toFixed(1)}" y2="${c.y.toFixed(1)}" />`);
+    parts.push(`<line class="ov-reticle" x1="${c.x.toFixed(1)}" y1="${(c.y - rPx).toFixed(1)}" x2="${c.x.toFixed(1)}" y2="${(c.y + rPx).toFixed(1)}" />`);
+  }
+
+  // Only draw regions that have finite coordinates (quiet patches have NULL geometry).
+  const drawable = state.slotRows.filter((r) => num(r.x_arcsec) !== null && num(r.y_arcsec) !== null);
+  const pinRadius = Math.max(4.5, Math.min(7, W / 140));
+  const labelFontSize = Math.max(12, Math.round(W / 54));
+
+  for (const r of drawable) {
+    const key = regionKey(r);
+    const isSelected = state.selectedRegionKey === key;
+    const isLimb = hasFlag(r.quality_flags, "near_limb");
+    const pt = arcsecToSvg(r.x_arcsec, r.y_arcsec, view);
+
+    // Skip if wildly outside current zoomed viewport
+    if (pt.x < -80 || pt.x > W + 80 || pt.y < -80 || pt.y > H + 80) continue;
+
+    const cls = ["ov-group", isLimb ? "is-limb" : "", isSelected ? "is-selected" : ""].filter(Boolean).join(" ");
+    parts.push(`<g class="${cls}" data-key="${escapeHtml(key)}" tabindex="0" role="button" aria-label="NOAA ${r.noaa}, HARP ${r.harpnum}, ${fmt(r.area_msh)} MSH">`);
+
+    if (
+      state.overlay.boxes
+      && num(r.x_arcsec_min) !== null
+      && num(r.x_arcsec_max) !== null
+      && num(r.y_arcsec_min) !== null
+      && num(r.y_arcsec_max) !== null
+    ) {
+      const tl = arcsecToSvg(r.x_arcsec_min, r.y_arcsec_max, view);
+      const br = arcsecToSvg(r.x_arcsec_max, r.y_arcsec_min, view);
+      const bx = Math.min(tl.x, br.x);
+      const by = Math.min(tl.y, br.y);
+      const bw = Math.max(10, Math.abs(br.x - tl.x));
+      const bh = Math.max(10, Math.abs(br.y - tl.y));
+      const adjX = Math.abs(br.x - tl.x) < 10 ? pt.x - 5 : bx;
+      const adjY = Math.abs(br.y - tl.y) < 10 ? pt.y - 5 : by;
+      parts.push(`<rect class="ov-box" x="${adjX.toFixed(1)}" y="${adjY.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" />`);
+    }
+
+    if (state.overlay.pins) {
+      parts.push(`<circle class="ov-pin-ring" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${(pinRadius + 1.2).toFixed(1)}" />`);
+      parts.push(`<circle class="ov-pin" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${pinRadius.toFixed(1)}" />`);
+    }
+
+    if (state.overlay.labels) {
+      const text = `AR ${r.noaa}`;
+      const padX = 5;
+      const textW = text.length * (labelFontSize * 0.61) + padX * 2;
+      const textH = labelFontSize + 6;
+      const placeLeft = pt.x + pinRadius + 6 + textW > W - 8;
+      const lx = placeLeft ? pt.x - pinRadius - 6 - textW : pt.x + pinRadius + 6;
+      const ly = Math.max(6, Math.min(H - textH - 6, pt.y - textH / 2));
+      parts.push(`<rect class="ov-label-bg" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" width="${textW.toFixed(1)}" height="${textH.toFixed(1)}" />`);
+      parts.push(`<text class="ov-label" x="${(lx + padX).toFixed(1)}" y="${(ly + textH - 5).toFixed(1)}" style="font-size:${labelFontSize}px">${escapeHtml(text)}</text>`);
+    }
+
+    parts.push(`</g>`);
+  }
+
+  svg.innerHTML = parts.join("");
+
+  const byKey = new Map(drawable.map((r) => [regionKey(r), r]));
+  svg.querySelectorAll(".ov-group").forEach((el) => {
+    const r = byKey.get(el.dataset.key);
+    if (!r) return;
+    el.addEventListener("mouseenter", (ev) => showTooltip(r, ev));
+    el.addEventListener("mousemove", (ev) => positionTooltip(ev));
+    el.addEventListener("mouseleave", hideTooltip);
+    el.addEventListener("focus", (ev) => showTooltip(r, ev));
+    el.addEventListener("blur", hideTooltip);
+    el.addEventListener("click", () => selectRegion(r));
+    el.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        selectRegion(r);
+      }
+    });
+  });
+}
+
+function showTooltip(r, ev) {
+  const tt = $("hv-tooltip");
+  const unsplitNote = num(r.unsplit_spots) > 0
+    ? `<div class="tt-note">⚠ ${r.unsplit_spots} of ${r.spots} spot(s) are <code>unsplit</code>; umbral absence is not physically proven.</div>`
+    : "";
+  tt.innerHTML = `
+    <div class="tt-head">NOAA ${escapeHtml(r.noaa)} · HARP ${escapeHtml(r.harpnum)}</div>
+    <div class="tt-grid">
+      <span class="tt-k">UTC</span><span class="tt-v">${escapeHtml(fmtShortUtc(r.time_iso))}</span>
+      <span class="tt-k">Spots / Umbrae</span><span class="tt-v">${fmtInt(r.spots)} / ${fmtInt(r.umbrae)}</span>
+      <span class="tt-k">Area</span><span class="tt-v">${fmt(r.area_msh, 1)} MSH</span>
+      <span class="tt-k">Lat / Lon (circ.)</span><span class="tt-v">${fmt(r.lat_deg, 1)}° / ${fmt(r.lon_deg, 1)}°</span>
+      <span class="tt-k">Unsigned Φ*</span><span class="tt-v">${fmtSci(r.unsigned_flux_mx)} Mx</span>
+      <span class="tt-k">Signed Φ*</span><span class="tt-v">${fmtSci(r.signed_flux_mx)} Mx</span>
+      <span class="tt-k">μ<sub>aw</sub></span><span class="tt-v">${fmt(r.mu_aw, 2)}</span>
+      <span class="tt-k">Flags</span><span class="tt-v">${escapeHtml(r.quality_flags || "ok")}</span>
+    </div>
+    ${unsplitNote}
+    <div class="tt-note" style="color:#9cb2c5;border-top-color:rgba(255,255,255,.1)">*Magnetic flux is experimental. Box = centroid spread.</div>
+  `;
+  tt.hidden = false;
+  positionTooltip(ev);
+}
+
+function positionTooltip(ev) {
+  const tt = $("hv-tooltip");
+  if (tt.hidden) return;
+  const wrap = $("stage-wrap").getBoundingClientRect();
+  const clientX = ev.clientX || (ev.target ? ev.target.getBoundingClientRect().right : wrap.left + 20);
+  const clientY = ev.clientY || (ev.target ? ev.target.getBoundingClientRect().top : wrap.top + 20);
+  const x = clientX - wrap.left + 14;
+  const y = clientY - wrap.top + 14;
+  const ttRect = tt.getBoundingClientRect();
+  const maxX = Math.max(8, wrap.width - ttRect.width - 8);
+  const maxY = Math.max(8, wrap.height - ttRect.height - 8);
+  tt.style.left = `${Math.max(8, Math.min(x, maxX))}px`;
+  tt.style.top = `${Math.max(8, Math.min(y, maxY))}px`;
+}
+
+function hideTooltip() {
+  $("hv-tooltip").hidden = true;
+}
+
+function renderTable() {
+  const tbody = $("regions-tbody");
+  const rows = state.tableRows;
+
+  // Update sort header indicators
+  document.querySelectorAll("#regions-table th[data-sort]").forEach((th) => {
+    th.classList.remove("sort-asc", "sort-desc");
+    if (th.dataset.sort === state.sort.col) {
+      th.classList.add(state.sort.dir === "asc" ? "sort-asc" : "sort-desc");
+    }
+  });
+
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="10" class="table-empty">No regions match the current filters.</td></tr>`;
+    return;
+  }
+
+  const byKey = new Map();
+  tbody.innerHTML = rows
+    .map((r) => {
+      const k = regionKey(r);
+      byKey.set(k, r);
+      const selected = state.selectedRegionKey === k ? "is-selected" : "";
+      const hasCoords = num(r.x_arcsec) !== null && num(r.y_arcsec) !== null;
+      const latLon = hasCoords ? `${fmt(r.lat_deg, 1)}°, ${fmt(r.lon_deg, 1)}°` : `<span class="null-val">NULL</span>`;
+      return `
+        <tr class="${selected}" data-key="${escapeHtml(k)}">
+          <td class="mono">${escapeHtml(r.time_iso.slice(0, 16).replace("T", " "))}</td>
+          <td class="mono"><strong>${escapeHtml(r.noaa)}</strong></td>
+          <td class="mono">${escapeHtml(r.harpnum)}</td>
+          <td class="num">${fmtInt(r.spots)}</td>
+          <td class="num">${fmtInt(r.umbrae)}${num(r.unsplit_spots) > 0 ? `<span title="${r.unsplit_spots} unsplit spot(s)">*</span>` : ""}</td>
+          <td class="num">${num(r.area_msh) !== null ? fmt(r.area_msh, 1) : `<span class="null-val">NULL</span>`}</td>
+          <td class="num">${latLon}</td>
+          <td class="num">${num(r.mu_aw) !== null ? fmt(r.mu_aw, 2) : `<span class="null-val">NULL</span>`}</td>
+          <td>${renderFlagChips(r.quality_flags)}</td>
+          <td><button type="button" class="btn btn-sm btn-zoom-row" data-key="${escapeHtml(k)}" ${hasCoords ? "" : "disabled"}>Zoom</button></td>
+        </tr>
+      `;
+    })
+    .join("");
+
+  tbody.querySelectorAll("tr[data-key]").forEach((tr) => {
+    tr.addEventListener("click", (ev) => {
+      if (ev.target.closest(".btn-zoom-row")) return;
+      const r = byKey.get(tr.dataset.key);
+      if (r) selectRegion(r);
+    });
+  });
+
+  tbody.querySelectorAll(".btn-zoom-row").forEach((btn) => {
+    btn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      const r = byKey.get(btn.dataset.key);
+      if (r) {
+        selectRegion(r);
+        zoomToRegion(r);
+      }
+    });
+  });
+}
+
+async function selectRegion(r) {
+  const key = regionKey(r);
+  state.selectedRegionKey = key;
+  state.selectedRegion = r;
+
+  // If user selected a row from another UTC slot in "All matching slots" mode, jump viewer to that slot.
+  if (r.time_iso !== state.selectedSlotIso) {
+    state.selectedSlotIso = r.time_iso;
+    syncSlotControls();
+    await refreshDataAndView({ reloadImage: true });
+  } else {
+    renderTable();
+    renderOverlay();
+  }
+
+  renderDetailCard(r);
+  $("detail-panel").hidden = false;
+  $("detail-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  await loadSpotDrilldown();
+}
+
+function renderDetailCard(r) {
+  $("detail-title").textContent = `NOAA ${r.noaa} · HARP ${r.harpnum}`;
+  $("detail-subtitle").textContent = `${fmtShortUtc(r.time_iso)} · flags: ${r.quality_flags || "ok"}`;
+  $("btn-zoom-selected").disabled = num(r.x_arcsec) === null || num(r.y_arcsec) === null;
+
+  const spreadX = num(r.x_arcsec_min) !== null ? `[${fmt(r.x_arcsec_min, 1)}, ${fmt(r.x_arcsec_max, 1)}]″` : "NULL";
+  const spreadY = num(r.y_arcsec_min) !== null ? `[${fmt(r.y_arcsec_min, 1)}, ${fmt(r.y_arcsec_max, 1)}]″` : "NULL";
+  const magNote = state.hasMagnetogramMean ? `${fmt(r.mean_field_g, 1)} G` : "NULL (no mag rows)";
+
+  $("detail-grid").innerHTML = `
+    <div class="detail-card">
+      <h3>Counts &amp; Splitting</h3>
+      <dl class="kv-list">
+        <dt>Whole spots</dt><dd>${fmtInt(r.spots)}</dd>
+        <dt>Umbral cores</dt><dd>${fmtInt(r.umbrae)}</dd>
+        <dt>Unsplit spots</dt><dd>${fmtInt(r.unsplit_spots)}${num(r.unsplit_spots) > 0 ? " ⚠" : ""}</dd>
+        <dt>Largest spot frac.</dt><dd>${num(r.largest_spot_fraction) !== null ? fmt(r.largest_spot_fraction, 3) : "NULL"}</dd>
+        <dt>Area-wtd contrast</dt><dd>${num(r.contrast_aw) !== null ? fmt(r.contrast_aw, 3) : "NULL"}</dd>
+      </dl>
+    </div>
+    <div class="detail-card">
+      <h3>Area &amp; Position (aw)</h3>
+      <dl class="kv-list">
+        <dt>Area (MSH)</dt><dd>${num(r.area_msh) !== null ? fmt(r.area_msh, 2) : "NULL"}</dd>
+        <dt>Area (km²)</dt><dd>${num(r.area_km2) !== null ? fmtSci(r.area_km2) : "NULL"}</dd>
+        <dt>x″, y″ (aw)</dt><dd>${num(r.x_arcsec) !== null ? `${fmt(r.x_arcsec, 1)}, ${fmt(r.y_arcsec, 1)}` : "NULL"}</dd>
+        <dt>r″ (aw)</dt><dd>${num(r.r_arcsec) !== null ? fmt(r.r_arcsec, 1) : "NULL"}</dd>
+        <dt>μ<sub>aw</sub></dt><dd>${num(r.mu_aw) !== null ? fmt(r.mu_aw, 3) : "NULL"}</dd>
+      </dl>
+    </div>
+    <div class="detail-card">
+      <h3>Heliographic &amp; Spread Box</h3>
+      <dl class="kv-list">
+        <dt>Lat (Stonyhurst)</dt><dd>${num(r.lat_deg) !== null ? `${fmt(r.lat_deg, 2)}°` : "NULL"}</dd>
+        <dt>LCM</dt><dd>${num(r.lcm_deg) !== null ? `${fmt(r.lcm_deg, 2)}°` : "NULL"}</dd>
+        <dt>Lon (Carr., circ.)</dt><dd>${num(r.lon_deg) !== null ? `${fmt(r.lon_deg, 2)}°` : "NULL"}</dd>
+        <dt>Spread x″</dt><dd>${spreadX}</dd>
+        <dt>Spread y″</dt><dd>${spreadY}</dd>
+      </dl>
+    </div>
+    <div class="detail-card">
+      <h3>Magnetic (experimental)</h3>
+      <dl class="kv-list">
+        <dt>Unsigned Φ</dt><dd>${num(r.unsigned_flux_mx) !== null ? `${fmtSci(r.unsigned_flux_mx)} Mx` : "NULL"}</dd>
+        <dt>Signed Φ</dt><dd>${num(r.signed_flux_mx) !== null ? `${fmtSci(r.signed_flux_mx)} Mx` : "NULL"}</dd>
+        <dt>Positive Φ</dt><dd>${num(r.positive_flux_mx) !== null ? `${fmtSci(r.positive_flux_mx)} Mx` : "NULL"}</dd>
+        <dt>Negative Φ</dt><dd>${num(r.negative_flux_mx) !== null ? `${fmtSci(r.negative_flux_mx)} Mx` : "NULL"}</dd>
+        <dt>Imbalance / Mean B</dt><dd>${num(r.flux_imbalance) !== null ? fmt(r.flux_imbalance, 3) : "NULL"} / ${magNote}</dd>
+      </dl>
+    </div>
+  `;
+}
+
+function zoomToRegion(r) {
+  if (num(r.x_arcsec) === null || num(r.y_arcsec) === null) return;
+  const scale = Number($("select-zoom-scale").value) || 0.75;
+  state.view = {
+    x0: Number(r.x_arcsec),
+    y0: Number(r.y_arcsec),
+    width: ZOOM_VIEW_SIZE,
+    height: ZOOM_VIEW_SIZE,
+    imageScale: scale,
+  };
+  loadHelioviewerImage();
+}
+
+function resetFullDisk() {
+  state.view = { ...FULL_DISK_VIEW };
+  loadHelioviewerImage();
+}
+
+function findMatchingSpotShards(isoUtc) {
+  const targetMs = Date.parse(isoUtc);
+  return state.files.spots.filter((s) => {
+    const startMs = s.start_utc ? Date.parse(s.start_utc) : -Infinity;
+    const endMs = s.end_utc ? Date.parse(s.end_utc) : Infinity;
+    return targetMs >= startMs && targetMs <= endMs;
+  });
+}
+
+async function loadSpotDrilldown() {
+  const r = state.selectedRegion;
+  if (!r) return;
+  const tbody = $("spots-tbody");
+  const matching = findMatchingSpotShards(r.time_iso);
+  if (!matching.length) {
+    tbody.innerHTML = `<tr><td colspan="10" class="table-empty">No matching spot shard declared in manifest.json for ${escapeHtml(r.time_iso)}.</td></tr>`;
+    return;
+  }
+
+  const reqId = (state.spotRequestId = (state.spotRequestId || 0) + 1);
+  const shardNames = matching.map((s) => s.name).join(", ");
+  tbody.innerHTML = `<tr><td colspan="10" class="table-empty">Querying ${escapeHtml(shardNames)} via HTTP Range…</td></tr>`;
+  try {
+    const whereSql = `
+      feature = 'whole_spot'
+      AND obs_type = 'continuum'
+      AND ${slotSecondRangeSql("time", r.time_iso)}
+      AND noaa = ${Number(r.noaa)}
+      AND harpnum = ${Number(r.harpnum)}
+    `;
+    const colsSql = `spot_id, area_msh, x_arcsec, y_arcsec, lat_deg, lon_deg, mu, umbra_count, circularity, intensity_contrast, unsigned_flux_mx, quality_flags`;
+    const unionSql = matching
+      .map((s) => `SELECT ${colsSql} FROM ${sqlString(s.name)} WHERE ${whereSql}`)
+      .join(" UNION ALL ");
+    const sql = matching.length === 1
+      ? `${unionSql} ORDER BY area_msh DESC NULLS LAST, spot_id ASC`
+      : `SELECT * FROM (${unionSql}) ORDER BY area_msh DESC NULLS LAST, spot_id ASC`;
+
+    let rows;
+    try {
+      rows = await runQuery(sql);
+    } catch (firstErr) {
+      // If DuckDB-Wasm's VFS dropped/failed to open an HTTP Range handle (e.g. strict host),
+      // re-register matching shard(s) and retry once cleanly.
+      const msg = String(firstErr?.message || firstErr);
+      if (/Opening file|No files found|Failed to open/i.test(msg)) {
+        for (const s of matching) {
+          try { await state.db.dropFile(s.name); } catch { /* ignore */ }
+          await state.db.registerFileURL(
+            s.name,
+            s.url,
+            state.duckdb.DuckDBDataProtocol.HTTP,
+            false
+          );
+        }
+        rows = await runQuery(sql);
+      } else {
+        throw firstErr;
+      }
+    }
+    if (reqId !== state.spotRequestId) return;
+    $("drilldown-note").textContent = `Pruned to ${shardNames} · ${rows.length} whole_spot row(s) returned in ${state.lastQueryMs.toFixed(1)} ms (feature='whole_spot' AND obs_type='continuum').`;
+
+    if (!rows.length) {
+      tbody.innerHTML = `<tr><td colspan="10" class="table-empty">No whole_spot rows recorded for this region at this exposure.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = rows
+      .map(
+        (sp) => `
+        <tr>
+          <td class="num">${fmtInt(sp.spot_id)}</td>
+          <td class="num">${fmt(sp.area_msh, 2)}</td>
+          <td class="num">${fmt(sp.x_arcsec, 1)}, ${fmt(sp.y_arcsec, 1)}</td>
+          <td class="num">${fmt(sp.lat_deg, 1)}°, ${fmt(sp.lon_deg, 1)}°</td>
+          <td class="num">${fmt(sp.mu, 3)}</td>
+          <td class="num">${fmtInt(sp.umbra_count)}</td>
+          <td class="num">${fmt(sp.circularity, 2)}</td>
+          <td class="num">${fmt(sp.intensity_contrast, 3)}</td>
+          <td class="num">${fmtSci(sp.unsigned_flux_mx)}</td>
+          <td>${renderFlagChips(sp.quality_flags)}</td>
+        </tr>
+      `
+      )
+      .join("");
+  } catch (err) {
+    console.error("Spot drill-down query failed:", err);
+    tbody.innerHTML = `<tr><td colspan="10" class="table-empty">Drill-down query failed: ${escapeHtml(err.message || String(err))}</td></tr>`;
+    $("drilldown-note").textContent = `Failed querying ${shardNames}: ${err.message || String(err)}`;
+  }
+}
+
+function triggerDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportCsv() {
+  if (!state.tableRows.length) return;
+  const cols = EXPORT_COLUMNS;
+  const lines = [cols.join(",")];
+  for (const r of state.tableRows) {
+    const vals = cols.map((c) => {
+      const v = c === "time" ? r.time_iso : r[c];
+      if (v === null || v === undefined) return "";
+      const s = String(v);
+      return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    });
+    lines.push(vals.join(","));
+  }
+  const stamp = (state.selectedSlotIso || "filtered").slice(0, 10);
+  triggerDownload(new Blob([lines.join("\n") + "\n"], { type: "text/csv;charset=utf-8" }), `ssc_regions_${stamp}.csv`);
+}
+
+async function exportParquet() {
+  if (!state.conn || !state.lastRegionSql) return;
+  const btn = $("btn-export-parquet");
+  const prev = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Exporting…";
+  try {
+    const outName = "ssc_regions_export.parquet";
+    await state.conn.query(`COPY (${state.lastRegionSql}) TO '${outName}' (FORMAT PARQUET, COMPRESSION ZSTD);`);
+    const buf = await state.db.copyFileToBuffer(outName);
+    await state.db.dropFile(outName);
+    const stamp = (state.selectedSlotIso || "filtered").slice(0, 10);
+    triggerDownload(new Blob([buf], { type: "application/octet-stream" }), `ssc_regions_${stamp}.parquet`);
+  } catch (err) {
+    showError(`Parquet export failed: ${err.message}`);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = prev;
+  }
+}
+
+function buildReproSnippet(tab) {
+  const url = state.files.regions?.url || "./data/regions_enriched.parquet";
+  const doi = state.manifest?.zenodo_doi || "PENDING_FULL_RUN_DOI";
+  const whereSql = state.lastWhereSql || "1 = 1";
+  const sql = `SELECT\n  time, noaa, harpnum, spots, umbrae, unsplit_spots,\n  area_msh, lat_deg, lon_deg, mu_aw,\n  unsigned_flux_mx, signed_flux_mx, quality_flags\nFROM read_parquet('${url}')\nWHERE ${whereSql}\nORDER BY ${state.sort.col} ${state.sort.dir.toUpperCase()} NULLS LAST;`;
+
+  if (tab === "sql") {
+    return `-- Sheffield Solar Catalog (Schema ${state.manifest?.schema_version || "2.5"})\n-- Zenodo DOI: ${doi}\n-- Manifest:   ${state.manifestUrl}\n\n${sql}`;
+  }
+  if (tab === "duckdb-py") {
+    return `# pip install duckdb\n# SSC Schema ${state.manifest?.schema_version || "2.5"} · Zenodo DOI: ${doi}\nimport duckdb\n\ncon = duckdb.connect()\ndf = con.execute("""\n${sql}\n""").fetchdf()\nprint(df.head())`;
+  }
+  return `# pip install pyarrow fsspec aiohttp\n# SSC Schema ${state.manifest?.schema_version || "2.5"} · Zenodo DOI: ${doi}\nimport pyarrow.parquet as pq\nimport fsspec\n\nurl = "${url}"\nwith fsspec.open(url, mode="rb") as f:\n    table = pq.read_table(f)\nprint(f"{table.num_rows} rows, {table.num_columns} columns")\n# Filter locally with DuckDB or PyArrow compute (full WHERE clause):\n# ${whereSql}`;
+}
+
+function openSqlModal() {
+  $("sql-code").textContent = buildReproSnippet(state.activeSqlTab);
+  $("copy-feedback").textContent = "";
+  $("sql-modal").showModal();
+}
+
+function wireEvents() {
+  // Theme toggle (persists in localStorage)
+  const savedTheme = localStorage.getItem("ssc-explorer-theme");
+  if (savedTheme === "dark" || savedTheme === "light") {
+    document.documentElement.dataset.theme = savedTheme;
+    $("theme-icon").textContent = savedTheme === "dark" ? "☀" : "☾";
+  }
+  $("btn-theme").addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    $("theme-icon").textContent = next === "dark" ? "☀" : "☾";
+    localStorage.setItem("ssc-explorer-theme", next);
+  });
+
+  // Slot navigation
+  $("select-slot").addEventListener("change", (ev) => {
+    state.selectedSlotIso = ev.target.value;
+    syncSlotControls();
+    refreshDataAndView({ reloadImage: true });
+  });
+
+  $("btn-prev-slot").addEventListener("click", () => {
+    const idx = state.slots.findIndex((s) => s.time_iso === state.selectedSlotIso);
+    if (idx > 0) {
+      state.selectedSlotIso = state.slots[idx - 1].time_iso;
+      syncSlotControls();
+      refreshDataAndView({ reloadImage: true });
+    }
+  });
+
+  $("btn-next-slot").addEventListener("click", () => {
+    const idx = state.slots.findIndex((s) => s.time_iso === state.selectedSlotIso);
+    if (idx >= 0 && idx < state.slots.length - 1) {
+      state.selectedSlotIso = state.slots[idx + 1].time_iso;
+      syncSlotControls();
+      refreshDataAndView({ reloadImage: true });
+    }
+  });
+
+  $("input-utc-snap").addEventListener("change", (ev) => {
+    if (!ev.target.value) return;
+    const targetMs = Date.parse(`${ev.target.value}:00Z`);
+    const nearest = findNearestSlot(targetMs);
+    if (nearest) {
+      state.selectedSlotIso = nearest.time_iso;
+      syncSlotControls();
+      refreshDataAndView({ reloadImage: true });
+    }
+  });
+
+  // Debounced scrubber (rate-limit etiquette: do not fire takeScreenshot on every tick!)
+  $("slot-scrubber").addEventListener("input", (ev) => {
+    const idx = Number(ev.target.value);
+    const slot = state.slots[idx];
+    if (!slot) return;
+    $("scrubber-readout").textContent = `${idx + 1} / ${state.slots.length}`;
+    $("select-slot").value = slot.time_iso;
+    $("meta-utc").textContent = fmtShortUtc(slot.time_iso);
+    clearTimeout(state.scrubTimer);
+    state.scrubTimer = setTimeout(() => {
+      state.selectedSlotIso = slot.time_iso;
+      syncSlotControls();
+      refreshDataAndView({ reloadImage: true });
+    }, SCRUB_DEBOUNCE_MS);
+  });
+
+  // Layer segmented toggle
+  ["layer-continuum", "layer-magnetogram"].forEach((id) => {
+    $(id).addEventListener("click", (ev) => {
+      const sourceId = Number(ev.currentTarget.dataset.sourceId);
+      if (state.layerSourceId === sourceId) return;
+      state.layerSourceId = sourceId;
+      $("layer-continuum").classList.toggle("active", sourceId === 18);
+      $("layer-continuum").setAttribute("aria-pressed", String(sourceId === 18));
+      $("layer-magnetogram").classList.toggle("active", sourceId === 19);
+      $("layer-magnetogram").setAttribute("aria-pressed", String(sourceId === 19));
+      loadHelioviewerImage();
+      maybeCheckClosestImage();
+    });
+  });
+
+  // Overlay toggles
+  ["pins", "boxes", "labels", "reticle"].forEach((key) => {
+    $(`toggle-${key}`).addEventListener("change", (ev) => {
+      state.overlay[key] = ev.target.checked;
+      renderOverlay();
+    });
+  });
+
+  // Zoom controls
+  $("btn-reset-zoom").addEventListener("click", resetFullDisk);
+  $("select-zoom-scale").addEventListener("change", () => {
+    if (state.view.width !== FULL_DISK_VIEW.width && state.selectedRegion) {
+      zoomToRegion(state.selectedRegion);
+    }
+  });
+  $("btn-retry-image").addEventListener("click", loadHelioviewerImage);
+
+  // Filters
+  $("filter-form").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    refreshDataAndView({ reloadImage: false });
+  });
+  ["filter-scope", "filter-hide-unsplit", "filter-hide-limb"].forEach((id) => {
+    $(id).addEventListener("change", () => refreshDataAndView({ reloadImage: false }));
+  });
+  $("btn-clear-filters").addEventListener("click", () => {
+    $("filter-noaa").value = "";
+    $("filter-harp").value = "";
+    $("filter-min-area").value = "";
+    $("filter-date-from").value = "";
+    $("filter-date-to").value = "";
+    $("filter-hide-unsplit").checked = false;
+    $("filter-hide-limb").checked = false;
+    $("filter-scope").value = "slot";
+    refreshDataAndView({ reloadImage: false });
+  });
+
+  // Table sort headers
+  document.querySelectorAll("#regions-table th[data-sort]").forEach((th) => {
+    th.addEventListener("click", () => {
+      const col = th.dataset.sort;
+      if (state.sort.col === col) {
+        state.sort.dir = state.sort.dir === "asc" ? "desc" : "asc";
+      } else {
+        state.sort.col = col;
+        state.sort.dir = col === "noaa" || col === "harpnum" || col === "time" ? "asc" : "desc";
+      }
+      refreshDataAndView({ reloadImage: false });
+    });
+  });
+
+  // Detail drawer & drill-down
+  $("btn-zoom-selected").addEventListener("click", () => {
+    if (state.selectedRegion) zoomToRegion(state.selectedRegion);
+  });
+  $("btn-close-detail").addEventListener("click", () => {
+    $("detail-panel").hidden = true;
+    state.selectedRegionKey = null;
+    state.selectedRegion = null;
+    renderTable();
+    renderOverlay();
+  });
+  $("btn-load-spots").addEventListener("click", loadSpotDrilldown);
+
+  // Exports
+  $("btn-export-csv").addEventListener("click", exportCsv);
+  $("btn-export-parquet").addEventListener("click", exportParquet);
+
+  // SQL / Python modal
+  $("btn-open-sql").addEventListener("click", openSqlModal);
+  $("btn-close-sql").addEventListener("click", () => $("sql-modal").close());
+  $("sql-modal").addEventListener("click", (ev) => {
+    if (ev.target === $("sql-modal")) $("sql-modal").close();
+  });
+  document.querySelectorAll("#sql-modal [data-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.activeSqlTab = btn.dataset.tab;
+      document.querySelectorAll("#sql-modal [data-tab]").forEach((b) => {
+        const active = b.dataset.tab === state.activeSqlTab;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      $("sql-code").textContent = buildReproSnippet(state.activeSqlTab);
+      $("copy-feedback").textContent = "";
+    });
+  });
+  $("btn-copy-code").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText($("sql-code").textContent);
+      $("copy-feedback").textContent = "Copied to clipboard";
+    } catch {
+      $("copy-feedback").textContent = "Select text and copy manually";
+    }
+  });
+
+  // Collapse filters by default on narrow mobile screens
+  if (window.matchMedia("(max-width: 640px)").matches) {
+    $("filters-details").open = false;
+  }
+}
+
+async function boot() {
+  wireEvents();
+  try {
+    clearError();
+    await initDuckDb();
+    await loadManifestAndRegister();
+    await loadSlots();
+    setEngineStatus(`DuckDB-Wasm ${DUCKDB_VERSION} ready`, "ready");
+    await refreshDataAndView({ reloadImage: true });
+  } catch (err) {
+    console.error("SSC Explorer boot failed:", err);
+    showError(err.message || String(err));
+  }
+}
+
+boot();

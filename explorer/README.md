@@ -1,0 +1,59 @@
+# SSC Static Explorer + Helioviewer v2 Overlay
+
+Zero-backend static web app for browsing [Sheffield Solar Catalog](https://gyengen.github.io/SheffieldSolarCatalog/) Schema 2.5 Parquet tables in the browser with **DuckDB-Wasm `1.32.0`** over HTTP `Range` requests, overlaid on live SDO/HMI imagery from Helioviewer v2.
+
+## Contents
+
+- `index.html`, `assets/styles.css`, `assets/app.js`, `assets/mark.svg` — standalone static app (no build step, portable to `build/website/explorer/` or its own repo).
+- `data/` — prototype bundle built from real **Case Study 9** data (`website/assets/morphology-spots-stride4.csv`, 42 daily slots spanning 2010–2025, `whole_spot` continuum only). The `2023-07-01 00:00–04:48 UTC` 24-slot pilot is not checked into this repository.
+- `scripts/enrich_regions.py` — reusable post-run enricher producing `regions_enriched.parquet` and `manifest.json` from SSC `catalog.parquet` / sharded `ssc_spots_XXXX.parquet`, optional `regions.parquet` (preserving quiet patches with `spots == 0` and `NULL` geometry), and optional `coverage.parquet`.
+- `scripts/build_demo_parquet.py` — regenerates `data/` from `website/assets/morphology-spots-stride4.csv`.
+
+## Local Preview (with HTTP Range support)
+
+Python's built-in `http.server` does **not** implement `206 Partial Content` byte-range requests. Use a Range-capable static server (for example `npx serve` or a tiny Range server):
+
+```bash
+python3 explorer/scripts/serve_range.py --port 8765 --dir explorer
+# Then open http://localhost:8765/
+```
+
+## Pointing at the 24-Slot Pilot or Full 16.6-Year Archive
+
+1. Build `regions_enriched.parquet` and `manifest.json` from your SSC Parquet outputs:
+
+   ```bash
+   python3 explorer/scripts/enrich_regions.py \
+     --catalog /path/to/ssc_spots_*.parquet \
+     --regions /path/to/regions.parquet \
+     --coverage /path/to/coverage.parquet \
+     --out-dir /path/to/mirror/ \
+     --data-base-url "./" \
+     --zenodo-doi "10.5281/zenodo.XXXXXXX" \
+     --dataset-label "SSC 16.6-yr 12-min archive"
+   ```
+
+2. Verify mirror CORS + `Range` headers before publishing:
+
+   ```bash
+   curl -sI -H "Range: bytes=0-1023" -H "Origin: https://gyengen.github.io" <parquet_url>
+   ```
+
+   Expect `206 Partial Content`, `Access-Control-Allow-Origin`, and `Access-Control-Expose-Headers` containing `Content-Range` and `Content-Length`.
+
+3. Open the explorer with `?manifest=<https://mirror-host/manifest.json>` (or replace `explorer/data/manifest.json`).
+
+## Verified Helioviewer v2 API & DuckDB-Wasm Notes
+
+- `takeScreenshot/` (`sourceId=18` HMI continuum, `sourceId=19` HMI magnetogram) returns exact requested `width × height` PNGs (verified `900×900` full disk and `600×600` zoomed RGBA) with `watermark=true`. No CORS headers are needed because it loads via `<img>`.
+- **Undocumented `y0` sign convention:** `takeScreenshot/` treats `y0` as **positive-SOUTH (image-down)**, opposite of helioprojective `+y_arcsec` North-up (empirically verified on `NOAA 13615`, `2024-03-24 11:58:59 UTC`, `y = -95.0″` centered cleanly at `y0=+95` and shifted off-center at `y0=-95`). `app.js` negates `y0` solely on the outgoing API query string while keeping internal state and UI readouts in standard helioprojective coordinates.
+- `getClosestImage/` returned **no `Access-Control-Allow-Origin` header** (checked via `GET` and `HEAD` with `Origin: https://gyengen.github.io` on 2026-12-27), so direct browser `fetch()` is blocked by CORS. `manifest.json` defaults `"helioviewer_check_closest_image": false` to avoid noisy console errors.
+- **DuckDB-Wasm (`1.32.0`):** `strftime()` rejects `TIMESTAMPTZ` without the ICU extension loaded, so display queries cast `CAST(time AS TIMESTAMP)` and `WHERE` filters use sargable half-open `TIMESTAMPTZ` ranges (enabling Parquet row-group min/max pruning).
+
+## Scientific & Visual Caveats
+
+- Helioviewer images are 8-bit compressed display products for context only — never measure science quantities from them.
+- All magnetic quantities (flux, imbalance, mean radial field) are **experimental**.
+- Dashed overlay boxes represent **spot-centroid spread** (`x/y_arcsec_min..max`), *not* outer penumbral pixel contours.
+- When `unsplit_spots > 0`, umbral absence is not physically proven.
+- Missing or failed `coverage.parquet` slots are never displayed as zero measurements.

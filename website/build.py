@@ -350,6 +350,13 @@ def main():
         dest = OUT / "site/gallery" / name / (name + ".ipynb")
         shutil.copyfile(ROOT / "examples" / dest.name, dest)
 
+    # Copy the standalone static explorer (runtime assets + demo Parquet only).
+    shutil.copytree(
+        ROOT / "explorer",
+        OUT / "site" / "explorer",
+        ignore=shutil.ignore_patterns("scripts", "__pycache__", "README.md"),
+    )
+
     check_dictionary()
     check_links(OUT / "site")
 
