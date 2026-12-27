@@ -12,6 +12,7 @@ Check your installation, inspect recorded test-suite results, review known scien
 | [**4. Parameter verification and scientific evidence**](parameters.md) | Parameter evidence register | Tracks all 91 checkable SSC parameters (`55` catalogue + `36` optional potential-field) across complementary evidence: literature sanity checks (`40`), equivalent checks (`16`), and automated numerical verification (`35`). |
 | [**5. Dark-umbra U-Net dropout**](../issues/dark-umbra-dropout.md) | Segmentation failure mode & mitigation | Why the pre-trained U-Net drops very dark umbral cores, how SSC's `soft_25_35` input uplift prevents it, and caveats for standalone weight use. |
 | [**6. Limitations of magnetic field extrapolation**](../issues/magnetic-extrapolation.md) | Experimental model boundaries | Current-free planar FFT assumptions, viewing-angle selection criteria, and why LOS extrapolations cannot reconstruct shear or free energy. |
+| [**7. Early-mission HMI HARP header rotation mismatch**](../issues/mharp-header-rotation.md) | Upstream JSOC metadata issue | Intermittent `+0.06909°` `CROTA2`/`CRVAL` mismatch in 2010–2012 `hmi.Mharp_720s` headers, prevalence estimate, and why affected slots are marked `failed`. |
 
 ## What the evidence covers
 
