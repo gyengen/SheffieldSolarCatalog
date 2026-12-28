@@ -61,6 +61,7 @@
     </section>
 
     <div class="workspace">
+      <div class="viewer-row">
       <!-- Primary column: Helioviewer v2 + exact SVG overlay -->
       <section class="panel viewer-panel" aria-label="Helioviewer solar disk overlay">
         <div class="viewer-toolbar">
@@ -125,6 +126,27 @@
           </div>
         </div>
       </section>
+
+      <!-- Configurable spot-parameter selector (drives the spot-level table columns) -->
+      <aside class="panel feature-panel" id="feature-panel" aria-label="Spot parameter selector">
+        <div class="feature-head">
+          <div>
+            <h2>Spot parameters</h2>
+            <p class="feature-sub"><span id="feature-count" class="mono">—</span> shown in the spot table</p>
+          </div>
+          <div class="feature-actions">
+            <button type="button" class="btn btn-sm" id="btn-features-default" title="Restore the default column set">Defaults</button>
+            <button type="button" class="btn btn-sm" id="btn-features-all">All</button>
+            <button type="button" class="btn btn-sm" id="btn-features-none" title="Keep only spot_id">None</button>
+          </div>
+        </div>
+        <input type="search" id="feature-search" class="feature-search" placeholder="Search columns, e.g. flux, area, μ…" aria-label="Search spot columns" autocomplete="off" />
+        <div class="feature-groups" id="feature-groups">
+          <p class="feature-empty">Reading the spot shard schema…</p>
+        </div>
+        <p class="feature-foot">Column names follow SSC Schema 2.5 — see the <a href="../DATA_DICTIONARY/#measurement-rows" target="_blank" rel="noopener">Data dictionary</a> for definitions and units. Magnetic quantities are experimental. Selection is saved in this browser.</p>
+      </aside>
+      </div>
 
       <section class="panel cutouts-panel" id="cutouts-panel" aria-label="Selected active region cutouts">
         <div class="cutouts-head">
@@ -261,26 +283,18 @@
             <h3>Individual Whole-Spot Rows (<code>ssc_spots</code> shard drill-down)</h3>
             <p class="drilldown-note" id="drilldown-note">Prunes to the matching Parquet shard from <code>manifest.json</code> and filters <code>feature = 'whole_spot' AND obs_type = 'continuum'</code>.</p>
           </div>
-          <button type="button" class="btn btn-sm" id="btn-load-spots">Refresh spots</button>
+          <div class="drilldown-actions">
+            <button type="button" class="btn btn-sm" id="btn-export-spots" disabled>CSV</button>
+            <button type="button" class="btn btn-sm" id="btn-load-spots">Refresh spots</button>
+          </div>
         </div>
         <div class="table-scroll drilldown-scroll">
           <table class="data-table compact" id="spots-table">
-            <thead>
-              <tr>
-                <th class="num">spot_id</th>
-                <th class="num">Area (MSH)</th>
-                <th class="num">x″, y″</th>
-                <th class="num">Lat° / Lon°</th>
-                <th class="num"><span class="no-upper">μ</span></th>
-                <th class="num">Umbrae</th>
-                <th class="num">Circularity</th>
-                <th class="num">Contrast</th>
-                <th class="num">Unsigned Φ (Mx)*</th>
-                <th>Flags</th>
-              </tr>
+            <thead id="spots-thead">
+              <tr><th class="num"><span class="no-upper mono">spot_id</span></th></tr>
             </thead>
             <tbody id="spots-tbody">
-              <tr><td colspan="10" class="table-empty">Click an active region above to load its spot-level rows.</td></tr>
+              <tr><td colspan="12" class="table-empty">Click an active region above to load its spot-level rows.</td></tr>
             </tbody>
           </table>
         </div>
