@@ -31,7 +31,7 @@
     
     
       
-        <title>3. Early-mission HMI HARP header rotation mismatch - Sheffield Solar Catalog</title>
+        <title>4. Early-mission HMI HARP header rotation mismatch - Sheffield Solar Catalog</title>
       
     
     
@@ -115,7 +115,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              3. Early-mission HMI HARP header rotation mismatch
+              4. Early-mission HMI HARP header rotation mismatch
             
           </span>
         </div>
@@ -497,6 +497,10 @@
       
       
         
+          
+        
+      
+        
       
         
       
@@ -511,7 +515,7 @@
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="../../KNOWN_ISSUES/" class="md-tabs__link">
+        <a href="../" class="md-tabs__link">
           
   
   Known issues
@@ -2368,6 +2372,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -2396,8 +2404,9 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -2410,8 +2419,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         
           <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
@@ -2423,6 +2438,8 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
               
                 
                   
@@ -2438,7 +2455,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  1. Readiness and general limitations
 
     
   </span>
@@ -2465,7 +2482,7 @@
   <span class="md-ellipsis">
     
   
-  1. Dark-umbra U-Net dropout
+  2. Dark-umbra U-Net dropout
 
     
   </span>
@@ -2492,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  2. Limitations of magnetic field extrapolation
+  3. Limitations of magnetic field extrapolation
 
     
   </span>
@@ -2528,7 +2545,7 @@
   <span class="md-ellipsis">
     
   
-  3. Early-mission HMI HARP header rotation mismatch
+  4. Early-mission HMI HARP header rotation mismatch
 
     
   </span>
@@ -2545,7 +2562,7 @@
   <span class="md-ellipsis">
     
   
-  3. Early-mission HMI HARP header rotation mismatch
+  4. Early-mission HMI HARP header rotation mismatch
 
     
   </span>
@@ -2637,7 +2654,7 @@
   <span class="md-ellipsis">
     
   
-  4. JSOC bulk export limits and polling reliability
+  5. JSOC bulk export limits and polling reliability
 
     
   </span>
@@ -3139,7 +3156,7 @@
   
 
 
-<h1 id="3-early-mission-hmi-harp-header-rotation-mismatch">3. Early-mission HMI HARP header rotation mismatch<a class="headerlink" href="#3-early-mission-hmi-harp-header-rotation-mismatch" title="Permanent link">&para;</a></h1>
+<h1 id="4-early-mission-hmi-harp-header-rotation-mismatch">4. Early-mission HMI HARP header rotation mismatch<a class="headerlink" href="#4-early-mission-hmi-harp-header-rotation-mismatch" title="Permanent link">&para;</a></h1>
 <p><strong>Upstream data issue</strong> · Observed in JSOC <code>hmi.Mharp_720s</code> (2010–2012) · Audited via read-only DRMS metadata queries on 27 December 2026</p>
 <p>Certain early-mission <strong>SDO/HMI definitive HARP</strong> (<code>hmi.Mharp_720s</code>) records contain an internal <strong>+0.06909°</strong> (~4.1′) rotation discrepancy between the reported <code>CROTA2</code> keyword and the angle implied by the patch's pixel corner (<code>CRPIX1/2</code>, <code>IMCRPIX1/2</code>) and sky coordinates (<code>CRVAL1/2</code>). When a NOAA-numbered HARP sits far enough from disc centre that this mismatch exceeds SSC's <code>MAX_OFFSET = 0.5 px</code> WCS consistency check in <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/ssc/alignment.py"><code>ssc/alignment.py</code></a>, SSC <strong>rejects the observation</strong> with:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ssc.alignment.AlignmentError: inconsistent HARP origin (&lt;error&gt; px)
@@ -3369,7 +3386,7 @@
 <li>If a future audit confirms on downloaded FITS images that <code>header CROTA2</code> aligns the HARP bitmap accurately while <code>CRVAL1/2</code> is stale, only the affected 2010–2012 timestamps need to be reprocessed—and any such override should be documented and flagged explicitly.</li>
 </ul>
 <hr />
-<p><strong>See also:</strong> <a href="../../KNOWN_ISSUES/">Known issues</a> · <a href="../dark-umbra-dropout/">1. Dark-umbra U-Net dropout</a> · <a href="../magnetic-extrapolation/">2. Limitations of magnetic field extrapolation</a> · <a href="../../DATA_DICTIONARY/">Data dictionary</a></p>
+<p><strong>See also:</strong> <a href="../">Known issues</a> · <a href="../../KNOWN_ISSUES/">1. Readiness and general limitations</a> · <a href="../dark-umbra-dropout/">2. Dark-umbra U-Net dropout</a> · <a href="../magnetic-extrapolation/">3. Limitations of magnetic field extrapolation</a></p>
 
 
 

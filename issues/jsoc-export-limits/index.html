@@ -31,7 +31,7 @@
     
     
       
-        <title>4. JSOC bulk export limits and polling reliability - Sheffield Solar Catalog</title>
+        <title>5. JSOC bulk export limits and polling reliability - Sheffield Solar Catalog</title>
       
     
     
@@ -115,7 +115,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              4. JSOC bulk export limits and polling reliability
+              5. JSOC bulk export limits and polling reliability
             
           </span>
         </div>
@@ -497,6 +497,10 @@
       
       
         
+          
+        
+      
+        
       
         
       
@@ -511,7 +515,7 @@
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="../../KNOWN_ISSUES/" class="md-tabs__link">
+        <a href="../" class="md-tabs__link">
           
   
   Known issues
@@ -2368,6 +2372,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -2396,8 +2404,9 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -2410,8 +2419,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         
           <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
@@ -2423,6 +2438,8 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
               
                 
                   
@@ -2438,7 +2455,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  1. Readiness and general limitations
 
     
   </span>
@@ -2465,7 +2482,7 @@
   <span class="md-ellipsis">
     
   
-  1. Dark-umbra U-Net dropout
+  2. Dark-umbra U-Net dropout
 
     
   </span>
@@ -2492,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  2. Limitations of magnetic field extrapolation
+  3. Limitations of magnetic field extrapolation
 
     
   </span>
@@ -2519,7 +2536,7 @@
   <span class="md-ellipsis">
     
   
-  3. Early-mission HMI HARP header rotation mismatch
+  4. Early-mission HMI HARP header rotation mismatch
 
     
   </span>
@@ -2555,7 +2572,7 @@
   <span class="md-ellipsis">
     
   
-  4. JSOC bulk export limits and polling reliability
+  5. JSOC bulk export limits and polling reliability
 
     
   </span>
@@ -2572,7 +2589,7 @@
   <span class="md-ellipsis">
     
   
-  4. JSOC bulk export limits and polling reliability
+  5. JSOC bulk export limits and polling reliability
 
     
   </span>
@@ -2598,10 +2615,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-per-email-pending-export-limit-status7" class="md-nav__link">
+  <a href="#key-limits-observed" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1. Per-email pending export limit (<code>status=7</code>)
+        Key limits observed
       </span>
     </span>
   </a>
@@ -2609,10 +2626,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-measured-throughput-vs-optimistic-estimates" class="md-nav__link">
+  <a href="#measured-impact-job-12791973-3-locks-whole-batch-retry" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. Measured throughput vs optimistic estimates
+        Measured impact (job <code>12791973</code>, 3 locks, whole-batch retry)
       </span>
     </span>
   </a>
@@ -2620,21 +2637,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-transient-polling-timeouts-in-drms" class="md-nav__link">
+  <a href="#what-to-do-instead" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        3. Transient polling timeouts in <code>drms</code>
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-practical-mitigations" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        4. Practical mitigations
+        What to do instead
       </span>
     </span>
   </a>
@@ -3076,10 +3082,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-per-email-pending-export-limit-status7" class="md-nav__link">
+  <a href="#key-limits-observed" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        1. Per-email pending export limit (<code>status=7</code>)
+        Key limits observed
       </span>
     </span>
   </a>
@@ -3087,10 +3093,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-measured-throughput-vs-optimistic-estimates" class="md-nav__link">
+  <a href="#measured-impact-job-12791973-3-locks-whole-batch-retry" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2. Measured throughput vs optimistic estimates
+        Measured impact (job <code>12791973</code>, 3 locks, whole-batch retry)
       </span>
     </span>
   </a>
@@ -3098,21 +3104,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-transient-polling-timeouts-in-drms" class="md-nav__link">
+  <a href="#what-to-do-instead" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        3. Transient polling timeouts in <code>drms</code>
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-practical-mitigations" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        4. Practical mitigations
+        What to do instead
       </span>
     </span>
   </a>
@@ -3139,90 +3134,64 @@
   
 
 
-<h1 id="4-jsoc-bulk-export-limits-and-polling-reliability">4. JSOC bulk export limits and polling reliability<a class="headerlink" href="#4-jsoc-bulk-export-limits-and-polling-reliability" title="Permanent link">&para;</a></h1>
-<p><strong>Operational limitation</strong> · Observed on Stanford JSOC (<code>jsoc.stanford.edu</code>) during December 2026 live tests and Stanage HPC production runs</p>
-<p>Pulling multi-year SDO/HMI data from JSOC is constrained primarily by <strong>server-side pending-export limits and transient polling timeouts</strong>, not by local CPU compute. This page records the exact failures observed, measured real-world throughput, and the mitigations built into SSC <code>0.4.1</code> and recommended HPC wrappers.</p>
-<h2 id="1-per-email-pending-export-limit-status7">1. Per-email pending export limit (<code>status=7</code>)<a class="headerlink" href="#1-per-email-pending-export-limit-status7" title="Permanent link">&para;</a></h2>
-<p>JSOC rejects new export submissions when too many requests are pending for the same registered email address:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>drms.exceptions.DrmsExportError: User &lt;email&gt; has N pending export requests
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>(JSOC_..., ...); please wait until at least one request has completed before
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>submitting a new one. [status=7]
-</span></code></pre></div>
-<p><strong>Observed behaviour (27 December 2026):</strong>
-- <strong>Unlocked Slurm array (<code>job 12790718</code>, <code>%10</code>):</strong> Quickly hit <code>status=7</code> at <strong>4 pending requests</strong>, causing unguarded array tasks to crash sequentially through chunk IDs until cancelled.
-- <strong>Locked Slurm array (<code>job 12791973</code>, <code>%36</code>, 3 POSIX <code>flock</code> slots, <code>batch_size=120</code>, <code>url-tar</code>):</strong> Even capped at <strong>3 concurrent exports</strong>, JSOC dynamically returned <code>status=7</code> with only <strong>1–2 pending requests</strong> (<code>has 1 pending export requests</code>, <code>has 2 pending export requests</code>).</p>
-<h2 id="2-measured-throughput-vs-optimistic-estimates">2. Measured throughput vs optimistic estimates<a class="headerlink" href="#2-measured-throughput-vs-optimistic-estimates" title="Permanent link">&para;</a></h2>
-<p>During the first <strong>127 minutes</strong> of Stanage production array <code>12791973</code> (<code>batch_size=120</code>, <code>export_method="url-tar"</code>, 3 <code>flock</code> slots with exponential backoff retries):</p>
+<h1 id="5-jsoc-bulk-export-limits-and-polling-reliability">5. JSOC bulk export limits and polling reliability<a class="headerlink" href="#5-jsoc-bulk-export-limits-and-polling-reliability" title="Permanent link">&para;</a></h1>
+<p><strong>Operational limitation</strong> · Observed on <code>jsoc.stanford.edu</code> (27–28 December 2026)</p>
+<p>Large SDO/HMI runs are capped by <strong>Stanford JSOC export limits</strong>, not local CPU speed.</p>
+<h2 id="key-limits-observed">Key limits observed<a class="headerlink" href="#key-limits-observed" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong><code>status=7</code> pending-export cap:</strong> JSOC rejects new requests once an email hits its pending limit:
+  <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>DrmsExportError: User &lt;email&gt; has N pending export requests (...);
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>please wait until at least one request has completed... [status=7]
+</span></code></pre></div></li>
+<li>Unlocked array (<code>%10</code>, job <code>12790718</code>): rejected at <strong>4</strong> pending exports.</li>
+<li>Sustained <code>url-tar</code> array (<code>%36</code>, 3 locks, job <code>12791973</code>): JSOC tightened to <strong>1</strong> pending export — <strong>7 of 9</strong> task failures hit <code>has 1 pending export requests [status=7]</code>.</li>
+<li><strong>Transient download drops:</strong> Over 13 hours, 1 task hit <code>OSError: incomplete JSOC download for magnetogram</code> and 1 hit an SSL <code>TimeoutError</code>.</li>
+<li><strong>Polling timeouts in <code>drms</code>:</strong> <code>drms.ExportRequest.wait()</code> lacks retry on transient <code>URLError</code> timeouts (hit 3/3 live 2-slot exports on 27 Dec 2026). <strong>Fixed in SSC <code>0.4.1</code></strong> via <code>_wait_for_export()</code> in <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/ssc/fetch.py"><code>ssc/fetch.py</code></a> (retries <code>URLError</code>, <code>TimeoutError</code>, <code>ConnectionResetError</code>, and HTTP <code>429</code>/<code>5xx</code>).</li>
+</ul>
+<h2 id="measured-impact-job-12791973-3-locks-whole-batch-retry">Measured impact (job <code>12791973</code>, 3 locks, whole-batch retry)<a class="headerlink" href="#measured-impact-job-12791973-3-locks-whole-batch-retry" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>Snapshot</th>
-<th style="text-align: right;">Elapsed</th>
+<th>Elapsed</th>
 <th style="text-align: right;"><code>continuum</code></th>
 <th style="text-align: right;"><code>magnetogram</code></th>
 <th style="text-align: right;"><code>harp</code></th>
-<th style="text-align: right;">Total batches</th>
-<th style="text-align: right;">Rate (batches/h)</th>
 <th style="text-align: right;"><code>status=7</code> retries</th>
-<th>Worker state</th>
+<th>Useful pace</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Early</td>
-<td style="text-align: right;"><code>24 min</code></td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;"><code>17</code></td>
-<td style="text-align: right;"><code>42.0</code></td>
-<td style="text-align: right;">—</td>
-<td><code>computing=2</code></td>
-</tr>
-<tr>
-<td>Mid</td>
-<td style="text-align: right;"><code>77 min</code></td>
-<td style="text-align: right;"><code>19</code> (<code>2,245</code> files)</td>
-<td style="text-align: right;"><code>13</code> (<code>1,525</code> files)</td>
-<td style="text-align: right;"><code>9</code> (<code>6,776</code> files)</td>
-<td style="text-align: right;"><code>41</code></td>
-<td style="text-align: right;"><code>31.9</code></td>
+<td><code>77 min</code></td>
+<td style="text-align: right;"><code>19</code></td>
+<td style="text-align: right;"><code>13</code></td>
+<td style="text-align: right;"><code>9</code></td>
 <td style="text-align: right;"><code>28</code></td>
-<td><code>computing=6</code>, <code>wait=27</code>, <code>retry=2</code></td>
+<td>~<code>7.0</code> days/h</td>
 </tr>
 <tr>
-<td>Steady ramp</td>
-<td style="text-align: right;"><code>127 min</code></td>
-<td style="text-align: right;"><code>34</code> (<code>3,977</code> files)</td>
-<td style="text-align: right;"><code>19</code> (<code>2,230</code> files)</td>
-<td style="text-align: right;"><code>14</code> (<code>9,134</code> files)</td>
-<td style="text-align: right;"><code>67</code></td>
-<td style="text-align: right;"><strong><code>31.7</code></strong></td>
-<td style="text-align: right;"><code>37</code></td>
-<td><code>computing=12</code>, <code>wait=24</code>, <code>retry=0</code></td>
+<td><code>13 h</code></td>
+<td style="text-align: right;"><code>197</code></td>
+<td style="text-align: right;"><code>102</code></td>
+<td style="text-align: right;"><code>71</code></td>
+<td style="text-align: right;"><code>289</code></td>
+<td><strong><code>~5.2</code> days/h</strong></td>
 </tr>
 </tbody>
 </table>
-<ul>
-<li><strong>Last 50-minute delta (<code>77 → 127 min</code>):</strong> <code>+26</code> batches (<code>31.2 batches/h</code>), <code>+9</code> <code>status=7</code> retries (rate halved compared to the opening 77 min), <code>+401</code> committed slots (<code>8.0 slots/min</code>).</li>
-<li><strong>Implied mission wall time:</strong> At 3 product exports per day (<code>continuum</code>, <code>magnetogram</code>, <code>harp</code>), <strong><code>31.7 batches/h ≈ 10.4–10.6 days/h</code></strong>, implying <strong>~24–28 days</strong> for a 16.6-year (<code>6,058</code>-day) 12-minute run—substantially longer than the initial ~14–15 day estimate assuming 3 unthrottled streams.</li>
-<li><strong>Lock scrambling effect:</strong> Acquiring separate locks per product (<code>continuum</code>, then <code>magnetogram</code>, then <code>harp</code>) lets some workers collect <code>continuum</code> quickly (<code>34</code>) while waiting behind others for <code>magnetogram</code> (<code>19</code>) and <code>harp</code> (<code>14</code>). Holding the lock during retry backoff (<code>60–300 s</code>) accounted for roughly ~12% of total lock-time across the first 127 min (<code>37</code> retries × ~1.25 min vs <code>381</code> lock-min), though sleeping on <code>status=7</code> also politely pauses new submissions while JSOC drains.</li>
-<li><strong>Sizing takeaway:</strong> These limits mean adding more CPU nodes beyond <code>rate × compute_per_day</code> (here <code>~10.4 days/h × 2 h/day ≈ 21</code> active workers) <strong>does not speed up JSOC</strong>—extra workers sit idle waiting for locks and risk hitting Slurm walltime limits.</li>
-</ul>
-<h2 id="3-transient-polling-timeouts-in-drms">3. Transient polling timeouts in <code>drms</code><a class="headerlink" href="#3-transient-polling-timeouts-in-drms" title="Permanent link">&para;</a></h2>
-<p>In live tests on 27 December 2026 (2-slot <code>url-tar</code> exports on <code>2023-07-01</code>), <code>drms.ExportRequest.wait()</code> raised unhandled <code>urllib.error.URLError: &lt;urlopen error timed out&gt;</code> errors during polling on <strong>3 of 3 fresh exports</strong> even though the JSOC exports themselves completed normally.</p>
-<p><strong>Mitigation in SSC <code>0.4.1</code>:</strong> <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/ssc/fetch.py"><code>ssc/fetch.py</code></a> wraps export polling in <code>_wait_for_export()</code>, retrying transient <code>URLError</code>, <code>TimeoutError</code>, <code>ConnectionResetError</code>, and HTTP <code>429</code>/<code>500</code>/<code>502</code>/<code>503</code>/<code>504</code> responses up to the <code>poll_seconds * max_wait_polls</code> deadline. Non-retryable <code>4xx</code> responses and DRMS export errors propagate immediately.</p>
-<h2 id="4-practical-mitigations">4. Practical mitigations<a class="headerlink" href="#4-practical-mitigations" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>Use <code>export_method="url-tar"</code> and larger <code>batch_size</code></strong> (e.g. <code>batch_size=120</code> = 1 day at 12-min cadence; verified with no <code>status=3</code> "too large" rejections). Fewer, larger exports reduce request overhead per day of solar data.</li>
-<li><strong>Guard concurrent HPC jobs with a shared <code>flock</code> limiter + retry loop</strong> (typically 2–3 slots per email, with exponential backoff <code>60 → 300 s</code> on <code>status=7</code> and transient network errors). See <a href="../../guide/hpc/">8. Running SSC on HPC and Slurm</a> for the complete example wrapper.</li>
-<li><strong>Always run with <code>resume=True</code>.</strong> Because <code>url-tar</code> extracts atomically via a temporary directory and <code>os.replace</code>, cancelling or timing out mid-batch leaves no corrupt FITS files and completed slots are skipped on restart.</li>
-<li><strong>Treat throughput numbers as point-in-time observations.</strong> JSOC server load varies with traffic, maintenance windows, and holiday periods; plan conservative Slurm walltimes and monitor actual <code>batches/h</code> after the first 1–2 hours.</li>
-<li><strong>Consider a courtesy notice</strong> to Stanford JSOC before sustained multi-terabyte archival pulls.</li>
-</ul>
-<p><em>(Transport options <code>export_method</code> and <code>batch_size</code> are deliberately excluded from <code>ssc-plan-1</code> recipes so acquisition tuning does not change scientific provenance.)</em></p>
+<p><strong>What went wrong (and why we changed the wrapper):</strong>
+Retrying <code>fetch._download_files()</code> from the top whenever <code>magnetogram</code> or <code>harp</code> failed <strong>re-downloaded completed <code>continuum</code> and <code>magnetogram</code> batches</strong> — wasting <strong>157 of 370 exports (42%)</strong> (<code>126</code> continuum + <code>31</code> magnetogram).</p>
+<h2 id="what-to-do-instead">What to do instead<a class="headerlink" href="#what-to-do-instead" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Use <code>1</code> <code>flock</code> lock per email</strong> (not 3) to match JSOC's observed <code>1</code>-pending <code>url-tar</code> cap.</li>
+<li><strong>Retry per series</strong>, never the whole <code>continuum → magnetogram → harp</code> loop — completed series must stay kept on disk.</li>
+<li><strong>Include transient download errors in retry:</strong> <code>"status=7"</code>, <code>"pending export requests"</code>, <code>"incomplete JSOC download"</code>, <code>"expected one tar archive"</code>, <code>TimeoutError</code>, <code>URLError</code>, <code>ConnectionResetError</code>, and HTTP <code>429</code>/<code>5xx</code> (with exponential backoff <code>30 → 300 s</code>, e.g. 40 attempts).</li>
+<li><strong>Use <code>export_method="url-tar"</code>, <code>batch_size=120</code>, and <code>resume=True</code>.</strong> No <code>status=3</code> ("too large") errors were seen at 120 slots/day.</li>
+<li><strong>Re-check pace after switching:</strong> On 28 Dec 2026 we moved to job <code>12801723</code> (<code>%24</code>, 1 lock, per-series retry, <code>48 h</code> walltime); steady-state throughput for the fixed wrapper is not yet measured.</li>
+</ol>
+<p>See <a href="../../guide/hpc/">8. Running SSC on HPC and Slurm</a> for the updated script.</p>
 <hr />
-<p><strong>See also:</strong> <a href="../../guide/hpc/">8. Running SSC on HPC and Slurm</a> · <a href="../../STREAMING/">5. Long runs and recovery</a> · <a href="../../KNOWN_ISSUES/">Known issues</a> · <a href="../mharp-header-rotation/">3. Early-mission HMI HARP header rotation mismatch</a></p>
+<p><strong>See also:</strong> <a href="../../guide/hpc/">8. Running SSC on HPC and Slurm</a> · <a href="../">Known issues</a> · <a href="../../KNOWN_ISSUES/">1. Readiness and general limitations</a> · <a href="../mharp-header-rotation/">4. Early-mission HMI HARP header rotation mismatch</a></p>
 
 
 

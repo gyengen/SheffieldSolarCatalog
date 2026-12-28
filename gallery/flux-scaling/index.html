@@ -497,6 +497,10 @@
       
       
         
+          
+        
+      
+        
       
         
       
@@ -511,7 +515,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../KNOWN_ISSUES/" class="md-tabs__link">
+        <a href="../../issues/" class="md-tabs__link">
           
   
   Known issues
@@ -2462,6 +2466,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -2487,8 +2495,9 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../issues/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -2501,8 +2510,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         
           <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
@@ -2514,6 +2529,8 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
               
                 
                   
@@ -2529,7 +2546,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  1. Readiness and general limitations
 
     
   </span>
@@ -2556,7 +2573,7 @@
   <span class="md-ellipsis">
     
   
-  1. Dark-umbra U-Net dropout
+  2. Dark-umbra U-Net dropout
 
     
   </span>
@@ -2583,7 +2600,7 @@
   <span class="md-ellipsis">
     
   
-  2. Limitations of magnetic field extrapolation
+  3. Limitations of magnetic field extrapolation
 
     
   </span>
@@ -2610,7 +2627,7 @@
   <span class="md-ellipsis">
     
   
-  3. Early-mission HMI HARP header rotation mismatch
+  4. Early-mission HMI HARP header rotation mismatch
 
     
   </span>
@@ -2637,7 +2654,7 @@
   <span class="md-ellipsis">
     
   
-  4. JSOC bulk export limits and polling reliability
+  5. JSOC bulk export limits and polling reliability
 
     
   </span>
@@ -3161,7 +3178,7 @@
 <p><a href="https://arxiv.org/abs/2409.02695">James et al. (2024)</a> reported that critical height scales weakly with flux as <span class="arithmatex">\(\bar{\Phi}^{0.31}\)</span>. For the 25 regions within SSC's planar curvature limit, SSC finds <strong><span class="arithmatex">\(h_{1.5} \propto \bar{\Phi}^{0.34 \pm 0.08}\)</span></strong> (log–log Pearson correlation <span class="arithmatex">\(r = 0.66\)</span>, RMS difference 9.8 Mm relative to the published curve). Including the three regions above the planar limit pulls the exponent down to <strong>0.19 ± 0.11</strong> (log–log Pearson correlation <span class="arithmatex">\(r = 0.32\)</span>), driven by two diffuse, decaying regions whose modelled heights are 4.6–4.8 times the published expectation. Flux alone therefore tracks the population trend but has wide region-to-region scatter.</p>
 <h2 id="what-we-learn">What we learn<a class="headerlink" href="#what-we-learn" title="Permanent link">&para;</a></h2>
 <p>SSC's <code>active_unsigned_flux_mx</code> agrees well with HMI's independent vector SHARP product for near-disc-centre active regions and reproduces both published flux scaling trends within SSC's planar modelling range (use <code>active_unsigned_flux_mx</code>, not unthresholded <code>potential_field.unsigned_flux_mx</code>, for photospheric flux studies). These scaling checks test consistency with published potential-field modelling rather than verifying real coronal magnetic fields, complex non-potential regions, or near-limb radial flux.</p>
-<p>Read <a href="../../issues/magnetic-extrapolation/">2. Limitations of magnetic field extrapolation</a> for the modelling assumptions.</p>
+<p>Read <a href="../../issues/magnetic-extrapolation/">3. Limitations of magnetic field extrapolation</a> for the modelling assumptions.</p>
 <p><a href="../../assets/flux-scaling-measurements.csv">Download the 28-region flux scaling measurements (CSV)</a> · <a href="../../POTENTIAL/#pil-diagnostics-and-decay-index">4. Magnetic structure and potential fields</a></p>
 <p><strong>References.</strong>
 - Y.-M. Wang &amp; N. R. Sheeley Jr. (1989), <a href="https://doi.org/10.1007/BF00146521">Average properties of bipolar magnetic regions during sunspot cycle 21</a>, <em>Solar Physics</em> 124, 81–100.

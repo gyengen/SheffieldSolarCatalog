@@ -31,7 +31,7 @@
     
     
       
-        <title>1. Dark-umbra U-Net dropout - Sheffield Solar Catalog</title>
+        <title>2. Dark-umbra U-Net dropout - Sheffield Solar Catalog</title>
       
     
     
@@ -115,7 +115,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              1. Dark-umbra U-Net dropout
+              2. Dark-umbra U-Net dropout
             
           </span>
         </div>
@@ -497,6 +497,10 @@
       
       
         
+          
+        
+      
+        
       
         
       
@@ -511,7 +515,7 @@
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="../../KNOWN_ISSUES/" class="md-tabs__link">
+        <a href="../" class="md-tabs__link">
           
   
   Known issues
@@ -2368,6 +2372,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -2396,8 +2404,9 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -2410,8 +2419,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         
           <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
@@ -2423,6 +2438,8 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
               
                 
                   
@@ -2438,7 +2455,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  1. Readiness and general limitations
 
     
   </span>
@@ -2474,7 +2491,7 @@
   <span class="md-ellipsis">
     
   
-  1. Dark-umbra U-Net dropout
+  2. Dark-umbra U-Net dropout
 
     
   </span>
@@ -2491,7 +2508,7 @@
   <span class="md-ellipsis">
     
   
-  1. Dark-umbra U-Net dropout
+  2. Dark-umbra U-Net dropout
 
     
   </span>
@@ -2583,7 +2600,7 @@
   <span class="md-ellipsis">
     
   
-  2. Limitations of magnetic field extrapolation
+  3. Limitations of magnetic field extrapolation
 
     
   </span>
@@ -2610,7 +2627,7 @@
   <span class="md-ellipsis">
     
   
-  3. Early-mission HMI HARP header rotation mismatch
+  4. Early-mission HMI HARP header rotation mismatch
 
     
   </span>
@@ -2637,7 +2654,7 @@
   <span class="md-ellipsis">
     
   
-  4. JSOC bulk export limits and polling reliability
+  5. JSOC bulk export limits and polling reliability
 
     
   </span>
@@ -3139,7 +3156,7 @@
   
 
 
-<h1 id="1-dark-umbra-u-net-dropout">1. Dark-umbra U-Net dropout<a class="headerlink" href="#1-dark-umbra-u-net-dropout" title="Permanent link">&para;</a></h1>
+<h1 id="2-dark-umbra-u-net-dropout">2. Dark-umbra U-Net dropout<a class="headerlink" href="#2-dark-umbra-u-net-dropout" title="Permanent link">&para;</a></h1>
 <p><strong>Scientific trade-off</strong> · Introduced in SSC <code>0.2.0.dev28</code> · Audited on 21 real SDO/HMI observations across Solar Cycles 24 and 25</p>
 <p>When a large sunspot has a very dark umbra, the pre-trained U-Net can mistake the centre of the umbra for the black off-disc background outside the solar limb, punching a hole inside the segmented spot. This page explains why that happens, shows how SSC prevents it with a coordinate-gated input uplift (<code>soft_25_35</code>), and documents the trade-offs we considered.</p>
 <blockquote>
@@ -3182,7 +3199,7 @@ I_{\text{input}} = 0.25\,I_{\text{QS}} + \frac{0.35 - 0.25}{0.35}\,\max(I,\,0), 
 <p>We rejected that approach for a deliberate methodological reason: <strong>it bakes the U-Net's failure into the pipeline</strong>. Downstream patching accepts that the neural network has broken down inside dark umbrae and then tries to repair the damaged mask with heuristics—which risk filling real bright cavities enclosed by rings of smaller spots, missing open/non-enclosed limb dropouts, or blindly accepting non-sunspot dark artefacts.</p>
 <p>By contrast, <code>soft_25_35</code> removes the intensity collision <em>before</em> inference so the trained U-Net stays within its accepted operating behaviour and makes the full segmentation decision itself using spatial context (umbra, penumbra, and light-bridge structure). Every run records <code>input_umbra_floor = "soft_25_35"</code> in <code>model_info</code> for provenance.</p>
 <hr />
-<p><strong>See also:</strong> <a href="../../MODEL_CARD/">2. Sunspot segmentation</a> · <a href="../../KNOWN_ISSUES/">Known issues</a> · <a href="../magnetic-extrapolation/">2. Limitations of magnetic field extrapolation</a> · <a href="../../guide/segmentation/#visualising-active-region-evolution">3. Inspect the segmentation</a></p>
+<p><strong>See also:</strong> <a href="../../MODEL_CARD/">2. Sunspot segmentation</a> · <a href="../">Known issues</a> · <a href="../../KNOWN_ISSUES/">1. Readiness and general limitations</a> · <a href="../magnetic-extrapolation/">3. Limitations of magnetic field extrapolation</a></p>
 
 
 

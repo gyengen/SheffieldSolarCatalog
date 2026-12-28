@@ -497,6 +497,10 @@
       
       
         
+          
+        
+      
+        
       
         
       
@@ -511,7 +515,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../KNOWN_ISSUES/" class="md-tabs__link">
+        <a href="../../issues/" class="md-tabs__link">
           
   
   Known issues
@@ -2501,6 +2505,10 @@
     
       
         
+          
+        
+      
+        
       
         
       
@@ -2526,8 +2534,9 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../issues/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -2540,8 +2549,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         
           <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
@@ -2553,6 +2568,8 @@
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
+              
+                
               
                 
                   
@@ -2568,7 +2585,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  1. Readiness and general limitations
 
     
   </span>
@@ -2595,7 +2612,7 @@
   <span class="md-ellipsis">
     
   
-  1. Dark-umbra U-Net dropout
+  2. Dark-umbra U-Net dropout
 
     
   </span>
@@ -2622,7 +2639,7 @@
   <span class="md-ellipsis">
     
   
-  2. Limitations of magnetic field extrapolation
+  3. Limitations of magnetic field extrapolation
 
     
   </span>
@@ -2649,7 +2666,7 @@
   <span class="md-ellipsis">
     
   
-  3. Early-mission HMI HARP header rotation mismatch
+  4. Early-mission HMI HARP header rotation mismatch
 
     
   </span>
@@ -2676,7 +2693,7 @@
   <span class="md-ellipsis">
     
   
-  4. JSOC bulk export limits and polling reliability
+  5. JSOC bulk export limits and polling reliability
 
     
   </span>
@@ -3383,7 +3400,7 @@
 <ul>
 <li><strong>Continuum</strong> shows corrected intensity from SDO/HMI.</li>
 <li><strong>Magnetogram</strong> uses the separately downloaded SHARP vector radial field, <code>Br</code>. The SSC cutout in the code above instead estimates the radial field from the line-of-sight measurement.</li>
-<li><strong>Segmentation</strong> shows umbrae in yellow, penumbrae in turquoise and unsplit spots in purple. A dark gap appears inside the largest umbra on 1 July around 17:00 UTC in this pre-<code>dev28</code> movie; the continuum remains dark there. See <a href="../../issues/dark-umbra-dropout/">1. Dark-umbra U-Net dropout</a> for the root cause and the <code>soft_25_35</code> mitigation introduced in <code>0.2.0.dev28</code>.</li>
+<li><strong>Segmentation</strong> shows umbrae in yellow, penumbrae in turquoise and unsplit spots in purple. A dark gap appears inside the largest umbra on 1 July around 17:00 UTC in this pre-<code>dev28</code> movie; the continuum remains dark there. See <a href="../../issues/dark-umbra-dropout/">2. Dark-umbra U-Net dropout</a> for the root cause and the <code>soft_25_35</code> mitigation introduced in <code>0.2.0.dev28</code>.</li>
 </ul>
 <p>Each observation lasts one sixth of a second. The sampling interval changes from six hours to one hour on 1 July at 00:00 TAI. The movie therefore covers less solar time per second after that point. Timestamps show nominal record times converted to UTC.</p>
 <p><em>Observations courtesy of NASA/SDO and the HMI science team.</em></p>
