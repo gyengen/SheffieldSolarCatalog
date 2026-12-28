@@ -8,7 +8,7 @@ Solar eruptions often begin when a twisted magnetic structure rises into a layer
 
 We tested whether SSC’s built-in potential-field diagnostics (`polarity_separation_mm`, `decay_index`, and `h15_mm` in `ssc 0.3.1.dev1`) reproduce the empirical relationship reported by [Wang et al. (2017)](https://doi.org/10.3847/2041-8213/aa7898) and [James et al. (2022](https://doi.org/10.1051/0004-6361/202243652), [2024)](https://arxiv.org/abs/2409.02695) across 28 simple bipolar active regions. One megametre (Mm) equals 1,000 km.
 
-Read [2. Limitations of magnetic field extrapolation](../issues/magnetic-extrapolation.md) before interpreting these results. This comparison checks SSC’s extrapolation against published potential-field studies—it is not an independent observational test of the real coronal magnetic field.
+Read [3. Limitations of magnetic field extrapolation](../issues/magnetic-extrapolation.md) before interpreting these results. This comparison checks SSC’s extrapolation against published potential-field studies—it is not an independent observational test of the real coronal magnetic field.
 
 ## How high before the overlying field gives way?
 

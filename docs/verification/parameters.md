@@ -182,4 +182,4 @@ Numerical verification, equivalent checks, and literature sanity checks serve di
 
 New sanity checks against published literature are welcome under the same scientific standards as [Case Studies 1–12](../gallery/index.md): verify the original paper’s definitions directly, document observation selection before checking agreement, report discrepancies openly, and record the exact SSC version, commit, and inputs. See [Contributing](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md) and [3. Guidance for AI agents](../ai/agents.md).
 
-[Verification overview](index.md) · [Known issues](../KNOWN_ISSUES.md) · [1. Dark-umbra U-Net dropout](../issues/dark-umbra-dropout.md)
+[Verification overview](index.md) · [Known issues](../issues/index.md) · [2. Dark-umbra U-Net dropout](../issues/dark-umbra-dropout.md)

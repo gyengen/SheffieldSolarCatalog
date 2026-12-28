@@ -10,7 +10,7 @@ Check your installation, inspect recorded test-suite results, review known scien
 | [**2. Running the test suite**](../../TESTING.md) | `ssc self-test` and `pytest` | Self-test modes (`--offline`, `--data-dir`, `--refresh`, `--suite`), report files, developer `pytest` suites, and optional raw-HMI or CUDA checks. |
 | [**3. Parameter verification and scientific evidence**](parameters.md) | Parameter evidence register | Tracks all 91 checkable SSC parameters (`55` catalogue + `36` optional potential-field) across complementary evidence: literature sanity checks (`40`), equivalent checks (`16`), and automated numerical verification (`35`). |
 
-For documented scientific caveats, segmentation failure modes, model boundaries, and upstream JSOC issues, see [**Known issues**](../KNOWN_ISSUES.md).
+For documented scientific caveats, segmentation failure modes, model boundaries, and upstream JSOC issues, see [**Known issues**](../issues/index.md).
 
 ## What the evidence covers
 
