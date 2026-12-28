@@ -1264,3 +1264,152 @@ html[data-theme="dark"] .seg-btn.active {
     max-width: calc(100% - 16px);
   }
 }
+
+/* Permanent Active-Region Cutouts Panel */
+.cutouts-panel {
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 13px 15px;
+}
+
+.cutouts-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.cutouts-head h2 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+
+.cutouts-sub {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.cutouts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cutout {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cutout-stage {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  background: #000;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.cutout-stage img,
+.cutout-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cutout-stage img {
+  object-fit: contain;
+  display: block;
+  transition: opacity 0.15s ease;
+}
+
+.cutout-stage img:not([data-loaded="true"]) {
+  opacity: 0;
+}
+
+.cutout-svg {
+  pointer-events: auto;
+}
+
+.cutout-msg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #cbd5e1;
+  pointer-events: none;
+}
+
+.cutout figcaption {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.cutouts-note {
+  margin: 10px 0 0;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.spot-pin {
+  cursor: pointer;
+}
+
+.spot-pin circle {
+  fill: rgba(255, 213, 74, 0.08);
+  stroke: #ffd54a;
+  stroke-width: 1.5;
+}
+
+.spot-pin-mag circle {
+  fill: none;
+  stroke: #ffd54a;
+  stroke-width: 1.4;
+}
+
+.spot-pin text {
+  font: 600 13px var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  fill: #ffd54a;
+  paint-order: stroke;
+  stroke: #000;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.spot-pin.is-hot circle {
+  stroke: #ff5252;
+  stroke-width: 2.5;
+  fill: rgba(255, 82, 82, 0.18);
+}
+
+.spot-pin.is-hot text {
+  fill: #ff8a80;
+}
+
+tr.is-hot,
+tr.is-hot td {
+  background: rgba(255, 213, 74, 0.18) !important;
+}
+
+@media (max-width: 640px) {
+  .cutouts-panel {
+    padding: 11px 12px;
+  }
+  .cutouts-grid {
+    grid-template-columns: 1fr;
+  }
+}
