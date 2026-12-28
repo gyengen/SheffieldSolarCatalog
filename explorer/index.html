@@ -9,6 +9,17 @@
   <link rel="stylesheet" href="./assets/styles.css" />
 </head>
 <body>
+  <!-- Display-only colour map for HMI continuum (greyscale -> solar yellow/orange). -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="solar-yellow" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.333 0.333 0.333 0 0  0.333 0.333 0.333 0 0  0.333 0.333 0.333 0 0  0 0 0 1 0" />
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0 0.55 0.93 1 1" />
+        <feFuncG type="table" tableValues="0 0.22 0.55 0.8 0.95" />
+        <feFuncB type="table" tableValues="0 0.02 0.08 0.22 0.55" />
+      </feComponentTransfer>
+    </filter>
+  </svg>
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
       <div class="brand">
@@ -83,6 +94,11 @@
               <label class="toggle-row"><input type="checkbox" id="toggle-labels" checked /><span>NOAA labels</span></label>
               <label class="toggle-row"><input type="checkbox" id="toggle-boxes" checked /><span>Spot-centroid spread boxes</span></label>
               <label class="toggle-row"><input type="checkbox" id="toggle-reticle" /><span>Disk grid</span></label>
+            </div>
+            <p class="popover-title popover-title-gap">Display</p>
+            <div class="overlay-toggles" role="group" aria-label="Image display">
+              <label class="toggle-row" title="Spots form within about ±50° latitude, so the polar caps are trimmed to give the active belts more room"><input type="checkbox" id="toggle-crop" checked /><span>Trim polar caps</span></label>
+              <label class="toggle-row" title="Display-only colour map for the HMI continuum; data are unchanged"><input type="checkbox" id="toggle-tint" checked /><span>Solar colour (continuum)</span></label>
             </div>
           </div>
         </details>
@@ -297,7 +313,7 @@
         </div>
         <div class="about-col">
           <h3>How to read the images</h3>
-          <p>Helioviewer PNGs (SDO/HMI) are compressed display products for <strong>visual context only</strong>; never measure area, intensity or flux from them. Labels are SSC <code>whole_spot</code> centroids, not contours, rescaled by D☉/1 AU to match Helioviewer's 1 AU-normalised imagery.</p>
+          <p>Helioviewer PNGs (SDO/HMI) are compressed display products for <strong>visual context only</strong>. The yellow continuum colour and the trimmed polar caps are display options (Layers menu) and do not change any data; never measure area, intensity or flux from them. Labels are SSC <code>whole_spot</code> centroids, not contours, rescaled by D☉/1 AU to match Helioviewer's 1 AU-normalised imagery.</p>
           <p>Dashed boxes show the <strong>spot-centroid spread</strong> (<code>x/y_arcsec_min..max</code>), not outer penumbral contours. Quiet patches (<code>spots = 0</code>) have <code>NULL</code> geometry.</p>
         </div>
         <div class="about-col">

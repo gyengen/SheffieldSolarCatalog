@@ -313,7 +313,7 @@ a {
 /* Page flow: date bar -> disk + regions -> selected region -> spots -> about */
 .explore-row {
   display: grid;
-  grid-template-columns: minmax(0, 760px) minmax(340px, 1fr);
+  grid-template-columns: minmax(0, 1.65fr) minmax(340px, 1fr);
   gap: 14px;
   align-items: stretch;
 }
@@ -1371,11 +1371,6 @@ html[data-theme="dark"] .seg-btn.active {
   .explore-row {
     grid-template-columns: 1fr;
   }
-  .viewer-panel {
-    max-width: 760px;
-    width: 100%;
-    margin: 0 auto;
-  }
   .regions-panel {
     height: auto;
     min-height: 0;
@@ -1964,3 +1959,22 @@ tr.is-hot td {
     margin-top: 6px;
   }
 }
+
+/* Full-disk display options */
+.stage.crop-poles { aspect-ratio: 900 / 650; } /* keeps |y| <= ~0.82 R: all sunspot belts incl. B0 tilt */
+.stage.crop-poles #hv-image { object-fit: cover; }
+.stage:not(.crop-poles) { max-width: 760px; margin: 0 auto; } /* square mode: black sides blend with the sky */
+
+.solar-tint img { filter: url(#solar-yellow); }
+
+/* Overlay contrast on the yellow continuum */
+.stage.solar-tint .ov-box { stroke: rgba(8, 21, 34, 0.85); fill: rgba(8, 21, 34, 0.06); }
+.stage.solar-tint .ov-group.is-limb .ov-box { stroke: #0b6f86; }
+.stage.solar-tint .ov-group.is-selected .ov-box,
+.stage.solar-tint .ov-group:hover .ov-box { stroke: #ffffff; fill: rgba(255, 255, 255, 0.14); }
+.solar-tint .spot-pin .leader { stroke: #ffffff; }
+.solar-tint .spot-pin text { fill: #ffffff; }
+.solar-tint .spot-pin.is-hot .leader { stroke: #00e5ff; }
+.solar-tint .spot-pin.is-hot text { fill: #00e5ff; }
+
+.popover-title-gap { margin-top: 12px; }
