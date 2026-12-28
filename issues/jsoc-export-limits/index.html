@@ -2615,10 +2615,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#key-limits-observed" class="md-nav__link">
+  <a href="#what-the-limitation-is" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Key limits observed
+        What the limitation is
       </span>
     </span>
   </a>
@@ -2626,10 +2626,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#measured-impact-job-12791973-3-locks-whole-batch-retry" class="md-nav__link">
+  <a href="#what-happened-in-practice" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Measured impact (job <code>12791973</code>, 3 locks, whole-batch retry)
+        What happened in practice
       </span>
     </span>
   </a>
@@ -2637,10 +2637,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-to-do-instead" class="md-nav__link">
+  <a href="#how-to-handle-it-well" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What to do instead
+        How to handle it well
       </span>
     </span>
   </a>
@@ -3082,10 +3082,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#key-limits-observed" class="md-nav__link">
+  <a href="#what-the-limitation-is" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Key limits observed
+        What the limitation is
       </span>
     </span>
   </a>
@@ -3093,10 +3093,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#measured-impact-job-12791973-3-locks-whole-batch-retry" class="md-nav__link">
+  <a href="#what-happened-in-practice" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Measured impact (job <code>12791973</code>, 3 locks, whole-batch retry)
+        What happened in practice
       </span>
     </span>
   </a>
@@ -3104,10 +3104,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-to-do-instead" class="md-nav__link">
+  <a href="#how-to-handle-it-well" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What to do instead
+        How to handle it well
       </span>
     </span>
   </a>
@@ -3135,61 +3135,27 @@
 
 
 <h1 id="5-jsoc-bulk-export-limits-and-polling-reliability">5. JSOC bulk export limits and polling reliability<a class="headerlink" href="#5-jsoc-bulk-export-limits-and-polling-reliability" title="Permanent link">&para;</a></h1>
-<p><strong>Operational limitation</strong> · Observed on <code>jsoc.stanford.edu</code> (27–28 December 2026)</p>
-<p>Large SDO/HMI runs are capped by <strong>Stanford JSOC export limits</strong>, not local CPU speed.</p>
-<h2 id="key-limits-observed">Key limits observed<a class="headerlink" href="#key-limits-observed" title="Permanent link">&para;</a></h2>
+<p><strong>Operational limitation</strong> · Observed on Stanford JSOC (<code>jsoc.stanford.edu</code>), December 2026</p>
+<p>When generating a multi-year SDO/HMI catalogue directly from Stanford JSOC, <strong>download limits — not computing power — set the pace.</strong></p>
+<h2 id="what-the-limitation-is">What the limitation is<a class="headerlink" href="#what-the-limitation-is" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong><code>status=7</code> pending-export cap:</strong> JSOC rejects new requests once an email hits its pending limit:
-  <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>DrmsExportError: User &lt;email&gt; has N pending export requests (...);
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>please wait until at least one request has completed... [status=7]
-</span></code></pre></div></li>
-<li>Unlocked array (<code>%10</code>, job <code>12790718</code>): rejected at <strong>4</strong> pending exports.</li>
-<li>Sustained <code>url-tar</code> array (<code>%36</code>, 3 locks, job <code>12791973</code>): JSOC tightened to <strong>1</strong> pending export — <strong>7 of 9</strong> task failures hit <code>has 1 pending export requests [status=7]</code>.</li>
-<li><strong>Transient download drops:</strong> Over 13 hours, 1 task hit <code>OSError: incomplete JSOC download for magnetogram</code> and 1 hit an SSL <code>TimeoutError</code>.</li>
-<li><strong>Polling timeouts in <code>drms</code>:</strong> <code>drms.ExportRequest.wait()</code> lacks retry on transient <code>URLError</code> timeouts (hit 3/3 live 2-slot exports on 27 Dec 2026). <strong>Fixed in SSC <code>0.4.1</code></strong> via <code>_wait_for_export()</code> in <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/ssc/fetch.py"><code>ssc/fetch.py</code></a> (retries <code>URLError</code>, <code>TimeoutError</code>, <code>ConnectionResetError</code>, and HTTP <code>429</code>/<code>5xx</code>).</li>
+<li><strong>One email, limited queue (<code>status=7</code>):</strong> JSOC stops accepting new export requests from an email address once too many are already waiting. In light tests it allowed up to <strong>four</strong> pending exports, but during a sustained multi-year pull it tightened down to <strong>just one at a time</strong>.</li>
+<li><strong>Occasional dropped connections:</strong> Over long runs, individual file downloads sometimes come back incomplete or time out, and status checks can briefly fail to respond even though the server is still working. SSC <code>0.4.1</code> automatically retries those brief status-check timeouts (in <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/ssc/fetch.py"><code>ssc/fetch.py</code></a>).</li>
 </ul>
-<h2 id="measured-impact-job-12791973-3-locks-whole-batch-retry">Measured impact (job <code>12791973</code>, 3 locks, whole-batch retry)<a class="headerlink" href="#measured-impact-job-12791973-3-locks-whole-batch-retry" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Elapsed</th>
-<th style="text-align: right;"><code>continuum</code></th>
-<th style="text-align: right;"><code>magnetogram</code></th>
-<th style="text-align: right;"><code>harp</code></th>
-<th style="text-align: right;"><code>status=7</code> retries</th>
-<th>Useful pace</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>77 min</code></td>
-<td style="text-align: right;"><code>19</code></td>
-<td style="text-align: right;"><code>13</code></td>
-<td style="text-align: right;"><code>9</code></td>
-<td style="text-align: right;"><code>28</code></td>
-<td>~<code>7.0</code> days/h</td>
-</tr>
-<tr>
-<td><code>13 h</code></td>
-<td style="text-align: right;"><code>197</code></td>
-<td style="text-align: right;"><code>102</code></td>
-<td style="text-align: right;"><code>71</code></td>
-<td style="text-align: right;"><code>289</code></td>
-<td><strong><code>~5.2</code> days/h</strong></td>
-</tr>
-</tbody>
-</table>
-<p><strong>What went wrong (and why we changed the wrapper):</strong>
-Retrying <code>fetch._download_files()</code> from the top whenever <code>magnetogram</code> or <code>harp</code> failed <strong>re-downloaded completed <code>continuum</code> and <code>magnetogram</code> batches</strong> — wasting <strong>157 of 370 exports (42%)</strong> (<code>126</code> continuum + <code>31</code> magnetogram).</p>
-<h2 id="what-to-do-instead">What to do instead<a class="headerlink" href="#what-to-do-instead" title="Permanent link">&para;</a></h2>
+<h2 id="what-happened-in-practice">What happened in practice<a class="headerlink" href="#what-happened-in-practice" title="Permanent link">&para;</a></h2>
+<p>During our first sustained multi-year test, two problems combined to slow progress down:</p>
 <ol>
-<li><strong>Use <code>1</code> <code>flock</code> lock per email</strong> (not 3) to match JSOC's observed <code>1</code>-pending <code>url-tar</code> cap.</li>
-<li><strong>Retry per series</strong>, never the whole <code>continuum → magnetogram → harp</code> loop — completed series must stay kept on disk.</li>
-<li><strong>Include transient download errors in retry:</strong> <code>"status=7"</code>, <code>"pending export requests"</code>, <code>"incomplete JSOC download"</code>, <code>"expected one tar archive"</code>, <code>TimeoutError</code>, <code>URLError</code>, <code>ConnectionResetError</code>, and HTTP <code>429</code>/<code>5xx</code> (with exponential backoff <code>30 → 300 s</code>, e.g. 40 attempts).</li>
-<li><strong>Use <code>export_method="url-tar"</code>, <code>batch_size=120</code>, and <code>resume=True</code>.</strong> No <code>status=3</code> ("too large") errors were seen at 120 slots/day.</li>
-<li><strong>Re-check pace after switching:</strong> On 28 Dec 2026 we moved to job <code>12801723</code> (<code>%24</code>, 1 lock, per-series retry, <code>48 h</code> walltime); steady-state throughput for the fixed wrapper is not yet measured.</li>
+<li><strong>Duplicate downloads on retry:</strong> Each day of solar data needs three separate exports (<code>continuum</code>, <code>magnetogram</code>, and <code>harp</code>). When one of the later exports was rejected by JSOC and our wrapper retried the whole day from the beginning, <strong>already-finished downloads were thrown away and fetched again</strong>. Roughly <strong>4 in 10 exports were wasted duplicates</strong>, cutting useful progress down to about <strong>5 days of solar data per hour</strong>.</li>
+<li><strong>Too many workers waiting in line:</strong> Because JSOC was effectively serving only one download stream at a time, adding more parallel workers did <strong>not</strong> make downloads faster. Most workers spent long stretches idle waiting for their turn instead of processing images.</li>
 </ol>
-<p>See <a href="../../guide/hpc/">8. Running SSC on HPC and Slurm</a> for the updated script.</p>
+<h2 id="how-to-handle-it-well">How to handle it well<a class="headerlink" href="#how-to-handle-it-well" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Send one download at a time per email address.</strong> Respecting JSOC's effective limit avoids rejection loops and stops workers from fighting over the queue.</li>
+<li><strong>Retry only what failed.</strong> If the <code>magnetogram</code> or <code>harp</code> download drops or hits <code>status=7</code>, keep the completed <code>continuum</code> download on disk and retry only the missing channel—plus retry brief incomplete-download and timeout errors with a short pause.</li>
+<li><strong>Balance workers to the download pace.</strong> Check how many days of data arrive per hour after the first hour or two, and run just enough workers to keep processing smoothly without leaving idle machines parked in a queue.</li>
+<li><strong>Use packaged exports and <code>resume=True</code>.</strong> Larger daily bundles reduce request overhead, and <code>resume=True</code> ensures that any interrupted run keeps all finished work and picks up cleanly from where it stopped.</li>
+</ul>
+<p><em>(Note: throughput changes with JSOC server load, so re-measure your own rate rather than assuming a fixed finish time. For a copy-ready cluster script and monitoring commands, see <a href="../../guide/hpc/">8. Running SSC on HPC and Slurm</a>.)</em></p>
 <hr />
 <p><strong>See also:</strong> <a href="../../guide/hpc/">8. Running SSC on HPC and Slurm</a> · <a href="../">Known issues</a> · <a href="../../KNOWN_ISSUES/">1. Readiness and general limitations</a> · <a href="../mharp-header-rotation/">4. Early-mission HMI HARP header rotation mismatch</a></p>
 

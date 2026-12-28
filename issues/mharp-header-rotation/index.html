@@ -2588,10 +2588,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-was-observed" class="md-nav__link">
+  <a href="#why-ssc-flags-these-frames-as-failed" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What was observed
+        Why SSC flags these frames as failed
       </span>
     </span>
   </a>
@@ -2599,10 +2599,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#why-ssc-reports-these-slots-as-failed" class="md-nav__link">
+  <a href="#how-common-it-is" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Why SSC reports these slots as failed
+        How common it is
       </span>
     </span>
   </a>
@@ -2610,21 +2610,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#estimated-prevalence-in-jsoc-hmimharp_720s" class="md-nav__link">
+  <a href="#what-to-do-when-using-the-catalogue" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Estimated prevalence in JSOC <code>hmi.Mharp_720s</code>
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#impact-on-downstream-analyses" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Impact on downstream analyses
+        What to do when using the catalogue
       </span>
     </span>
   </a>
@@ -3093,10 +3082,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-was-observed" class="md-nav__link">
+  <a href="#why-ssc-flags-these-frames-as-failed" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What was observed
+        Why SSC flags these frames as failed
       </span>
     </span>
   </a>
@@ -3104,10 +3093,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#why-ssc-reports-these-slots-as-failed" class="md-nav__link">
+  <a href="#how-common-it-is" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Why SSC reports these slots as failed
+        How common it is
       </span>
     </span>
   </a>
@@ -3115,21 +3104,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#estimated-prevalence-in-jsoc-hmimharp_720s" class="md-nav__link">
+  <a href="#what-to-do-when-using-the-catalogue" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Estimated prevalence in JSOC <code>hmi.Mharp_720s</code>
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#impact-on-downstream-analyses" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Impact on downstream analyses
+        What to do when using the catalogue
       </span>
     </span>
   </a>
@@ -3157,236 +3135,65 @@
 
 
 <h1 id="4-early-mission-hmi-harp-header-rotation-mismatch">4. Early-mission HMI HARP header rotation mismatch<a class="headerlink" href="#4-early-mission-hmi-harp-header-rotation-mismatch" title="Permanent link">&para;</a></h1>
-<p><strong>Upstream data issue</strong> · Observed in JSOC <code>hmi.Mharp_720s</code> (2010–2012) · Audited via read-only DRMS metadata queries on 27 December 2026</p>
-<p>Certain early-mission <strong>SDO/HMI definitive HARP</strong> (<code>hmi.Mharp_720s</code>) records contain an internal <strong>+0.06909°</strong> (~4.1′) rotation discrepancy between the reported <code>CROTA2</code> keyword and the angle implied by the patch's pixel corner (<code>CRPIX1/2</code>, <code>IMCRPIX1/2</code>) and sky coordinates (<code>CRVAL1/2</code>). When a NOAA-numbered HARP sits far enough from disc centre that this mismatch exceeds SSC's <code>MAX_OFFSET = 0.5 px</code> WCS consistency check in <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/ssc/alignment.py"><code>ssc/alignment.py</code></a>, SSC <strong>rejects the observation</strong> with:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ssc.alignment.AlignmentError: inconsistent HARP origin (&lt;error&gt; px)
-</span></code></pre></div>
-<p>In streaming runs (<code>strict=False</code>), the slot is <strong>recorded as <code>failed</code> during <code>segmentation</code> in <code>coverage.parquet</code></strong> rather than silently dropped or replaced with zero measurements. The rest of the chunk continues normally.</p>
-<blockquote>
-<p><strong>Status:</strong> SSC intentionally keeps <code>MAX_OFFSET = 0.5 px</code> unchanged and treats affected observations as <strong>failed</strong>. Do not relax the tolerance without independent verification on the actual continuum and bitmap FITS files.</p>
-</blockquote>
-<h2 id="what-was-observed">What was observed<a class="headerlink" href="#what-was-observed" title="Permanent link">&para;</a></h2>
-<p>For a healthy <code>hmi.Mharp_720s</code> record, projecting the lower-left patch corner (<code>CRPIX1</code>, <code>CRPIX2</code>) relative to full-disc centre (<code>IMCRPIX1</code>, <code>IMCRPIX2</code>) using <code>CROTA2</code> and <code>CDELT1/2</code> matches <code>CRVAL1/2</code> to <code>&lt; 0.002 px</code>. On affected records, <code>CROTA2</code> disagrees with the angle implied by <code>(CRPIX → CRVAL)</code> by a constant <strong><code>+0.06909°</code></strong> (to five significant figures):</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: right;"><code>HARPNUM</code></th>
-<th style="text-align: right;"><code>NOAA_AR</code></th>
-<th><code>T_REC</code> (TAI)</th>
-<th style="text-align: right;"><code>CROTA2</code> (°)</th>
-<th style="text-align: right;">Implied angle (°)</th>
-<th style="text-align: right;">Diff (°)</th>
-<th style="text-align: right;">Origin error (px)</th>
-<th><code>LON_MIN</code></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">11067</td>
-<td><code>2010.05.11_09:00:00</code></td>
-<td style="text-align: right;"><code>180.082535</code></td>
-<td style="text-align: right;"><code>180.082534</code></td>
-<td style="text-align: right;"><code>+0.000001</code></td>
-<td style="text-align: right;"><code>0.0007</code></td>
-<td><code>53.61°</code></td>
-</tr>
-<tr>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">11067</td>
-<td><code>2010.05.11_09:12:00</code></td>
-<td style="text-align: right;"><code>180.082611</code></td>
-<td style="text-align: right;"><code>180.082611</code></td>
-<td style="text-align: right;"><code>+0.000000</code></td>
-<td style="text-align: right;"><code>0.0009</code></td>
-<td><code>53.74°</code></td>
-</tr>
-<tr>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">11067</td>
-<td><code>2010.05.11_09:24:00</code></td>
-<td style="text-align: right;"><code>180.082504</code></td>
-<td style="text-align: right;"><code>180.013413</code></td>
-<td style="text-align: right;"><strong><code>+0.069091</code></strong></td>
-<td style="text-align: right;"><strong><code>2.2779</code></strong></td>
-<td><code>NaN</code></td>
-</tr>
-<tr>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">11067</td>
-<td><code>2010.05.11_09:36:00</code></td>
-<td style="text-align: right;"><code>180.082520</code></td>
-<td style="text-align: right;"><code>180.013428</code></td>
-<td style="text-align: right;"><strong><code>+0.069092</code></strong></td>
-<td style="text-align: right;"><strong><code>2.2790</code></strong></td>
-<td><code>NaN</code></td>
-</tr>
-<tr>
-<td style="text-align: right;">195</td>
-<td style="text-align: right;">0</td>
-<td><code>2010.09.28_07:36:00</code></td>
-<td style="text-align: right;"><code>180.082687</code></td>
-<td style="text-align: right;"><code>180.013595</code></td>
-<td style="text-align: right;"><strong><code>+0.069092</code></strong></td>
-<td style="text-align: right;"><strong><code>0.8834</code></strong></td>
-<td><code>NaN</code></td>
-</tr>
-<tr>
-<td style="text-align: right;">195</td>
-<td style="text-align: right;">0</td>
-<td><code>2010.09.28_07:48:00</code></td>
-<td style="text-align: right;"><code>180.082657</code></td>
-<td style="text-align: right;"><code>180.082657</code></td>
-<td style="text-align: right;"><code>+0.000000</code></td>
-<td style="text-align: right;"><code>0.0006</code></td>
-<td><code>-20.62°</code></td>
-</tr>
-<tr>
-<td style="text-align: right;">198</td>
-<td style="text-align: right;">11111</td>
-<td><code>2010.09.28_00:00:00</code></td>
-<td style="text-align: right;"><code>180.082672</code></td>
-<td style="text-align: right;"><code>180.013580</code></td>
-<td style="text-align: right;"><strong><code>+0.069092</code></strong></td>
-<td style="text-align: right;"><strong><code>2.2553</code></strong></td>
-<td><em>(not queried)</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">198</td>
-<td style="text-align: right;">11111</td>
-<td><code>2010.09.28_01:12:00</code></td>
-<td style="text-align: right;"><code>180.082672</code></td>
-<td style="text-align: right;"><code>180.013581</code></td>
-<td style="text-align: right;"><strong><code>+0.069091</code></strong></td>
-<td style="text-align: right;"><strong><code>2.2511</code></strong></td>
-<td><em>(not queried)</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">338</td>
-<td style="text-align: right;">11145</td>
-<td><code>2011.01.16_00:00:00</code></td>
-<td style="text-align: right;"><code>180.082596</code></td>
-<td style="text-align: right;"><code>180.013503</code></td>
-<td style="text-align: right;"><strong><code>+0.069093</code></strong></td>
-<td style="text-align: right;"><strong><code>1.8554</code></strong></td>
-<td><em>(not queried)</em></td>
-</tr>
-</tbody>
-</table>
-<p><em>(All checked <code>HARP 1</code> records had processing timestamp <code>DATE = 2012-04-10T05:37:25Z–26Z</code>. This is <strong>not</strong> a 180° image-flip issue; raw HMI images are normally oriented near <code>180°</code>, which SSC handles through WCS.)</em></p>
-<h2 id="why-ssc-reports-these-slots-as-failed">Why SSC reports these slots as failed<a class="headerlink" href="#why-ssc-reports-these-slots-as-failed" title="Permanent link">&para;</a></h2>
-<p>SSC's <code>_patch_wcs</code> builds the HARP bitmap WCS from <code>IMCRPIX1/2</code>, <code>IMCRVAL1/2</code>, <code>CROTA2</code>, <code>CDELT1/2</code>, and <code>CRPIX1/2</code>, and uses <code>CRVAL1/2</code> strictly as an independent cross-check.</p>
+<p><strong>Upstream data issue</strong> · Observed in JSOC <code>hmi.Mharp_720s</code> (2010–2012)</p>
+<p>Some early-mission <strong>2010–2012</strong> active-region files from Stanford JSOC (<code>hmi.Mharp_720s</code>) contain an internal <strong><code>0.069°</code> rotation mismatch</strong> in their header metadata. This is <strong>not</strong> a flipped (180°) image—it is a small, fixed discrepancy between the reported rotation angle (<code>CROTA2</code>) and the sky position of the patch corner (<code>CRVAL1/2</code>).</p>
+<p>When an active region sits more than ~415 pixels from disc centre, this mismatch pushes SSC's alignment safety check past <strong><code>0.5</code> pixels</strong> (<code>AlignmentError: inconsistent HARP origin</code>). Rather than risking a misregistered mask, SSC <strong>marks the slot as <code>failed</code> in <code>coverage.parquet</code></strong> and moves on.</p>
+<h2 id="why-ssc-flags-these-frames-as-failed">Why SSC flags these frames as failed<a class="headerlink" href="#why-ssc-flags-these-frames-as-failed" title="Permanent link">&para;</a></h2>
 <ul>
-<li>On <code>HARP 1</code> (<code>2010-05-11 09:12 → 09:24 TAI</code>), <code>CRPIX</code> stepped smoothly by <code>(-1, -1) px</code> and the sky corner implied by <code>header CROTA2</code> moved smoothly by <code>(+0.501″, +0.529″)</code> (matching <code>0.5043″/px</code>), whereas <code>CRVAL1/2</code> jumped discontinuously by <code>(+1.084″, −0.461″)</code> (<code>2.28 px</code>) and <code>LON_MIN</code> became <code>NaN</code>.</li>
-<li>Mid-disk <code>HARP 195</code> (<code>2010-09-28 07:36 TAI</code>) showed the same <code>0.883 px</code> jump and <code>LON_MIN = NaN</code>, returning to <code>0.001 px</code> and a finite <code>LON_MIN</code> 12 minutes later.</li>
-<li><strong>Implied positional error bound</strong> if a record were accepted anyway: <strong><code>~0 px</code></strong> if <code>CRVAL1/2</code> is the sole stale keyword, or at worst <strong><code>r × sin(0.06909°)</code> ≈ <code>0–2.3 px</code> (<code>0–1.15″</code>, <code>0–830 km</code>)</strong> from disc centre to the solar limb if <code>CROTA2</code> were wrong.</li>
+<li><strong>What likely broke upstream:</strong> On consecutive 12-minute frames of the same region (for example <code>HARP 1</code> on 11 May 2010 and mid-disk <code>HARP 195</code> on 28 September 2010), the patch's pixel corners and <code>CROTA2</code> moved smoothly while <code>CRVAL1/2</code> suddenly jumped by <code>0.9–2.3 px</code> and <code>LON_MIN</code> became <code>NaN</code>. That points to a stale <code>CRVAL1/2</code> header value rather than a shifted bitmap.</li>
+<li><strong>Maximum possible position shift:</strong> <strong><code>~0 px</code></strong> if only <code>CRVAL1/2</code> is stale, or at most <strong><code>~2.3 px</code> (<code>~1.15″</code>, <code>~830 km</code>)</strong> near the solar limb if <code>CROTA2</code> were wrong.</li>
+<li><strong>Why we still reject them:</strong> We have not yet verified the alignment directly against continuum sunspot pixels inside the downloaded images, so SSC keeps its strict <code>0.5 px</code> safeguard unchanged.</li>
 </ul>
-<p>Because this has <strong>not</strong> yet been checked directly against actual continuum sunspot pixels inside the downloaded FITS files, SSC conservatively treats affected frames as <strong>failed</strong> rather than accepting an unverified geometry.</p>
-<h2 id="estimated-prevalence-in-jsoc-hmimharp_720s">Estimated prevalence in JSOC <code>hmi.Mharp_720s</code><a class="headerlink" href="#estimated-prevalence-in-jsoc-hmimharp_720s" title="Permanent link">&para;</a></h2>
-<p>Web searches performed on 27 December 2026 found <strong>no published note or JSOC erratum</strong> documenting this exact <code>+0.06909°</code> <code>CROTA2</code>/<code>CRVAL</code> discrepancy in <code>hmi.Mharp_720s</code> (absence from search results does not prove none exists).</p>
-<p>To estimate prevalence independently, we ran a read-only DRMS metadata census querying one frame per month (<code>YYYY.MM.15_00:00:00_TAI</code>) across <strong>May 2010–December 2014</strong> and two frames per year (January and July) across <strong>2015–2026</strong> (80 requested dates; 3 timed out: <code>2022-07-15</code>, <code>2024-01-15</code>, <code>2026-07-15</code>):</p>
+<h2 id="how-common-it-is">How common it is<a class="headerlink" href="#how-common-it-is" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Only seen in 2010–2012:</strong> In a spot check of 77 read-only JSOC frames across May 2010–December 2026 (3 timed out), mismatches appeared <strong>only in 2010–2012</strong> (<code>6 / 346</code> patches, <code>1.7%</code>; <strong><code>0 / 571</code></strong> across 2013–2026). Every affected row in the sample also had <code>LON_MIN = NaN</code>, though <code>98</code> normal 2010–2012 patches had <code>LON_MIN = NaN</code> without any rotation error.</li>
+<li><strong>Observed in real 2010–2011 processing:</strong> Across the first <code>7,611</code> active-region slots processed in our 12-minute catalogue run, <strong><code>607</code> slots (<code>8.0%</code>)</strong> failed due to <code>AlignmentError</code>—and no other unexpected errors occurred. <em>(The exact full-mission count will be recorded in <code>coverage.parquet</code> once the run finishes.)</em></li>
+<li><strong>Published notes:</strong> Web searches on 27 December 2026 found no JSOC erratum or published note documenting this exact <code>0.069°</code> mismatch.</li>
+</ul>
 <table>
 <thead>
 <tr>
-<th>Period</th>
-<th style="text-align: right;">Sampled dates</th>
-<th style="text-align: right;">Total HARPs</th>
-<th style="text-align: right;"><code>0.069°</code> mismatch</th>
-<th style="text-align: right;"><code>&gt; 0.5 px</code> error</th>
-<th style="text-align: right;">Numbered-HARP slots failed</th>
-<th style="text-align: right;"><code>0.069°</code> with <code>LON_MIN = NaN</code></th>
-<th style="text-align: right;">Normal HARPs with <code>LON_MIN = NaN</code></th>
+<th>Example region</th>
+<th>Date (TAI)</th>
+<th style="text-align: right;">Rotation diff (°)</th>
+<th style="text-align: right;">Alignment error (px)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>2010 (May–Dec)</td>
-<td style="text-align: right;">8</td>
-<td style="text-align: right;">44</td>
-<td style="text-align: right;">1 (<code>2.3%</code>)</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;"><code>0 / 7</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">13</td>
+<td><code>HARP 1</code> (NOAA 11067)</td>
+<td><code>2010-05-11 09:24</code> / <code>09:36</code></td>
+<td style="text-align: right;"><code>+0.0691</code></td>
+<td style="text-align: right;"><code>2.28</code></td>
 </tr>
 <tr>
-<td>2011 (Jan–Dec)</td>
-<td style="text-align: right;">12</td>
-<td style="text-align: right;">152</td>
-<td style="text-align: right;">2 (<code>1.3%</code>)</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;"><code>1 / 12</code></td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">40</td>
+<td><code>HARP 198</code> (NOAA 11111)</td>
+<td><code>2010-09-28 00:00</code> / <code>01:12</code></td>
+<td style="text-align: right;"><code>+0.0691</code></td>
+<td style="text-align: right;"><code>2.25–2.26</code></td>
 </tr>
 <tr>
-<td>2012 (Jan–Dec)</td>
-<td style="text-align: right;">12</td>
-<td style="text-align: right;">150</td>
-<td style="text-align: right;">3 (<code>2.0%</code>)</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;"><code>0 / 12</code></td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">45</td>
+<td><code>HARP 195</code> (unnumbered)</td>
+<td><code>2010-09-28 07:36</code></td>
+<td style="text-align: right;"><code>+0.0691</code></td>
+<td style="text-align: right;"><code>0.88</code></td>
 </tr>
 <tr>
-<td><strong>2010–2012 subtotal</strong></td>
-<td style="text-align: right;"><strong>32</strong></td>
-<td style="text-align: right;"><strong>346</strong></td>
-<td style="text-align: right;"><strong>6 (<code>1.73%</code>)</strong></td>
-<td style="text-align: right;"><strong>6</strong></td>
-<td style="text-align: right;"><strong><code>1 / 31</code> (<code>3.23%</code>)</strong></td>
-<td style="text-align: right;"><strong>6 / 6</strong></td>
-<td style="text-align: right;"><strong>98</strong></td>
-</tr>
-<tr>
-<td>2013 (Jan–Dec)</td>
-<td style="text-align: right;">12</td>
-<td style="text-align: right;">171</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;"><code>0 / 12</code></td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">50</td>
-</tr>
-<tr>
-<td>2014 (Jan–Dec)</td>
-<td style="text-align: right;">12</td>
-<td style="text-align: right;">193</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;"><code>0 / 11</code></td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">58</td>
-</tr>
-<tr>
-<td>2015–2026 (Jan &amp; Jul)</td>
-<td style="text-align: right;">21</td>
-<td style="text-align: right;">207</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;"><code>0 / 16</code></td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">60</td>
+<td><code>HARP 338</code> (NOAA 11145)</td>
+<td><code>2011-01-16 00:00</code></td>
+<td style="text-align: right;"><code>+0.0691</code></td>
+<td style="text-align: right;"><code>1.86</code></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Key caveats on this estimate:</strong>
-- <strong>Confined to 2010–2012 in our sample</strong> (zero hits in <code>571</code> HARPs across <code>2013–2026</code>), though the <strong>exact end date inside 2012–2013 has not yet been determined</strong>.
-- <strong>Wide uncertainty on slot failure rate:</strong>
-  - Any HARP in 2010–2012: <strong><code>6 / 346 = 1.73%</code></strong> (95% Wilson CI: <code>0.80%–3.73%</code>).
-  - Dates with ≥ 1 affected HARP (numbered or unnumbered): <strong><code>6 / 32 = 18.75%</code></strong> (95% Wilson CI: <code>8.89%–35.31%</code>).
-  - <strong>Numbered-HARP slots failed</strong> (the subset SSC processes): <strong><code>1 / 31 = 3.23%</code></strong> (95% Wilson CI: <code>0.57%–16.19%</code>). Applied crudely to the <code>117,120</code> 12-minute slots in May 2010–December 2012 (<code>16.1%</code> of the <code>726,960</code>-slot 2010–2026 archive), this suggests <strong>~700 to ~19,000 affected slots</strong> (~<strong>0.1%–2.6%</strong> of the full 16.6-year run). Treat this only as an order-of-magnitude bound until the exact count is measured from the completed catalogue's <code>coverage.parquet</code>.
-- <strong><code>LON_MIN = NaN</code> is correlated, not diagnostic:</strong> Every <code>0.069°</code> record in the census (<code>6 / 6</code>) had <code>LON_MIN = NaN</code>, but <code>98</code> normal 2010–2012 HARPs also had <code>LON_MIN = NaN</code> with clean geometry (<code>&lt; 0.5 px</code>).
-- <strong>Separate observation not yet diagnosed:</strong> On <code>2010-05-11</code>, <code>hmi.ic_45s</code> reported <code>CROTA2 ≈ 179.930°</code> while <code>hmi.Mharp_720s</code> reported <code>CROTA2 ≈ 180.083°</code> (<code>~0.153°</code> difference); SSC's WCS reprojection accounts for differing <code>CROTA2</code> values between continuum and HARP series.</p>
-<h2 id="impact-on-downstream-analyses">Impact on downstream analyses<a class="headerlink" href="#impact-on-downstream-analyses" title="Permanent link">&para;</a></h2>
+<p><em>(Checks 12 minutes earlier or later read <code>0.0000°</code> / <code>&lt; 0.002 px</code>.)</em></p>
+<h2 id="what-to-do-when-using-the-catalogue">What to do when using the catalogue<a class="headerlink" href="#what-to-do-when-using-the-catalogue" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Affected slots remain explicitly marked <code>failed</code> (with <code>stage = "segmentation"</code>) in <code>coverage.parquet</code> and <code>catalog_metadata.json</code>.</li>
-<li><strong>Never treat these gaps as zero sunspots.</strong> Filter or report the <code>failed</code> count separately from <code>no_spots</code> when computing daily/monthly averages across 2010–2012.</li>
-<li>If a future audit confirms on downloaded FITS images that <code>header CROTA2</code> aligns the HARP bitmap accurately while <code>CRVAL1/2</code> is stale, only the affected 2010–2012 timestamps need to be reprocessed—and any such override should be documented and flagged explicitly.</li>
+<li><strong>Never treat <code>failed</code> slots as zero sunspots.</strong> Keep <code>failed</code> separate from <code>no_spots</code> when computing daily or monthly averages during 2010–2012.</li>
+<li>If a later visual check on downloaded images confirms the bitmaps are unaffected, only those specific 2010–2012 timestamps need to be reprocessed—with any override documented explicitly.</li>
 </ul>
 <hr />
-<p><strong>See also:</strong> <a href="../">Known issues</a> · <a href="../../KNOWN_ISSUES/">1. Readiness and general limitations</a> · <a href="../dark-umbra-dropout/">2. Dark-umbra U-Net dropout</a> · <a href="../magnetic-extrapolation/">3. Limitations of magnetic field extrapolation</a></p>
+<p><strong>See also:</strong> <a href="../">Known issues</a> · <a href="../../KNOWN_ISSUES/">1. Readiness and general limitations</a> · <a href="../dark-umbra-dropout/">2. Dark-umbra U-Net dropout</a> · <a href="../magnetic-extrapolation/">3. Limitations of magnetic field extrapolation</a> · <a href="../jsoc-export-limits/">5. JSOC bulk export limits and polling reliability</a></p>
 
 
 
