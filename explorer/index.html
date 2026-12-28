@@ -136,6 +136,34 @@
         </div>
       </section>
 
+      <section class="panel cutouts-panel" id="cutouts-panel" aria-label="Selected active region cutouts">
+        <div class="cutouts-head">
+          <div>
+            <h2 id="cutouts-title">Selected region</h2>
+            <p class="cutouts-sub mono" id="cutouts-subtitle">Largest group selected by default · click a region to change</p>
+          </div>
+        </div>
+        <div class="cutouts-grid">
+          <figure class="cutout" id="cutout-cont">
+            <div class="cutout-stage">
+              <img id="cutout-cont-img" alt="HMI continuum cutout of selected active region" />
+              <svg id="cutout-cont-svg" class="cutout-svg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet"></svg>
+              <div class="cutout-msg" id="cutout-cont-msg">Loading…</div>
+            </div>
+            <figcaption>HMI Continuum [18] · spots labelled by <span class="mono">spot_id</span> · <span id="cutout-cont-meta" class="mono">—</span></figcaption>
+          </figure>
+          <figure class="cutout" id="cutout-mag">
+            <div class="cutout-stage">
+              <img id="cutout-mag-img" alt="HMI magnetogram cutout of selected active region" />
+              <svg id="cutout-mag-svg" class="cutout-svg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet"></svg>
+              <div class="cutout-msg" id="cutout-mag-msg">Loading…</div>
+            </div>
+            <figcaption>HMI Magnetogram [19] · <span id="cutout-mag-meta" class="mono">—</span></figcaption>
+          </figure>
+        </div>
+        <p class="cutouts-note">Helioviewer PNGs are visual context only; labels are <span class="mono">whole_spot</span> centroids (<span class="mono">x_arcsec</span>, <span class="mono">y_arcsec</span>) from SSC, not contours. Imagery: SDO/HMI via Helioviewer.</p>
+      </section>
+
       <!-- Secondary column: Filters + Results Table -->
       <section class="panel data-panel" aria-label="Region filters and catalogue results">
         <details class="filters-box" id="filters-details" open>
