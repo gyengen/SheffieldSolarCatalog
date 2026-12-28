@@ -1,0 +1,85 @@
+# 3. Reading and querying
+
+> **Under development:** Examples below target the `Schema 2.5` Parquet layout used by `explorer/data/` (prototype) and the upcoming `catalog-v1.0` release.
+
+Before running statistics, keep two essential rules in mind (see [Data dictionary](../DATA_DICTIONARY.md)):
+
+1. **Avoid double-counting:** Each spot can have up to three masks (`whole_spot`, `umbra`, `penumbra_only`) across two channels (`continuum`, `magnetogram`). For spot counts and areas, filter to **`feature = 'whole_spot' AND obs_type = 'continuum'`**. Pair magnetogram measurements using **`feature_id`**.
+2. **Never treat gaps as zero:** Always check `coverage.parquet` for `missing_*`, `rejected_quality`, or `failed` slots (for example, see [4. Early-mission HMI HARP header rotation mismatch](../issues/mharp-header-rotation.md)).
+
+## DuckDB *(recommended for large archives)*
+
+DuckDB queries multiple Parquet shards directly from disk without loading the full archive into RAM—and exports filtered subsets straight to Excel-ready CSV:
+
+```python
+import duckdb
+
+# Query one NOAA active region across all shards
+df = duckdb.sql("""
+    SELECT time, noaa, harpnum, spot_id, area_msh, lat_deg, lon_deg, quality_flags
+    FROM 'ssc_catalog_v1.0/ssc_spots_*.parquet'
+    WHERE noaa = 13354
+      AND feature = 'whole_spot'
+      AND obs_type = 'continuum'
+    ORDER BY time, spot_id
+""").df()
+
+# Save a small filtered slice to Excel-ready CSV
+duckdb.sql("""
+    COPY (
+        SELECT time, noaa, harpnum, spot_id, area_msh, lat_deg, lon_deg, quality_flags
+        FROM 'ssc_catalog_v1.0/ssc_spots_*.parquet'
+        WHERE time >= TIMESTAMPTZ '2023-07-01 00:00:00+00'
+          AND time <  TIMESTAMPTZ '2023-07-02 00:00:00+00'
+          AND feature = 'whole_spot'
+          AND obs_type = 'continuum'
+        ORDER BY time, noaa, spot_id
+    ) TO 'ssc_2023-07-01_spots.csv' (HEADER, DELIMITER ',')
+""")
+```
+
+## PyArrow and pandas
+
+```python
+import pyarrow.dataset as ds
+
+dataset = ds.dataset("ssc_catalog_v1.0/ssc_spots_*.parquet", format="parquet")
+table = dataset.to_table(
+    columns=["time", "noaa", "harpnum", "area_msh", "lat_deg", "lon_deg"],
+    filter=(
+        (ds.field("noaa") == 13354)
+        & (ds.field("feature") == "whole_spot")
+        & (ds.field("obs_type") == "continuum")
+    ),
+)
+df = table.to_pandas()
+```
+
+*(To read only the compact group summaries without touching spot shards, load `regions_enriched.parquet` or `regions.parquet` directly with `pandas.read_parquet()`.)*
+
+## Polars *(lazy scan)*
+
+```python
+import polars as pl
+
+df = (
+    pl.scan_parquet("ssc_catalog_v1.0/ssc_spots_*.parquet")
+    .filter(
+        (pl.col("noaa") == 13354)
+        & (pl.col("feature") == "whole_spot")
+        & (pl.col("obs_type") == "continuum")
+    )
+    .select(["time", "noaa", "harpnum", "spot_id", "area_msh", "lat_deg", "lon_deg"])
+    .sort(["time", "spot_id"])
+    .collect()
+)
+```
+
+## Check observation coverage
+
+```python
+import pandas as pd
+
+cov = pd.read_parquet("ssc_catalog_v1.0/coverage.parquet")
+print(cov["status"].value_counts())
+```

@@ -1,0 +1,55 @@
+# 4. Versioning and release checks
+
+> **Under development:** Automated release checks are available now via `explorer/scripts/verify_catalogue.py`. No `catalog-v*` release has been published yet.
+
+## Separate tags inside the same repository
+
+Catalogue data releases are versioned **independently** of the `ssc` Python package, while staying inside `gyengen/SheffieldSolarCatalog`:
+
+| Release type | Git tag format | Triggers PyPI publish? |
+| --- | --- | --- |
+| Software (`ssc` library) | **`vX.Y.Z`** (e.g. `v0.4.1`) | Yes (`.github/workflows/release.yml` matches `v*`) |
+| Catalogue (Parquet archive) | **`catalog-vX.Y`** (e.g. `catalog-v1.0`) | **No** (completely isolated from `v*`) |
+
+## Catalogue version rules
+
+- **`catalog-v1.0`** — first complete public release of the 16.6-year, 12-minute SDO/HMI catalogue.
+- **Major bump (`catalog-v2.0`, `v3.0`, …)** — any **full rerun** (for example, a new segmentation model, changed measurement definition, new cadence, breaking schema change, or full reprocessing).
+- **Minor bump (`catalog-v1.1`, `v1.2`, …)** — a **small targeted fix** (for example, reprocessing specific missing/failed slots, regenerating `regions_enriched.parquet` or `manifest.json`, or fixing metadata). Each minor release records which shards changed and which stayed byte-identical.
+
+## Provenance stored in `manifest.json`
+
+Every release bundles a `manifest.json` recording:
+
+- `catalogue_version`, `schema_version`, `ssc_version`, `model_sha256`, `generated_utc`, `zenodo_doi`, and `data_base_url`
+- For each file: `name`, `role` (`spots`, `regions_enriched`, `regions`, `coverage`), `start_utc`, `end_utc`, `rows`, `row_groups`, `bytes`, and `sha256`
+
+## Automated release check (`verify_catalogue.py`)
+
+Before publishing any `catalog-v*` release (on HPC right after merging shards, and when checking a downloaded archive), run:
+
+```bash
+python3 explorer/scripts/verify_catalogue.py \
+  --dir /path/to/catalogue_release \
+  --expected-version catalog-v1.0 \
+  --cadence-min 12 \
+  --strict-release
+```
+
+For minor updates (`catalog-v1.1`, …), pass `--compare-manifest /path/to/previous/manifest.json` to report byte-identical, changed, added, and removed files.
+
+### What it verifies
+
+1. **Manifest and integrity:** Required metadata present, every listed file exists, exact `bytes` and `sha256` match, and no stray unlisted `.parquet` files sit in the release directory.
+2. **Parquet format and schema:** `zstd` compression, required `Schema 2.5` columns and Arrow types (`timestamp[us, tz=UTC]` for `time`), and zero nulls in core ID columns (`spot_key`, `feature_id`, `time`, `noaa`, `harpnum`, `obs_type`, `feature`).
+3. **Ordering, uniqueness, and repository limits:** Non-decreasing `time` within and across consecutive shards, zero duplicate `spot_key` values (optional `--skip-dup-keys` for low-RAM checks), every shard `< 2 GiB` (GitHub Releases cap), and total archive size/count within Zenodo's `50 GB / 100 files` limit.
+4. **Coverage and physical sanity:** Non-negative `area_msh`, `lat_deg ∈ [-90, 90]`, `lon_deg ∈ [0, 360)`, `mu ∈ [0, 1]`, and (in `--strict-release` mode) zero `pending` rows in `coverage.parquet` and complete slot coverage when `--cadence-min` is given.
+5. **Version and diff check:** Asserts `catalogue_version` matches `--expected-version`, and diffs checksums against a previous `manifest.json` when supplied.
+
+*(Exit code `0` means all checks passed; non-zero means at least one check failed.)*
+
+## Release history
+
+| Version | Status | Notes |
+| --- | --- | --- |
+| `catalog-v1.0` | *In production* | Initial 16.6-year, 12-minute SDO/HMI release (May 2010 – December 2026). |
