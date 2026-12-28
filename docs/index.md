@@ -77,6 +77,7 @@ hide: [navigation, toc]
 <div class="routes">
 <a href="start/"><strong>Getting started</strong>Install SSC and the model, verify your setup, and run your first examples.</a>
 <a href="guide/"><strong>Research workflow</strong>Process HMI observations, analyse a time series and reproduce your research.</a>
+<a href="catalogue/"><strong>Catalogue</strong><span>Under development</span> Contents, downloads, Parquet querying, versioning, and release checks.</a>
 <a href="gallery/"><strong>Case studies</strong>Compare SSC measurements with published findings and explore magnetic field modelling.</a>
 <a href="science/"><strong>Scientific methods</strong>Follow the image alignment, segmentation and measurement calculations.</a>
 <a href="api/"><strong>Python API</strong>Find public functions, classes, signatures and worked examples.</a>

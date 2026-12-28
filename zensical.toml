@@ -28,6 +28,13 @@ nav = [
     { "7. Example workflow" = "gallery/01_catalogue.ipynb" },
     { "8. Running on HPC and Slurm" = "guide/hpc.md" }
   ] },
+  { Catalogue = [
+    { "Overview" = "catalogue/index.md" },
+    { "1. Contents and shard layout" = "catalogue/contents.md" },
+    { "2. Formats and downloads" = "catalogue/download.md" },
+    { "3. Reading and querying" = "catalogue/reading.md" },
+    { "4. Versioning and release checks" = "catalogue/versioning.md" }
+  ] },
   { "Case studies" = [
     { "Overview" = "gallery/index.md" },
     { "1. Two solar cycles: Butterfly diagram, Hale’s law, and Joy’s law" = "gallery/solar-cycles.md" },

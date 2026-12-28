@@ -1,61 +1,50 @@
 # 8. Running SSC on HPC and Slurm
 
-Practical guide for generating multi-year SDO/HMI catalogues on a shared Slurm cluster, based on December 2026 runs on the University of Sheffield's **Stanage** HPC.
+A general guide for running multi-year SDO/HMI catalogues on a shared Slurm cluster.
 
-> **Start with a small pilot.** Run a single 24-slot CPU job first to verify your environment, JSOC access, timings, and `cat.verify()` before submitting a full array. See [5. JSOC bulk export limits and polling reliability](../issues/jsoc-export-limits.md) for the upstream download rules.
+> **Start with a small pilot.** Run a single short job first to measure runtime per slot, scratch disk usage, and output size on your own hardware, and confirm `cat.verify()` passes before submitting a large array. See [5. JSOC bulk export limits and polling reliability](../issues/jsoc-export-limits.md) for upstream download constraints.
 
 ## 1. Environment setup
 
-1. **Build your environment on the target CPU architecture.** Clusters often mix architectures (e.g. Intel Ice Lake CPU nodes vs AMD Zen 3 GPU nodes) with separate module trees. Load modules and build your virtualenv on the same node type your batch jobs will use.
-2. **Keep `$HOME` lean.** Store only the Python environment and cached U-Net weights (`unet_model.pth`) in `$HOME`. Put temporary FITS downloads and per-chunk outputs on scratch storage.
-3. **Check worker internet access once** before submitting:
+1. **Build your environment on the target node architecture.** Shared clusters often mix CPU architectures across partitions with separate module trees. Load modules and create your virtual environment on the same node type your batch jobs will run on.
+2. **Keep `$HOME` lean.** Store only the Python environment and cached model weights (`unet_model.pth`) in `$HOME`. Place temporary FITS downloads and per-chunk outputs on scratch storage.
+3. **Verify worker access once** before submitting:
 
 ```bash
 curl -sI https://jsoc.stanford.edu | head -n 5
 ssc doctor
 ```
 
-4. **Submit from a clean login shell.** Reset the environment at the top of your job script (`module purge`, unset `VIRTUAL_ENV`, `PYTHONHOME`, `PYTHONPATH`, reset `PATH`) so an interactive session on another node architecture cannot leak incompatible binaries and cause `Illegal instruction` crashes.
+4. **Submit from a clean login shell.** Reset the environment at the top of your job script (`module purge`, unset `VIRTUAL_ENV`, `PYTHONHOME`, `PYTHONPATH`, reset `PATH`) so interactive settings from another node type cannot leak into batch jobs.
 
-## 2. Why CPU arrays beat shared GPUs for JSOC runs
+## 2. Choosing between CPU arrays and GPUs
 
-From a **24-slot CPU pilot** (`2023-07-01 00:00–04:48 UTC`, `cadence=12`, `batch_size=24`, `export_method="url-tar"`, 8 cores, `16G` RAM):
+The better choice depends on your cluster's queues and whether your job is **download-bound** or **compute-bound**:
 
-| Metric | Measured value | Notes |
-| --- | ---: | --- |
-| Slots completed | `24 / 24` (`0` gaps) | `verify()["ok"] == True`, `0` NaNs in area/flux |
-| Total wall time | `1837.3 s` (`76.55 s/slot`) | Includes JSOC wait and transfer |
-| `prepare_and_align` | `204.0 s` (`8.50 s/slot`) | Nested inside `segmentation` |
-| `inference` (CPU U-Net) | `1115.9 s` (`46.50 s/slot`) | 60.7% of wall time (nested in `segmentation`) |
-| `segmentation` (total) | `1336.7 s` (`55.70 s/slot`) | Includes `prepare_and_align` + `inference` |
-| `measure` | `104.8 s` (`4.37 s/slot`) | 69 columns + active-region totals |
-| JSOC + overhead | `377.2 s` (`15.72 s/slot`) | Dominates at scale under rate limits |
-| Temporary `raw/` FITS | `770.6 MiB` (`32.1 MiB/slot`) | Deleted per chunk after verification |
-| Output `catalog.parquet` | `1.2 MiB` (`51.2 KiB/slot`) | 69 cols, Zstd (`regions.parquet`: `11 KiB`) |
+- **CPU arrays** are a practical option when pulling data directly from JSOC, where remote export limits—rather than local inference speed—often cap overall throughput. On shared clusters, CPU partitions also tend to have shorter queue waits and fewer environment mismatches across node types.
+- **GPUs** are a better fit when observations are already staged locally, when processing large offline archives, or when your cluster offers reliable, low-wait GPU access.
 
-*(A shared A100 GPU pilot was stopped before completion due to queue waits, CPU/GPU architecture mismatches, and per-user GPU limits—no GPU speedup is claimed.)*
-
-When pulling from JSOC directly, **download limits set the total runtime**, not raw compute speed. CPU array tasks start promptly, avoid GPU queues, and easily keep up with JSOC.
+Measure both options on a small pilot on your target cluster before committing to a full-scale run (see [Performance](../performance.md)).
 
 ## 3. Chunks, `batch_size`, and output formats
 
-- **Chunk size (one array task per chunk):** Split long time ranges into equal chunks that fit comfortably inside your cluster's walltime. For example, `2010-05-01` → `2026-12-01` (`6,058` days, `726,960` slots at 12-min cadence) splits into **606 tasks of 10 days (`1,200` slots)** each (~20 h compute + wait time; allow **`48 h`** walltime).
-- **`export_method="url-tar"` + `batch_size=120` *(SSC `0.4.1+`)*:** Packages each export into one temporary `.tar` archive (validated and removed automatically after atomic extraction). At 12-min cadence, `batch_size=120` fetches **1 full day per export** per series (`continuum`, `magnetogram`, `harp`). Both options are transport-only and excluded from `ssc-plan-1` recipes.
-- **Polling defaults:** `poll_seconds=15` and `max_wait_polls=160` allow up to 40 min per export. SSC `0.4.1` retries brief status-check timeouts automatically.
-- **Use `formats=("parquet",)` for large catalogue runs:** Native Zstd Parquet ([`ssc/parquet.py`](../../ssc/parquet.py)) streams in 4,096-row batches with fixed column types. Extrapolating from the active-Sun pilot (`51.2 KiB/slot`), 16.6 years at 12-min cadence is roughly **17–34 GiB** *(estimate only—depends on solar-cycle activity)*.
-- **Avoid `formats=("fits",)` at high cadence:** Uncompressed `float64` cutouts produce tens of terabytes and millions of files. Run cutouts separately at daily cadence if needed.
-- **Clean up `raw/` safely:** Only delete a chunk's temporary `raw/` directory after confirming `execution == "finished"` **and** `verify()["ok"] is True`. Natural HMI gaps (e.g. eclipses) still finish cleanly.
+- **Chunk size (one array task per chunk):** Split long time ranges into equal chunks that fit comfortably inside your cluster's walltime limit, leaving headroom for remote download waits and retries. Smaller chunks finish earlier for spot-checking and reduce wasted work if a job is interrupted.
+- **`export_method="url-tar"` and `batch_size` *(SSC `0.4.1+`)*:** Packages each export window into a single temporary `.tar` archive (validated and removed automatically after extraction). Larger `batch_size` values reduce request overhead—for example, `batch_size=120` covers one full day per export at 12-minute cadence. Both options affect transport only and are excluded from `ssc-plan-1` recipes.
+- **Polling settings:** `poll_seconds` and `max_wait_polls` control how long SSC waits for each export (e.g. `poll_seconds=15`, `max_wait_polls=160` gives up to 40 minutes). SSC `0.4.1` retries brief status-check timeouts automatically.
+- **Output format:** Prefer `formats=("parquet",)` for large catalogue-only runs. Native Zstd Parquet ([`ssc/parquet.py`](../../ssc/parquet.py)) streams in 4,096-row batches with fixed column types and compact disk usage. Avoid `formats=("fits",)` for high-cadence multi-year runs, as full-precision cutouts grow very large in both disk space and file count; if cutouts are needed, consider a separate lower-cadence run.
+- **Measure before extrapolating:** Catalogue size varies strongly with solar-cycle activity and active-region count. Estimate total storage from your own pilot across representative quiet and active periods.
+- **Clean up `raw/` safely:** Only delete a chunk's temporary FITS directory after confirming both `summary["execution"] == "finished"` and `verify()["ok"] is True`. Natural data gaps (such as eclipses) still allow a chunk to finish cleanly.
 
 ## 4. Two-file Slurm setup
 
-Keep job submission and Python logic in **two separate files** instead of embedding Python inside a shell heredoc.
+Keep job submission and Python logic in **two separate files** rather than embedding Python inside a shell heredoc.
 
 ### File 1: `run_chunk.py`
 
-Processes one 10-day chunk using SSC's public API, saves `coverage.parquet`, writes a `DONE` marker, and deletes temporary FITS files only after verification:
+Processes one time chunk using SSC's public API, exports `coverage.parquet`, writes a `DONE` marker, and deletes temporary FITS files only after verification:
 
 ```python
-"""Run one 10-day SSC catalogue chunk on a Slurm array worker."""
+"""Run one SSC catalogue chunk on a Slurm array worker."""
 
 import json
 import os
@@ -66,9 +55,9 @@ from pathlib import Path
 
 import ssc
 
-BASE = Path("<SCRATCH_DIR>/ssc_12m")
-ORIGIN = datetime(2010, 5, 1)
-MISSION_END = datetime(2026, 12, 1)
+BASE = Path("<SCRATCH_DIR>/ssc_run")
+ORIGIN = datetime(2023, 7, 1)  # Replace with your start date (UTC)
+MISSION_END = datetime(2023, 8, 1)  # Replace with your end date (UTC, exclusive)
 CHUNK_DAYS = 10
 
 
@@ -124,27 +113,27 @@ if __name__ == "__main__":
 
 ### File 2: `submit_ssc.sh`
 
-Thin Slurm wrapper that resets the environment, activates your virtualenv, and calls `run_chunk.py`:
+Thin Slurm wrapper that resets the environment, activates your virtual environment, and calls `run_chunk.py`:
 
 ```bash
 #!/bin/bash
-#SBATCH --job-name=ssc-12m
+#SBATCH --job-name=ssc-catalog
 #SBATCH --partition=<PARTITION>
-#SBATCH --array=1-606%24
-#SBATCH --cpus-per-task=8
-#SBATCH --mem=16G
-#SBATCH --time=48:00:00
-#SBATCH --output=<SCRATCH_DIR>/ssc_12m/logs/chunk_%a-%A.out
+#SBATCH --array=1-<N_CHUNKS>%<MAX_CONCURRENT>
+#SBATCH --cpus-per-task=<CPUS>
+#SBATCH --mem=<MEM>
+#SBATCH --time=<WALLTIME>
+#SBATCH --output=<SCRATCH_DIR>/ssc_run/logs/chunk_%a-%A.out
 
 set -euo pipefail
 module purge || true
 unset VIRTUAL_ENV PYTHONHOME PYTHONPATH
 export PATH="/usr/local/bin:/usr/bin:/bin"
 
-module load Python/3.12.3-GCCcore-13.3.0
+module load <PYTHON_MODULE>
 source <VENV_PATH>/bin/activate
 
-export OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 MKL_NUM_THREADS=8
+export OMP_NUM_THREADS=<CPUS> OPENBLAS_NUM_THREADS=<CPUS> MKL_NUM_THREADS=<CPUS>
 export JSOC_EMAIL=<YOUR_JSOC_EMAIL>
 
 python <SCRIPT_DIR>/run_chunk.py
@@ -152,29 +141,29 @@ python <SCRIPT_DIR>/run_chunk.py
 
 ### Coordinating JSOC downloads across array workers *(concept)*
 
-Because JSOC can restrict an email address to **one pending export at a time** (see [5. JSOC bulk export limits](../issues/jsoc-export-limits.md)), running the script above across many nodes without coordination will hit `status=7` errors. In practice, add a small download coordinator with three simple rules:
+When multiple array tasks pull from JSOC under the same email address, uncoordinated requests can hit `status=7` pending-export limits (see [5. JSOC bulk export limits and polling reliability](../issues/jsoc-export-limits.md)). For large online runs, add a lightweight download coordinator following three principles:
 
-1. **One active download slot per email:** Guard exports across workers with a shared lock file on your parallel scratch filesystem (verify it supports POSIX locking first) so workers queue politely instead of colliding.
-2. **Retry each series individually:** Each day fetches `continuum`, `magnetogram`, and `harp` in order. If a later series fails (`status=7`, incomplete download, or network timeout), keep the completed ones on disk and retry **only the missing series** with exponential backoff—never restart the whole day from scratch.
-3. **Keep concurrency matched to downloads:** Check how many days finish downloading per hour after the first 1–2 hours, and set `--array=...%N` so workers stay productive without leaving idle jobs parked in the queue.
+1. **Limit active exports per email:** Use a shared lock on scratch storage (confirm your filesystem supports locking first) so workers take turns rather than colliding.
+2. **Retry each series individually:** Each window fetches `continuum`, `magnetogram`, and `harp`. If a later series fails (`status=7`, incomplete download, or timeout), keep completed series on disk and retry only the missing one with backoff.
+3. **Match concurrency to download throughput:** Observe how many days arrive per hour once the array settles, and tune `<MAX_CONCURRENT>` so workers stay busy without sitting idle in a lock queue.
 
-*(Implementation note: per-series locking is currently done outside SSC's public API; keep such wrappers small and separate from `run_chunk.py`, and always keep `resume=True` so interrupted chunks keep finished work.)*
+*(Implementation note: per-series locking is currently outside SSC's public API. Keep any coordinator small and separate from `run_chunk.py`, and always keep `resume=True` so interrupted jobs retain finished work.)*
 
 ## 5. Submit, monitor, and recover
 
-Submit from a **clean login shell** (test one chunk first before launching the full array):
+Submit from a **clean login shell**, starting with one chunk as a smoke test:
 
 ```bash
-mkdir -p <SCRATCH_DIR>/ssc_12m/logs
-sbatch --array=1 --time=02:00:00 submit_ssc.sh   # quick single-chunk smoke test
+mkdir -p <SCRATCH_DIR>/ssc_run/logs
+sbatch --array=1 --time=02:00:00 submit_ssc.sh   # single-chunk smoke test
 sbatch submit_ssc.sh                             # full array
 ```
 
-Check queue state, completed chunks, and efficiency:
+Monitor queue state, finished chunks, and resource efficiency:
 
 ```bash
 squeue --me -h -o "%t" | sort | uniq -c
-ls <SCRATCH_DIR>/ssc_12m/chunks/*/out/DONE 2>/dev/null | wc -l
+ls <SCRATCH_DIR>/ssc_run/chunks/*/out/DONE 2>/dev/null | wc -l
 seff <JOBID>_1
 sacct -j <JOBID> --format=JobID,State,Elapsed,TotalCPU,AllocCPUS,MaxRSS -P | head -n 20
 ```
@@ -182,19 +171,19 @@ sacct -j <JOBID> --format=JobID,State,Elapsed,TotalCPU,AllocCPUS,MaxRSS -P | hea
 Re-submit only failed or timed-out chunk IDs (`DONE` skips finished chunks; `resume=True` preserves committed slots):
 
 ```bash
-sbatch --array=16,42,108 submit_ssc.sh
+sbatch --array=<FAILED_IDS> submit_ssc.sh
 ```
 
-*(Note: after a restart with `resume=True`, SSC re-checks previously `failed` or missing single slots before moving on to remaining full-day batches—short `0`- or `1`-file checks around solar eclipses or known early-mission issues are normal.)*
+*(After a restart with `resume=True`, SSC may re-check previously failed or missing individual slots before advancing to remaining full batches.)*
 
 ## 6. Merging chunks into publishable shards
 
-Slurm array tasks finish **out of order**. Once every chunk has a `DONE` flag and `coverage.parquet` is checked:
+Slurm array tasks finish **out of order**. Once every chunk has a `DONE` flag and `coverage.parquet` has been checked:
 
 - Merge chunks **chronologically**, sorting within each chunk by `(time, feature_id, obs_type)`.
-- Write **`~1 GiB` Zstd Parquet shards** (`ssc_spots_0001.parquet`, …) with modest row groups (e.g. `50k–100k` rows) for fast remote range queries. This fits under both **GitHub Releases' 2 GiB/file** limit and **Zenodo's 50 GB / 100 files** archival limit.
-- Store `regions.parquet`, `coverage.parquet`, and a **`manifest.json`** (SHA-256 checksums, UTC bounds, row counts, byte sizes, SSC version, and model SHA-256) alongside the shards.
-- Scratch storage is typically **not backed up**—archive final shards to persistent storage, Zenodo (canonical DOI), and/or GitHub Releases promptly.
+- Split large tables into **equal-sized Zstd Parquet shards** (check your target repository's current per-file and total-record limits before choosing shard size). Using modest row groups (e.g. `50k–100k` rows) improves HTTP range-query pruning for remote tools such as DuckDB or PyArrow.
+- Keep `regions.parquet`, `coverage.parquet`, and a **`manifest.json`** (checksums, UTC bounds, row counts, byte sizes, SSC version, and model digest) alongside the shards.
+- Scratch storage is typically **not backed up**—copy final merged outputs to persistent storage and an archival repository promptly.
 
 ---
 
