@@ -24,7 +24,7 @@ The better choice depends on your cluster's queues and whether your job is **dow
 - **CPU arrays** are a practical option when pulling data directly from JSOC, where remote export limits—rather than local inference speed—often cap overall throughput. On shared clusters, CPU partitions also tend to have shorter queue waits and fewer environment mismatches across node types.
 - **GPUs** are a better fit when observations are already staged locally, when processing large offline archives, or when your cluster offers reliable, low-wait GPU access.
 
-Measure both options on a small pilot on your target cluster before committing to a full-scale run (see [Performance](../performance.md)).
+Measure both options on a small pilot on your target cluster before committing to a full-scale run (see [Performance](../performance/index.md)).
 
 ## 3. Chunks, `batch_size`, and output formats
 

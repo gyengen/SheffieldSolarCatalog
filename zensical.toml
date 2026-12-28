@@ -85,7 +85,12 @@ nav = [
     { "4. Early-mission HMI HARP header rotation mismatch" = "issues/mharp-header-rotation.md" },
     { "5. JSOC bulk export limits and polling reliability" = "issues/jsoc-export-limits.md" }
   ] },
-  { Performance = "performance.md" },
+  { Performance = [
+    { "Overview" = "performance/index.md" },
+    { "1. Full-resolution HMI timing (CPU)" = "performance/real-hmi.md" },
+    { "2. Controlled benchmarks" = "performance/benchmarks.md" },
+    { "3. Estimate runtime and profile" = "performance/profiling.md" }
+  ] },
   { "AI and Scientific Integrity" = [
     { "Overview" = "ai/index.md" },
     { "1. Scientific software in the AI era" = "ai/software.md" },
