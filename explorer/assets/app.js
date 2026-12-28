@@ -36,6 +36,44 @@ const COVERAGE_LABELS = {
   pending: "Processing did not reach a final decision",
 };
 
+// Spot-level column selector (Schema 2.5 measurement rows; see DATA_DICTIONARY.md).
+const DEFAULT_SPOT_COLS = [
+  "spot_id", "area_msh", "x_arcsec", "y_arcsec", "lat_deg", "lon_deg", "mu",
+  "umbra_count", "circularity", "intensity_contrast", "unsigned_flux_mx", "quality_flags",
+];
+// Always queried (cutout leader labels + hover), even if not displayed.
+const REQUIRED_SPOT_COLS = ["spot_id", "x_arcsec", "y_arcsec", "area_msh", "mu"];
+const SPOT_COLS_STORAGE_KEY = "ssc-explorer-spot-cols";
+const SPOT_COL_CATEGORIES = [
+  ["Identifiers & provenance", ["spot_id", "parent_spot_id", "spot_key", "feature_id", "time", "noaa", "harpnum", "feature", "obs_type", "quantity", "unit", "area_method"]],
+  ["Position & geometry", ["x_arcsec", "y_arcsec", "r_arcsec", "theta_deg", "lat_deg", "lon_deg", "lcm_deg", "mu", "limb_distance_arcsec", "x_px", "y_px"]],
+  ["Area & size", ["area_msh", "area_deg2", "area_km2", "spherical_area_msh", "spherical_area_deg2", "spherical_area_km2", "diameter_km", "n_pixels", "n_valid", "valid_fraction", "area_disagreement"]],
+  ["Morphology", ["umbra_count", "has_umbra", "umbra_fraction", "circularity", "eccentricity", "orientation_deg", "solidity", "convexity", "perimeter_px", "touches_boundary"]],
+  ["Intensity statistics", ["intensity_contrast", "mean", "min", "max", "std", "sum", "background_intensity", "boundary_intensity", "intensity_skewness", "intensity_excess_kurtosis"]],
+  ["Magnetic (experimental)", ["unsigned_flux_mx", "signed_flux_mx", "positive_flux_mx", "negative_flux_mx", "flux_imbalance", "flux_valid_fraction", "boundary_field_g", "field_skewness", "field_excess_kurtosis", "magnetic_x_px", "magnetic_y_px", "centroid_offset_px"]],
+  ["Model & quality", ["quality_flags", "nn_mean_probability", "nn_boundary_probability"]],
+];
+const SPOT_COL_OPEN_GROUPS = 3; // first N categories expanded by default
+const SPOT_INT_COLS = new Set([
+  "spot_id", "parent_spot_id", "noaa", "harpnum", "umbra_count", "n_pixels", "n_valid",
+]);
+const SPOT_BOOL_COLS = new Set(["has_umbra", "touches_boundary"]);
+
+function spotColUnit(col) {
+  if (col === "area_msh" || col === "spherical_area_msh") return "MSH";
+  if (col.endsWith("_arcsec")) return "″";
+  if (col.endsWith("_deg2")) return "deg²";
+  if (col.endsWith("_deg")) return "°";
+  if (col.endsWith("_km2")) return "km²";
+  if (col.endsWith("_km")) return "km";
+  if (col.endsWith("_mx")) return "Mx";
+  if (col.endsWith("_g")) return "G";
+  if (col.endsWith("_px")) return "px";
+  if (col === "n_pixels" || col === "n_valid") return "px";
+  if (col === "time") return "UTC";
+  return "";
+}
+
 const state = {
   manifestUrl: null,
   manifest: null,
@@ -66,6 +104,9 @@ const state = {
   lastWhereSql: "1 = 1",
   lastRegionSql: "",
   hasMagnetogramMean: false,
+  spotColumns: [], // [{ name, type }] discovered from the spot shard schema
+  selectedSpotCols: new Set(DEFAULT_SPOT_COLS),
+  spotColsTimer: null,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -1342,22 +1383,259 @@ function findMatchingSpotShards(isoUtc) {
   });
 }
 
+async function discoverSpotColumns() {
+  const first = state.files.spots[0];
+  let cols = [];
+  if (first) {
+    try {
+      const rows = await runQuery(`DESCRIBE SELECT * FROM ${sqlString(first.name)}`);
+      cols = rows.map((r) => ({ name: String(r.column_name), type: String(r.column_type || "") }));
+    } catch (err) {
+      console.warn("Spot schema discovery failed; falling back to the Schema 2.5 column list.", err);
+    }
+  }
+  if (!cols.length) {
+    cols = SPOT_COL_CATEGORIES.flatMap(([, list]) => list).map((name) => ({ name, type: "" }));
+  }
+  state.spotColumns = cols;
+
+  const available = new Set(cols.map((c) => c.name));
+  let saved = null;
+  try {
+    saved = JSON.parse(localStorage.getItem(SPOT_COLS_STORAGE_KEY) || "null");
+  } catch { /* ignore corrupt storage */ }
+  const initial = Array.isArray(saved) ? saved : DEFAULT_SPOT_COLS;
+  state.selectedSpotCols = new Set(initial.filter((c) => available.has(c)));
+  if (available.has("spot_id")) state.selectedSpotCols.add("spot_id");
+  renderFeatureSelector();
+}
+
+function spotColumnGroups() {
+  const available = new Map(state.spotColumns.map((c) => [c.name, c]));
+  const seen = new Set();
+  const groups = [];
+  for (const [title, list] of SPOT_COL_CATEGORIES) {
+    const cols = list.filter((c) => available.has(c));
+    cols.forEach((c) => seen.add(c));
+    if (cols.length) groups.push({ title, cols });
+  }
+  const other = state.spotColumns.map((c) => c.name).filter((c) => !seen.has(c));
+  if (other.length) groups.push({ title: "Other", cols: other });
+  return groups;
+}
+
+function orderedSelectedSpotCols() {
+  return spotColumnGroups().flatMap((g) => g.cols).filter((c) => state.selectedSpotCols.has(c));
+}
+
+function spotColType(col) {
+  return state.spotColumns.find((c) => c.name === col)?.type || "";
+}
+
+function isNumericSpotCol(col) {
+  const t = spotColType(col).toUpperCase();
+  if (t) return /INT|DOUBLE|FLOAT|DECIMAL|REAL|NUMERIC/.test(t);
+  return !["spot_key", "feature_id", "time", "feature", "obs_type", "quantity", "unit", "area_method", "quality_flags"].includes(col);
+}
+
+function renderFeatureSelector() {
+  const host = $("feature-groups");
+  const groups = spotColumnGroups();
+  if (!groups.length) {
+    host.innerHTML = `<p class="feature-empty">No spot shard columns available.</p>`;
+    $("feature-count").textContent = "—";
+    return;
+  }
+  host.innerHTML = groups
+    .map((g, i) => {
+      const chips = g.cols
+        .map((c) => {
+          const on = state.selectedSpotCols.has(c);
+          const locked = c === "spot_id";
+          const unit = spotColUnit(c);
+          const type = spotColType(c);
+          return `<label class="feature-chip${on ? " is-on" : ""}${locked ? " is-locked" : ""}" data-col="${escapeHtml(c)}" title="${escapeHtml(c)}${type ? ` · ${escapeHtml(type)}` : ""}${locked ? " · always shown" : ""}">
+            <input type="checkbox" value="${escapeHtml(c)}"${on ? " checked" : ""}${locked ? " disabled" : ""} />
+            <span class="mono">${escapeHtml(c)}</span>${unit ? `<span class="unit">${escapeHtml(unit)}</span>` : ""}
+          </label>`;
+        })
+        .join("");
+      return `<details class="feature-group" data-group="${escapeHtml(g.title)}"${i < SPOT_COL_OPEN_GROUPS ? " open" : ""}>
+        <summary>
+          <span class="feature-group-title">${escapeHtml(g.title)}</span>
+          <span class="feature-group-count mono"></span>
+          <button type="button" class="feature-group-toggle" data-action="toggle-group">All</button>
+        </summary>
+        <div class="feature-chips">${chips}</div>
+      </details>`;
+    })
+    .join("");
+  updateFeatureCounts();
+  applyFeatureSearch();
+}
+
+function updateFeatureCounts() {
+  const host = $("feature-groups");
+  host.querySelectorAll(".feature-chip").forEach((chip) => {
+    const on = state.selectedSpotCols.has(chip.dataset.col);
+    chip.classList.toggle("is-on", on);
+    const input = chip.querySelector("input");
+    if (input) input.checked = on;
+  });
+  host.querySelectorAll(".feature-group").forEach((grp) => {
+    const cols = [...grp.querySelectorAll(".feature-chip")].map((c) => c.dataset.col);
+    const n = cols.filter((c) => state.selectedSpotCols.has(c)).length;
+    grp.querySelector(".feature-group-count").textContent = `${n}/${cols.length}`;
+    const allOn = cols.filter((c) => c !== "spot_id").every((c) => state.selectedSpotCols.has(c));
+    grp.querySelector(".feature-group-toggle").textContent = allOn ? "None" : "All";
+  });
+  $("feature-count").textContent = `${state.selectedSpotCols.size} / ${state.spotColumns.length} columns`;
+}
+
+function applyFeatureSearch() {
+  const q = ($("feature-search").value || "").trim().toLowerCase();
+  $("feature-groups").querySelectorAll(".feature-group").forEach((grp) => {
+    let visible = 0;
+    grp.querySelectorAll(".feature-chip").forEach((chip) => {
+      const match = !q || chip.dataset.col.toLowerCase().includes(q) || grp.dataset.group.toLowerCase().includes(q);
+      chip.hidden = !match;
+      if (match) visible++;
+    });
+    grp.hidden = visible === 0;
+    if (q && visible) grp.open = true;
+  });
+}
+
+function setSelectedSpotCols(cols) {
+  const available = new Set(state.spotColumns.map((c) => c.name));
+  state.selectedSpotCols = new Set(cols.filter((c) => available.has(c)));
+  if (available.has("spot_id")) state.selectedSpotCols.add("spot_id");
+  onSpotColsChanged();
+}
+
+function onSpotColsChanged() {
+  try {
+    localStorage.setItem(SPOT_COLS_STORAGE_KEY, JSON.stringify(orderedSelectedSpotCols()));
+  } catch { /* storage may be unavailable */ }
+  updateFeatureCounts();
+  renderSpotTableHead();
+  clearTimeout(state.spotColsTimer);
+  state.spotColsTimer = setTimeout(() => {
+    if (state.selectedRegion) loadSpotDrilldown();
+    else renderSpotTableBody();
+  }, 300);
+}
+
+function renderSpotTableHead() {
+  const cols = orderedSelectedSpotCols();
+  $("spots-thead").innerHTML = `<tr>${cols
+    .map((c) => {
+      const unit = spotColUnit(c);
+      const exp = c.endsWith("_mx") || c.startsWith("field_") || c === "boundary_field_g" || c === "flux_imbalance" || c === "flux_valid_fraction" || c.startsWith("magnetic_") || c === "centroid_offset_px";
+      return `<th class="${isNumericSpotCol(c) ? "num" : ""}" title="${escapeHtml(spotColType(c) || c)}${exp ? " · experimental magnetic quantity" : ""}"><span class="no-upper mono">${escapeHtml(c)}${exp ? "*" : ""}</span>${unit ? `<span class="col-unit">${escapeHtml(unit)}</span>` : ""}</th>`;
+    })
+    .join("")}</tr>`;
+}
+
+function fmtSpotNumber(n) {
+  if (n === 0) return "0";
+  const a = Math.abs(n);
+  if (a >= 1e5 || a < 1e-3) return n.toExponential(2);
+  if (Number.isInteger(n) && a < 1e5) return String(n);
+  return Number(n.toPrecision(4)).toString();
+}
+
+function fmtSpotCell(col, v) {
+  if (col === "quality_flags") return v === null || v === undefined ? "—" : renderFlagChips(v);
+  if (v === null || v === undefined || (typeof v === "number" && !Number.isFinite(v))) return "—";
+  if (col === "time" || /TIMESTAMP|DATE/i.test(spotColType(col))) {
+    const d = v instanceof Date ? v : new Date(typeof v === "number" ? v : String(v));
+    return Number.isNaN(d.getTime()) ? escapeHtml(v) : d.toISOString().replace(".000Z", "Z");
+  }
+  if (typeof v === "boolean" || SPOT_BOOL_COLS.has(col)) {
+    return v === true || v === 1 || v === "true" ? "yes" : "no";
+  }
+  if (typeof v === "string") return escapeHtml(v);
+  const n = num(v);
+  if (n === null) return escapeHtml(v);
+  if (SPOT_INT_COLS.has(col) || /INT/i.test(spotColType(col))) return String(Math.round(n));
+  return fmtSpotNumber(n);
+}
+
+function spotCellCsv(col, v) {
+  if (v === null || v === undefined) return "";
+  let s;
+  if (col === "time" || /TIMESTAMP|DATE/i.test(spotColType(col))) {
+    const d = v instanceof Date ? v : new Date(typeof v === "number" ? v : String(v));
+    s = Number.isNaN(d.getTime()) ? String(v) : d.toISOString();
+  } else {
+    s = String(v);
+  }
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+function setSpotTableMessage(text) {
+  const span = Math.max(1, orderedSelectedSpotCols().length);
+  $("spots-tbody").innerHTML = `<tr><td colspan="${span}" class="table-empty">${escapeHtml(text)}</td></tr>`;
+}
+
+function renderSpotTableBody() {
+  const tbody = $("spots-tbody");
+  const rows = state.spotRows;
+  $("btn-export-spots").disabled = !rows.length;
+  if (!rows.length) return;
+  const cols = orderedSelectedSpotCols();
+  tbody.innerHTML = rows
+    .map(
+      (sp) => `<tr data-spot-id="${escapeHtml(sp.spot_id)}">${cols
+        .map((c) => `<td class="${isNumericSpotCol(c) ? "num" : ""}">${fmtSpotCell(c, sp[c])}</td>`)
+        .join("")}</tr>`
+    )
+    .join("");
+  tbody.querySelectorAll("tr[data-spot-id]").forEach((tr) => {
+    const spotId = tr.dataset.spotId;
+    tr.addEventListener("mouseenter", () => {
+      tr.classList.add("is-hot");
+      setSpotPinHot(spotId, true);
+    });
+    tr.addEventListener("mouseleave", () => {
+      tr.classList.remove("is-hot");
+      setSpotPinHot(spotId, false);
+    });
+  });
+}
+
+function exportSpotsCsv() {
+  const rows = state.spotRows;
+  const r = state.selectedRegion;
+  if (!rows.length || !r) return;
+  const cols = orderedSelectedSpotCols();
+  const lines = [cols.join(",")];
+  for (const sp of rows) lines.push(cols.map((c) => spotCellCsv(c, sp[c])).join(","));
+  const stamp = String(r.time_iso || "").replace(/[:]/g, "").replace(/\.\d+Z?$|Z$/, "");
+  triggerDownload(
+    new Blob([lines.join("\n") + "\n"], { type: "text/csv;charset=utf-8" }),
+    `ssc_spots_noaa${r.noaa}_${stamp}.csv`
+  );
+}
+
 async function loadSpotDrilldown() {
   const r = state.selectedRegion;
   if (!r) return;
-  const tbody = $("spots-tbody");
   state.spotRows = [];
+  $("btn-export-spots").disabled = true;
   renderCutoutSpotLabels();
+  renderSpotTableHead();
 
   const matching = findMatchingSpotShards(r.time_iso);
   if (!matching.length) {
-    tbody.innerHTML = `<tr><td colspan="10" class="table-empty">No matching spot shard declared in manifest.json for ${escapeHtml(r.time_iso)}.</td></tr>`;
+    setSpotTableMessage(`No matching spot shard declared in manifest.json for ${r.time_iso}.`);
     return;
   }
 
   const reqId = (state.spotRequestId = (state.spotRequestId || 0) + 1);
   const shardNames = matching.map((s) => s.name).join(", ");
-  tbody.innerHTML = `<tr><td colspan="10" class="table-empty">Querying ${escapeHtml(shardNames)} via HTTP Range…</td></tr>`;
+  setSpotTableMessage(`Querying ${shardNames} via HTTP Range…`);
   try {
     const whereSql = `
       feature = 'whole_spot'
@@ -1366,7 +1644,10 @@ async function loadSpotDrilldown() {
       AND noaa = ${Number(r.noaa)}
       AND harpnum = ${Number(r.harpnum)}
     `;
-    const colsSql = `spot_id, area_msh, x_arcsec, y_arcsec, lat_deg, lon_deg, mu, umbra_count, circularity, intensity_contrast, unsigned_flux_mx, quality_flags`;
+    const available = new Set(state.spotColumns.map((c) => c.name));
+    const queryCols = [...new Set([...REQUIRED_SPOT_COLS, ...orderedSelectedSpotCols()])]
+      .filter((c) => !available.size || available.has(c));
+    const colsSql = queryCols.map((c) => `"${c.replace(/"/g, '""')}"`).join(", ");
     const unionSql = matching
       .map((s) => `SELECT ${colsSql} FROM ${sqlString(s.name)} WHERE ${whereSql}`)
       .join(" UNION ALL ");
@@ -1402,46 +1683,17 @@ async function loadSpotDrilldown() {
     $("drilldown-note").textContent = `Pruned to ${shardNames} · ${rows.length} whole_spot row(s) returned in ${state.lastQueryMs.toFixed(1)} ms (feature='whole_spot' AND obs_type='continuum').`;
 
     if (!rows.length) {
-      tbody.innerHTML = `<tr><td colspan="10" class="table-empty">No whole_spot rows recorded for this region at this exposure.</td></tr>`;
+      setSpotTableMessage("No whole_spot rows recorded for this region at this exposure.");
       return;
     }
 
-    tbody.innerHTML = rows
-      .map(
-        (sp) => `
-        <tr data-spot-id="${escapeHtml(sp.spot_id)}">
-          <td class="num">${fmtInt(sp.spot_id)}</td>
-          <td class="num">${fmt(sp.area_msh, 2)}</td>
-          <td class="num">${fmt(sp.x_arcsec, 1)}, ${fmt(sp.y_arcsec, 1)}</td>
-          <td class="num">${fmt(sp.lat_deg, 1)}°, ${fmt(sp.lon_deg, 1)}°</td>
-          <td class="num">${fmt(sp.mu, 3)}</td>
-          <td class="num">${fmtInt(sp.umbra_count)}</td>
-          <td class="num">${fmt(sp.circularity, 2)}</td>
-          <td class="num">${fmt(sp.intensity_contrast, 3)}</td>
-          <td class="num">${fmtSci(sp.unsigned_flux_mx)}</td>
-          <td>${renderFlagChips(sp.quality_flags)}</td>
-        </tr>
-      `
-      )
-      .join("");
-
-    tbody.querySelectorAll("tr[data-spot-id]").forEach((tr) => {
-      const spotId = tr.dataset.spotId;
-      tr.addEventListener("mouseenter", () => {
-        tr.classList.add("is-hot");
-        setSpotPinHot(spotId, true);
-      });
-      tr.addEventListener("mouseleave", () => {
-        tr.classList.remove("is-hot");
-        setSpotPinHot(spotId, false);
-      });
-    });
+    renderSpotTableBody();
   } catch (err) {
     if (reqId !== state.spotRequestId) return;
     state.spotRows = [];
     renderCutoutSpotLabels();
     console.error("Spot drill-down query failed:", err);
-    tbody.innerHTML = `<tr><td colspan="10" class="table-empty">Drill-down query failed: ${escapeHtml(err.message || String(err))}</td></tr>`;
+    setSpotTableMessage(`Drill-down query failed: ${err.message || String(err)}`);
     $("drilldown-note").textContent = `Failed querying ${shardNames}: ${err.message || String(err)}`;
   }
 }
@@ -1650,6 +1902,32 @@ function wireEvents() {
     renderOverlay();
   });
   $("btn-load-spots").addEventListener("click", loadSpotDrilldown);
+  $("btn-export-spots").addEventListener("click", exportSpotsCsv);
+
+  // Spot-parameter selector
+  const featureGroups = $("feature-groups");
+  featureGroups.addEventListener("change", (ev) => {
+    const input = ev.target.closest("input[type=checkbox]");
+    if (!input || input.value === "spot_id") return;
+    if (input.checked) state.selectedSpotCols.add(input.value);
+    else state.selectedSpotCols.delete(input.value);
+    onSpotColsChanged();
+  });
+  featureGroups.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("[data-action=toggle-group]");
+    if (!btn) return;
+    ev.preventDefault(); // don't toggle the <details>
+    ev.stopPropagation();
+    const grp = btn.closest(".feature-group");
+    const cols = [...grp.querySelectorAll(".feature-chip")].map((c) => c.dataset.col).filter((c) => c !== "spot_id");
+    const allOn = cols.every((c) => state.selectedSpotCols.has(c));
+    cols.forEach((c) => (allOn ? state.selectedSpotCols.delete(c) : state.selectedSpotCols.add(c)));
+    onSpotColsChanged();
+  });
+  $("feature-search").addEventListener("input", applyFeatureSearch);
+  $("btn-features-default").addEventListener("click", () => setSelectedSpotCols(DEFAULT_SPOT_COLS));
+  $("btn-features-all").addEventListener("click", () => setSelectedSpotCols(state.spotColumns.map((c) => c.name)));
+  $("btn-features-none").addEventListener("click", () => setSelectedSpotCols(["spot_id"]));
 
   // Exports
   $("btn-export-csv").addEventListener("click", exportCsv);
@@ -1694,6 +1972,8 @@ async function boot() {
     clearError();
     await initDuckDb();
     await loadManifestAndRegister();
+    await discoverSpotColumns();
+    renderSpotTableHead();
     await loadSlots();
     setEngineStatus(`DuckDB-Wasm ${DUCKDB_VERSION} ready`, "ready");
     await refreshDataAndView({ reloadImage: true });
