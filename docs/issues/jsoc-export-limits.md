@@ -1,40 +1,29 @@
 # 5. JSOC bulk export limits and polling reliability
 
-**Operational limitation** · Observed on `jsoc.stanford.edu` (27–28 December 2026)
+**Operational limitation** · Observed on Stanford JSOC (`jsoc.stanford.edu`), December 2026
 
-Large SDO/HMI runs are capped by **Stanford JSOC export limits**, not local CPU speed.
+When generating a multi-year SDO/HMI catalogue directly from Stanford JSOC, **download limits — not computing power — set the pace.**
 
-## Key limits observed
+## What the limitation is
 
-- **`status=7` pending-export cap:** JSOC rejects new requests once an email hits its pending limit:
-  ```text
-  DrmsExportError: User <email> has N pending export requests (...);
-  please wait until at least one request has completed... [status=7]
-  ```
-  - Unlocked array (`%10`, job `12790718`): rejected at **4** pending exports.
-  - Sustained `url-tar` array (`%36`, 3 locks, job `12791973`): JSOC tightened to **1** pending export — **7 of 9** task failures hit `has 1 pending export requests [status=7]`.
-- **Transient download drops:** Over 13 hours, 1 task hit `OSError: incomplete JSOC download for magnetogram` and 1 hit an SSL `TimeoutError`.
-- **Polling timeouts in `drms`:** `drms.ExportRequest.wait()` lacks retry on transient `URLError` timeouts (hit 3/3 live 2-slot exports on 27 Dec 2026). **Fixed in SSC `0.4.1`** via `_wait_for_export()` in [`ssc/fetch.py`](../../ssc/fetch.py) (retries `URLError`, `TimeoutError`, `ConnectionResetError`, and HTTP `429`/`5xx`).
+- **One email, limited queue (`status=7`):** JSOC stops accepting new export requests from an email address once too many are already waiting. In light tests it allowed up to **four** pending exports, but during a sustained multi-year pull it tightened down to **just one at a time**.
+- **Occasional dropped connections:** Over long runs, individual file downloads sometimes come back incomplete or time out, and status checks can briefly fail to respond even though the server is still working. SSC `0.4.1` automatically retries those brief status-check timeouts (in [`ssc/fetch.py`](../../ssc/fetch.py)).
 
-## Measured impact (job `12791973`, 3 locks, whole-batch retry)
+## What happened in practice
 
-| Elapsed | `continuum` | `magnetogram` | `harp` | `status=7` retries | Useful pace |
-| --- | ---: | ---: | ---: | ---: | --- |
-| `77 min` | `19` | `13` | `9` | `28` | ~`7.0` days/h |
-| `13 h` | `197` | `102` | `71` | `289` | **`~5.2` days/h** |
+During our first sustained multi-year test, two problems combined to slow progress down:
 
-**What went wrong (and why we changed the wrapper):**
-Retrying `fetch._download_files()` from the top whenever `magnetogram` or `harp` failed **re-downloaded completed `continuum` and `magnetogram` batches** — wasting **157 of 370 exports (42%)** (`126` continuum + `31` magnetogram).
+1. **Duplicate downloads on retry:** Each day of solar data needs three separate exports (`continuum`, `magnetogram`, and `harp`). When one of the later exports was rejected by JSOC and our wrapper retried the whole day from the beginning, **already-finished downloads were thrown away and fetched again**. Roughly **4 in 10 exports were wasted duplicates**, cutting useful progress down to about **5 days of solar data per hour**.
+2. **Too many workers waiting in line:** Because JSOC was effectively serving only one download stream at a time, adding more parallel workers did **not** make downloads faster. Most workers spent long stretches idle waiting for their turn instead of processing images.
 
-## What to do instead
+## How to handle it well
 
-1. **Use `1` `flock` lock per email** (not 3) to match JSOC's observed `1`-pending `url-tar` cap.
-2. **Retry per series**, never the whole `continuum → magnetogram → harp` loop — completed series must stay kept on disk.
-3. **Include transient download errors in retry:** `"status=7"`, `"pending export requests"`, `"incomplete JSOC download"`, `"expected one tar archive"`, `TimeoutError`, `URLError`, `ConnectionResetError`, and HTTP `429`/`5xx` (with exponential backoff `30 → 300 s`, e.g. 40 attempts).
-4. **Use `export_method="url-tar"`, `batch_size=120`, and `resume=True`.** No `status=3` ("too large") errors were seen at 120 slots/day.
-5. **Re-check pace after switching:** On 28 Dec 2026 we moved to job `12801723` (`%24`, 1 lock, per-series retry, `48 h` walltime); steady-state throughput for the fixed wrapper is not yet measured.
+- **Send one download at a time per email address.** Respecting JSOC's effective limit avoids rejection loops and stops workers from fighting over the queue.
+- **Retry only what failed.** If the `magnetogram` or `harp` download drops or hits `status=7`, keep the completed `continuum` download on disk and retry only the missing channel—plus retry brief incomplete-download and timeout errors with a short pause.
+- **Balance workers to the download pace.** Check how many days of data arrive per hour after the first hour or two, and run just enough workers to keep processing smoothly without leaving idle machines parked in a queue.
+- **Use packaged exports and `resume=True`.** Larger daily bundles reduce request overhead, and `resume=True` ensures that any interrupted run keeps all finished work and picks up cleanly from where it stopped.
 
-See [8. Running SSC on HPC and Slurm](../guide/hpc.md) for the updated script.
+*(Note: throughput changes with JSOC server load, so re-measure your own rate rather than assuming a fixed finish time. For a copy-ready cluster script and monitoring commands, see [8. Running SSC on HPC and Slurm](../guide/hpc.md).)*
 
 ---
 
