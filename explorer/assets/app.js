@@ -305,8 +305,10 @@ async function loadManifestAndRegister() {
     $("demo-banner-title").textContent = "Prototype dataset:";
     $("demo-banner-text").textContent = `${manifest.dataset_label}. ${manifest.pilot_note || ""} Use ?manifest=<url> to load the 24-slot pilot or full archive.`;
     $("demo-banner").hidden = false;
+    $("notice-dataset").textContent = " on a sample dataset";
   } else {
     $("demo-banner").hidden = true;
+    $("notice-dataset").textContent = "";
   }
 
   if (manifest.helioviewer_check_closest_image) {
@@ -526,7 +528,10 @@ function selectSqlForRegions(whereSql, orderBy = true) {
 async function refreshDataAndView({ reloadImage = true } = {}) {
   if (!state.conn) return;
   const f = getFilterState();
-  $("active-filter-count").textContent = `${countActiveFilters(f)} active`;
+  const nFilters = countActiveFilters(f);
+  $("active-filter-count").textContent = String(nFilters);
+  $("active-filter-count").hidden = nFilters === 0;
+  $("regions-table").classList.toggle("scope-slot", f.scope === "slot");
 
   // 1. Always fetch overlay rows for the currently selected UTC slot (applying attribute filters)
   const slotClauses = buildWhereClauses(f, state.selectedSlotIso);
@@ -629,7 +634,7 @@ function updateSummaryStats() {
 
   $("stat-regions").textContent = rows.length.toLocaleString("en-US");
   $("stat-spots").textContent = totalSpots.toLocaleString("en-US");
-  $("stat-area").textContent = rows.length === 0 ? "0.0 MSH" : totalArea !== null ? `${totalArea.toFixed(1)} MSH` : "incomplete";
+  $("stat-area").textContent = rows.length === 0 ? "0 MSH" : totalArea !== null ? `${Math.round(totalArea).toLocaleString("en-US")} MSH` : "area incomplete";
   $("stat-query").textContent = state.lastQueryMs !== null ? `${state.lastQueryMs.toFixed(1)} ms` : "—";
 }
 
@@ -923,7 +928,7 @@ function renderTable() {
   });
 
   if (!rows.length) {
-    tbody.innerHTML = `<tr><td colspan="9" class="table-empty">No regions match the current filters.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" class="table-empty">No regions match the current filters.</td></tr>`;
     return;
   }
 
@@ -934,17 +939,15 @@ function renderTable() {
       byKey.set(k, r);
       const selected = state.selectedRegionKey === k ? "is-selected" : "";
       const hasCoords = num(r.x_arcsec) !== null && num(r.y_arcsec) !== null;
-      const latLon = hasCoords ? `${fmt(r.lat_deg, 1)}°, ${fmt(r.lon_deg, 1)}°` : `<span class="null-val">NULL</span>`;
+      const latLon = hasCoords ? `${fmt(r.lat_deg, 1)}°, ${fmt(r.lon_deg, 1)}°` : `<span class="null-val">—</span>`;
       return `
-        <tr class="${selected}" data-key="${escapeHtml(k)}">
-          <td class="mono">${escapeHtml(r.time_iso.slice(0, 16).replace("T", " "))}</td>
+        <tr class="${selected}" data-key="${escapeHtml(k)}" title="HARP ${escapeHtml(r.harpnum)} · ${fmtInt(r.umbrae)} umbrae">
+          <td class="mono col-time">${escapeHtml(r.time_iso.slice(0, 16).replace("T", " "))}</td>
           <td class="mono"><strong>${escapeHtml(r.noaa)}</strong></td>
-          <td class="mono">${escapeHtml(r.harpnum)}</td>
           <td class="num">${fmtInt(r.spots)}</td>
-          <td class="num">${fmtInt(r.umbrae)}${num(r.unsplit_spots) > 0 ? `<span title="${r.unsplit_spots} unsplit spot(s)">*</span>` : ""}</td>
-          <td class="num">${num(r.area_msh) !== null ? fmt(r.area_msh, 1) : `<span class="null-val">NULL</span>`}</td>
+          <td class="num">${num(r.area_msh) !== null ? fmt(r.area_msh, 0) : `<span class="null-val">—</span>`}</td>
           <td class="num">${latLon}</td>
-          <td class="num">${num(r.mu_aw) !== null ? fmt(r.mu_aw, 2) : `<span class="null-val">NULL</span>`}</td>
+          <td class="num">${num(r.mu_aw) !== null ? fmt(r.mu_aw, 2) : `<span class="null-val">—</span>`}</td>
           <td>${renderFlagChips(r.quality_flags)}</td>
         </tr>
       `;
@@ -997,8 +1000,8 @@ function loadCutouts(r) {
     state.cutoutView = null;
     state.cutoutActual = { cont: null, mag: null };
     state.cutoutRequestKey = null;
-    titleEl.textContent = "Selected region";
-    subEl.textContent = "No drawable active region at this slot";
+    titleEl.textContent = "No region selected";
+    subEl.textContent = "No active region with spots at this date";
     for (const label of ["cont", "mag"]) {
       const img = $(`cutout-${label}-img`);
       const msg = $(`cutout-${label}-msg`);
@@ -1018,8 +1021,8 @@ function loadCutouts(r) {
   const key = regionKey(r);
   state.cutoutRequestKey = key;
   state.cutoutView = view;
-  titleEl.textContent = `NOAA ${r.noaa} · HARP ${r.harpnum}`;
-  subEl.textContent = `${fmtShortUtc(r.time_iso)} · ${num(r.area_msh) !== null ? `${fmt(r.area_msh, 1)} MSH` : "area NULL"}`;
+  titleEl.textContent = `NOAA ${r.noaa}`;
+  subEl.textContent = `HARP ${r.harpnum} · ${fmtShortUtc(r.time_iso)}`;
 
   const targets = [
     ["cont", "cont", 18],
@@ -1278,8 +1281,11 @@ async function autoSelectLargest() {
     state.selectedRegion = null;
     state.spotRows = [];
     loadCutouts(null);
-    $("detail-panel").hidden = true;
-    $("spots-tbody").innerHTML = `<tr><td colspan="10" class="table-empty">No region selected</td></tr>`;
+    $("region-facts").innerHTML = "";
+    $("detail-grid").innerHTML = "";
+    $("spots-count").textContent = "";
+    $("btn-export-spots").disabled = true;
+    setSpotTableMessage("No region with spots at this date.");
     $("drilldown-note").textContent = "No drawable active region at this slot.";
     renderTable();
     renderOverlay();
@@ -1315,16 +1321,26 @@ async function selectRegion(r, { scroll = true } = {}) {
 
   renderDetailCard(r);
   loadCutouts(r);
-  $("detail-panel").hidden = false;
   if (scroll) {
-    $("cutouts-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    $("cutouts-panel").scrollIntoView({ behavior: "smooth", block: "start" });
   }
   await loadSpotDrilldown();
 }
 
 function renderDetailCard(r) {
-  $("detail-title").textContent = `NOAA ${r.noaa} · HARP ${r.harpnum}`;
-  $("detail-subtitle").textContent = `${fmtShortUtc(r.time_iso)} · flags: ${r.quality_flags || "ok"}`;
+  const fact = (k, v, note = "") =>
+    `<div class="fact"><span class="fact-k">${k}</span><span class="fact-v mono">${v}</span>${note ? `<span class="fact-note">${note}</span>` : ""}</div>`;
+  const dash = "—";
+  const hasPos = num(r.lat_deg) !== null && num(r.lon_deg) !== null;
+  $("region-facts").innerHTML = [
+    fact("Area", num(r.area_msh) !== null ? `${fmt(r.area_msh, 0)} <small>MSH</small>` : dash),
+    fact("Spots", fmtInt(r.spots)),
+    fact("Umbrae", fmtInt(r.umbrae)),
+    fact("Lat / Lon", hasPos ? `${fmt(r.lat_deg, 1)}°, ${fmt(r.lon_deg, 1)}°` : dash),
+    fact(`<span class="no-upper">μ</span>`, num(r.mu_aw) !== null ? fmt(r.mu_aw, 2) : dash),
+    fact("Unsigned flux", num(r.unsigned_flux_mx) !== null ? `${fmtSci(r.unsigned_flux_mx)} <small>Mx</small>` : dash, "experimental"),
+    `<div class="fact fact-flags"><span class="fact-k">Flags</span><span class="fact-v">${renderFlagChips(r.quality_flags)}</span></div>`,
+  ].join("");
 
   const spreadX = num(r.x_arcsec_min) !== null ? `[${fmt(r.x_arcsec_min, 1)}, ${fmt(r.x_arcsec_max, 1)}]″` : "NULL";
   const spreadY = num(r.y_arcsec_min) !== null ? `[${fmt(r.y_arcsec_min, 1)}, ${fmt(r.y_arcsec_max, 1)}]″` : "NULL";
@@ -1489,7 +1505,7 @@ function updateFeatureCounts() {
     const allOn = cols.filter((c) => c !== "spot_id").every((c) => state.selectedSpotCols.has(c));
     grp.querySelector(".feature-group-toggle").textContent = allOn ? "None" : "All";
   });
-  $("feature-count").textContent = `${state.selectedSpotCols.size} / ${state.spotColumns.length} columns`;
+  $("feature-count").textContent = `${state.selectedSpotCols.size}/${state.spotColumns.length}`;
 }
 
 function applyFeatureSearch() {
@@ -1623,6 +1639,7 @@ async function loadSpotDrilldown() {
   const r = state.selectedRegion;
   if (!r) return;
   state.spotRows = [];
+  $("spots-count").textContent = "";
   $("btn-export-spots").disabled = true;
   renderCutoutSpotLabels();
   renderSpotTableHead();
@@ -1679,6 +1696,7 @@ async function loadSpotDrilldown() {
     }
     if (reqId !== state.spotRequestId) return;
     state.spotRows = rows;
+    $("spots-count").textContent = rows.length ? String(rows.length) : "";
     renderCutoutSpotLabels();
     $("drilldown-note").textContent = `Pruned to ${shardNames} · ${rows.length} whole_spot row(s) returned in ${state.lastQueryMs.toFixed(1)} ms (feature='whole_spot' AND obs_type='continuum').`;
 
@@ -1893,15 +1911,7 @@ function wireEvents() {
     });
   });
 
-  // Detail drawer & drill-down
-  $("btn-close-detail").addEventListener("click", () => {
-    $("detail-panel").hidden = true;
-    state.selectedRegionKey = null;
-    state.selectedRegion = null;
-    renderTable();
-    renderOverlay();
-  });
-  $("btn-load-spots").addEventListener("click", loadSpotDrilldown);
+  // Spots CSV
   $("btn-export-spots").addEventListener("click", exportSpotsCsv);
 
   // Spot-parameter selector
@@ -1917,7 +1927,6 @@ function wireEvents() {
     const btn = ev.target.closest("[data-action=toggle-group]");
     if (!btn) return;
     ev.preventDefault(); // don't toggle the <details>
-    ev.stopPropagation();
     const grp = btn.closest(".feature-group");
     const cols = [...grp.querySelectorAll(".feature-chip")].map((c) => c.dataset.col).filter((c) => c !== "spot_id");
     const allOn = cols.every((c) => state.selectedSpotCols.has(c));
@@ -1930,8 +1939,24 @@ function wireEvents() {
   $("btn-features-none").addEventListener("click", () => setSelectedSpotCols(["spot_id"]));
 
   // Exports
-  $("btn-export-csv").addEventListener("click", exportCsv);
-  $("btn-export-parquet").addEventListener("click", exportParquet);
+  $("btn-export-csv").addEventListener("click", () => { closePopovers(); exportCsv(); });
+  $("btn-export-parquet").addEventListener("click", () => { closePopovers(); exportParquet(); });
+
+  // Popovers (Layers, Filter, Download, Columns): one open at a time; outside click or Esc closes.
+  const popovers = [...document.querySelectorAll("details.popover")];
+  popovers.forEach((d) => {
+    d.addEventListener("toggle", () => {
+      if (d.open) popovers.forEach((o) => { if (o !== d) o.open = false; });
+      if (d.open && d.id === "columns-popover") $("feature-search").focus({ preventScroll: true });
+    });
+  });
+  document.addEventListener("click", (ev) => {
+    popovers.forEach((d) => { if (d.open && !d.contains(ev.target)) d.open = false; });
+  });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape") closePopovers();
+  });
+  $("filter-form").addEventListener("submit", () => { $("filters-details").open = false; });
 
   // SQL / Python modal
   $("btn-open-sql").addEventListener("click", openSqlModal);
@@ -1959,11 +1984,10 @@ function wireEvents() {
       $("copy-feedback").textContent = "Select text and copy manually";
     }
   });
+}
 
-  // Collapse filters by default on narrow mobile screens
-  if (window.matchMedia("(max-width: 640px)").matches) {
-    $("filters-details").open = false;
-  }
+function closePopovers() {
+  document.querySelectorAll("details.popover[open]").forEach((d) => { d.open = false; });
 }
 
 async function boot() {
