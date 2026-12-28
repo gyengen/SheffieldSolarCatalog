@@ -107,6 +107,7 @@ const state = {
   spotColumns: [], // [{ name, type }] discovered from the spot shard schema
   selectedSpotCols: new Set(DEFAULT_SPOT_COLS),
   spotColsTimer: null,
+  display: { crop: true, tint: true }, // display-only: trim polar caps, solar colour map
 };
 
 const $ = (id) => document.getElementById(id);
@@ -1862,6 +1863,7 @@ function wireEvents() {
       $("layer-continuum").setAttribute("aria-pressed", String(sourceId === 18));
       $("layer-magnetogram").classList.toggle("active", sourceId === 19);
       $("layer-magnetogram").setAttribute("aria-pressed", String(sourceId === 19));
+      applyDisplayPrefs();
       loadHelioviewerImage();
       maybeCheckClosestImage();
     });
@@ -1873,6 +1875,18 @@ function wireEvents() {
       state.overlay[key] = ev.target.checked;
       renderOverlay();
     });
+  });
+
+  // Display options (visual only)
+  loadDisplayPrefs();
+  applyDisplayPrefs();
+  $("toggle-crop").addEventListener("change", (ev) => {
+    state.display.crop = ev.target.checked;
+    applyDisplayPrefs();
+  });
+  $("toggle-tint").addEventListener("change", (ev) => {
+    state.display.tint = ev.target.checked;
+    applyDisplayPrefs();
   });
 
   $("btn-retry-image").addEventListener("click", loadHelioviewerImage);
@@ -1984,6 +1998,31 @@ function wireEvents() {
       $("copy-feedback").textContent = "Select text and copy manually";
     }
   });
+}
+
+function loadDisplayPrefs() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("ssc-explorer-display") || "null");
+    if (saved && typeof saved === "object") {
+      if (typeof saved.crop === "boolean") state.display.crop = saved.crop;
+      if (typeof saved.tint === "boolean") state.display.tint = saved.tint;
+    }
+  } catch { /* ignore */ }
+  $("toggle-crop").checked = state.display.crop;
+  $("toggle-tint").checked = state.display.tint;
+}
+
+function applyDisplayPrefs() {
+  // Cropping uses object-fit: cover on the PNG and preserveAspectRatio "slice" on the SVG overlay,
+  // so both are trimmed identically about the disk centre and the overlay stays aligned.
+  const stage = $("solar-stage");
+  stage.classList.toggle("crop-poles", state.display.crop);
+  $("overlay-svg").setAttribute("preserveAspectRatio", state.display.crop ? "xMidYMid slice" : "xMidYMid meet");
+  stage.classList.toggle("solar-tint", state.display.tint && state.layerSourceId === 18);
+  document.querySelector("#cutout-cont .cutout-stage").classList.toggle("solar-tint", state.display.tint);
+  try {
+    localStorage.setItem("ssc-explorer-display", JSON.stringify(state.display));
+  } catch { /* ignore */ }
 }
 
 function closePopovers() {
