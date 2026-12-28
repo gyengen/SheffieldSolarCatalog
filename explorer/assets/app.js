@@ -7,6 +7,7 @@ const HV_API_BASE = "https://api.helioviewer.org/v2";
 
 const FULL_DISK_VIEW = { x0: 0, y0: 0, width: 900, height: 900, imageScale: 2.42 };
 const ZOOM_VIEW_SIZE = 600;
+const CUTOUT_SIZE = 600;
 const SCRUB_DEBOUNCE_MS = 400;
 const SOLAR_DISK_RADIUS_ARCSEC_REF = 960; // approximate reference circle for optional reticle only
 
@@ -52,6 +53,11 @@ const state = {
   tableRows: [], // filtered regions matching table scope + filters
   selectedRegionKey: null, // `${time_iso}|${noaa}|${harpnum}`
   selectedRegion: null,
+  cutoutView: null,
+  cutoutActual: { cont: null, mag: null },
+  spotRows: [],
+  cutoutRequestKey: null,
+  autoSelectedSlot: null,
   activeSqlTab: "sql",
   imageCache: new Map(), // url -> { w, h }
   activeImageUrl: null,
@@ -497,14 +503,18 @@ async function refreshDataAndView({ reloadImage = true } = {}) {
   renderTable();
   renderOverlay();
 
-  // Keep selected region in sync if still visible
-  if (state.selectedRegionKey) {
-    const match = state.tableRows.find((r) => regionKey(r) === state.selectedRegionKey)
-      || state.slotRows.find((r) => regionKey(r) === state.selectedRegionKey);
-    if (match) {
-      state.selectedRegion = match;
-      renderDetailCard(match);
+  // Keep selected region in sync if still visible; otherwise default-select the largest group in this slot.
+  const matchingSelected = state.selectedRegionKey
+    ? state.slotRows.find((r) => regionKey(r) === state.selectedRegionKey)
+    : null;
+  if (matchingSelected) {
+    state.selectedRegion = matchingSelected;
+    renderDetailCard(matchingSelected);
+    if (state.cutoutRequestKey !== state.selectedRegionKey) {
+      loadCutouts(matchingSelected);
     }
+  } else {
+    await autoSelectLargest();
   }
 
   await updateCoverageBanner();
@@ -902,7 +912,231 @@ function renderTable() {
   });
 }
 
-async function selectRegion(r) {
+function computeCutoutView(r) {
+  if (!r) return null;
+  const xMin = num(r.x_arcsec_min);
+  const xMax = num(r.x_arcsec_max);
+  const yMin = num(r.y_arcsec_min);
+  const yMax = num(r.y_arcsec_max);
+  const cxFallback = num(r.x_arcsec);
+  const cyFallback = num(r.y_arcsec);
+
+  const cx = xMin !== null && xMax !== null ? (xMin + xMax) / 2 : cxFallback;
+  const cy = yMin !== null && yMax !== null ? (yMin + yMax) / 2 : cyFallback;
+  if (cx === null || cy === null) return null;
+
+  const spanW = xMin !== null && xMax !== null ? Math.abs(xMax - xMin) : 0;
+  const spanH = yMin !== null && yMax !== null ? Math.abs(yMax - yMin) : 0;
+  const extent = Math.max(spanW, spanH) + 150;
+  const rawScale = extent / (CUTOUT_SIZE * 0.8);
+  const imageScale = Math.round(Math.max(0.5, Math.min(2.0, rawScale)) * 100) / 100;
+
+  // Shift center slightly south so solar content sits higher, clear of Helioviewer's bottom watermark bar.
+  const y0 = cy - 0.06 * CUTOUT_SIZE * imageScale;
+  return { x0: cx, y0, width: CUTOUT_SIZE, height: CUTOUT_SIZE, imageScale };
+}
+
+function loadCutouts(r) {
+  const titleEl = $("cutouts-title");
+  const subEl = $("cutouts-subtitle");
+  const contSvg = $("cutout-cont-svg");
+  const magSvg = $("cutout-mag-svg");
+
+  const view = computeCutoutView(r);
+  if (!r || !view) {
+    state.cutoutView = null;
+    state.cutoutActual = { cont: null, mag: null };
+    state.cutoutRequestKey = null;
+    titleEl.textContent = "Selected region";
+    subEl.textContent = "No drawable active region at this slot";
+    for (const label of ["cont", "mag"]) {
+      const img = $(`cutout-${label}-img`);
+      const msg = $(`cutout-${label}-msg`);
+      const meta = $(`cutout-${label}-meta`);
+      img.removeAttribute("src");
+      img.dataset.url = "";
+      img.dataset.loaded = "false";
+      msg.textContent = "No drawable active region at this slot";
+      msg.hidden = false;
+      meta.textContent = "—";
+    }
+    contSvg.innerHTML = "";
+    magSvg.innerHTML = "";
+    return;
+  }
+
+  const key = regionKey(r);
+  state.cutoutRequestKey = key;
+  state.cutoutView = view;
+  titleEl.textContent = `NOAA ${r.noaa} · HARP ${r.harpnum}`;
+  subEl.textContent = `${fmtShortUtc(r.time_iso)} · ${num(r.area_msh) !== null ? `${fmt(r.area_msh, 1)} MSH` : "area NULL"}`;
+
+  const targets = [
+    ["cont", "cont", 18],
+    ["mag", "mag", 19],
+  ];
+  for (const [slotKey, domKey, sourceId] of targets) {
+    const img = $(`cutout-${domKey}-img`);
+    const svg = $(`cutout-${domKey}-svg`);
+    const msg = $(`cutout-${domKey}-msg`);
+    const meta = $(`cutout-${domKey}-meta`);
+    const url = buildHelioviewerUrl(r.time_iso, sourceId, view);
+
+    // Avoid duplicate requests when the exact cutout URL is already loaded/in flight.
+    if (img.dataset.url === url && img.getAttribute("src")) {
+      renderCutoutSpotLabels();
+      continue;
+    }
+
+    state.cutoutActual[slotKey] = null;
+    svg.innerHTML = "";
+    img.dataset.url = url;
+    img.dataset.loaded = "false";
+    msg.textContent = "Loading…";
+    msg.hidden = false;
+    meta.textContent = `${view.imageScale.toFixed(2)}″/px · loading…`;
+
+    img.onload = () => {
+      if (img.dataset.url !== url) return;
+      const w = img.naturalWidth || view.width;
+      const h = img.naturalHeight || view.height;
+      const actualScale = view.imageScale * (view.width / w);
+      state.cutoutActual[slotKey] = {
+        ...view,
+        width: w,
+        height: h,
+        imageScale: actualScale,
+      };
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      img.dataset.loaded = "true";
+      msg.hidden = true;
+      meta.textContent = `${actualScale.toFixed(2)}″/px · center (${Math.round(view.x0)}, ${Math.round(view.y0)})`;
+      renderCutoutSpotLabels();
+    };
+    img.onerror = () => {
+      if (img.dataset.url !== url) return;
+      state.cutoutActual[slotKey] = null;
+      img.dataset.loaded = "false";
+      msg.textContent = "Helioviewer cutout could not be fetched.";
+      msg.hidden = false;
+      meta.textContent = `${view.imageScale.toFixed(2)}″/px · failed`;
+    };
+    img.src = url;
+  }
+}
+
+function setSpotPinHot(spotId, hot) {
+  const idStr = String(spotId);
+  for (const svgId of ["cutout-cont-svg", "cutout-mag-svg"]) {
+    const svg = $(svgId);
+    if (!svg) continue;
+    const pin = svg.querySelector(`g.spot-pin[data-spot-id="${CSS.escape(idStr)}"]`);
+    if (pin) pin.classList.toggle("is-hot", hot);
+  }
+}
+
+function setSpotRowHot(spotId, hot) {
+  const tbody = $("spots-tbody");
+  if (!tbody) return;
+  const tr = tbody.querySelector(`tr[data-spot-id="${CSS.escape(String(spotId))}"]`);
+  if (tr) tr.classList.toggle("is-hot", hot);
+}
+
+function renderCutoutSpotLabels() {
+  const contSvg = $("cutout-cont-svg");
+  const magSvg = $("cutout-mag-svg");
+  if (!contSvg || !magSvg) return;
+  contSvg.innerHTML = "";
+  magSvg.innerHTML = "";
+
+  if (!state.spotRows || !state.spotRows.length) return;
+  const ns = "http://www.w3.org/2000/svg";
+
+  const drawFor = (svg, actualView, isMag) => {
+    if (!actualView) return;
+    const frag = document.createDocumentFragment();
+    for (const sp of state.spotRows) {
+      const sx = num(sp.x_arcsec);
+      const sy = num(sp.y_arcsec);
+      if (sx === null || sy === null) continue;
+      const p = arcsecToSvg(sx, sy, actualView);
+      const areaVal = num(sp.area_msh);
+      const r = Math.max(6, Math.min(18, 4 + Math.sqrt(areaVal && areaVal > 0 ? areaVal : 0)));
+      const spotId = sp.spot_id;
+
+      const g = document.createElementNS(ns, "g");
+      g.setAttribute("class", isMag ? "spot-pin spot-pin-mag" : "spot-pin");
+      g.dataset.spotId = String(spotId);
+
+      const circle = document.createElementNS(ns, "circle");
+      circle.setAttribute("cx", p.x.toFixed(1));
+      circle.setAttribute("cy", p.y.toFixed(1));
+      circle.setAttribute("r", r.toFixed(1));
+      g.appendChild(circle);
+
+      if (!isMag) {
+        const text = document.createElementNS(ns, "text");
+        text.setAttribute("x", (p.x + r + 2).toFixed(1));
+        text.setAttribute("y", (p.y - r - 2).toFixed(1));
+        text.textContent = String(spotId);
+        g.appendChild(text);
+      }
+
+      const title = document.createElementNS(ns, "title");
+      const areaText = areaVal !== null ? `${fmt(areaVal, 2)} MSH` : "area NULL";
+      const muVal = num(sp.mu);
+      const muText = muVal !== null ? fmt(muVal, 3) : "NULL";
+      title.textContent = `spot ${spotId} · ${areaText} · μ ${muText}`;
+      g.appendChild(title);
+
+      g.addEventListener("mouseenter", () => {
+        setSpotPinHot(spotId, true);
+        setSpotRowHot(spotId, true);
+      });
+      g.addEventListener("mouseleave", () => {
+        setSpotPinHot(spotId, false);
+        setSpotRowHot(spotId, false);
+      });
+
+      frag.appendChild(g);
+    }
+    svg.appendChild(frag);
+  };
+
+  drawFor(contSvg, state.cutoutActual.cont, false);
+  drawFor(magSvg, state.cutoutActual.mag, true);
+}
+
+async function autoSelectLargest() {
+  const candidates = state.slotRows.filter(
+    (r) => num(r.x_arcsec) !== null && num(r.y_arcsec) !== null
+  );
+  if (!candidates.length) {
+    state.selectedRegionKey = null;
+    state.selectedRegion = null;
+    state.spotRows = [];
+    loadCutouts(null);
+    $("detail-panel").hidden = true;
+    $("spots-tbody").innerHTML = `<tr><td colspan="10" class="table-empty">No region selected</td></tr>`;
+    $("drilldown-note").textContent = "No drawable active region at this slot.";
+    renderTable();
+    renderOverlay();
+    return;
+  }
+
+  let best = candidates[0];
+  let bestArea = num(best.area_msh) ?? -Infinity;
+  for (let i = 1; i < candidates.length; i += 1) {
+    const a = num(candidates[i].area_msh) ?? -Infinity;
+    if (a > bestArea) {
+      best = candidates[i];
+      bestArea = a;
+    }
+  }
+  await selectRegion(best, { scroll: false });
+}
+
+async function selectRegion(r, { scroll = true } = {}) {
   const key = regionKey(r);
   state.selectedRegionKey = key;
   state.selectedRegion = r;
@@ -918,8 +1152,11 @@ async function selectRegion(r) {
   }
 
   renderDetailCard(r);
+  loadCutouts(r);
   $("detail-panel").hidden = false;
-  $("detail-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  if (scroll) {
+    $("cutouts-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
   await loadSpotDrilldown();
 }
 
@@ -1007,6 +1244,9 @@ async function loadSpotDrilldown() {
   const r = state.selectedRegion;
   if (!r) return;
   const tbody = $("spots-tbody");
+  state.spotRows = [];
+  renderCutoutSpotLabels();
+
   const matching = findMatchingSpotShards(r.time_iso);
   if (!matching.length) {
     tbody.innerHTML = `<tr><td colspan="10" class="table-empty">No matching spot shard declared in manifest.json for ${escapeHtml(r.time_iso)}.</td></tr>`;
@@ -1055,6 +1295,8 @@ async function loadSpotDrilldown() {
       }
     }
     if (reqId !== state.spotRequestId) return;
+    state.spotRows = rows;
+    renderCutoutSpotLabels();
     $("drilldown-note").textContent = `Pruned to ${shardNames} · ${rows.length} whole_spot row(s) returned in ${state.lastQueryMs.toFixed(1)} ms (feature='whole_spot' AND obs_type='continuum').`;
 
     if (!rows.length) {
@@ -1065,7 +1307,7 @@ async function loadSpotDrilldown() {
     tbody.innerHTML = rows
       .map(
         (sp) => `
-        <tr>
+        <tr data-spot-id="${escapeHtml(sp.spot_id)}">
           <td class="num">${fmtInt(sp.spot_id)}</td>
           <td class="num">${fmt(sp.area_msh, 2)}</td>
           <td class="num">${fmt(sp.x_arcsec, 1)}, ${fmt(sp.y_arcsec, 1)}</td>
@@ -1080,7 +1322,22 @@ async function loadSpotDrilldown() {
       `
       )
       .join("");
+
+    tbody.querySelectorAll("tr[data-spot-id]").forEach((tr) => {
+      const spotId = tr.dataset.spotId;
+      tr.addEventListener("mouseenter", () => {
+        tr.classList.add("is-hot");
+        setSpotPinHot(spotId, true);
+      });
+      tr.addEventListener("mouseleave", () => {
+        tr.classList.remove("is-hot");
+        setSpotPinHot(spotId, false);
+      });
+    });
   } catch (err) {
+    if (reqId !== state.spotRequestId) return;
+    state.spotRows = [];
+    renderCutoutSpotLabels();
     console.error("Spot drill-down query failed:", err);
     tbody.innerHTML = `<tr><td colspan="10" class="table-empty">Drill-down query failed: ${escapeHtml(err.message || String(err))}</td></tr>`;
     $("drilldown-note").textContent = `Failed querying ${shardNames}: ${err.message || String(err)}`;
