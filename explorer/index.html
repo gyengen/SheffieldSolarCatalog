@@ -91,16 +91,6 @@
               <label class="toggle-chip"><input type="checkbox" id="toggle-labels" checked /><span>Labels</span></label>
               <label class="toggle-chip"><input type="checkbox" id="toggle-reticle" /><span>Disk grid</span></label>
             </div>
-
-            <div class="zoom-controls">
-              <button type="button" class="btn btn-sm" id="btn-reset-zoom">Full disk</button>
-              <label class="zoom-scale-label" for="select-zoom-scale">Zoom:</label>
-              <select id="select-zoom-scale" class="btn-sm select-compact" aria-label="Region zoom image scale">
-                <option value="0.5">0.5″/px</option>
-                <option value="0.75" selected>0.75″/px</option>
-                <option value="1.0">1.0″/px</option>
-              </select>
-            </div>
           </div>
         </div>
 
@@ -150,7 +140,7 @@
               <svg id="cutout-cont-svg" class="cutout-svg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet"></svg>
               <div class="cutout-msg" id="cutout-cont-msg">Loading…</div>
             </div>
-            <figcaption>HMI Continuum [18] · spots labelled by <span class="mono">spot_id</span> · <span id="cutout-cont-meta" class="mono">—</span></figcaption>
+            <figcaption>HMI Continuum [18] · spots labelled by <span class="mono">spot_id</span> (leader line points to centroid) · <span id="cutout-cont-meta" class="mono">—</span></figcaption>
           </figure>
           <figure class="cutout" id="cutout-mag">
             <div class="cutout-stage">
@@ -161,7 +151,7 @@
             <figcaption>HMI Magnetogram [19] · <span id="cutout-mag-meta" class="mono">—</span></figcaption>
           </figure>
         </div>
-        <p class="cutouts-note">Helioviewer PNGs are visual context only; labels are <span class="mono">whole_spot</span> centroids (<span class="mono">x_arcsec</span>, <span class="mono">y_arcsec</span>) from SSC, not contours. Imagery: SDO/HMI via Helioviewer.</p>
+        <p class="cutouts-note">Helioviewer PNGs are visual context only; labels are <span class="mono">whole_spot</span> centroids (<span class="mono">x_arcsec</span>, <span class="mono">y_arcsec</span>) from SSC, not contours. SSC coordinates are rescaled by D☉/1 AU to match Helioviewer's 1 AU-normalised imagery. Imagery: SDO/HMI via Helioviewer.</p>
       </section>
 
       <!-- Secondary column: Filters + Results Table -->
@@ -240,11 +230,10 @@
                 <th data-sort="lat_deg" class="num">Lat° / Lon°</th>
                 <th data-sort="mu_aw" class="num"><span class="no-upper">μ<sub>aw</sub></span></th>
                 <th>Flags</th>
-                <th class="col-action">View</th>
               </tr>
             </thead>
             <tbody id="regions-tbody">
-              <tr><td colspan="10" class="table-empty">Loading regions from Parquet…</td></tr>
+              <tr><td colspan="9" class="table-empty">Loading regions from Parquet…</td></tr>
             </tbody>
           </table>
         </div>
@@ -260,7 +249,6 @@
           <p class="detail-sub mono" id="detail-subtitle">—</p>
         </div>
         <div class="detail-actions">
-          <button type="button" class="btn btn-primary btn-sm" id="btn-zoom-selected">Zoom to region</button>
           <button type="button" class="btn btn-sm" id="btn-close-detail" aria-label="Close detail panel">Close</button>
         </div>
       </div>
