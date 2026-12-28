@@ -24,6 +24,6 @@ SSC encourages AI-assisted development, but discourages unnecessary reinvention 
 
 This is not an argument against innovation. It is an argument for directing effort towards new scientific questions, meaningful improvements and stronger evaluation rather than repeatedly recreating unverified versions of existing algorithms.
 
-SSC should be evaluated by the same standards as other research software. Its current verification evidence is published in the [Verification](../verification/index.md) section, and its caveats and upstream data issues are documented in [Known issues](../KNOWN_ISSUES.md).
+SSC should be evaluated by the same standards as other research software. Its current verification evidence is published in the [Verification](../verification/index.md) section, and its caveats and upstream data issues are documented in [Known issues](../issues/index.md).
 
 [Next: 2. FAIR and reproducible research](fair.md)

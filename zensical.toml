@@ -71,11 +71,12 @@ nav = [
     { "3. Parameter verification and scientific evidence" = "verification/parameters.md" }
   ] },
   { "Known issues" = [
-    { "Overview" = "KNOWN_ISSUES.md" },
-    { "1. Dark-umbra U-Net dropout" = "issues/dark-umbra-dropout.md" },
-    { "2. Limitations of magnetic field extrapolation" = "issues/magnetic-extrapolation.md" },
-    { "3. Early-mission HMI HARP header rotation mismatch" = "issues/mharp-header-rotation.md" },
-    { "4. JSOC bulk export limits and polling reliability" = "issues/jsoc-export-limits.md" }
+    { "Overview" = "issues/index.md" },
+    { "1. Readiness and general limitations" = "KNOWN_ISSUES.md" },
+    { "2. Dark-umbra U-Net dropout" = "issues/dark-umbra-dropout.md" },
+    { "3. Limitations of magnetic field extrapolation" = "issues/magnetic-extrapolation.md" },
+    { "4. Early-mission HMI HARP header rotation mismatch" = "issues/mharp-header-rotation.md" },
+    { "5. JSOC bulk export limits and polling reliability" = "issues/jsoc-export-limits.md" }
   ] },
   { Performance = "performance.md" },
   { "AI and Scientific Integrity" = [

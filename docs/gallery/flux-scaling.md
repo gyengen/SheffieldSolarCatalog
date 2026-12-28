@@ -38,7 +38,7 @@ For the scaling comparisons below we follow the single-polarity mean flux conven
 
 SSC's `active_unsigned_flux_mx` agrees well with HMI's independent vector SHARP product for near-disc-centre active regions and reproduces both published flux scaling trends within SSC's planar modelling range (use `active_unsigned_flux_mx`, not unthresholded `potential_field.unsigned_flux_mx`, for photospheric flux studies). These scaling checks test consistency with published potential-field modelling rather than verifying real coronal magnetic fields, complex non-potential regions, or near-limb radial flux.
 
-Read [2. Limitations of magnetic field extrapolation](../issues/magnetic-extrapolation.md) for the modelling assumptions.
+Read [3. Limitations of magnetic field extrapolation](../issues/magnetic-extrapolation.md) for the modelling assumptions.
 
 [Download the 28-region flux scaling measurements (CSV)](../assets/flux-scaling-measurements.csv) · [4. Magnetic structure and potential fields](../POTENTIAL.md#pil-diagnostics-and-decay-index)
 
