@@ -6,8 +6,8 @@ const DUCKDB_ESM = `https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@${DUCKDB_VE
 const HV_API_BASE = "https://api.helioviewer.org/v2";
 
 const FULL_DISK_VIEW = { x0: 0, y0: 0, width: 900, height: 900, imageScale: 2.42 };
-const ZOOM_VIEW_SIZE = 600;
 const CUTOUT_SIZE = 600;
+const AU_M = 149597870700;
 const SCRUB_DEBOUNCE_MS = 400;
 const SOLAR_DISK_RADIUS_ARCSEC_REF = 960; // approximate reference circle for optional reticle only
 
@@ -708,6 +708,22 @@ async function maybeCheckClosestImage() {
   }
 }
 
+// Helioviewer normalises every HMI frame to a 1 AU observer (scale = cdelt * dsun / AU_M).
+// SSC x_arcsec/y_arcsec are observed from SDO (~Earth distance), so multiply by dsun/AU.
+function earthSunDistanceAu(isoUtc) {
+  const ms = Date.parse(isoUtc);
+  if (!Number.isFinite(ms)) return 1;
+  const jd = ms / 86400000 + 2440587.5;
+  const n = jd - 2451545.0;
+  const g = ((357.529 + 0.98560028 * n) * Math.PI) / 180;
+  return 1.00014 - 0.01671 * Math.cos(g) - 0.00014 * Math.cos(2 * g);
+}
+
+function sscToHv(x_arcsec, y_arcsec, isoUtc) {
+  const f = earthSunDistanceAu(isoUtc);
+  return { x: x_arcsec * f, y: y_arcsec * f };
+}
+
 // Exact Helioprojective -> SVG mapping (flip Y: +y_arcsec is North/UP, SVG +y is DOWN)
 function arcsecToSvg(x_arcsec, y_arcsec, view) {
   return {
@@ -740,9 +756,10 @@ function renderOverlay() {
     const key = regionKey(r);
     const isSelected = state.selectedRegionKey === key;
     const isLimb = hasFlag(r.quality_flags, "near_limb");
-    const pt = arcsecToSvg(r.x_arcsec, r.y_arcsec, view);
+    const hv = sscToHv(num(r.x_arcsec), num(r.y_arcsec), state.selectedSlotIso);
+    const pt = arcsecToSvg(hv.x, hv.y, view);
 
-    // Skip if wildly outside current zoomed viewport
+    // Skip if wildly outside current viewport
     if (pt.x < -80 || pt.x > W + 80 || pt.y < -80 || pt.y > H + 80) continue;
 
     const cls = ["ov-group", isLimb ? "is-limb" : "", isSelected ? "is-selected" : ""].filter(Boolean).join(" ");
@@ -755,8 +772,10 @@ function renderOverlay() {
       && num(r.y_arcsec_min) !== null
       && num(r.y_arcsec_max) !== null
     ) {
-      const tl = arcsecToSvg(r.x_arcsec_min, r.y_arcsec_max, view);
-      const br = arcsecToSvg(r.x_arcsec_max, r.y_arcsec_min, view);
+      const hvTl = sscToHv(num(r.x_arcsec_min), num(r.y_arcsec_max), state.selectedSlotIso);
+      const hvBr = sscToHv(num(r.x_arcsec_max), num(r.y_arcsec_min), state.selectedSlotIso);
+      const tl = arcsecToSvg(hvTl.x, hvTl.y, view);
+      const br = arcsecToSvg(hvBr.x, hvBr.y, view);
       const bx = Math.min(tl.x, br.x);
       const by = Math.min(tl.y, br.y);
       const bw = Math.max(10, Math.abs(br.x - tl.x));
@@ -863,7 +882,7 @@ function renderTable() {
   });
 
   if (!rows.length) {
-    tbody.innerHTML = `<tr><td colspan="10" class="table-empty">No regions match the current filters.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="9" class="table-empty">No regions match the current filters.</td></tr>`;
     return;
   }
 
@@ -886,28 +905,15 @@ function renderTable() {
           <td class="num">${latLon}</td>
           <td class="num">${num(r.mu_aw) !== null ? fmt(r.mu_aw, 2) : `<span class="null-val">NULL</span>`}</td>
           <td>${renderFlagChips(r.quality_flags)}</td>
-          <td><button type="button" class="btn btn-sm btn-zoom-row" data-key="${escapeHtml(k)}" ${hasCoords ? "" : "disabled"}>Zoom</button></td>
         </tr>
       `;
     })
     .join("");
 
   tbody.querySelectorAll("tr[data-key]").forEach((tr) => {
-    tr.addEventListener("click", (ev) => {
-      if (ev.target.closest(".btn-zoom-row")) return;
+    tr.addEventListener("click", () => {
       const r = byKey.get(tr.dataset.key);
       if (r) selectRegion(r);
-    });
-  });
-
-  tbody.querySelectorAll(".btn-zoom-row").forEach((btn) => {
-    btn.addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      const r = byKey.get(btn.dataset.key);
-      if (r) {
-        selectRegion(r);
-        zoomToRegion(r);
-      }
     });
   });
 }
@@ -921,12 +927,15 @@ function computeCutoutView(r) {
   const cxFallback = num(r.x_arcsec);
   const cyFallback = num(r.y_arcsec);
 
-  const cx = xMin !== null && xMax !== null ? (xMin + xMax) / 2 : cxFallback;
-  const cy = yMin !== null && yMax !== null ? (yMin + yMax) / 2 : cyFallback;
-  if (cx === null || cy === null) return null;
+  const rawCx = xMin !== null && xMax !== null ? (xMin + xMax) / 2 : cxFallback;
+  const rawCy = yMin !== null && yMax !== null ? (yMin + yMax) / 2 : cyFallback;
+  if (rawCx === null || rawCy === null) return null;
 
-  const spanW = xMin !== null && xMax !== null ? Math.abs(xMax - xMin) : 0;
-  const spanH = yMin !== null && yMax !== null ? Math.abs(yMax - yMin) : 0;
+  const f = earthSunDistanceAu(r.time_iso);
+  const cx = rawCx * f;
+  const cy = rawCy * f;
+  const spanW = xMin !== null && xMax !== null ? Math.abs(xMax - xMin) * f : 0;
+  const spanH = yMin !== null && yMax !== null ? Math.abs(yMax - yMin) * f : 0;
   const extent = Math.max(spanW, spanH) + 150;
   const rawScale = extent / (CUTOUT_SIZE * 0.8);
   const imageScale = Math.round(Math.max(0.5, Math.min(2.0, rawScale)) * 100) / 100;
@@ -1050,61 +1059,173 @@ function renderCutoutSpotLabels() {
   magSvg.innerHTML = "";
 
   if (!state.spotRows || !state.spotRows.length) return;
+  const iso = state.selectedRegion ? state.selectedRegion.time_iso : state.selectedSlotIso;
   const ns = "http://www.w3.org/2000/svg";
 
-  const drawFor = (svg, actualView, isMag) => {
-    if (!actualView) return;
-    const frag = document.createDocumentFragment();
-    for (const sp of state.spotRows) {
+  const drawable = state.spotRows
+    .map((sp) => {
       const sx = num(sp.x_arcsec);
       const sy = num(sp.y_arcsec);
-      if (sx === null || sy === null) continue;
-      const p = arcsecToSvg(sx, sy, actualView);
-      const areaVal = num(sp.area_msh);
-      const r = Math.max(6, Math.min(18, 4 + Math.sqrt(areaVal && areaVal > 0 ? areaVal : 0)));
-      const spotId = sp.spot_id;
+      if (sx === null || sy === null) return null;
+      return {
+        sp,
+        hv: sscToHv(sx, sy, iso),
+        areaVal: num(sp.area_msh),
+      };
+    })
+    .filter(Boolean)
+    .sort((a, b) => (b.areaVal ?? -Infinity) - (a.areaVal ?? -Infinity) || Number(a.sp.spot_id) - Number(b.sp.spot_id));
 
-      const g = document.createElementNS(ns, "g");
-      g.setAttribute("class", isMag ? "spot-pin spot-pin-mag" : "spot-pin");
-      g.dataset.spotId = String(spotId);
+  if (!drawable.length) return;
 
-      const circle = document.createElementNS(ns, "circle");
-      circle.setAttribute("cx", p.x.toFixed(1));
-      circle.setAttribute("cy", p.y.toFixed(1));
-      circle.setAttribute("r", r.toFixed(1));
-      g.appendChild(circle);
-
-      if (!isMag) {
-        const text = document.createElementNS(ns, "text");
-        text.setAttribute("x", (p.x + r + 2).toFixed(1));
-        text.setAttribute("y", (p.y - r - 2).toFixed(1));
-        text.textContent = String(spotId);
-        g.appendChild(text);
-      }
-
-      const title = document.createElementNS(ns, "title");
-      const areaText = areaVal !== null ? `${fmt(areaVal, 2)} MSH` : "area NULL";
-      const muVal = num(sp.mu);
-      const muText = muVal !== null ? fmt(muVal, 3) : "NULL";
-      title.textContent = `spot ${spotId} · ${areaText} · μ ${muText}`;
-      g.appendChild(title);
-
-      g.addEventListener("mouseenter", () => {
-        setSpotPinHot(spotId, true);
-        setSpotRowHot(spotId, true);
-      });
-      g.addEventListener("mouseleave", () => {
-        setSpotPinHot(spotId, false);
-        setSpotRowHot(spotId, false);
-      });
-
-      frag.appendChild(g);
-    }
-    svg.appendChild(frag);
+  const wirePinHover = (g, spotId) => {
+    g.addEventListener("mouseenter", () => {
+      setSpotPinHot(spotId, true);
+      setSpotRowHot(spotId, true);
+    });
+    g.addEventListener("mouseleave", () => {
+      setSpotPinHot(spotId, false);
+      setSpotRowHot(spotId, false);
+    });
   };
 
-  drawFor(contSvg, state.cutoutActual.cont, false);
-  drawFor(magSvg, state.cutoutActual.mag, true);
+  const makeTitle = (sp, areaVal) => {
+    const title = document.createElementNS(ns, "title");
+    const areaText = areaVal !== null ? `${fmt(areaVal, 2)} MSH` : "area NULL";
+    const muVal = num(sp.mu);
+    const muText = muVal !== null ? fmt(muVal, 3) : "NULL";
+    title.textContent = `spot ${sp.spot_id} · ${areaText} · μ ${muText}`;
+    return title;
+  };
+
+  // Continuum: leader lines from centroid outward to spot_id labels (no visible circles)
+  const contView = state.cutoutActual.cont;
+  if (contView) {
+    const W = contView.width;
+    const H = contView.height;
+    const projected = drawable.map((item) => ({
+      ...item,
+      p: arcsecToSvg(item.hv.x, item.hv.y, contView),
+    }));
+
+    const cx = projected.reduce((acc, it) => acc + it.p.x, 0) / projected.length;
+    const cy = projected.reduce((acc, it) => acc + it.p.y, 0) / projected.length;
+    const placedBoxes = [];
+
+    const boxesOverlap = (a, b) => !(a.x1 < b.x0 || a.x0 > b.x1 || a.y1 < b.y0 || a.y0 > b.y1);
+    const frag = document.createDocumentFragment();
+
+    for (const { sp, p, areaVal } of projected) {
+      const spotId = sp.spot_id;
+      const label = String(spotId);
+      const boxW = 8 * label.length + 4;
+      const boxH = 14;
+
+      let vx = p.x - cx;
+      let vy = p.y - cy;
+      const dist = Math.hypot(vx, vy);
+      const baseDx = dist < 4 ? 0.7071 : vx / dist;
+      const baseDy = dist < 4 ? -0.7071 : vy / dist;
+      const baseLen = 22 + Math.min(12, Math.sqrt(areaVal && areaVal > 0 ? areaVal : 0));
+
+      let chosen = null;
+      for (let attempt = 0; attempt <= 4; attempt += 1) {
+        const ang = (attempt * 20 * Math.PI) / 180;
+        const cosA = Math.cos(ang);
+        const sinA = Math.sin(ang);
+        const dx = baseDx * cosA - baseDy * sinA;
+        const dy = baseDx * sinA + baseDy * cosA;
+        const len = baseLen + attempt * 10;
+
+        const qx = Math.max(10, Math.min(W - 10, p.x + dx * len));
+        const qy = Math.max(12, Math.min(H - 40, p.y + dy * len));
+        const alignRight = dx >= 0;
+        const tx = Math.max(6, Math.min(W - 6, qx + dx * 3));
+        const ty = Math.max(10, Math.min(H - 38, qy + dy * 3));
+        const box = {
+          x0: alignRight ? tx : tx - boxW,
+          x1: alignRight ? tx + boxW : tx,
+          y0: ty - boxH / 2,
+          y1: ty + boxH / 2,
+        };
+        chosen = { qx, qy, tx, ty, alignRight, box };
+        if (!placedBoxes.some((b) => boxesOverlap(box, b))) break;
+      }
+      placedBoxes.push(chosen.box);
+
+      const g = document.createElementNS(ns, "g");
+      g.setAttribute("class", "spot-pin");
+      g.dataset.spotId = label;
+
+      const halo = document.createElementNS(ns, "line");
+      halo.setAttribute("class", "leader-halo");
+      halo.setAttribute("x1", p.x.toFixed(1));
+      halo.setAttribute("y1", p.y.toFixed(1));
+      halo.setAttribute("x2", chosen.qx.toFixed(1));
+      halo.setAttribute("y2", chosen.qy.toFixed(1));
+      g.appendChild(halo);
+
+      const leader = document.createElementNS(ns, "line");
+      leader.setAttribute("class", "leader");
+      leader.setAttribute("x1", p.x.toFixed(1));
+      leader.setAttribute("y1", p.y.toFixed(1));
+      leader.setAttribute("x2", chosen.qx.toFixed(1));
+      leader.setAttribute("y2", chosen.qy.toFixed(1));
+      g.appendChild(leader);
+
+      const text = document.createElementNS(ns, "text");
+      text.setAttribute("x", chosen.tx.toFixed(1));
+      text.setAttribute("y", chosen.ty.toFixed(1));
+      text.setAttribute("text-anchor", chosen.alignRight ? "start" : "end");
+      text.setAttribute("dominant-baseline", "middle");
+      text.textContent = label;
+      g.appendChild(text);
+
+      const hit = document.createElementNS(ns, "circle");
+      hit.setAttribute("class", "hit");
+      hit.setAttribute("cx", p.x.toFixed(1));
+      hit.setAttribute("cy", p.y.toFixed(1));
+      hit.setAttribute("r", "8");
+      g.appendChild(hit);
+
+      g.appendChild(makeTitle(sp, areaVal));
+      wirePinHover(g, spotId);
+      frag.appendChild(g);
+    }
+    contSvg.appendChild(frag);
+  }
+
+  // Magnetogram: no persistent markers (keeps polarity readable); red crosshair on hover only.
+  const magView = state.cutoutActual.mag;
+  if (magView) {
+    const frag = document.createDocumentFragment();
+    for (const { sp, hv, areaVal } of drawable) {
+      const p = arcsecToSvg(hv.x, hv.y, magView);
+      const spotId = sp.spot_id;
+      const g = document.createElementNS(ns, "g");
+      g.setAttribute("class", "spot-pin spot-pin-mag");
+      g.dataset.spotId = String(spotId);
+
+      const hLine = document.createElementNS(ns, "line");
+      hLine.setAttribute("x1", (p.x - 5).toFixed(1));
+      hLine.setAttribute("y1", p.y.toFixed(1));
+      hLine.setAttribute("x2", (p.x + 5).toFixed(1));
+      hLine.setAttribute("y2", p.y.toFixed(1));
+      g.appendChild(hLine);
+
+      const vLine = document.createElementNS(ns, "line");
+      vLine.setAttribute("x1", p.x.toFixed(1));
+      vLine.setAttribute("y1", (p.y - 5).toFixed(1));
+      vLine.setAttribute("x2", p.x.toFixed(1));
+      vLine.setAttribute("y2", (p.y + 5).toFixed(1));
+      g.appendChild(vLine);
+
+      g.appendChild(makeTitle(sp, areaVal));
+      wirePinHover(g, spotId);
+      frag.appendChild(g);
+    }
+    magSvg.appendChild(frag);
+  }
 }
 
 async function autoSelectLargest() {
@@ -1163,7 +1284,6 @@ async function selectRegion(r, { scroll = true } = {}) {
 function renderDetailCard(r) {
   $("detail-title").textContent = `NOAA ${r.noaa} · HARP ${r.harpnum}`;
   $("detail-subtitle").textContent = `${fmtShortUtc(r.time_iso)} · flags: ${r.quality_flags || "ok"}`;
-  $("btn-zoom-selected").disabled = num(r.x_arcsec) === null || num(r.y_arcsec) === null;
 
   const spreadX = num(r.x_arcsec_min) !== null ? `[${fmt(r.x_arcsec_min, 1)}, ${fmt(r.x_arcsec_max, 1)}]″` : "NULL";
   const spreadY = num(r.y_arcsec_min) !== null ? `[${fmt(r.y_arcsec_min, 1)}, ${fmt(r.y_arcsec_max, 1)}]″` : "NULL";
@@ -1211,24 +1331,6 @@ function renderDetailCard(r) {
       </dl>
     </div>
   `;
-}
-
-function zoomToRegion(r) {
-  if (num(r.x_arcsec) === null || num(r.y_arcsec) === null) return;
-  const scale = Number($("select-zoom-scale").value) || 0.75;
-  state.view = {
-    x0: Number(r.x_arcsec),
-    y0: Number(r.y_arcsec),
-    width: ZOOM_VIEW_SIZE,
-    height: ZOOM_VIEW_SIZE,
-    imageScale: scale,
-  };
-  loadHelioviewerImage();
-}
-
-function resetFullDisk() {
-  state.view = { ...FULL_DISK_VIEW };
-  loadHelioviewerImage();
 }
 
 function findMatchingSpotShards(isoUtc) {
@@ -1503,13 +1605,6 @@ function wireEvents() {
     });
   });
 
-  // Zoom controls
-  $("btn-reset-zoom").addEventListener("click", resetFullDisk);
-  $("select-zoom-scale").addEventListener("change", () => {
-    if (state.view.width !== FULL_DISK_VIEW.width && state.selectedRegion) {
-      zoomToRegion(state.selectedRegion);
-    }
-  });
   $("btn-retry-image").addEventListener("click", loadHelioviewerImage);
 
   // Filters
@@ -1547,9 +1642,6 @@ function wireEvents() {
   });
 
   // Detail drawer & drill-down
-  $("btn-zoom-selected").addEventListener("click", () => {
-    if (state.selectedRegion) zoomToRegion(state.selectedRegion);
-  });
   $("btn-close-detail").addEventListener("click", () => {
     $("detail-panel").hidden = true;
     state.selectedRegionKey = null;
