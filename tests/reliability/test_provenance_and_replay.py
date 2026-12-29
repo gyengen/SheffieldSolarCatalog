@@ -8,7 +8,7 @@ import pytest
 from astropy.io import fits
 
 import ssc
-from ssc.analysis import REGION
+from ssc.analysis import REGION, REGION_ENRICHED
 from ssc.atmosphere import TABLES, fields
 from ssc.cli import main
 from ssc.example import _run_example
@@ -17,7 +17,7 @@ from ssc.provenance import product
 
 
 def test_dictionary_covers_every_table():
-    names = set(ssc.output_columns("all")) | set(REGION)
+    names = set(ssc.output_columns("all")) | set(REGION) | set(REGION_ENRICHED)
     for table in TABLES:
         names.update(fields(table, ssc.PotentialField(columns="all")))
     assert names == set(ssc.describe())

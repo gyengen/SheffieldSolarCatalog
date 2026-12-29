@@ -1,6 +1,6 @@
 # Changes
 
-## 0.4.3 · Unreleased
+## 0.4.3 · 29 December 2026
 
 - **Built-in enriched active-region table (`regions_enriched`):**
   - Add the 28-column `regions_enriched` active-region table (`REGION_ENRICHED`, `aggregate_enriched()`, and `catalog.regions_enriched()`) alongside the unchanged 11-column `regions` table.
@@ -9,7 +9,7 @@
   - Register field definitions in `ssc/dictionary.py` and document the table in `docs/DATA_DICTIONARY.md`, `docs/guide/analyse.md`, `docs/PARAMETERS.md`, `docs/catalogue/contents.md`, and `docs/start/offline.md`.
   - Add `test_regions_enriched` to `tests/measurements/test_measurements_and_exports.py` (registered in `ssc/verification/metadata.json`).
 
-## 0.4.2 · Unreleased
+## 0.4.2 · 29 December 2026
 
 - **JSOC acquisition reliability (no changes to scientific outputs, schemas, tolerances, or checkpoint format):**
   - On resume, single-slot retries now re-export only the series missing from that slot (e.g. only `hmi.Mharp_720s` when continuum and magnetogram are already matched), instead of all three. A missing continuum still requests every series. `fetch._download_files()` gains an optional `series=` subset; `batches.queries` provenance records only the series actually queried.
