@@ -1,5 +1,12 @@
 # Changes
 
+## 0.4.2 · Unreleased
+
+- **JSOC acquisition reliability (no changes to scientific outputs, schemas, tolerances, or checkpoint format):**
+  - On resume, single-slot retries now re-export only the series missing from that slot (e.g. only `hmi.Mharp_720s` when continuum and magnetogram are already matched), instead of all three. A missing continuum still requests every series. `fetch._download_files()` gains an optional `series=` subset; `batches.queries` provenance records only the series actually queried.
+  - Retry transient JSOC status polls that return an empty/non-JSON body (`drms` `DrmsExportError: Expecting value … [status=4]`) and `ConnectionResetError` within the existing `poll_seconds * max_wait_polls` window. Other `DrmsExportError`s (e.g. a malformed query) still fail immediately.
+  - Add mocked offline tests (`tests/reliability/test_streaming_and_recovery.py`, registered in `ssc/verification/metadata.json`).
+
 ## 0.4.1 · 27 December 2026
 
 - **Opt-in packaged JSOC exports and configurable streaming batch size:**

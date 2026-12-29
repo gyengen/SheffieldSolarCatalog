@@ -49,7 +49,17 @@ def _wait_for_export(request, name: str, *, timeout: float, sleep: float, retrie
                 sleep=sleep,
                 retries_notfound=retries_notfound,
             )
-        except (urllib.error.URLError, TimeoutError) as exc:
+        except Exception as exc:
+            # drms wraps an empty/non-JSON poll response as DrmsExportError
+            # ("Expecting value ... [status=4]"); a real bad query must still raise.
+            empty_json = type(exc).__name__ == "DrmsExportError" and (
+                "Expecting value" in str(exc) or "JSONDecodeError" in str(exc)
+            )
+            if not (
+                empty_json
+                or isinstance(exc, (urllib.error.URLError, TimeoutError, ConnectionResetError))
+            ):
+                raise
             if isinstance(exc, urllib.error.HTTPError) and exc.code not in (
                 429,
                 500,
@@ -269,8 +279,13 @@ def _download_files(
     poll_seconds,
     max_wait_polls,
     export_method="url",
+    series=None,
 ):
-    """Export raw paths only. The caller decides when to decode the images."""
+    """Export raw paths only. The caller decides when to decode the images.
+
+    ``series`` optionally restricts the export to a subset of ``query_strings``
+    keys; skipped series map to ``[]``.
+    """
     validate_export_method(export_method)
     if settings()["offline"]:
         raise RuntimeError(
@@ -296,10 +311,14 @@ def _download_files(
     harp_dir.mkdir(parents=True, exist_ok=True)
 
     queries = query_strings(t0, t1, cadence)
+    selected = tuple(queries) if series is None else tuple(series)
+    if not selected or any(name not in queries for name in selected):
+        raise ValueError(f"series must be a non-empty subset of {tuple(queries)}")
 
     client = drms.Client()
-    files = {}
-    for name, query in queries.items():
+    files = {name: [] for name in queries}
+    for name in selected:
+        query = queries[name]
         folder = harp_dir if name == "harp" else obs_dir
         log.info("JSOC export (%s): %s", export_method, query)
         request = client.export(query, method=export_method, protocol="fits", email=email)

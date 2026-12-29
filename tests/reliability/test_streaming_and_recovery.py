@@ -548,3 +548,137 @@ def test_jsoc_poll_retries_transient_timeout(monkeypatch):
     monkeypatch.setattr(fetch.time, "monotonic", lambda: next(clock2))
     fetch._wait_for_export(req, "continuum", timeout=10, sleep=0.1, retries_notfound=2)
     assert req.calls == 2
+
+
+@pytest.mark.parametrize(
+    "drop, expected",
+    [
+        (("harp",), ("harp",)),
+        (("magnetogram", "harp"), ("magnetogram", "harp")),
+        (("continuum",), None),
+    ],
+    ids=["harp_only", "magnetogram_and_harp", "continuum_requests_all"],
+)
+def test_resume_retries_only_missing_series(tmp_path, monkeypatch, drop, expected):
+    from ssc.index import index_path
+
+    root = tmp_path / "data"
+    t1 = START + timedelta(hours=1)
+    calls = []
+    globs = {"continuum": "obs/*.continuum.fits", "magnetogram": "obs/*.magnetogram.fits"}
+    globs["harp"] = "harp/*.bitmap.fits"
+
+    def download(left, right, **kwargs):
+        calls.append((left, right, kwargs.get("series")))
+        if right is not None:
+            # Fresh batch: write both slots, then drop selected series at t1.
+            _fixture(root, left, case="unnumbered")
+            _fixture(root, t1, case="unnumbered")
+            stamp = f"{t1:%Y%m%d_%H%M%S}"
+            for kind in drop:
+                for path in root.glob(globs[kind]):
+                    if stamp in path.name:
+                        path.unlink()
+        else:
+            _fixture(root, left, case="unnumbered")
+        found = dict(zip(("continuum", "magnetogram", "harp"), find_local_files(root), strict=True))
+        wanted = kwargs.get("series") or tuple(found)
+        return {k: (v if k in wanted else []) for k, v in found.items()}
+
+    monkeypatch.setattr(fetch, "_download_files", download)
+    monkeypatch.setattr(import_module("ssc.streaming")._Model, "get", lambda self: None)
+    opts = dict(
+        data_dir=root, out_dir=tmp_path / "out", email="registered@example.org", formats="sqlite"
+    )
+    with pytest.warns(RuntimeWarning):
+        c = ssc.run(START, START + timedelta(hours=2), **opts)
+    assert c.summary()["gaps"] == 1
+    c = ssc.run(START, START + timedelta(hours=2), **opts)
+    assert calls == [(START, START + timedelta(hours=2), None), (t1, None, expected)]
+    assert not c.summary()["gaps"]
+    with sqlite3.connect(index_path(c.out_dir)) as db:
+        queries = [
+            json.loads(q) for (q,) in db.execute("SELECT queries FROM batches ORDER BY rowid")
+        ]
+    assert tuple(queries[-1]) == (expected or ("continuum", "magnetogram", "harp"))
+
+
+def test_download_files_series_subset(tmp_path, monkeypatch):
+    calls = []
+
+    class FakeRequest:
+        def wait(self, **kwargs):
+            return True
+
+        def download(self, directory):
+            target = Path(directory) / "h.bitmap.fits"
+            target.write_text("harp", encoding="utf-8")
+            return pd.DataFrame({"download": [str(target)]})
+
+    class FakeClient:
+        def export(self, query, *, method, protocol, email):
+            calls.append(query)
+            return FakeRequest()
+
+    monkeypatch.setitem(sys.modules, "drms", SimpleNamespace(Client=FakeClient))
+    monkeypatch.setattr(fetch, "settings", lambda: {"offline": False})
+    kwargs = dict(
+        cadence=60,
+        email="registered@example.org",
+        data_dir=tmp_path,
+        poll_seconds=1,
+        max_wait_polls=2,
+    )
+    files = fetch._download_files(START, None, series=("harp",), **kwargs)
+    assert len(calls) == 1 and calls[0].startswith(fetch.HARP_SERIES)
+    assert files["continuum"] == [] and files["magnetogram"] == []
+    assert [p.name for p in files["harp"]] == ["h.bitmap.fits"]
+    for bad in (("bogus",), ()):
+        with pytest.raises(ValueError, match="series"):
+            fetch._download_files(START, None, series=bad, **kwargs)
+    assert len(calls) == 1
+
+
+def test_jsoc_poll_retries_empty_json_only(monkeypatch):
+    monkeypatch.setattr(fetch.time, "sleep", lambda _: None)
+
+    class DrmsExportError(RuntimeError):
+        pass
+
+    class EmptyJsonOnce:
+        calls = 0
+
+        def wait(self, **kwargs):
+            self.calls += 1
+            if self.calls == 1:
+                raise DrmsExportError("Expecting value: line 1 column 1 (char 0) [status=4]")
+            return True
+
+    req = EmptyJsonOnce()
+    fetch._wait_for_export(req, "continuum", timeout=10, sleep=0.1, retries_notfound=2)
+    assert req.calls == 2
+
+    class ResetOnce(EmptyJsonOnce):
+        calls = 0
+
+        def wait(self, **kwargs):
+            self.calls += 1
+            if self.calls == 1:
+                raise ConnectionResetError("reset by peer")
+            return True
+
+    req = ResetOnce()
+    fetch._wait_for_export(req, "harp", timeout=10, sleep=0.1, retries_notfound=2)
+    assert req.calls == 2
+
+    class BadQuery:
+        calls = 0
+
+        def wait(self, **kwargs):
+            self.calls += 1
+            raise DrmsExportError("bad recordset [status=4]")
+
+    req = BadQuery()
+    with pytest.raises(DrmsExportError, match="bad recordset"):
+        fetch._wait_for_export(req, "magnetogram", timeout=10, sleep=0.1, retries_notfound=2)
+    assert req.calls == 1
