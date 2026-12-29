@@ -185,6 +185,23 @@
                 </form>
               </div>
             </details>
+            <details class="popover" id="region-columns-popover">
+              <summary class="btn btn-sm">Columns <span class="badge" id="region-feature-count">—</span></summary>
+              <div class="popover-body popover-right feature-panel" id="region-feature-panel" aria-label="Active region column selector">
+                <div class="feature-head">
+                  <input type="search" id="region-feature-search" class="feature-search" placeholder="Search columns, e.g. flux, area, μ…" aria-label="Search active region columns" autocomplete="off" />
+                  <div class="feature-actions">
+                    <button type="button" class="btn btn-sm" id="btn-region-features-default" title="Restore the default column set">Defaults</button>
+                    <button type="button" class="btn btn-sm" id="btn-region-features-all">All</button>
+                    <button type="button" class="btn btn-sm" id="btn-region-features-none" title="Keep only noaa">None</button>
+                  </div>
+                </div>
+                <div class="feature-groups" id="region-feature-groups">
+                  <p class="feature-empty">Reading the active-region schema…</p>
+                </div>
+                <p class="feature-foot">Definitions in the <a href="../DATA_DICTIONARY/" target="_blank" rel="noopener">Data dictionary</a>. Magnetic quantities (*) are experimental. Saved in this browser.</p>
+              </div>
+            </details>
             <details class="popover" id="regions-download">
               <summary class="btn btn-sm" aria-label="Download regions">↓</summary>
               <div class="popover-body popover-right popover-menu">
@@ -197,19 +214,14 @@
 
         <div class="table-scroll regions-scroll" id="table-scroll">
           <table class="data-table" id="regions-table">
-            <thead>
+            <thead id="regions-thead">
               <tr>
                 <th data-sort="time" class="col-time">UTC</th>
                 <th data-sort="noaa">NOAA</th>
-                <th data-sort="spots" class="num">Spots</th>
-                <th data-sort="area_msh" class="num">Area <span class="no-upper">MSH</span></th>
-                <th data-sort="lat_deg" class="num">Lat / Lon</th>
-                <th data-sort="mu_aw" class="num"><span class="no-upper">μ</span></th>
-                <th>Flags</th>
               </tr>
             </thead>
             <tbody id="regions-tbody">
-              <tr><td colspan="7" class="table-empty">Loading regions…</td></tr>
+              <tr><td colspan="8" class="table-empty">Loading regions…</td></tr>
             </tbody>
           </table>
         </div>

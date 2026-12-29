@@ -1224,7 +1224,8 @@ html[data-theme="dark"] .seg-btn.active {
   gap: 6px;
 }
 
-#spots-table th .col-unit {
+#spots-table th .col-unit,
+#regions-table th .col-unit {
   margin-left: 4px;
   font-weight: 400;
   opacity: 0.7;
@@ -1232,7 +1233,9 @@ html[data-theme="dark"] .seg-btn.active {
 }
 
 #spots-table th .no-upper,
-#spots-table td {
+#spots-table td,
+#regions-table th .no-upper,
+#regions-table td {
   white-space: nowrap;
 }
 
@@ -1724,7 +1727,8 @@ tr.is-hot td {
   text-align: center;
 }
 
-#feature-count { background: var(--surface-alt); color: var(--ink-muted); border: 1px solid var(--border); }
+#feature-count,
+#region-feature-count { background: var(--surface-alt); color: var(--ink-muted); border: 1px solid var(--border); }
 
 /* Filter form inside its popover */
 .popover .filter-grid {

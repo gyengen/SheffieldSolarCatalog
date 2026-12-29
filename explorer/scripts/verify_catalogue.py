@@ -252,7 +252,8 @@ def verify(
             if tcol is None:
                 errors.append(f"{cname}: missing requested_utc/slot column for cadence check")
             else:
-                vals = sorted(ctab[tcol].to_pylist())
+                raw_vals = [v for v in ctab[tcol].to_pylist() if v is not None]
+                vals = sorted(parse_utc(v) if isinstance(v, str) else v for v in raw_vals)
                 if vals:
                     step = timedelta(minutes=cadence_min)
                     gaps = sum(1 for a, b in zip(vals, vals[1:]) if (b - a) != step)
