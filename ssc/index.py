@@ -13,7 +13,15 @@ from pathlib import Path
 
 import numpy as np
 
-from .analysis import Analysis, project_regions, region_fields, save_regions, table_columns
+from .analysis import (
+    REGION_ENRICHED,
+    Analysis,
+    aggregate_enriched,
+    project_regions,
+    region_fields,
+    save_regions,
+    table_columns,
+)
 from .catalog import Catalog, SunspotGroup
 from .configuration import preferences
 from .detect import components, umbra_parent_ids
@@ -237,10 +245,16 @@ class CatalogIndex(Analysis):
                 yield summary
             if settings.get("include_regions") and "csv" in settings["formats"]:
                 yield self.out_dir / "regions.csv"
+                enriched_csv = self.out_dir / "regions_enriched.csv"
+                if enriched_csv.is_file():
+                    yield enriched_csv
             if "html" in settings["formats"]:
                 yield self.out_dir / "report.html"
             if settings.get("include_regions") and "parquet" in settings["formats"]:
                 yield self.out_dir / "regions.parquet"
+                enriched_parquet = self.out_dir / "regions_enriched.parquet"
+                if enriched_parquet.is_file():
+                    yield enriched_parquet
             for fmt in ("sqlite", "csv", "parquet"):
                 if fmt in settings["formats"]:
                     yield self.out_dir / f"catalog.{fmt}"
@@ -526,6 +540,11 @@ class CatalogIndex(Analysis):
                     regional,
                     project_regions(self._region_rows(), regional),
                 )
+                write(
+                    target / "regions_enriched.parquet",
+                    REGION_ENRICHED,
+                    self._region_rows(aggregator=aggregate_enriched),
+                )
         for i, chunk in enumerate(
             self.iter_measurements() if set(formats) & {"csv", "sqlite"} else []
         ):
@@ -544,9 +563,21 @@ class CatalogIndex(Analysis):
                     writer = csv.writer(stream)
                     writer.writerow(regional)
                     writer.writerows(project_regions(self._region_rows(), regional))
+                with (target / "regions_enriched.csv").open(
+                    "w", newline="", encoding="utf-8"
+                ) as stream:
+                    writer = csv.writer(stream)
+                    writer.writerow(REGION_ENRICHED)
+                    writer.writerows(self._region_rows(aggregator=aggregate_enriched))
             if "sqlite" in formats:
                 with closing(sqlite3.connect(target / "catalog.sqlite")) as conn, conn:
                     save_regions(conn, self._region_rows(), regional)
+                    save_regions(
+                        conn,
+                        self._region_rows(aggregator=aggregate_enriched),
+                        REGION_ENRICHED,
+                        table="regions_enriched",
+                    )
         with self._connect() as db:
             cfg = json.loads(db.execute("SELECT settings FROM run").fetchone()[0]).get(
                 "extrapolation"

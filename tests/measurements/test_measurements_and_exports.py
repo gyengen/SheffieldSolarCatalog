@@ -445,3 +445,134 @@ def test_magnetic_centroids_and_offset(demo, request):
             ("Symmetric centroid offset (px)", float(sym_row["centroid_offset_px"])),
         ]
     )
+
+
+def test_regions_enriched(demo, tmp_path):
+    from ssc.analysis import REGION_ENRICHED, aggregate_enriched
+
+    # Streaming CSV/SQLite exports and CatalogIndex.regions_enriched()
+    re_df = demo.regions_enriched()
+    assert list(re_df) == REGION_ENRICHED
+    assert len(re_df) == 1 and re_df.spots.iloc[0] == 1 and re_df.umbrae.iloc[0] == 1
+    assert re_df.largest_spot_fraction.iloc[0] == pytest.approx(1.0)
+    assert re_df.r_arcsec.iloc[0] == pytest.approx(
+        np.hypot(re_df.x_arcsec.iloc[0], re_df.y_arcsec.iloc[0])
+    )
+    assert list(pd.read_csv(demo.out_dir / "regions_enriched.csv")) == REGION_ENRICHED
+    with sqlite3.connect(demo.out_dir / "catalog.sqlite") as db:
+        assert list(pd.read_sql_query("SELECT * FROM regions_enriched", db)) == REGION_ENRICHED
+    demo.export(tmp_path / "noreg", formats="csv", columns="basic", include_regions=False)
+    assert not (tmp_path / "noreg" / "regions_enriched.csv").exists()
+    assert "Experimental" in ssc.describe("mean_field_g")
+    assert "count" in ssc.describe("unsplit_spots")
+
+    # Controlled multi-spot group: Carrington 359°/1° wrap, unsplit count, magnetogram join
+    rows = [
+        {
+            "feature": "whole_spot",
+            "obs_type": "continuum",
+            "feature_id": "s1",
+            "area_msh": 100.0,
+            "area_km2": 300.0,
+            "x_arcsec": 10.0,
+            "y_arcsec": 20.0,
+            "lat_deg": 10.0,
+            "lcm_deg": 5.0,
+            "lon_deg": 359.0,
+            "mu": 0.9,
+            "intensity_contrast": -0.4,
+            "quality_flags": "ok",
+        },
+        {
+            "feature": "whole_spot",
+            "obs_type": "continuum",
+            "feature_id": "s2",
+            "area_msh": 100.0,
+            "area_km2": 300.0,
+            "x_arcsec": 30.0,
+            "y_arcsec": 60.0,
+            "lat_deg": 20.0,
+            "lcm_deg": 15.0,
+            "lon_deg": 1.0,
+            "mu": 0.7,
+            "intensity_contrast": -0.2,
+            "quality_flags": "unsplit",
+        },
+        {
+            "feature": "umbra",
+            "obs_type": "continuum",
+            "feature_id": "u1",
+            "quality_flags": "ok",
+        },
+        {
+            "feature": "whole_spot",
+            "obs_type": "magnetogram",
+            "feature_id": "s1",
+            "mean": 100.0,
+            "positive_flux_mx": 5e20,
+            "negative_flux_mx": -1e20,
+            "signed_flux_mx": 4e20,
+            "unsigned_flux_mx": 6e20,
+            "quality_flags": "ok",
+        },
+        {
+            "feature": "whole_spot",
+            "obs_type": "magnetogram",
+            "feature_id": "s2",
+            "mean": -300.0,
+            "positive_flux_mx": 1e20,
+            "negative_flux_mx": -3e20,
+            "signed_flux_mx": -2e20,
+            "unsigned_flux_mx": 4e20,
+            "quality_flags": "ok",
+        },
+    ]
+    rec = dict(
+        zip(
+            REGION_ENRICHED,
+            aggregate_enriched(("2023-07-01T00:00:00", 13354, 9912), rows),
+            strict=True,
+        )
+    )
+    assert rec["spots"] == 2 and rec["umbrae"] == 1 and rec["unsplit_spots"] == 1
+    assert rec["area_msh"] == pytest.approx(200.0) and rec["area_km2"] == pytest.approx(600.0)
+    assert rec["largest_spot_fraction"] == pytest.approx(0.5)
+    assert rec["lon_deg"] == pytest.approx(0.0, abs=1e-12)
+    assert rec["x_arcsec"] == pytest.approx(20.0) and rec["y_arcsec"] == pytest.approx(40.0)
+    assert rec["r_arcsec"] == pytest.approx(np.hypot(20.0, 40.0))
+    assert (rec["x_arcsec_min"], rec["x_arcsec_max"]) == (10.0, 30.0)
+    assert (rec["y_arcsec_min"], rec["y_arcsec_max"]) == (20.0, 60.0)
+    assert rec["mu_aw"] == pytest.approx(0.8) and rec["contrast_aw"] == pytest.approx(-0.3)
+    assert rec["mean_field_g"] == pytest.approx(-100.0)
+    assert rec["signed_flux_mx"] == pytest.approx(2e20)
+    assert rec["unsigned_flux_mx"] == pytest.approx(10e20)
+    assert rec["flux_imbalance"] == pytest.approx(0.2)
+
+    # Missing magnetogram flux propagates None (never 0)
+    missing_mag = [dict(r) for r in rows]
+    missing_mag[4]["unsigned_flux_mx"] = np.nan
+    mrec = dict(
+        zip(
+            REGION_ENRICHED,
+            aggregate_enriched(("2023-07-01T00:00:00", 13354, 9912), missing_mag),
+            strict=True,
+        )
+    )
+    assert mrec["unsigned_flux_mx"] is None and mrec["flux_imbalance"] is None
+
+    # Quiet patch preserves NULL geometry/ratios/extrema
+    quiet = dict(
+        zip(REGION_ENRICHED, aggregate_enriched(("2023-07-01T00:00:00", 0, 1), []), strict=True)
+    )
+    assert quiet["spots"] == 0 and quiet["umbrae"] == 0 and quiet["unsplit_spots"] == 0
+    assert quiet["area_msh"] == 0.0 and quiet["area_km2"] == 0.0
+    assert quiet["quality_flags"] == "no_spots"
+    assert quiet["largest_spot_fraction"] is None and quiet["lon_deg"] is None
+    assert quiet["x_arcsec_min"] is None and quiet["mean_field_g"] is None
+
+    # Parquet export when pyarrow is available
+    pytest.importorskip("pyarrow")
+    pq_cat = ssc.example(tmp_path / "pq", formats="parquet", columns="basic")
+    pq_df = pd.read_parquet(pq_cat.out_dir / "regions_enriched.parquet")
+    assert list(pq_df) == REGION_ENRICHED and pq_df.spots.tolist() == [1]
+    assert (pq_cat.out_dir / "regions_enriched.parquet") in pq_cat.files

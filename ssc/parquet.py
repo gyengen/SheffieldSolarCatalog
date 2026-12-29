@@ -31,6 +31,7 @@ def write(path, fields, rows):
         "has_umbra",
         "spots",
         "umbrae",
+        "unsplit_spots",
     }
 
     def dtype(name):

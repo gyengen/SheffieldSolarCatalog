@@ -41,7 +41,8 @@ Open `spot.png` (or `first-example/report.html` in your browser—the report not
 Inside `first-example/`, you will also find:
 
 - **`catalog.csv`** — the main measurement table with 6 rows: one row for each of the three mask types (`whole_spot`, `umbra`, and `penumbra_only`) across both image channels (`continuum` and `magnetogram`).
-- **`regions.csv`** — active-region counts and totals.
+- **`regions.csv`** — compact active-region counts and totals.
+- **`regions_enriched.csv`** — 28-column enriched active-region table with centroids, spread bounds, ratios, and mean magnetic field.
 - **`catalog.sqlite`** — a SQLite database containing the measurement tables, coverage log, and metadata.
 - **`catalog_metadata.json`** — a provenance record describing the exact measurements, inputs, and settings used.
 
