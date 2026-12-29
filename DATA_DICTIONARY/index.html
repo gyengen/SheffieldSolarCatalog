@@ -2587,6 +2587,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Active-region properties">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#enriched-active-region-table-regions_enriched" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Enriched active-region table (<code>regions_enriched</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -3724,6 +3741,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Active-region properties">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#enriched-active-region-table-regions_enriched" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Enriched active-region table (<code>regions_enriched</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -4239,6 +4273,67 @@
 </tbody>
 </table>
 <p>Never sum regional totals across overlapping HARPs without resolving shared pixels. For optional polarity separation, tilt, and polarity inversion lines across the full rectangular patch, see <a href="#magnetic_structure"><code>magnetic_structure</code></a>.</p>
+<h4 id="enriched-active-region-table-regions_enriched">Enriched active-region table (<code>regions_enriched</code>)<a class="headerlink" href="#enriched-active-region-table-regions_enriched" title="Permanent link">&para;</a></h4>
+<p>Added in <code>ssc 0.4.3</code>, <code>regions_enriched</code> (<code>catalog.regions_enriched()</code>, <code>regions_enriched.csv</code>, <code>regions_enriched.parquet</code>, and SQLite <code>regions_enriched</code>) stores one 28-column row per exposure, NOAA number, and HARP alongside the unchanged <code>regions</code> table. It aggregates disjoint <code>whole_spot</code> continuum rows for counts, areas, geometry, and contrast, joins <code>whole_spot</code> magnetogram rows on <code>feature_id</code> for magnetic flux and <code>mean_field_g</code>, and keeps quiet patches (<code>spots == 0</code>) with <code>NULL</code> geometry, ratios, and centroid bounds. All 28 columns are always exported when <code>include_regions=True</code>, regardless of the <code>columns</code> preset.</p>
+<table>
+<thead>
+<tr>
+<th>Fields</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>time</code>, <code>noaa</code>, <code>harpnum</code></td>
+<td>Continuum exposure UTC, NOAA active-region number, and HARP number.</td>
+</tr>
+<tr>
+<td><code>spots</code>, <code>umbrae</code>, <code>unsplit_spots</code></td>
+<td>Counts of retained whole spots, umbral cores, and whole spots flagged <code>unsplit</code> (did not meet the 15% relative umbral contrast criterion).</td>
+</tr>
+<tr>
+<td><code>area_msh</code>, <code>area_km2</code></td>
+<td>Total whole-spot surface area in MSH and km² (<code>0</code> on quiet regions; <code>NULL</code> if any spot area is unavailable).</td>
+</tr>
+<tr>
+<td><code>largest_spot_fraction</code></td>
+<td>Area of the largest whole spot divided by total whole-spot area (<code>NULL</code> when <code>spots == 0</code> or total area is unavailable/zero).</td>
+</tr>
+<tr>
+<td><code>positive_flux_mx</code>, <code>negative_flux_mx</code>, <code>signed_flux_mx</code>, <code>unsigned_flux_mx</code></td>
+<td>Summed whole-spot radial magnetic fluxes in Mx from magnetogram rows (experimental; <code>NULL</code> if any contribution is unavailable).</td>
+</tr>
+<tr>
+<td><code>flux_imbalance</code></td>
+<td><code>signed_flux_mx / unsigned_flux_mx</code> (<code>NULL</code> when <code>unsigned_flux_mx</code> is zero or unavailable).</td>
+</tr>
+<tr>
+<td><code>x_arcsec</code>, <code>y_arcsec</code>, <code>r_arcsec</code></td>
+<td>Area-weighted whole-spot helioprojective centroid and projected distance <code>hypot(x_arcsec, y_arcsec)</code> in arcsec.</td>
+</tr>
+<tr>
+<td><code>lat_deg</code>, <code>lcm_deg</code>, <code>lon_deg</code>, <code>mu_aw</code></td>
+<td>Area-weighted Stonyhurst latitude, Stonyhurst longitude, circular mean Carrington longitude in <code>[0, 360)</code>, and viewing-angle cosine <span class="arithmatex">\(\mu\)</span>.</td>
+</tr>
+<tr>
+<td><code>x_arcsec_min</code>, <code>x_arcsec_max</code>, <code>y_arcsec_min</code>, <code>y_arcsec_max</code></td>
+<td>Whole-spot <strong>centroid spread</strong> bounds in arcsec (not outer penumbral pixel edges).</td>
+</tr>
+<tr>
+<td><code>contrast_aw</code></td>
+<td>Area-weighted mean whole-spot <code>intensity_contrast</code>.</td>
+</tr>
+<tr>
+<td><code>mean_field_g</code></td>
+<td>Area-weighted mean magnetogram radial field estimate in G across whole spots (experimental).</td>
+</tr>
+<tr>
+<td><code>quality_flags</code></td>
+<td>Combined feature warnings across the region, plus <code>"no_spots"</code> (quiet patch) or <code>"unassessed"</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><em>(For archives generated with <code>ssc &lt;= 0.4.2</code>, <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/explorer/scripts/enrich_regions.py"><code>explorer/scripts/enrich_regions.py</code></a> builds the same 28-column <code>regions_enriched.parquet</code> post-run.)</em></p>
 <h3 id="optional-model-tables">Optional model tables<a class="headerlink" href="#optional-model-tables" title="Permanent link">&para;</a></h3>
 <p>When <code>extrapolation</code> is enabled, SSC writes three <strong>experimental</strong> model tables (<code>height_mm</code> is in megametres, Mm). Inspect model <code>quality_flags</code> separately from feature flags. See <a href="../POTENTIAL/">4. Magnetic structure and potential fields</a> for the equations, solver assumptions, and all 12 model <code>quality_flags</code> (<code>overlapping_harp</code>, <code>incomplete_boundary</code>, <code>partial_context</code>, <code>wide_planar_domain</code>, <code>flux_imbalance</code>, <code>model_withheld</code>, <code>limited_context</code>, <code>curvature</code>, <code>unresolved_footprint</code>, <code>crossing_limited</code>, <code>no_pil</code>, <code>undefined_index</code>).</p>
 <h4 id="magnetic_structure"><code>magnetic_structure</code><a class="headerlink" href="#magnetic_structure" title="Permanent link">&para;</a></h4>
@@ -4381,29 +4476,30 @@
 </ul>
 <h2 id="export-formats-and-directory-layout">Export formats and directory layout<a class="headerlink" href="#export-formats-and-directory-layout" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong><code>csv</code></strong> — writes <code>catalog.csv</code> (feature rows), <code>regions.csv</code> (when <code>include_regions=True</code>), and <code>magnetic_structure.csv</code>, <code>potential_field.csv</code>, <code>decay_index.csv</code> (when <code>extrapolation</code> is enabled). Distribute <code>catalog_metadata.json</code> alongside CSV files to retain field definitions and provenance.</li>
-<li><strong><code>sqlite</code></strong> — writes <code>catalog.sqlite</code> containing <code>spots</code>, <code>coverage</code>, <code>metadata</code>, a continuum-only <code>features</code> view, <code>regions</code> (when <code>include_regions=True</code>), and the three model tables (when <code>extrapolation</code> is enabled). <em>(Non-streaming <code>Catalog.save()</code> writes only <code>spots</code> and <code>regions</code>.)</em></li>
-<li><strong><code>parquet</code></strong> — writes compressed <code>catalog.parquet</code>, <code>regions.parquet</code>, and optional model Parquet tables with UTC timestamps (requires <code>pyarrow</code>: <code>pip install pyarrow</code>).</li>
+<li><strong><code>csv</code></strong> — writes <code>catalog.csv</code> (feature rows), <code>regions.csv</code> and <code>regions_enriched.csv</code> (when <code>include_regions=True</code>), and <code>magnetic_structure.csv</code>, <code>potential_field.csv</code>, <code>decay_index.csv</code> (when <code>extrapolation</code> is enabled). Distribute <code>catalog_metadata.json</code> alongside CSV files to retain field definitions and provenance.</li>
+<li><strong><code>sqlite</code></strong> — writes <code>catalog.sqlite</code> containing <code>spots</code>, <code>coverage</code>, <code>metadata</code>, a continuum-only <code>features</code> view, <code>regions</code> and <code>regions_enriched</code> (when <code>include_regions=True</code>), and the three model tables (when <code>extrapolation</code> is enabled). <em>(Non-streaming <code>Catalog.save()</code> writes <code>spots</code>, <code>regions</code>, and <code>regions_enriched</code>.)</em></li>
+<li><strong><code>parquet</code></strong> — writes compressed <code>catalog.parquet</code>, <code>regions.parquet</code>, <code>regions_enriched.parquet</code>, and optional model Parquet tables with UTC timestamps (requires <code>pyarrow</code>: <code>pip install pyarrow</code>).</li>
 <li><strong><code>fits</code></strong> — writes per-region prepared continuum and magnetogram FITS cutouts with <code>UMBRA</code>, <code>WHOLE_SPOT</code>, <code>PENUMBRA_ONLY</code>, <code>LAT</code>, and <code>LON</code> extensions.</li>
 <li><strong><code>png</code> / <code>pdf</code></strong> — renders annotated region cutouts with whole-spot and umbral contours (plus full-disc overviews when <code>full_disk=True</code>).</li>
 <li><strong><code>html</code></strong> — creates a self-contained <code>report.html</code> summary with coverage, plots, and bounded preview tables (up to 500 regional records, 200 measurement rows, 100 flagged/missing slots, and 20 illustrated regions).</li>
 </ul>
 <p>A streamed run directory (such as <code>research-july/</code>) contains both public exports and internal state:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>research-july/
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── catalog.csv / catalog.parquet # Feature table (according to selected formats)
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── regions.csv / regions.parquet # Regional summary table (when include_regions=True)
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>├── catalog.sqlite                # Queryable SQLite export (when sqlite selected)
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>├── report.html                   # Standalone HTML summary (when html selected)
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>├── magnetic_structure.csv        # Optional model tables (when extrapolation enabled)
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>├── potential_field.csv
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>├── decay_index.csv
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>├── catalog_metadata.json         # Full manifest: definitions, coverage, SHA-256 digests
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>├── run_config.json               # Portable recipe for ssc.load_config() / ssc replay
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>├── METHODS.md                    # Auto-generated plain-text methods summary
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>├── CITATION.bib                  # BibTeX entries for SSC and segmentation methods
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>├── products/                     # Immutable per-attempt image/FITS outputs
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>└── .ssc/
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    └── index.sqlite              # Internal streaming index used by ssc.open_catalog() and resume
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── catalog.csv / catalog.parquet                   # Feature table (according to selected formats)
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── regions.csv / regions.parquet                   # Compact regional summary table (when include_regions=True)
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>├── regions_enriched.csv / regions_enriched.parquet # 28-column enriched group table (when include_regions=True)
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>├── catalog.sqlite                                  # Queryable SQLite export (when sqlite selected)
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>├── report.html                   # Standalone HTML summary (when html selected)
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>├── magnetic_structure.csv        # Optional model tables (when extrapolation enabled)
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>├── potential_field.csv
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>├── decay_index.csv
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>├── catalog_metadata.json         # Full manifest: definitions, coverage, SHA-256 digests
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>├── run_config.json               # Portable recipe for ssc.load_config() / ssc replay
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>├── METHODS.md                    # Auto-generated plain-text methods summary
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>├── CITATION.bib                  # BibTeX entries for SSC and segmentation methods
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>├── products/                     # Immutable per-attempt image/FITS outputs
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>└── .ssc/
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    └── index.sqlite              # Internal streaming index used by ssc.open_catalog() and resume
 </span></code></pre></div>
 <p>Keep the hidden <code>.ssc/</code> directory and raw FITS inputs (<code>data_dir</code>) with the run if you plan to reopen, resume, re-export, plot cutouts, or verify the catalogue later.</p>
 

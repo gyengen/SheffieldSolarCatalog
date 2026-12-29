@@ -3762,9 +3762,13 @@
 <td><code>regions()</code></td>
 <td>A numbered active-region patch (NOAA/HARP) at one observation time</td>
 </tr>
+<tr>
+<td><code>regions_enriched()</code></td>
+<td>Same patch with 28 columns including area-weighted centroids, spread bounds, and mean field</td>
+</tr>
 </tbody>
 </table>
-<p>The first two methods accept a named column preset (such as <code>"basic"</code>, <code>"magnetic"</code>, or <code>"all"</code>) or a list of parameter names; <code>regions()</code> returns regional summaries. In contrast, <code>catalog.measure()</code> returns the full raw table, including whole-spot, umbra and penumbra-only rows in both image channels. Use <code>spots()</code> or <code>umbrae()</code> when counting individual features.</p>
+<p>The first two methods accept a named column preset (such as <code>"basic"</code>, <code>"magnetic"</code>, or <code>"all"</code>) or a list of parameter names; <code>regions()</code> and <code>regions_enriched()</code> return regional summaries. In contrast, <code>catalog.measure()</code> returns the full raw table, including whole-spot, umbra and penumbra-only rows in both image channels. Use <code>spots()</code> or <code>umbrae()</code> when counting individual features.</p>
 <p>For morphology, <code>parent_spot_id</code> in the umbral table identifies the enclosing whole sunspot within the same observation and HARP. The local IDs are not tracking identifiers across observations.</p>
 <p>Continuum intensity and contrast can be retrieved in the same way:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">observation</span><span class="o">.</span><span class="n">spots</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span>
