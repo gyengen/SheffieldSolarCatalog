@@ -1,6 +1,6 @@
 # Catalogue
 
-> **Under development:** The first full 12-minute catalogue (`catalog-v1.0`, May 2010 – December 2026) is currently being generated. Links, sizes, and DOIs will be filled in once the release passes verification.
+> **Under development:** The first full 12-minute catalogue (`catalog-v1.0`, May 2010 – December 2026) is currently in production. An early real 12-minute preview ([**`catalog-v0.1`**](https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/catalog-v0.1), `2010-05-11 → 2010-05-21 UTC`, `0.15 MiB`) is live now for testing.
 
 The published **Sheffield Solar Catalog** dataset is a versioned, quality-controlled SDO/HMI sunspot and active-region archive released separately from the `ssc` Python library.
 
@@ -17,4 +17,4 @@ The published **Sheffield Solar Catalog** dataset is a versioned, quality-contro
 
 - [**Data dictionary**](../DATA_DICTIONARY.md) — definitions, units, and flags for all 69 feature columns and active-region totals.
 - [**Known issues**](../issues/index.md) — scientific caveats, upstream `hmi.Mharp_720s` metadata mismatches, and acquisition notes.
-- [**Static explorer (prototype)**](../explorer/) — browse sample Parquet data in the browser with Helioviewer imagery and export filtered subsets to CSV.
+- [**Static explorer**](../explorer/) — browse the multi-cycle sample, or open the real [`catalog-v0.1` 12-min preview](../explorer/?manifest=./data/catalog-v0.1/manifest.json) in the browser with Helioviewer imagery and CSV export.

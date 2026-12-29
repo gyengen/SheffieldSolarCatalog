@@ -18,10 +18,20 @@ Once released, the exact same verified shards and `manifest.json` will be publis
 1. **Zenodo *(canonical archival DOI)*** — permanent, citable record for publications (cite the version DOI for reproducibility or the concept DOI for the latest release).
 2. **GitHub Releases *(convenient mirror)*** — attached to a dedicated **`catalog-vX.Y`** release tag inside this repository (kept separate from `vX.Y.Z` software releases).
 
-### Example download commands *(once `catalog-v1.0` is published)*
+### Available preview (`catalog-v0.1`)
 
 ```bash
-# Download all assets from a GitHub catalogue release
+# Download the first real 12-min preview chunk (2010-05-11 -> 2010-05-21 UTC, 0.15 MiB)
+gh release download catalog-v0.1 \
+  --repo gyengen/SheffieldSolarCatalog \
+  --dir ./ssc_catalog_v0.1
+```
+
+*(Note on browser access: verified on 29 December 2026 that GitHub Releases serves `HTTP/2 206` byte-`Range` responses for Python/DuckDB/curl, **without** `Access-Control-Allow-Origin` headers. Browser-based DuckDB-Wasm therefore loads the staged copy under [`../explorer/?manifest=./data/catalog-v0.1/manifest.json`](../explorer/?manifest=./data/catalog-v0.1/manifest.json) instead of fetching GitHub Releases directly.)*
+
+### Full archive command *(once `catalog-v1.0` is published)*
+
+```bash
 gh release download catalog-v1.0 \
   --repo gyengen/SheffieldSolarCatalog \
   --dir ./ssc_catalog_v1.0
@@ -33,8 +43,9 @@ Check every downloaded file against the SHA-256 digests recorded in `manifest.js
 
 ```bash
 python3 explorer/scripts/verify_catalogue.py \
-  --dir ./ssc_catalog_v1.0 \
-  --strict-release
+  --dir ./ssc_catalog_v0.1 \
+  --expected-version catalog-v0.1 \
+  --cadence-min 12
 ```
 
-*(You can also check individual checksums directly with `sha256sum` on Linux or `shasum -a 256` on macOS.)*
+*(Add `--strict-release` for finalised `catalog-v1.0` releases with a published Zenodo DOI. You can also check individual checksums directly with `sha256sum` on Linux or `shasum -a 256` on macOS.)*
