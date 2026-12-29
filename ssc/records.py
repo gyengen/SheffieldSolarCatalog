@@ -154,6 +154,17 @@ class Record:
         return None
 
     @property
+    def missing_series(self):
+        """Series to re-export; all of them when ``match()`` stopped at continuum."""
+        if not self.continuum:
+            return tuple(SERIES)
+        return tuple(
+            name
+            for name, value in (("magnetogram", self.magnetogram), ("harp", self.harps))
+            if not value
+        )
+
+    @property
     def flags(self):
         flags = []
         for item in self.sources:
@@ -257,14 +268,19 @@ def records(db, start, end, tolerance, *, local, preflight, batch_size=BATCH_SIZ
         with db:
             register(db, dict(zip(SERIES, find_local_files(options["data_dir"]), strict=True)))
 
-    def acquire(left, right):
+    def acquire(left, right, series=None):
         preflight()
-        files = fetch._download_files(left, right, **options)
+        queries = fetch.query_strings(left, right, cadence)
+        if series is None or tuple(series) == tuple(SERIES):
+            files = fetch._download_files(left, right, **options)
+        else:
+            files = fetch._download_files(left, right, series=tuple(series), **options)
+            queries = {name: queries[name] for name in series}
         with db:
             register(db, files)
             db.execute(
                 "INSERT INTO batches VALUES(?,?)",
-                (left.isoformat(), json.dumps(fetch.query_strings(left, right, cadence))),
+                (left.isoformat(), json.dumps(queries)),
             )
 
     pending = deque()
@@ -289,7 +305,7 @@ def records(db, start, end, tolerance, *, local, preflight, batch_size=BATCH_SIZ
                     db.execute("ROLLBACK TO pairing")
                 db.execute("RELEASE pairing")
             if refresh:
-                acquire(requested, None)
+                acquire(requested, None, series=record.missing_series)
                 with db:
                     record = match(db, requested, cadence, tolerance)
             yield record
