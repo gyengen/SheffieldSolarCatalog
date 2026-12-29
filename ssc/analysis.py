@@ -76,11 +76,76 @@ def table_columns(columns, sqlite=False):
 
 
 REGION = ["time", "noaa", "harpnum", "spots", "umbrae", "area_msh", *FLUX, "quality_flags"]
+REGION_ENRICHED = [
+    "time",
+    "noaa",
+    "harpnum",
+    "spots",
+    "umbrae",
+    "unsplit_spots",
+    "area_msh",
+    "area_km2",
+    "largest_spot_fraction",
+    *FLUX,
+    "flux_imbalance",
+    "x_arcsec",
+    "y_arcsec",
+    "r_arcsec",
+    "lat_deg",
+    "lcm_deg",
+    "lon_deg",
+    "mu_aw",
+    "x_arcsec_min",
+    "x_arcsec_max",
+    "y_arcsec_min",
+    "y_arcsec_max",
+    "contrast_aw",
+    "mean_field_g",
+    "quality_flags",
+]
 
 
 def region_fields(columns):
     fields = output_columns(columns)
     return [k for k in REGION if k in REGION[:5] or k in fields or k == "quality_flags"]
+
+
+def _is_finite(val):
+    import math
+
+    return (
+        val is not None
+        and isinstance(val, (int, float))
+        and not isinstance(val, bool)
+        and math.isfinite(val)
+    )
+
+
+def _weighted_mean(pairs):
+    import math
+
+    if not pairs:
+        return None
+    wsum = sum(w for _, w in pairs)
+    if wsum <= 0.0 or not math.isfinite(wsum):
+        return None
+    return sum(v * w for v, w in pairs) / wsum
+
+
+def _circular_weighted_mean_deg(pairs):
+    import math
+
+    if not pairs:
+        return None
+    wsum = sum(w for _, w in pairs)
+    if wsum <= 0.0 or not math.isfinite(wsum):
+        return None
+    s = sum(w * math.sin(math.radians(deg)) for deg, w in pairs)
+    c = sum(w * math.cos(math.radians(deg)) for deg, w in pairs)
+    if abs(s) < 1e-15 and abs(c) < 1e-15:
+        return None
+    deg = math.degrees(math.atan2(s, c)) % 360.0
+    return 0.0 if deg >= 360.0 else deg
 
 
 def _total(rows, field, count):
@@ -115,7 +180,137 @@ def aggregate(key, rows):
     )
 
 
-def region_rows(db, where, args):
+def aggregate_enriched(key, rows):
+    """Aggregate one HARP/NOAA/exposure into the 28-column regions_enriched record.
+
+    Uses disjoint whole_spot continuum rows for counts, areas, geometry and
+    contrast, and joins magnetogram rows on feature_id for flux and mean_field_g.
+    Propagates unavailable contributions as None and keeps quiet patches with
+    None geometry, ratios and centroid bounds.
+    """
+    import math
+
+    outer = [r for r in rows if r["feature"] == "whole_spot"]
+    light = [r for r in outer if r["obs_type"] == "continuum"]
+    mag = [r for r in outer if r["obs_type"] == "magnetogram"]
+    n = len(light)
+    cores = sum(r["feature"] == "umbra" and r["obs_type"] == "continuum" for r in rows)
+    unsplit = sum(
+        1
+        for r in light
+        if "unsplit" in {t.strip() for t in (r.get("quality_flags") or "").split("|")}
+    )
+    area_msh = _total(light, "area_msh", n)
+    area_km2 = _total(light, "area_km2", n)
+    flux_vals = tuple(_total(mag, f, n) for f in FLUX)
+    signed_flux, unsigned_flux = flux_vals[2], flux_vals[3]
+    flags = {
+        flag
+        for row in rows
+        for flag in (row.get("quality_flags") or "unassessed").split("|")
+        if flag != "ok"
+    }
+    flag_text = "|".join(sorted(flags)) or ("ok" if n else "no_spots")
+    if n == 0:
+        return (
+            *key,
+            0,
+            0,
+            0,
+            area_msh,
+            area_km2,
+            None,
+            *flux_vals,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            flag_text,
+        )
+
+    largest = (
+        max(float(r["area_msh"]) for r in light) / area_msh
+        if area_msh is not None and area_msh > 0.0
+        else None
+    )
+    imbalance = (
+        signed_flux / unsigned_flux
+        if signed_flux is not None and unsigned_flux is not None and unsigned_flux > 0.0
+        else None
+    )
+
+    def weighted_field(col):
+        return [
+            (float(r[col]), float(r["area_msh"]))
+            for r in light
+            if _is_finite(r.get(col))
+            and _is_finite(r.get("area_msh"))
+            and float(r["area_msh"]) > 0.0
+        ]
+
+    x_aw = _weighted_mean(weighted_field("x_arcsec"))
+    y_aw = _weighted_mean(weighted_field("y_arcsec"))
+    r_aw = math.hypot(x_aw, y_aw) if x_aw is not None and y_aw is not None else None
+    lat_aw = _weighted_mean(weighted_field("lat_deg"))
+    lcm_aw = _weighted_mean(weighted_field("lcm_deg"))
+    lon_aw = _circular_weighted_mean_deg(weighted_field("lon_deg"))
+    mu_aw = _weighted_mean(weighted_field("mu"))
+    contrast_aw = _weighted_mean(weighted_field("intensity_contrast"))
+
+    mag_lookup = {
+        r["feature_id"]: float(r["mean"])
+        for r in mag
+        if r.get("feature_id") and _is_finite(r.get("mean"))
+    }
+    mag_pairs = [
+        (mag_lookup[r["feature_id"]], float(r["area_msh"]))
+        for r in light
+        if r.get("feature_id") in mag_lookup
+        and _is_finite(r.get("area_msh"))
+        and float(r["area_msh"]) > 0.0
+    ]
+    mean_field_g = _weighted_mean(mag_pairs)
+
+    xs = [float(r["x_arcsec"]) for r in light if _is_finite(r.get("x_arcsec"))]
+    ys = [float(r["y_arcsec"]) for r in light if _is_finite(r.get("y_arcsec"))]
+    return (
+        *key,
+        n,
+        cores,
+        unsplit,
+        area_msh,
+        area_km2,
+        largest,
+        *flux_vals,
+        imbalance,
+        x_aw,
+        y_aw,
+        r_aw,
+        lat_aw,
+        lcm_aw,
+        lon_aw,
+        mu_aw,
+        min(xs) if xs else None,
+        max(xs) if xs else None,
+        min(ys) if ys else None,
+        max(ys) if ys else None,
+        contrast_aw,
+        mean_field_g,
+        flag_text,
+    )
+
+
+def region_rows(db, where, args, aggregator=aggregate):
     """Merge two ordered cursors with bounded memory, including quiet regions."""
     from itertools import groupby
     from operator import itemgetter
@@ -129,10 +324,10 @@ def region_rows(db, where, args):
     k, g = next(groups, (None, None))
     for key in keys:
         if key == k:
-            yield aggregate(key, list(g))
+            yield aggregator(key, list(g))
             k, g = next(groups, (None, None))
         else:
-            yield aggregate(key, [])
+            yield aggregator(key, [])
 
 
 def project_regions(rows, fields):
@@ -141,7 +336,7 @@ def project_regions(rows, fields):
         yield tuple(r[i] for i in indices)
 
 
-def save_regions(db, rows, fields):
+def save_regions(db, rows, fields, table="regions"):
     types = {
         "time": "TEXT",
         "quality_flags": "TEXT",
@@ -149,12 +344,14 @@ def save_regions(db, rows, fields):
         "harpnum": "INTEGER",
         "spots": "INTEGER",
         "umbrae": "INTEGER",
+        "unsplit_spots": "INTEGER",
     }
     ddl = ",".join(k + " " + types.get(k, "REAL") for k in fields)
-    db.execute("CREATE TABLE regions(" + ddl + ", PRIMARY KEY(time,noaa,harpnum))")
+    db.execute(f"CREATE TABLE {table}(" + ddl + ", PRIMARY KEY(time,noaa,harpnum))")
+    data = project_regions(rows, fields) if table == "regions" else rows
     db.executemany(
-        "INSERT INTO regions VALUES(" + ",".join("?" * len(fields)) + ")",
-        project_regions(rows, fields),
+        f"INSERT INTO {table} VALUES(" + ",".join("?" * len(fields)) + ")",
+        data,
     )
 
 
@@ -166,13 +363,13 @@ class Analysis:
 
         return Profiles(self, PotentialField(**options), out_dir)
 
-    def _region_rows(self):
+    def _region_rows(self, aggregator=aggregate):
         if hasattr(self, "_connect"):
             with self._connect() as db:
-                yield from region_rows(db, *self._where())
+                yield from region_rows(db, *self._where(), aggregator=aggregator)
         else:
             for group in self:
-                yield aggregate(
+                yield aggregator(
                     (group.time, group.noaa, group.harpnum), group.measure().to_dict("records")
                 )
 
@@ -181,6 +378,14 @@ class Analysis:
         import pandas as pd
 
         df = pd.DataFrame(self._region_rows(), columns=REGION)
+        df["time"] = pd.to_datetime(df.time, format="ISO8601")
+        return df
+
+    def regions_enriched(self):
+        """Enriched group-level table (28 columns), including quiet regions."""
+        import pandas as pd
+
+        df = pd.DataFrame(self._region_rows(aggregator=aggregate_enriched), columns=REGION_ENRICHED)
         df["time"] = pd.to_datetime(df.time, format="ISO8601")
         return df
 

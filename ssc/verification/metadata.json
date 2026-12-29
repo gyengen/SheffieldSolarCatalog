@@ -139,7 +139,7 @@
     "title": "Scientific measurements and catalogue generation",
     "method": "Use known shapes and signed fields, then save and reopen the resulting measurements.",
     "criterion": "The expected values, identifiers or product structure were preserved.",
-    "count": 24,
+    "count": 25,
     "cases": {
       "test_flux_and_weighted_centre": "Recover signed and unsigned magnetic flux and the weighted centre",
       "test_preset": "Verify exported columns for the selected preset",
@@ -160,7 +160,8 @@
       "test_area_and_contrast": "Check area and contrast measurements",
       "test_probability_and_shape": "Recover probability and shape measures",
       "test_html_and_plot": "Generate the HTML view and plots",
-      "test_quiet_overlap_and_filter": "Distinguish quiet and overlapping regions when filtering"
+      "test_quiet_overlap_and_filter": "Distinguish quiet and overlapping regions when filtering",
+      "test_regions_enriched": "Build and export the enriched active-region table"
     },
     "criteria": {
       "test_flux_and_weighted_centre": "Signed and unsigned flux must be −1e11 and 1.4e11 Mx. Invalid field coverage must suppress signed flux.",
@@ -182,7 +183,8 @@
       "test_area_and_contrast": "The umbral fraction must equal the area ratio. Contrast must equal mean intensity divided by background minus one.",
       "test_probability_and_shape": "Mean and boundary probabilities must equal 0.72 and 0.7 with zero orientation.",
       "test_html_and_plot": "Embed at least three images, mark the synthetic source and omit the output path.",
-      "test_quiet_overlap_and_filter": "Retain a quiet region with zero area, flag both overlaps and return empty selections for the absent region."
+      "test_quiet_overlap_and_filter": "Retain a quiet region with zero area, flag both overlaps and return empty selections for the absent region.",
+      "test_regions_enriched": "Match all 28 REGION_ENRICHED columns across Python, CSV, SQLite and Parquet, wrap Carrington longitude circularly, propagate missing flux as None, keep quiet patches with NULL geometry, and omit files when include_regions=False."
     }
   },
   "magnetic_modelling": {

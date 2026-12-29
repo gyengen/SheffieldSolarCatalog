@@ -167,6 +167,27 @@ The `regions` table (`catalog.regions()`, `regions.csv`, `regions.parquet`, and 
 
 Never sum regional totals across overlapping HARPs without resolving shared pixels. For optional polarity separation, tilt, and polarity inversion lines across the full rectangular patch, see [`magnetic_structure`](#magnetic_structure).
 
+#### Enriched active-region table (`regions_enriched`)
+
+Added in `ssc 0.4.3`, `regions_enriched` (`catalog.regions_enriched()`, `regions_enriched.csv`, `regions_enriched.parquet`, and SQLite `regions_enriched`) stores one 28-column row per exposure, NOAA number, and HARP alongside the unchanged `regions` table. It aggregates disjoint `whole_spot` continuum rows for counts, areas, geometry, and contrast, joins `whole_spot` magnetogram rows on `feature_id` for magnetic flux and `mean_field_g`, and keeps quiet patches (`spots == 0`) with `NULL` geometry, ratios, and centroid bounds. All 28 columns are always exported when `include_regions=True`, regardless of the `columns` preset.
+
+| Fields | Definition |
+| --- | --- |
+| `time`, `noaa`, `harpnum` | Continuum exposure UTC, NOAA active-region number, and HARP number. |
+| `spots`, `umbrae`, `unsplit_spots` | Counts of retained whole spots, umbral cores, and whole spots flagged `unsplit` (did not meet the 15% relative umbral contrast criterion). |
+| `area_msh`, `area_km2` | Total whole-spot surface area in MSH and km² (`0` on quiet regions; `NULL` if any spot area is unavailable). |
+| `largest_spot_fraction` | Area of the largest whole spot divided by total whole-spot area (`NULL` when `spots == 0` or total area is unavailable/zero). |
+| `positive_flux_mx`, `negative_flux_mx`, `signed_flux_mx`, `unsigned_flux_mx` | Summed whole-spot radial magnetic fluxes in Mx from magnetogram rows (experimental; `NULL` if any contribution is unavailable). |
+| `flux_imbalance` | `signed_flux_mx / unsigned_flux_mx` (`NULL` when `unsigned_flux_mx` is zero or unavailable). |
+| `x_arcsec`, `y_arcsec`, `r_arcsec` | Area-weighted whole-spot helioprojective centroid and projected distance `hypot(x_arcsec, y_arcsec)` in arcsec. |
+| `lat_deg`, `lcm_deg`, `lon_deg`, `mu_aw` | Area-weighted Stonyhurst latitude, Stonyhurst longitude, circular mean Carrington longitude in `[0, 360)`, and viewing-angle cosine $\mu$. |
+| `x_arcsec_min`, `x_arcsec_max`, `y_arcsec_min`, `y_arcsec_max` | Whole-spot **centroid spread** bounds in arcsec (not outer penumbral pixel edges). |
+| `contrast_aw` | Area-weighted mean whole-spot `intensity_contrast`. |
+| `mean_field_g` | Area-weighted mean magnetogram radial field estimate in G across whole spots (experimental). |
+| `quality_flags` | Combined feature warnings across the region, plus `"no_spots"` (quiet patch) or `"unassessed"`. |
+
+*(For archives generated with `ssc <= 0.4.2`, [`explorer/scripts/enrich_regions.py`](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/explorer/scripts/enrich_regions.py) builds the same 28-column `regions_enriched.parquet` post-run.)*
+
 ### Optional model tables
 
 When `extrapolation` is enabled, SSC writes three **experimental** model tables (`height_mm` is in megametres, Mm). Inspect model `quality_flags` separately from feature flags. See [4. Magnetic structure and potential fields](POTENTIAL.md) for the equations, solver assumptions, and all 12 model `quality_flags` (`overlapping_harp`, `incomplete_boundary`, `partial_context`, `wide_planar_domain`, `flux_imbalance`, `model_withheld`, `limited_context`, `curvature`, `unresolved_footprint`, `crossing_limited`, `no_pil`, `undefined_index`).
@@ -224,9 +245,9 @@ Samples mean horizontal field over pixels nearest the midpoints of active photos
 
 ## Export formats and directory layout
 
-- **`csv`** — writes `catalog.csv` (feature rows), `regions.csv` (when `include_regions=True`), and `magnetic_structure.csv`, `potential_field.csv`, `decay_index.csv` (when `extrapolation` is enabled). Distribute `catalog_metadata.json` alongside CSV files to retain field definitions and provenance.
-- **`sqlite`** — writes `catalog.sqlite` containing `spots`, `coverage`, `metadata`, a continuum-only `features` view, `regions` (when `include_regions=True`), and the three model tables (when `extrapolation` is enabled). *(Non-streaming `Catalog.save()` writes only `spots` and `regions`.)*
-- **`parquet`** — writes compressed `catalog.parquet`, `regions.parquet`, and optional model Parquet tables with UTC timestamps (requires `pyarrow`: `pip install pyarrow`).
+- **`csv`** — writes `catalog.csv` (feature rows), `regions.csv` and `regions_enriched.csv` (when `include_regions=True`), and `magnetic_structure.csv`, `potential_field.csv`, `decay_index.csv` (when `extrapolation` is enabled). Distribute `catalog_metadata.json` alongside CSV files to retain field definitions and provenance.
+- **`sqlite`** — writes `catalog.sqlite` containing `spots`, `coverage`, `metadata`, a continuum-only `features` view, `regions` and `regions_enriched` (when `include_regions=True`), and the three model tables (when `extrapolation` is enabled). *(Non-streaming `Catalog.save()` writes `spots`, `regions`, and `regions_enriched`.)*
+- **`parquet`** — writes compressed `catalog.parquet`, `regions.parquet`, `regions_enriched.parquet`, and optional model Parquet tables with UTC timestamps (requires `pyarrow`: `pip install pyarrow`).
 - **`fits`** — writes per-region prepared continuum and magnetogram FITS cutouts with `UMBRA`, `WHOLE_SPOT`, `PENUMBRA_ONLY`, `LAT`, and `LON` extensions.
 - **`png` / `pdf`** — renders annotated region cutouts with whole-spot and umbral contours (plus full-disc overviews when `full_disk=True`).
 - **`html`** — creates a self-contained `report.html` summary with coverage, plots, and bounded preview tables (up to 500 regional records, 200 measurement rows, 100 flagged/missing slots, and 20 illustrated regions).
@@ -235,9 +256,10 @@ A streamed run directory (such as `research-july/`) contains both public exports
 
 ```text
 research-july/
-├── catalog.csv / catalog.parquet # Feature table (according to selected formats)
-├── regions.csv / regions.parquet # Regional summary table (when include_regions=True)
-├── catalog.sqlite                # Queryable SQLite export (when sqlite selected)
+├── catalog.csv / catalog.parquet                   # Feature table (according to selected formats)
+├── regions.csv / regions.parquet                   # Compact regional summary table (when include_regions=True)
+├── regions_enriched.csv / regions_enriched.parquet # 28-column enriched group table (when include_regions=True)
+├── catalog.sqlite                                  # Queryable SQLite export (when sqlite selected)
 ├── report.html                   # Standalone HTML summary (when html selected)
 ├── magnetic_structure.csv        # Optional model tables (when extrapolation enabled)
 ├── potential_field.csv

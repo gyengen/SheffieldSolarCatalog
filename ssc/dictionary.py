@@ -161,13 +161,31 @@ def _definitions():
     add("erg", potential_energy_erg="Cumulative model energy in the fixed column up to this height")
     add("erg/cm³", energy_density="Mean squared model field divided by eight pi")
     add("dyn/cm²", magnetic_pressure="Mean magnetic pressure in Gaussian units")
+    add(
+        "count",
+        unsplit_spots="Whole spots in a patch that did not meet the umbral split criterion",
+    )
+    add(
+        "fraction",
+        largest_spot_fraction="Area of the largest whole spot divided by total whole-spot area",
+        contrast_aw="Area-weighted mean whole-spot intensity contrast",
+    )
+    add(
+        "arcsec",
+        x_arcsec_min="Minimum whole-spot centroid x (spread bound, not penumbral edge)",
+        x_arcsec_max="Maximum whole-spot centroid x (spread bound, not penumbral edge)",
+        y_arcsec_min="Minimum whole-spot centroid y (spread bound, not penumbral edge)",
+        y_arcsec_max="Maximum whole-spot centroid y (spread bound, not penumbral edge)",
+    )
+    add("dimensionless", mu_aw="Area-weighted mean cosine of the viewing angle")
+    add("G", mean_field_g="Area-weighted mean magnetogram radial field estimate across whole spots")
     from .atmosphere import DECAY, STRUCTURE
     from .metrics import EXTRA, FIELD
     from .potential import METRICS
 
     magnetic = set(FIELD + STRUCTURE + DECAY) | set(METRICS)
     for name in d:
-        if name in {"sum", "mean", "max", "min", "std", "valid_fraction"}:
+        if name in {"sum", "mean", "max", "min", "std", "valid_fraction", "mean_field_g"}:
             d[name] += ". Experimental for magnetic data."
         elif name in magnetic:
             d[name] += ". Experimental magnetic diagnostic."
@@ -209,7 +227,7 @@ def describe(name=None):
 
 def exported_definitions(columns, include_regions, formats, model=None):
     """Include definitions only for the selected columns in the public tables."""
-    from .analysis import region_fields, table_columns
+    from .analysis import REGION_ENRICHED, region_fields, table_columns
     from .io import TABLE_FORMATS
 
     if not set(formats) & TABLE_FORMATS:
@@ -217,6 +235,7 @@ def exported_definitions(columns, include_regions, formats, model=None):
     selected = table_columns(columns, "sqlite" in formats)
     if include_regions:
         selected.extend(region_fields(columns))
+        selected.extend(REGION_ENRICHED)
     if model:
         from .atmosphere import TABLES, fields
         from .potential import PotentialField

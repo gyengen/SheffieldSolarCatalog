@@ -293,6 +293,8 @@ class Progress:
         """Stream from committed rows only. Never append to a previous export."""
         output = self.directory / f"catalog.{fmt}"
         from .analysis import (
+            REGION_ENRICHED,
+            aggregate_enriched,
             project_regions,
             region_fields,
             region_rows,
@@ -306,6 +308,11 @@ class Progress:
         def summaries():
             return region_rows(self.db, f" WHERE time IN ({_ACTIVE})", ())
 
+        def enriched_summaries():
+            return region_rows(
+                self.db, f" WHERE time IN ({_ACTIVE})", (), aggregator=aggregate_enriched
+            )
+
         names = ",".join(f'"{name}"' for name in fields)
         query = f"SELECT {names} FROM spots WHERE time IN ({_ACTIVE}) ORDER BY time,rowid"
         if fmt == "parquet":
@@ -318,6 +325,11 @@ class Progress:
                     regional,
                     project_regions(summaries(), regional),
                 )
+                write(
+                    self.directory / "regions_enriched.parquet",
+                    REGION_ENRICHED,
+                    enriched_summaries(),
+                )
         elif fmt == "csv":
             with _atomic_text(output) as stream:
                 writer = csv.writer(stream, lineterminator="\n")
@@ -328,6 +340,10 @@ class Progress:
                     writer = csv.writer(stream, lineterminator="\n")
                     writer.writerow(regional)
                     writer.writerows(project_regions(summaries(), regional))
+                with _atomic_text(self.directory / "regions_enriched.csv") as stream:
+                    writer = csv.writer(stream, lineterminator="\n")
+                    writer.writerow(REGION_ENRICHED)
+                    writer.writerows(enriched_summaries())
         else:
             import pandas as pd
 
@@ -369,6 +385,12 @@ class Progress:
                     )
                     if self.settings["include_regions"]:
                         save_regions(db, summaries(), regional)
+                        save_regions(
+                            db,
+                            enriched_summaries(),
+                            REGION_ENRICHED,
+                            table="regions_enriched",
+                        )
                     if self.settings.get("extrapolation"):
                         self.publish_model((), db)
                 path.replace(output)
@@ -450,8 +472,12 @@ class Progress:
         }
         if self.settings["include_regions"] and "parquet" in self.settings["formats"]:
             exported["regions.parquet"] = prov.product(self.directory / "regions.parquet")
+            exported["regions_enriched.parquet"] = prov.product(
+                self.directory / "regions_enriched.parquet"
+            )
         if self.settings["include_regions"] and "csv" in self.settings["formats"]:
             exported["regions.csv"] = prov.product(self.directory / "regions.csv")
+            exported["regions_enriched.csv"] = prov.product(self.directory / "regions_enriched.csv")
         if self.settings.get("extrapolation"):
             for path in self.publish_model(set(self.settings["formats"]) - {"sqlite"}):
                 exported[path.name] = prov.product(path)

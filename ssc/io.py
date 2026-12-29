@@ -257,7 +257,10 @@ def save_catalog(
     if "html" in formats:
         written.append(catalog.report(out_dir / "report.html", columns=columns))
     if include_regions and len(catalog) and set(formats) & TABLE_FORMATS:
+        from .analysis import REGION_ENRICHED
+
         summary = catalog.regions()[region_fields(columns)]
+        enriched = catalog.regions_enriched()
         if "parquet" in formats:
             written.append(
                 write(
@@ -266,14 +269,23 @@ def save_catalog(
                     summary.itertuples(index=False, name=None),
                 )
             )
+            written.append(
+                write(
+                    out_dir / "regions_enriched.parquet",
+                    REGION_ENRICHED,
+                    enriched.itertuples(index=False, name=None),
+                )
+            )
         if "csv" in formats:
             written.append(write_csv(summary, out_dir / "regions.csv"))
+            written.append(write_csv(enriched, out_dir / "regions_enriched.csv"))
         if "sqlite" in formats:
             import sqlite3
             from contextlib import closing
 
             with closing(sqlite3.connect(out_dir / "catalog.sqlite")) as db:
                 summary.to_sql("regions", db, index=False, if_exists="replace")
+                enriched.to_sql("regions_enriched", db, index=False, if_exists="replace")
 
     if set(formats) & TABLE_FORMATS:
         table = catalog.measure()
