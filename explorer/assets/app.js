@@ -99,6 +99,12 @@ const state = {
   slotByIso: new Map(), // time_iso -> slot metadata (status, stage, reason, flags)
   coverageSchema: null, // { isSscSchema, hasStage, countCol }
   selectedSlotIso: null,
+  useDayPicker: false,
+  selectedDay: null,
+  detectionsOnly: false,
+  navSlots: [], // active slot list stepped by prev/next and scrubber
+  days: [], // [{ day, total, detections, quiet, failed, missing, noHarp }]
+  schematicDisk: false,
   layerSourceId: 18, // 18 = HMI Continuum, 19 = HMI Magnetogram
   view: { ...FULL_DISK_VIEW },
   actualView: { ...FULL_DISK_VIEW },
@@ -463,19 +469,14 @@ async function loadSlots() {
 
   state.slots = rows;
   state.slotByIso = new Map(rows.map((s) => [s.time_iso, s]));
+  state.useDayPicker = rows.length > 60;
+  state.detectionsOnly = false;
+  $("toggle-detections-only").checked = false;
 
-  const select = $("select-slot");
-  select.innerHTML = rows
-    .map((s) => {
-      const hasRegions = !s.status || s.status === "detections" || s.status === "no_spots";
-      const suffix = hasRegions ? `(${s.regions} AR · ${s.spots} sp)` : `[${s.status}]`;
-      return `<option value="${escapeHtml(s.time_iso)}">${escapeHtml(fmtShortUtc(s.time_iso))} ${escapeHtml(suffix)}</option>`;
-    })
-    .join("");
-
-  const scrubber = $("slot-scrubber");
-  scrubber.min = "0";
-  scrubber.max = String(Math.max(0, rows.length - 1));
+  const hasNonDetection = rows.some((s) => (num(s.spots) || 0) === 0);
+  $("select-day").hidden = !state.useDayPicker;
+  $("wrap-detections-only").hidden = !(state.useDayPicker && hasNonDetection);
+  $("select-slot").classList.toggle("is-time-only", state.useDayPicker);
 
   // Prefer URL ?date=..., else 2023-07-01 if available, else slot with the most spots & area.
   const params = new URLSearchParams(window.location.search);
@@ -501,7 +502,102 @@ async function loadSlots() {
   }
 
   state.selectedSlotIso = initial ? initial.time_iso : null;
+  state.selectedDay = initial ? slotDayKey(initial) : null;
+
+  // Give visitors immediate context when a high-cadence preview has mostly quiet/solar-minimum slots.
+  if (state.useDayPicker && state.manifest?.catalogue_version && /^catalog-v0\./.test(String(state.manifest.catalogue_version))) {
+    const detCount = rows.filter((s) => (num(s.spots) || 0) > 0).length;
+    $("notice-dataset").textContent = ` on ${state.manifest.catalogue_version} preview (${detCount}/${rows.length.toLocaleString("en-US")} slots have spots)`;
+  }
+
+  rebuildSlotPickers();
   syncSlotControls();
+}
+
+function slotDayKey(s) {
+  // Group by requested cadence day so 23:59:53 obs times stay with their 00:00 UTC day.
+  return (s.requested_iso || s.time_iso || "").slice(0, 10);
+}
+
+function isDetectionSlot(s) {
+  return (num(s.spots) || 0) > 0;
+}
+
+function summarizeDayCounts(slots) {
+  let det = 0;
+  let quiet = 0;
+  let failed = 0;
+  let noHarp = 0;
+  let missHarp = 0;
+  let missCont = 0;
+  for (const s of slots) {
+    if (isDetectionSlot(s)) det++;
+    else if (s.status === "no_spots") quiet++;
+    else if (s.status === "failed") failed++;
+    else if (s.status === "no_numbered_harp") noHarp++;
+    else if (s.status === "missing_harp") missHarp++;
+    else if (s.status === "missing_continuum") missCont++;
+  }
+  const parts = [];
+  if (det) parts.push(`${det} det`);
+  if (quiet) parts.push(`${quiet} quiet`);
+  if (noHarp) parts.push(`${noHarp} no HARP`);
+  if (missHarp) parts.push(`${missHarp} miss`);
+  if (failed) parts.push(`${failed} fail`);
+  if (missCont) parts.push(`${missCont} no cont`);
+  return parts.join(", ") || `${slots.length} slots`;
+}
+
+function formatSlotOptionText(s, timeOnly) {
+  const hasRegions = !s.status || s.status === "detections" || s.status === "no_spots";
+  const suffix = hasRegions ? `(${s.regions} AR · ${s.spots} sp)` : `[${s.status}]`;
+  const ts = timeOnly ? `${s.time_iso.slice(11, 16)} UTC` : fmtShortUtc(s.time_iso);
+  return `${ts} ${suffix}`;
+}
+
+function rebuildSlotPickers() {
+  state.navSlots = state.detectionsOnly
+    ? state.slots.filter(isDetectionSlot)
+    : state.slots;
+  if (!state.navSlots.length) state.navSlots = state.slots;
+
+  const scrubber = $("slot-scrubber");
+  scrubber.min = "0";
+  scrubber.max = String(Math.max(0, state.navSlots.length - 1));
+
+  if (!state.useDayPicker) {
+    $("select-slot").innerHTML = state.navSlots
+      .map((s) => `<option value="${escapeHtml(s.time_iso)}">${escapeHtml(formatSlotOptionText(s, false))}</option>`)
+      .join("");
+    return;
+  }
+
+  const byDay = new Map();
+  for (const s of state.navSlots) {
+    const d = slotDayKey(s);
+    if (!byDay.has(d)) byDay.set(d, []);
+    byDay.get(d).push(s);
+  }
+  state.days = [...byDay.entries()].map(([day, list]) => ({ day, list }));
+
+  $("select-day").innerHTML = state.days
+    .map(({ day, list }) => `<option value="${escapeHtml(day)}">${escapeHtml(day)} · ${escapeHtml(summarizeDayCounts(list))}</option>`)
+    .join("");
+
+  const curSlot = state.slotByIso.get(state.selectedSlotIso);
+  const curDay = curSlot ? slotDayKey(curSlot) : state.selectedDay;
+  const activeDay = byDay.has(curDay) ? curDay : (state.days[0]?.day || null);
+  state.selectedDay = activeDay;
+  $("select-day").value = activeDay || "";
+  populateTimeSelectForDay(activeDay);
+}
+
+function populateTimeSelectForDay(day) {
+  const entry = state.days.find((d) => d.day === day);
+  const list = entry ? entry.list : [];
+  $("select-slot").innerHTML = list
+    .map((s) => `<option value="${escapeHtml(s.time_iso)}">${escapeHtml(formatSlotOptionText(s, true))}</option>`)
+    .join("");
 }
 
 function findNearestSlot(targetMs) {
@@ -519,14 +615,31 @@ function findNearestSlot(targetMs) {
 }
 
 function syncSlotControls() {
-  const idx = state.slots.findIndex((s) => s.time_iso === state.selectedSlotIso);
+  const activeList = state.navSlots.length ? state.navSlots : state.slots;
+  if (state.useDayPicker && state.selectedSlotIso) {
+    const slot = state.slotByIso.get(state.selectedSlotIso);
+    const day = slot ? slotDayKey(slot) : null;
+    if (day && day !== state.selectedDay) {
+      const hasDay = state.days.some((d) => d.day === day);
+      if (hasDay) {
+        state.selectedDay = day;
+        $("select-day").value = day;
+        populateTimeSelectForDay(day);
+      }
+    }
+  }
+
+  const idx = activeList.findIndex((s) => s.time_iso === state.selectedSlotIso);
   if (idx >= 0) {
     $("select-slot").value = state.selectedSlotIso;
     $("slot-scrubber").value = String(idx);
-    $("scrubber-readout").textContent = `${idx + 1} / ${state.slots.length}`;
+    $("scrubber-readout").textContent = `${idx + 1} / ${activeList.length}`;
     $("input-utc-snap").value = state.selectedSlotIso.slice(0, 16);
     $("btn-prev-slot").disabled = idx === 0;
-    $("btn-next-slot").disabled = idx === state.slots.length - 1;
+    $("btn-next-slot").disabled = idx === activeList.length - 1;
+  } else {
+    $("btn-prev-slot").disabled = true;
+    $("btn-next-slot").disabled = true;
   }
   $("meta-utc").textContent = state.selectedSlotIso ? fmtShortUtc(state.selectedSlotIso) : "—";
   updateHelioviewerDeepLink();
@@ -811,20 +924,26 @@ function loadHelioviewerImage() {
   const empty = $("stage-empty");
 
   if (isBeforeHelioviewerHmi(state.selectedSlotIso)) {
+    state.schematicDisk = true;
     state.activeImageUrl = null;
     updateHelioviewerDeepLink();
     img.removeAttribute("src");
     img.dataset.loaded = "false";
     loading.hidden = true;
-    $("stage-empty-text").textContent = "Helioviewer v2 SDO/HMI imagery starts on 2010-12-06 06:53 UTC. Earlier slots omit the background image rather than showing a mismatched frame.";
-    empty.hidden = false;
+    empty.hidden = true;
+    state.actualView = { ...FULL_DISK_VIEW };
+    $("overlay-svg").setAttribute("viewBox", `0 0 ${FULL_DISK_VIEW.width} ${FULL_DISK_VIEW.height}`);
     $("meta-center").textContent = `(${Math.round(state.view.x0)}, ${Math.round(state.view.y0)})`;
-    $("meta-scale").textContent = "unavailable (pre-2010-12-06)";
+    $("meta-scale").textContent = `schematic · ${FULL_DISK_VIEW.imageScale.toFixed(2)}″/px`;
     $("meta-closest").textContent = "No HMI JP2 before 2010-12-06 06:53 UTC";
     $("btn-retry-image").hidden = true;
+    applyDisplayPrefs();
+    renderOverlay();
     return;
   }
 
+  state.schematicDisk = false;
+  applyDisplayPrefs();
   $("btn-retry-image").hidden = false;
   const url = buildHelioviewerUrl(state.selectedSlotIso, state.layerSourceId, state.view);
   state.activeImageUrl = url;
@@ -931,7 +1050,23 @@ function renderOverlay() {
   const H = view.height;
   const parts = [];
 
-  if (state.overlay.reticle) {
+  if (state.schematicDisk) {
+    const c = arcsecToSvg(0, 0, view);
+    const rPx = SOLAR_DISK_RADIUS_ARCSEC_REF / view.imageScale;
+    const rMu03 = rPx * Math.sqrt(1 - 0.09); // approximate mu = 0.3 limb ring
+    parts.push(`<defs><radialGradient id="ssc-schematic-fill" cx="46%" cy="42%" r="62%"><stop offset="0%" stop-color="#6b5530"/><stop offset="68%" stop-color="#3f3422"/><stop offset="100%" stop-color="#29231a"/></radialGradient></defs>`);
+    parts.push(`<circle class="ov-schem-disk" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${rPx.toFixed(1)}" fill="url(#ssc-schematic-fill)" stroke="#f4bd58" stroke-width="2.5" />`);
+    parts.push(`<circle class="ov-schem-ring" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${rMu03.toFixed(1)}" />`);
+    parts.push(`<line class="ov-schem-axis" x1="${(c.x - rPx).toFixed(1)}" y1="${c.y.toFixed(1)}" x2="${(c.x + rPx).toFixed(1)}" y2="${c.y.toFixed(1)}" />`);
+    parts.push(`<line class="ov-schem-axis" x1="${c.x.toFixed(1)}" y1="${(c.y - rPx).toFixed(1)}" x2="${c.x.toFixed(1)}" y2="${(c.y + rPx).toFixed(1)}" />`);
+    parts.push(`<text class="ov-schem-card" x="${c.x.toFixed(1)}" y="${(c.y - rPx - 14).toFixed(1)}">N</text>`);
+    parts.push(`<text class="ov-schem-card" x="${c.x.toFixed(1)}" y="${(c.y + rPx + 16).toFixed(1)}">S</text>`);
+    parts.push(`<text class="ov-schem-card" x="${(c.x - rPx - 16).toFixed(1)}" y="${c.y.toFixed(1)}">E</text>`);
+    parts.push(`<text class="ov-schem-card" x="${(c.x + rPx + 16).toFixed(1)}" y="${c.y.toFixed(1)}">W</text>`);
+    parts.push(`<text class="ov-schem-note" x="${c.x.toFixed(1)}" y="${(H - 18).toFixed(1)}">Schematic solar disk · No Helioviewer HMI image before 2010-12-06 06:53 UTC</text>`);
+  }
+
+  if (state.overlay.reticle && !state.schematicDisk) {
     const c = arcsecToSvg(0, 0, view);
     const rPx = SOLAR_DISK_RADIUS_ARCSEC_REF / view.imageScale;
     parts.push(`<circle class="ov-reticle ov-reticle-limb" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${rPx.toFixed(1)}" />`);
@@ -941,6 +1076,14 @@ function renderOverlay() {
 
   // Only draw regions that have finite coordinates (quiet patches have NULL geometry).
   const drawable = state.slotRows.filter((r) => num(r.x_arcsec) !== null && num(r.y_arcsec) !== null);
+  if (state.schematicDisk && !drawable.length) {
+    const c = arcsecToSvg(0, 0, view);
+    const slotMeta = state.slotByIso.get(state.selectedSlotIso);
+    const msg = slotMeta && isUnmeasuredSlotStatus(slotMeta.status)
+      ? `${slotMeta.status}${slotMeta.reason ? ` · ${slotMeta.reason}` : ""}`
+      : "No detected spots at this slot";
+    parts.push(`<text class="ov-schem-status" x="${c.x.toFixed(1)}" y="${c.y.toFixed(1)}">${escapeHtml(msg)}</text>`);
+  }
   const pinRadius = Math.max(4.5, Math.min(7, W / 140));
   const labelFontSize = Math.max(12, Math.round(W / 54));
 
@@ -1206,7 +1349,7 @@ function regionHeaderLabel(col) {
   if (col === "time") return "UTC";
   if (col === "noaa") return "NOAA";
   if (col === "harpnum") return "HARP";
-  if (col === "mu_aw") return "μ<sub>aw</sub>";
+  if (col === "mu_aw") return `<span class="no-upper">μ<sub>aw</sub></span>`;
   if (col === "quality_flags") return "Flags";
   return escapeHtml(col);
 }
@@ -2156,6 +2299,34 @@ function wireEvents() {
   });
 
   // Slot navigation
+  $("select-day").addEventListener("change", (ev) => {
+    const day = ev.target.value;
+    state.selectedDay = day;
+    populateTimeSelectForDay(day);
+    const entry = state.days.find((d) => d.day === day);
+    if (entry?.list?.length) {
+      // Land on the richest slot in that day (so clicking a day with detections shows them immediately).
+      const score = (s) => (num(s.spots) || 0) * 1000 + (num(s.area_msh) || 0) + (num(s.regions) || 0);
+      const best = entry.list.reduce((b, cur) => (score(cur) > score(b) ? cur : b), entry.list[0]);
+      state.selectedSlotIso = best.time_iso;
+      syncSlotControls();
+      refreshDataAndView({ reloadImage: true });
+    }
+  });
+
+  $("toggle-detections-only").addEventListener("change", (ev) => {
+    state.detectionsOnly = ev.target.checked;
+    rebuildSlotPickers();
+    const activeList = state.navSlots.length ? state.navSlots : state.slots;
+    if (!activeList.some((s) => s.time_iso === state.selectedSlotIso) && activeList.length) {
+      const score = (s) => (num(s.spots) || 0) * 1000 + (num(s.area_msh) || 0) + (num(s.regions) || 0);
+      const best = activeList.reduce((b, cur) => (score(cur) > score(b) ? cur : b), activeList[0]);
+      state.selectedSlotIso = best.time_iso;
+    }
+    syncSlotControls();
+    refreshDataAndView({ reloadImage: true });
+  });
+
   $("select-slot").addEventListener("change", (ev) => {
     state.selectedSlotIso = ev.target.value;
     syncSlotControls();
@@ -2163,18 +2334,20 @@ function wireEvents() {
   });
 
   $("btn-prev-slot").addEventListener("click", () => {
-    const idx = state.slots.findIndex((s) => s.time_iso === state.selectedSlotIso);
+    const activeList = state.navSlots.length ? state.navSlots : state.slots;
+    const idx = activeList.findIndex((s) => s.time_iso === state.selectedSlotIso);
     if (idx > 0) {
-      state.selectedSlotIso = state.slots[idx - 1].time_iso;
+      state.selectedSlotIso = activeList[idx - 1].time_iso;
       syncSlotControls();
       refreshDataAndView({ reloadImage: true });
     }
   });
 
   $("btn-next-slot").addEventListener("click", () => {
-    const idx = state.slots.findIndex((s) => s.time_iso === state.selectedSlotIso);
-    if (idx >= 0 && idx < state.slots.length - 1) {
-      state.selectedSlotIso = state.slots[idx + 1].time_iso;
+    const activeList = state.navSlots.length ? state.navSlots : state.slots;
+    const idx = activeList.findIndex((s) => s.time_iso === state.selectedSlotIso);
+    if (idx >= 0 && idx < activeList.length - 1) {
+      state.selectedSlotIso = activeList[idx + 1].time_iso;
       syncSlotControls();
       refreshDataAndView({ reloadImage: true });
     }
@@ -2193,10 +2366,19 @@ function wireEvents() {
 
   // Debounced scrubber (rate-limit etiquette: do not fire takeScreenshot on every tick!)
   $("slot-scrubber").addEventListener("input", (ev) => {
+    const activeList = state.navSlots.length ? state.navSlots : state.slots;
     const idx = Number(ev.target.value);
-    const slot = state.slots[idx];
+    const slot = activeList[idx];
     if (!slot) return;
-    $("scrubber-readout").textContent = `${idx + 1} / ${state.slots.length}`;
+    $("scrubber-readout").textContent = `${idx + 1} / ${activeList.length}`;
+    if (state.useDayPicker) {
+      const day = slotDayKey(slot);
+      if (day !== state.selectedDay && state.days.some((d) => d.day === day)) {
+        state.selectedDay = day;
+        $("select-day").value = day;
+        populateTimeSelectForDay(day);
+      }
+    }
     $("select-slot").value = slot.time_iso;
     $("meta-utc").textContent = fmtShortUtc(slot.time_iso);
     clearTimeout(state.scrubTimer);
@@ -2396,9 +2578,11 @@ function applyDisplayPrefs() {
   // Cropping uses object-fit: cover on the PNG and preserveAspectRatio "slice" on the SVG overlay,
   // so both are trimmed identically about the disk centre and the overlay stays aligned.
   const stage = $("solar-stage");
-  stage.classList.toggle("crop-poles", state.display.crop);
-  $("overlay-svg").setAttribute("preserveAspectRatio", state.display.crop ? "xMidYMid slice" : "xMidYMid meet");
-  stage.classList.toggle("solar-tint", state.display.tint && state.layerSourceId === 18);
+  const crop = state.display.crop && !state.schematicDisk;
+  stage.classList.toggle("is-schematic", state.schematicDisk);
+  stage.classList.toggle("crop-poles", crop);
+  $("overlay-svg").setAttribute("preserveAspectRatio", crop ? "xMidYMid slice" : "xMidYMid meet");
+  stage.classList.toggle("solar-tint", state.display.tint && state.layerSourceId === 18 && !state.schematicDisk);
   document.querySelector("#cutout-cont .cutout-stage").classList.toggle("solar-tint", state.display.tint);
   try {
     localStorage.setItem("ssc-explorer-display", JSON.stringify(state.display));
