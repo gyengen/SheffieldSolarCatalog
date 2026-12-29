@@ -23,9 +23,21 @@ const EXPORT_COLUMNS = [
   "contrast_aw", "mean_field_g", "quality_flags",
 ];
 
-const SORTABLE_COLS = new Set([
-  "time", "noaa", "harpnum", "spots", "umbrae", "area_msh", "lat_deg", "mu_aw",
-]);
+const SORTABLE_COLS = new Set(EXPORT_COLUMNS);
+
+// Active-region column selector (regions_enriched.parquet; see DATA_DICTIONARY.md).
+const DEFAULT_REGION_COLS = [
+  "time", "noaa", "spots", "area_msh", "lat_deg", "lon_deg", "mu_aw", "quality_flags",
+];
+const REGION_COLS_STORAGE_KEY = "ssc-explorer-region-cols";
+const REGION_COL_CATEGORIES = [
+  ["Identifiers & counts", ["time", "noaa", "harpnum", "spots", "umbrae", "unsplit_spots"]],
+  ["Area & size", ["area_msh", "area_km2", "largest_spot_fraction"]],
+  ["Position & geometry", ["lat_deg", "lon_deg", "lcm_deg", "mu_aw", "x_arcsec", "y_arcsec", "r_arcsec", "x_arcsec_min", "x_arcsec_max", "y_arcsec_min", "y_arcsec_max"]],
+  ["Intensity & magnetic (experimental)", ["contrast_aw", "unsigned_flux_mx", "signed_flux_mx", "positive_flux_mx", "negative_flux_mx", "flux_imbalance", "mean_field_g"]],
+  ["Quality", ["quality_flags"]],
+];
+const REGION_INT_COLS = new Set(["noaa", "harpnum", "spots", "umbrae", "unsplit_spots"]);
 
 const COVERAGE_LABELS = {
   detections: "Detections recorded",
@@ -109,6 +121,8 @@ const state = {
   lastWhereSql: "1 = 1",
   lastRegionSql: "",
   hasMagnetogramMean: false,
+  regionColumns: [], // [{ name, type }] discovered from regions_enriched.parquet
+  selectedRegionCols: new Set(DEFAULT_REGION_COLS),
   spotColumns: [], // [{ name, type }] discovered from the spot shard schema
   selectedSpotCols: new Set(DEFAULT_SPOT_COLS),
   spotColsTimer: null,
@@ -1047,26 +1061,212 @@ function hideTooltip() {
   $("hv-tooltip").hidden = true;
 }
 
+async function discoverRegionColumns() {
+  let cols = [];
+  try {
+    const rows = await runQuery(`DESCRIBE SELECT * FROM 'regions_enriched.parquet'`);
+    cols = rows.map((r) => ({ name: String(r.column_name), type: String(r.column_type || "") }));
+  } catch (err) {
+    console.warn("Active-region schema discovery failed; falling back to default column list.", err);
+  }
+  if (!cols.length) {
+    cols = REGION_COL_CATEGORIES.flatMap(([, list]) => list).map((name) => ({ name, type: "" }));
+  }
+  state.regionColumns = cols;
+
+  const available = new Set(cols.map((c) => c.name));
+  let saved = null;
+  try {
+    saved = JSON.parse(localStorage.getItem(REGION_COLS_STORAGE_KEY) || "null");
+  } catch { /* ignore corrupt storage */ }
+  const initial = Array.isArray(saved) ? saved : DEFAULT_REGION_COLS;
+  state.selectedRegionCols = new Set(initial.filter((c) => available.has(c)));
+  if (available.has("noaa")) state.selectedRegionCols.add("noaa");
+  renderRegionFeatureSelector();
+}
+
+function regionColumnGroups() {
+  const available = new Map(state.regionColumns.map((c) => [c.name, c]));
+  const seen = new Set();
+  const groups = [];
+  for (const [title, list] of REGION_COL_CATEGORIES) {
+    const cols = list.filter((c) => available.has(c));
+    cols.forEach((c) => seen.add(c));
+    if (cols.length) groups.push({ title, cols });
+  }
+  const other = state.regionColumns.map((c) => c.name).filter((c) => !seen.has(c));
+  if (other.length) groups.push({ title: "Other", cols: other });
+  return groups;
+}
+
+function orderedSelectedRegionCols() {
+  const groups = regionColumnGroups();
+  if (!groups.length) return DEFAULT_REGION_COLS.filter((c) => state.selectedRegionCols.has(c));
+  return groups.flatMap((g) => g.cols).filter((c) => state.selectedRegionCols.has(c));
+}
+
+function regionColType(col) {
+  return state.regionColumns.find((c) => c.name === col)?.type || "";
+}
+
+function isNumericRegionCol(col) {
+  const t = regionColType(col).toUpperCase();
+  if (t) return /INT|DOUBLE|FLOAT|DECIMAL|REAL|NUMERIC/.test(t);
+  return col !== "time" && col !== "quality_flags";
+}
+
+function isExperimentalRegionCol(col) {
+  return col.endsWith("_mx") || col === "flux_imbalance" || col === "mean_field_g";
+}
+
+function renderRegionFeatureSelector() {
+  const host = $("region-feature-groups");
+  const groups = regionColumnGroups();
+  if (!groups.length) {
+    host.innerHTML = `<p class="feature-empty">No active-region columns available.</p>`;
+    $("region-feature-count").textContent = "—";
+    return;
+  }
+  host.innerHTML = groups
+    .map((g, i) => {
+      const chips = g.cols
+        .map((c) => {
+          const on = state.selectedRegionCols.has(c);
+          const locked = c === "noaa";
+          const unit = spotColUnit(c);
+          const type = regionColType(c);
+          return `<label class="feature-chip${on ? " is-on" : ""}${locked ? " is-locked" : ""}" data-col="${escapeHtml(c)}" title="${escapeHtml(c)}${type ? ` · ${escapeHtml(type)}` : ""}${locked ? " · always shown" : ""}">
+            <input type="checkbox" value="${escapeHtml(c)}"${on ? " checked" : ""}${locked ? " disabled" : ""} />
+            <span class="mono">${escapeHtml(c)}</span>${unit ? `<span class="unit">${escapeHtml(unit)}</span>` : ""}
+          </label>`;
+        })
+        .join("");
+      return `<details class="feature-group" data-group="${escapeHtml(g.title)}"${i < SPOT_COL_OPEN_GROUPS ? " open" : ""}>
+        <summary>
+          <span class="feature-group-title">${escapeHtml(g.title)}</span>
+          <span class="feature-group-count mono"></span>
+          <button type="button" class="feature-group-toggle" data-action="toggle-region-group">All</button>
+        </summary>
+        <div class="feature-chips">${chips}</div>
+      </details>`;
+    })
+    .join("");
+  updateRegionFeatureCounts();
+  applyRegionFeatureSearch();
+}
+
+function updateRegionFeatureCounts() {
+  const host = $("region-feature-groups");
+  host.querySelectorAll(".feature-chip").forEach((chip) => {
+    const on = state.selectedRegionCols.has(chip.dataset.col);
+    chip.classList.toggle("is-on", on);
+    const input = chip.querySelector("input");
+    if (input) input.checked = on;
+  });
+  host.querySelectorAll(".feature-group").forEach((grp) => {
+    const cols = [...grp.querySelectorAll(".feature-chip")].map((c) => c.dataset.col);
+    const n = cols.filter((c) => state.selectedRegionCols.has(c)).length;
+    grp.querySelector(".feature-group-count").textContent = `${n}/${cols.length}`;
+    const allOn = cols.filter((c) => c !== "noaa").every((c) => state.selectedRegionCols.has(c));
+    grp.querySelector(".feature-group-toggle").textContent = allOn ? "None" : "All";
+  });
+  $("region-feature-count").textContent = `${state.selectedRegionCols.size}/${state.regionColumns.length}`;
+}
+
+function applyRegionFeatureSearch() {
+  const q = ($("region-feature-search").value || "").trim().toLowerCase();
+  $("region-feature-groups").querySelectorAll(".feature-group").forEach((grp) => {
+    let visible = 0;
+    grp.querySelectorAll(".feature-chip").forEach((chip) => {
+      const match = !q || chip.dataset.col.toLowerCase().includes(q) || grp.dataset.group.toLowerCase().includes(q);
+      chip.hidden = !match;
+      if (match) visible++;
+    });
+    grp.hidden = visible === 0;
+    if (q && visible) grp.open = true;
+  });
+}
+
+function setSelectedRegionCols(cols) {
+  const available = new Set(state.regionColumns.map((c) => c.name));
+  state.selectedRegionCols = new Set(cols.filter((c) => available.has(c)));
+  if (available.has("noaa")) state.selectedRegionCols.add("noaa");
+  onRegionColsChanged();
+}
+
+function onRegionColsChanged() {
+  try {
+    localStorage.setItem(REGION_COLS_STORAGE_KEY, JSON.stringify(orderedSelectedRegionCols()));
+  } catch { /* storage may be unavailable */ }
+  updateRegionFeatureCounts();
+  renderTable();
+}
+
+function regionHeaderLabel(col) {
+  if (col === "time") return "UTC";
+  if (col === "noaa") return "NOAA";
+  if (col === "harpnum") return "HARP";
+  if (col === "mu_aw") return "μ<sub>aw</sub>";
+  if (col === "quality_flags") return "Flags";
+  return escapeHtml(col);
+}
+
+function renderRegionTableHead() {
+  const cols = orderedSelectedRegionCols();
+  $("regions-thead").innerHTML = `<tr>${cols
+    .map((c) => {
+      const unit = spotColUnit(c);
+      const exp = isExperimentalRegionCol(c);
+      const sortable = SORTABLE_COLS.has(c);
+      const sortCls = sortable && state.sort.col === c
+        ? (state.sort.dir === "asc" ? " sort-asc" : " sort-desc")
+        : "";
+      const cls = [
+        c === "time" ? "col-time" : "",
+        isNumericRegionCol(c) && c !== "noaa" && c !== "harpnum" ? "num" : "",
+      ].filter(Boolean).join(" ") + sortCls;
+      const sortAttr = sortable ? ` data-sort="${escapeHtml(c)}"` : "";
+      const useRawLabel = c === "time" || c === "noaa" || c === "harpnum" || c === "mu_aw" || c === "quality_flags";
+      const labelHtml = useRawLabel ? `${regionHeaderLabel(c)}${exp ? "*" : ""}` : `<span class="no-upper mono">${regionHeaderLabel(c)}${exp ? "*" : ""}</span>`;
+      return `<th class="${cls.trim()}"${sortAttr} title="${escapeHtml(regionColType(c) || c)}${exp ? " · experimental magnetic quantity" : ""}">${labelHtml}${unit && c !== "time" ? `<span class="col-unit">${escapeHtml(unit)}</span>` : ""}</th>`;
+    })
+    .join("")}</tr>`;
+}
+
+function fmtRegionCell(col, r) {
+  if (col === "time") return escapeHtml(r.time_iso.slice(0, 16).replace("T", " "));
+  if (col === "noaa") return `<strong>${escapeHtml(r.noaa)}</strong>`;
+  if (col === "harpnum") return escapeHtml(r.harpnum);
+  if (col === "quality_flags") return renderFlagChips(r.quality_flags);
+  const v = r[col];
+  if (v === null || v === undefined) return `<span class="null-val">—</span>`;
+  if (REGION_INT_COLS.has(col)) return fmtInt(v);
+  if (col.endsWith("_mx") || col === "area_km2") return fmtSci(v);
+  if (col === "area_msh") return fmt(v, 1);
+  if (col === "mu_aw") return fmt(v, 2);
+  if (col === "lat_deg" || col === "lon_deg" || col === "lcm_deg" || col === "mean_field_g" || col.endsWith("_arcsec") || col.endsWith("_min") || col.endsWith("_max")) {
+    return fmt(v, 1);
+  }
+  const n = num(v);
+  if (n === null) return `<span class="null-val">—</span>`;
+  return fmtSpotNumber(n);
+}
+
 function renderTable() {
   const tbody = $("regions-tbody");
   const rows = state.tableRows;
-
-  // Update sort header indicators
-  document.querySelectorAll("#regions-table th[data-sort]").forEach((th) => {
-    th.classList.remove("sort-asc", "sort-desc");
-    if (th.dataset.sort === state.sort.col) {
-      th.classList.add(state.sort.dir === "asc" ? "sort-asc" : "sort-desc");
-    }
-  });
+  const cols = orderedSelectedRegionCols();
+  renderRegionTableHead();
 
   if (!rows.length) {
     const f = getFilterState();
     const slotMeta = f.scope === "slot" ? state.slotByIso.get(state.selectedSlotIso) : null;
+    const span = Math.max(1, cols.length);
     if (slotMeta && isUnmeasuredSlotStatus(slotMeta.status)) {
       const detail = slotMeta.reason ? ` (${slotMeta.reason})` : "";
-      tbody.innerHTML = `<tr><td colspan="7" class="table-empty">Slot status: <code>${escapeHtml(slotMeta.status)}</code>${escapeHtml(detail)}. Missing or failed slots are never shown as zero measurements.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="${span}" class="table-empty">Slot status: <code>${escapeHtml(slotMeta.status)}</code>${escapeHtml(detail)}. Missing or failed slots are never shown as zero measurements.</td></tr>`;
     } else {
-      tbody.innerHTML = `<tr><td colspan="7" class="table-empty">No regions match the current filters.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="${span}" class="table-empty">No regions match the current filters.</td></tr>`;
     }
     return;
   }
@@ -1077,19 +1277,17 @@ function renderTable() {
       const k = regionKey(r);
       byKey.set(k, r);
       const selected = state.selectedRegionKey === k ? "is-selected" : "";
-      const hasCoords = num(r.x_arcsec) !== null && num(r.y_arcsec) !== null;
-      const latLon = hasCoords ? `${fmt(r.lat_deg, 1)}°, ${fmt(r.lon_deg, 1)}°` : `<span class="null-val">—</span>`;
-      return `
-        <tr class="${selected}" data-key="${escapeHtml(k)}" title="HARP ${escapeHtml(r.harpnum)} · ${fmtInt(r.umbrae)} umbrae">
-          <td class="mono col-time">${escapeHtml(r.time_iso.slice(0, 16).replace("T", " "))}</td>
-          <td class="mono"><strong>${escapeHtml(r.noaa)}</strong></td>
-          <td class="num">${fmtInt(r.spots)}</td>
-          <td class="num">${num(r.area_msh) !== null ? fmt(r.area_msh, 0) : `<span class="null-val">—</span>`}</td>
-          <td class="num">${latLon}</td>
-          <td class="num">${num(r.mu_aw) !== null ? fmt(r.mu_aw, 2) : `<span class="null-val">—</span>`}</td>
-          <td>${renderFlagChips(r.quality_flags)}</td>
-        </tr>
-      `;
+      const cells = cols
+        .map((c) => {
+          const cls = [
+            c === "time" ? "mono col-time" : "",
+            c === "noaa" || c === "harpnum" ? "mono" : "",
+            isNumericRegionCol(c) && c !== "noaa" && c !== "harpnum" ? "num" : "",
+          ].filter(Boolean).join(" ");
+          return `<td${cls ? ` class="${cls}"` : ""}>${fmtRegionCell(c, r)}</td>`;
+        })
+        .join("");
+      return `<tr class="${selected}" data-key="${escapeHtml(k)}" title="HARP ${escapeHtml(r.harpnum)} · ${fmtInt(r.umbrae)} umbrae">${cells}</tr>`;
     })
     .join("");
 
@@ -2067,19 +2265,44 @@ function wireEvents() {
     refreshDataAndView({ reloadImage: false });
   });
 
-  // Table sort headers
-  document.querySelectorAll("#regions-table th[data-sort]").forEach((th) => {
-    th.addEventListener("click", () => {
-      const col = th.dataset.sort;
-      if (state.sort.col === col) {
-        state.sort.dir = state.sort.dir === "asc" ? "desc" : "asc";
-      } else {
-        state.sort.col = col;
-        state.sort.dir = col === "noaa" || col === "harpnum" || col === "time" ? "asc" : "desc";
-      }
-      refreshDataAndView({ reloadImage: false });
-    });
+  // Table sort headers (delegated so dynamically selected columns stay sortable)
+  $("regions-thead").addEventListener("click", (ev) => {
+    const th = ev.target.closest("th[data-sort]");
+    if (!th) return;
+    const col = th.dataset.sort;
+    if (!SORTABLE_COLS.has(col)) return;
+    if (state.sort.col === col) {
+      state.sort.dir = state.sort.dir === "asc" ? "desc" : "asc";
+    } else {
+      state.sort.col = col;
+      state.sort.dir = col === "noaa" || col === "harpnum" || col === "time" ? "asc" : "desc";
+    }
+    refreshDataAndView({ reloadImage: false });
   });
+
+  // Active-region parameter selector
+  const regionFeatureGroups = $("region-feature-groups");
+  regionFeatureGroups.addEventListener("change", (ev) => {
+    const input = ev.target.closest("input[type=checkbox]");
+    if (!input || input.value === "noaa") return;
+    if (input.checked) state.selectedRegionCols.add(input.value);
+    else state.selectedRegionCols.delete(input.value);
+    onRegionColsChanged();
+  });
+  regionFeatureGroups.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("[data-action=toggle-region-group]");
+    if (!btn) return;
+    ev.preventDefault(); // don't toggle the <details>
+    const grp = btn.closest(".feature-group");
+    const cols = [...grp.querySelectorAll(".feature-chip")].map((c) => c.dataset.col).filter((c) => c !== "noaa");
+    const allOn = cols.every((c) => state.selectedRegionCols.has(c));
+    cols.forEach((c) => (allOn ? state.selectedRegionCols.delete(c) : state.selectedRegionCols.add(c)));
+    onRegionColsChanged();
+  });
+  $("region-feature-search").addEventListener("input", applyRegionFeatureSearch);
+  $("btn-region-features-default").addEventListener("click", () => setSelectedRegionCols(DEFAULT_REGION_COLS));
+  $("btn-region-features-all").addEventListener("click", () => setSelectedRegionCols(state.regionColumns.map((c) => c.name)));
+  $("btn-region-features-none").addEventListener("click", () => setSelectedRegionCols(["noaa"]));
 
   // Spots CSV
   $("btn-export-spots").addEventListener("click", exportSpotsCsv);
@@ -2118,6 +2341,7 @@ function wireEvents() {
     d.addEventListener("toggle", () => {
       if (d.open) popovers.forEach((o) => { if (o !== d) o.open = false; });
       if (d.open && d.id === "columns-popover") $("feature-search").focus({ preventScroll: true });
+      if (d.open && d.id === "region-columns-popover") $("region-feature-search").focus({ preventScroll: true });
     });
   });
   document.addEventListener("click", (ev) => {
@@ -2191,6 +2415,8 @@ async function boot() {
     clearError();
     await initDuckDb();
     await loadManifestAndRegister();
+    await discoverRegionColumns();
+    renderRegionTableHead();
     await discoverSpotColumns();
     renderSpotTableHead();
     await loadSlots();
