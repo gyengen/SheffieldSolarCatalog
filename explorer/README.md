@@ -5,7 +5,8 @@ Zero-backend static web app for browsing [Sheffield Solar Catalog](https://gyeng
 ## Contents
 
 - `index.html`, `assets/styles.css`, `assets/app.js`, `assets/mark.svg` — standalone static app (no build step, portable to `build/website/explorer/` or its own repo).
-- `data/` — prototype bundle built from real **Case Study 9** data (`website/assets/morphology-spots-stride4.csv`, 42 daily slots spanning 2010–2025, `whole_spot` continuum only). The `2023-07-01 00:00–04:48 UTC` 24-slot pilot is not checked into this repository.
+- `data/catalog-v0.1/` — **default** explorer dataset: the first real 12-minute preview chunk (`2010-05-11 → 2010-05-21 UTC`, `1,200` slots, `0.15 MiB`, `ssc 0.4.1`, all coverage states including `detections`, `no_spots`, `no_numbered_harp`, `missing_harp`, `missing_continuum`, and `failed`).
+- `data/` — legacy Case Study 9 sample (`website/assets/morphology-spots-stride4.csv`, 42 daily slots spanning 2010–2025, `whole_spot` continuum only), still accessible at `?manifest=./data/manifest.json`.
 - `scripts/enrich_regions.py` — reusable post-run enricher producing `regions_enriched.parquet` and `manifest.json` from SSC `catalog.parquet` / sharded `ssc_spots_XXXX.parquet`, optional `regions.parquet` (preserving quiet patches with `spots == 0` and `NULL` geometry), and optional `coverage.parquet`.
 - `scripts/build_demo_parquet.py` — regenerates `data/` from `website/assets/morphology-spots-stride4.csv`.
 
@@ -48,6 +49,7 @@ python3 explorer/scripts/serve_range.py --port 8765 --dir explorer
 - `takeScreenshot/` (`sourceId=18` HMI continuum, `sourceId=19` HMI magnetogram) returns exact requested `width × height` PNGs (verified `900×900` full disk and `600×600` zoomed RGBA) with `watermark=true`. No CORS headers are needed because it loads via `<img>`.
 - **Undocumented `y0` sign convention:** `takeScreenshot/` treats `y0` as **positive-SOUTH (image-down)**, opposite of helioprojective `+y_arcsec` North-up (empirically verified on `NOAA 13615`, `2024-03-24 11:58:59 UTC`, `y = -95.0″` centered cleanly at `y0=+95` and shifted off-center at `y0=-95`). `app.js` negates `y0` solely on the outgoing API query string while keeping internal state and UI readouts in standard helioprojective coordinates.
 - `getClosestImage/` returned **no `Access-Control-Allow-Origin` header** (checked via `GET` and `HEAD` with `Origin: https://gyengen.github.io` on 2026-12-27), so direct browser `fetch()` is blocked by CORS. `manifest.json` defaults `"helioviewer_check_closest_image": false` to avoid noisy console errors.
+- **Helioviewer v2 HMI archive start (`2010-12-06 06:53:41 UTC`):** verified via `getClosestImage/` on 2026-12-29 that both `sourceId=18` (HMI Int, id `111317874`) and `sourceId=19` (HMI Mag, id `111319006`) begin on `2010-12-06 06:53:41 UTC` — nearly 7 months after JSOC `hmi.ic_45s`/`hmi.m_45s` began in May 2010. Requests for earlier slots (including all of `catalog-v0.1`) silently return the December 2010 frame if unguarded, so `app.js` suppresses Helioviewer image requests prior to `2010-12-06T06:53:41Z` rather than displaying mismatched imagery.
 - **DuckDB-Wasm (`1.32.0`):** `strftime()` rejects `TIMESTAMPTZ` without the ICU extension loaded, so display queries cast `CAST(time AS TIMESTAMP)` and `WHERE` filters use sargable half-open `TIMESTAMPTZ` ranges (enabling Parquet row-group min/max pruning).
 
 ## Scientific & Visual Caveats

@@ -4,6 +4,9 @@ const DUCKDB_VERSION = "1.32.0";
 const DUCKDB_CDN = `https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@${DUCKDB_VERSION}/dist`;
 const DUCKDB_ESM = `https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@${DUCKDB_VERSION}/+esm`;
 const HV_API_BASE = "https://api.helioviewer.org/v2";
+// Verified via getClosestImage/ on 2026-12-29: sourceId=18 & 19 start at 2010-12-06 06:53:41 UTC.
+const HV_HMI_EARLIEST_ISO = "2010-12-06T06:53:41Z";
+const HV_HMI_EARLIEST_MS = Date.parse(HV_HMI_EARLIEST_ISO);
 
 const FULL_DISK_VIEW = { x0: 0, y0: 0, width: 900, height: 900, imageScale: 2.42 };
 const CUTOUT_SIZE = 600;
@@ -80,7 +83,9 @@ const state = {
   files: { regions: null, coverage: null, spots: [] },
   db: null,
   conn: null,
-  slots: [], // [{ timeIso, timeMs, regions }]
+  slots: [], // [{ timeIso, timeMs, regions, ... }]
+  slotByIso: new Map(), // time_iso -> slot metadata (status, stage, reason, flags)
+  coverageSchema: null, // { isSscSchema, hasStage, countCol }
   selectedSlotIso: null,
   layerSourceId: 18, // 18 = HMI Continuum, 19 = HMI Magnetogram
   view: { ...FULL_DISK_VIEW },
@@ -212,7 +217,7 @@ function resolveFileUrl(manifestUrl, dataBaseUrl, name) {
 function parseManifestUrl() {
   const params = new URLSearchParams(window.location.search);
   const custom = params.get("manifest");
-  return new URL(custom || "./data/manifest.json", window.location.href).toString();
+  return new URL(custom || "./data/catalog-v0.1/manifest.json", window.location.href).toString();
 }
 
 function rowsFromArrowTable(table) {
@@ -304,9 +309,14 @@ async function loadManifestAndRegister() {
 
   if (manifest.is_demo) {
     $("demo-banner-title").textContent = "Prototype dataset:";
-    $("demo-banner-text").textContent = `${manifest.dataset_label}. ${manifest.pilot_note || ""} Use ?manifest=<url> to load the 24-slot pilot or full archive.`;
+    $("demo-banner-text").textContent = `${manifest.dataset_label}. ${manifest.pilot_note || ""} Use ?manifest=<url> to load another manifest.`;
     $("demo-banner").hidden = false;
     $("notice-dataset").textContent = " on a sample dataset";
+  } else if (manifest.catalogue_version && /^catalog-v0\./.test(String(manifest.catalogue_version))) {
+    $("demo-banner-title").textContent = `${manifest.catalogue_version} preview:`;
+    $("demo-banner-text").textContent = `${manifest.dataset_label || ""} Add ?manifest=./data/manifest.json to open the Case Study 9 multi-cycle sample.`;
+    $("demo-banner").hidden = false;
+    $("notice-dataset").textContent = ` on ${manifest.catalogue_version} preview`;
   } else {
     $("demo-banner").hidden = true;
     $("notice-dataset").textContent = "";
@@ -352,31 +362,108 @@ async function loadManifestAndRegister() {
   } catch {
     state.hasMagnetogramMean = false;
   }
+
+  // Detect real SSC coverage.parquet schema (requested_utc/time_utc/measurements) vs legacy demo (slot/actual/spots).
+  state.coverageSchema = null;
+  if (state.files.coverage) {
+    try {
+      const cols = await runQuery(`DESCRIBE SELECT * FROM 'coverage.parquet'`);
+      const names = new Set(cols.map((c) => String(c.column_name)));
+      state.coverageSchema = {
+        isSscSchema: names.has("requested_utc") && names.has("time_utc"),
+        hasStage: names.has("stage"),
+        countCol: names.has("measurements") ? "measurements" : "spots",
+      };
+    } catch (err) {
+      console.warn("Could not inspect coverage.parquet schema:", err);
+      state.coverageSchema = null;
+    }
+  }
+}
+
+function normalizeCoverageIso(raw) {
+  if (!raw) return null;
+  const s = String(raw).trim().replace(" ", "T");
+  // Drop fractional seconds and ensure trailing Z for consistent 1-second slot keys.
+  const base = s.slice(0, 19);
+  return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(base) ? `${base}Z` : null;
 }
 
 async function loadSlots() {
-  const rows = await runQuery(`
+  const regRows = await runQuery(`
     SELECT
       strftime(CAST(time AS TIMESTAMP), '%Y-%m-%dT%H:%M:%SZ') AS time_iso,
       CAST(epoch_ms(CAST(time AS TIMESTAMP)) AS DOUBLE) AS time_ms,
       COUNT(*) AS regions,
-      COALESCE(SUM(spots), 0) AS spots
+      COALESCE(SUM(spots), 0) AS spots,
+      COALESCE(SUM(area_msh), 0) AS area_msh
     FROM 'regions_enriched.parquet'
     GROUP BY time
     ORDER BY time ASC
   `);
+
+  let rows = regRows;
+  if (state.coverageSchema?.isSscSchema) {
+    const stageExpr = state.coverageSchema.hasStage ? "stage" : "NULL AS stage";
+    const covRows = await runQuery(`
+      SELECT
+        requested_utc,
+        time_utc,
+        status,
+        ${stageExpr},
+        reason,
+        flags
+      FROM 'coverage.parquet'
+      ORDER BY requested_utc ASC
+    `);
+    const regByIso = new Map(regRows.map((r) => [r.time_iso, r]));
+    const seen = new Set();
+    const merged = [];
+    for (const c of covRows) {
+      const obsIso = normalizeCoverageIso(c.time_utc);
+      const reqIso = normalizeCoverageIso(c.requested_utc);
+      const timeIso = obsIso || reqIso;
+      if (!timeIso) continue;
+      const reg = obsIso ? regByIso.get(obsIso) : null;
+      if (reg) seen.add(obsIso);
+      merged.push({
+        time_iso: timeIso,
+        time_ms: Date.parse(timeIso),
+        requested_iso: reqIso,
+        has_obs_time: Boolean(obsIso),
+        status: c.status ? String(c.status) : null,
+        stage: c.stage ? String(c.stage) : null,
+        reason: c.reason ? String(c.reason) : null,
+        flags: c.flags ? String(c.flags) : null,
+        regions: reg ? reg.regions : 0,
+        spots: reg ? reg.spots : 0,
+        area_msh: reg ? reg.area_msh : 0,
+      });
+    }
+    for (const r of regRows) {
+      if (!seen.has(r.time_iso)) merged.push(r);
+    }
+    merged.sort((a, b) => a.time_ms - b.time_ms);
+    rows = merged;
+  }
+
   state.slots = rows;
+  state.slotByIso = new Map(rows.map((s) => [s.time_iso, s]));
 
   const select = $("select-slot");
   select.innerHTML = rows
-    .map((s) => `<option value="${escapeHtml(s.time_iso)}">${escapeHtml(fmtShortUtc(s.time_iso))} (${s.regions} AR · ${s.spots} sp)</option>`)
+    .map((s) => {
+      const hasRegions = !s.status || s.status === "detections" || s.status === "no_spots";
+      const suffix = hasRegions ? `(${s.regions} AR · ${s.spots} sp)` : `[${s.status}]`;
+      return `<option value="${escapeHtml(s.time_iso)}">${escapeHtml(fmtShortUtc(s.time_iso))} ${escapeHtml(suffix)}</option>`;
+    })
     .join("");
 
   const scrubber = $("slot-scrubber");
   scrubber.min = "0";
   scrubber.max = String(Math.max(0, rows.length - 1));
 
-  // Prefer URL ?date=..., else 2023-07-01 if available, else richest Solar Cycle slot.
+  // Prefer URL ?date=..., else 2023-07-01 if available, else slot with the most spots & area.
   const params = new URLSearchParams(window.location.search);
   const reqDate = params.get("date");
   let initial = null;
@@ -387,7 +474,8 @@ async function loadSlots() {
     initial = rows.find((s) => s.time_iso.startsWith("2023-07-01"));
   }
   if (!initial && rows.length) {
-    initial = rows.reduce((best, cur) => (cur.regions * 10 + cur.spots > best.regions * 10 + best.spots ? cur : best), rows[0]);
+    const score = (s) => (num(s.spots) || 0) * 1000 + (num(s.area_msh) || 0) + (num(s.regions) || 0);
+    initial = rows.reduce((best, cur) => (score(cur) > score(best) ? cur : best), rows[0]);
   }
 
   // Date bounds for filter inputs
@@ -571,6 +659,10 @@ async function refreshDataAndView({ reloadImage = true } = {}) {
   }
 }
 
+function isUnmeasuredSlotStatus(status) {
+  return Boolean(status) && status !== "detections" && status !== "no_spots";
+}
+
 async function updateCoverageBanner() {
   const banner = $("coverage-banner");
   if (!state.files.coverage || !state.selectedSlotIso) {
@@ -587,25 +679,30 @@ async function updateCoverageBanner() {
     return;
   }
 
-  const rows = await runQuery(`
-    SELECT
-      strftime(CAST(slot AS TIMESTAMP), '%Y-%m-%dT%H:%M:%SZ') AS slot_iso,
-      strftime(CAST(actual AS TIMESTAMP), '%Y-%m-%dT%H:%M:%SZ') AS actual_iso,
-      status,
-      reason,
-      flags,
-      regions,
-      spots
-    FROM 'coverage.parquet'
-    WHERE ${slotSecondRangeSql("slot", state.selectedSlotIso)}
-    LIMIT 1
-  `);
+  let cov = null;
+  if (state.coverageSchema?.isSscSchema) {
+    cov = state.slotByIso.get(state.selectedSlotIso) || null;
+  } else {
+    const rows = await runQuery(`
+      SELECT
+        strftime(CAST(slot AS TIMESTAMP), '%Y-%m-%dT%H:%M:%SZ') AS slot_iso,
+        strftime(CAST(actual AS TIMESTAMP), '%Y-%m-%dT%H:%M:%SZ') AS actual_iso,
+        status,
+        reason,
+        flags,
+        regions,
+        spots
+      FROM 'coverage.parquet'
+      WHERE ${slotSecondRangeSql("slot", state.selectedSlotIso)}
+      LIMIT 1
+    `);
+    cov = rows[0] || null;
+  }
 
-  if (!rows.length) {
+  if (!cov) {
     banner.hidden = true;
     return;
   }
-  const cov = rows[0];
   let flags = [];
   try {
     flags = cov.flags ? JSON.parse(cov.flags) : [];
@@ -617,6 +714,7 @@ async function updateCoverageBanner() {
     const label = COVERAGE_LABELS[cov.status] || cov.status;
     $("coverage-banner-title").textContent = `Coverage status: ${cov.status}`;
     const parts = [label];
+    if (cov.stage) parts.push(`Stage: ${cov.stage}`);
     if (cov.reason) parts.push(`Reason: ${cov.reason}`);
     if (Array.isArray(flags) && flags.length) parts.push(`Flags: ${flags.join(", ")}`);
     parts.push("Missing/failed slots are never shown as zero measurements.");
@@ -629,6 +727,18 @@ async function updateCoverageBanner() {
 
 function updateSummaryStats() {
   const rows = state.tableRows;
+  const f = getFilterState();
+  const slotMeta = f.scope === "slot" ? state.slotByIso.get(state.selectedSlotIso) : null;
+  const unmeasured = rows.length === 0 && isUnmeasuredSlotStatus(slotMeta?.status);
+
+  if (unmeasured) {
+    $("stat-regions").textContent = "—";
+    $("stat-spots").textContent = "—";
+    $("stat-area").textContent = "—";
+    $("stat-query").textContent = state.lastQueryMs !== null ? `${state.lastQueryMs.toFixed(1)} ms` : "—";
+    return;
+  }
+
   const totalSpots = rows.reduce((s, r) => s + (num(r.spots) || 0), 0);
   const allAreasFinite = rows.every((r) => num(r.area_msh) !== null);
   const totalArea = allAreasFinite ? rows.reduce((s, r) => s + (num(r.area_msh) || 0), 0) : null;
@@ -675,15 +785,36 @@ function updateHelioviewerDeepLink() {
   link.href = `https://helioviewer.org/?${params.toString()}`;
 }
 
+function isBeforeHelioviewerHmi(isoUtc) {
+  const ms = Date.parse(isoUtc);
+  return Number.isFinite(ms) && ms < HV_HMI_EARLIEST_MS;
+}
+
 function loadHelioviewerImage() {
   if (!state.selectedSlotIso) return;
-  const url = buildHelioviewerUrl(state.selectedSlotIso, state.layerSourceId, state.view);
-  state.activeImageUrl = url;
-  updateHelioviewerDeepLink();
-
   const img = $("hv-image");
   const loading = $("stage-loading");
   const empty = $("stage-empty");
+
+  if (isBeforeHelioviewerHmi(state.selectedSlotIso)) {
+    state.activeImageUrl = null;
+    updateHelioviewerDeepLink();
+    img.removeAttribute("src");
+    img.dataset.loaded = "false";
+    loading.hidden = true;
+    $("stage-empty-text").textContent = "Helioviewer v2 SDO/HMI imagery starts on 2010-12-06 06:53 UTC. Earlier slots omit the background image rather than showing a mismatched frame.";
+    empty.hidden = false;
+    $("meta-center").textContent = `(${Math.round(state.view.x0)}, ${Math.round(state.view.y0)})`;
+    $("meta-scale").textContent = "unavailable (pre-2010-12-06)";
+    $("meta-closest").textContent = "No HMI JP2 before 2010-12-06 06:53 UTC";
+    $("btn-retry-image").hidden = true;
+    return;
+  }
+
+  $("btn-retry-image").hidden = false;
+  const url = buildHelioviewerUrl(state.selectedSlotIso, state.layerSourceId, state.view);
+  state.activeImageUrl = url;
+  updateHelioviewerDeepLink();
   empty.hidden = true;
 
   $("meta-center").textContent = `(${Math.round(state.view.x0)}, ${Math.round(state.view.y0)})`;
@@ -929,7 +1060,14 @@ function renderTable() {
   });
 
   if (!rows.length) {
-    tbody.innerHTML = `<tr><td colspan="7" class="table-empty">No regions match the current filters.</td></tr>`;
+    const f = getFilterState();
+    const slotMeta = f.scope === "slot" ? state.slotByIso.get(state.selectedSlotIso) : null;
+    if (slotMeta && isUnmeasuredSlotStatus(slotMeta.status)) {
+      const detail = slotMeta.reason ? ` (${slotMeta.reason})` : "";
+      tbody.innerHTML = `<tr><td colspan="7" class="table-empty">Slot status: <code>${escapeHtml(slotMeta.status)}</code>${escapeHtml(detail)}. Missing or failed slots are never shown as zero measurements.</td></tr>`;
+    } else {
+      tbody.innerHTML = `<tr><td colspan="7" class="table-empty">No regions match the current filters.</td></tr>`;
+    }
     return;
   }
 
@@ -1024,6 +1162,24 @@ function loadCutouts(r) {
   state.cutoutView = view;
   titleEl.textContent = `NOAA ${r.noaa}`;
   subEl.textContent = `HARP ${r.harpnum} · ${fmtShortUtc(r.time_iso)}`;
+
+  if (isBeforeHelioviewerHmi(r.time_iso)) {
+    state.cutoutActual = { cont: null, mag: null };
+    for (const domKey of ["cont", "mag"]) {
+      const img = $(`cutout-${domKey}-img`);
+      const svg = $(`cutout-${domKey}-svg`);
+      const msg = $(`cutout-${domKey}-msg`);
+      const meta = $(`cutout-${domKey}-meta`);
+      img.removeAttribute("src");
+      img.dataset.url = "";
+      img.dataset.loaded = "false";
+      svg.innerHTML = "";
+      msg.textContent = "No Helioviewer HMI imagery before 2010-12-06 06:53 UTC.";
+      msg.hidden = false;
+      meta.textContent = "unavailable (pre-2010-12-06)";
+    }
+    return;
+  }
 
   const targets = [
     ["cont", "cont", 18],

@@ -17,4 +17,4 @@ The published **Sheffield Solar Catalog** dataset is a versioned, quality-contro
 
 - [**Data dictionary**](../DATA_DICTIONARY.md) — definitions, units, and flags for all 69 feature columns and active-region totals.
 - [**Known issues**](../issues/index.md) — scientific caveats, upstream `hmi.Mharp_720s` metadata mismatches, and acquisition notes.
-- [**Static explorer**](../explorer/) — browse the multi-cycle sample, or open the real [`catalog-v0.1` 12-min preview](../explorer/?manifest=./data/catalog-v0.1/manifest.json) in the browser with Helioviewer imagery and CSV export.
+- [**Static explorer**](../explorer/) — opens the real `catalog-v0.1` 12-min preview by default in the browser with Helioviewer imagery, full cadence/coverage statuses, and CSV export (Case Study 9 multi-cycle sample remains at [`?manifest=./data/manifest.json`](../explorer/?manifest=./data/manifest.json)).

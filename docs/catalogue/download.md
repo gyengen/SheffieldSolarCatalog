@@ -27,7 +27,7 @@ gh release download catalog-v0.1 \
   --dir ./ssc_catalog_v0.1
 ```
 
-*(Note on browser access: verified on 29 December 2026 that GitHub Releases serves `HTTP/2 206` byte-`Range` responses for Python/DuckDB/curl, **without** `Access-Control-Allow-Origin` headers. Browser-based DuckDB-Wasm therefore loads the staged copy under [`../explorer/?manifest=./data/catalog-v0.1/manifest.json`](../explorer/?manifest=./data/catalog-v0.1/manifest.json) instead of fetching GitHub Releases directly.)*
+*(Note on browser access: verified on 29 December 2026 that GitHub Releases serves `HTTP/2 206` byte-`Range` responses for Python/DuckDB/curl, **without** `Access-Control-Allow-Origin` headers. The [Static explorer](../explorer/) therefore loads the staged copy under `explorer/data/catalog-v0.1/` by default instead of fetching GitHub Releases directly.)*
 
 ### Full archive command *(once `catalog-v1.0` is published)*
 
