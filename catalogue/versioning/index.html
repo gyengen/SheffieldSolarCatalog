@@ -3593,7 +3593,7 @@
 
 <h1 id="4-versioning-and-release-checks">4. Versioning and release checks<a class="headerlink" href="#4-versioning-and-release-checks" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p><strong>Under development:</strong> Automated release checks are available now via <code>explorer/scripts/verify_catalogue.py</code>. No <code>catalog-v*</code> release has been published yet.</p>
+<p><strong>Under development:</strong> Automated release checks are available via <code>explorer/scripts/verify_catalogue.py</code>. Preview release <strong><code>catalog-v0.1</code></strong> is live on GitHub Releases; <code>catalog-v1.0</code> is reserved for the complete 16.6-year archive.</p>
 </blockquote>
 <h2 id="separate-tags-inside-the-same-repository">Separate tags inside the same repository<a class="headerlink" href="#separate-tags-inside-the-same-repository" title="Permanent link">&para;</a></h2>
 <p>Catalogue data releases are versioned <strong>independently</strong> of the <code>ssc</code> Python package, while staying inside <code>gyengen/SheffieldSolarCatalog</code>:</p>
@@ -3620,6 +3620,7 @@
 </table>
 <h2 id="catalogue-version-rules">Catalogue version rules<a class="headerlink" href="#catalogue-version-rules" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong><code>catalog-v0.x</code></strong> — phased pre-release previews (single chunks or partial milestones) used to validate the explorer, packaging, and checksum pipeline while <code>catalog-v1.0</code> runs.</li>
 <li><strong><code>catalog-v1.0</code></strong> — first complete public release of the 16.6-year, 12-minute SDO/HMI catalogue.</li>
 <li><strong>Major bump (<code>catalog-v2.0</code>, <code>v3.0</code>, …)</strong> — any <strong>full rerun</strong> (for example, a new segmentation model, changed measurement definition, new cadence, breaking schema change, or full reprocessing).</li>
 <li><strong>Minor bump (<code>catalog-v1.1</code>, <code>v1.2</code>, …)</strong> — a <strong>small targeted fix</strong> (for example, reprocessing specific missing/failed slots, regenerating <code>regions_enriched.parquet</code> or <code>manifest.json</code>, or fixing metadata). Each minor release records which shards changed and which stayed byte-identical.</li>
@@ -3658,6 +3659,11 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a href="https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/catalog-v0.1"><code>catalog-v0.1</code></a></td>
+<td><em>Pre-release (preview)</em></td>
+<td><code>chunk_0002</code> (<code>2010-05-11 → 2010-05-21 UTC</code>, <code>1,200</code> slots, <code>436</code> feature rows, <code>683</code> region rows, <code>0.15 MiB</code>; generated with <code>ssc 0.4.1</code>; <code>63</code> <code>AlignmentError during segmentation</code>; Zenodo DOI pending).</td>
+</tr>
 <tr>
 <td><code>catalog-v1.0</code></td>
 <td><em>In production</em></td>
