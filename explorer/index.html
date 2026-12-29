@@ -6,7 +6,7 @@
   <title>SSC Explorer — Sheffield Solar Catalog &amp; Helioviewer Overlay</title>
   <meta name="description" content="Zero-backend static explorer for the Sheffield Solar Catalog (SSC Schema 2.5) powered by DuckDB-Wasm over Zstd Parquet and live SDO/HMI Helioviewer v2 visual context overlays." />
   <link rel="icon" type="image/svg+xml" href="./assets/mark.svg" />
-  <link rel="stylesheet" href="./assets/styles.css" />
+  <link rel="stylesheet" href="./assets/styles.css?v=2" />
 </head>
 <body>
   <!-- Display-only colour map for HMI continuum (greyscale -> solar yellow/orange). -->
@@ -67,10 +67,15 @@
     <section class="panel datebar" aria-label="Date and layer controls">
       <div class="slot-nav">
         <button type="button" class="btn btn-sm" id="btn-prev-slot" title="Previous available date" aria-label="Previous UTC slot">‹</button>
+        <select id="select-day" class="slot-select day-select" aria-label="Select UTC day" hidden></select>
         <select id="select-slot" class="slot-select" aria-label="Select UTC timestamp slot">
           <option value="">Loading slots…</option>
         </select>
         <button type="button" class="btn btn-sm" id="btn-next-slot" title="Next available date" aria-label="Next UTC slot">›</button>
+        <label class="toggle-chip" id="wrap-detections-only" hidden title="Step through only slots with detected sunspots">
+          <input type="checkbox" id="toggle-detections-only" />
+          <span>Spots only</span>
+        </label>
       </div>
 
       <div class="scrubber-row">
@@ -367,6 +372,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="./assets/app.js"></script>
+  <script type="module" src="./assets/app.js?v=2"></script>
 </body>
 </html>
