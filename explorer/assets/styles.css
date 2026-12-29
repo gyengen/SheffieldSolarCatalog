@@ -1981,4 +1981,79 @@ tr.is-hot td {
 .solar-tint .spot-pin.is-hot .leader { stroke: #00e5ff; }
 .solar-tint .spot-pin.is-hot text { fill: #00e5ff; }
 
+/* High-cadence day/time picker & Spots-only toggle */
+.datebar .day-select { width: auto; min-width: 170px; max-width: 100%; }
+.datebar .slot-nav { flex-wrap: wrap; gap: 6px; }
+.datebar .slot-select.is-time-only { width: auto; min-width: 195px; }
+.toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-alt);
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+.toggle-chip:has(input:checked) {
+  border-color: var(--teal);
+  color: var(--teal-ink, var(--teal));
+  background: color-mix(in srgb, var(--teal) 10%, var(--surface));
+}
+.toggle-chip input { margin: 0; accent-color: var(--teal); }
+.toggle-chip[hidden], .day-select[hidden] { display: none; }
+
+/* Schematic full-disk fallback when Helioviewer HMI imagery is unavailable */
+.stage.is-schematic {
+  aspect-ratio: 1 / 1;
+  max-width: 680px;
+  margin: 0 auto;
+  background: radial-gradient(circle at 50% 50%, #0d1622 0%, #050a11 72%);
+}
+.stage.is-schematic #hv-image { display: none; }
+.ov-schem-disk {
+  fill: #3d3221;
+  fill: url(#ssc-schematic-fill);
+  stroke: #f4bd58;
+  stroke-width: 2.5;
+}
+.ov-schem-ring {
+  fill: none;
+  stroke: rgba(253, 224, 139, 0.45);
+  stroke-width: 1.3;
+  stroke-dasharray: 6 5;
+}
+.ov-schem-axis {
+  stroke: rgba(255, 255, 255, 0.24);
+  stroke-width: 1.1;
+}
+.ov-schem-card {
+  fill: rgba(248, 250, 252, 0.85);
+  font: 600 14px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+.ov-schem-note {
+  fill: rgba(248, 250, 252, 0.8);
+  font: 500 13.5px/1.2 system-ui, -apple-system, sans-serif;
+  text-anchor: middle;
+}
+.ov-schem-status {
+  fill: #f8fafc;
+  font: 600 17px/1.3 system-ui, -apple-system, sans-serif;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+.stage.is-schematic .ov-box { stroke: rgba(56, 189, 248, 0.9); fill: rgba(56, 189, 248, 0.1); }
+.stage.is-schematic .ov-group.is-selected .ov-box,
+.stage.is-schematic .ov-group:hover .ov-box { stroke: #fde68a; fill: rgba(253, 230, 138, 0.16); }
+.stage.is-schematic .ov-label { fill: #f8fafc; }
+.stage.is-schematic .ov-label-bg { fill: rgba(15, 23, 42, 0.86); stroke: rgba(244, 189, 88, 0.45); stroke-width: 1; }
+
 .popover-title-gap { margin-top: 12px; }
