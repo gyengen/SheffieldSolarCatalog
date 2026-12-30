@@ -4,6 +4,16 @@
 
 The published **Sheffield Solar Catalog** dataset is a versioned, quality-controlled SDO/HMI sunspot and active-region archive released separately from the `ssc` Python library.
 
+<div class="ssc-cat-stats" role="region" aria-label="Published catalogue size">
+<div class="ssc-cat-stat-grid">
+<div class="ssc-cat-stat"><strong>1,200</strong><span>12-min slots</span><small>944 resolved</small></div>
+<div class="ssc-cat-stat"><strong>3</strong><span>Active regions</span><small>unique NOAA</small></div>
+<div class="ssc-cat-stat"><strong>76</strong><span>Spot detections</span><small>whole spot</small></div>
+<div class="ssc-cat-stat"><strong>25,768</strong><span>Data points</span><small>non-null values</small></div>
+</div>
+<div class="ssc-cat-stats-note"><a href="https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/catalog-v0.1">catalog-v0.1</a> preview · 11 to 20 May 2010 UTC · updated per release</div>
+</div>
+
 ## Catalogue guide
 
 | Page | What it covers |
