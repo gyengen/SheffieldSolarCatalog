@@ -6,7 +6,7 @@
 
 The published catalogue is stored and distributed in **Apache Parquet (`zstd` compression) only**.
 
-- **Why not full CSV or Excel files?** At 12-minute cadence across 16.6 years, the full feature-level table contains tens of millions of rows—far beyond Excel's row limit (`1,048,576` rows) and many times larger uncompressed as CSV. Keeping one compact, typed Parquet archive avoids duplicating multi-gigabyte text files and preserves exact UTC timestamps, integer IDs, and floating-point precision.
+- **Why not full CSV or Excel files?** At 12-minute cadence across 16.6 years, the full feature-level table contains tens of millions of rows, far beyond Excel's row limit (`1,048,576` rows) and many times larger uncompressed as CSV. Keeping one compact, typed Parquet archive avoids duplicating multi-gigabyte text files and preserves exact UTC timestamps, integer IDs, and floating-point precision.
 - **Need an Excel-ready CSV for a subset?** Two easy options:
   1. **Browser (small subsets):** Open the [Static explorer](../explorer/), filter by date, NOAA active region, HARP, or minimum area, and click **Export CSV**.
   2. **Local (any filtered slice):** Run a short DuckDB or Python query (see [3. Reading and querying](reading.md)) and save just the matching rows to `.csv`.
@@ -15,8 +15,8 @@ The published catalogue is stored and distributed in **Apache Parquet (`zstd` co
 
 Once released, the exact same verified shards and `manifest.json` will be published in two places:
 
-1. **Zenodo *(canonical archival DOI)*** — permanent, citable record for publications (cite the version DOI for reproducibility or the concept DOI for the latest release).
-2. **GitHub Releases *(convenient mirror)*** — attached to a dedicated **`catalog-vX.Y`** release tag inside this repository (kept separate from `vX.Y.Z` software releases).
+1. **Zenodo *(canonical archival DOI)***: permanent, citable record for publications (cite the version DOI for reproducibility or the concept DOI for the latest release).
+2. **GitHub Releases *(convenient mirror)***: attached to a dedicated **`catalog-vX.Y`** release tag inside this repository (kept separate from `vX.Y.Z` software releases).
 
 ### Available preview (`catalog-v0.1`)
 

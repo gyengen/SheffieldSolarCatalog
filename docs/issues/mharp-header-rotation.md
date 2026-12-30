@@ -2,7 +2,7 @@
 
 **Upstream data issue** · Observed in JSOC `hmi.Mharp_720s` (2010–2012)
 
-Some early-mission **2010–2012** active-region files from Stanford JSOC (`hmi.Mharp_720s`) contain an internal **`0.069°` rotation mismatch** in their header metadata. This is **not** a flipped (180°) image—it is a small, fixed discrepancy between the reported rotation angle (`CROTA2`) and the sky position of the patch corner (`CRVAL1/2`).
+Some early-mission **2010–2012** active-region files from Stanford JSOC (`hmi.Mharp_720s`) contain an internal **`0.069°` rotation mismatch** in their header metadata. This is **not** a flipped (180°) image. It is a small, fixed discrepancy between the reported rotation angle (`CROTA2`) and the sky position of the patch corner (`CRVAL1/2`).
 
 When an active region sits more than ~415 pixels from disc centre, this mismatch pushes SSC's alignment safety check past **`0.5` pixels** (`AlignmentError: inconsistent HARP origin`). Rather than risking a misregistered mask, SSC **marks the slot as `failed` in `catalog.coverage()`** (exported as `coverage.parquet` in published catalogue releases) and moves on.
 
@@ -30,7 +30,7 @@ When an active region sits more than ~415 pixels from disc centre, this mismatch
 ## What to do when using the catalogue
 
 - **Never treat `failed` slots as zero sunspots.** Keep `failed` separate from `no_spots` when computing daily or monthly averages during 2010–2012.
-- If a later visual check on downloaded images confirms the bitmaps are unaffected, only those specific 2010–2012 timestamps need to be reprocessed—with any override documented explicitly.
+- If a later visual check on downloaded images confirms the bitmaps are unaffected, only those specific 2010–2012 timestamps need to be reprocessed, with any override documented explicitly.
 
 ---
 

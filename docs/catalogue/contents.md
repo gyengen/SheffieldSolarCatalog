@@ -15,11 +15,11 @@
 
 ## Included tables
 
-- **`ssc_spots_XXXX.parquet`** — equal-size shards of feature-level measurements (`continuum` and `magnetogram` channels across `whole_spot`, `umbra`, and `penumbra_only` masks). See [Data dictionary](../DATA_DICTIONARY.md#measurement-rows) for every column and unit.
-- **`regions.parquet`** — SSC's built-in active-region summary table (one row per exposure × `noaa` × `harpnum`, including quiet patches with zero spots).
-- **`regions_enriched.parquet`** — 28-column group-level table enriched from `whole_spot` rows with area-weighted centroids, centroid-spread bounds, and summary diagnostics (built directly by `ssc >= 0.4.3`, or post-run by [`explorer/scripts/enrich_regions.py`](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/explorer/scripts/enrich_regions.py) for earlier runs).
-- **`coverage.parquet`** — completeness record for every requested UTC slot (`detections`, `no_spots`, `no_numbered_harp`, `missing_*`, `rejected_quality`, `failed`), with failure stage and flags.
-- **`manifest.json`** — machine-readable metadata (`catalogue_version`, `schema_version`, `ssc_version`, `model_sha256`, `zenodo_doi`, and per-file UTC bounds, row counts, byte sizes, and SHA-256 checksums).
+- **`ssc_spots_XXXX.parquet`**: equal-size shards of feature-level measurements (`continuum` and `magnetogram` channels across `whole_spot`, `umbra`, and `penumbra_only` masks). See [Data dictionary](../DATA_DICTIONARY.md#measurement-rows) for every column and unit.
+- **`regions.parquet`**: SSC's built-in active-region summary table (one row per exposure × `noaa` × `harpnum`, including quiet patches with zero spots).
+- **`regions_enriched.parquet`**: 28-column group-level table enriched from `whole_spot` rows with area-weighted centroids, centroid-spread bounds, and summary diagnostics (built directly by `ssc >= 0.4.3`, or post-run by [`explorer/scripts/enrich_regions.py`](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/explorer/scripts/enrich_regions.py) for earlier runs).
+- **`coverage.parquet`**: completeness record for every requested UTC slot (`detections`, `no_spots`, `no_numbered_harp`, `missing_*`, `rejected_quality`, `failed`), with failure stage and flags.
+- **`manifest.json`**: machine-readable metadata (`catalogue_version`, `schema_version`, `ssc_version`, `model_sha256`, `zenodo_doi`, and per-file UTC bounds, row counts, byte sizes, and SHA-256 checksums).
 
 ## Not included in `catalog-v1.0`
 

@@ -12,10 +12,10 @@ ssc doctor
 
 This prints a short JSON summary showing your SSC version, Python environment, and model status. Check these four fields near the end of the output:
 
-- **`device`** — shows whether SSC will run on `"cpu"` or an NVIDIA GPU (`"cuda:0"`).
-- **`checkpoint`** — should read `"local"`, confirming that `unet_model.pth` was found in your cache.
-- **`pinned`** — should read `true`, confirming that SHA-256 verification is active.
-- **`blockers`** — should be an empty list (`[]`). If anything is listed here, it tells you what is missing before you continue.
+- **`device`**: shows whether SSC will run on `"cpu"` or an NVIDIA GPU (`"cuda:0"`).
+- **`checkpoint`**: should read `"local"`, confirming that `unet_model.pth` was found in your cache.
+- **`pinned`**: should read `true`, confirming that SHA-256 verification is active.
+- **`blockers`**: should be an empty list (`[]`). If anything is listed here, it tells you what is missing before you continue.
 
 ## 2. Run the offline self-test
 

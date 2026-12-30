@@ -9,7 +9,7 @@ print(ssc.configure())
 ssc.configure(device="cpu", formats=("csv", "sqlite", "png"))
 ```
 
-**If settings look wrong** check `JSOC_EMAIL`, `SSC_DEVICE`, `SSC_MODEL_CACHE_DIR`, and `SSC_CONFIG_FILE` first—environment variables override saved values. Unknown preferences, invalid emails or devices, empty `formats`, or combining `reset=True` with other options raise `ValueError`. Boolean settings such as `offline` require a real boolean or raise `TypeError`. See [1. Configuration reference](../CONFIGURATION.md).
+**If settings look wrong** check `JSOC_EMAIL`, `SSC_DEVICE`, `SSC_MODEL_CACHE_DIR`, and `SSC_CONFIG_FILE` first. Environment variables override saved values. Unknown preferences, invalid emails or devices, empty `formats`, or combining `reset=True` with other options raise `ValueError`. Boolean settings such as `offline` require a real boolean or raise `TypeError`. See [1. Configuration reference](../CONFIGURATION.md).
 
 ## download_model | Download and verify the U-Net weights
 

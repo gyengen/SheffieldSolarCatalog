@@ -2,7 +2,7 @@
 
 **Experimental.** All photospheric magnetic diagnostics and modelled coronal fields are subject to the caveats in [Known issues](KNOWN_ISSUES.md#geometry-and-magnetic-field-conventions).
 
-This optional research preview estimates a local current-free (potential) magnetic field above an active region from the radial approximation to HMI line-of-sight magnetograms. Every elevated field value is a model prediction—geometric heights do not correspond to specific spectral emission layers, and fixed footprints do not trace magnetic field lines.
+This optional research preview estimates a local current-free (potential) magnetic field above an active region from the radial approximation to HMI line-of-sight magnetograms. Every elevated field value is a model prediction. Geometric heights do not correspond to specific spectral emission layers, and fixed footprints do not trace magnetic field lines.
 
 Before selecting observations or interpreting height-dependent diagnostics, read [3. Limitations of magnetic field extrapolation](issues/magnetic-extrapolation.md), including the recommended viewing-angle and magnetic-complexity selection criteria.
 
@@ -22,7 +22,7 @@ For a quantitative sanity check against published potential-field studies, see [
 
 ## Local orthographic grid and boundary conditions
 
-- **Grid & context margin:** SSC remaps the HARP and surrounding magnetogram onto a local west–north orthographic grid with `0.5 Mm` pixels (using the same IAU 2015 nominal solar radius $R_\odot = 695.7\,\text{Mm}$ as photospheric areas and fluxes), requesting up to a `100 Mm` margin on each side (including both polarities outside spots). Mask labels use nearest-neighbour interpolation; magnetic field values use bilinear interpolation. *(In streaming regional mode, $B_{\text{LOS}}$ is interpolated before radial conversion, whereas reopened prepared maps reverse that order—small interpolation differences are possible.)*
+- **Grid & context margin:** SSC remaps the HARP and surrounding magnetogram onto a local west–north orthographic grid with `0.5 Mm` pixels (using the same IAU 2015 nominal solar radius $R_\odot = 695.7\,\text{Mm}$ as photospheric areas and fluxes), requesting up to a `100 Mm` margin on each side (including both polarities outside spots). Mask labels use nearest-neighbour interpolation; magnetic field values use bilinear interpolation. *(In streaming regional mode, $B_{\text{LOS}}$ is interpolated before radial conversion, whereas reopened prepared maps reverse that order; small interpolation differences are possible.)*
 - **Zero padding & projection cutoff:** The boundary array is zero-padded to at least twice each dimension before the FFT. Pixels on the back orthographic hemisphere ($z \le 0$), pixels with parallel-ray projection cosine $p \le 0.2$ (see [3. Area, coordinates, and magnetic flux](science/measurements.md#from-the-los-magnetogram-to-flux)), and non-finite pixels are excluded (filled with zero for the FFT). Any footprint with less than 99% usable boundary coverage is withheld.
 
 ## PIL diagnostics and decay index
@@ -40,7 +40,7 @@ Requires at least three consecutive positive heights with $\overline{B}_h > 10^{
 
 ## Data products and model quality flags
 
-When `extrapolation` is enabled, SSC writes three model tables—`magnetic_structure`, `potential_field`, and `decay_index`—in CSV, SQLite, and/or Parquet (see [Optional model tables](DATA_DICTIONARY.md#optional-model-tables) for every column definition). Every row records pipe-separated model `quality_flags`:
+When `extrapolation` is enabled, SSC writes three model tables (`magnetic_structure`, `potential_field`, and `decay_index`) in CSV, SQLite, and/or Parquet (see [Optional model tables](DATA_DICTIONARY.md#optional-model-tables) for every column definition). Every row records pipe-separated model `quality_flags`:
 
 | Model quality flag | Meaning |
 | --- | --- |
@@ -57,7 +57,7 @@ When `extrapolation` is enabled, SSC writes three model tables—`magnetic_struc
 | `no_pil` | No polarity inversion line segments were found on the smoothed photospheric boundary. |
 | `undefined_index` | Too few valid positive heights to compute the log-height decay-index derivative. |
 
-These flags are screening thresholds—test sensitivity to domain margin, projection, PIL definition, and height grid before publication. Analytic unit tests verify Fourier modes, the uniform mode, boundary recovery, divergence/curl, PIL length, and decay-index crossings; the real HMI check exercises one region and provides no independent coronal ground truth.
+These flags are screening thresholds. Test sensitivity to domain margin, projection, PIL definition, and height grid before publication. Analytic unit tests verify Fourier modes, the uniform mode, boundary recovery, divergence/curl, PIL length, and decay-index crossings; the real HMI check exercises one region and provides no independent coronal ground truth.
 
 ---
 

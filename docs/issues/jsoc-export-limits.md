@@ -2,7 +2,7 @@
 
 **Operational limitation** · Observed on Stanford JSOC (`jsoc.stanford.edu`), December 2026
 
-When generating a multi-year SDO/HMI catalogue directly from Stanford JSOC, **download limits — not computing power — set the pace.**
+When generating a multi-year SDO/HMI catalogue directly from Stanford JSOC, **download limits, not computing power, set the pace.**
 
 ## What the limitation is
 
@@ -19,7 +19,7 @@ During our first sustained multi-year test, two problems combined to slow progre
 ## How to handle it well
 
 - **Send one download at a time per email address.** Respecting JSOC's effective limit avoids rejection loops and stops workers from fighting over the queue.
-- **Retry only what failed.** If the `magnetogram` or `harp` download drops or hits `status=7`, keep the completed `continuum` download on disk and retry only the missing channel—plus retry brief incomplete-download and timeout errors with a short pause.
+- **Retry only what failed.** If the `magnetogram` or `harp` download drops or hits `status=7`, keep the completed `continuum` download on disk and retry only the missing channel, and retry brief incomplete-download and timeout errors with a short pause.
 - **Balance workers to the download pace.** Check how many days of data arrive per hour after the first hour or two, and run just enough workers to keep processing smoothly without leaving idle machines parked in a queue.
 - **Use packaged exports and `resume=True`.** Larger daily bundles reduce request overhead, and `resume=True` ensures that any interrupted run keeps all finished work and picks up cleanly from where it stopped.
 

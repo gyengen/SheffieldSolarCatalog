@@ -18,7 +18,7 @@ The [checkpoint registry](../ssc/models.json) pins the SHA-256 digest of the pub
 
 ## Scientific validation
 
-- **Whole spots and umbrae:** The U-Net returns one whole-spot mask; SSC then applies a fixed two-cluster K-means procedure whose independent boundary validation is pending (the published count comparison in Wang et al. 2026 targets total sunspot number rather than umbral boundaries—see [2. Sunspot segmentation](MODEL_CARD.md) and [1. Verification results](../VERIFICATION.md#interpretation)).
+- **Whole spots and umbrae:** The U-Net returns one whole-spot mask; SSC then applies a fixed two-cluster K-means procedure whose independent boundary validation is pending (the published count comparison in Wang et al. 2026 targets total sunspot number rather than umbral boundaries; see [2. Sunspot segmentation](MODEL_CARD.md) and [1. Verification results](../VERIFICATION.md#interpretation)).
 - **Fixed resolution:** The model was developed for single-channel 4096 × 4096 HMI continuum images. SSC rejects other dimensions rather than resizing and altering the pixel scale.
 - **Active-region scope:** Only NOAA-numbered HARPs are processed; unnumbered HARPs are ignored. SSC has no instance-separation network for merged adjoining spots and no scientifically validated minimum spot-size cutoff beyond the contour-area floor.
 

@@ -52,7 +52,7 @@ fig.savefig("noaa13354.png", bbox_inches="tight")
 ```
 
 > **Note on timestamps and active regions:**
-> - **TAI vs. UTC:** JSOC indexes HMI observations on International Atomic Time (TAI), which was 37 seconds ahead of UTC in 2023—so the `12:00:00 TAI` slot is requested in UTC as `"2023-07-01 11:59:23"`. Output tables record the actual continuum exposure start (`DATE-OBS`: `11:59:08.900 UTC`).
+> - **TAI vs. UTC:** JSOC indexes HMI observations on International Atomic Time (TAI), which was 37 seconds ahead of UTC in 2023, so the `12:00:00 TAI` slot is requested in UTC as `"2023-07-01 11:59:23"`. Output tables record the actual continuum exposure start (`DATE-OBS`: `11:59:08.900 UTC`).
 > - **HARP scoping:** SSC processes **NOAA-numbered HMI Active Region Patches (HARPs)** only; unnumbered patches are skipped.
 
 Run the script from your activated `ssc` terminal:
@@ -67,7 +67,7 @@ JSOC downloads 19 FITS files (~130 MiB: one continuum image, one magnetogram, an
 
 When the script finishes, confirm that `catalog.verify()` reports `'ok': True` and `'gaps': 0`. For this observation, SSC processes **10 numbered active regions** across the disc, finding **28 whole spots** in NOAA 13354:
 
-- Some smaller or low-contrast spots show `quality_flags = "unsplit"`—they did not meet the 15% relative umbral contrast threshold, so they have whole-spot measurements only.
+- Some smaller or low-contrast spots show `quality_flags = "unsplit"`. They did not meet the 15% relative umbral contrast threshold, so they have whole-spot measurements only.
 - In `region.umbrae()`, `parent_spot_id` links each umbral core back to its enclosing `spot_id` in `region.spots()`.
 - Note that `unsigned_flux_mx` (included in the default `"basic"` columns) and all other magnetic measurements are **experimental**.
 

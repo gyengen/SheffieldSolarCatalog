@@ -50,7 +50,7 @@ python -m ssc.benchmarking \
 
 Set `--device cuda` to test GPU inference on a CUDA-capable machine. Reports written to `--out-dir` include `report.html`, `results.json`, `measurements.csv`, and `pytest-benchmark.json` (inspect/redact local paths before sharing the raw pytest file).
 
-*(Peak RSS on Linux/macOS reflects the whole process lifetime, including warm-ups—use a separate process per workload for cleaner memory measurements.)*
+*(Peak RSS on Linux/macOS reflects the whole process lifetime, including warm-ups. Use a separate process per workload for cleaner memory measurements.)*
 
 ## Profile a custom workflow
 

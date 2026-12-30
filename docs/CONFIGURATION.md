@@ -1,6 +1,6 @@
 # 1. Configuration reference
 
-Use `ssc.configure()` to save **your personal defaults across sessions**—such as your JSOC email, compute device, or working directory—so you do not have to pass them to every run. For per-run job options, see [2. Parameters reference](PARAMETERS.md).
+Use `ssc.configure()` to save **your personal defaults across sessions** (such as your JSOC email, compute device, or working directory), so you do not have to pass them to every run. For per-run job options, see [2. Parameters reference](PARAMETERS.md).
 
 ## 1. View, set, and reset preferences
 

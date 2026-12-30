@@ -1,6 +1,6 @@
 # 3. Parameter verification and scientific evidence
 
-This page tracks SSC’s **91 checkable scientific parameters and external identifiers**—**55** from the spot and umbra catalogue and **36** across the optional potential-field model tables—across complementary forms of scientific evidence: independent literature consistency checks, mathematically equivalent checks, and automated numerical verification.
+This page tracks SSC’s **91 checkable scientific parameters and external identifiers** (**55** from the spot and umbra catalogue and **36** across the optional potential-field model tables) across complementary forms of scientific evidence: independent literature consistency checks, mathematically equivalent checks, and automated numerical verification.
 
 Internal schema definitions, pipeline configuration labels, and data-completeness bookkeeping fields are excluded from the parameter tables below (they remain covered by automated schema and unit tests in [1. Verification results](../../VERIFICATION.md)):
 

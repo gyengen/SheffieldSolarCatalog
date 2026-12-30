@@ -44,7 +44,7 @@ Total elapsed time was **1,837.3 s** (**76.6 s per observation**), of which **~6
 
 ## Honest caveats
 
-- **Single run only:** This was one operational run, not a repeated multi-round benchmark—there is no spread (IQR) reported, and no checked-in JSON provenance file for it (unlike the [controlled baselines](benchmarks.md)).
+- **Single run only:** This was one operational run, not a repeated multi-round benchmark; there is no spread (IQR) reported, and no checked-in JSON provenance file for it (unlike the [controlled baselines](benchmarks.md)).
 - **Not yet measured:** Peak memory (RAM) and GPU (CUDA) speed are not recorded here.
 - **Earlier interrupted attempt:** An earlier warm-up on `2012-01-06 00:59:26 UTC` in a smaller virtualised environment was stopped after ~5 minutes without finishing a frame; that earlier attempt produced no usable timing numbers.
 

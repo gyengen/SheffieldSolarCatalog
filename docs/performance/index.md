@@ -1,6 +1,6 @@
 # Performance
 
-These pages give realistic timing and storage numbers so you can plan your own SSC runs. They are **practical reference points**, not hardware requirements or accuracy checks—your exact speed will depend on your computer, whether data are already downloaded, active-region count, and chosen output formats.
+These pages give realistic timing and storage numbers so you can plan your own SSC runs. They are **practical reference points**, not hardware requirements or accuracy checks. Your exact speed will depend on your computer, whether data are already downloaded, active-region count, and chosen output formats.
 
 ## At a glance *(real full-resolution HMI, 8 CPU cores)*
 
@@ -14,7 +14,7 @@ These pages give realistic timing and storage numbers so you can plan your own S
 ## What is still unmeasured
 
 - **Peak memory (RAM)** for a full-resolution run.
-- **GPU (CUDA) speedups**—no completed GPU benchmark is published yet.
+- **GPU (CUDA) speedups**: no completed GPU benchmark is published yet.
 - **Repeated multi-round variance** and **quiet- vs active-Sun scaling** on full-resolution HMI.
 
 ## Performance guide

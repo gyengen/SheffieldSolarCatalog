@@ -34,17 +34,17 @@ SSC creates a synthetic continuum image and magnetogram, segments the test sunsp
 
 In your terminal, you should see **1 whole spot**, **1 umbra**, and a verification dictionary with `'ok': True` and `'gaps': 0`, confirming that every exported file was written cleanly and matches its recorded checksums.
 
-Open `spot.png` (or `first-example/report.html` in your browser—the report notes that this is a synthetic demonstration run without U-Net) to visually check the segmented sunspot:
+Open `spot.png` (or `first-example/report.html` in your browser; the report notes that this is a synthetic demonstration run without U-Net) to visually check the segmented sunspot:
 
 ![Synthetic sunspot with whole-spot and umbral contours](../assets/01_catalogue.png)
 
 Inside `first-example/`, you will also find:
 
-- **`catalog.csv`** — the main measurement table with 6 rows: one row for each of the three mask types (`whole_spot`, `umbra`, and `penumbra_only`) across both image channels (`continuum` and `magnetogram`).
-- **`regions.csv`** — compact active-region counts and totals.
-- **`regions_enriched.csv`** — 28-column enriched active-region table with centroids, spread bounds, ratios, and mean magnetic field.
-- **`catalog.sqlite`** — a SQLite database containing the measurement tables, coverage log, and metadata.
-- **`catalog_metadata.json`** — a provenance record describing the exact measurements, inputs, and settings used.
+- **`catalog.csv`**: the main measurement table with 6 rows: one row for each of the three mask types (`whole_spot`, `umbra`, and `penumbra_only`) across both image channels (`continuum` and `magnetogram`).
+- **`regions.csv`**: compact active-region counts and totals.
+- **`regions_enriched.csv`**: 28-column enriched active-region table with centroids, spread bounds, ratios, and mean magnetic field.
+- **`catalog.sqlite`**: a SQLite database containing the measurement tables, coverage log, and metadata.
+- **`catalog_metadata.json`**: a provenance record describing the exact measurements, inputs, and settings used.
 
 ---
 
