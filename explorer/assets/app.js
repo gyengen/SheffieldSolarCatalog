@@ -73,6 +73,28 @@ const SPOT_INT_COLS = new Set([
   "spot_id", "parent_spot_id", "noaa", "harpnum", "umbra_count", "n_pixels", "n_valid",
 ]);
 const SPOT_BOOL_COLS = new Set(["has_umbra", "touches_boundary"]);
+const SPOT_MAG_COLS = new Set([
+  "unsigned_flux_mx", "signed_flux_mx", "positive_flux_mx", "negative_flux_mx",
+  "flux_imbalance", "flux_valid_fraction", "boundary_field_g", "field_skewness",
+  "field_excess_kurtosis", "magnetic_x_px", "magnetic_y_px", "centroid_offset_px",
+]);
+
+function combineQualityFlags(a, b) {
+  const tokens = new Set();
+  for (const raw of [a, b]) {
+    if (raw === null || raw === undefined) continue;
+    for (const part of String(raw).split("|")) {
+      const t = part.trim();
+      if (t && t !== "ok") tokens.add(t);
+    }
+  }
+  if (!tokens.size) {
+    const hasA = a !== null && a !== undefined && String(a).trim() !== "";
+    const hasB = b !== null && b !== undefined && String(b).trim() !== "";
+    return hasA || hasB ? "ok" : null;
+  }
+  return [...tokens].sort().join("|");
+}
 
 function spotColUnit(col) {
   if (col === "area_msh" || col === "spherical_area_msh") return "MSH";
@@ -1926,8 +1948,10 @@ function renderDetailCard(r) {
 function findMatchingSpotShards(isoUtc) {
   const targetMs = Date.parse(isoUtc);
   return state.files.spots.filter((s) => {
-    const startMs = s.start_utc ? Date.parse(s.start_utc) : -Infinity;
-    const endMs = s.end_utc ? Date.parse(s.end_utc) : Infinity;
+    const rawStart = s.start_utc ? Date.parse(s.start_utc) : NaN;
+    const rawEnd = s.end_utc ? Date.parse(s.end_utc) : NaN;
+    const startMs = Number.isFinite(rawStart) ? Math.floor(rawStart / 1000) * 1000 : -Infinity;
+    const endMs = Number.isFinite(rawEnd) ? Math.max(rawEnd, Math.floor(rawEnd / 1000) * 1000 + 999) : Infinity;
     return targetMs >= startMs && targetMs <= endMs;
   });
 }
@@ -2187,23 +2211,59 @@ async function loadSpotDrilldown() {
   const shardNames = matching.map((s) => s.name).join(", ");
   setSpotTableMessage(`Querying ${shardNames} via HTTP Range…`);
   try {
-    const whereSql = `
-      feature = 'whole_spot'
-      AND obs_type = 'continuum'
-      AND ${slotSecondRangeSql("time", r.time_iso)}
-      AND noaa = ${Number(r.noaa)}
-      AND harpnum = ${Number(r.harpnum)}
-    `;
     const available = new Set(state.spotColumns.map((c) => c.name));
-    const queryCols = [...new Set([...REQUIRED_SPOT_COLS, ...orderedSelectedSpotCols()])]
-      .filter((c) => !available.size || available.has(c));
-    const colsSql = queryCols.map((c) => `"${c.replace(/"/g, '""')}"`).join(", ");
-    const unionSql = matching
-      .map((s) => `SELECT ${colsSql} FROM ${sqlString(s.name)} WHERE ${whereSql}`)
-      .join(" UNION ALL ");
-    const sql = matching.length === 1
-      ? `${unionSql} ORDER BY area_msh DESC NULLS LAST, spot_id ASC`
-      : `SELECT * FROM (${unionSql}) ORDER BY area_msh DESC NULLS LAST, spot_id ASC`;
+    const hasCol = (c) => !available.size || available.has(c);
+    const quoteIdent = (c) => `"${c.replace(/"/g, '""')}"`;
+    const queryCols = [...new Set([...REQUIRED_SPOT_COLS, ...orderedSelectedSpotCols()])].filter(hasCol);
+    const canJoinMag = hasCol("feature_id") && hasCol("obs_type");
+    const wantFlags = queryCols.includes("quality_flags");
+
+    let sql;
+    if (canJoinMag) {
+      const baseCols = [...new Set([...queryCols, "feature_id", "obs_type"])];
+      const baseColsSql = baseCols.map(quoteIdent).join(", ");
+      const whereSql = `
+        feature = 'whole_spot'
+        AND obs_type IN ('continuum', 'magnetogram')
+        AND ${slotSecondRangeSql("time", r.time_iso)}
+        AND noaa = ${Number(r.noaa)}
+        AND harpnum = ${Number(r.harpnum)}
+      `;
+      const unionSql = matching
+        .map((s) => `SELECT ${baseColsSql} FROM ${sqlString(s.name)} WHERE ${whereSql}`)
+        .join(" UNION ALL ");
+      const selectExprs = queryCols.map((c) => {
+        const q = quoteIdent(c);
+        if (SPOT_MAG_COLS.has(c)) return `COALESCE(m.${q}, c.${q}) AS ${q}`;
+        return `c.${q} AS ${q}`;
+      });
+      if (wantFlags) selectExprs.push(`m."quality_flags" AS "__mag_quality_flags"`);
+      selectExprs.push(`CASE WHEN m."feature_id" IS NOT NULL THEN 1 ELSE 0 END AS "__has_mag"`);
+      sql = `
+        WITH base AS (${unionSql})
+        SELECT ${selectExprs.join(", ")}
+        FROM base c
+        LEFT JOIN base m
+          ON c."feature_id" = m."feature_id" AND m."obs_type" = 'magnetogram'
+        WHERE c."obs_type" = 'continuum'
+        ORDER BY c.area_msh DESC NULLS LAST, c.spot_id ASC
+      `;
+    } else {
+      const whereSql = `
+        feature = 'whole_spot'
+        AND obs_type = 'continuum'
+        AND ${slotSecondRangeSql("time", r.time_iso)}
+        AND noaa = ${Number(r.noaa)}
+        AND harpnum = ${Number(r.harpnum)}
+      `;
+      const colsSql = queryCols.map(quoteIdent).join(", ");
+      const unionSql = matching
+        .map((s) => `SELECT ${colsSql} FROM ${sqlString(s.name)} WHERE ${whereSql}`)
+        .join(" UNION ALL ");
+      sql = matching.length === 1
+        ? `${unionSql} ORDER BY area_msh DESC NULLS LAST, spot_id ASC`
+        : `SELECT * FROM (${unionSql}) ORDER BY area_msh DESC NULLS LAST, spot_id ASC`;
+    }
 
     let rows;
     try {
@@ -2228,10 +2288,22 @@ async function loadSpotDrilldown() {
       }
     }
     if (reqId !== state.spotRequestId) return;
+    let magMatched = 0;
+    for (const row of rows) {
+      if (row.__has_mag === 1 || row.__has_mag === 1n || row.__has_mag === true) magMatched++;
+      delete row.__has_mag;
+      if (Object.prototype.hasOwnProperty.call(row, "__mag_quality_flags")) {
+        row.quality_flags = combineQualityFlags(row.quality_flags, row.__mag_quality_flags);
+        delete row.__mag_quality_flags;
+      }
+    }
     state.spotRows = rows;
     $("spots-count").textContent = rows.length ? String(rows.length) : "";
     renderCutoutSpotLabels();
-    $("drilldown-note").textContent = `Pruned to ${shardNames} · ${rows.length} whole_spot row(s) returned in ${state.lastQueryMs.toFixed(1)} ms (feature='whole_spot' AND obs_type='continuum').`;
+    const joinNote = canJoinMag && magMatched > 0
+      ? `left-joined with ${magMatched} magnetogram row(s) on feature_id`
+      : "continuum only; no matching magnetogram rows";
+    $("drilldown-note").textContent = `Pruned to ${shardNames} · ${rows.length} whole_spot row(s) returned in ${state.lastQueryMs.toFixed(1)} ms (${joinNote}).`;
 
     if (!rows.length) {
       setSpotTableMessage("No whole_spot rows recorded for this region at this exposure.");

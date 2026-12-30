@@ -3816,6 +3816,14 @@
 <li>Keep <code>regions.parquet</code>, <code>regions_enriched.parquet</code>, <code>coverage.parquet</code>, and a <strong><code>manifest.json</code></strong> (checksums, UTC bounds, row counts, byte sizes, SSC version, and model digest) alongside the shards.</li>
 <li>Scratch storage is typically <strong>not backed up</strong>: copy final merged outputs to persistent storage and an archival repository promptly.</li>
 </ul>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python3<span class="w"> </span>explorer/scripts/merge_chunks.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span>--chunks-dir<span class="w"> </span>&lt;SCRATCH_DIR&gt;/ssc_run/chunks<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span>--out-dir<span class="w"> </span>&lt;SCRATCH_DIR&gt;/ssc_run/release_v1<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span>--catalogue-version<span class="w"> </span>catalog-v1.0<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span>--dataset-label<span class="w"> </span><span class="s2">"SSC 16.6-yr 12-min archive"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">  </span>--cadence-min<span class="w"> </span><span class="m">12</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">  </span>--target-shard-mib<span class="w"> </span><span class="m">950</span>
+</span></code></pre></div>
 <hr />
 <p><strong>See also:</strong> <a href="../">Research workflow</a> · <a href="../../gallery/01_catalogue/">← 7. Example workflow</a> · <a href="../../STREAMING/">5. Long runs and recovery</a> · <a href="../../REPRODUCIBILITY/">6. Reproduce and share</a> · <a href="../../issues/jsoc-export-limits/">5. JSOC bulk export limits and polling reliability</a> · <a href="../../DATA_DICTIONARY/">Data dictionary</a></p>
 
