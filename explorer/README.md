@@ -8,7 +8,8 @@ Zero-backend static web app for browsing [Sheffield Solar Catalog](https://gyeng
 - `data/catalog-v0.1/`: **default** explorer dataset, the first real 12-minute preview chunk (`2010-05-11 → 2010-05-21 UTC`, `1,200` slots, `0.15 MiB`, `ssc 0.4.1`, all coverage states including `detections`, `no_spots`, `no_numbered_harp`, `missing_harp`, `missing_continuum`, and `failed`).
 - `data/`: legacy Case Study 9 sample (`website/assets/morphology-spots-stride4.csv`, 42 daily slots spanning 2010–2025, `whole_spot` continuum only), still accessible at `?manifest=./data/manifest.json`.
 - `scripts/enrich_regions.py`: reusable post-run enricher producing `regions_enriched.parquet` and `manifest.json` from SSC `catalog.parquet` / sharded `ssc_spots_XXXX.parquet`, optional `regions.parquet` (preserving quiet patches with `spots == 0` and `NULL` geometry), and optional `coverage.parquet`. Since `ssc >= 0.4.3`, the pipeline also writes `regions_enriched.parquet` natively alongside `regions.parquet`.
-- `scripts/verify_catalogue.py`: validates release shards, schemas, coverage counts, and optional strict release cadence checks.
+- `scripts/merge_chunks.py`: merges completed chunk directories chronologically into Zstd Parquet shards with exact Schema 2.5 casting, timestamp-boundary shard rotation, optional JSOC `missing_harp` auditing, `manifest.json`, and automatic `verify_catalogue.py` verification.
+- `scripts/verify_catalogue.py`: validates release shards, exact 69/28/11 schemas, cross-table invariants, file-order coverage continuity, and optional strict release checks.
 - `scripts/serve_range.py`: tiny local static server implementing HTTP `206 Partial Content` byte-range requests for DuckDB-Wasm testing.
 - `scripts/build_demo_parquet.py`: regenerates `data/` from `website/assets/morphology-spots-stride4.csv`.
 
@@ -23,7 +24,7 @@ python3 explorer/scripts/serve_range.py --port 8765 --dir explorer
 
 ## Pointing at a Preview Release or Full 16.6-Year Archive
 
-1. Build `regions_enriched.parquet` and `manifest.json` from your SSC Parquet outputs:
+1. Build `regions_enriched.parquet` and `manifest.json` from your SSC Parquet outputs (for multi-chunk Slurm arrays, use `explorer/scripts/merge_chunks.py` first):
 
    ```bash
    python3 explorer/scripts/enrich_regions.py \
@@ -31,6 +32,7 @@ python3 explorer/scripts/serve_range.py --port 8765 --dir explorer
      --regions /path/to/regions.parquet \
      --coverage /path/to/coverage.parquet \
      --out-dir /path/to/mirror/ \
+     --catalogue-version "catalog-v1.0" \
      --data-base-url "./" \
      --zenodo-doi "10.5281/zenodo.XXXXXXX" \
      --dataset-label "SSC 16.6-yr 12-min archive"

@@ -58,6 +58,10 @@ REGIONS_ENRICHED_SCHEMA = pa.schema(
 )
 
 
+VALID_MAG_UNITS = {"g", "gauss", "mx/cm2", "mx/cm^2"}
+FLUX_COLS = ("positive_flux_mx", "negative_flux_mx", "signed_flux_mx", "unsigned_flux_mx")
+
+
 def _is_finite(val: Any) -> bool:
     return val is not None and isinstance(val, (int, float)) and math.isfinite(val)
 
@@ -144,10 +148,16 @@ def aggregate_region_rows(
     spot_rows: list[dict[str, Any]],
     mag_mean_by_feature: dict[str, float] | None = None,
     quiet_regions: list[dict[str, Any]] | None = None,
+    *,
+    mag_rows_by_group: dict[tuple[datetime, int, int], list[dict[str, Any]]] | None = None,
+    group_flags_by_key: dict[tuple[datetime, int, int], list[str | None]] | None = None,
+    umbra_count_by_key: dict[tuple[datetime, int, int], int] | None = None,
 ) -> list[dict[str, Any]]:
     """Aggregate whole_spot continuum rows into regions_enriched records.
 
     Caller guarantees spot_rows are filtered to feature == 'whole_spot' and obs_type == 'continuum'.
+    When mag_rows_by_group is provided, magnetogram fluxes are summed from those rows
+    (matching ssc.analysis.aggregate_enriched) rather than from continuum rows.
     """
     mag_lookup = mag_mean_by_feature or {}
     groups: dict[tuple[datetime, int, int], list[dict[str, Any]]] = defaultdict(list)
@@ -161,12 +171,12 @@ def aggregate_region_rows(
     out: list[dict[str, Any]] = []
 
     for (t, noaa, harpnum), rows in groups.items():
+        key = (t, noaa, harpnum)
         spots = len(rows)
-        umbrae_vals = [r.get("umbra_count") for r in rows]
-        if all(v is not None for v in umbrae_vals):
-            umbrae = sum(int(v) for v in umbrae_vals)
+        if umbra_count_by_key is not None and key in umbra_count_by_key:
+            umbrae = umbra_count_by_key[key]
         else:
-            umbrae = sum(int(v) for v in umbrae_vals if v is not None)
+            umbrae = sum(int(r["umbra_count"]) for r in rows if r.get("umbra_count") is not None)
 
         unsplit_spots = sum(
             1
@@ -184,17 +194,25 @@ def aggregate_region_rows(
         if area_msh is not None and area_msh > 0.0 and all(_is_finite(v) for v in area_msh_vals):
             largest_spot_fraction = max(float(v) for v in area_msh_vals) / area_msh
 
-        pos_flux = _strict_sum([r.get("positive_flux_mx") for r in rows])
-        neg_flux = _strict_sum([r.get("negative_flux_mx") for r in rows])
-        signed_flux = _strict_sum([r.get("signed_flux_mx") for r in rows])
-        unsigned_flux = _strict_sum([r.get("unsigned_flux_mx") for r in rows])
+        if mag_rows_by_group is not None:
+            mrows = mag_rows_by_group.get(key, [])
+            if len(mrows) == spots:
+                pos_flux, neg_flux, signed_flux, unsigned_flux = (
+                    _strict_sum([mr.get(col) for mr in mrows]) for col in FLUX_COLS
+                )
+            else:
+                pos_flux = neg_flux = signed_flux = unsigned_flux = None
+        else:
+            pos_flux, neg_flux, signed_flux, unsigned_flux = (
+                _strict_sum([r.get(col) for r in rows]) for col in FLUX_COLS
+            )
         flux_imbalance = None
         if signed_flux is not None and unsigned_flux is not None and unsigned_flux > 0.0:
             flux_imbalance = signed_flux / unsigned_flux
 
-        def weighted_field(col: str) -> list[tuple[float, float]]:
+        def weighted_field(col: str, group_rows: list[dict[str, Any]] = rows) -> list[tuple[float, float]]:
             pairs: list[tuple[float, float]] = []
-            for r in rows:
+            for r in group_rows:
                 v = r.get(col)
                 w = r.get("area_msh")
                 if _is_finite(v) and _is_finite(w) and float(w) > 0.0:
@@ -221,6 +239,11 @@ def aggregate_region_rows(
 
         xs = [float(r["x_arcsec"]) for r in rows if _is_finite(r.get("x_arcsec"))]
         ys = [float(r["y_arcsec"]) for r in rows if _is_finite(r.get("y_arcsec"))]
+
+        if group_flags_by_key is not None:
+            raw_flags = [raw or "unassessed" for raw in group_flags_by_key.get(key, [])]
+        else:
+            raw_flags = [r.get("quality_flags") for r in rows]
 
         out.append(
             {
@@ -251,17 +274,20 @@ def aggregate_region_rows(
                 "y_arcsec_max": max(ys) if ys else None,
                 "contrast_aw": contrast_aw,
                 "mean_field_g": mean_field_g,
-                "quality_flags": _combine_flags([r.get("quality_flags") for r in rows]),
+                "quality_flags": _combine_flags(raw_flags),
             }
         )
 
     # Preserve quiet patches (spots == 0) from regions.parquet with NULL geometry/ratios/extrema.
+    seen_quiet: set[tuple[datetime, int, int]] = set()
     for q in quiet_regions or []:
         t = _ensure_utc_dt(q["time"])
         noaa = int(q["noaa"])
         harpnum = int(q["harpnum"])
-        if (t, noaa, harpnum) in groups:
+        qkey = (t, noaa, harpnum)
+        if qkey in groups or qkey in seen_quiet:
             continue
+        seen_quiet.add(qkey)
         out.append(
             {
                 "time": t,
@@ -295,26 +321,30 @@ def aggregate_region_rows(
             }
         )
 
-    out.sort(key=lambda r: (r["time"], r["harpnum"], r["noaa"]))
+    out.sort(key=lambda r: (r["time"], r["noaa"], r["harpnum"]))
     return out
 
 
 def parquet_file_entry(path: Path, role: str, time_col: str | None = "time") -> dict[str, Any]:
     pf = pq.ParquetFile(path)
     rows = pf.metadata.num_rows
-    start_utc = None
-    end_utc = None
+    min_dt: datetime | None = None
+    max_dt: datetime | None = None
     if time_col and time_col in pf.schema_arrow.names and rows > 0:
-        col = pq.read_table(path, columns=[time_col]).column(time_col).to_pylist()
-        valid = [_ensure_utc_dt(v) for v in col if v is not None]
-        if valid:
-            start_utc = _iso_utc(min(valid))
-            end_utc = _iso_utc(max(valid))
+        for batch in pf.iter_batches(columns=[time_col]):
+            for v in batch.column(0).to_pylist():
+                if v is None:
+                    continue
+                dt = _ensure_utc_dt(v)
+                if min_dt is None or dt < min_dt:
+                    min_dt = dt
+                if max_dt is None or dt > max_dt:
+                    max_dt = dt
     return {
         "name": path.name,
         "role": role,
-        "start_utc": start_utc,
-        "end_utc": end_utc,
+        "start_utc": _iso_utc(min_dt),
+        "end_utc": _iso_utc(max_dt),
         "rows": rows,
         "row_groups": pf.metadata.num_row_groups,
         "bytes": path.stat().st_size,
@@ -334,6 +364,14 @@ def write_regions_enriched(path: Path, rows: list[dict[str, Any]], row_group_siz
     return path
 
 
+def _detect_coverage_time_col(cov_path: Path) -> str | None:
+    names = set(pq.ParquetFile(cov_path).schema_arrow.names)
+    for candidate in ("requested_utc", "slot", "time_utc", "time"):
+        if candidate in names:
+            return candidate
+    return None
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -342,73 +380,105 @@ def main() -> None:
         required=True,
         help="Path(s) to SSC catalog.parquet or sharded ssc_spots_XXXX.parquet files.",
     )
-    parser.add_argument("--regions", help="Optional path to regions.parquet for quiet patches.")
+    parser.add_argument(
+        "--regions",
+        nargs="*",
+        default=None,
+        help="Optional path(s) to regions.parquet for quiet patches.",
+    )
     parser.add_argument("--coverage", help="Optional path to coverage.parquet to include in manifest.")
-    parser.add_argument("--out-dir", required=True, help="Output directory for regions_enriched.parquet & manifest.json.")
+    parser.add_argument("--out-dir", required=True, help="Output directory for regions_enriched.parquet and manifest.json.")
     parser.add_argument("--row-group-size", type=int, default=50_000)
     parser.add_argument("--data-base-url", default="./")
-    parser.add_argument("--zenodo-doi", default="")
-    parser.add_argument("--ssc-version", default="0.4.1")
+    parser.add_argument("--catalogue-version", default=None, help="Optional catalogue release version (e.g. catalog-v0.1).")
+    parser.add_argument("--zenodo-doi", default="PENDING")
+    parser.add_argument("--ssc-version", default="0.4.4")
     parser.add_argument("--model-sha256", default="d4d03268110740b212e96a269be2632a65a12aa128439a03ada730e15ff53cd2")
     parser.add_argument("--dataset-label", default="SSC catalogue")
     args = parser.parse_args()
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    out_dir_resolved = out_dir.resolve()
 
     spot_rows: list[dict[str, Any]] = []
     mag_mean_by_feature: dict[str, float] = {}
+    mag_rows_by_group: dict[tuple[datetime, int, int], list[dict[str, Any]]] = defaultdict(list)
+    group_flags_by_key: dict[tuple[datetime, int, int], list[str | None]] = defaultdict(list)
+    umbra_count_by_key: dict[tuple[datetime, int, int], int] = {}
     shard_entries: list[dict[str, Any]] = []
 
     for cat_path_str in args.catalog:
         cat_path = Path(cat_path_str)
-        tbl = pq.read_table(cat_path)
-        for row in tbl.to_pylist():
-            feature = row.get("feature")
-            obs_type = row.get("obs_type")
-            if feature == "whole_spot" and obs_type == "continuum":
-                spot_rows.append(row)
-            elif feature == "whole_spot" and obs_type == "magnetogram":
-                fid = row.get("feature_id")
-                mv = row.get("mean")
-                if fid and _is_finite(mv):
-                    mag_mean_by_feature[fid] = float(mv)
+        pf = pq.ParquetFile(cat_path)
+        for batch in pf.iter_batches():
+            for row in batch.to_pylist():
+                key = (_ensure_utc_dt(row["time"]), int(row["noaa"]), int(row["harpnum"]))
+                group_flags_by_key[key].append(row.get("quality_flags"))
+                umbra_count_by_key.setdefault(key, 0)
+                feature = row.get("feature")
+                obs_type = row.get("obs_type")
+                if feature == "whole_spot" and obs_type == "continuum":
+                    spot_rows.append(row)
+                elif feature == "umbra" and obs_type == "continuum":
+                    umbra_count_by_key[key] += 1
+                elif feature == "whole_spot" and obs_type == "magnetogram":
+                    mag_rows_by_group[key].append(row)
+                    fid = row.get("feature_id")
+                    mv = row.get("mean")
+                    unit = str(row.get("unit") or "").strip().lower()
+                    if fid and _is_finite(mv) and (not unit or unit in VALID_MAG_UNITS):
+                        mag_mean_by_feature[fid] = float(mv)
         shard_entries.append(parquet_file_entry(cat_path, role="spots", time_col="time"))
 
     quiet_regions: list[dict[str, Any]] = []
-    if args.regions:
-        rtbl = pq.read_table(Path(args.regions))
-        for row in rtbl.to_pylist():
-            if int(row.get("spots") or 0) == 0:
-                quiet_regions.append(row)
+    region_paths = [Path(p) for p in (args.regions or [])]
+    for rpath in region_paths:
+        rpf = pq.ParquetFile(rpath)
+        for batch in rpf.iter_batches():
+            for row in batch.to_pylist():
+                if int(row.get("spots") or 0) == 0:
+                    quiet_regions.append(row)
 
     enriched = aggregate_region_rows(
         spot_rows=spot_rows,
         mag_mean_by_feature=mag_mean_by_feature,
         quiet_regions=quiet_regions,
+        mag_rows_by_group=mag_rows_by_group,
+        group_flags_by_key=group_flags_by_key,
+        umbra_count_by_key=umbra_count_by_key,
     )
     enriched_path = out_dir / "regions_enriched.parquet"
     write_regions_enriched(enriched_path, enriched, row_group_size=args.row_group_size)
 
     files = [parquet_file_entry(enriched_path, role="regions_enriched", time_col="time")]
+    if len(region_paths) == 1 and region_paths[0].resolve().parent == out_dir_resolved:
+        files.append(parquet_file_entry(region_paths[0], role="regions", time_col="time"))
+    elif (out_dir / "regions.parquet").is_file():
+        files.append(parquet_file_entry(out_dir / "regions.parquet", role="regions", time_col="time"))
     if args.coverage:
         cov_path = Path(args.coverage)
-        cov_time_col = "slot" if "slot" in pq.ParquetFile(cov_path).schema_arrow.names else "time"
+        cov_time_col = _detect_coverage_time_col(cov_path)
         files.append(parquet_file_entry(cov_path, role="coverage", time_col=cov_time_col))
     files.extend(shard_entries)
 
-    manifest = {
-        "schema_version": "2.5",
-        "ssc_version": args.ssc_version,
-        "model_sha256": args.model_sha256,
-        "zenodo_doi": args.zenodo_doi,
-        "data_base_url": args.data_base_url,
-        "helioviewer_check_closest_image": False,
-        "is_demo": False,
-        "dataset_label": args.dataset_label,
-        "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "files": files,
-    }
+    manifest: dict[str, Any] = {}
+    if args.catalogue_version:
+        manifest["catalogue_version"] = args.catalogue_version
+    manifest.update(
+        {
+            "schema_version": "2.5",
+            "ssc_version": args.ssc_version,
+            "model_sha256": args.model_sha256,
+            "zenodo_doi": args.zenodo_doi,
+            "data_base_url": args.data_base_url,
+            "helioviewer_check_closest_image": False,
+            "is_demo": False,
+            "dataset_label": args.dataset_label,
+            "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "files": files,
+        }
+    )
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {enriched_path} ({len(enriched)} rows) and manifest.json ({len(files)} files)")
 

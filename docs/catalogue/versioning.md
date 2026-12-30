@@ -41,10 +41,10 @@ For minor updates (`catalog-v1.1`, …), pass `--compare-manifest /path/to/previ
 
 ### What it verifies
 
-1. **Manifest and integrity:** Required metadata present, every listed file exists, exact `bytes` and `sha256` match, and no stray unlisted `.parquet` files sit in the release directory.
-2. **Parquet format and schema:** `zstd` compression, required `Schema 2.5` columns and Arrow types (`timestamp[us, tz=UTC]` for `time`), and zero nulls in core ID columns (`spot_key`, `feature_id`, `time`, `noaa`, `harpnum`, `obs_type`, `feature`).
+1. **Manifest and integrity:** Required metadata present, no duplicate or malformed entries, exact `bytes`, `row_groups`, `start_utc`/`end_utc`, and `sha256` match, and no stray unlisted `.parquet` files sit in the release directory.
+2. **Parquet format and schema:** `zstd` compression across every row group, exact canonical Arrow schemas (`69` spot columns, `28` `regions_enriched` columns, `11` `regions` columns) with `timestamp[us, tz=UTC]` for `time`, finite values in all float columns, and zero nulls in core ID columns (`spot_key`, `feature_id`, `time`, `noaa`, `harpnum`, `obs_type`, `feature`).
 3. **Ordering, uniqueness, and repository limits:** Non-decreasing `time` within and across consecutive shards, zero duplicate `spot_key` values (optional `--skip-dup-keys` for low-RAM checks), every shard `< 2 GiB` (GitHub Releases cap), and total archive size/count within Zenodo's `50 GB / 100 files` limit.
-4. **Coverage and physical sanity:** Non-negative `area_msh`, `lat_deg ∈ [-90, 90]`, `lon_deg ∈ [0, 360)`, `mu ∈ [0, 1]`, uniform slot cadence whenever `--cadence-min` is supplied, and (in `--strict-release` mode) zero `pending` rows in `coverage.parquet`, a finalised Zenodo DOI, and `is_demo = false`.
+4. **Cross-table invariants and coverage:** Consistency across `regions.parquet`, `regions_enriched.parquet`, `whole_spot` continuum counts in spot shards, and `coverage.parquet` (`stale == 0`, valid statuses, strict file-order timestamp monotonicity, zero duplicate slots, uniform cadence when `--cadence-min` is supplied). In `--strict-release` mode, zero `pending` slots, a finalised Zenodo DOI, and `is_demo = false` are required.
 5. **Version and diff check:** Asserts `catalogue_version` matches `--expected-version`, and diffs checksums against a previous `manifest.json` when supplied.
 
 *(Exit code `0` means all checks passed; non-zero means at least one check failed.)*

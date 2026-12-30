@@ -323,7 +323,7 @@
           <h3>Dataset</h3>
           <p id="demo-banner" hidden><strong id="demo-banner-title">Prototype sample dataset</strong> <span id="demo-banner-text"></span></p>
           <p class="mono small" id="meta-schema">-</p>
-          <p>Spot rows come from the <code>ssc_spots</code> Parquet shard matching the selected time, filtered to <code>feature = 'whole_spot' AND obs_type = 'continuum'</code>.</p>
+          <p>Spot rows come from the <code>ssc_spots</code> Parquet shard matching the selected time, filtered to <code>feature = 'whole_spot'</code> and left-joining <code>obs_type = 'magnetogram'</code> onto <code>obs_type = 'continuum'</code> by <code>feature_id</code> when present.</p>
           <p class="mono small" id="drilldown-note">-</p>
           <p class="small">Last region query: <span class="mono" id="stat-query">-</span>.</p>
           <p>Column definitions: <a href="../DATA_DICTIONARY/" data-doc-path="DATA_DICTIONARY/" target="_blank" rel="noopener noreferrer">Data dictionary ↗</a></p>
@@ -381,6 +381,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="./assets/app.js?v=3"></script>
+  <script type="module" src="./assets/app.js?v=4"></script>
 </body>
 </html>
