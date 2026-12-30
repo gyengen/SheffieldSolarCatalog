@@ -13,10 +13,10 @@ Catalogue data releases are versioned **independently** of the `ssc` Python pack
 
 ## Catalogue version rules
 
-- **`catalog-v0.x`** — phased pre-release previews (single chunks or partial milestones) used to validate the explorer, packaging, and checksum pipeline while `catalog-v1.0` runs.
-- **`catalog-v1.0`** — first complete public release of the 16.6-year, 12-minute SDO/HMI catalogue.
-- **Major bump (`catalog-v2.0`, `v3.0`, …)** — any **full rerun** (for example, a new segmentation model, changed measurement definition, new cadence, breaking schema change, or full reprocessing).
-- **Minor bump (`catalog-v1.1`, `v1.2`, …)** — a **small targeted fix** (for example, reprocessing specific missing/failed slots, regenerating `regions_enriched.parquet` or `manifest.json`, or fixing metadata). Each minor release records which shards changed and which stayed byte-identical.
+- **`catalog-v0.x`**: phased pre-release previews (single chunks or partial milestones) used to validate the explorer, packaging, and checksum pipeline while `catalog-v1.0` runs.
+- **`catalog-v1.0`**: first complete public release of the 16.6-year, 12-minute SDO/HMI catalogue.
+- **Major bump (`catalog-v2.0`, `v3.0`, …)**: any **full rerun** (for example, a new segmentation model, changed measurement definition, new cadence, breaking schema change, or full reprocessing).
+- **Minor bump (`catalog-v1.1`, `v1.2`, …)**: a **small targeted fix** (for example, reprocessing specific missing/failed slots, regenerating `regions_enriched.parquet` or `manifest.json`, or fixing metadata). Each minor release records which shards changed and which stayed byte-identical.
 
 ## Provenance stored in `manifest.json`
 

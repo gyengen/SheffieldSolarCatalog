@@ -1,6 +1,6 @@
 # 3. Limitations of magnetic field extrapolation
 
-**Scientific limitation — experimental model.** The potential-field extrapolation provides a computationally efficient reference configuration, not a reconstruction of all magnetic structures or currents.
+**Scientific limitation (experimental model).** The potential-field extrapolation provides a computationally efficient reference configuration, not a reconstruction of all magnetic structures or currents.
 
 ## Current approach
 

@@ -30,12 +30,12 @@ $$
 A_{\text{km}^2} = R_\odot^2\,\Omega, \qquad A_{\text{MSH}} = \frac{10^6\,\Omega}{2\pi}
 $$
 
-where MSH denotes millionths of a solar hemisphere. Applying an additional $1/\mu$ foreshortening factor would double-count the projection. *(WCS pixel-to-sky projection uses each FITS header's `RSUN_REF`—`696,000 km` for HMI—whereas physical `area_km2`, magnetic flux, and orthographic potential-field grids all use the IAU 2015 radius `695,700 km`; expect a `0.086%` difference in `area_km2` and flux when comparing against `696,000 km` catalogues such as HMI SHARP, while `area_msh` and `area_deg2` are radius-independent.)*
+where MSH denotes millionths of a solar hemisphere. Applying an additional $1/\mu$ foreshortening factor would double-count the projection. *(WCS pixel-to-sky projection uses each FITS header's `RSUN_REF` (`696,000 km` for HMI), whereas physical `area_km2`, magnetic flux, and orthographic potential-field grids all use the IAU 2015 radius `695,700 km`; expect a `0.086%` difference in `area_km2` and flux when comparing against `696,000 km` catalogues such as HMI SHARP, while `area_msh` and `area_deg2` are radius-independent.)*
 
 An independent secondary estimator (`spherical_area_*`) splits the four WCS-transformed corners of each pixel into two spherical triangles:
 
 - Missing central coordinates or invalid neighbours required for a centred derivative make the Jacobian pixel area undefined (longitude is singular at exact poles); the corner estimator requires four finite transformed corners. Any missing pixel contribution makes the affected estimator's total undefined.
-- Both estimators share the same mask and WCS. In the 1 July 2023 reference observation, the largest whole spot (local ID 3) has 7,235 pixels that yield `388.401141 MSH` (Jacobian) and `388.401114 MSH` (spherical corners)—confirming numerical consistency conditional on the mask and WCS, not mask accuracy.
+- Both estimators share the same mask and WCS. In the 1 July 2023 reference observation, the largest whole spot (local ID 3) has 7,235 pixels that yield `388.401141 MSH` (Jacobian) and `388.401114 MSH` (spherical corners), confirming numerical consistency conditional on the mask and WCS, not mask accuracy.
 
 > **Cross-catalogue area conventions.** Absolute whole-spot areas and umbra-to-whole-spot area fractions are inherently catalogue- and boundary-definition-dependent across independently produced solar records (reflecting differences in optics, seeing, pore inclusion, and how the gradual penumbra–quiet-Sun transition is contoured; [Balmaceda et al. 2009](https://doi.org/10.1029/2009JA014299); [Győri, Ludmány & Baranyi 2017](https://doi.org/10.1093/mnras/stw2667)). See [Case Study 3](../gallery/cross-catalog.md) for a symmetric comparison of SSC whole-spot, umbral, and penumbral areas against Debrecen HMIDD, Debrecen DPD, and NOAA/SWPC SRS.
 
@@ -47,7 +47,7 @@ An independent secondary estimator (`spherical_area_*`) splits the four WCS-tran
 
 ## From the LOS magnetogram to flux
 
-HMI supplies the signed line-of-sight (LOS) magnetic field $B_{\text{LOS}}$. Under a locally radial-field assumption and parallel-ray projection at each pixel—with observer Stonyhurst latitude and longitude $(B_0, L_0)$ and pixel coordinates $(B, L)$—SSC computes:
+HMI supplies the signed line-of-sight (LOS) magnetic field $B_{\text{LOS}}$. Under a locally radial-field assumption and parallel-ray projection at each pixel, with observer Stonyhurst latitude and longitude $(B_0, L_0)$ and pixel coordinates $(B, L)$, SSC computes:
 
 $$
 p = \sin(B_0)\sin(B) + \cos(B_0)\cos(B)\cos(L - L_0), \qquad B_{r,\text{est}} = \frac{B_{\text{LOS}}}{p} \quad (p > 0)

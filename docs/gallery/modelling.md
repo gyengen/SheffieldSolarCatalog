@@ -30,7 +30,7 @@ In the notation below, $d$ is the polarity separation and the critical height is
 
 ## Testing SSC on 28 bipolar active regions
 
-Before running any extrapolations, we selected **28 independent, simple bipolar (`BETA`) NOAA active regions** from 2012–2015 and 2021–2024 (excluding NOAA 13354). Every region sat within $30^\circ$ of disc centre, had clean HMI quality flags, and occupied its own HARP patch; together, the sample spans a broad range of sizes from compact ($d = 14.9\,\mathrm{Mm}$) to wide ($d = 132.9\,\mathrm{Mm}$). Four further candidates were excluded during photospheric screening—before any modelling—because they exceeded $30^\circ$, were strongly flux-imbalanced, or lacked a clear bipolar layout.
+Before running any extrapolations, we selected **28 independent, simple bipolar (`BETA`) NOAA active regions** from 2012–2015 and 2021–2024 (excluding NOAA 13354). Every region sat within $30^\circ$ of disc centre, had clean HMI quality flags, and occupied its own HARP patch; together, the sample spans a broad range of sizes from compact ($d = 14.9\,\mathrm{Mm}$) to wide ($d = 132.9\,\mathrm{Mm}$). Four further candidates were excluded during photospheric screening (before any modelling) because they exceeded $30^\circ$, were strongly flux-imbalanced, or lacked a clear bipolar layout.
 
 For each region, we ran SSC’s planar FFT potential-field extrapolation directly on a 2 Mm height grid (`0, 1, 2, 4, …, 120 Mm`) and read `polarity_separation_mm`, `decay_index`, and `h15_mm` straight from SSC’s `magnetic_structure` and `decay_index` tables:
 
@@ -68,7 +68,7 @@ To see why wider sunspot pairs reach instability higher in the corona, Figures 2
 
 *Figure 3. SSC remapped radial magnetograms for the same three regions. The teal outline shows the convex hull of active flux ($|B_{\mathrm{smooth}}| \ge 100\,\mathrm{G}$), gold points trace SSC’s active PIL inside it, and circles mark SSC’s flux-weighted positive (`+`) and negative (`−`) centroids separated by $d$.*
 
-When opposite magnetic polarities sit close together (`NOAA 12823`), their connecting arches stay low and weaken rapidly with height, crossing $n = 1.5$ at just **20.2 Mm**. Pull the polarities four times further apart (`NOAA 13282`), and the overlying field arches much higher into the corona, delaying `h15_mm` to **70.1 Mm**—right at the edge of SSC’s planar curvature limit.
+When opposite magnetic polarities sit close together (`NOAA 12823`), their connecting arches stay low and weaken rapidly with height, crossing $n = 1.5$ at just **20.2 Mm**. Pull the polarities four times further apart (`NOAA 13282`), and the overlying field arches much higher into the corona, delaying `h15_mm` to **70.1 Mm**, right at the edge of SSC’s planar curvature limit.
 
 ## What we learn
 

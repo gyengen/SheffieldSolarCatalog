@@ -4,7 +4,7 @@
 
 When a large sunspot has a very dark umbra, the pre-trained U-Net can mistake the centre of the umbra for the black off-disc background outside the solar limb, punching a hole inside the segmented spot. This page explains why that happens, shows how SSC prevents it with a coordinate-gated input uplift (`soft_25_35`), and documents the trade-offs we considered.
 
-> **Warning — using `unet_model.pth` without SSC core:** The `soft_25_35` uplift is applied inside SSC's inference preprocessing (`ssc/neural.py`). If you download and run the published `unet_model.pth` weights standalone—outside SSC core—the raw model will still drop very dark umbral cores, especially near the limb and in giant active regions. Standalone users must implement an equivalent input floor or mitigation in their own workflow.
+> **Warning (using `unet_model.pth` without SSC core):** The `soft_25_35` uplift is applied inside SSC's inference preprocessing (`ssc/neural.py`). If you download and run the published `unet_model.pth` weights standalone, outside SSC core, the raw model will still drop very dark umbral cores, especially near the limb and in giant active regions. Standalone users must implement an equivalent input floor or mitigation in their own workflow.
 
 ## The problem: dark umbral cores mistaken for outer space
 
@@ -33,7 +33,7 @@ $$
 
 Lifting only deep on-disc umbrae above $0.25\,I_{\text{QS}}$ keeps them clearly separated from black off-disc space (`0.0`) so the U-Net scores them with high confidence ($p > 0.93$) without altering penumbrae, pores, or bright cavities.
 
-> **Note — segmentation input only (zero effect on pixel measurements):** The `soft_25_35` uplift is discarded immediately after the U-Net produces the whole-spot mask. Downstream K-means umbra separation (`ssc.detect.separate_umbrae`) and all brightness, contrast, and continuum statistics continue to read the **original, unmodified** limb-darkening-corrected floating-point continuum intensities.
+> **Note (segmentation input only, zero effect on pixel measurements):** The `soft_25_35` uplift is discarded immediately after the U-Net produces the whole-spot mask. Downstream K-means umbra separation (`ssc.detect.separate_umbrae`) and all brightness, contrast, and continuum statistics continue to read the **original, unmodified** limb-darkening-corrected floating-point continuum intensities.
 
 ## Examples across giant active regions
 
@@ -49,9 +49,9 @@ We audited `soft_25_35` on 21 real SDO/HMI observations spanning the top single-
 
 ## Why we did not choose a post-hoc "dark inside the disc = umbra" rule
 
-A more obvious alternative is to leave the U-Net input untouched and add a post-processing rule afterwards—either morphological hole filling or forcing every on-disc pixel below a fixed intensity threshold to be classified as sunspot/umbra.
+A more obvious alternative is to leave the U-Net input untouched and add a post-processing rule afterwards: either morphological hole filling or forcing every on-disc pixel below a fixed intensity threshold to be classified as sunspot/umbra.
 
-We rejected that approach for a deliberate methodological reason: **it bakes the U-Net's failure into the pipeline**. Downstream patching accepts that the neural network has broken down inside dark umbrae and then tries to repair the damaged mask with heuristics—which risk filling real bright cavities enclosed by rings of smaller spots, missing open/non-enclosed limb dropouts, or blindly accepting non-sunspot dark artefacts.
+We rejected that approach for a deliberate methodological reason: **it bakes the U-Net's failure into the pipeline**. Downstream patching accepts that the neural network has broken down inside dark umbrae and then tries to repair the damaged mask with heuristics, which risk filling real bright cavities enclosed by rings of smaller spots, missing open/non-enclosed limb dropouts, or blindly accepting non-sunspot dark artefacts.
 
 By contrast, `soft_25_35` removes the intensity collision *before* inference so the trained U-Net stays within its accepted operating behaviour and makes the full segmentation decision itself using spatial context (umbra, penumbra, and light-bridge structure). Every run records `input_umbra_floor = "soft_25_35"` in `model_info` for provenance.
 

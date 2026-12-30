@@ -27,5 +27,5 @@ SSC installs the `ssc` command for terminal workflows. Run `ssc <command> --help
 
 ## Related sections
 
-- [Research workflow](../guide/index.md) — step-by-step setup, time-series runs, analysis, and reproducibility.
-- [Python API](../api/index.md) — full function signatures, classes, and code examples.
+- [Research workflow](../guide/index.md): step-by-step setup, time-series runs, analysis, and reproducibility.
+- [Python API](../api/index.md): full function signatures, classes, and code examples.

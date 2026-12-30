@@ -44,11 +44,11 @@ Key options in this request:
 
 For all run options (including optional potential-field extrapolation), see [2. Parameters reference](../PARAMETERS.md).
 
-Calling `request.summary()` performs local checks only—it does not download FITS files or run inference. Inspect the printed fields before starting a long run:
+Calling `request.summary()` performs local checks only. It does not download FITS files or run inference. Inspect the printed fields before starting a long run:
 
-- **`slots`** — the number of requested timestamps (`start + i × cadence`, `3` here).
-- **`estimated_new_raw_MiB`** and **`estimated_new_output_MiB`** — approximate disk space needed for FITS inputs and exported products.
-- **`blockers`** — any missing prerequisites (such as a missing JSOC email or local data directory). An empty list (`[]`) means you are ready to run.
+- **`slots`**: the number of requested timestamps (`start + i × cadence`, `3` here).
+- **`estimated_new_raw_MiB`** and **`estimated_new_output_MiB`**: approximate disk space needed for FITS inputs and exported products.
+- **`blockers`**: any missing prerequisites (such as a missing JSOC email or local data directory). An empty list (`[]`) means you are ready to run.
 
 > **Already have FITS files on disk?** Set `local=True` and point `data_dir` to the folder containing your `obs/` and `harp/` subdirectories. See [1. Configuration reference](../CONFIGURATION.md#local-fits-files) for the exact layout.
 
@@ -63,7 +63,7 @@ print(catalog.summary())
 
 SSC acquires the continuum images, magnetograms, and HARP bitmaps for each slot, segments all NOAA-numbered active regions using U-Net and 15% relative-contrast K-means, computes the measurements, and commits each slot incrementally to `research-july/`.
 
-Wait until the run finishes, including final report generation. If a long run is interrupted, repeat the exact same request to resume from the last completed observation—see [5. Long runs and recovery](../STREAMING.md).
+Wait until the run finishes, including final report generation. If a long run is interrupted, repeat the exact same request to resume from the last completed observation; see [5. Long runs and recovery](../STREAMING.md).
 
 ## 3. Check the completed catalogue
 

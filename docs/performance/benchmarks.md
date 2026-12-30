@@ -1,6 +1,6 @@
 # 2. Controlled benchmarks
 
-These repeatable baselines measure SSC's pipeline stages on a small synthetic fixture and on real HMI file loading/preparation. They provide **consistent timing references** with downloadable JSON and CSV provenance files—not estimates of full multi-year processing time.
+These repeatable baselines measure SSC's pipeline stages on a small synthetic fixture and on real HMI file loading/preparation. They provide **consistent timing references** with downloadable JSON and CSV provenance files, not estimates of full multi-year processing time.
 
 ## Reference machine *(used for both baselines below)*
 
@@ -13,9 +13,9 @@ These repeatable baselines measure SSC's pipeline stages on a small synthetic fi
 
 *This is a shared virtual machine, so exclusive CPU scheduling is not guaranteed. Each run used 4 numerical-library threads.*
 
-## Baseline A — controlled synthetic workflow
+## Baseline A: controlled synthetic workflow
 
-Exercises the full streaming, geometry, K-means, measurement, potential-field, and CSV/SQLite export pipeline using a tiny **96 × 96 synthetic FITS fixture** (one spot per frame) and a fixed mask instead of U-Net inference. **Do not extrapolate these times to 4096 × 4096 HMI images**—see [1. Full-resolution HMI timing (CPU)](real-hmi.md) for that.
+Exercises the full streaming, geometry, K-means, measurement, potential-field, and CSV/SQLite export pipeline using a tiny **96 × 96 synthetic FITS fixture** (one spot per frame) and a fixed mask instead of U-Net inference. **Do not extrapolate these times to 4096 × 4096 HMI images**; see [1. Full-resolution HMI timing (CPU)](real-hmi.md) for that.
 
 Each workload ran a warm-up followed by 3 measured rounds into a fresh output directory:
 
@@ -37,7 +37,7 @@ Median accumulated stage times (seconds; timers overlap where nested):
 
 **Downloads:** [HTML report](../assets/performance/0.4.0.dev2/synthetic/report.html) · [JSON provenance](../assets/performance/0.4.0.dev2/synthetic/results.json) · [CSV measurements](../assets/performance/0.4.0.dev2/synthetic/measurements.csv)
 
-## Baseline B — real HMI file loading and preparation
+## Baseline B: real HMI file loading and preparation
 
 Uses a staged local HMI observation at **2012-01-06 01:00:00 TAI (`00:59:26 UTC`)**: one 4096 × 4096 continuum image, one magnetogram, and 20 HARP bitmaps (22 FITS files, 34.95 MB). It stops before radial conversion, U-Net inference, and catalogue measurement.
 

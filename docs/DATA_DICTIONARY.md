@@ -30,7 +30,7 @@ The streaming index (`.ssc/index.sqlite`) always stores all 69 feature columns. 
 
 ## Sampling and coverage
 
-All date/time values in SSC tables are **UTC** (a bare timestamp is UTC). In HMI FITS headers, `T_REC` (with suffix `_TAI`) marks the nominal cadence slot, whereas `DATE-OBS` marks exposure start—for the 1 July 2023 reference slot, `12:00:00 TAI` equals `11:59:23 UTC` and exposure started at `11:59:08.900 UTC` (14.1 seconds earlier).
+All date/time values in SSC tables are **UTC** (a bare timestamp is UTC). In HMI FITS headers, `T_REC` (with suffix `_TAI`) marks the nominal cadence slot, whereas `DATE-OBS` marks exposure start. For the 1 July 2023 reference slot, `12:00:00 TAI` equals `11:59:23 UTC` and exposure started at `11:59:08.900 UTC` (14.1 seconds earlier).
 
 Requested slots are `start + i × cadence` before the exclusive `end`. SSC matches the nearest unused continuum record within `min(45 s, cadence / 2)`, pairs the nearest unused magnetogram within `min(60 s, cadence / 2)` (ties prefer earlier times), and selects all HARP bitmaps at the nearest HARP time within `harp_tolerance_minutes` (one record per `HARPNUM`).
 
@@ -141,17 +141,17 @@ All magnetic measurements are **experimental** and apply to the estimated radial
 
 Possible feature `quality_flags` values (all are screening choices, not instrument uncertainty estimates):
 
-- `ok` — no feature-level warnings triggered.
-- `near_limb` — centroid $\mu < 0.3$ or unavailable.
-- `area_mismatch` — `area_disagreement > 0.01`.
-- `missing_geometry` — WCS/area coordinates unavailable for part or all of the mask.
-- `cutout_edge` — mask touches the rectangular cutout edge.
-- `missing_samples` — non-finite image pixels inside the mask.
-- `no_background` — quiet-Sun background proxy could not be estimated.
-- `unsplit` — whole spot did not meet the 15% relative umbral contrast criterion (only whole-spot rows exist).
-- `no_umbra` — legacy flag retained for older catalogues.
-- `flux_unavailable` — incomplete magnetic samples or unknown field units prevented flux integration.
-- `overlapping_harp` — HARP shares detected pixels with another numbered HARP.
+- `ok`: no feature-level warnings triggered.
+- `near_limb`: centroid $\mu < 0.3$ or unavailable.
+- `area_mismatch`: `area_disagreement > 0.01`.
+- `missing_geometry`: WCS/area coordinates unavailable for part or all of the mask.
+- `cutout_edge`: mask touches the rectangular cutout edge.
+- `missing_samples`: non-finite image pixels inside the mask.
+- `no_background`: quiet-Sun background proxy could not be estimated.
+- `unsplit`: whole spot did not meet the 15% relative umbral contrast criterion (only whole-spot rows exist).
+- `no_umbra`: legacy flag retained for older catalogues.
+- `flux_unavailable`: incomplete magnetic samples or unknown field units prevented flux integration.
+- `overlapping_harp`: HARP shares detected pixels with another numbered HARP.
 
 ### Active-region properties
 
@@ -240,17 +240,17 @@ Samples mean horizontal field over pixels nearest the midpoints of active photos
 ## Images and provenance
 
 - **FITS cutouts and labels:** Regional FITS primary data contain the prepared cutout, units, WCS, time, NOAA, `HARPNUM`, inclusive zero-based ROI corners, and processing headers (`NUNSPLIT`, `UMBMETH`, `AREAMETH`, `AREACOMP`, `AREARAD`; magnetogram FITS also include `MAGSTAT="experimental"`). Extensions are stored in order: `UMBRA`, `WHOLE_SPOT`, `PENUMBRA_ONLY` (zero for background; unsplit spots appear only in `WHOLE_SPOT`), `LAT`, and `LON` (Stonyhurst degrees). Prefer `group.label_mask("whole_spot")` or `group.penumbra_only_mask` over legacy `penumbra` / `penumbra_mask` attributes.
-- **HARP membership in the manifest:** `model.harp_member_codes` records accepted HMI bitmap codes, and `observations[].alignment.harps[]` records `member_pixels` on the aligned grid. A `no_members` status means the patch had no member pixels at that time (its regional row still records zero detections—check this before interpreting zero as a quiet region).
+- **HARP membership in the manifest:** `model.harp_member_codes` records accepted HMI bitmap codes, and `observations[].alignment.harps[]` records `member_pixels` on the aligned grid. A `no_members` status means the patch had no member pixels at that time (its regional row still records zero detections; check this before interpreting zero as a quiet region).
 - **Run manifest (`catalog_metadata.json`):** Matches [run.schema.json](../ssc/run.schema.json) and records settings, `run_id`, `source_sha256`, `field_definitions`, `method.measurement_status`, checkpoint digest, query strings, FITS inventory, execution environment, flags, alignment offsets, staged timings (in seconds; `segmentation` already includes `prepare_and_align` and `inference`), output SHA-256 hashes, and per-slot coverage. The `detections` summary counts committed continuum rows per exposure and HARP.
 
 ## Export formats and directory layout
 
-- **`csv`** — writes `catalog.csv` (feature rows), `regions.csv` and `regions_enriched.csv` (when `include_regions=True`), and `magnetic_structure.csv`, `potential_field.csv`, `decay_index.csv` (when `extrapolation` is enabled). Distribute `catalog_metadata.json` alongside CSV files to retain field definitions and provenance.
-- **`sqlite`** — writes `catalog.sqlite` containing `spots`, `coverage`, `metadata`, a continuum-only `features` view, `regions` and `regions_enriched` (when `include_regions=True`), and the three model tables (when `extrapolation` is enabled). *(Non-streaming `Catalog.save()` writes `spots`, `regions`, and `regions_enriched`.)*
+- **`csv`**: writes `catalog.csv` (feature rows), `regions.csv` and `regions_enriched.csv` (when `include_regions=True`), and `magnetic_structure.csv`, `potential_field.csv`, `decay_index.csv` (when `extrapolation` is enabled). Distribute `catalog_metadata.json` alongside CSV files to retain field definitions and provenance.
+- **`sqlite`**: writes `catalog.sqlite` containing `spots`, `coverage`, `metadata`, a continuum-only `features` view, `regions` and `regions_enriched` (when `include_regions=True`), and the three model tables (when `extrapolation` is enabled). *(Non-streaming `Catalog.save()` writes `spots`, `regions`, and `regions_enriched`.)*
 - **`parquet`**: writes compressed `catalog.parquet`, `regions.parquet`, `regions_enriched.parquet`, and optional model Parquet tables with UTC timestamps (requires `pyarrow`: `pip install "sheffield-solar-catalog[parquet]"`).
-- **`fits`** — writes per-region prepared continuum and magnetogram FITS cutouts with `UMBRA`, `WHOLE_SPOT`, `PENUMBRA_ONLY`, `LAT`, and `LON` extensions.
-- **`png` / `pdf`** — renders annotated region cutouts with whole-spot and umbral contours (plus full-disc overviews when `full_disk=True`).
-- **`html`** — creates a self-contained `report.html` summary with coverage, plots, and bounded preview tables (up to 500 regional records, 200 measurement rows, 100 flagged/missing slots, and 20 illustrated regions).
+- **`fits`**: writes per-region prepared continuum and magnetogram FITS cutouts with `UMBRA`, `WHOLE_SPOT`, `PENUMBRA_ONLY`, `LAT`, and `LON` extensions.
+- **`png` / `pdf`**: renders annotated region cutouts with whole-spot and umbral contours (plus full-disc overviews when `full_disk=True`).
+- **`html`**: creates a self-contained `report.html` summary with coverage, plots, and bounded preview tables (up to 500 regional records, 200 measurement rows, 100 flagged/missing slots, and 20 illustrated regions).
 
 A streamed run directory (such as `research-july/`) contains both public exports and internal state:
 

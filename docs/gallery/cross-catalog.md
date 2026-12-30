@@ -36,7 +36,7 @@ Three HMIDD longitude differences reach 3–4°; all involve small or dispersed 
 
 *Figure 2. Left: Whole-spot group areas (the horizontal stack at 10 MSH reflects NOAA's rounding floor). Centre: Resolved umbral group areas. Right: Median SSC-to-catalogue area ratios with interquartile ranges for small, medium, and large groups. Dashed lines mark 1:1 equality and a 0.65 visual guide.*
 
-Whole-spot areas correlate tightly across catalogues, yet their absolute scales differ noticeably — and individual groups show substantial scatter:
+Whole-spot areas correlate tightly across catalogues, yet their absolute scales differ noticeably, and individual groups show substantial scatter:
 
 | Whole-spot area comparison | Groups | Pearson $r$ | Median SSC / catalogue | Median absolute relative difference |
 | --- | ---: | ---: | ---: | ---: |
@@ -48,7 +48,7 @@ The difference depends strongly on group size: for small groups below 50 MSH, SS
 
 - **Umbral areas agree much more closely:** Median ratios are 1.069 against DPD (24 groups) and 0.831 against HMIDD (17 groups), converging near **1.01** against both Debrecen catalogues for large groups above 150 MSH (11 and 7 groups). Even between the two Debrecen catalogues themselves, DPD/HMIDD has a median umbral ratio of 0.743 across their 17 shared groups.
 - **Penumbra-only areas carry most of the difference:** Across split spots, SSC's penumbral area is a median **0.563× HMIDD** and **0.471× DPD**. The gradual outer edge of the penumbra and how small pores are included are the natural places where different segmentation methods diverge.
-- **Umbra-to-whole-spot fraction shifts accordingly:** Across the exact same 17 matched groups, the median umbral area fraction steps up from **0.142 (DPD)** to **0.206 (HMIDD)** to **0.277 (SSC)** — explaining why SSC's umbral fraction sits above historical photographic plate catalogues.
+- **Umbra-to-whole-spot fraction shifts accordingly:** Across the exact same 17 matched groups, the median umbral area fraction steps up from **0.142 (DPD)** to **0.206 (HMIDD)** to **0.277 (SSC)**, explaining why SSC's umbral fraction sits above historical photographic plate catalogues.
 
 Even the external catalogues differ substantially from one another: DPD's whole-spot area is a median 1.477 times NOAA/SWPC's in this sample, consistent with the historical offset reported by [Balmaceda et al. (2009)](https://doi.org/10.1029/2009JA014299). Absolute sunspot areas and umbral fractions are therefore catalogue-dependent and should not be mixed across catalogues without accounting for scale differences.
 

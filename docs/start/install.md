@@ -4,7 +4,7 @@ This step sets up a dedicated folder and Python environment for your work, insta
 
 ## 1. Create a workspace and Conda environment
 
-Start by opening a terminal (or Anaconda Prompt on Windows) in a folder where you want to keep your projects. Create a new directory called `ssc-work` and move into it—this keeps your scripts, downloaded observations, and generated catalogues organised in one place:
+Start by opening a terminal (or Anaconda Prompt on Windows) in a folder where you want to keep your projects. Create a new directory called `ssc-work` and move into it. This keeps your scripts, downloaded observations, and generated catalogues organised in one place:
 
 ```bash
 mkdir ssc-work
@@ -18,7 +18,7 @@ conda create -n ssc python=3.12 -y
 conda activate ssc
 ```
 
-Once activated, your terminal prompt will show `(ssc)` at the beginning. Keep this terminal open—all commands in the remaining steps run inside `ssc-work` with the `ssc` environment active.
+Once activated, your terminal prompt will show `(ssc)` at the beginning. Keep this terminal open. All commands in the remaining steps run inside `ssc-work` with the `ssc` environment active.
 
 ## 2. Install SSC
 

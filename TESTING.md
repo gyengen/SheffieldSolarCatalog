@@ -47,11 +47,11 @@ print(report.html_path)
 
 Each run writes:
 
-- **`report.html`** — interactive report with outcome filters, module drill-downs, acceptance criteria, and residual charts.
-- **`report.json`** — structured machine-readable results and acceptance criteria.
-- **`results.xml`** — JUnit XML with measured values stored as testcase properties.
-- **`environment.json`** — software versions, hardware, and checkpoint digests (review before sharing publicly).
-- **`verification.log`** — per-case outcomes and elapsed times.
+- **`report.html`**: interactive report with outcome filters, module drill-downs, acceptance criteria, and residual charts.
+- **`report.json`**: structured machine-readable results and acceptance criteria.
+- **`results.xml`**: JUnit XML with measured values stored as testcase properties.
+- **`environment.json`**: software versions, hardware, and checkpoint digests (review before sharing publicly).
+- **`verification.log`**: per-case outcomes and elapsed times.
 
 | Outcome | Exit code | Interpretation |
 | --- | ---: | --- |

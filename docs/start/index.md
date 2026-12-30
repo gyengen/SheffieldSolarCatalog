@@ -1,14 +1,14 @@
 # Getting started
 
-Set up the Sheffield Solar Catalog (SSC) on your computer, verify that your environment works, and produce your first sunspot catalogues—first with a fast offline test, then with a real SDO/HMI solar observation.
+Set up the Sheffield Solar Catalog (SSC) on your computer, verify that your environment works, and produce your first sunspot catalogues: first with a fast offline test, then with a real SDO/HMI solar observation.
 
 ## Before you begin
 
 You need:
 
-- **Conda** (Miniconda or Anaconda) — SSC requires Python 3.10+; we use Python 3.12 below.
+- **Conda** (Miniconda or Anaconda): SSC requires Python 3.10+; we use Python 3.12 below.
 - **Internet access** to install Python packages (including PyTorch, ~1–2.5 GB) and download the U-Net segmentation weights (~128 MB).
-- **An email address registered with Stanford's Joint Science Operations Center (JSOC)** at [jsoc.stanford.edu](http://jsoc.stanford.edu/ajax/register_email.html)—only needed in **Step 4** to download real SDO/HMI observations.
+- **An email address registered with Stanford's Joint Science Operations Center (JSOC)** at [jsoc.stanford.edu](http://jsoc.stanford.edu/ajax/register_email.html) (only needed in **Step 4** to download real SDO/HMI observations).
 
 A standard CPU is enough for all steps; an NVIDIA GPU is optional and used automatically if CUDA-enabled PyTorch is available.
 

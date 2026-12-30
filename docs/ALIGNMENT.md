@@ -8,7 +8,7 @@ The continuum image is the reference grid (see [3. Area, coordinates, and magnet
 
 Before inference, SSC transforms nine continuum control points into magnetogram pixel coordinates via their World Coordinate Systems (WCS). A mismatch exceeding 0.5 pixel or a different image shape rejects the pair. This engineering tolerance requires broader multi-observation calibration. No further resampling is performed after north-up rotation.
 
-These checks compare angular coordinates at each file's recorded pointing—they do not compensate for solar rotation between exposures, and HARP record times (`T_REC`) can differ from HMI exposure times (`DATE-OBS`) even at the same nominal slot.
+These checks compare angular coordinates at each file's recorded pointing. They do not compensate for solar rotation between exposures, and HARP record times (`T_REC`) can differ from HMI exposure times (`DATE-OBS`) even at the same nominal slot.
 
 ## HARP TAN projection and bitmap membership
 
