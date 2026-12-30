@@ -39,9 +39,9 @@ body[data-md-color-primary] { --md-primary-fg-color: #0c607a; --md-accent-fg-col
 .ssc-home h1 {font-size:clamp(54px,6.45vw,88px);letter-spacing:-.064em;line-height:1.01;font-weight:650;margin:24px 0;color:inherit}
 .ssc-home .welcome p {font-size:clamp(17px,1.52vw,20px);color:#bfceda;line-height:1.55;max-width:490px}
 .welcome {padding-bottom:18px}
-.actions,.views {display:flex;flex-wrap:wrap;gap:12px}
+.actions,.views {display:flex;flex-wrap:wrap;gap:10px}
 .actions {margin:32px 0 21px}
-.ssc-home .actions a {display:inline-flex;align-items:center;justify-content:center;gap:16px;border:1px solid #728295;color:white;padding:13px 22px;font:600 16px/1.35 var(--md-text-font);border-radius:8px;text-decoration:none}
+.ssc-home .actions a {display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid #728295;color:white;padding:12px 17px;font:600 15px/1.35 var(--md-text-font);border-radius:8px;text-decoration:none;white-space:nowrap}
 .ssc-home .actions .primary {background:var(--solar);color:#0a1823;border-color:transparent}
 .actions span {font-size:22px;line-height:1}
 .ssc-home .actions a:hover {background:#fff;color:var(--night)}
