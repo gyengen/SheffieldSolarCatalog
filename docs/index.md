@@ -7,8 +7,8 @@ hide: [navigation, toc]
 <section class="sunrise">
 <div class="frame intro">
 <div class="welcome">
-<div class="eyebrow"><span></span> Python library @VERSION@ &nbsp; · &nbsp; Python 3.10+</div>
 <h1>Sheffield<br>Solar Catalog</h1>
+<div class="eyebrow"><span></span> Python library @VERSION@ &nbsp; · &nbsp; Python 3.10+</div>
 <p>Browse SDO/HMI sunspot observations, download the shared archive, or run the Python pipeline yourself. Every position, area, brightness, and experimental magnetic measurement traces back to its image and mask.</p>
 <div class="actions"><a class="primary" href="explorer/">Explorer <span aria-hidden="true">→</span></a><a href="catalogue/">Catalogue</a><a href="start/">Software</a></div>
 </div>
