@@ -132,8 +132,8 @@ def test_verify_catalogue_positive_bundles() -> None:
     )
     assert errors_demo == []
     assert stats_demo["coverage_rows"] == 42
-    # Demo bundle is allowed to emit schema-order / sort warnings outside strict release mode.
-    assert len(warnings_demo) >= 1
+    # Regenerated demo bundle follows canonical schema order and sort order.
+    assert warnings_demo == []
 
 
 def test_verify_fault_nulled_active_flux(tmp_path: Path) -> None:

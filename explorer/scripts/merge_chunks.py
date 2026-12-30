@@ -526,7 +526,7 @@ def merge_chunks(
     catalogue_version: str,
     dataset_label: str,
     zenodo_doi: str = "PENDING",
-    ssc_version: str = "0.4.4",
+    ssc_version: str = "0.4.5",
     model_sha256: str | None = None,
     data_base_url: str = "./",
     cadence_min: int | None = 12,
@@ -693,7 +693,7 @@ def main() -> int:
     parser.add_argument("--catalogue-version", required=True, help="Release version string (e.g. catalog-v1.0).")
     parser.add_argument("--dataset-label", required=True, help="Human-readable label for manifest.json.")
     parser.add_argument("--zenodo-doi", default="PENDING", help="Zenodo DOI or PENDING.")
-    parser.add_argument("--ssc-version", default="0.4.4", help="SSC software version recorded in manifest.json.")
+    parser.add_argument("--ssc-version", default="0.4.5", help="SSC software version recorded in manifest.json.")
     parser.add_argument("--model-sha256", default=None, help="Model SHA-256 digest (defaults to ssc/models.json).")
     parser.add_argument("--data-base-url", default="./", help="Base URL written to manifest.json.")
     parser.add_argument("--cadence-min", type=int, default=12, help="Expected slot cadence in minutes.")

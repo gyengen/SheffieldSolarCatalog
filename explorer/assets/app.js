@@ -13,6 +13,7 @@ const CUTOUT_SIZE = 600;
 const AU_M = 149597870700;
 const SCRUB_DEBOUNCE_MS = 400;
 const SOLAR_DISK_RADIUS_ARCSEC_REF = 960; // approximate reference circle for optional reticle only
+const TABLE_PAGE_SIZE = 200;
 
 const EXPORT_COLUMNS = [
   "time", "noaa", "harpnum", "spots", "umbrae", "unsplit_spots",
@@ -51,6 +52,11 @@ const COVERAGE_LABELS = {
   pending: "Processing did not reach a final decision",
 };
 
+const GAP_COVERAGE_STATUSES = new Set([
+  "missing_continuum", "missing_magnetogram", "missing_harp",
+  "rejected_quality", "failed", "pending",
+]);
+
 // Spot-level column selector (Schema 2.5 measurement rows; see DATA_DICTIONARY.md).
 const DEFAULT_SPOT_COLS = [
   "spot_id", "area_msh", "x_arcsec", "y_arcsec", "lat_deg", "lon_deg", "mu",
@@ -65,7 +71,7 @@ const SPOT_COL_CATEGORIES = [
   ["Area & size", ["area_msh", "area_deg2", "area_km2", "spherical_area_msh", "spherical_area_deg2", "spherical_area_km2", "diameter_km", "n_pixels", "n_valid", "valid_fraction", "area_disagreement"]],
   ["Morphology", ["umbra_count", "has_umbra", "umbra_fraction", "circularity", "eccentricity", "orientation_deg", "solidity", "convexity", "perimeter_px", "touches_boundary"]],
   ["Intensity statistics", ["intensity_contrast", "mean", "min", "max", "std", "sum", "background_intensity", "boundary_intensity", "intensity_skewness", "intensity_excess_kurtosis"]],
-  ["Magnetic (experimental)", ["unsigned_flux_mx", "signed_flux_mx", "positive_flux_mx", "negative_flux_mx", "flux_imbalance", "flux_valid_fraction", "boundary_field_g", "field_skewness", "field_excess_kurtosis", "magnetic_x_px", "magnetic_y_px", "centroid_offset_px"]],
+  ["Magnetic (experimental)", ["unsigned_flux_mx", "signed_flux_mx", "positive_flux_mx", "negative_flux_mx", "flux_imbalance", "flux_valid_fraction", "mag_mean_g", "boundary_field_g", "field_skewness", "field_excess_kurtosis", "magnetic_x_px", "magnetic_y_px", "centroid_offset_px"]],
   ["Model & quality", ["quality_flags", "nn_mean_probability", "nn_boundary_probability"]],
 ];
 const SPOT_COL_OPEN_GROUPS = 3; // first N categories expanded by default
@@ -75,9 +81,22 @@ const SPOT_INT_COLS = new Set([
 const SPOT_BOOL_COLS = new Set(["has_umbra", "touches_boundary"]);
 const SPOT_MAG_COLS = new Set([
   "unsigned_flux_mx", "signed_flux_mx", "positive_flux_mx", "negative_flux_mx",
-  "flux_imbalance", "flux_valid_fraction", "boundary_field_g", "field_skewness",
+  "flux_imbalance", "flux_valid_fraction", "mag_mean_g", "boundary_field_g", "field_skewness",
   "field_excess_kurtosis", "magnetic_x_px", "magnetic_y_px", "centroid_offset_px",
 ]);
+
+function defaultFilterState() {
+  return {
+    noaa: null,
+    harpnum: null,
+    minArea: null,
+    dateFrom: null,
+    dateTo: null,
+    hideUnsplit: false,
+    hideLimb: false,
+    scope: "slot",
+  };
+}
 
 function combineQualityFlags(a, b) {
   const tokens = new Set();
@@ -125,7 +144,7 @@ const state = {
   selectedDay: null,
   detectionsOnly: false,
   navSlots: [], // active slot list stepped by prev/next and scrubber
-  days: [], // [{ day, total, detections, quiet, failed, missing, noHarp }]
+  days: [], // [{ day, list }]
   schematicDisk: false,
   placeholdersSet: false,
   layerSourceId: 18, // 18 = HMI Continuum, 19 = HMI Magnetogram
@@ -133,13 +152,20 @@ const state = {
   actualView: { ...FULL_DISK_VIEW },
   overlay: { pins: true, boxes: true, labels: true, reticle: false },
   sort: { col: "area_msh", dir: "desc" },
+  appliedFilters: defaultFilterState(),
   slotRows: [], // regions for the currently selected UTC slot (always used for SVG overlay)
-  tableRows: [], // filtered regions matching table scope + filters
+  tableRows: [], // filtered regions matching table scope + filters (current page in "all" mode)
+  tableTotalRows: 0,
+  tableDistinctNoaa: 0,
+  tableDistinctSlots: 0,
+  tableMaxArea: null,
+  tableOffset: 0,
   selectedRegionKey: null, // `${time_iso}|${noaa}|${harpnum}`
   selectedRegion: null,
   cutoutView: null,
   cutoutActual: { cont: null, mag: null },
   spotRows: [],
+  pinnedSpotId: null,
   cutoutRequestKey: null,
   autoSelectedSlot: null,
   activeSqlTab: "sql",
@@ -149,6 +175,8 @@ const state = {
   lastQueryMs: null,
   lastWhereSql: "1 = 1",
   lastRegionSql: "",
+  lastExportRegionSql: "",
+  lastSpotSql: "",
   hasMagnetogramMean: false,
   regionColumns: [], // [{ name, type }] discovered from regions_enriched.parquet
   selectedRegionCols: new Set(DEFAULT_REGION_COLS),
@@ -156,6 +184,8 @@ const state = {
   selectedSpotCols: new Set(DEFAULT_SPOT_COLS),
   spotColsTimer: null,
   display: { crop: true, tint: true }, // display-only: trim polar caps, solar colour map
+  initialNoaaParam: null,
+  bootComplete: false,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -257,10 +287,45 @@ function resolveFileUrl(manifestUrl, dataBaseUrl, name) {
   return new URL(name, base).toString();
 }
 
+function parseUtcInput(raw) {
+  if (!raw) return NaN;
+  let s = String(raw).trim().replace(" ", "T");
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+    s = `${s}T00:00:00Z`;
+  } else if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(s)) {
+    s = `${s}:00Z`;
+  } else if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?$/.test(s)) {
+    s = `${s}Z`;
+  }
+  return Date.parse(s);
+}
+
 function parseManifestUrl() {
   const params = new URLSearchParams(window.location.search);
   const custom = params.get("manifest");
-  return new URL(custom || "./data/catalog-v0.1/manifest.json", window.location.href).toString();
+  const resolved = new URL(custom || "./data/catalog-v0.1/manifest.json", window.location.href);
+  if (custom) {
+    const isLocalHost = resolved.hostname === "localhost" || resolved.hostname === "127.0.0.1" || resolved.hostname === "[::1]";
+    const sameOrigin = resolved.origin === window.location.origin;
+    if (resolved.protocol !== "https:" && !(resolved.protocol === "http:" && (sameOrigin || isLocalHost))) {
+      throw new Error("Unsupported manifest URL protocol or insecure cross-origin HTTP URL. Use https:// or a same-origin path.");
+    }
+  }
+  return resolved.toString();
+}
+
+function syncUrlParams() {
+  if (!state.bootComplete || !state.selectedSlotIso) return;
+  const params = new URLSearchParams(window.location.search);
+  params.set("date", state.selectedSlotIso);
+  if (state.selectedRegion && state.selectedRegion.noaa !== null && state.selectedRegion.noaa !== undefined) {
+    params.set("noaa", String(state.selectedRegion.noaa));
+  } else {
+    params.delete("noaa");
+  }
+  const qs = params.toString();
+  const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`;
+  window.history.replaceState(null, "", nextUrl);
 }
 
 function rowsFromArrowTable(table) {
@@ -385,8 +450,19 @@ async function loadManifestAndRegister() {
     $("meta-closest").textContent = "Nearest HMI image";
   }
 
-  // Register core Parquet URLs using HTTP Range (directIO=true).
-  // (Fallback inside ensureFileReady uses directIO=false only if a host rejects Range.)
+  // Show an explicit indicator when loading a cross-origin manifest URL.
+  const manifestUrlObj = new URL(state.manifestUrl);
+  const existingExt = document.querySelector("#dev-banner .notice-ext");
+  if (existingExt) existingExt.remove();
+  if (manifestUrlObj.origin !== window.location.origin) {
+    const extBadge = document.createElement("span");
+    extBadge.className = "notice-ext";
+    extBadge.textContent = `External manifest: ${manifestUrlObj.host}`;
+    const devBanner = $("dev-banner");
+    if (devBanner) devBanner.insertBefore(extBadge, devBanner.querySelector(".notice-actions"));
+  }
+
+  // Register compact summary tables with directIO=false and spot shards with directIO=true (HTTP Range).
   state.registeredShards = new Set();
   await state.db.registerFileURL(
     "regions_enriched.parquet",
@@ -518,9 +594,11 @@ async function loadSlots() {
   // Prefer URL ?date=..., else 2023-07-01 if available, else slot with the most spots & area.
   const params = new URLSearchParams(window.location.search);
   const reqDate = params.get("date");
+  const reqNoaa = params.get("noaa");
+  state.initialNoaaParam = reqNoaa && /^\d+$/.test(reqNoaa.trim()) ? Number(reqNoaa.trim()) : null;
   let initial = null;
   if (reqDate && rows.length) {
-    initial = findNearestSlot(Date.parse(reqDate));
+    initial = findNearestSlot(parseUtcInput(reqDate), rows);
   }
   if (!initial) {
     initial = rows.find((s) => s.time_iso.startsWith("2023-07-01"));
@@ -530,12 +608,18 @@ async function loadSlots() {
     initial = rows.reduce((best, cur) => (score(cur) > score(best) ? cur : best), rows[0]);
   }
 
-  // Date bounds for filter inputs
+  // Date bounds for filter inputs (include actual exposure date so prev-day 23:59:53 slots are selectable).
   if (rows.length) {
-    $("filter-date-from").min = rows[0].time_iso.slice(0, 10);
-    $("filter-date-from").max = rows[rows.length - 1].time_iso.slice(0, 10);
-    $("filter-date-to").min = rows[0].time_iso.slice(0, 10);
-    $("filter-date-to").max = rows[rows.length - 1].time_iso.slice(0, 10);
+    const allDates = rows
+      .flatMap((s) => [s.time_iso?.slice(0, 10), s.requested_iso?.slice(0, 10)])
+      .filter((d) => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d))
+      .sort();
+    const minDate = allDates[0] || rows[0].time_iso.slice(0, 10);
+    const maxDate = allDates[allDates.length - 1] || rows[rows.length - 1].time_iso.slice(0, 10);
+    $("filter-date-from").min = minDate;
+    $("filter-date-from").max = maxDate;
+    $("filter-date-to").min = minDate;
+    $("filter-date-to").max = maxDate;
   }
 
   state.selectedSlotIso = initial ? initial.time_iso : null;
@@ -549,6 +633,7 @@ async function loadSlots() {
 
   rebuildSlotPickers();
   syncSlotControls();
+  syncFilterFormControls();
 }
 
 function slotDayKey(s) {
@@ -588,7 +673,13 @@ function summarizeDayCounts(slots) {
 function formatSlotOptionText(s, timeOnly) {
   const hasRegions = !s.status || s.status === "detections" || s.status === "no_spots";
   const suffix = hasRegions ? `(${s.regions} AR · ${s.spots} sp)` : `[${s.status}]`;
-  const ts = timeOnly ? `${s.time_iso.slice(11, 16)} UTC` : fmtShortUtc(s.time_iso);
+  let ts;
+  if (timeOnly) {
+    const prevDay = s.time_iso.slice(0, 10) !== slotDayKey(s);
+    ts = `${s.time_iso.slice(11, 16)} UTC${prevDay ? " (prev day)" : ""}`;
+  } else {
+    ts = fmtShortUtc(s.time_iso);
+  }
   return `${ts} ${suffix}`;
 }
 
@@ -617,9 +708,26 @@ function rebuildSlotPickers() {
   }
   state.days = [...byDay.entries()].map(([day, list]) => ({ day, list }));
 
-  $("select-day").innerHTML = state.days
-    .map(({ day, list }) => `<option value="${escapeHtml(day)}">${escapeHtml(day)} · ${escapeHtml(summarizeDayCounts(list))}</option>`)
-    .join("");
+  const byMonth = new Map();
+  for (const entry of state.days) {
+    const ym = entry.day.slice(0, 7);
+    if (!byMonth.has(ym)) byMonth.set(ym, []);
+    byMonth.get(ym).push(entry);
+  }
+  if (byMonth.size > 1) {
+    $("select-day").innerHTML = [...byMonth.entries()]
+      .map(([ym, entries]) => {
+        const opts = entries
+          .map(({ day, list }) => `<option value="${escapeHtml(day)}">${escapeHtml(day)} · ${escapeHtml(summarizeDayCounts(list))}</option>`)
+          .join("");
+        return `<optgroup label="${escapeHtml(ym)}">${opts}</optgroup>`;
+      })
+      .join("");
+  } else {
+    $("select-day").innerHTML = state.days
+      .map(({ day, list }) => `<option value="${escapeHtml(day)}">${escapeHtml(day)} · ${escapeHtml(summarizeDayCounts(list))}</option>`)
+      .join("");
+  }
 
   const curSlot = state.slotByIso.get(state.selectedSlotIso);
   const curDay = curSlot ? slotDayKey(curSlot) : state.selectedDay;
@@ -637,11 +745,11 @@ function populateTimeSelectForDay(day) {
     .join("");
 }
 
-function findNearestSlot(targetMs) {
-  if (!Number.isFinite(targetMs) || !state.slots.length) return null;
-  let best = state.slots[0];
+function findNearestSlot(targetMs, list = state.slots) {
+  if (!Number.isFinite(targetMs) || !list.length) return null;
+  let best = list[0];
   let bestDiff = Math.abs(best.time_ms - targetMs);
-  for (const s of state.slots) {
+  for (const s of list) {
     const diff = Math.abs(s.time_ms - targetMs);
     if (diff < bestDiff) {
       best = s;
@@ -652,7 +760,18 @@ function findNearestSlot(targetMs) {
 }
 
 function syncSlotControls() {
-  const activeList = state.navSlots.length ? state.navSlots : state.slots;
+  let activeList = state.navSlots.length ? state.navSlots : state.slots;
+  if (
+    state.detectionsOnly
+    && state.selectedSlotIso
+    && !activeList.some((s) => s.time_iso === state.selectedSlotIso)
+  ) {
+    state.detectionsOnly = false;
+    $("toggle-detections-only").checked = false;
+    rebuildSlotPickers();
+    activeList = state.navSlots.length ? state.navSlots : state.slots;
+  }
+
   if (state.useDayPicker && state.selectedSlotIso) {
     const slot = state.slotByIso.get(state.selectedSlotIso);
     const day = slot ? slotDayKey(slot) : null;
@@ -680,9 +799,10 @@ function syncSlotControls() {
   }
   $("meta-utc").textContent = state.selectedSlotIso ? fmtShortUtc(state.selectedSlotIso) : "-";
   updateHelioviewerDeepLink();
+  syncUrlParams();
 }
 
-function getFilterState() {
+function readFilterForm() {
   const noaaRaw = $("filter-noaa").value.trim();
   const harpRaw = $("filter-harp").value.trim();
   const minAreaRaw = $("filter-min-area").value.trim();
@@ -690,7 +810,7 @@ function getFilterState() {
   const dateTo = $("filter-date-to").value.trim();
   const hideUnsplit = $("filter-hide-unsplit").checked;
   const hideLimb = $("filter-hide-limb").checked;
-  const scope = $("filter-scope").value;
+  const scope = $("filter-scope").value === "all" ? "all" : "slot";
 
   const noaa = /^\d+$/.test(noaaRaw) ? Number(noaaRaw) : null;
   const harpnum = /^\d+$/.test(harpRaw) ? Number(harpRaw) : null;
@@ -708,6 +828,26 @@ function getFilterState() {
   };
 }
 
+function writeFilterForm(f) {
+  $("filter-noaa").value = f.noaa !== null ? String(f.noaa) : "";
+  $("filter-harp").value = f.harpnum !== null ? String(f.harpnum) : "";
+  $("filter-min-area").value = f.minArea !== null ? String(f.minArea) : "";
+  $("filter-date-from").value = f.dateFrom || "";
+  $("filter-date-to").value = f.dateTo || "";
+  $("filter-hide-unsplit").checked = Boolean(f.hideUnsplit);
+  $("filter-hide-limb").checked = Boolean(f.hideLimb);
+  $("filter-scope").value = f.scope === "all" ? "all" : "slot";
+  syncFilterFormControls();
+}
+
+function syncFilterFormControls() {
+  const isSlot = $("filter-scope").value !== "all";
+  $("filter-date-from").disabled = isSlot;
+  $("filter-date-to").disabled = isSlot;
+  const hint = $("filter-dates-hint");
+  if (hint) hint.hidden = !isSlot;
+}
+
 function buildWhereClauses(f, forceSlotIso = null) {
   const clauses = [];
   if (forceSlotIso) {
@@ -718,8 +858,10 @@ function buildWhereClauses(f, forceSlotIso = null) {
   if (f.noaa !== null) clauses.push(`noaa = ${f.noaa}`);
   if (f.harpnum !== null) clauses.push(`harpnum = ${f.harpnum}`);
   if (f.minArea !== null && f.minArea > 0) clauses.push(`area_msh >= ${f.minArea}`);
-  if (f.dateFrom) clauses.push(`time >= ${sqlTsExpr(`${f.dateFrom}T00:00:00Z`)}`);
-  if (f.dateTo) clauses.push(`time <= ${sqlTsExpr(`${f.dateTo}T23:59:59.999999Z`)}`);
+  if (!forceSlotIso && f.scope === "all") {
+    if (f.dateFrom) clauses.push(`time >= ${sqlTsExpr(`${f.dateFrom}T00:00:00Z`)}`);
+    if (f.dateTo) clauses.push(`time <= ${sqlTsExpr(`${f.dateTo}T23:59:59.999999Z`)}`);
+  }
   if (f.hideUnsplit) clauses.push(`COALESCE(unsplit_spots, 0) = 0`);
   if (f.hideLimb) clauses.push(`NOT contains(COALESCE(quality_flags, ''), 'near_limb')`);
   return clauses;
@@ -730,73 +872,104 @@ function countActiveFilters(f) {
   if (f.noaa !== null) n++;
   if (f.harpnum !== null) n++;
   if (f.minArea !== null && f.minArea > 0) n++;
-  if (f.dateFrom) n++;
-  if (f.dateTo) n++;
+  if (f.scope === "all") {
+    if (f.dateFrom) n++;
+    if (f.dateTo) n++;
+  }
   if (f.hideUnsplit) n++;
   if (f.hideLimb) n++;
   return n;
 }
 
-function selectSqlForRegions(whereSql, orderBy = true) {
+function selectSqlForRegions(whereSql, { orderBy = true, includeTimeIso = true, limit = null, offset = 0 } = {}) {
   const orderCol = SORTABLE_COLS.has(state.sort.col) ? state.sort.col : "area_msh";
   const orderDir = state.sort.dir === "asc" ? "ASC" : "DESC";
   const orderClause = orderBy ? `ORDER BY ${orderCol} ${orderDir} NULLS LAST, noaa ASC` : "";
+  const limitClause = limit !== null ? `LIMIT ${Math.max(1, Math.floor(limit))} OFFSET ${Math.max(0, Math.floor(offset))}` : "";
+  const selectCols = includeTimeIso
+    ? `strftime(CAST(time AS TIMESTAMP), '%Y-%m-%dT%H:%M:%SZ') AS time_iso,\n      ${EXPORT_COLUMNS.join(",\n      ")}`
+    : EXPORT_COLUMNS.join(",\n      ");
   return `
     SELECT
-      strftime(CAST(time AS TIMESTAMP), '%Y-%m-%dT%H:%M:%SZ') AS time_iso,
-      time,
-      noaa,
-      harpnum,
-      spots,
-      umbrae,
-      unsplit_spots,
-      area_msh,
-      area_km2,
-      largest_spot_fraction,
-      positive_flux_mx,
-      negative_flux_mx,
-      signed_flux_mx,
-      unsigned_flux_mx,
-      flux_imbalance,
-      x_arcsec,
-      y_arcsec,
-      r_arcsec,
-      lat_deg,
-      lcm_deg,
-      lon_deg,
-      mu_aw,
-      x_arcsec_min,
-      x_arcsec_max,
-      y_arcsec_min,
-      y_arcsec_max,
-      contrast_aw,
-      mean_field_g,
-      quality_flags
+      ${selectCols}
     FROM 'regions_enriched.parquet'
     WHERE ${whereSql}
     ${orderClause}
+    ${limitClause}
   `.trim();
+}
+
+function renderRegionsPager() {
+  const pager = $("regions-pager");
+  if (!pager) return;
+  const f = state.appliedFilters;
+  const total = state.tableTotalRows;
+  if (f.scope !== "all" || total <= TABLE_PAGE_SIZE) {
+    pager.hidden = true;
+    return;
+  }
+  const start = state.tableOffset + 1;
+  const end = Math.min(total, state.tableOffset + state.tableRows.length);
+  $("regions-pager-info").textContent = `Showing ${fmtInt(start)}-${fmtInt(end)} of ${fmtInt(total)}`;
+  $("btn-regions-prev").disabled = state.tableOffset <= 0;
+  $("btn-regions-next").disabled = state.tableOffset + TABLE_PAGE_SIZE >= total;
+  pager.hidden = false;
 }
 
 async function refreshDataAndView({ reloadImage = true } = {}) {
   if (!state.conn) return;
-  const f = getFilterState();
+  const f = state.appliedFilters;
   const nFilters = countActiveFilters(f);
   $("active-filter-count").textContent = String(nFilters);
   $("active-filter-count").hidden = nFilters === 0;
   $("regions-table").classList.toggle("scope-slot", f.scope === "slot");
 
-  // 1. Always fetch overlay rows for the currently selected UTC slot (applying attribute filters)
+  // 1. Always fetch overlay rows for the currently selected UTC slot (date range does not apply to slot view).
   const slotClauses = buildWhereClauses(f, state.selectedSlotIso);
   const slotWhere = slotClauses.length ? slotClauses.join(" AND ") : "1 = 1";
   state.slotRows = await runQuery(selectSqlForRegions(slotWhere));
 
-  // 2. Fetch table rows according to table scope
+  // 2. Fetch table rows according to table scope (paginated in "all" mode to avoid freezing large releases).
   const tableClauses = buildWhereClauses(f, null);
   const tableWhere = tableClauses.length ? tableClauses.join(" AND ") : "1 = 1";
   state.lastWhereSql = tableWhere;
-  state.lastRegionSql = selectSqlForRegions(tableWhere);
-  state.tableRows = f.scope === "slot" ? state.slotRows : await runQuery(state.lastRegionSql);
+  state.lastExportRegionSql = selectSqlForRegions(tableWhere, { orderBy: true, includeTimeIso: false });
+  if (f.scope === "slot") {
+    state.lastRegionSql = selectSqlForRegions(tableWhere);
+    state.tableRows = state.slotRows;
+    state.tableTotalRows = state.slotRows.length;
+    state.tableDistinctNoaa = new Set(state.slotRows.map((r) => r.noaa)).size;
+    state.tableDistinctSlots = state.slotRows.length ? 1 : 0;
+    state.tableMaxArea = null;
+    state.tableOffset = 0;
+  } else {
+    const aggRows = await runQuery(`
+      SELECT
+        COUNT(*) AS total_rows,
+        COUNT(DISTINCT noaa) AS distinct_noaa,
+        COUNT(DISTINCT time) AS distinct_slots,
+        MAX(area_msh) AS max_area
+      FROM 'regions_enriched.parquet'
+      WHERE ${tableWhere}
+    `);
+    const agg = aggRows[0] || {};
+    state.tableTotalRows = num(agg.total_rows) || 0;
+    state.tableDistinctNoaa = num(agg.distinct_noaa) || 0;
+    state.tableDistinctSlots = num(agg.distinct_slots) || 0;
+    state.tableMaxArea = num(agg.max_area);
+    if (state.tableOffset >= state.tableTotalRows) {
+      state.tableOffset = state.tableTotalRows > 0
+        ? Math.floor((state.tableTotalRows - 1) / TABLE_PAGE_SIZE) * TABLE_PAGE_SIZE
+        : 0;
+    }
+    state.lastRegionSql = selectSqlForRegions(tableWhere, {
+      orderBy: true,
+      includeTimeIso: true,
+      limit: TABLE_PAGE_SIZE,
+      offset: state.tableOffset,
+    });
+    state.tableRows = await runQuery(state.lastRegionSql);
+  }
 
   if (!state.placeholdersSet) {
     const sampleRow = state.tableRows.find((r) => r.noaa || r.harpnum) || state.slotRows.find((r) => r.noaa || r.harpnum);
@@ -809,9 +982,10 @@ async function refreshDataAndView({ reloadImage = true } = {}) {
 
   updateSummaryStats();
   renderTable();
+  renderRegionsPager();
   renderOverlay();
 
-  // Keep selected region in sync if still visible; otherwise default-select the largest group in this slot.
+  // Keep selected region in sync if still visible; otherwise default-select ?noaa= match or largest group in this slot.
   const matchingSelected = state.selectedRegionKey
     ? state.slotRows.find((r) => regionKey(r) === state.selectedRegionKey)
     : null;
@@ -822,7 +996,15 @@ async function refreshDataAndView({ reloadImage = true } = {}) {
       loadCutouts(matchingSelected);
     }
   } else {
-    await autoSelectLargest();
+    const urlMatch = state.initialNoaaParam !== null
+      ? state.slotRows.find((r) => Number(r.noaa) === state.initialNoaaParam)
+      : null;
+    state.initialNoaaParam = null;
+    if (urlMatch) {
+      await selectRegion(urlMatch, { scroll: false });
+    } else {
+      await autoSelectLargest();
+    }
   }
 
   await updateCoverageBanner();
@@ -836,6 +1018,16 @@ function isUnmeasuredSlotStatus(status) {
   return Boolean(status) && status !== "detections" && status !== "no_spots";
 }
 
+function dedupeFlagsWithCounts(flags) {
+  const counts = new Map();
+  for (const raw of flags) {
+    const label = String(raw ?? "").trim();
+    if (!label) continue;
+    counts.set(label, (counts.get(label) || 0) + 1);
+  }
+  return [...counts.entries()].map(([label, count]) => (count > 1 ? `${label} (×${count})` : label));
+}
+
 async function updateCoverageBanner() {
   const banner = $("coverage-banner");
   if (!state.files.coverage || !state.selectedSlotIso) {
@@ -846,6 +1038,9 @@ async function updateCoverageBanner() {
   // Optional UI verification query hook (?preview_status=failed|no_spots): never alters data.
   const previewStatus = new URLSearchParams(window.location.search).get("preview_status");
   if (previewStatus && previewStatus !== "detections" && COVERAGE_LABELS[previewStatus]) {
+    const isGap = GAP_COVERAGE_STATUSES.has(previewStatus);
+    banner.classList.toggle("banner-warn", isGap);
+    banner.classList.toggle("banner-info", !isGap);
     $("coverage-banner-title").textContent = `UI preview (${previewStatus}):`;
     $("coverage-banner-text").textContent = `${COVERAGE_LABELS[previewStatus]}. Illustrative banner preview requested via URL query parameter; underlying Parquet data is unchanged.`;
     banner.hidden = false;
@@ -882,15 +1077,19 @@ async function updateCoverageBanner() {
   } catch {
     flags = cov.flags ? [cov.flags] : [];
   }
+  const flagSummary = Array.isArray(flags) ? dedupeFlagsWithCounts(flags) : [];
 
-  if (cov.status !== "detections" || (Array.isArray(flags) && flags.length > 0)) {
+  if (cov.status !== "detections" || flagSummary.length > 0) {
+    const isGap = GAP_COVERAGE_STATUSES.has(cov.status);
+    banner.classList.toggle("banner-warn", isGap);
+    banner.classList.toggle("banner-info", !isGap);
     const label = COVERAGE_LABELS[cov.status] || cov.status;
     $("coverage-banner-title").textContent = `Coverage status: ${cov.status}`;
     const parts = [label];
     if (cov.stage) parts.push(`Stage: ${cov.stage}`);
     if (cov.reason) parts.push(`Reason: ${cov.reason}`);
-    if (Array.isArray(flags) && flags.length) parts.push(`Flags: ${flags.join(", ")}`);
-    parts.push("Missing/failed slots are never shown as zero measurements.");
+    if (flagSummary.length) parts.push(`Flags: ${flagSummary.join(", ")}`);
+    if (isGap) parts.push("Missing/failed slots are never shown as zero measurements.");
     $("coverage-banner-text").textContent = parts.join(" · ");
     banner.hidden = false;
   } else {
@@ -899,14 +1098,31 @@ async function updateCoverageBanner() {
 }
 
 function updateSummaryStats() {
+  const f = state.appliedFilters;
+  const rowsLabel = $("stat-regions-label");
+  const spotsLabel = $("stat-spots-label");
+
+  if (f.scope === "all") {
+    $("stat-regions").textContent = fmtInt(state.tableTotalRows);
+    if (rowsLabel) rowsLabel.textContent = state.tableTotalRows === 1 ? "row" : "rows";
+    $("stat-spots").textContent = fmtInt(state.tableDistinctNoaa);
+    if (spotsLabel) spotsLabel.textContent = state.tableDistinctNoaa === 1 ? "NOAA AR" : "NOAA ARs";
+    $("stat-area").textContent = state.tableMaxArea !== null
+      ? `peak ${Math.round(state.tableMaxArea).toLocaleString("en-US")} MSH`
+      : "-";
+    $("stat-query").textContent = state.lastQueryMs !== null ? `${state.lastQueryMs.toFixed(1)} ms` : "-";
+    return;
+  }
+
   const rows = state.tableRows;
-  const f = getFilterState();
-  const slotMeta = f.scope === "slot" ? state.slotByIso.get(state.selectedSlotIso) : null;
+  const slotMeta = state.slotByIso.get(state.selectedSlotIso);
   const unmeasured = rows.length === 0 && isUnmeasuredSlotStatus(slotMeta?.status);
 
   if (unmeasured) {
     $("stat-regions").textContent = "-";
+    if (rowsLabel) rowsLabel.textContent = "regions";
     $("stat-spots").textContent = "-";
+    if (spotsLabel) spotsLabel.textContent = "spots";
     $("stat-area").textContent = "-";
     $("stat-query").textContent = state.lastQueryMs !== null ? `${state.lastQueryMs.toFixed(1)} ms` : "-";
     return;
@@ -917,7 +1133,9 @@ function updateSummaryStats() {
   const totalArea = allAreasFinite ? rows.reduce((s, r) => s + (num(r.area_msh) || 0), 0) : null;
 
   $("stat-regions").textContent = rows.length.toLocaleString("en-US");
+  if (rowsLabel) rowsLabel.textContent = rows.length === 1 ? "region" : "regions";
   $("stat-spots").textContent = totalSpots.toLocaleString("en-US");
+  if (spotsLabel) spotsLabel.textContent = totalSpots === 1 ? "spot" : "spots";
   $("stat-area").textContent = rows.length === 0 ? "0 MSH" : totalArea !== null ? `${Math.round(totalArea).toLocaleString("en-US")} MSH` : "area incomplete";
   $("stat-query").textContent = state.lastQueryMs !== null ? `${state.lastQueryMs.toFixed(1)} ms` : "-";
 }
@@ -944,8 +1162,11 @@ function buildHelioviewerUrl(isoUtc, sourceId, view) {
 
 function updateHelioviewerDeepLink() {
   const link = $("link-helioviewer");
-  if (!state.selectedSlotIso) {
+  if (!state.selectedSlotIso || isBeforeHelioviewerHmi(state.selectedSlotIso)) {
     link.href = "https://helioviewer.org/";
+    link.title = state.selectedSlotIso
+      ? "Helioviewer HMI archive starts 2010-12-06 06:53 UTC"
+      : "";
     return;
   }
   const params = new URLSearchParams({
@@ -956,6 +1177,7 @@ function updateHelioviewerDeepLink() {
     imageLayers: `[SDO,HMI,${state.layerSourceId === 18 ? "continuum" : "magnetogram"},1,100]`,
   });
   link.href = `https://helioviewer.org/?${params.toString()}`;
+  link.title = "Open this observation on Helioviewer.org";
 }
 
 function isBeforeHelioviewerHmi(isoUtc) {
@@ -1103,6 +1325,7 @@ function renderOverlay() {
     parts.push(`<defs><radialGradient id="ssc-schematic-fill" cx="46%" cy="42%" r="62%"><stop offset="0%" stop-color="#6b5530"/><stop offset="68%" stop-color="#3f3422"/><stop offset="100%" stop-color="#29231a"/></radialGradient></defs>`);
     parts.push(`<circle class="ov-schem-disk" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${rPx.toFixed(1)}" fill="url(#ssc-schematic-fill)" stroke="#f4bd58" stroke-width="2.5" />`);
     parts.push(`<circle class="ov-schem-ring" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${rMu03.toFixed(1)}" />`);
+    parts.push(`<text class="ov-schem-ring-label" x="${c.x.toFixed(1)}" y="${(c.y - rMu03 + 16).toFixed(1)}">μ = 0.3</text>`);
     parts.push(`<line class="ov-schem-axis" x1="${(c.x - rPx).toFixed(1)}" y1="${c.y.toFixed(1)}" x2="${(c.x + rPx).toFixed(1)}" y2="${c.y.toFixed(1)}" />`);
     parts.push(`<line class="ov-schem-axis" x1="${c.x.toFixed(1)}" y1="${(c.y - rPx).toFixed(1)}" x2="${c.x.toFixed(1)}" y2="${(c.y + rPx).toFixed(1)}" />`);
     parts.push(`<text class="ov-schem-card" x="${c.x.toFixed(1)}" y="${(c.y - rPx - 14).toFixed(1)}">N</text>`);
@@ -1125,9 +1348,14 @@ function renderOverlay() {
   if (state.schematicDisk && !drawable.length) {
     const c = arcsecToSvg(0, 0, view);
     const slotMeta = state.slotByIso.get(state.selectedSlotIso);
-    const msg = slotMeta && isUnmeasuredSlotStatus(slotMeta.status)
-      ? `${slotMeta.status}${slotMeta.reason ? ` · ${slotMeta.reason}` : ""}`
-      : "No detected spots at this slot";
+    let msg;
+    if (slotMeta && isUnmeasuredSlotStatus(slotMeta.status)) {
+      msg = `${slotMeta.status}${slotMeta.reason ? ` · ${slotMeta.reason}` : ""}`;
+    } else if (slotMeta && (num(slotMeta.spots) || 0) > 0 && countActiveFilters(state.appliedFilters) > 0) {
+      msg = "Regions at this slot are hidden by active filters";
+    } else {
+      msg = "No detected spots at this slot";
+    }
     parts.push(`<text class="ov-schem-status" x="${c.x.toFixed(1)}" y="${c.y.toFixed(1)}">${escapeHtml(msg)}</text>`);
   }
   const pinRadius = Math.max(4.5, Math.min(7, W / 140));
@@ -1144,7 +1372,7 @@ function renderOverlay() {
     if (pt.x < -80 || pt.x > W + 80 || pt.y < -80 || pt.y > H + 80) continue;
 
     const cls = ["ov-group", isLimb ? "is-limb" : "", isSelected ? "is-selected" : ""].filter(Boolean).join(" ");
-    parts.push(`<g class="${cls}" data-key="${escapeHtml(key)}" tabindex="0" role="button" aria-label="NOAA ${r.noaa}, HARP ${r.harpnum}, ${fmt(r.area_msh)} MSH">`);
+    parts.push(`<g class="${cls}" data-key="${escapeHtml(key)}" tabindex="0" role="button" aria-label="NOAA ${escapeHtml(r.noaa)}, HARP ${escapeHtml(r.harpnum)}, ${escapeHtml(fmt(r.area_msh))} MSH">`);
 
     if (
       state.overlay.boxes
@@ -1197,11 +1425,11 @@ function renderOverlay() {
     el.addEventListener("mouseleave", hideTooltip);
     el.addEventListener("focus", (ev) => showTooltip(r, ev));
     el.addEventListener("blur", hideTooltip);
-    el.addEventListener("click", () => selectRegion(r));
+    el.addEventListener("click", () => selectRegion(r, { scroll: false }));
     el.addEventListener("keydown", (ev) => {
       if (ev.key === "Enter" || ev.key === " ") {
         ev.preventDefault();
-        selectRegion(r);
+        selectRegion(r, { scroll: false });
       }
     });
   });
@@ -1210,7 +1438,7 @@ function renderOverlay() {
 function showTooltip(r, ev) {
   const tt = $("hv-tooltip");
   const unsplitNote = num(r.unsplit_spots) > 0
-    ? `<div class="tt-note">⚠ ${r.unsplit_spots} of ${r.spots} spot(s) are <code>unsplit</code>; umbral absence is not physically proven.</div>`
+    ? `<div class="tt-note">⚠ ${escapeHtml(r.unsplit_spots)} of ${escapeHtml(r.spots)} spot(s) are <code>unsplit</code>; umbral absence is not physically proven.</div>`
     : "";
   tt.innerHTML = `
     <div class="tt-head">NOAA ${escapeHtml(r.noaa)} · HARP ${escapeHtml(r.harpnum)}</div>
@@ -1407,14 +1635,18 @@ function renderRegionTableHead() {
       const unit = spotColUnit(c);
       const exp = isExperimentalRegionCol(c);
       const sortable = SORTABLE_COLS.has(c);
-      const sortCls = sortable && state.sort.col === c
+      const isSorted = sortable && state.sort.col === c;
+      const sortCls = isSorted
         ? (state.sort.dir === "asc" ? " sort-asc" : " sort-desc")
         : "";
       const cls = [
         c === "time" ? "col-time" : "",
         isNumericRegionCol(c) && c !== "noaa" && c !== "harpnum" ? "num" : "",
       ].filter(Boolean).join(" ") + sortCls;
-      const sortAttr = sortable ? ` data-sort="${escapeHtml(c)}"` : "";
+      const ariaSort = sortable
+        ? ` aria-sort="${isSorted ? (state.sort.dir === "asc" ? "ascending" : "descending") : "none"}"`
+        : "";
+      const sortAttr = sortable ? ` data-sort="${escapeHtml(c)}" tabindex="0"${ariaSort}` : "";
       const useRawLabel = c === "time" || c === "noaa" || c === "harpnum" || c === "mu_aw" || c === "quality_flags";
       const labelHtml = useRawLabel ? `${regionHeaderLabel(c)}${exp ? "*" : ""}` : `<span class="no-upper mono">${regionHeaderLabel(c)}${exp ? "*" : ""}</span>`;
       return `<th class="${cls.trim()}"${sortAttr} title="${escapeHtml(regionColType(c) || c)}${exp ? " · experimental magnetic quantity" : ""}">${labelHtml}${unit && c !== "time" ? `<span class="col-unit">${escapeHtml(unit)}</span>` : ""}</th>`;
@@ -1448,7 +1680,7 @@ function renderTable() {
   renderRegionTableHead();
 
   if (!rows.length) {
-    const f = getFilterState();
+    const f = state.appliedFilters;
     const slotMeta = f.scope === "slot" ? state.slotByIso.get(state.selectedSlotIso) : null;
     const span = Math.max(1, cols.length);
     if (slotMeta && isUnmeasuredSlotStatus(slotMeta.status)) {
@@ -1471,19 +1703,27 @@ function renderTable() {
           const cls = [
             c === "time" ? "mono col-time" : "",
             c === "noaa" || c === "harpnum" ? "mono" : "",
+            c === "quality_flags" ? "col-flags" : "",
             isNumericRegionCol(c) && c !== "noaa" && c !== "harpnum" ? "num" : "",
           ].filter(Boolean).join(" ");
           return `<td${cls ? ` class="${cls}"` : ""}>${fmtRegionCell(c, r)}</td>`;
         })
         .join("");
-      return `<tr class="${selected}" data-key="${escapeHtml(k)}" title="HARP ${escapeHtml(r.harpnum)} · ${fmtInt(r.umbrae)} umbrae">${cells}</tr>`;
+      return `<tr class="${selected}" data-key="${escapeHtml(k)}" tabindex="0" aria-selected="${selected ? "true" : "false"}" title="HARP ${escapeHtml(r.harpnum)} · ${fmtInt(r.umbrae)} umbrae">${cells}</tr>`;
     })
     .join("");
 
   tbody.querySelectorAll("tr[data-key]").forEach((tr) => {
-    tr.addEventListener("click", () => {
+    const open = () => {
       const r = byKey.get(tr.dataset.key);
-      if (r) selectRegion(r);
+      if (r) selectRegion(r, { scroll: window.innerWidth <= 1160 });
+    };
+    tr.addEventListener("click", open);
+    tr.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        open();
+      }
     });
   });
 }
@@ -1520,14 +1760,27 @@ function loadCutouts(r) {
   const subEl = $("cutouts-subtitle");
   const contSvg = $("cutout-cont-svg");
   const magSvg = $("cutout-mag-svg");
+  const spotsSub = $("spots-subtitle");
 
   const view = computeCutoutView(r);
   if (!r || !view) {
     state.cutoutView = null;
     state.cutoutActual = { cont: null, mag: null };
-    state.cutoutRequestKey = null;
-    titleEl.textContent = "No region selected";
-    subEl.textContent = "No active region with spots at this date";
+    if (r) {
+      state.cutoutRequestKey = regionKey(r);
+      titleEl.textContent = `NOAA ${r.noaa}`;
+      subEl.textContent = `HARP ${r.harpnum} · ${fmtShortUtc(r.time_iso)} · quiet patch (no spots)`;
+      if (spotsSub) spotsSub.textContent = "No detected sunspots in this quiet region";
+    } else {
+      state.cutoutRequestKey = null;
+      titleEl.textContent = "No region selected";
+      subEl.textContent = "No active region at this date";
+      if (spotsSub) spotsSub.textContent = "Individual sunspots of the selected region · hover a row to find it on the cutouts";
+    }
+    const msgText = r
+      ? "No detected spots in this region (centroid coordinates are NULL)."
+      : "No drawable active region at this slot";
+    const metaText = r ? "quiet patch" : "-";
     for (const label of ["cont", "mag"]) {
       const img = $(`cutout-${label}-img`);
       const msg = $(`cutout-${label}-msg`);
@@ -1535,9 +1788,9 @@ function loadCutouts(r) {
       img.removeAttribute("src");
       img.dataset.url = "";
       img.dataset.loaded = "false";
-      msg.textContent = "No drawable active region at this slot";
+      msg.textContent = msgText;
       msg.hidden = false;
-      meta.textContent = "-";
+      meta.textContent = metaText;
     }
     contSvg.innerHTML = "";
     magSvg.innerHTML = "";
@@ -1552,7 +1805,6 @@ function loadCutouts(r) {
 
   const contLabel = $("cutout-cont-label");
   const magLabel = $("cutout-mag-label");
-  const spotsSub = $("spots-subtitle");
 
   if (isBeforeHelioviewerHmi(r.time_iso)) {
     state.cutoutActual = { cont: null, mag: null };
@@ -1728,19 +1980,23 @@ function renderCutoutSpotLabels() {
       const baseLen = 22 + Math.min(12, Math.sqrt(areaVal && areaVal > 0 ? areaVal : 0));
 
       let chosen = null;
-      for (let attempt = 0; attempt <= 4; attempt += 1) {
-        const ang = (attempt * 20 * Math.PI) / 180;
+      const fanAngles = [0, 22, -22, 44, -44, 68, -68, 96, -96, 128, -128, 165];
+      for (let attempt = 0; attempt < fanAngles.length; attempt += 1) {
+        const ang = (fanAngles[attempt] * Math.PI) / 180;
         const cosA = Math.cos(ang);
         const sinA = Math.sin(ang);
         const dx = baseDx * cosA - baseDy * sinA;
         const dy = baseDx * sinA + baseDy * cosA;
-        const len = baseLen + attempt * 10;
+        const len = baseLen + Math.floor(attempt / 2) * 9;
 
-        const qx = Math.max(10, Math.min(W - 10, p.x + dx * len));
-        const qy = Math.max(12, Math.min(H - 40, p.y + dy * len));
+        const qx = Math.max(8, Math.min(W - 8, p.x + dx * len));
+        const qy = Math.max(10, Math.min(H - 36, p.y + dy * len));
         const alignRight = dx >= 0;
-        const tx = Math.max(6, Math.min(W - 6, qx + dx * 3));
-        const ty = Math.max(10, Math.min(H - 38, qy + dy * 3));
+        const rawTx = qx + dx * 3;
+        const tx = alignRight
+          ? Math.max(4, Math.min(W - 4 - boxW, rawTx))
+          : Math.max(4 + boxW, Math.min(W - 4, rawTx));
+        const ty = Math.max(8 + boxH / 2, Math.min(H - 34 - boxH / 2, qy + dy * 3));
         const box = {
           x0: alignRight ? tx : tx - boxW,
           x1: alignRight ? tx + boxW : tx,
@@ -1844,6 +2100,7 @@ async function autoSelectLargest() {
     $("drilldown-note").textContent = "No drawable active region at this slot.";
     renderTable();
     renderOverlay();
+    syncUrlParams();
     return;
   }
 
@@ -1872,6 +2129,7 @@ async function selectRegion(r, { scroll = true } = {}) {
   } else {
     renderTable();
     renderOverlay();
+    syncUrlParams();
   }
 
   renderDetailCard(r);
@@ -1899,7 +2157,8 @@ function renderDetailCard(r) {
 
   const spreadX = num(r.x_arcsec_min) !== null ? `[${fmt(r.x_arcsec_min, 1)}, ${fmt(r.x_arcsec_max, 1)}]″` : "NULL";
   const spreadY = num(r.y_arcsec_min) !== null ? `[${fmt(r.y_arcsec_min, 1)}, ${fmt(r.y_arcsec_max, 1)}]″` : "NULL";
-  const magNote = state.hasMagnetogramMean ? `${fmt(r.mean_field_g, 1)} G` : "NULL (no mag rows)";
+  const meanB = num(r.mean_field_g);
+  const magNote = meanB !== null ? `${fmt(meanB, 1)} G` : (state.hasMagnetogramMean ? "NULL" : "NULL (no mag rows)");
 
   $("detail-grid").innerHTML = `
     <div class="detail-card">
@@ -1969,6 +2228,16 @@ async function discoverSpotColumns() {
   }
   if (!cols.length) {
     cols = SPOT_COL_CATEGORIES.flatMap(([, list]) => list).map((name) => ({ name, type: "" }));
+  }
+  const colNames = new Set(cols.map((c) => c.name));
+  if (
+    colNames.has("feature_id")
+    && colNames.has("obs_type")
+    && colNames.has("mean")
+    && colNames.has("unit")
+    && !colNames.has("mag_mean_g")
+  ) {
+    cols.push({ name: "mag_mean_g", type: "DOUBLE" });
   }
   state.spotColumns = cols;
 
@@ -2104,8 +2373,14 @@ function renderSpotTableHead() {
   $("spots-thead").innerHTML = `<tr>${cols
     .map((c) => {
       const unit = spotColUnit(c);
-      const exp = c.endsWith("_mx") || c.startsWith("field_") || c === "boundary_field_g" || c === "flux_imbalance" || c === "flux_valid_fraction" || c.startsWith("magnetic_") || c === "centroid_offset_px";
-      return `<th class="${isNumericSpotCol(c) ? "num" : ""}" title="${escapeHtml(spotColType(c) || c)}${exp ? " · experimental magnetic quantity" : ""}"><span class="no-upper mono">${escapeHtml(c)}${exp ? "*" : ""}</span>${unit ? `<span class="col-unit">${escapeHtml(unit)}</span>` : ""}</th>`;
+      const exp = SPOT_MAG_COLS.has(c);
+      const isProv = c === "obs_type" || c === "quantity" || c === "unit";
+      const note = isProv
+        ? " · continuum row provenance (magnetic * columns are left-joined from obs_type = 'magnetogram' on feature_id)"
+        : exp
+          ? " · experimental magnetic quantity"
+          : "";
+      return `<th class="${isNumericSpotCol(c) ? "num" : ""}" title="${escapeHtml(spotColType(c) || c)}${escapeHtml(note)}"><span class="no-upper mono">${escapeHtml(c)}${exp ? "*" : ""}</span>${unit ? `<span class="col-unit">${escapeHtml(unit)}</span>` : ""}</th>`;
     })
     .join("")}</tr>`;
 }
@@ -2159,11 +2434,19 @@ function renderSpotTableBody() {
   if (!rows.length) return;
   const cols = orderedSelectedSpotCols();
   tbody.innerHTML = rows
-    .map(
-      (sp) => `<tr data-spot-id="${escapeHtml(sp.spot_id)}">${cols
-        .map((c) => `<td class="${isNumericSpotCol(c) ? "num" : ""}">${fmtSpotCell(c, sp[c])}</td>`)
-        .join("")}</tr>`
-    )
+    .map((sp) => {
+      const idStr = String(sp.spot_id);
+      const hotCls = state.pinnedSpotId === idStr ? ` class="is-hot"` : "";
+      return `<tr${hotCls} data-spot-id="${escapeHtml(idStr)}">${cols
+        .map((c) => {
+          const cls = [
+            isNumericSpotCol(c) ? "num" : "",
+            c === "quality_flags" ? "col-flags" : "",
+          ].filter(Boolean).join(" ");
+          return `<td${cls ? ` class="${cls}"` : ""}>${fmtSpotCell(c, sp[c])}</td>`;
+        })
+        .join("")}</tr>`;
+    })
     .join("");
   tbody.querySelectorAll("tr[data-spot-id]").forEach((tr) => {
     const spotId = tr.dataset.spotId;
@@ -2172,8 +2455,25 @@ function renderSpotTableBody() {
       setSpotPinHot(spotId, true);
     });
     tr.addEventListener("mouseleave", () => {
+      if (state.pinnedSpotId === spotId) return;
       tr.classList.remove("is-hot");
       setSpotPinHot(spotId, false);
+    });
+    tr.addEventListener("click", () => {
+      const prev = state.pinnedSpotId;
+      if (prev && prev !== spotId) {
+        setSpotRowHot(prev, false);
+        setSpotPinHot(prev, false);
+      }
+      if (prev === spotId) {
+        state.pinnedSpotId = null;
+        tr.classList.remove("is-hot");
+        setSpotPinHot(spotId, false);
+      } else {
+        state.pinnedSpotId = spotId;
+        tr.classList.add("is-hot");
+        setSpotPinHot(spotId, true);
+      }
     });
   });
 }
@@ -2196,10 +2496,18 @@ async function loadSpotDrilldown() {
   const r = state.selectedRegion;
   if (!r) return;
   state.spotRows = [];
+  state.pinnedSpotId = null;
+  state.lastSpotSql = "";
   $("spots-count").textContent = "";
   $("btn-export-spots").disabled = true;
   renderCutoutSpotLabels();
   renderSpotTableHead();
+
+  if (num(r.spots) === 0 && num(r.x_arcsec) === null) {
+    setSpotTableMessage("Quiet patch: no detected spots for this region at this exposure.");
+    $("drilldown-note").textContent = "No whole_spot rows expected for a quiet patch (spots = 0).";
+    return;
+  }
 
   const matching = findMatchingSpotShards(r.time_iso);
   if (!matching.length) {
@@ -2214,56 +2522,62 @@ async function loadSpotDrilldown() {
     const available = new Set(state.spotColumns.map((c) => c.name));
     const hasCol = (c) => !available.size || available.has(c);
     const quoteIdent = (c) => `"${c.replace(/"/g, '""')}"`;
-    const queryCols = [...new Set([...REQUIRED_SPOT_COLS, ...orderedSelectedSpotCols()])].filter(hasCol);
+    const queryCols = [...new Set([...REQUIRED_SPOT_COLS, ...orderedSelectedSpotCols()])].filter(
+      (c) => c === "mag_mean_g" || hasCol(c)
+    );
     const canJoinMag = hasCol("feature_id") && hasCol("obs_type");
     const wantFlags = queryCols.includes("quality_flags");
+    const wantMagMean = queryCols.includes("mag_mean_g") && canJoinMag && hasCol("mean") && hasCol("unit");
 
-    let sql;
-    if (canJoinMag) {
-      const baseCols = [...new Set([...queryCols, "feature_id", "obs_type"])];
-      const baseColsSql = baseCols.map(quoteIdent).join(", ");
-      const whereSql = `
-        feature = 'whole_spot'
-        AND obs_type IN ('continuum', 'magnetogram')
-        AND ${slotSecondRangeSql("time", r.time_iso)}
-        AND noaa = ${Number(r.noaa)}
-        AND harpnum = ${Number(r.harpnum)}
-      `;
+    const buildQuery = (useUrls) => {
+      const shardRef = (s) => (useUrls ? `read_parquet(${sqlString(s.url)})` : sqlString(s.name));
+      if (canJoinMag) {
+        const physicalCols = queryCols.filter((c) => c !== "mag_mean_g");
+        const baseCols = [...new Set([...physicalCols, "feature_id", "obs_type", ...(wantMagMean ? ["mean", "unit"] : [])])];
+        const baseColsSql = baseCols.map(quoteIdent).join(", ");
+        const whereSql = [
+          `feature = 'whole_spot'`,
+          `obs_type IN ('continuum', 'magnetogram')`,
+          slotSecondRangeSql("time", r.time_iso),
+          `noaa = ${Number(r.noaa)}`,
+          `harpnum = ${Number(r.harpnum)}`,
+        ].join(" AND ");
+        const unionSql = matching
+          .map((s) => `SELECT ${baseColsSql} FROM ${shardRef(s)} WHERE ${whereSql}`)
+          .join("\n  UNION ALL\n  ");
+        const selectExprs = queryCols.map((c) => {
+          if (c === "mag_mean_g") {
+            return wantMagMean
+              ? `CASE WHEN m."mean" IS NOT NULL AND (m."unit" IS NULL OR lower(trim(m."unit")) IN ('', 'g', 'gauss', 'mx/cm2', 'mx/cm^2')) THEN m."mean" ELSE NULL END AS "mag_mean_g"`
+              : `NULL AS "mag_mean_g"`;
+          }
+          const q = quoteIdent(c);
+          if (SPOT_MAG_COLS.has(c)) return `COALESCE(m.${q}, c.${q}) AS ${q}`;
+          return `c.${q} AS ${q}`;
+        });
+        if (wantFlags) selectExprs.push(`m."quality_flags" AS "__mag_quality_flags"`);
+        if (!useUrls) selectExprs.push(`CASE WHEN m."feature_id" IS NOT NULL THEN 1 ELSE 0 END AS "__has_mag"`);
+        return `WITH base AS (\n  ${unionSql}\n)\nSELECT\n  ${selectExprs.join(",\n  ")}\nFROM base c\nLEFT JOIN base m\n  ON c."feature_id" = m."feature_id" AND m."obs_type" = 'magnetogram'\nWHERE c."obs_type" = 'continuum'\nORDER BY c.area_msh DESC NULLS LAST, c.spot_id ASC`;
+      }
+      const physicalCols = queryCols.filter((c) => c !== "mag_mean_g");
+      const whereSql = [
+        `feature = 'whole_spot'`,
+        `obs_type = 'continuum'`,
+        slotSecondRangeSql("time", r.time_iso),
+        `noaa = ${Number(r.noaa)}`,
+        `harpnum = ${Number(r.harpnum)}`,
+      ].join(" AND ");
+      const colsSql = physicalCols.map(quoteIdent).join(", ");
       const unionSql = matching
-        .map((s) => `SELECT ${baseColsSql} FROM ${sqlString(s.name)} WHERE ${whereSql}`)
-        .join(" UNION ALL ");
-      const selectExprs = queryCols.map((c) => {
-        const q = quoteIdent(c);
-        if (SPOT_MAG_COLS.has(c)) return `COALESCE(m.${q}, c.${q}) AS ${q}`;
-        return `c.${q} AS ${q}`;
-      });
-      if (wantFlags) selectExprs.push(`m."quality_flags" AS "__mag_quality_flags"`);
-      selectExprs.push(`CASE WHEN m."feature_id" IS NOT NULL THEN 1 ELSE 0 END AS "__has_mag"`);
-      sql = `
-        WITH base AS (${unionSql})
-        SELECT ${selectExprs.join(", ")}
-        FROM base c
-        LEFT JOIN base m
-          ON c."feature_id" = m."feature_id" AND m."obs_type" = 'magnetogram'
-        WHERE c."obs_type" = 'continuum'
-        ORDER BY c.area_msh DESC NULLS LAST, c.spot_id ASC
-      `;
-    } else {
-      const whereSql = `
-        feature = 'whole_spot'
-        AND obs_type = 'continuum'
-        AND ${slotSecondRangeSql("time", r.time_iso)}
-        AND noaa = ${Number(r.noaa)}
-        AND harpnum = ${Number(r.harpnum)}
-      `;
-      const colsSql = queryCols.map(quoteIdent).join(", ");
-      const unionSql = matching
-        .map((s) => `SELECT ${colsSql} FROM ${sqlString(s.name)} WHERE ${whereSql}`)
-        .join(" UNION ALL ");
-      sql = matching.length === 1
-        ? `${unionSql} ORDER BY area_msh DESC NULLS LAST, spot_id ASC`
-        : `SELECT * FROM (${unionSql}) ORDER BY area_msh DESC NULLS LAST, spot_id ASC`;
-    }
+        .map((s) => `SELECT ${colsSql} FROM ${shardRef(s)} WHERE ${whereSql}`)
+        .join("\nUNION ALL\n");
+      return matching.length === 1
+        ? `${unionSql}\nORDER BY area_msh DESC NULLS LAST, spot_id ASC`
+        : `SELECT * FROM (\n${unionSql}\n)\nORDER BY area_msh DESC NULLS LAST, spot_id ASC`;
+    };
+
+    const sql = buildQuery(false);
+    state.lastSpotSql = buildQuery(true);
 
     let rows;
     try {
@@ -2332,32 +2646,56 @@ function triggerDownload(blob, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function exportCsv() {
-  if (!state.tableRows.length) return;
-  const cols = EXPORT_COLUMNS;
-  const lines = [cols.join(",")];
-  for (const r of state.tableRows) {
-    const vals = cols.map((c) => {
-      const v = c === "time" ? r.time_iso : r[c];
-      if (v === null || v === undefined) return "";
-      const s = String(v);
-      return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-    });
-    lines.push(vals.join(","));
+async function exportCsv() {
+  if (!state.conn || !state.lastWhereSql) return;
+  const btn = $("btn-export-csv");
+  const prev = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Exporting…";
+  try {
+    const orderCol = SORTABLE_COLS.has(state.sort.col) ? state.sort.col : "area_msh";
+    const orderDir = state.sort.dir === "asc" ? "ASC" : "DESC";
+    const otherCols = EXPORT_COLUMNS.filter((c) => c !== "time").join(", ");
+    const sql = `SELECT strftime(CAST(time AS TIMESTAMP), '%Y-%m-%dT%H:%M:%SZ') AS time, ${otherCols} FROM 'regions_enriched.parquet' WHERE ${state.lastWhereSql} ORDER BY ${orderCol} ${orderDir} NULLS LAST, noaa ASC`;
+    const stamp = (state.selectedSlotIso || "filtered").slice(0, 10);
+    try {
+      const outName = "ssc_regions_export.csv";
+      await state.conn.query(`COPY (${sql}) TO '${outName}' (FORMAT CSV, HEADER);`);
+      const buf = await state.db.copyFileToBuffer(outName);
+      await state.db.dropFile(outName);
+      triggerDownload(new Blob([buf], { type: "text/csv;charset=utf-8" }), `ssc_regions_${stamp}.csv`);
+    } catch {
+      const allRows = await runQuery(sql);
+      if (!allRows.length) return;
+      const lines = [EXPORT_COLUMNS.join(",")];
+      for (const r of allRows) {
+        const vals = EXPORT_COLUMNS.map((c) => {
+          const v = r[c];
+          if (v === null || v === undefined) return "";
+          const s = String(v);
+          return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+        });
+        lines.push(vals.join(","));
+      }
+      triggerDownload(new Blob([lines.join("\n") + "\n"], { type: "text/csv;charset=utf-8" }), `ssc_regions_${stamp}.csv`);
+    }
+  } catch (err) {
+    showError(`CSV export failed: ${err.message}`);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = prev;
   }
-  const stamp = (state.selectedSlotIso || "filtered").slice(0, 10);
-  triggerDownload(new Blob([lines.join("\n") + "\n"], { type: "text/csv;charset=utf-8" }), `ssc_regions_${stamp}.csv`);
 }
 
 async function exportParquet() {
-  if (!state.conn || !state.lastRegionSql) return;
+  if (!state.conn || !state.lastExportRegionSql) return;
   const btn = $("btn-export-parquet");
   const prev = btn.textContent;
   btn.disabled = true;
   btn.textContent = "Exporting…";
   try {
     const outName = "ssc_regions_export.parquet";
-    await state.conn.query(`COPY (${state.lastRegionSql}) TO '${outName}' (FORMAT PARQUET, COMPRESSION ZSTD);`);
+    await state.conn.query(`COPY (${state.lastExportRegionSql}) TO '${outName}' (FORMAT PARQUET, COMPRESSION ZSTD);`);
     const buf = await state.db.copyFileToBuffer(outName);
     await state.db.dropFile(outName);
     const stamp = (state.selectedSlotIso || "filtered").slice(0, 10);
@@ -2370,19 +2708,75 @@ async function exportParquet() {
   }
 }
 
+function escapePyString(val) {
+  return String(val ?? "").replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, "\\n");
+}
+
 function buildReproSnippet(tab) {
   const url = state.files.regions?.url || "./data/regions_enriched.parquet";
   const doi = state.manifest?.zenodo_doi || "PENDING_FULL_RUN_DOI";
+  const schemaVer = state.manifest?.schema_version || "2.5";
+  const manifestUrl = state.manifestUrl || "";
   const whereSql = state.lastWhereSql || "1 = 1";
-  const sql = `SELECT\n  time, noaa, harpnum, spots, umbrae, unsplit_spots,\n  area_msh, lat_deg, lon_deg, mu_aw,\n  unsigned_flux_mx, signed_flux_mx, quality_flags\nFROM read_parquet('${url}')\nWHERE ${whereSql}\nORDER BY ${state.sort.col} ${state.sort.dir.toUpperCase()} NULLS LAST;`;
+  const f = state.appliedFilters;
+  const sortCol = SORTABLE_COLS.has(state.sort.col) ? state.sort.col : "area_msh";
+  const sortDir = state.sort.dir === "asc" ? "ASC" : "DESC";
+
+  const selCols = orderedSelectedRegionCols();
+  const regionCols = [...new Set(["time", "noaa", ...selCols])];
+  const orderColSelect = regionCols.includes(sortCol) ? regionCols : [...regionCols, sortCol];
+  const colsIndented = orderColSelect.join(",\n  ");
+  const sql = `SELECT\n  ${colsIndented}\nFROM read_parquet(${sqlString(url)})\nWHERE ${whereSql}\nORDER BY ${sortCol} ${sortDir} NULLS LAST;`;
 
   if (tab === "sql") {
-    return `-- Sheffield Solar Catalog (Schema ${state.manifest?.schema_version || "2.5"})\n-- Zenodo DOI: ${doi}\n-- Manifest:   ${state.manifestUrl}\n\n${sql}`;
+    return `-- Sheffield Solar Catalog (Schema ${schemaVer})\n-- Zenodo DOI: ${doi}\n-- Manifest:   ${manifestUrl}\n\n${sql}`;
   }
   if (tab === "duckdb-py") {
-    return `# pip install duckdb\n# SSC Schema ${state.manifest?.schema_version || "2.5"} · Zenodo DOI: ${doi}\nimport duckdb\n\ncon = duckdb.connect()\ndf = con.execute("""\n${sql}\n""").fetchdf()\nprint(df.head())`;
+    const pySql = sql.replace(/"""/g, '\\"\\"\\"');
+    return `# pip install duckdb\n# SSC Schema ${schemaVer} · Zenodo DOI: ${doi}\nimport duckdb\n\ncon = duckdb.connect()\ndf = con.execute("""\n${pySql}\n""").fetchdf()\nprint(df.head())`;
   }
-  return `# pip install pyarrow fsspec aiohttp\n# SSC Schema ${state.manifest?.schema_version || "2.5"} · Zenodo DOI: ${doi}\nimport pyarrow.parquet as pq\nimport fsspec\n\nurl = "${url}"\nwith fsspec.open(url, mode="rb") as f:\n    table = pq.read_table(f)\nprint(f"{table.num_rows} rows, {table.num_columns} columns")\n# Filter locally with DuckDB or PyArrow compute (full WHERE clause):\n# ${whereSql}`;
+  if (tab === "spots-sql") {
+    const spotSql = state.lastSpotSql
+      ? state.lastSpotSql.trim()
+      : `-- Select an active region to populate the shard-pruned spot query.\n-- Spot shards are stored in manifest.json with role="spots".`;
+    return `-- Sheffield Solar Catalog spot shard query (Schema ${schemaVer})\n-- Zenodo DOI: ${doi}\n-- Tip: remove "feature = 'whole_spot'" to include 'umbra' and 'penumbra_only' rows.\n\n${spotSql}`;
+  }
+
+  // Python (pyarrow) with real predicate pushdown matching active filters
+  const filters = [];
+  if (f.scope === "slot" && state.selectedSlotIso) {
+    const nextIso = new Date(Date.parse(state.selectedSlotIso) + 1000).toISOString().replace(".000Z", "Z");
+    filters.push(`("time", ">=", datetime.fromisoformat("${escapePyString(state.selectedSlotIso.replace("Z", "+00:00"))}"))`);
+    filters.push(`("time", "<", datetime.fromisoformat("${escapePyString(nextIso.replace("Z", "+00:00"))}"))`);
+  } else if (f.scope === "all") {
+    if (f.dateFrom) {
+      filters.push(`("time", ">=", datetime.fromisoformat("${f.dateFrom}T00:00:00+00:00"))`);
+    }
+    if (f.dateTo) {
+      filters.push(`("time", "<=", datetime.fromisoformat("${f.dateTo}T23:59:59.999999+00:00"))`);
+    }
+  }
+  if (f.noaa !== null) filters.push(`("noaa", "=", ${f.noaa})`);
+  if (f.harpnum !== null) filters.push(`("harpnum", "=", ${f.harpnum})`);
+  if (f.minArea !== null && f.minArea > 0) filters.push(`("area_msh", ">=", ${f.minArea})`);
+  if (f.hideUnsplit) filters.push(`("unsplit_spots", "=", 0)`);
+
+  const pyCols = orderColSelect.includes("quality_flags") || !f.hideLimb
+    ? orderColSelect
+    : [...orderColSelect, "quality_flags"];
+  const colsLiteral = JSON.stringify(pyCols);
+  const filtersCode = filters.length
+    ? `filters = [\n    ${filters.join(",\n    ")},\n]`
+    : "filters = None";
+  const limbBlock = f.hideLimb
+    ? `\nmask = pc.invert(pc.match_substring(pc.fill_null(table["quality_flags"], ""), "near_limb"))\ntable = table.filter(mask)`
+    : "";
+  const pcImport = f.hideLimb ? "\nimport pyarrow.compute as pc" : "";
+  const dtImport = filters.some((x) => x.includes("datetime.fromisoformat"))
+    ? "from datetime import datetime\n"
+    : "";
+
+  return `# pip install pyarrow fsspec aiohttp\n# SSC Schema ${schemaVer} · Zenodo DOI: ${doi}\n${dtImport}import fsspec\nimport pyarrow.parquet as pq${pcImport}\n\nurl = "${escapePyString(url)}"\ncolumns = ${colsLiteral}\n${filtersCode}\nwith fsspec.open(url, mode="rb") as f:\n    table = pq.read_table(f, columns=columns, filters=filters)${limbBlock}\nprint(f"{table.num_rows} rows, {table.num_columns} columns")`;
 }
 
 function openSqlModal() {
@@ -2462,8 +2856,9 @@ function wireEvents() {
 
   $("input-utc-snap").addEventListener("change", (ev) => {
     if (!ev.target.value) return;
-    const targetMs = Date.parse(`${ev.target.value}:00Z`);
-    const nearest = findNearestSlot(targetMs);
+    const targetMs = parseUtcInput(ev.target.value);
+    const activeList = state.navSlots.length ? state.navSlots : state.slots;
+    const nearest = findNearestSlot(targetMs, activeList);
     if (nearest) {
       state.selectedSlotIso = nearest.time_iso;
       syncSlotControls();
@@ -2499,6 +2894,7 @@ function wireEvents() {
   // Layer segmented toggle
   ["layer-continuum", "layer-magnetogram"].forEach((id) => {
     $(id).addEventListener("click", (ev) => {
+      if (state.schematicDisk) return;
       const sourceId = Number(ev.currentTarget.dataset.sourceId);
       if (state.layerSourceId === sourceId) return;
       state.layerSourceId = sourceId;
@@ -2534,29 +2930,37 @@ function wireEvents() {
 
   $("btn-retry-image").addEventListener("click", loadHelioviewerImage);
 
-  // Filters
+  // Filters: commit only on Apply/Reset so multi-slot queries never fire prematurely.
+  $("filter-scope").addEventListener("change", syncFilterFormControls);
   $("filter-form").addEventListener("submit", (ev) => {
     ev.preventDefault();
+    state.appliedFilters = readFilterForm();
+    state.tableOffset = 0;
+    $("filters-details").open = false;
     refreshDataAndView({ reloadImage: false });
   });
-  ["filter-scope", "filter-hide-unsplit", "filter-hide-limb"].forEach((id) => {
-    $(id).addEventListener("change", () => refreshDataAndView({ reloadImage: false }));
-  });
   $("btn-clear-filters").addEventListener("click", () => {
-    $("filter-noaa").value = "";
-    $("filter-harp").value = "";
-    $("filter-min-area").value = "";
-    $("filter-date-from").value = "";
-    $("filter-date-to").value = "";
-    $("filter-hide-unsplit").checked = false;
-    $("filter-hide-limb").checked = false;
-    $("filter-scope").value = "slot";
+    state.appliedFilters = defaultFilterState();
+    state.tableOffset = 0;
+    writeFilterForm(state.appliedFilters);
+    $("filters-details").open = false;
     refreshDataAndView({ reloadImage: false });
   });
 
-  // Table sort headers (delegated so dynamically selected columns stay sortable)
-  $("regions-thead").addEventListener("click", (ev) => {
-    const th = ev.target.closest("th[data-sort]");
+  // Table pagination ("All matching dates")
+  $("btn-regions-prev").addEventListener("click", () => {
+    if (state.tableOffset <= 0) return;
+    state.tableOffset = Math.max(0, state.tableOffset - TABLE_PAGE_SIZE);
+    refreshDataAndView({ reloadImage: false });
+  });
+  $("btn-regions-next").addEventListener("click", () => {
+    if (state.tableOffset + TABLE_PAGE_SIZE >= state.tableTotalRows) return;
+    state.tableOffset += TABLE_PAGE_SIZE;
+    refreshDataAndView({ reloadImage: false });
+  });
+
+  // Table sort headers (delegated so dynamically selected columns stay sortable; mouse + keyboard)
+  const handleRegionSort = (th) => {
     if (!th) return;
     const col = th.dataset.sort;
     if (!SORTABLE_COLS.has(col)) return;
@@ -2566,7 +2970,20 @@ function wireEvents() {
       state.sort.col = col;
       state.sort.dir = col === "noaa" || col === "harpnum" || col === "time" ? "asc" : "desc";
     }
+    state.tableOffset = 0;
     refreshDataAndView({ reloadImage: false });
+  };
+  $("regions-thead").addEventListener("click", (ev) => {
+    handleRegionSort(ev.target.closest("th[data-sort]"));
+  });
+  $("regions-thead").addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter" || ev.key === " ") {
+      const th = ev.target.closest("th[data-sort]");
+      if (th) {
+        ev.preventDefault();
+        handleRegionSort(th);
+      }
+    }
   });
 
   // Active-region parameter selector
@@ -2629,6 +3046,7 @@ function wireEvents() {
   popovers.forEach((d) => {
     d.addEventListener("toggle", () => {
       if (d.open) popovers.forEach((o) => { if (o !== d) o.open = false; });
+      if (d.open && d.id === "filters-details") writeFilterForm(state.appliedFilters);
       if (d.open && d.id === "columns-popover") $("feature-search").focus({ preventScroll: true });
       if (d.open && d.id === "region-columns-popover") $("region-feature-search").focus({ preventScroll: true });
     });
@@ -2639,7 +3057,6 @@ function wireEvents() {
   document.addEventListener("keydown", (ev) => {
     if (ev.key === "Escape") closePopovers();
   });
-  $("filter-form").addEventListener("submit", () => { $("filters-details").open = false; });
 
   // SQL / Python modal
   $("btn-open-sql").addEventListener("click", openSqlModal);
@@ -2697,6 +3114,19 @@ function applyDisplayPrefs() {
     if (input) input.disabled = state.schematicDisk;
     if (wrap) wrap.classList.toggle("is-disabled", state.schematicDisk);
   }
+  const layerCont = $("layer-continuum");
+  const layerMag = $("layer-magnetogram");
+  const layerGroup = layerCont ? layerCont.closest(".segmented") : null;
+  if (layerCont) layerCont.disabled = state.schematicDisk;
+  if (layerMag) layerMag.disabled = state.schematicDisk;
+  if (layerGroup) {
+    layerGroup.classList.toggle("is-disabled", state.schematicDisk);
+    layerGroup.title = state.schematicDisk
+      ? "Helioviewer HMI continuum and magnetogram imagery start at 2010-12-06 06:53 UTC"
+      : "";
+  }
+  const muLegend = $("legend-mu-ring");
+  if (muLegend) muLegend.hidden = !state.schematicDisk;
   try {
     localStorage.setItem("ssc-explorer-display", JSON.stringify(state.display));
   } catch { /* ignore */ }
@@ -2751,6 +3181,7 @@ async function boot() {
     renderSpotTableHead();
     await loadSlots();
     setEngineStatus("Ready", "ready");
+    state.bootComplete = true;
     await refreshDataAndView({ reloadImage: true });
   } catch (err) {
     console.error("SSC Explorer boot failed:", err);
