@@ -3568,7 +3568,7 @@
 </span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span>--cadence<span class="w"> </span><span class="m">60</span><span class="w"> </span>--sizes<span class="w"> </span><span class="m">1</span><span class="w"> </span>--rounds<span class="w"> </span><span class="m">5</span><span class="w"> </span>--device<span class="w"> </span>cpu<span class="w"> </span>--extrapolation
 </span></code></pre></div>
 <p>Set <code>--device cuda</code> to test GPU inference on a CUDA-capable machine. Reports written to <code>--out-dir</code> include <code>report.html</code>, <code>results.json</code>, <code>measurements.csv</code>, and <code>pytest-benchmark.json</code> (inspect/redact local paths before sharing the raw pytest file).</p>
-<p><em>(Peak RSS on Linux/macOS reflects the whole process lifetime, including warm-ups—use a separate process per workload for cleaner memory measurements.)</em></p>
+<p><em>(Peak RSS on Linux/macOS reflects the whole process lifetime, including warm-ups. Use a separate process per workload for cleaner memory measurements.)</em></p>
 <h2 id="profile-a-custom-workflow">Profile a custom workflow<a class="headerlink" href="#profile-a-custom-workflow" title="Permanent link">&para;</a></h2>
 <p>Use standard Python profiling tools separately from reference timing (profiling adds overhead):</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python<span class="w"> </span>-m<span class="w"> </span>cProfile<span class="w"> </span>-o<span class="w"> </span>ssc-cpu.prof<span class="w"> </span>my_research_workflow.py

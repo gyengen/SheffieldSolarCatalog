@@ -3551,11 +3551,11 @@
 <li><strong><code>quality="flag"</code></strong> retains observations with nonzero HMI <code>QUALITY</code> or <code>ARM_QUAL</code> FITS headers and records those warnings in <code>catalog.coverage()["flags"]</code> <em>(distinct from per-feature <code>quality_flags</code> in spot tables; pass <code>quality="strict"</code> to reject flagged exposures)</em>.</li>
 </ul>
 <p>For all run options (including optional potential-field extrapolation), see <a href="../../PARAMETERS/">2. Parameters reference</a>.</p>
-<p>Calling <code>request.summary()</code> performs local checks only—it does not download FITS files or run inference. Inspect the printed fields before starting a long run:</p>
+<p>Calling <code>request.summary()</code> performs local checks only. It does not download FITS files or run inference. Inspect the printed fields before starting a long run:</p>
 <ul>
-<li><strong><code>slots</code></strong> — the number of requested timestamps (<code>start + i × cadence</code>, <code>3</code> here).</li>
-<li><strong><code>estimated_new_raw_MiB</code></strong> and <strong><code>estimated_new_output_MiB</code></strong> — approximate disk space needed for FITS inputs and exported products.</li>
-<li><strong><code>blockers</code></strong> — any missing prerequisites (such as a missing JSOC email or local data directory). An empty list (<code>[]</code>) means you are ready to run.</li>
+<li><strong><code>slots</code></strong>: the number of requested timestamps (<code>start + i × cadence</code>, <code>3</code> here).</li>
+<li><strong><code>estimated_new_raw_MiB</code></strong> and <strong><code>estimated_new_output_MiB</code></strong>: approximate disk space needed for FITS inputs and exported products.</li>
+<li><strong><code>blockers</code></strong>: any missing prerequisites (such as a missing JSOC email or local data directory). An empty list (<code>[]</code>) means you are ready to run.</li>
 </ul>
 <blockquote>
 <p><strong>Already have FITS files on disk?</strong> Set <code>local=True</code> and point <code>data_dir</code> to the folder containing your <code>obs/</code> and <code>harp/</code> subdirectories. See <a href="../../CONFIGURATION/#local-fits-files">1. Configuration reference</a> for the exact layout.</p>
@@ -3566,7 +3566,7 @@
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
 </span></code></pre></div>
 <p>SSC acquires the continuum images, magnetograms, and HARP bitmaps for each slot, segments all NOAA-numbered active regions using U-Net and 15% relative-contrast K-means, computes the measurements, and commits each slot incrementally to <code>research-july/</code>.</p>
-<p>Wait until the run finishes, including final report generation. If a long run is interrupted, repeat the exact same request to resume from the last completed observation—see <a href="../../STREAMING/">5. Long runs and recovery</a>.</p>
+<p>Wait until the run finishes, including final report generation. If a long run is interrupted, repeat the exact same request to resume from the last completed observation; see <a href="../../STREAMING/">5. Long runs and recovery</a>.</p>
 <h2 id="3-check-the-completed-catalogue">3. Check the completed catalogue<a class="headerlink" href="#3-check-the-completed-catalogue" title="Permanent link">&para;</a></h2>
 <p>Before inspecting the images or analysing the measurements, check the requested observation coverage, any failed slots and the integrity of the saved files:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">coverage</span><span class="p">())</span>

@@ -3576,7 +3576,7 @@
 <h2 id="parquet-only-canonical-distribution">Parquet-only canonical distribution<a class="headerlink" href="#parquet-only-canonical-distribution" title="Permanent link">&para;</a></h2>
 <p>The published catalogue is stored and distributed in <strong>Apache Parquet (<code>zstd</code> compression) only</strong>.</p>
 <ul>
-<li><strong>Why not full CSV or Excel files?</strong> At 12-minute cadence across 16.6 years, the full feature-level table contains tens of millions of rows—far beyond Excel's row limit (<code>1,048,576</code> rows) and many times larger uncompressed as CSV. Keeping one compact, typed Parquet archive avoids duplicating multi-gigabyte text files and preserves exact UTC timestamps, integer IDs, and floating-point precision.</li>
+<li><strong>Why not full CSV or Excel files?</strong> At 12-minute cadence across 16.6 years, the full feature-level table contains tens of millions of rows, far beyond Excel's row limit (<code>1,048,576</code> rows) and many times larger uncompressed as CSV. Keeping one compact, typed Parquet archive avoids duplicating multi-gigabyte text files and preserves exact UTC timestamps, integer IDs, and floating-point precision.</li>
 <li><strong>Need an Excel-ready CSV for a subset?</strong> Two easy options:</li>
 <li><strong>Browser (small subsets):</strong> Open the <a href="../../explorer/">Static explorer</a>, filter by date, NOAA active region, HARP, or minimum area, and click <strong>Export CSV</strong>.</li>
 <li><strong>Local (any filtered slice):</strong> Run a short DuckDB or Python query (see <a href="../reading/">3. Reading and querying</a>) and save just the matching rows to <code>.csv</code>.</li>
@@ -3584,8 +3584,8 @@
 <h2 id="where-to-download">Where to download<a class="headerlink" href="#where-to-download" title="Permanent link">&para;</a></h2>
 <p>Once released, the exact same verified shards and <code>manifest.json</code> will be published in two places:</p>
 <ol>
-<li><strong>Zenodo <em>(canonical archival DOI)</em></strong> — permanent, citable record for publications (cite the version DOI for reproducibility or the concept DOI for the latest release).</li>
-<li><strong>GitHub Releases <em>(convenient mirror)</em></strong> — attached to a dedicated <strong><code>catalog-vX.Y</code></strong> release tag inside this repository (kept separate from <code>vX.Y.Z</code> software releases).</li>
+<li><strong>Zenodo <em>(canonical archival DOI)</em></strong>: permanent, citable record for publications (cite the version DOI for reproducibility or the concept DOI for the latest release).</li>
+<li><strong>GitHub Releases <em>(convenient mirror)</em></strong>: attached to a dedicated <strong><code>catalog-vX.Y</code></strong> release tag inside this repository (kept separate from <code>vX.Y.Z</code> software releases).</li>
 </ol>
 <h3 id="available-preview-catalog-v01">Available preview (<code>catalog-v0.1</code>)<a class="headerlink" href="#available-preview-catalog-v01" title="Permanent link">&para;</a></h3>
 <p>Download directly from <a href="https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/catalog-v0.1"><code>catalog-v0.1</code> on GitHub Releases</a> (includes <code>ssc_spots_0000.parquet</code>, <code>regions.parquet</code>, <code>regions_enriched.parquet</code>, <code>coverage.parquet</code>, and <code>manifest.json</code>), or via the <code>gh</code> CLI:</p>

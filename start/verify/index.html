@@ -3499,10 +3499,10 @@
 </span></code></pre></div>
 <p>This prints a short JSON summary showing your SSC version, Python environment, and model status. Check these four fields near the end of the output:</p>
 <ul>
-<li><strong><code>device</code></strong> — shows whether SSC will run on <code>"cpu"</code> or an NVIDIA GPU (<code>"cuda:0"</code>).</li>
-<li><strong><code>checkpoint</code></strong> — should read <code>"local"</code>, confirming that <code>unet_model.pth</code> was found in your cache.</li>
-<li><strong><code>pinned</code></strong> — should read <code>true</code>, confirming that SHA-256 verification is active.</li>
-<li><strong><code>blockers</code></strong> — should be an empty list (<code>[]</code>). If anything is listed here, it tells you what is missing before you continue.</li>
+<li><strong><code>device</code></strong>: shows whether SSC will run on <code>"cpu"</code> or an NVIDIA GPU (<code>"cuda:0"</code>).</li>
+<li><strong><code>checkpoint</code></strong>: should read <code>"local"</code>, confirming that <code>unet_model.pth</code> was found in your cache.</li>
+<li><strong><code>pinned</code></strong>: should read <code>true</code>, confirming that SHA-256 verification is active.</li>
+<li><strong><code>blockers</code></strong>: should be an empty list (<code>[]</code>). If anything is listed here, it tells you what is missing before you continue.</li>
 </ul>
 <h2 id="2-run-the-offline-self-test">2. Run the offline self-test<a class="headerlink" href="#2-run-the-offline-self-test" title="Permanent link">&para;</a></h2>
 <p>Next, run SSC's built-in verification suite in offline mode:</p>

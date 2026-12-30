@@ -3946,7 +3946,7 @@
 </tbody>
 </table>
 <h2 id="sampling-and-coverage">Sampling and coverage<a class="headerlink" href="#sampling-and-coverage" title="Permanent link">&para;</a></h2>
-<p>All date/time values in SSC tables are <strong>UTC</strong> (a bare timestamp is UTC). In HMI FITS headers, <code>T_REC</code> (with suffix <code>_TAI</code>) marks the nominal cadence slot, whereas <code>DATE-OBS</code> marks exposure start—for the 1 July 2023 reference slot, <code>12:00:00 TAI</code> equals <code>11:59:23 UTC</code> and exposure started at <code>11:59:08.900 UTC</code> (14.1 seconds earlier).</p>
+<p>All date/time values in SSC tables are <strong>UTC</strong> (a bare timestamp is UTC). In HMI FITS headers, <code>T_REC</code> (with suffix <code>_TAI</code>) marks the nominal cadence slot, whereas <code>DATE-OBS</code> marks exposure start. For the 1 July 2023 reference slot, <code>12:00:00 TAI</code> equals <code>11:59:23 UTC</code> and exposure started at <code>11:59:08.900 UTC</code> (14.1 seconds earlier).</p>
 <p>Requested slots are <code>start + i × cadence</code> before the exclusive <code>end</code>. SSC matches the nearest unused continuum record within <code>min(45 s, cadence / 2)</code>, pairs the nearest unused magnetogram within <code>min(60 s, cadence / 2)</code> (ties prefer earlier times), and selects all HARP bitmaps at the nearest HARP time within <code>harp_tolerance_minutes</code> (one record per <code>HARPNUM</code>).</p>
 <table>
 <thead>
@@ -4228,17 +4228,17 @@
 </table>
 <p>Possible feature <code>quality_flags</code> values (all are screening choices, not instrument uncertainty estimates):</p>
 <ul>
-<li><code>ok</code> — no feature-level warnings triggered.</li>
-<li><code>near_limb</code> — centroid <span class="arithmatex">\(\mu &lt; 0.3\)</span> or unavailable.</li>
-<li><code>area_mismatch</code> — <code>area_disagreement &gt; 0.01</code>.</li>
-<li><code>missing_geometry</code> — WCS/area coordinates unavailable for part or all of the mask.</li>
-<li><code>cutout_edge</code> — mask touches the rectangular cutout edge.</li>
-<li><code>missing_samples</code> — non-finite image pixels inside the mask.</li>
-<li><code>no_background</code> — quiet-Sun background proxy could not be estimated.</li>
-<li><code>unsplit</code> — whole spot did not meet the 15% relative umbral contrast criterion (only whole-spot rows exist).</li>
-<li><code>no_umbra</code> — legacy flag retained for older catalogues.</li>
-<li><code>flux_unavailable</code> — incomplete magnetic samples or unknown field units prevented flux integration.</li>
-<li><code>overlapping_harp</code> — HARP shares detected pixels with another numbered HARP.</li>
+<li><code>ok</code>: no feature-level warnings triggered.</li>
+<li><code>near_limb</code>: centroid <span class="arithmatex">\(\mu &lt; 0.3\)</span> or unavailable.</li>
+<li><code>area_mismatch</code>: <code>area_disagreement &gt; 0.01</code>.</li>
+<li><code>missing_geometry</code>: WCS/area coordinates unavailable for part or all of the mask.</li>
+<li><code>cutout_edge</code>: mask touches the rectangular cutout edge.</li>
+<li><code>missing_samples</code>: non-finite image pixels inside the mask.</li>
+<li><code>no_background</code>: quiet-Sun background proxy could not be estimated.</li>
+<li><code>unsplit</code>: whole spot did not meet the 15% relative umbral contrast criterion (only whole-spot rows exist).</li>
+<li><code>no_umbra</code>: legacy flag retained for older catalogues.</li>
+<li><code>flux_unavailable</code>: incomplete magnetic samples or unknown field units prevented flux integration.</li>
+<li><code>overlapping_harp</code>: HARP shares detected pixels with another numbered HARP.</li>
 </ul>
 <h3 id="active-region-properties">Active-region properties<a class="headerlink" href="#active-region-properties" title="Permanent link">&para;</a></h3>
 <p>The <code>regions</code> table (<code>catalog.regions()</code>, <code>regions.csv</code>, <code>regions.parquet</code>, and SQLite <code>regions</code>) stores one row per exposure, NOAA number, and HARP, including quiet patches with zero detected spots. Totals sum <strong>whole-spot</strong> continuum areas and magnetic fluxes only; any unavailable contribution makes the total unavailable. Exported <code>regions.csv</code>/<code>regions.parquet</code> subset area and flux columns according to your <code>columns</code> selection.</p>
@@ -4471,17 +4471,17 @@
 <h2 id="images-and-provenance">Images and provenance<a class="headerlink" href="#images-and-provenance" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>FITS cutouts and labels:</strong> Regional FITS primary data contain the prepared cutout, units, WCS, time, NOAA, <code>HARPNUM</code>, inclusive zero-based ROI corners, and processing headers (<code>NUNSPLIT</code>, <code>UMBMETH</code>, <code>AREAMETH</code>, <code>AREACOMP</code>, <code>AREARAD</code>; magnetogram FITS also include <code>MAGSTAT="experimental"</code>). Extensions are stored in order: <code>UMBRA</code>, <code>WHOLE_SPOT</code>, <code>PENUMBRA_ONLY</code> (zero for background; unsplit spots appear only in <code>WHOLE_SPOT</code>), <code>LAT</code>, and <code>LON</code> (Stonyhurst degrees). Prefer <code>group.label_mask("whole_spot")</code> or <code>group.penumbra_only_mask</code> over legacy <code>penumbra</code> / <code>penumbra_mask</code> attributes.</li>
-<li><strong>HARP membership in the manifest:</strong> <code>model.harp_member_codes</code> records accepted HMI bitmap codes, and <code>observations[].alignment.harps[]</code> records <code>member_pixels</code> on the aligned grid. A <code>no_members</code> status means the patch had no member pixels at that time (its regional row still records zero detections—check this before interpreting zero as a quiet region).</li>
+<li><strong>HARP membership in the manifest:</strong> <code>model.harp_member_codes</code> records accepted HMI bitmap codes, and <code>observations[].alignment.harps[]</code> records <code>member_pixels</code> on the aligned grid. A <code>no_members</code> status means the patch had no member pixels at that time (its regional row still records zero detections; check this before interpreting zero as a quiet region).</li>
 <li><strong>Run manifest (<code>catalog_metadata.json</code>):</strong> Matches <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/ssc/run.schema.json">run.schema.json</a> and records settings, <code>run_id</code>, <code>source_sha256</code>, <code>field_definitions</code>, <code>method.measurement_status</code>, checkpoint digest, query strings, FITS inventory, execution environment, flags, alignment offsets, staged timings (in seconds; <code>segmentation</code> already includes <code>prepare_and_align</code> and <code>inference</code>), output SHA-256 hashes, and per-slot coverage. The <code>detections</code> summary counts committed continuum rows per exposure and HARP.</li>
 </ul>
 <h2 id="export-formats-and-directory-layout">Export formats and directory layout<a class="headerlink" href="#export-formats-and-directory-layout" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong><code>csv</code></strong> — writes <code>catalog.csv</code> (feature rows), <code>regions.csv</code> and <code>regions_enriched.csv</code> (when <code>include_regions=True</code>), and <code>magnetic_structure.csv</code>, <code>potential_field.csv</code>, <code>decay_index.csv</code> (when <code>extrapolation</code> is enabled). Distribute <code>catalog_metadata.json</code> alongside CSV files to retain field definitions and provenance.</li>
-<li><strong><code>sqlite</code></strong> — writes <code>catalog.sqlite</code> containing <code>spots</code>, <code>coverage</code>, <code>metadata</code>, a continuum-only <code>features</code> view, <code>regions</code> and <code>regions_enriched</code> (when <code>include_regions=True</code>), and the three model tables (when <code>extrapolation</code> is enabled). <em>(Non-streaming <code>Catalog.save()</code> writes <code>spots</code>, <code>regions</code>, and <code>regions_enriched</code>.)</em></li>
+<li><strong><code>csv</code></strong>: writes <code>catalog.csv</code> (feature rows), <code>regions.csv</code> and <code>regions_enriched.csv</code> (when <code>include_regions=True</code>), and <code>magnetic_structure.csv</code>, <code>potential_field.csv</code>, <code>decay_index.csv</code> (when <code>extrapolation</code> is enabled). Distribute <code>catalog_metadata.json</code> alongside CSV files to retain field definitions and provenance.</li>
+<li><strong><code>sqlite</code></strong>: writes <code>catalog.sqlite</code> containing <code>spots</code>, <code>coverage</code>, <code>metadata</code>, a continuum-only <code>features</code> view, <code>regions</code> and <code>regions_enriched</code> (when <code>include_regions=True</code>), and the three model tables (when <code>extrapolation</code> is enabled). <em>(Non-streaming <code>Catalog.save()</code> writes <code>spots</code>, <code>regions</code>, and <code>regions_enriched</code>.)</em></li>
 <li><strong><code>parquet</code></strong>: writes compressed <code>catalog.parquet</code>, <code>regions.parquet</code>, <code>regions_enriched.parquet</code>, and optional model Parquet tables with UTC timestamps (requires <code>pyarrow</code>: <code>pip install "sheffield-solar-catalog[parquet]"</code>).</li>
-<li><strong><code>fits</code></strong> — writes per-region prepared continuum and magnetogram FITS cutouts with <code>UMBRA</code>, <code>WHOLE_SPOT</code>, <code>PENUMBRA_ONLY</code>, <code>LAT</code>, and <code>LON</code> extensions.</li>
-<li><strong><code>png</code> / <code>pdf</code></strong> — renders annotated region cutouts with whole-spot and umbral contours (plus full-disc overviews when <code>full_disk=True</code>).</li>
-<li><strong><code>html</code></strong> — creates a self-contained <code>report.html</code> summary with coverage, plots, and bounded preview tables (up to 500 regional records, 200 measurement rows, 100 flagged/missing slots, and 20 illustrated regions).</li>
+<li><strong><code>fits</code></strong>: writes per-region prepared continuum and magnetogram FITS cutouts with <code>UMBRA</code>, <code>WHOLE_SPOT</code>, <code>PENUMBRA_ONLY</code>, <code>LAT</code>, and <code>LON</code> extensions.</li>
+<li><strong><code>png</code> / <code>pdf</code></strong>: renders annotated region cutouts with whole-spot and umbral contours (plus full-disc overviews when <code>full_disk=True</code>).</li>
+<li><strong><code>html</code></strong>: creates a self-contained <code>report.html</code> summary with coverage, plots, and bounded preview tables (up to 500 regional records, 200 measurement rows, 100 flagged/missing slots, and 20 illustrated regions).</li>
 </ul>
 <p>A streamed run directory (such as <code>research-july/</code>) contains both public exports and internal state:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>research-july/

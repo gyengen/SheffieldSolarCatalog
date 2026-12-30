@@ -3007,7 +3007,7 @@
   <a href="#baseline-a-controlled-synthetic-workflow" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Baseline A — controlled synthetic workflow
+        Baseline A: controlled synthetic workflow
       </span>
     </span>
   </a>
@@ -3018,7 +3018,7 @@
   <a href="#baseline-b-real-hmi-file-loading-and-preparation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Baseline B — real HMI file loading and preparation
+        Baseline B: real HMI file loading and preparation
       </span>
     </span>
   </a>
@@ -3475,7 +3475,7 @@
   <a href="#baseline-a-controlled-synthetic-workflow" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Baseline A — controlled synthetic workflow
+        Baseline A: controlled synthetic workflow
       </span>
     </span>
   </a>
@@ -3486,7 +3486,7 @@
   <a href="#baseline-b-real-hmi-file-loading-and-preparation" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Baseline B — real HMI file loading and preparation
+        Baseline B: real HMI file loading and preparation
       </span>
     </span>
   </a>
@@ -3514,7 +3514,7 @@
 
 
 <h1 id="2-controlled-benchmarks">2. Controlled benchmarks<a class="headerlink" href="#2-controlled-benchmarks" title="Permanent link">&para;</a></h1>
-<p>These repeatable baselines measure SSC's pipeline stages on a small synthetic fixture and on real HMI file loading/preparation. They provide <strong>consistent timing references</strong> with downloadable JSON and CSV provenance files—not estimates of full multi-year processing time.</p>
+<p>These repeatable baselines measure SSC's pipeline stages on a small synthetic fixture and on real HMI file loading/preparation. They provide <strong>consistent timing references</strong> with downloadable JSON and CSV provenance files, not estimates of full multi-year processing time.</p>
 <h2 id="reference-machine-used-for-both-baselines-below">Reference machine <em>(used for both baselines below)</em><a class="headerlink" href="#reference-machine-used-for-both-baselines-below" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3543,8 +3543,8 @@
 </tbody>
 </table>
 <p><em>This is a shared virtual machine, so exclusive CPU scheduling is not guaranteed. Each run used 4 numerical-library threads.</em></p>
-<h2 id="baseline-a-controlled-synthetic-workflow">Baseline A — controlled synthetic workflow<a class="headerlink" href="#baseline-a-controlled-synthetic-workflow" title="Permanent link">&para;</a></h2>
-<p>Exercises the full streaming, geometry, K-means, measurement, potential-field, and CSV/SQLite export pipeline using a tiny <strong>96 × 96 synthetic FITS fixture</strong> (one spot per frame) and a fixed mask instead of U-Net inference. <strong>Do not extrapolate these times to 4096 × 4096 HMI images</strong>—see <a href="../real-hmi/">1. Full-resolution HMI timing (CPU)</a> for that.</p>
+<h2 id="baseline-a-controlled-synthetic-workflow">Baseline A: controlled synthetic workflow<a class="headerlink" href="#baseline-a-controlled-synthetic-workflow" title="Permanent link">&para;</a></h2>
+<p>Exercises the full streaming, geometry, K-means, measurement, potential-field, and CSV/SQLite export pipeline using a tiny <strong>96 × 96 synthetic FITS fixture</strong> (one spot per frame) and a fixed mask instead of U-Net inference. <strong>Do not extrapolate these times to 4096 × 4096 HMI images</strong>; see <a href="../real-hmi/">1. Full-resolution HMI timing (CPU)</a> for that.</p>
 <p>Each workload ran a warm-up followed by 3 measured rounds into a fresh output directory:</p>
 <table>
 <thead>
@@ -3625,7 +3625,7 @@
 </tbody>
 </table>
 <p><strong>Downloads:</strong> <a href="../../assets/performance/0.4.0.dev2/synthetic/report.html">HTML report</a> · <a href="../../assets/performance/0.4.0.dev2/synthetic/results.json">JSON provenance</a> · <a href="../../assets/performance/0.4.0.dev2/synthetic/measurements.csv">CSV measurements</a></p>
-<h2 id="baseline-b-real-hmi-file-loading-and-preparation">Baseline B — real HMI file loading and preparation<a class="headerlink" href="#baseline-b-real-hmi-file-loading-and-preparation" title="Permanent link">&para;</a></h2>
+<h2 id="baseline-b-real-hmi-file-loading-and-preparation">Baseline B: real HMI file loading and preparation<a class="headerlink" href="#baseline-b-real-hmi-file-loading-and-preparation" title="Permanent link">&para;</a></h2>
 <p>Uses a staged local HMI observation at <strong>2012-01-06 01:00:00 TAI (<code>00:59:26 UTC</code>)</strong>: one 4096 × 4096 continuum image, one magnetogram, and 20 HARP bitmaps (22 FITS files, 34.95 MB). It stops before radial conversion, U-Net inference, and catalogue measurement.</p>
 <p>Each workload ran 1 warm-up followed by 3 measured rounds (4 threads, potentially warm OS file cache):</p>
 <table>

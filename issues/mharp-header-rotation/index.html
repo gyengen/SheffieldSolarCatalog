@@ -3515,7 +3515,7 @@
 
 <h1 id="4-early-mission-hmi-harp-header-rotation-mismatch">4. Early-mission HMI HARP header rotation mismatch<a class="headerlink" href="#4-early-mission-hmi-harp-header-rotation-mismatch" title="Permanent link">&para;</a></h1>
 <p><strong>Upstream data issue</strong> · Observed in JSOC <code>hmi.Mharp_720s</code> (2010–2012)</p>
-<p>Some early-mission <strong>2010–2012</strong> active-region files from Stanford JSOC (<code>hmi.Mharp_720s</code>) contain an internal <strong><code>0.069°</code> rotation mismatch</strong> in their header metadata. This is <strong>not</strong> a flipped (180°) image—it is a small, fixed discrepancy between the reported rotation angle (<code>CROTA2</code>) and the sky position of the patch corner (<code>CRVAL1/2</code>).</p>
+<p>Some early-mission <strong>2010–2012</strong> active-region files from Stanford JSOC (<code>hmi.Mharp_720s</code>) contain an internal <strong><code>0.069°</code> rotation mismatch</strong> in their header metadata. This is <strong>not</strong> a flipped (180°) image. It is a small, fixed discrepancy between the reported rotation angle (<code>CROTA2</code>) and the sky position of the patch corner (<code>CRVAL1/2</code>).</p>
 <p>When an active region sits more than ~415 pixels from disc centre, this mismatch pushes SSC's alignment safety check past <strong><code>0.5</code> pixels</strong> (<code>AlignmentError: inconsistent HARP origin</code>). Rather than risking a misregistered mask, SSC <strong>marks the slot as <code>failed</code> in <code>catalog.coverage()</code></strong> (exported as <code>coverage.parquet</code> in published catalogue releases) and moves on.</p>
 <h2 id="why-ssc-flags-these-frames-as-failed">Why SSC flags these frames as failed<a class="headerlink" href="#why-ssc-flags-these-frames-as-failed" title="Permanent link">&para;</a></h2>
 <ul>
@@ -3569,7 +3569,7 @@
 <h2 id="what-to-do-when-using-the-catalogue">What to do when using the catalogue<a class="headerlink" href="#what-to-do-when-using-the-catalogue" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Never treat <code>failed</code> slots as zero sunspots.</strong> Keep <code>failed</code> separate from <code>no_spots</code> when computing daily or monthly averages during 2010–2012.</li>
-<li>If a later visual check on downloaded images confirms the bitmaps are unaffected, only those specific 2010–2012 timestamps need to be reprocessed—with any override documented explicitly.</li>
+<li>If a later visual check on downloaded images confirms the bitmaps are unaffected, only those specific 2010–2012 timestamps need to be reprocessed, with any override documented explicitly.</li>
 </ul>
 <hr />
 <p><strong>See also:</strong> <a href="../">Known issues</a> · <a href="../../KNOWN_ISSUES/">1. Readiness and general limitations</a> · <a href="../dark-umbra-dropout/">2. Dark-umbra U-Net dropout</a> · <a href="../magnetic-extrapolation/">3. Limitations of magnetic field extrapolation</a> · <a href="../jsoc-export-limits/">5. JSOC bulk export limits and polling reliability</a></p>

@@ -3559,7 +3559,7 @@
 </span></code></pre></div>
 <blockquote>
 <p><strong>Note on timestamps and active regions:</strong>
-- <strong>TAI vs. UTC:</strong> JSOC indexes HMI observations on International Atomic Time (TAI), which was 37 seconds ahead of UTC in 2023—so the <code>12:00:00 TAI</code> slot is requested in UTC as <code>"2023-07-01 11:59:23"</code>. Output tables record the actual continuum exposure start (<code>DATE-OBS</code>: <code>11:59:08.900 UTC</code>).
+- <strong>TAI vs. UTC:</strong> JSOC indexes HMI observations on International Atomic Time (TAI), which was 37 seconds ahead of UTC in 2023, so the <code>12:00:00 TAI</code> slot is requested in UTC as <code>"2023-07-01 11:59:23"</code>. Output tables record the actual continuum exposure start (<code>DATE-OBS</code>: <code>11:59:08.900 UTC</code>).
 - <strong>HARP scoping:</strong> SSC processes <strong>NOAA-numbered HMI Active Region Patches (HARPs)</strong> only; unnumbered patches are skipped.</p>
 </blockquote>
 <p>Run the script from your activated <code>ssc</code> terminal:</p>
@@ -3569,7 +3569,7 @@
 <h2 id="3-inspect-the-results">3. Inspect the results<a class="headerlink" href="#3-inspect-the-results" title="Permanent link">&para;</a></h2>
 <p>When the script finishes, confirm that <code>catalog.verify()</code> reports <code>'ok': True</code> and <code>'gaps': 0</code>. For this observation, SSC processes <strong>10 numbered active regions</strong> across the disc, finding <strong>28 whole spots</strong> in NOAA 13354:</p>
 <ul>
-<li>Some smaller or low-contrast spots show <code>quality_flags = "unsplit"</code>—they did not meet the 15% relative umbral contrast threshold, so they have whole-spot measurements only.</li>
+<li>Some smaller or low-contrast spots show <code>quality_flags = "unsplit"</code>. They did not meet the 15% relative umbral contrast threshold, so they have whole-spot measurements only.</li>
 <li>In <code>region.umbrae()</code>, <code>parent_spot_id</code> links each umbral core back to its enclosing <code>spot_id</code> in <code>region.spots()</code>.</li>
 <li>Note that <code>unsigned_flux_mx</code> (included in the default <code>"basic"</code> columns) and all other magnetic measurements are <strong>experimental</strong>.</li>
 </ul>

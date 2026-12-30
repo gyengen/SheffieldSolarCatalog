@@ -3620,10 +3620,10 @@
 </table>
 <h2 id="catalogue-version-rules">Catalogue version rules<a class="headerlink" href="#catalogue-version-rules" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong><code>catalog-v0.x</code></strong> — phased pre-release previews (single chunks or partial milestones) used to validate the explorer, packaging, and checksum pipeline while <code>catalog-v1.0</code> runs.</li>
-<li><strong><code>catalog-v1.0</code></strong> — first complete public release of the 16.6-year, 12-minute SDO/HMI catalogue.</li>
-<li><strong>Major bump (<code>catalog-v2.0</code>, <code>v3.0</code>, …)</strong> — any <strong>full rerun</strong> (for example, a new segmentation model, changed measurement definition, new cadence, breaking schema change, or full reprocessing).</li>
-<li><strong>Minor bump (<code>catalog-v1.1</code>, <code>v1.2</code>, …)</strong> — a <strong>small targeted fix</strong> (for example, reprocessing specific missing/failed slots, regenerating <code>regions_enriched.parquet</code> or <code>manifest.json</code>, or fixing metadata). Each minor release records which shards changed and which stayed byte-identical.</li>
+<li><strong><code>catalog-v0.x</code></strong>: phased pre-release previews (single chunks or partial milestones) used to validate the explorer, packaging, and checksum pipeline while <code>catalog-v1.0</code> runs.</li>
+<li><strong><code>catalog-v1.0</code></strong>: first complete public release of the 16.6-year, 12-minute SDO/HMI catalogue.</li>
+<li><strong>Major bump (<code>catalog-v2.0</code>, <code>v3.0</code>, …)</strong>: any <strong>full rerun</strong> (for example, a new segmentation model, changed measurement definition, new cadence, breaking schema change, or full reprocessing).</li>
+<li><strong>Minor bump (<code>catalog-v1.1</code>, <code>v1.2</code>, …)</strong>: a <strong>small targeted fix</strong> (for example, reprocessing specific missing/failed slots, regenerating <code>regions_enriched.parquet</code> or <code>manifest.json</code>, or fixing metadata). Each minor release records which shards changed and which stayed byte-identical.</li>
 </ul>
 <h2 id="provenance-stored-in-manifestjson">Provenance stored in <code>manifest.json</code><a class="headerlink" href="#provenance-stored-in-manifestjson" title="Permanent link">&para;</a></h2>
 <p>Every release bundles a <code>manifest.json</code> recording:</p>

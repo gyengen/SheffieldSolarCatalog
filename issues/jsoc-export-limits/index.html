@@ -3515,7 +3515,7 @@
 
 <h1 id="5-jsoc-bulk-export-limits-and-polling-reliability">5. JSOC bulk export limits and polling reliability<a class="headerlink" href="#5-jsoc-bulk-export-limits-and-polling-reliability" title="Permanent link">&para;</a></h1>
 <p><strong>Operational limitation</strong> · Observed on Stanford JSOC (<code>jsoc.stanford.edu</code>), December 2026</p>
-<p>When generating a multi-year SDO/HMI catalogue directly from Stanford JSOC, <strong>download limits — not computing power — set the pace.</strong></p>
+<p>When generating a multi-year SDO/HMI catalogue directly from Stanford JSOC, <strong>download limits, not computing power, set the pace.</strong></p>
 <h2 id="what-the-limitation-is">What the limitation is<a class="headerlink" href="#what-the-limitation-is" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>One email, limited queue (<code>status=7</code>):</strong> JSOC stops accepting new export requests from an email address once too many are already waiting. In light tests it allowed up to <strong>four</strong> pending exports, but during a sustained multi-year pull it tightened down to <strong>just one at a time</strong>.</li>
@@ -3530,7 +3530,7 @@
 <h2 id="how-to-handle-it-well">How to handle it well<a class="headerlink" href="#how-to-handle-it-well" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Send one download at a time per email address.</strong> Respecting JSOC's effective limit avoids rejection loops and stops workers from fighting over the queue.</li>
-<li><strong>Retry only what failed.</strong> If the <code>magnetogram</code> or <code>harp</code> download drops or hits <code>status=7</code>, keep the completed <code>continuum</code> download on disk and retry only the missing channel—plus retry brief incomplete-download and timeout errors with a short pause.</li>
+<li><strong>Retry only what failed.</strong> If the <code>magnetogram</code> or <code>harp</code> download drops or hits <code>status=7</code>, keep the completed <code>continuum</code> download on disk and retry only the missing channel, and retry brief incomplete-download and timeout errors with a short pause.</li>
 <li><strong>Balance workers to the download pace.</strong> Check how many days of data arrive per hour after the first hour or two, and run just enough workers to keep processing smoothly without leaving idle machines parked in a queue.</li>
 <li><strong>Use packaged exports and <code>resume=True</code>.</strong> Larger daily bundles reduce request overhead, and <code>resume=True</code> ensures that any interrupted run keeps all finished work and picks up cleanly from where it stopped.</li>
 </ul>

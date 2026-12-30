@@ -3516,7 +3516,7 @@
 <h1 id="1-install-ssc-and-model">1. Install SSC and model<a class="headerlink" href="#1-install-ssc-and-model" title="Permanent link">&para;</a></h1>
 <p>This step sets up a dedicated folder and Python environment for your work, installs the Sheffield Solar Catalog (SSC) package, and downloads the trained neural network used to detect sunspots.</p>
 <h2 id="1-create-a-workspace-and-conda-environment">1. Create a workspace and Conda environment<a class="headerlink" href="#1-create-a-workspace-and-conda-environment" title="Permanent link">&para;</a></h2>
-<p>Start by opening a terminal (or Anaconda Prompt on Windows) in a folder where you want to keep your projects. Create a new directory called <code>ssc-work</code> and move into it—this keeps your scripts, downloaded observations, and generated catalogues organised in one place:</p>
+<p>Start by opening a terminal (or Anaconda Prompt on Windows) in a folder where you want to keep your projects. Create a new directory called <code>ssc-work</code> and move into it. This keeps your scripts, downloaded observations, and generated catalogues organised in one place:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mkdir<span class="w"> </span>ssc-work
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>ssc-work
 </span></code></pre></div>
@@ -3524,7 +3524,7 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>ssc<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12<span class="w"> </span>-y
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>conda<span class="w"> </span>activate<span class="w"> </span>ssc
 </span></code></pre></div>
-<p>Once activated, your terminal prompt will show <code>(ssc)</code> at the beginning. Keep this terminal open—all commands in the remaining steps run inside <code>ssc-work</code> with the <code>ssc</code> environment active.</p>
+<p>Once activated, your terminal prompt will show <code>(ssc)</code> at the beginning. Keep this terminal open. All commands in the remaining steps run inside <code>ssc-work</code> with the <code>ssc</code> environment active.</p>
 <h2 id="2-install-ssc">2. Install SSC<a class="headerlink" href="#2-install-ssc" title="Permanent link">&para;</a></h2>
 <p>Now install the <code>sheffield-solar-catalog</code> package from PyPI. Including <code>[nn]</code> tells <code>pip</code> to also install PyTorch, which SSC needs to run the U-Net segmentation model on real solar images:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"sheffield-solar-catalog[nn]"</span>
