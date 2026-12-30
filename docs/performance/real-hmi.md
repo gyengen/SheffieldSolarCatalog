@@ -27,7 +27,7 @@ Total elapsed time was **1,837.3 s** (**76.6 s per observation**), of which **~6
 | **Compute subtotal** *(non-nested)* | **1,460.1** | **60.8** | **79.5%** |
 | JSOC download & overhead *(remainder)* | 377.2 | 15.7 | 20.5% |
 
-*The two indented steps run inside `segmentation`—do not add them on top of the subtotal.*
+*The two indented steps run inside `segmentation`: do not add them on top of the subtotal. The remaining `16.8 s` (`0.7 s/obs`) inside `segmentation` covers post-inference HARP bitmap alignment, submap extraction, connected-component labelling, and K-means umbral splitting (`ssc/pipeline.py`).*
 
 **Main takeaway:** On CPU, the neural network alone takes about **46.5 seconds per image** (roughly **three-quarters of compute time**), regardless of how many sunspots are on the disc. During long multi-year runs directly from JSOC, however, remote download limits can still set the overall pace (see [5. JSOC bulk export limits and polling reliability](../issues/jsoc-export-limits.md)).
 

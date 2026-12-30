@@ -17,7 +17,7 @@ identifiers:
     description: Zenodo concept DOI representing all versions of Sheffield Solar Catalog
   - type: doi
     value: 10.5281/zenodo.25655551
-    description: Zenodo version DOI for Sheffield Solar Catalog v0.4.0
+    description: Zenodo version DOI for initial v0.4.0 release (use concept DOI 10.5281/zenodo.25655550 for later 0.4.x releases)
 authors:
   - family-names: Gyenge
     given-names: Norbert G.

@@ -247,7 +247,7 @@ Samples mean horizontal field over pixels nearest the midpoints of active photos
 
 - **`csv`** — writes `catalog.csv` (feature rows), `regions.csv` and `regions_enriched.csv` (when `include_regions=True`), and `magnetic_structure.csv`, `potential_field.csv`, `decay_index.csv` (when `extrapolation` is enabled). Distribute `catalog_metadata.json` alongside CSV files to retain field definitions and provenance.
 - **`sqlite`** — writes `catalog.sqlite` containing `spots`, `coverage`, `metadata`, a continuum-only `features` view, `regions` and `regions_enriched` (when `include_regions=True`), and the three model tables (when `extrapolation` is enabled). *(Non-streaming `Catalog.save()` writes `spots`, `regions`, and `regions_enriched`.)*
-- **`parquet`** — writes compressed `catalog.parquet`, `regions.parquet`, `regions_enriched.parquet`, and optional model Parquet tables with UTC timestamps (requires `pyarrow`: `pip install pyarrow`).
+- **`parquet`**: writes compressed `catalog.parquet`, `regions.parquet`, `regions_enriched.parquet`, and optional model Parquet tables with UTC timestamps (requires `pyarrow`: `pip install "sheffield-solar-catalog[parquet]"`).
 - **`fits`** — writes per-region prepared continuum and magnetogram FITS cutouts with `UMBRA`, `WHOLE_SPOT`, `PENUMBRA_ONLY`, `LAT`, and `LON` extensions.
 - **`png` / `pdf`** — renders annotated region cutouts with whole-spot and umbral contours (plus full-disc overviews when `full_disk=True`).
 - **`html`** — creates a self-contained `report.html` summary with coverage, plots, and bounded preview tables (up to 500 regional records, 200 measurement rows, 100 flagged/missing slots, and 20 illustrated regions).
@@ -260,10 +260,10 @@ research-july/
 ├── regions.csv / regions.parquet                   # Compact regional summary table (when include_regions=True)
 ├── regions_enriched.csv / regions_enriched.parquet # 28-column enriched group table (when include_regions=True)
 ├── catalog.sqlite                                  # Queryable SQLite export (when sqlite selected)
-├── report.html                   # Standalone HTML summary (when html selected)
-├── magnetic_structure.csv        # Optional model tables (when extrapolation enabled)
-├── potential_field.csv
-├── decay_index.csv
+├── report.html                                     # Standalone HTML summary (when html selected)
+├── magnetic_structure.csv / .parquet               # Optional model tables (when extrapolation enabled)
+├── potential_field.csv / .parquet
+├── decay_index.csv / .parquet
 ├── catalog_metadata.json         # Full manifest: definitions, coverage, SHA-256 digests
 ├── run_config.json               # Portable recipe for ssc.load_config() / ssc replay
 ├── METHODS.md                    # Auto-generated plain-text methods summary
@@ -274,3 +274,5 @@ research-july/
 ```
 
 Keep the hidden `.ssc/` directory and raw FITS inputs (`data_dir`) with the run if you plan to reopen, resume, re-export, plot cutouts, or verify the catalogue later.
+
+*(Note: `ssc.run()` does not write `coverage.parquet` automatically. Coverage is stored inside `catalog.coverage()`, `catalog_metadata.json`, and the SQLite `coverage` table; published catalogue releases export it explicitly as `coverage.parquet`.)*

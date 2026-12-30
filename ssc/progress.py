@@ -84,6 +84,25 @@ def _sync_dir(path):
 _COMPATIBLE_RESUME_VERSIONS = frozenset({"0.4.1", "0.4.2", "0.4.3"})
 
 
+def resume_diff(old, new, *, resume=True):
+    """Return (changed_keys, resumed_from) for checkpoint resume checks."""
+    changed = sorted(
+        k for k in old.keys() | new.keys() if old.get(k) != new.get(k) and k != "style"
+    )
+    if (
+        resume
+        and changed
+        and set(changed) <= {"version", "source_sha256"}
+        and old.get("version") in _COMPATIBLE_RESUME_VERSIONS
+        and old.get("version") != new.get("version")
+    ):
+        return [], dict(
+            version=old.get("version"),
+            source_sha256=old.get("source_sha256"),
+        )
+    return changed, None
+
+
 class Progress:
     def __init__(self, db, directory, settings):
         self.db, self.directory, self.settings = db, directory, settings
@@ -103,19 +122,9 @@ class Progress:
         settings = json.dumps(self.settings, sort_keys=True, allow_nan=False)
         if previous:
             old, new = json.loads(previous[0]), json.loads(settings)
-            changed = sorted(
-                k for k in old.keys() | new.keys() if old.get(k) != new.get(k) and k != "style"
-            )
-            compatible_upgrade = (
-                resume
-                and set(changed) <= {"version", "source_sha256"}
-                and old.get("version") in _COMPATIBLE_RESUME_VERSIONS
-            )
-            if compatible_upgrade:
-                self.resumed_from = dict(
-                    version=old.get("version"),
-                    source_sha256=old.get("source_sha256"),
-                )
+            changed, resumed_from = resume_diff(old, new, resume=resume)
+            if resumed_from is not None:
+                self.resumed_from = resumed_from
             elif changed or not resume:
                 raise ValueError(
                     "Cannot resume with different "
