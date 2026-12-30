@@ -3369,6 +3369,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#045" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.4.5
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#044" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3899,6 +3910,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#045" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.4.5
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#044" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4392,6 +4414,18 @@
 
 
 <h1 id="changes">Changes<a class="headerlink" href="#changes" title="Permanent link">&para;</a></h1>
+<h2 id="045">0.4.5<a class="headerlink" href="#045" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Core audit fixes (science-compatible checkpoint resume from <code>0.4.1</code> to <code>0.4.4</code>):</strong></li>
+<li><strong>Quiet-Sun zero-HARP confirmation (<code>ssc/fetch.py</code>, <code>ssc/records.py</code>, <code>ssc/progress.py</code>, <code>ssc/observation.py</code>):</strong> When a JSOC batch returns fewer distinct <code>hmi.Mharp_720s</code> timestamps than expected, SSC checks <code>hmi.M_720s</code> (<code>QUALITY == 0</code>) against <code>hmi.Mharp_720s</code> (<code>T_REC</code>), records verified zero-HARP slots in <code>harp/.quiet_slots.json</code> and the <code>quiet_harps</code> SQLite table, and classifies them as <code>no_numbered_harp</code> (using a <code>min(tolerance, 360 s)</code> window so adjacent corrupted frames cannot borrow confirmation) instead of <code>missing_harp</code>.</li>
+<li><strong><code>NOAA_AR</code> / <code>NOAA_ARS</code> resolution and DRMS sentinel clamping (<code>ssc/observation.py</code>, <code>ssc/records.py</code>, <code>ssc/index.py</code>, <code>ssc/pipeline.py</code>):</strong> Add <code>HarpPatch.noaa_ars</code>, clamp non-positive DRMS sentinel values (such as <code>-2147483648</code>) to <code>0</code>, fall back to the first positive entry in <code>NOAA_ARS</code> when <code>NOAA_AR</code> is <code>0</code>/missing, store <code>NOAA_ARS</code>/<code>NOAA_NUM</code> in inventory metadata, and record <code>noaa_ars</code> in alignment provenance when a HARP spans multiple NOAA regions. Live JSOC inspection confirms <code>hmi.Mharp_720s</code> already populates <code>NOAA_AR</code> with the best-matching region when <code>NOAA_NUM &gt; 1</code>, so multi-NOAA HARPs are not skipped under <code>0.4.4</code>.</li>
+<li><strong>Timestamps and leap seconds (<code>ssc/observation.py</code>):</strong> Handle trailing <code>Z</code>, <code>:60</code> UTC leap-second and TAI rounded-second rollover (still rejecting <code>:61</code>), and <code>leap_second_strict="silent"</code> in both <code>parse_jsoc_time()</code> and <code>_map_time()</code>.</li>
+<li><strong><code>aggregate_enriched()</code> strictness (<code>ssc/analysis.py</code>):</strong> Validate magnetogram <code>unit</code> (<code>g</code>, <code>gauss</code>, <code>mx/cm2</code>, <code>mx/cm^2</code>, or omitted) for <code>mean_field_g</code> and require complete <code>n</code>-spot participation for area-weighted group means and centroid-spread bounds (propagating <code>None</code> when any spot contribution is missing).</li>
+<li><strong>Potential-field geometry edge cases (<code>ssc/potential.py</code>, <code>ssc/atmosphere.py</code>):</strong> Exclude far-side (<code>mu &lt;= 0</code>) and off-hemisphere (<code>z &lt;= 0</code>) pixels before storing <code>remap()</code> pixel coordinates so near-limb ROIs cannot fold over, and fill enclosed interior <code>NaN</code> holes with <code>scipy.ndimage.binary_fill_holes</code> before computing the outer-boundary context <code>margin</code> in <code>solve()</code>.</li>
+<li><strong>Offline precedence, resume transport settings, and JSON Schema (<code>ssc/configuration.py</code>, <code>ssc/streaming.py</code>, <code>ssc/planning.py</code>, <code>ssc/progress.py</code>, <code>ssc/cli.py</code>, <code>ssc/run.schema.json</code>):</strong> Stop <code>offline=True</code> from overwriting an explicit <code>local=False</code> (enforced in <code>Plan.summary()</code> and <code>run_streaming()</code> preflight); persist and restore <code>export_method</code>, <code>batch_size</code>, <code>poll_seconds</code>, and <code>max_wait_polls</code> in <code>cli.resume()</code> (with optional <code>--export-method</code> and <code>--batch-size</code> flags) and exclude those transport keys from <code>resume_diff()</code>; allow <code>0.4.4</code> checkpoints to resume on <code>0.4.5</code>; allow selective-series retry objects in <code>run.schema.json</code> <code>queries</code>.</li>
+<li><strong>Reference registry integrity (<code>ssc/models.json</code>):</strong> Restore the verified 64-character SHA-256 digest for <code>Umbra_and_Penumbra/k_all.py</code>.</li>
+<li><strong>Verification tests:</strong> Added <code>test_harp_noaa_ars_fallback_and_sentinel</code>, <code>test_near_limb_remap_no_farside_foldover_and_hole_margin</code>, and <code>test_quiet_sun_zero_harps_and_resume_transport</code>, and extended existing tests in <code>tests/</code> (registered in <code>ssc/verification/metadata.json</code>).</li>
+</ul>
 <h2 id="044">0.4.4<a class="headerlink" href="#044" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Backward-compatible checkpoint resume across <code>0.4.1</code>, <code>0.4.2</code>, and <code>0.4.3</code>:</strong></li>
