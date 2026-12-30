@@ -682,3 +682,83 @@ def test_jsoc_poll_retries_empty_json_only(monkeypatch):
     with pytest.raises(DrmsExportError, match="bad recordset"):
         fetch._wait_for_export(req, "magnetogram", timeout=10, sleep=0.1, retries_notfound=2)
     assert req.calls == 1
+
+
+def test_compatible_patch_resume_records_provenance(tmp_path):
+    from ssc.progress import Progress
+
+    base = dict(
+        version="0.4.4",
+        source_sha256="f" * 64,
+        start_utc="2010-05-11T00:00:00",
+        end_utc="2010-05-20T23:48:00",
+        cadence=12,
+        data_dir=str(tmp_path / "raw"),
+        device="cpu",
+        formats=["parquet"],
+        columns="all",
+        include_regions=True,
+        full_disk=False,
+        quality="flag",
+        source="JSOC",
+        style=None,
+        harp_tolerance_minutes=6.0,
+        extrapolation=None,
+    )
+
+    # 1. Compatible patch releases (0.4.1, 0.4.2, 0.4.3) resume cleanly and record resumed_from.
+    for old_ver, old_sha in (
+        ("0.4.1", "1" * 64),
+        ("0.4.2", "2" * 64),
+        ("0.4.3", "3" * 64),
+    ):
+        out = tmp_path / f"from_{old_ver}"
+        out.mkdir()
+        db = sqlite3.connect(":memory:")
+        old_settings = {**base, "version": old_ver, "source_sha256": old_sha}
+        Progress(db, out, old_settings).initialize(resume=True)
+
+        p = Progress(db, out, dict(base))
+        p.initialize(resume=True)
+        assert p.resumed_from == {"version": old_ver, "source_sha256": old_sha}
+        row = db.execute("SELECT environment FROM segments WHERE id=?", (p.segment,)).fetchone()
+        env = json.loads(row[0])
+        assert env["software_version"] == "0.4.4"
+        assert env["source_sha256"] == "f" * 64
+        assert env["resumed_from"] == {"version": old_ver, "source_sha256": old_sha}
+        db.close()
+
+    # 2. Scientific/input setting change still fails even from a compatible version.
+    out_sci = tmp_path / "bad_sci"
+    out_sci.mkdir()
+    db = sqlite3.connect(":memory:")
+    Progress(db, out_sci, {**base, "version": "0.4.1", "source_sha256": "1" * 64}).initialize(
+        resume=True
+    )
+    with pytest.raises(ValueError, match="cadence"):
+        Progress(db, out_sci, {**base, "cadence": 60}).initialize(resume=True)
+
+    # 3. resume=False still fails.
+    with pytest.raises(ValueError, match="Cannot resume"):
+        Progress(db, out_sci, dict(base)).initialize(resume=False)
+    db.close()
+
+    # 4. Unknown/incompatible version still fails.
+    out_old = tmp_path / "bad_ver"
+    out_old.mkdir()
+    db = sqlite3.connect(":memory:")
+    Progress(db, out_old, {**base, "version": "0.4.0", "source_sha256": "0" * 64}).initialize(
+        resume=True
+    )
+    with pytest.raises(ValueError, match="version"):
+        Progress(db, out_old, dict(base)).initialize(resume=True)
+    db.close()
+
+    # 5. Same version with modified source_sha256 still fails.
+    out_mod = tmp_path / "bad_mod"
+    out_mod.mkdir()
+    db = sqlite3.connect(":memory:")
+    Progress(db, out_mod, {**base, "source_sha256": "a" * 64}).initialize(resume=True)
+    with pytest.raises(ValueError, match="source_sha256"):
+        Progress(db, out_mod, dict(base)).initialize(resume=True)
+    db.close()

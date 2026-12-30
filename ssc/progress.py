@@ -78,6 +78,12 @@ def _sync_dir(path):
             os.close(fd)
 
 
+# Releases whose scientific algorithms, measurements, and SQLite checkpoint
+# schema match 0.4.4 (0.4.2 changed JSOC retries only; 0.4.3 added the
+# post-run regions_enriched export).
+_COMPATIBLE_RESUME_VERSIONS = frozenset({"0.4.1", "0.4.2", "0.4.3"})
+
+
 class Progress:
     def __init__(self, db, directory, settings):
         self.db, self.directory, self.settings = db, directory, settings
@@ -85,6 +91,7 @@ class Progress:
         self.processed = self.reused = 0
         self.segment = uuid.uuid4().hex
         self.style = json.dumps(settings.get("style"), sort_keys=True)
+        self.resumed_from = None
 
     def initialize(self, resume):
         import pandas as pd
@@ -99,7 +106,17 @@ class Progress:
             changed = sorted(
                 k for k in old.keys() | new.keys() if old.get(k) != new.get(k) and k != "style"
             )
-            if changed or not resume:
+            compatible_upgrade = (
+                resume
+                and set(changed) <= {"version", "source_sha256"}
+                and old.get("version") in _COMPATIBLE_RESUME_VERSIONS
+            )
+            if compatible_upgrade:
+                self.resumed_from = dict(
+                    version=old.get("version"),
+                    source_sha256=old.get("source_sha256"),
+                )
+            elif changed or not resume:
                 raise ValueError(
                     "Cannot resume with different "
                     + ", ".join(changed)
@@ -107,6 +124,12 @@ class Progress:
                 )
             self.model = json.loads(previous[1])
         db.executescript(_SCHEMA)
+        segment_meta = dict(
+            software_version=self.settings["version"],
+            source_sha256=self.settings["source_sha256"],
+        )
+        if self.resumed_from:
+            segment_meta["resumed_from"] = self.resumed_from
         with db:
             io._store_table(db, pd.DataFrame(columns=COLUMNS))
             db.execute("CREATE INDEX IF NOT EXISTS by_time ON spots(time)")
@@ -119,7 +142,8 @@ class Progress:
             )
             db.execute("UPDATE run SET settings=?", (settings,))
             db.execute(
-                "INSERT INTO segments VALUES(?,?,NULL,'running',NULL)", (self.segment, prov.now())
+                "INSERT INTO segments VALUES(?,?,NULL,'running',?)",
+                (self.segment, prov.now(), json.dumps(segment_meta)),
             )
         self.run_id, self.created = db.execute("SELECT id,created FROM run").fetchone()
 
@@ -452,13 +476,18 @@ class Progress:
     def finish(self, exhausted):
         db = self.db
         execution = "finished" if exhausted else "interrupted"
+        env = prov.environment()
+        env["software_version"] = self.settings["version"]
+        env["source_sha256"] = self.settings["source_sha256"]
+        if self.resumed_from:
+            env["resumed_from"] = self.resumed_from
         with db:
             db.execute(
                 "UPDATE segments SET finished=?,execution=?,environment=? WHERE id=?",
                 (
                     prov.now(),
                     "publishing" if exhausted else execution,
-                    json.dumps(prov.environment()),
+                    json.dumps(env),
                     self.segment,
                 ),
             )
