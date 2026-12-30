@@ -209,9 +209,9 @@ def api():
         "",
         "## Related reference",
         "",
-        "- [1. Configuration reference](../CONFIGURATION.md) — persistent preferences, environment variables, and local FITS layout.",
-        "- [2. Parameters reference](../PARAMETERS.md) — per-run keyword arguments for `plan` and `run`.",
-        "- [3. Data dictionary](../DATA_DICTIONARY.md) — measurement columns, presets, and output schemas.",
+        "- [1. Configuration reference](../CONFIGURATION.md): persistent preferences, environment variables, and local FITS layout.",
+        "- [2. Parameters reference](../PARAMETERS.md): per-run keyword arguments for `plan` and `run`.",
+        "- [3. Data dictionary](../DATA_DICTIONARY.md): measurement columns, presets, and output schemas.",
         "",
     ]
     (DOCS / "api" / "index.md").write_text("\n".join(overview), encoding="utf-8")
@@ -288,7 +288,6 @@ def main():
         DOCS,
     )
     shutil.copytree(ROOT / "website/assets", DOCS / "assets")
-    shutil.copytree(ROOT / "website/overrides", OUT / "overrides")
     shutil.copyfile(ROOT / "zensical.toml", OUT / "zensical.toml")
     shutil.copytree(ROOT / "ssc", OUT / "ssc", ignore=shutil.ignore_patterns("__pycache__"))
     for name in ("VERIFICATION", "TESTING", "CHANGELOG"):

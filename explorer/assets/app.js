@@ -41,7 +41,7 @@ const REGION_INT_COLS = new Set(["noaa", "harpnum", "spots", "umbrae", "unsplit_
 
 const COVERAGE_LABELS = {
   detections: "Detections recorded",
-  no_spots: "Quiet slot — numbered region processed with no retained detections",
+  no_spots: "Quiet slot: numbered region processed with no retained detections",
   no_numbered_harp: "No numbered HARP available at this slot",
   missing_continuum: "Missing HMI continuum input",
   missing_magnetogram: "Missing HMI magnetogram input",
@@ -105,6 +105,7 @@ const state = {
   navSlots: [], // active slot list stepped by prev/next and scrubber
   days: [], // [{ day, total, detections, quiet, failed, missing, noHarp }]
   schematicDisk: false,
+  placeholdersSet: false,
   layerSourceId: 18, // 18 = HMI Continuum, 19 = HMI Magnetogram
   view: { ...FULL_DISK_VIEW },
   actualView: { ...FULL_DISK_VIEW },
@@ -169,23 +170,23 @@ function num(value) {
 
 function fmt(value, digits = 1) {
   const n = num(value);
-  return n === null ? "—" : n.toFixed(digits);
+  return n === null ? "-" : n.toFixed(digits);
 }
 
 function fmtInt(value) {
   const n = num(value);
-  return n === null ? "—" : Math.round(n).toLocaleString("en-US");
+  return n === null ? "-" : Math.round(n).toLocaleString("en-US");
 }
 
 function fmtSci(value) {
   const n = num(value);
-  if (n === null) return "—";
+  if (n === null) return "-";
   if (n === 0) return "0";
   return n.toExponential(2);
 }
 
 function fmtShortUtc(iso) {
-  if (!iso) return "—";
+  if (!iso) return "-";
   return iso.replace("T", " ").replace("Z", " UTC");
 }
 
@@ -262,7 +263,7 @@ async function runQuery(sql) {
 }
 
 async function initDuckDb() {
-  setEngineStatus(`Loading DuckDB-Wasm ${DUCKDB_VERSION}…`);
+  setEngineStatus("Loading data…");
   const duckdb = await import(DUCKDB_ESM);
 
   const bundles = {
@@ -321,31 +322,45 @@ async function loadManifestAndRegister() {
   };
 
   // Update UI metadata from manifest
-  $("manifest-meta").textContent = `Schema ${manifest.schema_version || "2.5"} · SSC ${manifest.ssc_version || "—"} · ${manifest.dataset_label || ""}`;
+  const schemaLabel = `Schema ${manifest.schema_version || "2.5"} · SSC ${manifest.ssc_version || "-"}`;
+  $("manifest-meta").textContent = manifest.dataset_label || schemaLabel;
+  if ($("meta-schema")) $("meta-schema").textContent = schemaLabel;
   const doi = manifest.zenodo_doi && !String(manifest.zenodo_doi).startsWith("PENDING")
     ? `DOI: ${manifest.zenodo_doi}`
     : "Zenodo DOI pending full 16.6-yr run";
   $("footer-doi").textContent = doi;
 
+  const switcher = $("btn-switch-dataset");
   if (manifest.is_demo) {
     $("demo-banner-title").textContent = "Prototype dataset:";
     $("demo-banner-text").textContent = `${manifest.dataset_label}. ${manifest.pilot_note || ""} Use ?manifest=<url> to load another manifest.`;
     $("demo-banner").hidden = false;
-    $("notice-dataset").textContent = " on a sample dataset";
+    $("notice-dataset").textContent = " on a sample dataset (with solar imagery)";
+    if (switcher) {
+      switcher.href = "./";
+      switcher.textContent = "Back to v0.1 preview (May 2010)";
+      switcher.hidden = false;
+    }
   } else if (manifest.catalogue_version && /^catalog-v0\./.test(String(manifest.catalogue_version))) {
     $("demo-banner-title").textContent = `${manifest.catalogue_version} preview:`;
-    $("demo-banner-text").textContent = `${manifest.dataset_label || ""} Add ?manifest=./data/manifest.json to open the Case Study 9 multi-cycle sample.`;
+    $("demo-banner-text").textContent = `${manifest.dataset_label || ""} Switch to the 2010-2025 sample to browse with live solar imagery.`;
     $("demo-banner").hidden = false;
     $("notice-dataset").textContent = ` on ${manifest.catalogue_version} preview`;
+    if (switcher) {
+      switcher.href = "?manifest=./data/manifest.json";
+      switcher.textContent = "View 2010–2025 sample (with solar imagery)";
+      switcher.hidden = false;
+    }
   } else {
     $("demo-banner").hidden = true;
     $("notice-dataset").textContent = "";
+    if (switcher) switcher.hidden = true;
   }
 
   if (manifest.helioviewer_check_closest_image) {
-    $("meta-closest").textContent = "Checking getClosestImage…";
+    $("meta-closest").textContent = "Checking nearest HMI image…";
   } else {
-    $("meta-closest").textContent = "Nearest JP2 (CORS disabled on API)";
+    $("meta-closest").textContent = "Nearest HMI image";
   }
 
   // Register core Parquet URLs using HTTP Range (directIO=true).
@@ -641,7 +656,7 @@ function syncSlotControls() {
     $("btn-prev-slot").disabled = true;
     $("btn-next-slot").disabled = true;
   }
-  $("meta-utc").textContent = state.selectedSlotIso ? fmtShortUtc(state.selectedSlotIso) : "—";
+  $("meta-utc").textContent = state.selectedSlotIso ? fmtShortUtc(state.selectedSlotIso) : "-";
   updateHelioviewerDeepLink();
 }
 
@@ -761,6 +776,15 @@ async function refreshDataAndView({ reloadImage = true } = {}) {
   state.lastRegionSql = selectSqlForRegions(tableWhere);
   state.tableRows = f.scope === "slot" ? state.slotRows : await runQuery(state.lastRegionSql);
 
+  if (!state.placeholdersSet) {
+    const sampleRow = state.tableRows.find((r) => r.noaa || r.harpnum) || state.slotRows.find((r) => r.noaa || r.harpnum);
+    if (sampleRow) {
+      if (sampleRow.noaa) $("filter-noaa").placeholder = `e.g. ${sampleRow.noaa}`;
+      if (sampleRow.harpnum) $("filter-harp").placeholder = `e.g. ${sampleRow.harpnum}`;
+      state.placeholdersSet = true;
+    }
+  }
+
   updateSummaryStats();
   renderTable();
   renderOverlay();
@@ -797,7 +821,7 @@ async function updateCoverageBanner() {
     return;
   }
 
-  // Optional UI verification query hook (?preview_status=failed|no_spots) — never alters data.
+  // Optional UI verification query hook (?preview_status=failed|no_spots): never alters data.
   const previewStatus = new URLSearchParams(window.location.search).get("preview_status");
   if (previewStatus && previewStatus !== "detections" && COVERAGE_LABELS[previewStatus]) {
     $("coverage-banner-title").textContent = `UI preview (${previewStatus}):`;
@@ -859,10 +883,10 @@ function updateSummaryStats() {
   const unmeasured = rows.length === 0 && isUnmeasuredSlotStatus(slotMeta?.status);
 
   if (unmeasured) {
-    $("stat-regions").textContent = "—";
-    $("stat-spots").textContent = "—";
-    $("stat-area").textContent = "—";
-    $("stat-query").textContent = state.lastQueryMs !== null ? `${state.lastQueryMs.toFixed(1)} ms` : "—";
+    $("stat-regions").textContent = "-";
+    $("stat-spots").textContent = "-";
+    $("stat-area").textContent = "-";
+    $("stat-query").textContent = state.lastQueryMs !== null ? `${state.lastQueryMs.toFixed(1)} ms` : "-";
     return;
   }
 
@@ -873,7 +897,7 @@ function updateSummaryStats() {
   $("stat-regions").textContent = rows.length.toLocaleString("en-US");
   $("stat-spots").textContent = totalSpots.toLocaleString("en-US");
   $("stat-area").textContent = rows.length === 0 ? "0 MSH" : totalArea !== null ? `${Math.round(totalArea).toLocaleString("en-US")} MSH` : "area incomplete";
-  $("stat-query").textContent = state.lastQueryMs !== null ? `${state.lastQueryMs.toFixed(1)} ms` : "—";
+  $("stat-query").textContent = state.lastQueryMs !== null ? `${state.lastQueryMs.toFixed(1)} ms` : "-";
 }
 
 function buildHelioviewerUrl(isoUtc, sourceId, view) {
@@ -935,7 +959,7 @@ function loadHelioviewerImage() {
     $("overlay-svg").setAttribute("viewBox", `0 0 ${FULL_DISK_VIEW.width} ${FULL_DISK_VIEW.height}`);
     $("meta-center").textContent = `(${Math.round(state.view.x0)}, ${Math.round(state.view.y0)})`;
     $("meta-scale").textContent = `schematic · ${FULL_DISK_VIEW.imageScale.toFixed(2)}″/px`;
-    $("meta-closest").textContent = "No HMI JP2 before 2010-12-06 06:53 UTC";
+    $("meta-closest").textContent = "No HMI image before 2010-12-06 06:53 UTC";
     $("btn-retry-image").hidden = true;
     applyDisplayPrefs();
     renderOverlay();
@@ -1015,7 +1039,7 @@ async function maybeCheckClosestImage() {
     const warn = Math.abs(dtMin) > 5 ? " ⚠" : "";
     $("meta-closest").textContent = `Δt = ${dtMin >= 0 ? "+" : ""}${dtMin.toFixed(1)} min (${matchedIso})${warn}`;
   } catch {
-    $("meta-closest").textContent = "Nearest JP2 (CORS unavailable)";
+    $("meta-closest").textContent = "Nearest HMI image (CORS unavailable)";
   }
 }
 
@@ -1063,7 +1087,7 @@ function renderOverlay() {
     parts.push(`<text class="ov-schem-card" x="${c.x.toFixed(1)}" y="${(c.y + rPx + 16).toFixed(1)}">S</text>`);
     parts.push(`<text class="ov-schem-card" x="${(c.x - rPx - 16).toFixed(1)}" y="${c.y.toFixed(1)}">E</text>`);
     parts.push(`<text class="ov-schem-card" x="${(c.x + rPx + 16).toFixed(1)}" y="${c.y.toFixed(1)}">W</text>`);
-    parts.push(`<text class="ov-schem-note" x="${c.x.toFixed(1)}" y="${(H - 18).toFixed(1)}">Schematic solar disk · No Helioviewer HMI image before 2010-12-06 06:53 UTC</text>`);
+    parts.push(`<text class="ov-schem-note" x="${c.x.toFixed(1)}" y="${(H - 18).toFixed(1)}">Schematic solar disc · No Helioviewer HMI image before 2010-12-06 06:53 UTC</text>`);
   }
 
   if (state.overlay.reticle && !state.schematicDisk) {
@@ -1267,7 +1291,7 @@ function renderRegionFeatureSelector() {
   const groups = regionColumnGroups();
   if (!groups.length) {
     host.innerHTML = `<p class="feature-empty">No active-region columns available.</p>`;
-    $("region-feature-count").textContent = "—";
+    $("region-feature-count").textContent = "-";
     return;
   }
   host.innerHTML = groups
@@ -1382,7 +1406,7 @@ function fmtRegionCell(col, r) {
   if (col === "harpnum") return escapeHtml(r.harpnum);
   if (col === "quality_flags") return renderFlagChips(r.quality_flags);
   const v = r[col];
-  if (v === null || v === undefined) return `<span class="null-val">—</span>`;
+  if (v === null || v === undefined) return `<span class="null-val">-</span>`;
   if (REGION_INT_COLS.has(col)) return fmtInt(v);
   if (col.endsWith("_mx") || col === "area_km2") return fmtSci(v);
   if (col === "area_msh") return fmt(v, 1);
@@ -1391,7 +1415,7 @@ function fmtRegionCell(col, r) {
     return fmt(v, 1);
   }
   const n = num(v);
-  if (n === null) return `<span class="null-val">—</span>`;
+  if (n === null) return `<span class="null-val">-</span>`;
   return fmtSpotNumber(n);
 }
 
@@ -1491,7 +1515,7 @@ function loadCutouts(r) {
       img.dataset.loaded = "false";
       msg.textContent = "No drawable active region at this slot";
       msg.hidden = false;
-      meta.textContent = "—";
+      meta.textContent = "-";
     }
     contSvg.innerHTML = "";
     magSvg.innerHTML = "";
@@ -1504,8 +1528,15 @@ function loadCutouts(r) {
   titleEl.textContent = `NOAA ${r.noaa}`;
   subEl.textContent = `HARP ${r.harpnum} · ${fmtShortUtc(r.time_iso)}`;
 
+  const contLabel = $("cutout-cont-label");
+  const magLabel = $("cutout-mag-label");
+  const spotsSub = $("spots-subtitle");
+
   if (isBeforeHelioviewerHmi(r.time_iso)) {
     state.cutoutActual = { cont: null, mag: null };
+    if (contLabel) contLabel.textContent = "Continuum (unavailable before 2010-12-06)";
+    if (magLabel) magLabel.textContent = "Magnetogram (unavailable before 2010-12-06)";
+    if (spotsSub) spotsSub.textContent = "Individual sunspots of the selected region (imagery unavailable before 2010-12-06)";
     for (const domKey of ["cont", "mag"]) {
       const img = $(`cutout-${domKey}-img`);
       const svg = $(`cutout-${domKey}-svg`);
@@ -1521,6 +1552,10 @@ function loadCutouts(r) {
     }
     return;
   }
+
+  if (contLabel) contLabel.innerHTML = `Continuum · numbers are <span class="mono">spot_id</span>`;
+  if (magLabel) magLabel.textContent = "Magnetogram · hover a spot to locate it";
+  if (spotsSub) spotsSub.textContent = "Individual sunspots of the selected region · hover a row to find it on the cutouts";
 
   const targets = [
     ["cont", "cont", 18],
@@ -1561,7 +1596,7 @@ function loadCutouts(r) {
       svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
       img.dataset.loaded = "true";
       msg.hidden = true;
-      meta.textContent = `${actualScale.toFixed(2)}″/px · center (${Math.round(view.x0)}, ${Math.round(view.y0)})`;
+      meta.textContent = `${actualScale.toFixed(2)}″/px · centre (${Math.round(view.x0)}, ${Math.round(view.y0)})`;
       renderCutoutSpotLabels();
     };
     img.onerror = () => {
@@ -1828,7 +1863,7 @@ async function selectRegion(r, { scroll = true } = {}) {
 function renderDetailCard(r) {
   const fact = (k, v, note = "") =>
     `<div class="fact"><span class="fact-k">${k}</span><span class="fact-v mono">${v}</span>${note ? `<span class="fact-note">${note}</span>` : ""}</div>`;
-  const dash = "—";
+  const dash = "-";
   const hasPos = num(r.lat_deg) !== null && num(r.lon_deg) !== null;
   $("region-facts").innerHTML = [
     fact("Area", num(r.area_msh) !== null ? `${fmt(r.area_msh, 0)} <small>MSH</small>` : dash),
@@ -1957,7 +1992,7 @@ function renderFeatureSelector() {
   const groups = spotColumnGroups();
   if (!groups.length) {
     host.innerHTML = `<p class="feature-empty">No spot shard columns available.</p>`;
-    $("feature-count").textContent = "—";
+    $("feature-count").textContent = "-";
     return;
   }
   host.innerHTML = groups
@@ -2060,8 +2095,8 @@ function fmtSpotNumber(n) {
 }
 
 function fmtSpotCell(col, v) {
-  if (col === "quality_flags") return v === null || v === undefined ? "—" : renderFlagChips(v);
-  if (v === null || v === undefined || (typeof v === "number" && !Number.isFinite(v))) return "—";
+  if (col === "quality_flags") return v === null || v === undefined ? "-" : renderFlagChips(v);
+  if (v === null || v === undefined || (typeof v === "number" && !Number.isFinite(v))) return "-";
   if (col === "time" || /TIMESTAMP|DATE/i.test(spotColType(col))) {
     const d = v instanceof Date ? v : new Date(typeof v === "number" ? v : String(v));
     return Number.isNaN(d.getTime()) ? escapeHtml(v) : d.toISOString().replace(".000Z", "Z");
@@ -2576,7 +2611,7 @@ function loadDisplayPrefs() {
 
 function applyDisplayPrefs() {
   // Cropping uses object-fit: cover on the PNG and preserveAspectRatio "slice" on the SVG overlay,
-  // so both are trimmed identically about the disk centre and the overlay stays aligned.
+  // so both are trimmed identically about the disc centre and the overlay stays aligned.
   const stage = $("solar-stage");
   const crop = state.display.crop && !state.schematicDisk;
   stage.classList.toggle("is-schematic", state.schematicDisk);
@@ -2584,9 +2619,32 @@ function applyDisplayPrefs() {
   $("overlay-svg").setAttribute("preserveAspectRatio", crop ? "xMidYMid slice" : "xMidYMid meet");
   stage.classList.toggle("solar-tint", state.display.tint && state.layerSourceId === 18 && !state.schematicDisk);
   document.querySelector("#cutout-cont .cutout-stage").classList.toggle("solar-tint", state.display.tint);
+  for (const [id, wrapId] of [["toggle-crop", "wrap-toggle-crop"], ["toggle-tint", "wrap-toggle-tint"]]) {
+    const input = $(id);
+    const wrap = $(wrapId);
+    if (input) input.disabled = state.schematicDisk;
+    if (wrap) wrap.classList.toggle("is-disabled", state.schematicDisk);
+  }
   try {
     localStorage.setItem("ssc-explorer-display", JSON.stringify(state.display));
   } catch { /* ignore */ }
+}
+
+function rewriteDocLinks() {
+  const path = window.location.pathname || "";
+  if (path === "/" || path === "/index.html") {
+    const base = "https://gyengen.github.io/SheffieldSolarCatalog/";
+    document.querySelectorAll("a[data-doc-path]").forEach((el) => {
+      el.href = `${base}${el.dataset.docPath}`;
+    });
+  }
+}
+
+function openAboutFromHash({ scroll = true } = {}) {
+  const about = $("about");
+  if (!about) return;
+  about.open = true;
+  if (scroll) about.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function closePopovers() {
@@ -2594,6 +2652,22 @@ function closePopovers() {
 }
 
 async function boot() {
+  rewriteDocLinks();
+  const aboutLink = $("link-about");
+  if (aboutLink) {
+    aboutLink.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      if (window.location.hash !== "#about") {
+        window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}#about`);
+      }
+      openAboutFromHash({ scroll: true });
+    });
+  }
+  window.addEventListener("hashchange", () => {
+    if (window.location.hash === "#about") openAboutFromHash({ scroll: true });
+  });
+  if (window.location.hash === "#about") openAboutFromHash({ scroll: false });
+
   wireEvents();
   try {
     clearError();
@@ -2604,7 +2678,7 @@ async function boot() {
     await discoverSpotColumns();
     renderSpotTableHead();
     await loadSlots();
-    setEngineStatus(`DuckDB-Wasm ${DUCKDB_VERSION} ready`, "ready");
+    setEngineStatus("Ready", "ready");
     await refreshDataAndView({ reloadImage: true });
   } catch (err) {
     console.error("SSC Explorer boot failed:", err);

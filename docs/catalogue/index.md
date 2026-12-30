@@ -10,11 +10,11 @@ The published **Sheffield Solar Catalog** dataset is a versioned, quality-contro
 | --- | --- |
 | [**1. Contents and shard layout**](contents.md) | Date range, cadence, included tables, what is excluded, and why equal-size ~1 GiB Parquet shards are used. |
 | [**2. Formats and downloads**](download.md) | Parquet-only distribution policy, getting CSV/Excel-ready subsets via the explorer or DuckDB, Zenodo/GitHub Release downloads, and checksum checks. |
-| [**3. Reading and querying**](reading.md) | Copy-ready examples for DuckDB, PyArrow/pandas, and Polars—including how to avoid double-counting and handle missing/failed slots. |
+| [**3. Reading and querying**](reading.md) | Copy-ready examples for DuckDB, PyArrow/pandas, and Polars, including how to avoid double-counting and handle missing/failed slots. |
 | [**4. Versioning and release checks**](versioning.md) | `catalog-vX.Y` version rules (separate from `ssc` `vX.Y.Z` releases), `manifest.json` provenance, and automated release verification. |
 
 ## Related pages
 
-- [**Data dictionary**](../DATA_DICTIONARY.md) — definitions, units, and flags for all 69 feature columns and active-region totals.
-- [**Known issues**](../issues/index.md) — scientific caveats, upstream `hmi.Mharp_720s` metadata mismatches, and acquisition notes.
-- [**Static explorer**](../explorer/) — opens the real `catalog-v0.1` 12-min preview by default in the browser with Helioviewer imagery, full cadence/coverage statuses, and CSV export (Case Study 9 multi-cycle sample remains at [`?manifest=./data/manifest.json`](../explorer/?manifest=./data/manifest.json)).
+- [**Data dictionary**](../DATA_DICTIONARY.md): definitions, units, and flags for all 69 feature columns and active-region totals.
+- [**Known issues**](../issues/index.md): scientific caveats, upstream `hmi.Mharp_720s` metadata mismatches, and acquisition notes.
+- [**Static explorer**](../explorer/): opens the real `catalog-v0.1` 12-min preview (`2010-05-11` to `2010-05-21`) by default in the browser with full cadence/coverage statuses, CSV export, and a schematic solar disc (Helioviewer HMI imagery starts `2010-12-06`). Use the built-in switcher or [`?manifest=./data/manifest.json`](../explorer/?manifest=./data/manifest.json) to view the Case Study 9 multi-cycle sample (`2010–2025`, with live Helioviewer HMI imagery).
