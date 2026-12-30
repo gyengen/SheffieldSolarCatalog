@@ -132,8 +132,9 @@ body[data-md-color-primary] { --md-primary-fg-color: #0c607a; --md-accent-fg-col
   .ssc-home .spot-scope {position:absolute;right:0;top:49%;width:218px;margin:0;transform:scale(0.80);transform-origin:top right}
   .ssc-home h1 {font-size:clamp(43px,11vw,70px)}
   .ssc-home .welcome p {max-width:620px}
-  .actions {gap:9px;margin:24px 0 16px}
-  .ssc-home .actions a {padding:12px 14px;font-size:14px;gap:8px}
+  .actions {gap:8px;margin:24px 0 16px;flex-wrap:nowrap}
+  .ssc-home .actions a {padding:11px 13px;font-size:13.5px;gap:6px}
+  .actions span {font-size:18px}
   .observation,.pathways {padding:40px 0}
   .routes {grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
   .aim span {left:130%;font-size:10px;padding:3px}
@@ -142,7 +143,7 @@ body[data-md-color-primary] { --md-primary-fg-color: #0c607a; --md-accent-fg-col
   .views button {font-size:13px;padding:8px}
 }
 @media(max-width:600px){.routes{grid-template-columns:1fr;gap:16px}.ssc-home .routes a{padding:14px 0 0}.routes strong{font-size:19px}}
-@media(max-width:440px){.scope figcaption,.release{font-size:10px;letter-spacing:0}.intro .eyebrow{font-size:10px;letter-spacing:.08em;white-space:nowrap}.intro .eyebrow span{width:18px;margin-right:6px}.ssc-home .routes a{text-decoration:none}.ssc-home .spot-scope{transform:scale(0.74)}.ssc-home .ar-tag{font-size:7px;padding:1px 2.5px}}
+@media(max-width:440px){.scope figcaption,.release{font-size:10px;letter-spacing:0}.intro .eyebrow{font-size:10px;letter-spacing:.08em;white-space:nowrap}.intro .eyebrow span{width:18px;margin-right:6px}.ssc-home .actions{gap:6px}.ssc-home .actions a{padding:10px 9px;font-size:13px;gap:5px;flex:1 1 auto}.ssc-home .routes a{text-decoration:none}.ssc-home .spot-scope{transform:scale(0.74)}.ssc-home .ar-tag{font-size:7px;padding:1px 2.5px}}
 @media(max-width:510px) {
   .views {display:grid;grid-template-columns:repeat(3,1fr);width:100%;text-align:center;gap:3px}
   .views button {min-height:40px;padding:10px 4px;font-size:14px}
