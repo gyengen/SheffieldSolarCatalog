@@ -3369,6 +3369,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#044" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.4.4
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#043" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3888,6 +3899,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#044" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.4.4
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#043" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4370,6 +4392,14 @@
 
 
 <h1 id="changes">Changes<a class="headerlink" href="#changes" title="Permanent link">&para;</a></h1>
+<h2 id="044">0.4.4<a class="headerlink" href="#044" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Backward-compatible checkpoint resume across <code>0.4.1</code>, <code>0.4.2</code>, and <code>0.4.3</code>:</strong></li>
+<li>Allow <code>Progress.initialize()</code> (<code>resume=True</code>) to resume existing <code>.ssc/index.sqlite</code> checkpoints started under <code>0.4.1</code>, <code>0.4.2</code>, or <code>0.4.3</code> when <strong>every</strong> scientific and input setting matches identically (<code>start_utc</code>, <code>end_utc</code>, <code>cadence</code>, <code>data_dir</code>, <code>device</code>, <code>formats</code>, <code>columns</code>, <code>include_regions</code>, <code>full_disk</code>, <code>quality</code>, <code>source</code>, <code>extrapolation</code>, <code>harp_tolerance_minutes</code>).</li>
+<li>Record exact per-segment transition provenance (<code>software_version</code>, <code>source_sha256</code>, and <code>resumed_from: {version, source_sha256}</code>) inside <code>segments.environment</code> so mixed-version runs remain transparently documented in <code>catalog_metadata.json</code>.</li>
+<li>Keep strict rejection for any changed scientific/input setting, unknown versions, modified source trees on the same version, <code>resume=False</code>, and <code>ssc.load_config()</code> single-snapshot replay (<code>ssc/publication.py</code>).</li>
+<li>Add <code>test_compatible_patch_resume_records_provenance</code> to <code>tests/reliability/test_streaming_and_recovery.py</code> (registered in <code>ssc/verification/metadata.json</code>).</li>
+</ul>
 <h2 id="043">0.4.3<a class="headerlink" href="#043" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Built-in enriched active-region table (<code>regions_enriched</code>):</strong></li>
