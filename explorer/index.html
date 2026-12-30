@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SSC Explorer — Sheffield Solar Catalog &amp; Helioviewer Overlay</title>
-  <meta name="description" content="Zero-backend static explorer for the Sheffield Solar Catalog (SSC Schema 2.5) powered by DuckDB-Wasm over Zstd Parquet and live SDO/HMI Helioviewer v2 visual context overlays." />
+  <title>SSC Explorer | Sheffield Solar Catalog</title>
+  <meta name="description" content="Browse Sheffield Solar Catalog sunspot and active-region observations in your browser with DuckDB-Wasm and live SDO/HMI imagery from Helioviewer." />
   <link rel="icon" type="image/svg+xml" href="./assets/mark.svg" />
-  <link rel="stylesheet" href="./assets/styles.css?v=2" />
+  <link rel="stylesheet" href="./assets/styles.css?v=3" />
 </head>
 <body>
   <!-- Display-only colour map for HMI continuum (greyscale -> solar yellow/orange). -->
@@ -22,16 +22,17 @@
   </svg>
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
-      <div class="brand">
+      <a class="brand" href="../" data-doc-path="" title="Back to Sheffield Solar Catalog home">
         <img src="./assets/mark.svg" alt="Sheffield Solar Catalog" class="brand-mark" width="36" height="25" />
         <div class="brand-text">
           <h1 id="page-title">SSC Explorer</h1>
-          <span class="brand-sub" id="manifest-meta">Schema 2.5 · Loading manifest…</span>
+          <span class="brand-sub" id="manifest-meta">Loading dataset…</span>
         </div>
-      </div>
+      </a>
 
       <div class="topbar-actions">
-        <span class="status-pill" id="engine-status" aria-live="polite">Initializing DuckDB-Wasm…</span>
+        <span class="status-pill" id="engine-status" aria-live="polite">Loading…</span>
+        <a class="btn btn-ghost" href="../catalogue/" data-doc-path="catalogue/">Catalogue docs</a>
         <button type="button" class="btn btn-ghost" id="btn-open-sql">SQL / Python</button>
         <a class="btn btn-ghost" id="link-helioviewer" href="https://helioviewer.org/" target="_blank" rel="noopener noreferrer">Helioviewer.org ↗</a>
         <button type="button" class="btn btn-icon" id="btn-theme" title="Toggle light/dark theme" aria-label="Toggle light or dark theme">
@@ -46,7 +47,10 @@
     <p class="notice" id="dev-banner" role="note">
       <span class="notice-tag">Under development</span>
       <span>Prototype<span id="notice-dataset"></span> · may change before the full release.</span>
-      <a href="#about" class="notice-link">About this view</a>
+      <span class="notice-actions">
+        <a href="?manifest=./data/manifest.json" class="notice-switch" id="btn-switch-dataset">View 2010–2025 sample (with solar imagery)</a>
+        <a href="#about" class="notice-link" id="link-about">About this view</a>
+      </span>
     </p>
 
     <section class="banner banner-warn" id="coverage-banner" role="status" aria-live="polite" hidden>
@@ -66,12 +70,12 @@
     <!-- 1. Date bar -->
     <section class="panel datebar" aria-label="Date and layer controls">
       <div class="slot-nav">
-        <button type="button" class="btn btn-sm" id="btn-prev-slot" title="Previous available date" aria-label="Previous UTC slot">‹</button>
+        <button type="button" class="btn btn-sm" id="btn-prev-slot" title="Previous observation" aria-label="Previous observation">‹</button>
         <select id="select-day" class="slot-select day-select" aria-label="Select UTC day" hidden></select>
         <select id="select-slot" class="slot-select" aria-label="Select UTC timestamp slot">
           <option value="">Loading slots…</option>
         </select>
-        <button type="button" class="btn btn-sm" id="btn-next-slot" title="Next available date" aria-label="Next UTC slot">›</button>
+        <button type="button" class="btn btn-sm" id="btn-next-slot" title="Next observation" aria-label="Next observation">›</button>
         <label class="toggle-chip" id="wrap-detections-only" hidden title="Step through only slots with detected sunspots">
           <input type="checkbox" id="toggle-detections-only" />
           <span>Spots only</span>
@@ -81,11 +85,14 @@
       <div class="scrubber-row">
         <label for="slot-scrubber" class="sr-only">Scrub available UTC slots</label>
         <input type="range" id="slot-scrubber" min="0" max="0" value="0" aria-label="Scrub UTC slots" />
-        <span class="scrubber-readout" id="scrubber-readout">—</span>
+        <span class="scrubber-readout" id="scrubber-readout">-</span>
       </div>
 
       <div class="datebar-right">
-        <input type="datetime-local" id="input-utc-snap" class="utc-snap" step="60" title="Jump to nearest available UTC time" aria-label="Jump to nearest UTC timestamp" />
+        <label class="utc-snap-wrap" title="Jump to nearest available UTC time">
+          <span class="utc-tag">UTC</span>
+          <input type="datetime-local" id="input-utc-snap" class="utc-snap" step="60" aria-label="Jump to nearest UTC timestamp" />
+        </label>
         <div class="segmented" role="group" aria-label="SDO/HMI layer">
           <button type="button" class="seg-btn active" id="layer-continuum" data-source-id="18" aria-pressed="true">Continuum</button>
           <button type="button" class="seg-btn" id="layer-magnetogram" data-source-id="19" aria-pressed="false">Magnetogram</button>
@@ -93,26 +100,26 @@
         <details class="popover" id="layers-popover">
           <summary class="btn btn-sm" aria-label="Map layers">Layers ▾</summary>
           <div class="popover-body popover-right">
-            <p class="popover-title">Show on the disk</p>
+            <p class="popover-title">Show on the disc</p>
             <div class="overlay-toggles" role="group" aria-label="SVG overlay layers">
               <label class="toggle-row"><input type="checkbox" id="toggle-pins" checked /><span>Region pins</span></label>
               <label class="toggle-row"><input type="checkbox" id="toggle-labels" checked /><span>NOAA labels</span></label>
-              <label class="toggle-row"><input type="checkbox" id="toggle-boxes" checked /><span>Spot-centroid spread boxes</span></label>
-              <label class="toggle-row"><input type="checkbox" id="toggle-reticle" /><span>Disk grid</span></label>
+              <label class="toggle-row"><input type="checkbox" id="toggle-boxes" checked /><span>Region spread boxes</span></label>
+              <label class="toggle-row"><input type="checkbox" id="toggle-reticle" /><span>Disc grid</span></label>
             </div>
             <p class="popover-title popover-title-gap">Display</p>
             <div class="overlay-toggles" role="group" aria-label="Image display">
-              <label class="toggle-row" title="Spots form within about ±50° latitude, so the polar caps are trimmed to give the active belts more room"><input type="checkbox" id="toggle-crop" checked /><span>Trim polar caps</span></label>
-              <label class="toggle-row" title="Display-only colour map for the HMI continuum; data are unchanged"><input type="checkbox" id="toggle-tint" checked /><span>Solar colour (continuum)</span></label>
+              <label class="toggle-row" id="wrap-toggle-crop" title="Spots form within about ±50° latitude, so the polar caps are trimmed to give the active belts more room"><input type="checkbox" id="toggle-crop" checked /><span>Trim polar caps</span></label>
+              <label class="toggle-row" id="wrap-toggle-tint" title="Display-only colour map for the HMI continuum; data are unchanged"><input type="checkbox" id="toggle-tint" checked /><span>Solar colour (continuum)</span></label>
             </div>
           </div>
         </details>
       </div>
     </section>
 
-    <!-- 2. Full disk + active regions of the day -->
+    <!-- 2. Full disc + active regions of the observation -->
     <div class="explore-row">
-      <section class="panel viewer-panel" aria-label="Helioviewer solar disk overlay">
+      <section class="panel viewer-panel" aria-label="Helioviewer solar disc overlay">
         <div class="stage-wrap" id="stage-wrap">
           <div class="stage" id="solar-stage">
             <img id="hv-image" alt="SDO/HMI observation fetched live from Helioviewer v2" decoding="async" referrerpolicy="no-referrer" />
@@ -132,7 +139,7 @@
           <span class="legend-item"><i class="swatch swatch-pin"></i>Region</span>
           <span class="legend-item"><i class="swatch swatch-selected"></i>Selected</span>
           <span class="legend-item"><i class="swatch swatch-limb"></i>Near limb (μ &lt; 0.3)</span>
-          <span class="legend-item"><i class="swatch swatch-box"></i>Spot-centroid spread</span>
+          <span class="legend-item"><i class="swatch swatch-box"></i>Region spread</span>
           <span class="legend-hint">Hover a region for details · click to select</span>
         </div>
       </section>
@@ -142,9 +149,9 @@
           <div>
             <h2>Active regions</h2>
             <p class="panel-sub" id="summary-strip" aria-live="polite">
-              <span class="mono" id="stat-regions">—</span> regions ·
-              <span class="mono" id="stat-spots">—</span> spots ·
-              <span class="mono" id="stat-area">—</span>
+              <span class="mono" id="stat-regions">-</span> regions ·
+              <span class="mono" id="stat-spots">-</span> spots ·
+              <span class="mono" id="stat-area">-</span>
             </p>
           </div>
           <div class="panel-actions">
@@ -154,11 +161,11 @@
                 <form id="filter-form" class="filter-grid" autocomplete="off">
                   <div class="field">
                     <label for="filter-noaa">NOAA AR</label>
-                    <input type="text" id="filter-noaa" inputmode="numeric" placeholder="e.g. 13190" />
+                    <input type="text" id="filter-noaa" inputmode="numeric" placeholder="Any" />
                   </div>
                   <div class="field">
                     <label for="filter-harp">HARPNUM</label>
-                    <input type="text" id="filter-harp" inputmode="numeric" placeholder="e.g. 9012" />
+                    <input type="text" id="filter-harp" inputmode="numeric" placeholder="Any" />
                   </div>
                   <div class="field">
                     <label for="filter-min-area">Min area (MSH)</label>
@@ -167,7 +174,7 @@
                   <div class="field">
                     <label for="filter-scope">Show</label>
                     <select id="filter-scope">
-                      <option value="slot">This date only</option>
+                      <option value="slot">This observation only</option>
                       <option value="all">All matching dates</option>
                     </select>
                   </div>
@@ -180,8 +187,8 @@
                     <input type="date" id="filter-date-to" />
                   </div>
                   <div class="field field-checks">
-                    <label class="checkbox-label"><input type="checkbox" id="filter-hide-unsplit" /><span>Hide <code>unsplit</code></span></label>
-                    <label class="checkbox-label"><input type="checkbox" id="filter-hide-limb" /><span>Hide <code>near_limb</code></span></label>
+                    <label class="checkbox-label" title="Hide regions where at least one spot could not be split into umbra and penumbra"><input type="checkbox" id="filter-hide-unsplit" /><span>Hide <code>unsplit</code></span></label>
+                    <label class="checkbox-label" title="Hide regions close to the solar limb (cosine viewing angle μ < 0.3)"><input type="checkbox" id="filter-hide-limb" /><span>Hide <code>near_limb</code></span></label>
                   </div>
                   <div class="field field-buttons">
                     <button type="button" class="btn btn-sm" id="btn-clear-filters">Reset</button>
@@ -191,7 +198,7 @@
               </div>
             </details>
             <details class="popover" id="region-columns-popover">
-              <summary class="btn btn-sm">Columns <span class="badge" id="region-feature-count">—</span></summary>
+              <summary class="btn btn-sm">Columns <span class="badge" id="region-feature-count">-</span></summary>
               <div class="popover-body popover-right feature-panel" id="region-feature-panel" aria-label="Active region column selector">
                 <div class="feature-head">
                   <input type="search" id="region-feature-search" class="feature-search" placeholder="Search columns, e.g. flux, area, μ…" aria-label="Search active region columns" autocomplete="off" />
@@ -204,7 +211,7 @@
                 <div class="feature-groups" id="region-feature-groups">
                   <p class="feature-empty">Reading the active-region schema…</p>
                 </div>
-                <p class="feature-foot">Definitions in the <a href="../DATA_DICTIONARY/" target="_blank" rel="noopener">Data dictionary</a>. Magnetic quantities (*) are experimental. Saved in this browser.</p>
+                <p class="feature-foot">Definitions in the <a href="../DATA_DICTIONARY/" data-doc-path="DATA_DICTIONARY/" target="_blank" rel="noopener">Data dictionary ↗</a>. Magnetic quantities (*) are experimental. Saved in this browser.</p>
               </div>
             </details>
             <details class="popover" id="regions-download">
@@ -226,11 +233,11 @@
               </tr>
             </thead>
             <tbody id="regions-tbody">
-              <tr><td colspan="8" class="table-empty">Loading regions…</td></tr>
+              <tr><td colspan="2" class="table-empty">Loading regions…</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="panel-foot" id="table-hint">Click a row or a pin on the disk to open the region below.</p>
+        <p class="panel-foot" id="table-hint">Click a row or a pin on the disc to open the region below.</p>
       </section>
     </div>
 
@@ -239,8 +246,8 @@
       <div class="panel-head">
         <div>
           <span class="eyebrow">Selected region</span>
-          <h2 id="cutouts-title">—</h2>
-          <p class="panel-sub mono" id="cutouts-subtitle">Largest group is selected by default · click another region to change</p>
+          <h2 id="cutouts-title">-</h2>
+          <p class="panel-sub mono" id="cutouts-subtitle">Select an active region above to inspect its details</p>
         </div>
       </div>
       <div class="facts" id="region-facts"></div>
@@ -251,7 +258,7 @@
             <svg id="cutout-cont-svg" class="cutout-svg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet"></svg>
             <div class="cutout-msg" id="cutout-cont-msg">Loading…</div>
           </div>
-          <figcaption><span>Continuum · numbers are <span class="mono">spot_id</span></span> <span class="cap-meta mono" id="cutout-cont-meta">—</span></figcaption>
+          <figcaption><span id="cutout-cont-label">Continuum · numbers are <span class="mono">spot_id</span></span> <span class="cap-meta mono" id="cutout-cont-meta">-</span></figcaption>
         </figure>
         <figure class="cutout" id="cutout-mag">
           <div class="cutout-stage">
@@ -259,7 +266,7 @@
             <svg id="cutout-mag-svg" class="cutout-svg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet"></svg>
             <div class="cutout-msg" id="cutout-mag-msg">Loading…</div>
           </div>
-          <figcaption><span>Magnetogram · hover a spot to locate it</span> <span class="cap-meta mono" id="cutout-mag-meta">—</span></figcaption>
+          <figcaption><span id="cutout-mag-label">Magnetogram · hover a spot to locate it</span> <span class="cap-meta mono" id="cutout-mag-meta">-</span></figcaption>
         </figure>
       </div>
       <details class="more" id="detail-panel">
@@ -273,11 +280,11 @@
       <div class="panel-head">
         <div>
           <h2>Spots <span class="panel-count mono" id="spots-count"></span></h2>
-          <p class="panel-sub">Individual sunspots of the selected region · hover a row to find it on the cutouts</p>
+          <p class="panel-sub" id="spots-subtitle">Individual sunspots of the selected region · hover a row to find it on the cutouts</p>
         </div>
         <div class="panel-actions">
           <details class="popover" id="columns-popover">
-            <summary class="btn btn-sm">Columns <span class="badge" id="feature-count">—</span></summary>
+            <summary class="btn btn-sm">Columns <span class="badge" id="feature-count">-</span></summary>
             <div class="popover-body popover-right feature-panel" id="feature-panel" aria-label="Spot parameter selector">
               <div class="feature-head">
                 <input type="search" id="feature-search" class="feature-search" placeholder="Search columns, e.g. flux, area, μ…" aria-label="Search spot columns" autocomplete="off" />
@@ -290,7 +297,7 @@
               <div class="feature-groups" id="feature-groups">
                 <p class="feature-empty">Reading the spot shard schema…</p>
               </div>
-              <p class="feature-foot">Definitions in the <a href="../DATA_DICTIONARY/#measurement-rows" target="_blank" rel="noopener">Data dictionary</a>. Magnetic quantities (*) are experimental. Saved in this browser.</p>
+              <p class="feature-foot">Definitions in the <a href="../DATA_DICTIONARY/#measurement-rows" data-doc-path="DATA_DICTIONARY/#measurement-rows" target="_blank" rel="noopener">Data dictionary ↗</a>. Magnetic quantities (*) are experimental. Saved in this browser.</p>
             </div>
           </details>
           <button type="button" class="btn btn-sm" id="btn-export-spots" title="Download the spot table as CSV" disabled>↓ CSV</button>
@@ -302,7 +309,7 @@
             <tr><th class="num"><span class="no-upper mono">spot_id</span></th></tr>
           </thead>
           <tbody id="spots-tbody">
-            <tr><td colspan="12" class="table-empty">Select an active region to list its spots.</td></tr>
+            <tr><td colspan="1" class="table-empty">Select an active region to list its spots.</td></tr>
           </tbody>
         </table>
       </div>
@@ -315,28 +322,30 @@
         <div class="about-col">
           <h3>Dataset</h3>
           <p id="demo-banner" hidden><strong id="demo-banner-title">Prototype sample dataset</strong> <span id="demo-banner-text"></span></p>
+          <p class="mono small" id="meta-schema">-</p>
           <p>Spot rows come from the <code>ssc_spots</code> Parquet shard matching the selected time, filtered to <code>feature = 'whole_spot' AND obs_type = 'continuum'</code>.</p>
-          <p class="mono small" id="drilldown-note">—</p>
-          <p>Column definitions: <a href="../DATA_DICTIONARY/" target="_blank" rel="noopener noreferrer">Data Dictionary ↗</a></p>
+          <p class="mono small" id="drilldown-note">-</p>
+          <p class="small">Last region query: <span class="mono" id="stat-query">-</span>.</p>
+          <p>Column definitions: <a href="../DATA_DICTIONARY/" data-doc-path="DATA_DICTIONARY/" target="_blank" rel="noopener noreferrer">Data dictionary ↗</a></p>
         </div>
         <div class="about-col">
-          <h3>Full-disk frame</h3>
+          <h3>Full-disc frame</h3>
           <dl class="kv-list">
-            <dt>SSC exposure (UTC)</dt><dd id="meta-utc">—</dd>
+            <dt>SSC exposure (UTC)</dt><dd id="meta-utc">-</dd>
             <dt>View centre (″)</dt><dd id="meta-center">(0, 0)</dd>
-            <dt>Scale &amp; PNG</dt><dd id="meta-scale">2.42″/px · —</dd>
-            <dt>Frame check</dt><dd id="meta-closest">Nearest JP2 (CORS off)</dd>
+            <dt>Scale &amp; PNG</dt><dd id="meta-scale">2.42″/px · -</dd>
+            <dt>Frame check</dt><dd id="meta-closest">Nearest HMI image</dd>
           </dl>
         </div>
         <div class="about-col">
           <h3>How to read the images</h3>
-          <p>Helioviewer PNGs (SDO/HMI) are compressed display products for <strong>visual context only</strong>. The yellow continuum colour and the trimmed polar caps are display options (Layers menu) and do not change any data; never measure area, intensity or flux from them. Labels are SSC <code>whole_spot</code> centroids, not contours, rescaled by D☉/1 AU to match Helioviewer's 1 AU-normalised imagery.</p>
-          <p>Dashed boxes show the <strong>spot-centroid spread</strong> (<code>x/y_arcsec_min..max</code>), not outer penumbral contours. Quiet patches (<code>spots = 0</code>) have <code>NULL</code> geometry.</p>
+          <p>Helioviewer PNGs (SDO/HMI) are compressed display products for <strong>visual context only</strong>. The yellow continuum colour and the trimmed polar caps are display options (Layers menu) and do not change any data; never measure area, intensity or flux from them. Labels are SSC <code>whole_spot</code> centroids, not contours, rescaled by observer-Sun distance / 1 AU to match Helioviewer's 1 AU-normalised imagery.</p>
+          <p>Dashed boxes show the <strong>region spread</strong> (<code>x/y_arcsec_min..max</code>, spot-centroid bounds), not outer penumbral contours. Quiet patches (<code>spots = 0</code>) have <code>NULL</code> geometry.</p>
         </div>
         <div class="about-col">
           <h3>Caveats</h3>
           <p>All magnetic quantities are <strong>experimental</strong> parallel-ray estimates; compare only near disc centre (μ ≥ 0.8).</p>
-          <p>Browser queries read compact summaries and pruned shards. For multi-year analyses use Python or DuckDB locally via <strong>SQL / Python</strong> (top right). Last region query: <span class="mono" id="stat-query">—</span>.</p>
+          <p>Browser queries read compact summaries and pruned shards. For multi-year analyses use Python or DuckDB locally via <strong>SQL / Python</strong> (top right).</p>
         </div>
       </div>
     </details>
@@ -345,7 +354,7 @@
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-credits">
-        <span>Data: Sheffield Solar Catalog (SSC Schema 2.5) · <span id="footer-doi">DOI pending</span> · Observations courtesy of NASA/SDO and the HMI science team (JSOC) · Imagery via <a href="https://helioviewer.org/" target="_blank" rel="noopener noreferrer">Helioviewer Project</a>.</span>
+        <span><a href="../" data-doc-path="">Home</a> · <a href="../catalogue/" data-doc-path="catalogue/">Catalogue</a> · Data: Sheffield Solar Catalog (SSC Schema 2.5) · <span id="footer-doi">DOI pending</span> · Observations courtesy of NASA/SDO and the HMI science team (JSOC) · Imagery via <a href="https://helioviewer.org/" target="_blank" rel="noopener noreferrer">Helioviewer Project</a>.</span>
         <span>Pinned engine: <code>@duckdb/duckdb-wasm@1.32.0</code> · Source: <a href="https://github.com/gyengen/SheffieldSolarCatalog" target="_blank" rel="noopener noreferrer">gyengen/SheffieldSolarCatalog</a></span>
       </div>
     </div>
@@ -372,6 +381,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="./assets/app.js?v=2"></script>
+  <script type="module" src="./assets/app.js?v=3"></script>
 </body>
 </html>
