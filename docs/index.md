@@ -34,15 +34,6 @@ hide: [navigation, toc]
 </div>
 </figure>
 </div>
-<div class="frame hero-stats" role="region" aria-label="Published catalogue size">
-<div class="hero-stat-grid">
-<div class="hero-stat"><strong>1,200</strong><span>12-min slots</span><small>944 resolved</small></div>
-<div class="hero-stat"><strong>3</strong><span>Active regions</span><small>unique NOAA</small></div>
-<div class="hero-stat"><strong>76</strong><span>Spot detections</span><small>whole spot</small></div>
-<div class="hero-stat"><strong>25,768</strong><span>Data points</span><small>non-null values</small></div>
-</div>
-<div class="hero-stats-note"><a href="catalogue/">catalog-v0.1</a> preview · 11 to 20 May 2010 UTC · updated with each catalogue release</div>
-</div>
 </section>
 <section class="frame observation" id="overview">
 <div class="eyebrow">Overview</div>
