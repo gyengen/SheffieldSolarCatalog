@@ -1,5 +1,13 @@
 # Changes
 
+## 0.4.4 · 30 December 2026
+
+- **Backward-compatible checkpoint resume across `0.4.1`, `0.4.2`, and `0.4.3`:**
+  - Allow `Progress.initialize()` (`resume=True`) to resume existing `.ssc/index.sqlite` checkpoints started under `0.4.1`, `0.4.2`, or `0.4.3` when **every** scientific and input setting matches identically (`start_utc`, `end_utc`, `cadence`, `data_dir`, `device`, `formats`, `columns`, `include_regions`, `full_disk`, `quality`, `source`, `extrapolation`, `harp_tolerance_minutes`).
+  - Record exact per-segment transition provenance (`software_version`, `source_sha256`, and `resumed_from: {version, source_sha256}`) inside `segments.environment` so mixed-version runs remain transparently documented in `catalog_metadata.json`.
+  - Keep strict rejection for any changed scientific/input setting, unknown versions, modified source trees on the same version, `resume=False`, and `ssc.load_config()` single-snapshot replay (`ssc/publication.py`).
+  - Add `test_compatible_patch_resume_records_provenance` to `tests/reliability/test_streaming_and_recovery.py` (registered in `ssc/verification/metadata.json`).
+
 ## 0.4.3 · 29 December 2026
 
 - **Built-in enriched active-region table (`regions_enriched`):**

@@ -231,7 +231,7 @@
     "title": "Reproducibility and operational reliability",
     "method": "Exercise replay, invalid settings, interruption, recovery and model integrity using isolated temporary files.",
     "criterion": "The expected result was preserved or the unsafe operation was rejected.",
-    "count": 59,
+    "count": 60,
     "cases": {
       "test_bad_options": "Reject invalid processing options before processing",
       "test_plan": "Check the processing plan before acquisition",
@@ -276,7 +276,8 @@
       "test_jsoc_poll_retries_transient_timeout": "Retry transient JSOC polling timeouts within the configured deadline",
       "test_resume_retries_only_missing_series": "Re-export only the JSOC series missing from a resumed slot",
       "test_download_files_series_subset": "Export only the requested JSOC series and keep skipped series empty",
-      "test_jsoc_poll_retries_empty_json_only": "Retry empty-JSON and connection-reset JSOC polling errors but not real export errors"
+      "test_jsoc_poll_retries_empty_json_only": "Retry empty-JSON and connection-reset JSOC polling errors but not real export errors",
+      "test_compatible_patch_resume_records_provenance": "Resume verified science-compatible 0.4.1/0.4.2/0.4.3 checkpoints while recording segment provenance"
     },
     "criteria": {
       "test_bad_options": "Invalid processing options must be rejected before starting a run.",
@@ -322,7 +323,8 @@
       "test_jsoc_poll_retries_transient_timeout": "Transient URLError/TimeoutError and HTTP 429/5xx polling errors must retry until the export deadline, while 4xx errors fail immediately and persistent timeouts raise TimeoutError.",
       "test_resume_retries_only_missing_series": "On resume, a slot missing only HARP must request series=('harp',), missing magnetogram and HARP must request both, and missing continuum must request all three; batches.queries must record only the requested series.",
       "test_download_files_series_subset": "series=('harp',) must issue exactly one HARP export and return empty continuum and magnetogram lists; unknown or empty series must raise ValueError before any export.",
-      "test_jsoc_poll_retries_empty_json_only": "DrmsExportError wrapping an empty/non-JSON response and ConnectionResetError must retry; any other DrmsExportError (e.g. bad recordset, status=4) must raise immediately."
+      "test_jsoc_poll_retries_empty_json_only": "DrmsExportError wrapping an empty/non-JSON response and ConnectionResetError must retry; any other DrmsExportError (e.g. bad recordset, status=4) must raise immediately.",
+      "test_compatible_patch_resume_records_provenance": "Resuming 0.4.1/0.4.2/0.4.3 checkpoints on 0.4.4 must succeed only when all scientific/input settings match, record resumed_from on segments.environment, and still reject changed settings, resume=False, unknown versions, and modified source trees on the same version."
     }
   }
 }
