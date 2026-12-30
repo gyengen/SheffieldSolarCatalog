@@ -142,7 +142,7 @@ body[data-md-color-primary] { --md-primary-fg-color: #0c607a; --md-accent-fg-col
   .views button {font-size:13px;padding:8px}
 }
 @media(max-width:600px){.routes{grid-template-columns:1fr;gap:16px}.ssc-home .routes a{padding:14px 0 0}.routes strong{font-size:19px}}
-@media(max-width:440px){.scope figcaption,.release{font-size:10px;letter-spacing:0}.ssc-home .routes a{text-decoration:none}.ssc-home .spot-scope{transform:scale(0.74)}.ssc-home .ar-tag{font-size:7px;padding:1px 2.5px}}
+@media(max-width:440px){.scope figcaption,.release{font-size:10px;letter-spacing:0}.intro .eyebrow{font-size:10px;letter-spacing:.08em;white-space:nowrap}.intro .eyebrow span{width:18px;margin-right:6px}.ssc-home .routes a{text-decoration:none}.ssc-home .spot-scope{transform:scale(0.74)}.ssc-home .ar-tag{font-size:7px;padding:1px 2.5px}}
 @media(max-width:510px) {
   .views {display:grid;grid-template-columns:repeat(3,1fr);width:100%;text-align:center;gap:3px}
   .views button {min-height:40px;padding:10px 4px;font-size:14px}

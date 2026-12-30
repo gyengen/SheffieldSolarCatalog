@@ -7,7 +7,7 @@ hide: [navigation, toc]
 <section class="sunrise">
 <div class="frame intro">
 <div class="welcome">
-<div class="eyebrow"><span></span> Solar physics &nbsp; / &nbsp; Explorer · Catalogue · Software</div>
+<div class="eyebrow"><span></span> Explorer · Catalogue · Software</div>
 <h1>Sheffield<br>Solar Catalog</h1>
 <p>Measure sunspot positions, shapes, brightness and magnetic flux from SDO/HMI observations. Trace each result back to its image and mask.</p>
 <div class="actions"><a class="primary" href="start/">Get started <span aria-hidden="true">→</span></a><a href="explorer/">Explore catalogue</a></div>
