@@ -4478,7 +4478,7 @@
 <ul>
 <li><strong><code>csv</code></strong> — writes <code>catalog.csv</code> (feature rows), <code>regions.csv</code> and <code>regions_enriched.csv</code> (when <code>include_regions=True</code>), and <code>magnetic_structure.csv</code>, <code>potential_field.csv</code>, <code>decay_index.csv</code> (when <code>extrapolation</code> is enabled). Distribute <code>catalog_metadata.json</code> alongside CSV files to retain field definitions and provenance.</li>
 <li><strong><code>sqlite</code></strong> — writes <code>catalog.sqlite</code> containing <code>spots</code>, <code>coverage</code>, <code>metadata</code>, a continuum-only <code>features</code> view, <code>regions</code> and <code>regions_enriched</code> (when <code>include_regions=True</code>), and the three model tables (when <code>extrapolation</code> is enabled). <em>(Non-streaming <code>Catalog.save()</code> writes <code>spots</code>, <code>regions</code>, and <code>regions_enriched</code>.)</em></li>
-<li><strong><code>parquet</code></strong> — writes compressed <code>catalog.parquet</code>, <code>regions.parquet</code>, <code>regions_enriched.parquet</code>, and optional model Parquet tables with UTC timestamps (requires <code>pyarrow</code>: <code>pip install pyarrow</code>).</li>
+<li><strong><code>parquet</code></strong>: writes compressed <code>catalog.parquet</code>, <code>regions.parquet</code>, <code>regions_enriched.parquet</code>, and optional model Parquet tables with UTC timestamps (requires <code>pyarrow</code>: <code>pip install "sheffield-solar-catalog[parquet]"</code>).</li>
 <li><strong><code>fits</code></strong> — writes per-region prepared continuum and magnetogram FITS cutouts with <code>UMBRA</code>, <code>WHOLE_SPOT</code>, <code>PENUMBRA_ONLY</code>, <code>LAT</code>, and <code>LON</code> extensions.</li>
 <li><strong><code>png</code> / <code>pdf</code></strong> — renders annotated region cutouts with whole-spot and umbral contours (plus full-disc overviews when <code>full_disk=True</code>).</li>
 <li><strong><code>html</code></strong> — creates a self-contained <code>report.html</code> summary with coverage, plots, and bounded preview tables (up to 500 regional records, 200 measurement rows, 100 flagged/missing slots, and 20 illustrated regions).</li>
@@ -4489,10 +4489,10 @@
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── regions.csv / regions.parquet                   # Compact regional summary table (when include_regions=True)
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>├── regions_enriched.csv / regions_enriched.parquet # 28-column enriched group table (when include_regions=True)
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>├── catalog.sqlite                                  # Queryable SQLite export (when sqlite selected)
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>├── report.html                   # Standalone HTML summary (when html selected)
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>├── magnetic_structure.csv        # Optional model tables (when extrapolation enabled)
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>├── potential_field.csv
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>├── decay_index.csv
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>├── report.html                                     # Standalone HTML summary (when html selected)
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>├── magnetic_structure.csv / .parquet               # Optional model tables (when extrapolation enabled)
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>├── potential_field.csv / .parquet
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>├── decay_index.csv / .parquet
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>├── catalog_metadata.json         # Full manifest: definitions, coverage, SHA-256 digests
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>├── run_config.json               # Portable recipe for ssc.load_config() / ssc replay
 </span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>├── METHODS.md                    # Auto-generated plain-text methods summary
@@ -4502,6 +4502,7 @@
 </span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    └── index.sqlite              # Internal streaming index used by ssc.open_catalog() and resume
 </span></code></pre></div>
 <p>Keep the hidden <code>.ssc/</code> directory and raw FITS inputs (<code>data_dir</code>) with the run if you plan to reopen, resume, re-export, plot cutouts, or verify the catalogue later.</p>
+<p><em>(Note: <code>ssc.run()</code> does not write <code>coverage.parquet</code> automatically. Coverage is stored inside <code>catalog.coverage()</code>, <code>catalog_metadata.json</code>, and the SQLite <code>coverage</code> table; published catalogue releases export it explicitly as <code>coverage.parquet</code>.)</em></p>
 
 
 

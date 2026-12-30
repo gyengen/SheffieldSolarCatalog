@@ -3645,7 +3645,7 @@
 <li><strong>Manifest and integrity:</strong> Required metadata present, every listed file exists, exact <code>bytes</code> and <code>sha256</code> match, and no stray unlisted <code>.parquet</code> files sit in the release directory.</li>
 <li><strong>Parquet format and schema:</strong> <code>zstd</code> compression, required <code>Schema 2.5</code> columns and Arrow types (<code>timestamp[us, tz=UTC]</code> for <code>time</code>), and zero nulls in core ID columns (<code>spot_key</code>, <code>feature_id</code>, <code>time</code>, <code>noaa</code>, <code>harpnum</code>, <code>obs_type</code>, <code>feature</code>).</li>
 <li><strong>Ordering, uniqueness, and repository limits:</strong> Non-decreasing <code>time</code> within and across consecutive shards, zero duplicate <code>spot_key</code> values (optional <code>--skip-dup-keys</code> for low-RAM checks), every shard <code>&lt; 2 GiB</code> (GitHub Releases cap), and total archive size/count within Zenodo's <code>50 GB / 100 files</code> limit.</li>
-<li><strong>Coverage and physical sanity:</strong> Non-negative <code>area_msh</code>, <code>lat_deg ∈ [-90, 90]</code>, <code>lon_deg ∈ [0, 360)</code>, <code>mu ∈ [0, 1]</code>, and (in <code>--strict-release</code> mode) zero <code>pending</code> rows in <code>coverage.parquet</code> and complete slot coverage when <code>--cadence-min</code> is given.</li>
+<li><strong>Coverage and physical sanity:</strong> Non-negative <code>area_msh</code>, <code>lat_deg ∈ [-90, 90]</code>, <code>lon_deg ∈ [0, 360)</code>, <code>mu ∈ [0, 1]</code>, uniform slot cadence whenever <code>--cadence-min</code> is supplied, and (in <code>--strict-release</code> mode) zero <code>pending</code> rows in <code>coverage.parquet</code>, a finalised Zenodo DOI, and <code>is_demo = false</code>.</li>
 <li><strong>Version and diff check:</strong> Asserts <code>catalogue_version</code> matches <code>--expected-version</code>, and diffs checksums against a previous <code>manifest.json</code> when supplied.</li>
 </ol>
 <p><em>(Exit code <code>0</code> means all checks passed; non-zero means at least one check failed.)</em></p>
@@ -3667,7 +3667,7 @@
 <tr>
 <td><code>catalog-v1.0</code></td>
 <td><em>In production</em></td>
-<td>Initial 16.6-year, 12-minute SDO/HMI release (May 2010 – December 2026).</td>
+<td>Initial 16.6-year, 12-minute SDO/HMI release (May 2010 – November 2026; exclusive end <code>2026-12-01</code>).</td>
 </tr>
 </tbody>
 </table>

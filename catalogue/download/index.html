@@ -3588,6 +3588,7 @@
 <li><strong>GitHub Releases <em>(convenient mirror)</em></strong> — attached to a dedicated <strong><code>catalog-vX.Y</code></strong> release tag inside this repository (kept separate from <code>vX.Y.Z</code> software releases).</li>
 </ol>
 <h3 id="available-preview-catalog-v01">Available preview (<code>catalog-v0.1</code>)<a class="headerlink" href="#available-preview-catalog-v01" title="Permanent link">&para;</a></h3>
+<p>Download directly from <a href="https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/catalog-v0.1"><code>catalog-v0.1</code> on GitHub Releases</a> (includes <code>ssc_spots_0000.parquet</code>, <code>regions.parquet</code>, <code>regions_enriched.parquet</code>, <code>coverage.parquet</code>, and <code>manifest.json</code>), or via the <code>gh</code> CLI:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Download the first real 12-min preview chunk (2010-05-11 -&gt; 2010-05-21 UTC, 0.15 MiB)</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>gh<span class="w"> </span>release<span class="w"> </span>download<span class="w"> </span>catalog-v0.1<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>--repo<span class="w"> </span>gyengen/SheffieldSolarCatalog<span class="w"> </span><span class="se">\</span>
@@ -3600,13 +3601,13 @@
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span>--dir<span class="w"> </span>./ssc_catalog_v1.0
 </span></code></pre></div>
 <h2 id="verify-your-download">Verify your download<a class="headerlink" href="#verify-your-download" title="Permanent link">&para;</a></h2>
-<p>Check every downloaded file against the SHA-256 digests recorded in <code>manifest.json</code> (or run the automated validator described in <a href="../versioning/">4. Versioning and release checks</a>):</p>
+<p>Check every downloaded file against the SHA-256 digests recorded in <code>manifest.json</code>. From a local clone of this repository (with <code>pyarrow</code> installed via <code>pip install pyarrow</code>), run the automated validator described in <a href="../versioning/">4. Versioning and release checks</a>:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python3<span class="w"> </span>explorer/scripts/verify_catalogue.py<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span>--dir<span class="w"> </span>./ssc_catalog_v0.1<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span>--expected-version<span class="w"> </span>catalog-v0.1<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span>--cadence-min<span class="w"> </span><span class="m">12</span>
 </span></code></pre></div>
-<p><em>(Add <code>--strict-release</code> for finalised <code>catalog-v1.0</code> releases with a published Zenodo DOI. You can also check individual checksums directly with <code>sha256sum</code> on Linux or <code>shasum -a 256</code> on macOS.)</em></p>
+<p><em>(Add <code>--strict-release</code> for finalised <code>catalog-v1.0</code> releases with a published Zenodo DOI. Without cloning the repository, you can check individual file checksums directly against <code>manifest.json</code> using <code>sha256sum</code> on Linux or <code>shasum -a 256</code> on macOS.)</em></p>
 
 
 

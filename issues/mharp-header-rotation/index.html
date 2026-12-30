@@ -3516,17 +3516,17 @@
 <h1 id="4-early-mission-hmi-harp-header-rotation-mismatch">4. Early-mission HMI HARP header rotation mismatch<a class="headerlink" href="#4-early-mission-hmi-harp-header-rotation-mismatch" title="Permanent link">&para;</a></h1>
 <p><strong>Upstream data issue</strong> · Observed in JSOC <code>hmi.Mharp_720s</code> (2010–2012)</p>
 <p>Some early-mission <strong>2010–2012</strong> active-region files from Stanford JSOC (<code>hmi.Mharp_720s</code>) contain an internal <strong><code>0.069°</code> rotation mismatch</strong> in their header metadata. This is <strong>not</strong> a flipped (180°) image—it is a small, fixed discrepancy between the reported rotation angle (<code>CROTA2</code>) and the sky position of the patch corner (<code>CRVAL1/2</code>).</p>
-<p>When an active region sits more than ~415 pixels from disc centre, this mismatch pushes SSC's alignment safety check past <strong><code>0.5</code> pixels</strong> (<code>AlignmentError: inconsistent HARP origin</code>). Rather than risking a misregistered mask, SSC <strong>marks the slot as <code>failed</code> in <code>coverage.parquet</code></strong> and moves on.</p>
+<p>When an active region sits more than ~415 pixels from disc centre, this mismatch pushes SSC's alignment safety check past <strong><code>0.5</code> pixels</strong> (<code>AlignmentError: inconsistent HARP origin</code>). Rather than risking a misregistered mask, SSC <strong>marks the slot as <code>failed</code> in <code>catalog.coverage()</code></strong> (exported as <code>coverage.parquet</code> in published catalogue releases) and moves on.</p>
 <h2 id="why-ssc-flags-these-frames-as-failed">Why SSC flags these frames as failed<a class="headerlink" href="#why-ssc-flags-these-frames-as-failed" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>What likely broke upstream:</strong> On consecutive 12-minute frames of the same region (for example <code>HARP 1</code> on 11 May 2010 and mid-disk <code>HARP 195</code> on 28 September 2010), the patch's pixel corners and <code>CROTA2</code> moved smoothly while <code>CRVAL1/2</code> suddenly jumped by <code>0.9–2.3 px</code> and <code>LON_MIN</code> became <code>NaN</code>. That points to a stale <code>CRVAL1/2</code> header value rather than a shifted bitmap.</li>
+<li><strong>What likely broke upstream:</strong> On consecutive 12-minute frames of the same region (for example NOAA-numbered <code>HARP 1</code> on 11 May 2010, and unnumbered <code>HARP 195</code> observed during the upstream JSOC header check on 28 September 2010), the patch's pixel corners and <code>CROTA2</code> moved smoothly while <code>CRVAL1/2</code> suddenly jumped by <code>0.9–2.3 px</code> and <code>LON_MIN</code> became <code>NaN</code>. That points to a stale <code>CRVAL1/2</code> header value rather than a shifted bitmap. <em>(SSC skips unnumbered HARPs before <code>align_harp()</code>, so only NOAA-numbered HARPs raise <code>AlignmentError</code> during SSC runs.)</em></li>
 <li><strong>Maximum possible position shift:</strong> <strong><code>~0 px</code></strong> if only <code>CRVAL1/2</code> is stale, or at most <strong><code>~2.3 px</code> (<code>~1.15″</code>, <code>~830 km</code>)</strong> near the solar limb if <code>CROTA2</code> were wrong.</li>
 <li><strong>Why we still reject them:</strong> We have not yet verified the alignment directly against continuum sunspot pixels inside the downloaded images, so SSC keeps its strict <code>0.5 px</code> safeguard unchanged.</li>
 </ul>
 <h2 id="how-common-it-is">How common it is<a class="headerlink" href="#how-common-it-is" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Only seen in 2010–2012:</strong> In a spot check of 77 read-only JSOC frames across May 2010–December 2026 (3 timed out), mismatches appeared <strong>only in 2010–2012</strong> (<code>6 / 346</code> patches, <code>1.7%</code>; <strong><code>0 / 571</code></strong> across 2013–2026). Every affected row in the sample also had <code>LON_MIN = NaN</code>, though <code>98</code> normal 2010–2012 patches had <code>LON_MIN = NaN</code> without any rotation error.</li>
-<li><strong>Observed in real 2010–2011 processing:</strong> Across the first <code>7,611</code> active-region slots processed in our 12-minute catalogue run, <strong><code>607</code> slots (<code>8.0%</code>)</strong> failed due to <code>AlignmentError</code>—and no other unexpected errors occurred. <em>(The exact full-mission count will be recorded in <code>coverage.parquet</code> once the run finishes.)</em></li>
+<li><strong>Observed in real 2010–2011 processing:</strong> Across the first <code>7,611</code> active-region slots processed in our 12-minute catalogue run, <strong><code>607</code> slots (<code>8.0%</code>)</strong> failed due to <code>AlignmentError</code>, and no other unexpected errors occurred. <em>(The exact full-mission count will be recorded in <code>catalog.coverage()</code> and <code>coverage.parquet</code> once the run finishes.)</em></li>
 <li><strong>Published notes:</strong> Web searches on 27 December 2026 found no JSOC erratum or published note documenting this exact <code>0.069°</code> mismatch.</li>
 </ul>
 <table>
@@ -3552,7 +3552,7 @@
 <td style="text-align: right;"><code>2.25–2.26</code></td>
 </tr>
 <tr>
-<td><code>HARP 195</code> (unnumbered)</td>
+<td><code>HARP 195</code> (unnumbered, upstream check only)</td>
 <td><code>2010-09-28 07:36</code></td>
 <td style="text-align: right;"><code>+0.0691</code></td>
 <td style="text-align: right;"><code>0.88</code></td>

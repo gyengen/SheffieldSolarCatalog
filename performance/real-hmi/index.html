@@ -3632,7 +3632,7 @@
 </tr>
 </tbody>
 </table>
-<p><em>The two indented steps run inside <code>segmentation</code>—do not add them on top of the subtotal.</em></p>
+<p><em>The two indented steps run inside <code>segmentation</code>: do not add them on top of the subtotal. The remaining <code>16.8 s</code> (<code>0.7 s/obs</code>) inside <code>segmentation</code> covers post-inference HARP bitmap alignment, submap extraction, connected-component labelling, and K-means umbral splitting (<code>ssc/pipeline.py</code>).</em></p>
 <p><strong>Main takeaway:</strong> On CPU, the neural network alone takes about <strong>46.5 seconds per image</strong> (roughly <strong>three-quarters of compute time</strong>), regardless of how many sunspots are on the disc. During long multi-year runs directly from JSOC, however, remote download limits can still set the overall pace (see <a href="../../issues/jsoc-export-limits/">5. JSOC bulk export limits and polling reliability</a>).</p>
 <h2 id="disk-space-24-active-sun-observations">Disk space (24 active-Sun observations)<a class="headerlink" href="#disk-space-24-active-sun-observations" title="Permanent link">&para;</a></h2>
 <table>

@@ -3599,6 +3599,9 @@
 </tr>
 </tbody>
 </table>
+<blockquote>
+<p><strong>Current suite (<code>0.4.4</code>, 188 cases):</strong> Patch releases <code>0.4.1</code>–<code>0.4.4</code> added 14 automated tests with no changes to scientific algorithms (<code>measurements</code>: <code>24 → 25</code> for <code>regions_enriched</code>; <code>reliability</code>: <code>47 → 60</code> for <code>url-tar</code>, <code>batch_size</code>, per-series retries, and compatible patch resume). The <code>0.4.0rc1</code> table and linked artefacts above remain the last full clean-wheel snapshot; CI runs all 188 cases on every pull request and release, and the full clean-wheel artefacts will be refreshed on the next minor release.</p>
+</blockquote>
 <h2 id="interpretation">Interpretation<a class="headerlink" href="#interpretation" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Offline + CPU PyTorch, PyArrow &amp; pinned weights (<code>160</code> passed, <code>14</code> skipped; <code>189</code> recorded measurements):</strong> Ran with <code>torch 2.16.0+cpu</code>, <code>pyarrow 27.0.0</code>, and the published U-Net checkpoint (which passed SHA-256 verification, strict loading, and CPU forward-pass checks). The 14 skips were strictly environmental or offline scope: <strong>7</strong> JSOC network acquisition stages (<code>--offline</code>), <strong>4</strong> full-disc 19-file HMI FITS slot checks (require <code>--data-dir</code> or live JSOC acquisition), and <strong>3</strong> CUDA checks on a CPU-only machine. On the same installed wheel, <code>ssc example</code> → <code>ssc verify</code> → <code>ssc replay</code> → <code>ssc verify</code> passed all 12 archive checks with zero errors.</li>

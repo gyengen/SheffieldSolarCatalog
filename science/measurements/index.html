@@ -3592,7 +3592,7 @@
 
 
 <h1 id="3-area-coordinates-and-magnetic-flux">3. Area, coordinates, and magnetic flux<a class="headerlink" href="#3-area-coordinates-and-magnetic-flux" title="Permanent link">&para;</a></h1>
-<p>Once the continuum image, magnetogram, and HARP bitmaps are aligned and segmented, SSC corrects continuum limb darkening and computes heliographic coordinates, surface areas, and radial magnetic field estimates.</p>
+<p>SSC rotates the continuum image and magnetogram north up, corrects continuum limb darkening, and checks their grid alignment before running whole-spot segmentation and HARP bitmap alignment. From the resulting masks it then computes heliographic coordinates, surface areas, and experimental radial magnetic field estimates.</p>
 <h2 id="prepare-a-common-image-grid">Prepare a common image grid<a class="headerlink" href="#prepare-a-common-image-grid" title="Permanent link">&para;</a></h2>
 <p>SSC rotates each image north up and checks grid alignment (see <a href="../../ALIGNMENT/">1. Image alignment and HARP membership</a>). Array indices use <code>[y, x]</code> (row, column), whereas the World Coordinate System (WCS) expects pixel coordinates in <code>(x, y)</code> order. SSC transforms each mask's unweighted pixel centroid to helioprojective coordinates and then to Stonyhurst heliographic latitude and longitude. Alignment checks do not compensate for solar rotation between exposures.</p>
 <h3 id="correct-limb-darkening">Correct limb darkening<a class="headerlink" href="#correct-limb-darkening" title="Permanent link">&para;</a></h3>

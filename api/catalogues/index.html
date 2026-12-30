@@ -4818,7 +4818,7 @@
 <pre><code>ssc.Catalog(groups, model_info=None, *, strict=False)</code></pre>
 </details>
 
-<p>Use <a href="../data/#ssc.contour">contour</a> (or <code>run(..., streaming=False)</code>) for in-memory analysis. <code>Catalog</code> supports indexing, iteration, <code>spots()</code>, <code>umbrae()</code>, <code>regions()</code>, <code>measure()</code>, <code>plot_evolution()</code>, <code>extrapolate()</code>, and <code>save()</code>.</p>
+<p>Use <a href="../data/#ssc.contour">contour</a> (or <code>run(..., streaming=False)</code>) for in-memory analysis. <code>Catalog</code> supports indexing, iteration, <code>spots()</code>, <code>umbrae()</code>, <code>regions()</code>, <code>regions_enriched()</code>, <code>measure()</code>, <code>plot_evolution()</code>, <code>extrapolate()</code>, and <code>save()</code>.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">saved</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="s2">"first-example"</span><span class="p">)</span>
@@ -5250,7 +5250,7 @@
 <pre><code>ssc.CatalogIndex(out_dir, *, noaa=None, time=None)</code></pre>
 </details>
 
-<p>Use <a href="#ssc.open_catalog">open_catalog</a> (or <code>run()</code>) to obtain a disk-backed index. Filter with <code>select(noaa=..., time=...)</code> before calling <code>spots()</code>, <code>umbrae()</code>, <code>regions()</code>, <code>measure()</code>, <code>export()</code>, or <code>extrapolate()</code>. This example selects NOAA 13354 from <a href="../../start/online/">4. Online example</a>.</p>
+<p>Use <a href="#ssc.open_catalog">open_catalog</a> (or <code>run()</code>) to obtain a disk-backed index. Filter with <code>select(noaa=..., time=...)</code> before calling <code>spots()</code>, <code>umbrae()</code>, <code>regions()</code>, <code>regions_enriched()</code>, <code>measure()</code>, <code>export()</code>, or <code>extrapolate()</code>. This example selects NOAA 13354 from <a href="../../start/online/">4. Online example</a>.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">region</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="s2">"july"</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">noaa</span><span class="o">=</span><span class="mi">13354</span><span class="p">)</span>

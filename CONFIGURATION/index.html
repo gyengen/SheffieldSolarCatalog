@@ -3606,7 +3606,7 @@
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">ssc</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>   <span class="c1"># remove one saved override</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">ssc</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="n">reset</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>    <span class="c1"># delete the saved preferences file</span>
 </span></code></pre></div>
-<p>Saved preferences are stored in your user configuration directory (<code>config.json</code> under the platform config path returned by <code>platformdirs.user_config_path("ssc")</code>, or the path set in <code>SSC_CONFIG_FILE</code>). Setting <code>formats</code> to include <code>"parquet"</code> requires <code>pyarrow</code> to be installed (<code>pip install pyarrow</code>).</p>
+<p>Saved preferences are stored in your user configuration directory (<code>config.json</code> under the platform config path returned by <code>platformdirs.user_config_path("ssc")</code>, or the path set in <code>SSC_CONFIG_FILE</code>). Setting <code>formats</code> to include <code>"parquet"</code> requires <code>pyarrow</code> to be installed (<code>pip install "sheffield-solar-catalog[parquet]"</code>).</p>
 <h2 id="2-precedence-rules">2. Precedence rules<a class="headerlink" href="#2-precedence-rules" title="Permanent link">&para;</a></h2>
 <p>When SSC resolves a setting, higher-priority sources override lower ones:</p>
 <ol>
@@ -3669,7 +3669,7 @@
 <td><code>formats</code></td>
 <td><code>["csv", "png"]</code></td>
 <td>Any non-empty subset of <code>"csv"</code>, <code>"sqlite"</code>, <code>"parquet"</code>, <code>"fits"</code>, <code>"png"</code>, <code>"pdf"</code>, <code>"html"</code></td>
-<td>Default export formats for runs.</td>
+<td>Default export formats for runs (empty <code>()</code> is allowed per run in <code>ssc.plan()</code>/<code>ssc.run()</code>, not in saved preferences).</td>
 </tr>
 <tr>
 <td><code>columns</code></td>
@@ -3681,7 +3681,7 @@
 <td><code>progress</code></td>
 <td><code>True</code></td>
 <td><code>True</code> or <code>False</code></td>
-<td>Show or hide the streaming progress bar.</td>
+<td>Show or hide the streaming progress bar (in <code>ssc.plan()</code>/<code>ssc.run()</code>, <code>None</code> auto-detects interactive terminals).</td>
 </tr>
 <tr>
 <td><code>resume</code></td>
@@ -3745,6 +3745,10 @@
 <tr>
 <td><code>SSC_TEST_DATA</code></td>
 <td>Points <code>ssc self-test</code> and <code>pytest -m external_hmi</code> to a local single-slot HMI FITS directory.</td>
+</tr>
+<tr>
+<td><code>SSC_BENCHMARK_DATA</code></td>
+<td>Points <code>benchmarks/hmi_preprocessing.py</code> to a local single-slot HMI FITS directory.</td>
 </tr>
 </tbody>
 </table>
