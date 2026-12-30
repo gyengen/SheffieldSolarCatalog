@@ -20,6 +20,8 @@ Once released, the exact same verified shards and `manifest.json` will be publis
 
 ### Available preview (`catalog-v0.1`)
 
+Download directly from [`catalog-v0.1` on GitHub Releases](https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/catalog-v0.1) (includes `ssc_spots_0000.parquet`, `regions.parquet`, `regions_enriched.parquet`, `coverage.parquet`, and `manifest.json`), or via the `gh` CLI:
+
 ```bash
 # Download the first real 12-min preview chunk (2010-05-11 -> 2010-05-21 UTC, 0.15 MiB)
 gh release download catalog-v0.1 \
@@ -39,7 +41,7 @@ gh release download catalog-v1.0 \
 
 ## Verify your download
 
-Check every downloaded file against the SHA-256 digests recorded in `manifest.json` (or run the automated validator described in [4. Versioning and release checks](versioning.md)):
+Check every downloaded file against the SHA-256 digests recorded in `manifest.json`. From a local clone of this repository (with `pyarrow` installed via `pip install pyarrow`), run the automated validator described in [4. Versioning and release checks](versioning.md):
 
 ```bash
 python3 explorer/scripts/verify_catalogue.py \
@@ -48,7 +50,7 @@ python3 explorer/scripts/verify_catalogue.py \
   --cadence-min 12
 ```
 
-*(Add `--strict-release` for finalised `catalog-v1.0` releases with a published Zenodo DOI. You can also check individual checksums directly with `sha256sum` on Linux or `shasum -a 256` on macOS.)*
+*(Add `--strict-release` for finalised `catalog-v1.0` releases with a published Zenodo DOI. Without cloning the repository, you can check individual file checksums directly against `manifest.json` using `sha256sum` on Linux or `shasum -a 256` on macOS.)*
 
 ---
 

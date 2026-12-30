@@ -1,6 +1,6 @@
 # About the Sheffield Solar Catalog
 
-The Sheffield Solar Catalog (SSC) is an open-source research Python library developed at the University of Sheffield for building reproducible sunspot catalogues from observations made by the Helioseismic and Magnetic Imager (HMI) aboard NASA's Solar Dynamics Observatory (SDO).
+The Sheffield Solar Catalog (SSC) is an open-source research project developed at the University of Sheffield that publishes a shared SDO/HMI sunspot catalogue, an interactive browser Explorer, and an open-source Python library for building reproducible sunspot catalogues from observations made by the Helioseismic and Magnetic Imager (HMI) aboard NASA's Solar Dynamics Observatory (SDO).
 
 A spot count alone cannot show where a boundary was drawn, which umbrae share a parent, or how an incomplete observation affected a result. SSC keeps masks, observation identifiers, and measurement definitions together so researchers can inspect and reproduce every step.
 
@@ -16,7 +16,7 @@ A spot count alone cannot show where a boundary was drawn, which umbrae share a 
 
 ## Versioning
 
-SSC uses semantic release numbering with Python-compatible PEP 440 pre-release and development suffixes. Minor versions identify substantial improvements, patch versions identify compatible fixes, `.devN` identifies development snapshots, and `aN`/`bN`/`rcN` identify pre-release candidates towards a formal release. Before 1.0, incompatible API or catalogue schema changes are identified through minor version increases and documented explicitly. See the [versioning policy](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md#versioning-and-releases) and [release history](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CHANGELOG.md).
+SSC uses semantic release numbering with Python-compatible PEP 440 pre-release and development suffixes. Minor versions identify substantial improvements, patch versions identify compatible fixes, `.devN` identifies development snapshots, and `aN`/`bN`/`rcN` identify pre-release candidates towards a formal release. Before 1.0, incompatible API or catalogue schema changes are identified through minor version increases and documented explicitly. See the [versioning policy](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md#versioning-and-releases) and [release history](../../CHANGELOG.md).
 
 ## Cite your analysis
 

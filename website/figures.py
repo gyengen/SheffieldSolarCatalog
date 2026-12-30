@@ -47,7 +47,7 @@ def region(c, m, spot, core):
         "continuum", ["#120f13", "#4f322d", "#ad6441", "#f4b65f", "#ffedb9"]
     )
     field = LinearSegmentedColormap.from_list("field", ["#16449c", "#fff", "#b01e34"])
-    for name in ("intensity", "masks", "field"):
+    for name in ("masks", "field"):
         fig = plt.figure(figsize=(8.91, 5.6), dpi=100)
         ax = fig.add_axes([0, 0, 1, 1])
         ax.set_axis_off()

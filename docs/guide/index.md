@@ -17,6 +17,6 @@ Complete [Getting started](../start/index.md) so you have an active `ssc` Conda 
 | [**5. Long runs and recovery**](../STREAMING.md) | Keep large runs safe and resumable. | Understand streaming vs. in-memory runs, resume interrupted jobs, handle failed slots, relink moved FITS files, and clean up temporary attempts. |
 | [**6. Reproduce and share**](../REPRODUCIBILITY.md) | Archive and replay an exact study. | Inspect provenance files, replay a completed run (online or strictly offline), and save portable recipes. |
 | [**7. Example workflow**](../gallery/01_catalogue.ipynb) | Run a complete worked notebook. | See coverage checks, rendered tables, continuum and magnetogram cutouts, and `run_config.json` replay in one offline notebook. |
-| [**8. Running on HPC and Slurm**](hpc.md) | Scale multi-year runs on shared clusters. | Configure node-matched environments, choose chunk/`batch_size`/Parquet settings, throttle JSOC exports with `flock`, monitor progress, and merge shards. |
+| [**8. Running on HPC and Slurm**](hpc.md) | Scale multi-year runs on shared clusters. | Configure node-matched environments, choose chunk/`batch_size`/Parquet settings, coordinate JSOC exports across workers, monitor progress, and merge shards. |
 
 [Start with Step 1: Typical setup →](setup.md)

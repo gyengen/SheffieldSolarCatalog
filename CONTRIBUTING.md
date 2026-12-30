@@ -44,7 +44,7 @@ Open [the local preview](http://127.0.0.1:8000/). The GitHub Actions workflow bu
 
 ### Editing the site
 
-The top under-development banner has been removed from `website/overrides/main.html`, and the build checks that no unexpected announcement banner is rendered. When changing release stage, update the site description (`zensical.toml`), homepage release label (`docs/index.md`) and `README.md` status notice together.
+No custom theme override is required, and the build checks that no unexpected announcement banner is rendered. When changing release stage, update the site description (`zensical.toml`), homepage release label (`docs/index.md`) and `README.md` status notice together.
 
 Edit navigation in `zensical.toml`, content in `docs/` and styling and interactions in `website/assets/`. The builder replaces `build/website/` on each run. It stages the existing testing, verification and changelog pages, resolves repository links and generates four reference pages from the public API. Reinstall SSC after changing its source.
 
@@ -64,12 +64,12 @@ The checked-in solar images (`disc.jpg` on the homepage, plus `masks.png` and `f
 python website/figures.py /path/to/one_slot
 ```
 
-The script verifies the input checksums, runs CPU inference and replaces four assets. Review the image changes and rebuild. The disc is rotated for display, contrast enhanced, binned and coloured. The region images share the SSC crop. The colours and outlines are for visual inspection. Use the original masks and calibrated data for measurements.
+The script verifies the input checksums, runs CPU inference and replaces three assets. Review the image changes and rebuild. The disc is rotated for display, contrast enhanced, binned and coloured. The region images share the SSC crop. The colours and outlines are for visual inspection. Use the original masks and calibrated data for measurements.
 
 ### HMI examples and case studies
 
 The research workflow contains worked Python examples and reference results from the July 2023 catalogue. Recheck their values and figures against the corresponding catalogue and recorded settings when measurements change. When scientific definitions or potential-field algorithms change, recheck the affected case studies (for example, Case Studies 11 and 12 for potential-field modelling) and preserve historical version records alongside any updated archived data and figures.
 
-The main navigation contains 60 pages across 11 top-level sections. The build compares the titles, order and destinations of the homepage links with the rendered navigation, excluding Home. The strict build also checks that the feature tables cover the installed package's complete output column list.
+The main navigation contains 72 pages across 13 top-level sections. The build compares the titles, order and destinations of the homepage links with the rendered navigation, excluding Home. The strict build also checks that the feature tables cover the installed package's complete output column list.
 
 After review, verify the approved GitHub Pages build, navigation, notebook download and release status metadata. The source branch and the deployed site have separate histories.

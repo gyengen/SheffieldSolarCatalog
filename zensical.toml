@@ -1,15 +1,22 @@
 [project]
 site_name = "Sheffield Solar Catalog"
-site_description = "Measure sunspots, umbrae and magnetic fields from SDO/HMI observations with the Sheffield Solar Catalog Python library."
+site_description = "Browse the Sheffield Solar Catalog of SDO/HMI sunspot observations, download the shared archive, or run the open-source Python pipeline."
 site_url = "https://gyengen.github.io/SheffieldSolarCatalog/"
 repo_url = "https://github.com/gyengen/SheffieldSolarCatalog"
 repo_name = "GitHub"
 copyright = "SSC core © 2026 Norbert G. Gyenge · <a href='https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/'>BSD-2-Clause and model terms</a> · Solar observations courtesy of NASA/SDO and the HMI science team"
-extra_css = ["assets/ssc.css?v=5"]
-extra_javascript = ["assets/ssc.js"]
+extra_css = ["assets/ssc.css?v=6"]
+extra_javascript = ["assets/ssc.js?v=2"]
 nav = [
   { Home = "index.md" },
-  { "Getting started" = [
+  { Catalogue = [
+    { "Overview" = "catalogue/index.md" },
+    { "1. Contents and shard layout" = "catalogue/contents.md" },
+    { "2. Formats and downloads" = "catalogue/download.md" },
+    { "3. Reading and querying" = "catalogue/reading.md" },
+    { "4. Versioning and release checks" = "catalogue/versioning.md" }
+  ] },
+  { "Get started" = [
     { "Overview" = "start/index.md" },
     { "1. Install SSC and model" = "start/install.md" },
     { "2. Verify installation" = "start/verify.md" },
@@ -17,7 +24,7 @@ nav = [
     { "4. Online example" = "start/online.md" },
     { "Troubleshooting" = "start/troubleshooting.md" }
   ] },
-  { "Research workflow" = [
+  { Workflow = [
     { "Overview" = "guide/index.md" },
     { "1. Typical setup" = "guide/setup.md" },
     { "2. Plan and run a time series" = "guide/workflow.md" },
@@ -27,13 +34,6 @@ nav = [
     { "6. Reproduce and share" = "REPRODUCIBILITY.md" },
     { "7. Example workflow" = "gallery/01_catalogue.ipynb" },
     { "8. Running on HPC and Slurm" = "guide/hpc.md" }
-  ] },
-  { Catalogue = [
-    { "Overview" = "catalogue/index.md" },
-    { "1. Contents and shard layout" = "catalogue/contents.md" },
-    { "2. Formats and downloads" = "catalogue/download.md" },
-    { "3. Reading and querying" = "catalogue/reading.md" },
-    { "4. Versioning and release checks" = "catalogue/versioning.md" }
   ] },
   { "Case studies" = [
     { "Overview" = "gallery/index.md" },
@@ -50,7 +50,7 @@ nav = [
     { "11. Magnetic field extrapolation: Critical height and polarity separation" = "gallery/modelling.md" },
     { "12. Magnetic flux, polarity separation, and critical height" = "gallery/flux-scaling.md" }
   ] },
-  { "Scientific methods" = [
+  { Methods = [
     { "Overview" = "science/index.md" },
     { "1. Image alignment and HARP membership" = "ALIGNMENT.md" },
     { "2. Sunspot segmentation" = "MODEL_CARD.md" },
@@ -58,7 +58,7 @@ nav = [
     { "4. Magnetic structure and potential fields" = "POTENTIAL.md" },
     { "5. Model provenance and checks" = "MODEL_RELEASE.md" }
   ] },
-  { "Python API" = [
+  { API = [
     { "Overview" = "api/index.md" },
     { "1. Setup and verification" = "api/setup.md" },
     { "2. Observations and processing" = "api/data.md" },
@@ -91,7 +91,7 @@ nav = [
     { "2. Controlled benchmarks" = "performance/benchmarks.md" },
     { "3. Estimate runtime and profile" = "performance/profiling.md" }
   ] },
-  { "AI and Scientific Integrity" = [
+  { "AI & Integrity" = [
     { "Overview" = "ai/index.md" },
     { "1. Scientific software in the AI era" = "ai/software.md" },
     { "2. FAIR and reproducible research" = "ai/fair.md" },
@@ -106,7 +106,6 @@ nav = [
   ] }
 ]
 [project.theme]
-custom_dir = "overrides"
 logo = "assets/mark.svg"
 favicon = "assets/mark.svg"
 features = ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "content.code.copy", "search.highlight"]

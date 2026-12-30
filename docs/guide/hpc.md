@@ -7,7 +7,7 @@ A general guide for running multi-year SDO/HMI catalogues on a shared Slurm clus
 ## 1. Environment setup
 
 1. **Build your environment on the target node architecture.** Shared clusters often mix CPU architectures across partitions with separate module trees. Load modules and create your virtual environment on the same node type your batch jobs will run on.
-2. **Keep `$HOME` lean.** Store only the Python environment and cached model weights (`unet_model.pth`) in `$HOME`. Place temporary FITS downloads and per-chunk outputs on scratch storage.
+2. **Keep `$HOME` lean.** Store only the Python environment (install with `python -m pip install "sheffield-solar-catalog[nn,parquet]"` when exporting Parquet tables) and cached model weights (`unet_model.pth`) in `$HOME`. Place temporary FITS downloads and per-chunk outputs on scratch storage.
 3. **Verify worker access once** before submitting:
 
 ```bash
@@ -21,7 +21,7 @@ ssc doctor
 
 The better choice depends on your cluster's queues and whether your job is **download-bound** or **compute-bound**:
 
-- **CPU arrays** are a practical option when pulling data directly from JSOC, where remote export limits—rather than local inference speed—often cap overall throughput. On shared clusters, CPU partitions also tend to have shorter queue waits and fewer environment mismatches across node types.
+- **CPU arrays** are a practical option when pulling data directly from JSOC, where remote export limits, rather than local inference speed, often cap overall throughput. On shared clusters, CPU partitions also tend to have shorter queue waits and fewer environment mismatches across node types.
 - **GPUs** are a better fit when observations are already staged locally, when processing large offline archives, or when your cluster offers reliable, low-wait GPU access.
 
 Measure both options on a small pilot on your target cluster before committing to a full-scale run (see [Performance](../performance/index.md)).
@@ -29,9 +29,9 @@ Measure both options on a small pilot on your target cluster before committing t
 ## 3. Chunks, `batch_size`, and output formats
 
 - **Chunk size (one array task per chunk):** Split long time ranges into equal chunks that fit comfortably inside your cluster's walltime limit, leaving headroom for remote download waits and retries. Smaller chunks finish earlier for spot-checking and reduce wasted work if a job is interrupted.
-- **`export_method="url-tar"` and `batch_size` *(SSC `0.4.1+`)*:** Packages each export window into a single temporary `.tar` archive (validated and removed automatically after extraction). Larger `batch_size` values reduce request overhead—for example, `batch_size=120` covers one full day per export at 12-minute cadence. Both options affect transport only and are excluded from `ssc-plan-1` recipes.
-- **Polling settings:** `poll_seconds` and `max_wait_polls` control how long SSC waits for each export (e.g. `poll_seconds=15`, `max_wait_polls=160` gives up to 40 minutes). SSC `0.4.1` retries brief status-check timeouts automatically.
-- **Output format:** Prefer `formats=("parquet",)` for large catalogue-only runs. Native Zstd Parquet ([`ssc/parquet.py`](../../ssc/parquet.py)) streams in 4,096-row batches with fixed column types and compact disk usage. Avoid `formats=("fits",)` for high-cadence multi-year runs, as full-precision cutouts grow very large in both disk space and file count; if cutouts are needed, consider a separate lower-cadence run.
+- **`export_method="url-tar"` and `batch_size` *(SSC `0.4.1+`)*:** Packages each export window into a single temporary `.tar` archive (validated and removed automatically after extraction). Larger `batch_size` values reduce request overhead; for example, `batch_size=120` covers one full day per export at 12-minute cadence. Both options affect transport only and are excluded from `ssc-plan-1` recipes.
+- **Polling, retries, and patch-series resume:** `poll_seconds` and `max_wait_polls` control how long SSC waits for each export (e.g. `poll_seconds=15`, `max_wait_polls=160` gives up to 40 minutes). SSC `0.4.1+` retries brief status-check timeouts automatically. SSC `0.4.2+` also retries transient empty/non-JSON poll responses (`status=4`) and `ConnectionResetError`, and re-exports only missing series on single-slot resume retries. SSC `0.4.3+` writes `regions_enriched.parquet` natively alongside `regions.parquet`, and SSC `0.4.4` resumes science-compatible `0.4.1`–`0.4.3` checkpoints while recording transition provenance.
+- **Output format:** Prefer `formats=("parquet",)` for large catalogue-only runs (requires `pyarrow` via `[parquet]`). Native Zstd Parquet ([`ssc/parquet.py`](../../ssc/parquet.py)) streams in 4,096-row batches with fixed column types and compact disk usage. Avoid `formats=("fits",)` for high-cadence multi-year runs, as full-precision cutouts grow very large in both disk space and file count; if cutouts are needed, consider a separate lower-cadence run.
 - **Measure before extrapolating:** Catalogue size varies strongly with solar-cycle activity and active-region count. Estimate total storage from your own pilot across representative quiet and active periods.
 - **Clean up `raw/` safely:** Only delete a chunk's temporary FITS directory after confirming both `summary["execution"] == "finished"` and `verify()["ok"] is True`. Natural data gaps (such as eclipses) still allow a chunk to finish cleanly.
 
@@ -182,8 +182,8 @@ Slurm array tasks finish **out of order**. Once every chunk has a `DONE` flag an
 
 - Merge chunks **chronologically**, sorting within each chunk by `(time, feature_id, obs_type)`.
 - Split large tables into **equal-sized Zstd Parquet shards** (check your target repository's current per-file and total-record limits before choosing shard size). Using modest row groups (e.g. `50k–100k` rows) improves HTTP range-query pruning for remote tools such as DuckDB or PyArrow.
-- Keep `regions.parquet`, `coverage.parquet`, and a **`manifest.json`** (checksums, UTC bounds, row counts, byte sizes, SSC version, and model digest) alongside the shards.
-- Scratch storage is typically **not backed up**—copy final merged outputs to persistent storage and an archival repository promptly.
+- Keep `regions.parquet`, `regions_enriched.parquet`, `coverage.parquet`, and a **`manifest.json`** (checksums, UTC bounds, row counts, byte sizes, SSC version, and model digest) alongside the shards.
+- Scratch storage is typically **not backed up**: copy final merged outputs to persistent storage and an archival repository promptly.
 
 ---
 

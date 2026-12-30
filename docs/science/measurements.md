@@ -1,6 +1,6 @@
 # 3. Area, coordinates, and magnetic flux
 
-Once the continuum image, magnetogram, and HARP bitmaps are aligned and segmented, SSC corrects continuum limb darkening and computes heliographic coordinates, surface areas, and radial magnetic field estimates.
+SSC rotates the continuum image and magnetogram north up, corrects continuum limb darkening, and checks their grid alignment before running whole-spot segmentation and HARP bitmap alignment. From the resulting masks it then computes heliographic coordinates, surface areas, and experimental radial magnetic field estimates.
 
 ## Prepare a common image grid
 

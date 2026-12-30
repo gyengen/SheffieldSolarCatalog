@@ -247,7 +247,7 @@ def verify(
             if pending:
                 msg = f"{cname}: {pending} 'pending' slot(s) remain"
                 (errors if strict_release else warnings).append(msg)
-        if strict_release and cadence_min:
+        if cadence_min:
             tcol = "requested_utc" if "requested_utc" in ctab.column_names else "slot" if "slot" in ctab.column_names else None
             if tcol is None:
                 errors.append(f"{cname}: missing requested_utc/slot column for cadence check")

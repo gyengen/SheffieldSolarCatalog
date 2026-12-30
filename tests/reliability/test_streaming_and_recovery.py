@@ -762,3 +762,72 @@ def test_compatible_patch_resume_records_provenance(tmp_path):
     with pytest.raises(ValueError, match="source_sha256"):
         Progress(db, out_mod, dict(base)).initialize(resume=True)
     db.close()
+
+    # 6. Plan.summary() reports compatible 0.4.1 checkpoints as resumable and rejects mismatches.
+    import ssc
+    from ssc.streaming import settings as streaming_settings
+
+    raw_dir = tmp_path / "raw"
+    raw_dir.mkdir()
+    plan_out = tmp_path / "plan_from_041"
+    (plan_out / ".ssc").mkdir(parents=True)
+    plan = ssc.plan(
+        "2010-05-11 00:00:00",
+        "2010-05-11 01:00:00",
+        cadence=12,
+        local=True,
+        data_dir=raw_dir,
+        out_dir=plan_out,
+        formats=("csv",),
+        columns="basic",
+        device="cpu",
+        resume=True,
+    )
+    old_settings = {
+        **streaming_settings(plan._options),
+        "version": "0.4.1",
+        "source_sha256": "1" * 64,
+    }
+    db = sqlite3.connect(plan_out / ".ssc" / "index.sqlite")
+    Progress(db, plan_out, old_settings).initialize(resume=True)
+    db.close()
+
+    summary = plan.summary()
+    assert summary["existing"] == "resume"
+    assert not any("Resume settings differ" in b for b in summary["blockers"])
+
+    bad_plan = ssc.plan(
+        "2010-05-11 00:00:00",
+        "2010-05-11 01:00:00",
+        cadence=60,
+        local=True,
+        data_dir=raw_dir,
+        out_dir=plan_out,
+        formats=("csv",),
+        columns="basic",
+        device="cpu",
+        resume=True,
+    )
+    bad_summary = bad_plan.summary()
+    assert bad_summary["existing"] == "incompatible"
+    assert any("Resume settings differ" in b and "cadence" in b for b in bad_summary["blockers"])
+
+    mod_out = tmp_path / "plan_mod_same_ver"
+    (mod_out / ".ssc").mkdir(parents=True)
+    mod_plan = ssc.plan(
+        "2010-05-11 00:00:00",
+        "2010-05-11 01:00:00",
+        cadence=12,
+        local=True,
+        data_dir=raw_dir,
+        out_dir=mod_out,
+        formats=("csv",),
+        columns="basic",
+        device="cpu",
+        resume=True,
+    )
+    mod_settings = {**streaming_settings(mod_plan._options), "source_sha256": "a" * 64}
+    db = sqlite3.connect(mod_out / ".ssc" / "index.sqlite")
+    Progress(db, mod_out, mod_settings).initialize(resume=True)
+    db.close()
+    assert mod_plan.summary()["existing"] == "incompatible"

@@ -44,7 +44,7 @@ For minor updates (`catalog-v1.1`, …), pass `--compare-manifest /path/to/previ
 1. **Manifest and integrity:** Required metadata present, every listed file exists, exact `bytes` and `sha256` match, and no stray unlisted `.parquet` files sit in the release directory.
 2. **Parquet format and schema:** `zstd` compression, required `Schema 2.5` columns and Arrow types (`timestamp[us, tz=UTC]` for `time`), and zero nulls in core ID columns (`spot_key`, `feature_id`, `time`, `noaa`, `harpnum`, `obs_type`, `feature`).
 3. **Ordering, uniqueness, and repository limits:** Non-decreasing `time` within and across consecutive shards, zero duplicate `spot_key` values (optional `--skip-dup-keys` for low-RAM checks), every shard `< 2 GiB` (GitHub Releases cap), and total archive size/count within Zenodo's `50 GB / 100 files` limit.
-4. **Coverage and physical sanity:** Non-negative `area_msh`, `lat_deg ∈ [-90, 90]`, `lon_deg ∈ [0, 360)`, `mu ∈ [0, 1]`, and (in `--strict-release` mode) zero `pending` rows in `coverage.parquet` and complete slot coverage when `--cadence-min` is given.
+4. **Coverage and physical sanity:** Non-negative `area_msh`, `lat_deg ∈ [-90, 90]`, `lon_deg ∈ [0, 360)`, `mu ∈ [0, 1]`, uniform slot cadence whenever `--cadence-min` is supplied, and (in `--strict-release` mode) zero `pending` rows in `coverage.parquet`, a finalised Zenodo DOI, and `is_demo = false`.
 5. **Version and diff check:** Asserts `catalogue_version` matches `--expected-version`, and diffs checksums against a previous `manifest.json` when supplied.
 
 *(Exit code `0` means all checks passed; non-zero means at least one check failed.)*
@@ -54,7 +54,7 @@ For minor updates (`catalog-v1.1`, …), pass `--compare-manifest /path/to/previ
 | Version | Status | Notes |
 | --- | --- | --- |
 | [`catalog-v0.1`](https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/catalog-v0.1) | *Pre-release (preview)* | `chunk_0002` (`2010-05-11 → 2010-05-21 UTC`, `1,200` slots, `436` feature rows, `683` region rows, `0.15 MiB`; generated with `ssc 0.4.1`; `63` `AlignmentError during segmentation`; Zenodo DOI pending). |
-| `catalog-v1.0` | *In production* | Initial 16.6-year, 12-minute SDO/HMI release (May 2010 – December 2026). |
+| `catalog-v1.0` | *In production* | Initial 16.6-year, 12-minute SDO/HMI release (May 2010 – November 2026; exclusive end `2026-12-01`). |
 
 ---
 

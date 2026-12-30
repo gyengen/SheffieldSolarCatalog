@@ -13,7 +13,7 @@
 - **Built-in enriched active-region table (`regions_enriched`):**
   - Add the 28-column `regions_enriched` active-region table (`REGION_ENRICHED`, `aggregate_enriched()`, and `catalog.regions_enriched()`) alongside the unchanged 11-column `regions` table.
   - Uses disjoint `whole_spot` continuum rows for counts, areas, area-weighted centroids, circular mean Carrington longitude (`[0, 360)`), centroid-spread bounds, `mu_aw`, and `contrast_aw`; joins `whole_spot` magnetogram rows on `feature_id` for fluxes and `mean_field_g`; propagates unavailable contributions as `NULL`; and preserves quiet patches (`spots == 0`) with `NULL` geometry, ratios, and spread bounds.
-  - Export `regions_enriched.parquet`, `regions_enriched.csv`, and SQLite table `regions_enriched` automatically whenever `include_regions=True` (no changes to the internal `.ssc/index.sqlite` schema, so existing `0.4.1`/`0.4.2` runs remain resumable).
+  - Export `regions_enriched.parquet`, `regions_enriched.csv`, and SQLite table `regions_enriched` automatically whenever `include_regions=True` (no changes to the internal `.ssc/index.sqlite` schema; backward-compatible resume from `0.4.1`/`0.4.2` checkpoints was enabled in `0.4.4`).
   - Register field definitions in `ssc/dictionary.py` and document the table in `docs/DATA_DICTIONARY.md`, `docs/guide/analyse.md`, `docs/PARAMETERS.md`, `docs/catalogue/contents.md`, and `docs/start/offline.md`.
   - Add `test_regions_enriched` to `tests/measurements/test_measurements_and_exports.py` (registered in `ssc/verification/metadata.json`).
 

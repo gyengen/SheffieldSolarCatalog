@@ -19,7 +19,7 @@ You can override the default U-Net cache, download URL, or checkpoint via enviro
 | `SSC_UNET_MODEL_URL` | Download `unet_model.pth` from a trusted HTTPS mirror. |
 | `SSC_UNET_MODEL_SHA256` | Override the expected SHA-256 digest for a custom or mirrored U-Net checkpoint. |
 
-Unset `SSC_UNET_MODEL_URL` and `SSC_UNET_MODEL_SHA256` to restore the registry defaults, and record any overrides when publishing results.
+Unset `SSC_UNET_CHECKPOINT`, `SSC_MODEL_CACHE_DIR`, `SSC_UNET_MODEL_URL`, and `SSC_UNET_MODEL_SHA256` to restore the registry defaults, and record any overrides when publishing results.
 
 ---
 

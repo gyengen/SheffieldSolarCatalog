@@ -1,6 +1,6 @@
 # 3. Reading and querying
 
-> **Under development:** Examples below target the `Schema 2.5` Parquet layout used by `explorer/data/` (prototype) and the upcoming `catalog-v1.0` release.
+> **Under development:** Examples below run directly against the live [`catalog-v0.1`](https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/catalog-v0.1) preview (`ssc_catalog_v0.1/`, NOAA `11072`, `2010-05-20`) and use the same `Schema 2.5` Parquet layout planned for `catalog-v1.0`. Swap the folder path, region, and dates once `catalog-v1.0` is released.
 
 Before running statistics, keep two essential rules in mind (see [Data dictionary](../DATA_DICTIONARY.md)):
 
@@ -9,7 +9,7 @@ Before running statistics, keep two essential rules in mind (see [Data dictionar
 
 ## DuckDB *(recommended for large archives)*
 
-DuckDB queries multiple Parquet shards directly from disk without loading the full archive into RAM—and exports filtered subsets straight to Excel-ready CSV:
+DuckDB queries multiple Parquet shards directly from disk without loading the full archive into RAM and exports filtered subsets straight to Excel-ready CSV:
 
 ```python
 import duckdb
@@ -17,8 +17,8 @@ import duckdb
 # Query one NOAA active region across all shards
 df = duckdb.sql("""
     SELECT time, noaa, harpnum, spot_id, area_msh, lat_deg, lon_deg, quality_flags
-    FROM 'ssc_catalog_v1.0/ssc_spots_*.parquet'
-    WHERE noaa = 13354
+    FROM 'ssc_catalog_v0.1/ssc_spots_*.parquet'
+    WHERE noaa = 11072
       AND feature = 'whole_spot'
       AND obs_type = 'continuum'
     ORDER BY time, spot_id
@@ -28,26 +28,28 @@ df = duckdb.sql("""
 duckdb.sql("""
     COPY (
         SELECT time, noaa, harpnum, spot_id, area_msh, lat_deg, lon_deg, quality_flags
-        FROM 'ssc_catalog_v1.0/ssc_spots_*.parquet'
-        WHERE time >= TIMESTAMPTZ '2023-07-01 00:00:00+00'
-          AND time <  TIMESTAMPTZ '2023-07-02 00:00:00+00'
+        FROM 'ssc_catalog_v0.1/ssc_spots_*.parquet'
+        WHERE time >= TIMESTAMPTZ '2010-05-20 00:00:00+00'
+          AND time <  TIMESTAMPTZ '2010-05-21 00:00:00+00'
           AND feature = 'whole_spot'
           AND obs_type = 'continuum'
         ORDER BY time, noaa, spot_id
-    ) TO 'ssc_2023-07-01_spots.csv' (HEADER, DELIMITER ',')
+    ) TO 'ssc_2010-05-20_spots.csv' (HEADER, DELIMITER ',')
 """)
 ```
 
 ## PyArrow and pandas
 
 ```python
+from glob import glob
 import pyarrow.dataset as ds
 
-dataset = ds.dataset("ssc_catalog_v1.0/ssc_spots_*.parquet", format="parquet")
+shards = sorted(glob("ssc_catalog_v0.1/ssc_spots_*.parquet"))
+dataset = ds.dataset(shards, format="parquet")
 table = dataset.to_table(
     columns=["time", "noaa", "harpnum", "area_msh", "lat_deg", "lon_deg"],
     filter=(
-        (ds.field("noaa") == 13354)
+        (ds.field("noaa") == 11072)
         & (ds.field("feature") == "whole_spot")
         & (ds.field("obs_type") == "continuum")
     ),
@@ -63,9 +65,9 @@ df = table.to_pandas()
 import polars as pl
 
 df = (
-    pl.scan_parquet("ssc_catalog_v1.0/ssc_spots_*.parquet")
+    pl.scan_parquet("ssc_catalog_v0.1/ssc_spots_*.parquet")
     .filter(
-        (pl.col("noaa") == 13354)
+        (pl.col("noaa") == 11072)
         & (pl.col("feature") == "whole_spot")
         & (pl.col("obs_type") == "continuum")
     )
@@ -80,7 +82,7 @@ df = (
 ```python
 import pandas as pd
 
-cov = pd.read_parquet("ssc_catalog_v1.0/coverage.parquet")
+cov = pd.read_parquet("ssc_catalog_v0.1/coverage.parquet")
 print(cov["status"].value_counts())
 ```
 

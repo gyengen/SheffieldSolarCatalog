@@ -17,6 +17,8 @@ Recorded from clean wheel installs of **SSC `0.4.0rc1`** on **26 December 2026**
 | [Reproducibility and operational reliability](tests/reliability/) | 47 | 47 / 0 | 47 / 0 |
 | **Total** | **174** | **160 / 14** | **154 / 20** |
 
+> **Current suite (`0.4.4`, 188 cases):** Patch releases `0.4.1`–`0.4.4` added 14 automated tests with no changes to scientific algorithms (`measurements`: `24 → 25` for `regions_enriched`; `reliability`: `47 → 60` for `url-tar`, `batch_size`, per-series retries, and compatible patch resume). The `0.4.0rc1` table and linked artefacts above remain the last full clean-wheel snapshot; CI runs all 188 cases on every pull request and release, and the full clean-wheel artefacts will be refreshed on the next minor release.
+
 ## Interpretation
 
 - **Offline + CPU PyTorch, PyArrow & pinned weights (`160` passed, `14` skipped; `189` recorded measurements):** Ran with `torch 2.16.0+cpu`, `pyarrow 27.0.0`, and the published U-Net checkpoint (which passed SHA-256 verification, strict loading, and CPU forward-pass checks). The 14 skips were strictly environmental or offline scope: **7** JSOC network acquisition stages (`--offline`), **4** full-disc 19-file HMI FITS slot checks (require `--data-dir` or live JSOC acquisition), and **3** CUDA checks on a CPU-only machine. On the same installed wheel, `ssc example` → `ssc verify` → `ssc replay` → `ssc verify` passed all 12 archive checks with zero errors.
