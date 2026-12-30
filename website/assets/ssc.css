@@ -117,11 +117,11 @@ body[data-md-color-primary] { --md-primary-fg-color: #0c607a; --md-accent-fg-col
 @media(max-width:850px) {
   .intro,.plate {grid-template-columns:1fr;gap:0}
   .intro {padding:44px 0 32px}
-  .ssc-home .scope {margin:20px auto 0;max-width:460px;width:92%}
-  .ssc-home .scope .orbit {aspect-ratio:auto;display:flex;flex-direction:column;align-items:center}
-  .ssc-home .orbit:before,.ssc-home .orbit:after,.ssc-home .ar-box::after {display:none}
-  .ssc-home .disk-frame {width:100%}
-  .ssc-home .spot-scope {position:static;width:min(100%,280px);margin:14px auto 0}
+  .ssc-home .scope {margin:20px auto 0;max-width:460px;width:100%}
+  .ssc-home .scope .orbit {width:min(98%,460px);aspect-ratio:1;display:grid;place-items:center}
+  .ssc-home .disk-frame {width:94%}
+  .ssc-home .ar-box::after {height:28%}
+  .ssc-home .spot-scope {position:absolute;right:0;top:49%;width:186px;margin:0;transform:scale(0.68);transform-origin:top right}
   .ssc-home h1 {font-size:clamp(43px,11vw,70px)}
   .ssc-home .welcome p {max-width:620px}
   .actions {gap:9px;margin:24px 0 16px}
@@ -134,7 +134,7 @@ body[data-md-color-primary] { --md-primary-fg-color: #0c607a; --md-accent-fg-col
   .views button {font-size:13px;padding:8px}
 }
 @media(max-width:600px){.routes{grid-template-columns:1fr;gap:16px}.ssc-home .routes a{padding:14px 0 0}.routes strong{font-size:19px}}
-@media(max-width:440px){.scope figcaption,.release{font-size:10px;letter-spacing:0}.ssc-home .routes a{text-decoration:none}}
+@media(max-width:440px){.scope figcaption,.release{font-size:10px;letter-spacing:0}.ssc-home .routes a{text-decoration:none}.ssc-home .spot-scope{transform:scale(0.62)}}
 @media(max-width:510px) {
   .views {display:grid;grid-template-columns:repeat(3,1fr);width:100%;text-align:center;gap:3px}
   .views button {min-height:40px;padding:10px 4px;font-size:14px}
