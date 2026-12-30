@@ -178,15 +178,15 @@ def main() -> None:
 
     manifest = {
         "schema_version": "2.5",
-        "ssc_version": "0.4.4",
+        "ssc_version": "0.4.5",
         "model_sha256": unet_sha256,
         "zenodo_doi": "PENDING_FULL_RUN_DOI",
         "data_base_url": "./",
         "helioviewer_check_closest_image": False,
         "is_demo": True,
-        "dataset_label": "Case Study 9 sample (42 daily slots, 2010–2025, whole_spot continuum only)",
+        "dataset_label": "Case Study 9 sample (42 daily slots, 2010-2025, whole_spot continuum only)",
         "source_file": "website/assets/morphology-spots-stride4.csv",
-        "pilot_note": "The 2023-07-01 00:00–04:48 UTC 24-slot pilot is not checked into this repository. Replace explorer/data/ and manifest.json using explorer/scripts/enrich_regions.py once the pilot or full 16.6-year Parquet bundle is hosted.",
+        "pilot_note": "Derived from the published Case Study 9 CSV (whole_spot continuum only). Switch back to the default catalog-v0.1 preview or pass ?manifest=<url> to inspect another bundle.",
         "duckdb_wasm_version": "1.32.0",
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "files": [

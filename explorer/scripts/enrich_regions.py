@@ -392,7 +392,7 @@ def main() -> None:
     parser.add_argument("--data-base-url", default="./")
     parser.add_argument("--catalogue-version", default=None, help="Optional catalogue release version (e.g. catalog-v0.1).")
     parser.add_argument("--zenodo-doi", default="PENDING")
-    parser.add_argument("--ssc-version", default="0.4.4")
+    parser.add_argument("--ssc-version", default="0.4.5")
     parser.add_argument("--model-sha256", default="d4d03268110740b212e96a269be2632a65a12aa128439a03ada730e15ff53cd2")
     parser.add_argument("--dataset-label", default="SSC catalogue")
     args = parser.parse_args()
