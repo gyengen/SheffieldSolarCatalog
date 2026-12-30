@@ -37,4 +37,6 @@ Across Solar Cycles 24 and 25, SSC's U-Net and K-means pipeline reproduces the e
 
 Observations courtesy of NASA/SDO and the HMI science team.
 
+---
+
 [All case studies](index.md) · [← Magnetic evolution of NOAA 13354](noaa-13354.md) · [Next → Sunspot magnetic flux and brightness](spot-scaling.md)

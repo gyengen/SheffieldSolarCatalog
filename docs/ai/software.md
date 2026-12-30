@@ -16,7 +16,7 @@ The value of scientific software increasingly resides in:
 
 These qualities require scientific judgement, evidence and maintenance, even when an AI system can rapidly generate an alternative implementation.
 
-AI-assisted contributions should demonstrate scientific or technical value proportional to the effort required to evaluate and maintain them. Avoid unnecessary complexity, redundant functionality and excessive documentation. Generating more material does not justify transferring the burden of critical evaluation to maintainers.
+AI-assisted contributions should demonstrate scientific or technical value proportional to their evaluation and maintenance cost. Avoid unnecessary complexity, redundant functionality and excessive documentation.
 
 ## Reuse and improve established software
 
@@ -26,4 +26,6 @@ This is not an argument against innovation. It is an argument for directing effo
 
 SSC should be evaluated by the same standards as other research software. Its current verification evidence is published in the [Verification](../verification/index.md) section, and its caveats and upstream data issues are documented in [Known issues](../issues/index.md).
 
-[Next: 2. FAIR and reproducible research](fair.md)
+---
+
+[AI & Integrity overview](index.md) · [Next: 2. FAIR and reproducible research →](fair.md)

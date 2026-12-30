@@ -83,3 +83,7 @@ import pandas as pd
 cov = pd.read_parquet("ssc_catalog_v1.0/coverage.parquet")
 print(cov["status"].value_counts())
 ```
+
+---
+
+[Catalogue overview](index.md) · [← 2. Formats and downloads](download.md) · [Next: 4. Versioning and release checks →](versioning.md)

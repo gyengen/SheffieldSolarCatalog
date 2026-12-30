@@ -1,10 +1,10 @@
 # 3. Cross-catalogue comparison: Debrecen and NOAA/SWPC
 
-> **Dataset:** May 2010 – December 2025 (Solar Cycles 24 & 25) · 27 U-Net sunspot snapshots (66 NOAA active-region groups, 466 whole spots) + 208 active-region magnetogram snapshots (1,046 HARPs), compared with Debrecen HMIDD (17 matched groups), Debrecen DPD (26 white-light / 408 HARP pairs), and NOAA/SWPC SRS (61 groups) · `ssc 0.3.2.dev1`
+> **Dataset:** May 2010 – December 2025 (Solar Cycles 24 & 25) · 27 U-Net sunspot snapshots (66 NOAA active-region groups, 466 whole spots) + 208 valid active-region magnetogram snapshots (from 212 scheduled dates; 1,046 HARPs), compared with Debrecen HMIDD (17 matched groups), Debrecen DPD (26 white-light / 408 HARP pairs), and NOAA/SWPC SRS (61 groups) · `ssc 0.3.2.dev1`
 >
-> **SSC parameters evaluated:** `lat_deg`, `lon_deg`, `lcm_deg`, `r_arcsec`, `limb_distance_arcsec`, `area_msh`, `umbra_fraction`, `magnetic_structure.latitude_deg`, and observation/region identifiers.
+> **SSC parameters evaluated:** `lat_deg`, `lon_deg`, `lcm_deg`, `r_arcsec`, `limb_distance_arcsec`, `area_msh`, `umbra_fraction`, `magnetic_structure.latitude_deg` (from the experimental `magnetic_structure` table, evaluated here as a geometric patch-centre coordinate), and observation/region identifiers.
 
-Different solar catalogues observe the same Sun through different instruments, segmentation methods, and group definitions. Here we compare SSC with three widely used active-region catalogues: **Debrecen HMIDD** (hourly HMI images, 2010–2014), **Debrecen DPD** (daily ground-based white-light observations, 2010–2018), and **NOAA/SWPC Solar Region Summaries** (daily operational reports, 2010–2025).
+Different solar catalogues observe the same Sun through different instruments, segmentation methods, and group definitions. Here we compare SSC with three widely used active-region catalogues: **Debrecen HMIDD** (hourly HMI images, 2010–2014), **Debrecen DPD** (daily ground-based white-light observations, 2010–2018; [Baranyi, Győri, & Ludmány 2016](https://arxiv.org/abs/1606.00669); [Győri, Ludmány, & Baranyi 2017](https://doi.org/10.1093/mnras/stw2667)), and **NOAA/SWPC Solar Region Summaries** (daily operational reports, 2010–2025).
 
 **No catalogue is treated as ground truth.** The goal is to see where measurements agree, where they diverge, and why.
 
@@ -65,5 +65,7 @@ SSC agrees closely with Debrecen and NOAA/SWPC on active-region coordinates. Its
 - NOAA Space Weather Prediction Center (SWPC), *Solar Region Summaries (SRS)*, 2010–2025.
 
 Observations courtesy of NASA/SDO and the HMI science team, Debrecen Heliophysical Observatory, and NOAA/SWPC.
+
+---
 
 [All case studies](index.md) · [← Tracking the solar cycle against WDC-SILSO](silso-cycle.md) · [Next → Sunspot group growth](noaa-13354-growth.md)

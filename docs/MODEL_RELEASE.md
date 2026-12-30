@@ -23,4 +23,4 @@ Unset `SSC_UNET_MODEL_URL` and `SSC_UNET_MODEL_SHA256` to restore the registry d
 
 ---
 
-[Explore the Python API →](api/index.md)
+[Methods overview](science/index.md) · [← 4. Magnetic structure and potential fields](POTENTIAL.md) · [Explore the Python API →](api/index.md)

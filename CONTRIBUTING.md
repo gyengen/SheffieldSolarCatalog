@@ -1,14 +1,20 @@
 # Contributing
 
+## AI-assisted contributions and licensing
+
 AI-assisted contributions are welcome under the same scientific, engineering, licensing and review standards as other contributions. Contributors and maintainers should explain how substantive changes were critically evaluated, including evidence and limitations, rather than supply a generic AI usage declaration. Document AI's substantive scientific role where relevant and comply with applicable external disclosure requirements. See [AGENTS.md](AGENTS.md) and the [AI and Scientific Integrity statement](https://gyengen.github.io/SheffieldSolarCatalog/ai/).
 
 Contribute original SSC core code under [BSD-2-Clause](LICENSE). Identify any third-party code, weights or data and provide the applicable permissions and notices for review. See the [component guide](docs/about/licensing.md) and our [Code of Conduct](CODE_OF_CONDUCT.md).
 
+## Development setup and checks
+
 Use a separate environment and install `python -m pip install ".[dev]"`. Run `python -m pytest`, `ruff check ssc tests examples`, and `ruff format --check ssc tests examples`. See [Testing](TESTING.md) for per-case instructions and [Reproducibility](docs/REPRODUCIBILITY.md) for optional PyTorch and real-data checks.
 
-For a bug report include the SSC version, failing stage, relevant flags, a minimal reproducer and a redacted traceback. Avoid sharing credentials, signed URLs or private paths. For a scientific change include a labelled comparison or an independent analytic test. Document effects on polarity, units, coordinate frames, mask boundaries and downstream keys. Version any change in scientific meaning and preserve prior reference results.
-
 For a locked developer environment use `uv sync --frozen --extra dev`, `uv run --frozen --extra dev python -m pytest -q` and `uv build`. For Linux Python 3.12 CPU inference, `uv pip install --torch-backend cpu -r environments/linux-py312-cpu.txt` followed by `uv pip install --no-deps .` uses the resolved specification. CUDA 13.0 has a separate specification; check driver compatibility, memory and numerical parity on the target device.
+
+## Bug reports and scientific changes
+
+For a bug report include the SSC version, failing stage, relevant flags, a minimal reproducer and a redacted traceback. Avoid sharing credentials, signed URLs or private paths. For a scientific change include a labelled comparison or an independent analytic test. Document effects on polarity, units, coordinate frames, mask boundaries and downstream keys. Version any change in scientific meaning and preserve prior reference results.
 
 ## Versioning and releases
 

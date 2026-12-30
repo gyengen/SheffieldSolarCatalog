@@ -2,7 +2,7 @@
 
 After [inspecting the segmentation](segmentation.md), you can use the measurements to investigate scientific questions. SSC returns pandas DataFrames, so you can analyse, visualise and export the data using standard scientific Python libraries.
 
-The examples use the `research-july/` catalogue created in Step 2. The reference results below are from the previously measured NOAA 13354 observations; numerical results and local spot IDs can vary with software and model settings. Complete the coverage and integrity checks in [Step 2](workflow.md#3-check-the-completed-catalogue) before analysis.
+The examples use the `research-july/` catalogue created in Step 2. The reference results below are from the previously measured NOAA 13354 observations; numerical results and local spot IDs can vary with software and model settings. Complete the coverage and integrity checks in [Step 2](workflow.md#3-check-the-completed-catalogue) before analysis. The code blocks below run sequentially in one Python session: Section 1 opens `catalog`, `region`, `observation`, and `spots`, which Sections 2–8 reuse.
 
 ## 1. Explore available measurements
 
@@ -21,6 +21,7 @@ print(ssc.describe("area_msh"))
 Reopen the catalogue and select both the active-region time series and the single reference observation:
 
 ```python
+import ssc
 import matplotlib.pyplot as plt
 
 catalog = ssc.open_catalog("research-july")
@@ -230,6 +231,16 @@ print(region.regions())
 
 Here, flux is summed over the detected whole spots, not the entire magnetogram patch. All magnetic quantities are experimental.
 
+For the 28-column active-region summary (including area-weighted centroids, centroid-spread bounds, and mean radial field):
+
+```python
+# 28-column enriched active-region summary (area-weighted centroids, spread bounds, mean field)
+enriched = region.regions_enriched()
+print(enriched[["time", "noaa", "spots", "area_msh", "lat_deg", "lon_deg", "mu_aw", "mean_field_g"]])
+```
+
+The `mean_field_g` and flux columns remain experimental, and quiet patches (`spots == 0`) keep `NULL` geometry rather than placeholder zeros.
+
 ### Example: extended temporal evolution
 
 The following figure uses the 19 SSC observations from [Case Study 4: Sunspot group growth](../gallery/noaa-13354-growth.md), sampled every six hours between 26 and 30 June 2023.
@@ -271,65 +282,22 @@ SSC provides a multidimensional dataset spanning geometry, morphology, intensity
 | Unsupervised learning | Identify clusters or populations of sunspots with similar properties. |
 | Dimensionality reduction | Explore dominant patterns in multidimensional measurement space. |
 
-### Example: supervised learning with a random forest
+### Preparing a feature matrix
 
-Suppose we would like to investigate whether sunspot area can be predicted from intensity contrast and eccentricity. Here, intensity contrast and eccentricity are the input features, and sunspot area is the target.
-
-Scikit-learn is an external library, not part of SSC, and must be installed separately:
-
-```bash
-pip install scikit-learn
-```
-
-**Prepare the dataset**
+SSC tables are standard pandas DataFrames, so you can select features, drop incomplete rows, and pass the resulting arrays directly to external libraries such as `scikit-learn`:
 
 ```python
 data = observation.spots(columns=[
     "intensity_contrast",
     "eccentricity",
-    "area_msh"
-])
-
-data = data.dropna(subset=[
-    "intensity_contrast", "eccentricity", "area_msh"
-])
+    "area_msh",
+]).dropna()
 
 X = data[["intensity_contrast", "eccentricity"]]
 y = data["area_msh"]
 ```
 
-**Reference measurements (first five rows, rounded)**
-
-| `intensity_contrast` | `eccentricity` | `area_msh` |
-| ---: | ---: | ---: |
-| -0.2702 | 1.0000 | 0.1059 |
-| -0.3126 | 0.7434 | 45.9464 |
-| -0.3398 | 0.7588 | 388.4011 |
-| -0.2733 | 0.6742 | 0.3186 |
-| -0.3010 | 0.5840 | 1.1073 |
-
-Intensity contrast is relative to the local quiet-Sun intensity; both input features are dimensionless. The target is in MSH.
-
-**Split the data**
-
-```python
-from sklearn.model_selection import train_test_split
-
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42
-)
-```
-
-**Train a random forest**
-
-```python
-from sklearn.ensemble import RandomForestRegressor
-
-model = RandomForestRegressor(random_state=42)
-model.fit(X_train, y_train)
-```
-
-The example was tested on the 28 measured spots in the reference observation: 22 were used for training and six were held out. It demonstrates interoperability, not predictive validity. For scientific research, use substantially larger, independent samples, explicitly address missingness and selection bias, and split repeated observations by independent active regions or time blocks as appropriate to avoid data leakage. Predictive relationships do not establish causality.
+Do not train or evaluate a predictive model on a single exposure (the reference observation contains only 28 spots). For scientific modelling, use substantially larger independent samples, account for missingness and selection bias, and split repeated observations by independent active regions or time blocks to avoid data leakage. Predictive relationships do not establish causality.
 
 ## 8. Export scientific measurements
 

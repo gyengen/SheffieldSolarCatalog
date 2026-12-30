@@ -81,4 +81,4 @@ See [1. Verification results](../../VERIFICATION.md) and [Known issues](../KNOWN
 
 ---
 
-[Next: 4. Magnetic structure and potential fields →](../POTENTIAL.md)
+[Methods overview](index.md) · [← 2. Sunspot segmentation](../MODEL_CARD.md) · [Next: 4. Magnetic structure and potential fields →](../POTENTIAL.md)

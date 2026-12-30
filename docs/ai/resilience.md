@@ -18,19 +18,19 @@ Our research question is: **which safeguards best detect scientifically wrong ch
 
 ## Scope and exit criteria
 
-SSC already provides numerical verification, reproducible configurations, recorded scientific conventions and provenance. Begin by auditing existing capabilities against **all five phases**, not by assuming new components are required.
+SSC already provides numerical verification, reproducible configurations, recorded scientific conventions and provenance. The programme starts by auditing these existing capabilities against **all five phases**, rather than assuming new components are required.
 
-The initial proposed work is limited to the audit, independently justified reference measurements and a baseline fault-detection experiment. Before implementing additional safeguards, record:
+The initial phase covers the audit, independently justified reference measurements and a baseline fault-detection experiment. Moving to additional safeguards requires recording:
 
 - Coverage of all five phases, existing capabilities, identified gaps and evidence.
 - The selected invariants, their sources, tolerances and known limitations.
 - A reproducible set of fault cases, detections, misses and false alarms.
 - A justified proposal for each additional safeguard and how its benefit and maintenance cost will be assessed.
 
-Further implementation and generalisation require review of this evidence. Separate faults used to develop a safeguard from held-out faults used to assess it. Record unexpected results and avoid presenting an untested approach as successful.
-
-Review prior work on scientific software testing, mutation testing and metamorphic testing before making novelty claims.
+Further implementation and generalisation depend on reviewing that evidence. Faults used to develop a safeguard are separated from held-out faults used to assess it, and unexpected results are recorded rather than presenting an untested approach as successful. Any novelty claims will be checked against prior work on scientific software testing, mutation testing and metamorphic testing.
 
 Existing checks and their scope are documented in [Verification](../verification/index.md); scientific limitations are described in [Known limitations](../KNOWN_ISSUES.md). This research programme extends that foundation rather than duplicating it.
 
-[Next: 5. Transparency and responsible AI use](transparency.md)
+---
+
+[AI & Integrity overview](index.md) · [← 3. Guidance for AI agents](agents.md) · [Next: 5. Transparency and responsible AI use →](transparency.md)

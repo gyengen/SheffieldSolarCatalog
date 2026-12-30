@@ -4,7 +4,7 @@ Move from a single test observation to a complete scientific workflow: set up yo
 
 ## Before you begin
 
-Complete [Getting started](../start/index.md) so you have an active `ssc` Conda environment, the cached U-Net weights, and a registered JSOC email (or your own local HMI FITS files).
+Complete [Getting started](../start/index.md) so you have an active `ssc` Conda environment, the cached U-Net weights, and a registered JSOC email (or your own local HMI FITS files). Prefer to see a complete offline run first? Jump straight to [7. Example workflow](../gallery/01_catalogue.ipynb).
 
 ## The scientific workflow
 
