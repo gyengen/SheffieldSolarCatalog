@@ -1,6 +1,6 @@
 # 4. Online example
 
-In this final step, you will download and process a real solar observation from the Helioseismic and Magnetic Imager (HMI) aboard NASA's Solar Dynamics Observatory (SDO). We use the **1 July 2023** observation featuring active region **NOAA 13354**, the same observation shown on the [homepage](../index.md#observation).
+In this final step, you will download and process a real solar observation from the Helioseismic and Magnetic Imager (HMI) aboard NASA's Solar Dynamics Observatory (SDO). We use the **1 July 2023** observation featuring active region **NOAA 13354**.
 
 ## 1. Register your JSOC email
 
