@@ -52,6 +52,8 @@ Follow the [reproducibility workflow](../REPRODUCIBILITY.md), record the exact s
 
 Do not fabricate observations, measurements, citations, validation results, performance benchmarks, software capabilities or scientific conclusions. Clearly distinguish observed results, assumptions, model predictions and speculation. If evidence conflicts with expectations, retain and report the discrepancy.
 
-An AI-assisted researcher is responsible for the scientific interpretation and verification of results. If a consequential assumption or requested change cannot be justified, identify the uncertainty and seek clarification rather than silently choosing a new scientific convention.
+Scientific interpretation and verification remain the researcher's responsibility. If a consequential assumption or requested change cannot be justified, identify the uncertainty and seek clarification rather than silently choosing a new scientific convention.
 
-[Next: 4. AI-resilient scientific software](resilience.md)
+---
+
+[AI & Integrity overview](index.md) · [← 2. FAIR and reproducible research](fair.md) · [Next: 4. AI-resilient scientific software →](resilience.md)

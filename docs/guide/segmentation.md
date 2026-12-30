@@ -161,4 +161,6 @@ Each observation lasts one sixth of a second. The sampling interval changes from
 
 Once you have checked the available frames and noted any segmentation or coverage problems, continue with the same catalogue in Step 4. Visual inspection is a quality-control step, not a guarantee of measurement accuracy.
 
+---
+
 [Next: 4. Analyse and export →](analyse.md)

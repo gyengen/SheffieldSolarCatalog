@@ -44,4 +44,6 @@ SSC's shape descriptors capture the growing irregularity of larger spots, multi-
 
 Observations courtesy of NASA/SDO and the HMI science team.
 
+---
+
 [All case studies](index.md) · [← Sunspot magnetic flux and brightness](spot-scaling.md) · [Next → Sunspot morphology: McIntosh penumbral symmetry, Hale complexity, and limb orientation](morphology.md)

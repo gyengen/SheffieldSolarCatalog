@@ -55,3 +55,7 @@ For minor updates (`catalog-v1.1`, …), pass `--compare-manifest /path/to/previ
 | --- | --- | --- |
 | [`catalog-v0.1`](https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/catalog-v0.1) | *Pre-release (preview)* | `chunk_0002` (`2010-05-11 → 2010-05-21 UTC`, `1,200` slots, `436` feature rows, `683` region rows, `0.15 MiB`; generated with `ssc 0.4.1`; `63` `AlignmentError during segmentation`; Zenodo DOI pending). |
 | `catalog-v1.0` | *In production* | Initial 16.6-year, 12-minute SDO/HMI release (May 2010 – November 2026; exclusive end `2026-12-01`). |
+
+---
+
+[Catalogue overview](index.md) · [← 3. Reading and querying](reading.md) · [Open the Static explorer →](../explorer/)

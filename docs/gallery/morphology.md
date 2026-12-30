@@ -14,7 +14,7 @@ We processed 53 full-disc SDO/HMI U-Net snapshots spaced 108 days apart across 2
 
 ## McIntosh penumbral symmetry (`p` in `Zpc`)
 
-The second letter of the McIntosh classification describes the penumbra of a group's largest spot ([McIntosh 1990](https://doi.org/10.1007/BF00158405)): `x` and `r` denote absent or rudimentary penumbrae, `s` and `h` denote small and large **symmetric** penumbrae, and `a` and `k` denote their **asymmetric** counterparts. McIntosh separates small from large at a 2.5° north–south penumbral diameter; SSC's equivalent circular diameter tracks that split well (medians 1.41° for `s`/`a` versus 3.04° for `h`/`k`).
+The second letter of the McIntosh classification describes the penumbra of a group's largest spot ([McIntosh 1990](https://doi.org/10.1007/BF00158405)), a scheme widely used in solar flare-rate studies ([Bornmann & Shaw 1994](https://doi.org/10.1007/BF00712882); [McCloskey, Gallagher, & Bloomfield 2016](https://doi.org/10.1007/s11207-016-0933-y); [Janssens et al. 2025](https://doi.org/10.1051/swsc/2025007)): `x` and `r` denote absent or rudimentary penumbrae, `s` and `h` denote small and large **symmetric** penumbrae, and `a` and `k` denote their **asymmetric** counterparts. McIntosh separates small from large at a 2.5° north–south penumbral diameter; SSC's equivalent circular diameter tracks that split well (medians 1.41° for `s`/`a` versus 3.04° for `h`/`k`).
 
 ![SSC circularity, solidity and convexity by McIntosh penumbral class.](../assets/morphology-mcintosh-symmetry.svg)
 
@@ -53,7 +53,7 @@ Near the solar limb, foreshortening flattens a spot radially, so its apparent ma
 | Near limb ($\mu < 0.5$) | 66 | 4.6° | 90.9% |
 | Near disc centre ($\mu \ge 0.85$) | 177 | 40.7° | 24.3% |
 
-Near the limb, 90.9% of spots align within 20° of the local limb tangent (median offset **4.6°**), whereas near disc centre—where projection is negligible and intrinsic shapes dominate—offsets spread out across 0°–90° (median **40.7°**). Deliberately inverting the angle sign ($180^\circ - \mathrm{orientation}$) breaks the near-limb alignment immediately, pushing the median offset from 4.6° to **32.0°** and confirming SSC's angle convention. (For 28 tiny isotropic pores with no defined major axis, orientation is recorded as missing.)
+Near the limb, 90.9% of spots align within 20° of the local limb tangent (median offset **4.6°**), whereas near disc centre, where projection is negligible and intrinsic shapes dominate, offsets spread out across 0°–90° (median **40.7°**). Deliberately inverting the angle sign ($180^\circ - \mathrm{orientation}$) breaks the near-limb alignment immediately, pushing the median offset from 4.6° to **32.0°** and confirming SSC's angle convention. (For 28 tiny isotropic pores with no defined major axis, orientation is recorded as missing.)
 
 ## What we learn
 
@@ -68,5 +68,7 @@ SSC's image-plane shape indices distinguish symmetric from asymmetric McIntosh p
 - J. Janssens, V. Delouille, F. Clette, & J. Andries (2025), [Solar flare rates and probabilities based on the McIntosh classification: Impacts of GOES/XRS rescaling and revisited sunspot classifications](https://doi.org/10.1051/swsc/2025007), *J. Space Weather Space Clim.* 15, 14.
 
 Observations courtesy of NASA/SDO and the HMI science team; daily active-region classifications courtesy of NOAA/SWPC Solar Region Summaries.
+
+---
 
 [All case studies](index.md) · [← Sunspot shape and viewing geometry](spot-geometry.md) · [Next → Magnetic complexity and polarity inversion lines](magnetic-complexity.md)

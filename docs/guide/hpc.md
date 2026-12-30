@@ -187,4 +187,4 @@ Slurm array tasks finish **out of order**. Once every chunk has a `DONE` flag an
 
 ---
 
-**See also:** [5. Long runs and recovery](../STREAMING.md) · [6. Reproduce and share](../REPRODUCIBILITY.md) · [5. JSOC bulk export limits and polling reliability](../issues/jsoc-export-limits.md) · [Data dictionary](../DATA_DICTIONARY.md)
+**See also:** [Research workflow](index.md) · [← 7. Example workflow](../gallery/01_catalogue.ipynb) · [5. Long runs and recovery](../STREAMING.md) · [6. Reproduce and share](../REPRODUCIBILITY.md) · [5. JSOC bulk export limits and polling reliability](../issues/jsoc-export-limits.md) · [Data dictionary](../DATA_DICTIONARY.md)

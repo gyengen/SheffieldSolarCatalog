@@ -87,4 +87,6 @@ SSC prioritises computational accessibility and reproducibility. Extrapolated fi
 
 ---
 
-**See also:** [Known issues](index.md) · [1. Readiness and general limitations](../KNOWN_ISSUES.md) · [2. Dark-umbra U-Net dropout](dark-umbra-dropout.md) · [4. Magnetic structure and potential fields](../POTENTIAL.md)
+**See also:** [Known issues](index.md) · [1. Readiness and general limitations](../KNOWN_ISSUES.md) · [2. Dark-umbra U-Net dropout](dark-umbra-dropout.md) · [4. Early-mission HMI HARP header rotation mismatch](mharp-header-rotation.md) · [5. JSOC bulk export limits and polling reliability](jsoc-export-limits.md)
+
+**Methods:** [4. Magnetic structure and potential fields](../POTENTIAL.md)

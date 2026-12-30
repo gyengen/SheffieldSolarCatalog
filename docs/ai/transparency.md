@@ -12,9 +12,7 @@ SSC welcomes the use of autonomous and semi-autonomous AI agents in scientific r
 
 ## Critical evaluation over AI disclosure
 
-SSC regards artificial intelligence as a commonplace research and software development tool. Routine disclosure of AI use alone provides little information about the scientific quality of a contribution or the effort invested in evaluating it.
-
-Rather than requiring a generic declaration of AI usage, SSC encourages contributors and maintainers to demonstrate critical understanding, scientific justification and independent verification of their work. These expectations apply equally to manually written and AI-generated software.
+SSC treats artificial intelligence as a routine research and software tool. A generic AI usage declaration says little about scientific quality; contributors and maintainers should instead demonstrate critical understanding, justification and independent verification, whether code is manually written or AI-generated.
 
 Where AI substantively influences scientific methodology, evidence or interpretation, its role should be documented sufficiently to support reproducibility and comply with applicable research and publication requirements. This project policy does not replace any external disclosure obligations.
 
@@ -24,4 +22,6 @@ The repository includes concise agent guidance in [AGENTS.md](https://github.com
 
 We encourage other scientific software projects to publish clear, openly visible guidance about scientific assumptions, validation, provenance and responsible AI-assisted use.
 
-[Return to AI and Scientific Integrity](index.md)
+---
+
+[AI & Integrity overview](index.md) · [← 4. AI-resilient scientific software](resilience.md)

@@ -63,4 +63,4 @@ When archiving a study or comparing two runs:
 
 ---
 
-[Next: 7. Example workflow →](gallery/01_catalogue.ipynb) · Or continue to the [Case studies](gallery/index.md) to explore scientific applications.
+[Research workflow](guide/index.md) · [← 5. Long runs and recovery](STREAMING.md) · [7. Example workflow (offline notebook)](gallery/01_catalogue.ipynb) · [Next: 8. Running on HPC and Slurm →](guide/hpc.md)

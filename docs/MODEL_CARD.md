@@ -8,7 +8,11 @@ SSC uses the [reference U-Net](https://github.com/cjing00923/Automated-Sunspot-S
 
 Preprocessing and tiling steps:
 
-1. **Prepare continuum:** Rotate the 4096 × 4096 continuum image north up, apply limb-darkening correction, mask pixels beyond $0.99\,R_\odot$, softly lift deep finite on-disc intensities ($< 0.35\,I_{\text{QS}}$, where $I_{\text{QS}}$ is the on-disc median intensity) into $[0.25\,I_{\text{QS}},\,0.35\,I_{\text{QS}}]$ on the temporary U-Net input copy (`soft_25_35`, see [2. Dark-umbra U-Net dropout](issues/dark-umbra-dropout.md)), fill invalid (non-finite) pixels with `0.0`, scale to 8-bit greyscale (`0–255`), and flip vertically to match the U-Net training orientation. Raw floating-point continuum intensities used downstream for K-means and photometry are not modified.
+1. **Prepare continuum:** Build a temporary 8-bit U-Net input copy without modifying the raw floating-point continuum intensities used downstream for K-means and photometry:
+   - Rotate the 4096 × 4096 continuum image north up and apply limb-darkening correction.
+   - Mask pixels beyond $0.99\,R_\odot$.
+   - Softly lift deep finite on-disc intensities ($< 0.35\,I_{\text{QS}}$, where $I_{\text{QS}}$ is the on-disc median intensity) into $[0.25\,I_{\text{QS}},\,0.35\,I_{\text{QS}}]$ (`soft_25_35`; see [2. Dark-umbra U-Net dropout](issues/dark-umbra-dropout.md)).
+   - Fill invalid (non-finite) pixels with `0.0`, scale to 8-bit greyscale (`0–255`), and flip vertically to match the U-Net training orientation.
 2. **Tiled inference & blending:** Tile the image with a 1024-pixel stride and 256-pixel overlap (16 tiles: 1152 × 1152 at corners, 1152 × 1280 along edges, 1280 × 1280 in the interior), merge overlapping predictions with a cosine-weighted 32-bit floating-point (`FP32`) mean, flip back, and threshold strictly at probability $> 0.5$. *(Note: SSC's cosine-weighted mean can differ slightly from the upstream maximum-merge implementation.)*
 3. **HARP filtering & labelling:** Intersect the binary mask with finite continuum samples and [HARP member pixels](ALIGNMENT.md) (`codes 33 and 34`) for each NOAA-numbered patch. Retain 8-connected components with **at least 2 pixels** and contour area $> 1\,\text{px}^2$.
 
@@ -50,4 +54,4 @@ The synthetic offline fixture (`ssc.example()`) intentionally bypasses U-Net inf
 
 ---
 
-[Next: 3. Area, coordinates, and magnetic flux →](science/measurements.md)
+[Methods overview](science/index.md) · [← 1. Image alignment and HARP membership](ALIGNMENT.md) · [Next: 3. Area, coordinates, and magnetic flux →](science/measurements.md)

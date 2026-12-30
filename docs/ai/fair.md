@@ -21,6 +21,8 @@ Retain the relationship between measurements and their source observations. Repo
 
 An AI conversation is not a substitute for a reproducible scientific workflow. Scientific results should be recoverable from preserved observations, executable analysis code, documented configurations and software versions, without relying on access to the original AI assistant.
 
-AI assistance does not transfer scientific accountability away from the researcher. Document the role of AI where it substantively influences scientific methodology, evidence or interpretation, and comply with applicable research, institutional and publication policies.
+Scientific accountability remains with the researcher. Document substantive AI influence and follow applicable external disclosure requirements; see [5. Transparency and responsible AI use](transparency.md).
 
-[Next: 3. Guidance for AI agents](agents.md)
+---
+
+[AI & Integrity overview](index.md) · [← 1. Scientific software in the AI era](software.md) · [Next: 3. Guidance for AI agents →](agents.md)

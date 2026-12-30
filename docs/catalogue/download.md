@@ -51,3 +51,7 @@ python3 explorer/scripts/verify_catalogue.py \
 ```
 
 *(Add `--strict-release` for finalised `catalog-v1.0` releases with a published Zenodo DOI. Without cloning the repository, you can check individual file checksums directly against `manifest.json` using `sha256sum` on Linux or `shasum -a 256` on macOS.)*
+
+---
+
+[Catalogue overview](index.md) · [← 1. Contents and shard layout](contents.md) · [Next: 3. Reading and querying →](reading.md)

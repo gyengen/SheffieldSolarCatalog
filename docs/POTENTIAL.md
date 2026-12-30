@@ -27,7 +27,9 @@ For a quantitative sanity check against published potential-field studies, see [
 
 ## PIL diagnostics and decay index
 
-- **Polarity inversion lines (PILs) and active-region photospheric flux:** Identified as the zero contour of $B_z(x, y, 0)$ after mesoscale Gaussian smoothing ($\sigma = 5\,\text{Mm}$), restricted to the convex hull of opposite active polarities where $|B_{\text{smooth}}| \ge 100\,\text{G}$ inside the HARP ROI. This excludes quiet-Sun zero-crossings outside the active group; unipolar or quiet patches yield `no_pil`. Photospheric `polarity_separation_mm`, `tilt_deg`, and active-region fluxes (`active_positive_flux_mx`, `active_negative_flux_mx`, `active_signed_flux_mx`, `active_unsigned_flux_mx`) all use the same $|B_{\text{smooth}}| \ge 100\,\text{G}$ active mask applied to unsmoothed $B_z$ so quiet-Sun network and noise outside the group do not inflate regional flux, while `flux_imbalance` and elevated `potential_field` column fluxes remain evaluated over the full ROI. Fine-scale strong PIL segments retain $\sigma = 1\,\text{Mm}$ smoothing with $|\nabla_h B_z| \ge 50\,\text{G/Mm}$, and `near_strong_pil_flux_mx` sums unsigned radial flux within `15 Mm` of rasterised strong segments (an operational metric, not the Schrijver $R$ parameter).
+- **Active polarity inversion lines (PILs):** Identified as the zero contour of $B_z(x, y, 0)$ after mesoscale Gaussian smoothing ($\sigma = 5\,\text{Mm}$), restricted to the convex hull of opposite active polarities where $|B_{\text{smooth}}| \ge 100\,\text{G}$ inside the HARP ROI. This excludes quiet-Sun zero-crossings outside the active group; unipolar or quiet patches yield `no_pil`.
+- **Active-region photospheric flux and dipole geometry:** Photospheric `polarity_separation_mm`, `tilt_deg`, and active-region fluxes (`active_positive_flux_mx`, `active_negative_flux_mx`, `active_signed_flux_mx`, `active_unsigned_flux_mx`) all use the same $|B_{\text{smooth}}| \ge 100\,\text{G}$ active mask applied to unsmoothed $B_z$ so quiet-Sun network and noise outside the group do not inflate regional flux, while `flux_imbalance` and elevated `potential_field` column fluxes remain evaluated over the full ROI.
+- **Fine-scale strong-gradient PILs:** Retain $\sigma = 1\,\text{Mm}$ smoothing with $|\nabla_h B_z| \ge 50\,\text{G/Mm}$, and `near_strong_pil_flux_mx` sums unsigned radial flux within `15 Mm` of rasterised strong segments (an operational metric, not the Schrijver $R$ parameter).
 - **Decay index $n(h)$:** Evaluates the mean horizontal field $\overline{B}_h(h)$ along the active photospheric PIL midpoints and computes three-point derivatives on the log-height grid:
 
 $$
@@ -59,4 +61,4 @@ These flags are screening thresholds—test sensitivity to domain margin, projec
 
 ---
 
-[Next: 5. Model provenance and checks →](MODEL_RELEASE.md)
+[Methods overview](science/index.md) · [← 3. Area, coordinates, and magnetic flux](science/measurements.md) · [Next: 5. Model provenance and checks →](MODEL_RELEASE.md)

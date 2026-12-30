@@ -37,3 +37,7 @@ Rather than splitting files by month or year (which produces tiny files at solar
 3. **Fast remote filtering:** Shards are strictly ordered by `(time, feature_id, obs_type)` with modest Parquet row groups (e.g. `50k–100k` rows), so tools such as DuckDB and PyArrow skip non-matching byte ranges via HTTP `Range` requests.
 
 *(Note: because shard boundaries are size-based rather than calendar-based, a single shard may begin or end mid-day. Always read exact `start_utc` and `end_utc` ranges from `manifest.json`.)*
+
+---
+
+[Catalogue overview](index.md) · [Next: 2. Formats and downloads →](download.md)

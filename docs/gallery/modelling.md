@@ -3,12 +3,14 @@
 > **Dataset:** 28 bipolar NOAA active regions (2012–2024) · 28 SDO/HMI magnetograms · Potential-field modelling (`ssc 0.3.1.dev1`)
 >
 > **SSC parameters evaluated:** `polarity_separation_mm`, `pil_length_mm`, `pil_mean_bh`, `decay_index`, `h15_mm` (equivalent crossing checks for `h10_mm` and `h20_mm` are numerical).
+>
+> **Status:** SSC potential-field extrapolations and decay-index critical heights are **experimental** (see [3. Limitations of magnetic field extrapolation](../issues/magnetic-extrapolation.md)).
 
 Solar eruptions often begin when a twisted magnetic structure rises into a layer of the corona where the overlying magnetic field weakens too rapidly to hold it down. In a simple bipolar active region, magnetic field models predict that the critical height is approximately half the distance between the positive and negative magnetic polarities.
 
 We tested whether SSC’s built-in potential-field diagnostics (`polarity_separation_mm`, `decay_index`, and `h15_mm` in `ssc 0.3.1.dev1`) reproduce the empirical relationship reported by [Wang et al. (2017)](https://doi.org/10.3847/2041-8213/aa7898) and [James et al. (2022](https://doi.org/10.1051/0004-6361/202243652), [2024)](https://arxiv.org/abs/2409.02695) across 28 simple bipolar active regions. One megametre (Mm) equals 1,000 km.
 
-Read [3. Limitations of magnetic field extrapolation](../issues/magnetic-extrapolation.md) before interpreting these results. This comparison checks SSC’s extrapolation against published potential-field studies—it is not an independent observational test of the real coronal magnetic field.
+Read [3. Limitations of magnetic field extrapolation](../issues/magnetic-extrapolation.md) before interpreting these results. This comparison checks SSC’s extrapolation against published potential-field studies; it is not an independent observational test of the real coronal magnetic field.
 
 ## How high before the overlying field gives way?
 
@@ -84,5 +86,7 @@ SSC's potential-field diagnostics recover the expected population-level relation
 - A. W. James, L. M. Green, G. Barnes, L. van Driel-Gesztelyi, & D. R. Williams (2024), [How does the critical torus instability height vary with the solar cycle?](https://arxiv.org/abs/2409.02695), *arXiv:2409.02695*.
 
 Observations courtesy of NASA/SDO and the HMI science team.
+
+---
 
 [All case studies](index.md) · [← Magnetic complexity and polarity inversion lines](magnetic-complexity.md) · [Next → Magnetic flux, polarity separation, and critical height](flux-scaling.md)

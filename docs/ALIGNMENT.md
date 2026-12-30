@@ -50,4 +50,4 @@ To repeat the offline geometry and optional full-resolution alignment checks (`S
 
 ---
 
-[Next: 2. Sunspot segmentation →](MODEL_CARD.md)
+[Methods overview](science/index.md) · [Next: 2. Sunspot segmentation →](MODEL_CARD.md)
