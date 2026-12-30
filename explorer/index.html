@@ -6,7 +6,7 @@
   <title>SSC Explorer | Sheffield Solar Catalog</title>
   <meta name="description" content="Browse Sheffield Solar Catalog sunspot and active-region observations in your browser with DuckDB-Wasm and live SDO/HMI imagery from Helioviewer." />
   <link rel="icon" type="image/svg+xml" href="./assets/mark.svg" />
-  <link rel="stylesheet" href="./assets/styles.css?v=3" />
+  <link rel="stylesheet" href="./assets/styles.css?v=4" />
 </head>
 <body>
   <!-- Display-only colour map for HMI continuum (greyscale -> solar yellow/orange). -->
@@ -140,6 +140,7 @@
           <span class="legend-item"><i class="swatch swatch-selected"></i>Selected</span>
           <span class="legend-item"><i class="swatch swatch-limb"></i>Near limb (μ &lt; 0.3)</span>
           <span class="legend-item"><i class="swatch swatch-box"></i>Region spread</span>
+          <span class="legend-item" id="legend-mu-ring" hidden><i class="swatch swatch-mu-ring"></i>μ = 0.3 ring</span>
           <span class="legend-hint">Hover a region for details · click to select</span>
         </div>
       </section>
@@ -149,8 +150,8 @@
           <div>
             <h2>Active regions</h2>
             <p class="panel-sub" id="summary-strip" aria-live="polite">
-              <span class="mono" id="stat-regions">-</span> regions ·
-              <span class="mono" id="stat-spots">-</span> spots ·
+              <span class="mono" id="stat-regions">-</span> <span id="stat-regions-label">regions</span> ·
+              <span class="mono" id="stat-spots">-</span> <span id="stat-spots-label">spots</span> ·
               <span class="mono" id="stat-area">-</span>
             </p>
           </div>
@@ -171,7 +172,7 @@
                     <label for="filter-min-area">Min area (MSH)</label>
                     <input type="number" id="filter-min-area" min="0" step="1" placeholder="0" />
                   </div>
-                  <div class="field">
+                  <div class="field field-scope">
                     <label for="filter-scope">Show</label>
                     <select id="filter-scope">
                       <option value="slot">This observation only</option>
@@ -180,12 +181,13 @@
                   </div>
                   <div class="field">
                     <label for="filter-date-from">From (UTC)</label>
-                    <input type="date" id="filter-date-from" />
+                    <input type="date" id="filter-date-from" title="Available when Show is set to All matching dates" />
                   </div>
                   <div class="field">
                     <label for="filter-date-to">To (UTC)</label>
-                    <input type="date" id="filter-date-to" />
+                    <input type="date" id="filter-date-to" title="Available when Show is set to All matching dates" />
                   </div>
+                  <p class="filter-date-hint" id="filter-dates-hint">Date range applies when Show is set to All matching dates.</p>
                   <div class="field field-checks">
                     <label class="checkbox-label" title="Hide regions where at least one spot could not be split into umbra and penumbra"><input type="checkbox" id="filter-hide-unsplit" /><span>Hide <code>unsplit</code></span></label>
                     <label class="checkbox-label" title="Hide regions close to the solar limb (cosine viewing angle μ < 0.3)"><input type="checkbox" id="filter-hide-limb" /><span>Hide <code>near_limb</code></span></label>
@@ -236,6 +238,13 @@
               <tr><td colspan="2" class="table-empty">Loading regions…</td></tr>
             </tbody>
           </table>
+        </div>
+        <div class="table-pager" id="regions-pager" hidden>
+          <span class="mono small" id="regions-pager-info">-</span>
+          <div class="pager-buttons">
+            <button type="button" class="btn btn-sm" id="btn-regions-prev">‹ Prev</button>
+            <button type="button" class="btn btn-sm" id="btn-regions-next">Next ›</button>
+          </div>
         </div>
         <p class="panel-foot" id="table-hint">Click a row or a pin on the disc to open the region below.</p>
       </section>
@@ -323,7 +332,7 @@
           <h3>Dataset</h3>
           <p id="demo-banner" hidden><strong id="demo-banner-title">Prototype sample dataset</strong> <span id="demo-banner-text"></span></p>
           <p class="mono small" id="meta-schema">-</p>
-          <p>Spot rows come from the <code>ssc_spots</code> Parquet shard matching the selected time, filtered to <code>feature = 'whole_spot'</code> and left-joining <code>obs_type = 'magnetogram'</code> onto <code>obs_type = 'continuum'</code> by <code>feature_id</code> when present.</p>
+          <p>Spot rows come from the <code>ssc_spots</code> Parquet shard matching the selected time, filtered to <code>feature = 'whole_spot'</code> and left-joining <code>obs_type = 'magnetogram'</code> onto <code>obs_type = 'continuum'</code> by <code>feature_id</code> when present. <code>umbra</code> and <code>penumbra_only</code> rows are also stored in the shards and can be queried via <strong>SQL / Python</strong>.</p>
           <p class="mono small" id="drilldown-note">-</p>
           <p class="small">Last region query: <span class="mono" id="stat-query">-</span>.</p>
           <p>Column definitions: <a href="../DATA_DICTIONARY/" data-doc-path="DATA_DICTIONARY/" target="_blank" rel="noopener noreferrer">Data dictionary ↗</a></p>
@@ -373,6 +382,7 @@
       <button type="button" class="seg-btn active" role="tab" data-tab="sql" aria-selected="true">DuckDB SQL</button>
       <button type="button" class="seg-btn" role="tab" data-tab="duckdb-py" aria-selected="false">Python (duckdb)</button>
       <button type="button" class="seg-btn" role="tab" data-tab="pyarrow" aria-selected="false">Python (pyarrow)</button>
+      <button type="button" class="seg-btn" role="tab" data-tab="spots-sql" aria-selected="false">Spot shard SQL</button>
     </div>
     <pre class="code-box" id="sql-code"></pre>
     <div class="modal-foot">
@@ -381,6 +391,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="./assets/app.js?v=4"></script>
+  <script type="module" src="./assets/app.js?v=5"></script>
 </body>
 </html>
