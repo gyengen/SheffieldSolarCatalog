@@ -14,7 +14,27 @@ hide: [navigation, toc]
 <div class="release">SSC @VERSION@ &nbsp; · &nbsp; Python 3.10+<br><a href="about/licensing/">Core licence · BSD-2-Clause and model terms</a></div>
 </div>
 <figure class="scope">
-<div class="orbit"><img src="assets/disc.jpg" width="1873" height="1873" alt="Contrast-enhanced SDO/HMI continuum solar disk."></div>
+<div class="orbit">
+<div class="disk-frame">
+<img src="assets/disc.jpg" width="1873" height="1873" alt="Contrast-enhanced SDO/HMI continuum solar disk from 1 July 2023 showing active region NOAA 13354 in the upper right quadrant.">
+<div class="ar-box" aria-hidden="true"></div>
+</div>
+<div class="spot-scope" role="region" aria-label="Ten largest resolved sunspots in NOAA 13354 on 1 July 2023">
+<div class="spot-head"><span>NOAA 13354</span><small>10 of 28 spots</small></div>
+<div class="spot-grid spot-cols"><span>#</span><span>Area</span><span>Umbra</span></div>
+<div class="spot-grid"><span>1</span><span class="area">388.40<i style="--w:100%"></i></span><span>0.20</span></div>
+<div class="spot-grid"><span>2</span><span class="area">187.42<i style="--w:48%"></i></span><span>0.26</span></div>
+<div class="spot-grid"><span>3</span><span class="area">180.44<i style="--w:46%"></i></span><span>0.24</span></div>
+<div class="spot-grid"><span>4</span><span class="area">50.64<i style="--w:13%"></i></span><span>0.31</span></div>
+<div class="spot-grid"><span>5</span><span class="area">45.95<i style="--w:12%"></i></span><span>0.24</span></div>
+<div class="spot-grid"><span>6</span><span class="area">37.85<i style="--w:10%"></i></span><span>0.31</span></div>
+<div class="spot-grid"><span>7</span><span class="area">14.46<i style="--w:4%"></i></span><span>0.35</span></div>
+<div class="spot-grid"><span>8</span><span class="area">8.85<i style="--w:2%"></i></span><span>0.50</span></div>
+<div class="spot-grid"><span>9</span><span class="area">8.42<i style="--w:2%"></i></span><span>0.38</span></div>
+<div class="spot-grid"><span>10</span><span class="area">7.04<i style="--w:2%"></i></span><span>0.42</span></div>
+<div class="spot-foot">Top 10 resolved · MSH &amp; fraction</div>
+</div>
+</div>
 <figcaption>SDO / HMI &nbsp; · &nbsp; 01 JUL 2023 &nbsp; · &nbsp; 12:00 TAI</figcaption>
 </figure>
 </div>

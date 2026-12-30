@@ -51,6 +51,22 @@ body[data-md-color-primary] { --md-primary-fg-color: #0c607a; --md-accent-fg-col
 .orbit:before,.orbit:after {content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #afc7d442}
 .orbit:after {inset:-4.3%;border:1px dashed #afc7d42e}
 .ssc-home .orbit img {display:block;width:93%;height:auto;border-radius:50%;margin:0;box-shadow:0 0 45px #ff801827}
+.ssc-home .disk-frame {position:relative;width:93%;aspect-ratio:1;line-height:0}
+.ssc-home .disk-frame img {width:100%;height:100%}
+.ssc-home .ar-box {position:absolute;left:64.9%;top:30.2%;width:23.7%;height:14.9%;border:1px solid rgba(255,255,255,0.72);box-shadow:0 0 0 1px rgba(10,24,35,0.45);z-index:2;pointer-events:none}
+.ssc-home .ar-box::after {content:"";position:absolute;top:100%;right:16%;width:1px;height:28%;background:rgba(255,255,255,0.65)}
+.ssc-home .spot-scope {position:absolute;right:-1%;top:49%;width:186px;z-index:3;padding:7px 10px 6px;border-radius:7px;background:rgba(8,20,31,0.82);backdrop-filter:blur(7px);border:1px solid rgba(154,179,198,0.28);box-shadow:0 8px 24px rgba(0,0,0,0.34);color:#d7e4ef;font:400 10px/1.25 var(--md-code-font);font-variant-numeric:tabular-nums}
+.ssc-home .spot-head {display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:0 0 4px;margin:0 0 3px;border-bottom:1px solid rgba(154,179,198,0.25);letter-spacing:.02em}
+.ssc-home .spot-head span {color:var(--solar);font-weight:700;font-size:10.5px}
+.ssc-home .spot-head small {color:#9eb3c4;font-size:8.5px;white-space:nowrap}
+.ssc-home .spot-grid {display:grid;grid-template-columns:20px 1fr 44px;align-items:center;gap:6px;padding:2px 0;border-top:1px solid rgba(154,179,198,0.12);font-size:9.8px;line-height:1.25;color:#e6eef5}
+.ssc-home .spot-grid span {text-align:right}
+.ssc-home .spot-grid span:first-child {text-align:left;color:#8fa5b7}
+.ssc-home .spot-cols {border-top:0;padding:0 0 3px;color:#8fa5b7;font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.ssc-home .spot-cols span:first-child {color:#8fa5b7}
+.ssc-home .spot-grid .area {position:relative;padding-bottom:2px}
+.ssc-home .spot-grid .area i {position:absolute;right:0;bottom:0;height:1.5px;width:var(--w);background:var(--solar);opacity:.85;display:block}
+.ssc-home .spot-foot {padding:4px 0 0;margin:2px 0 0;border-top:1px solid rgba(154,179,198,0.22);color:#8fa5b7;font-size:8px;letter-spacing:.02em;text-align:right}
 .ssc-home .aim {position:absolute;width:14%;height:10%;left:69.8%;top:34%;border:1.5px solid white;box-shadow:0 0 2px #24170c88;z-index:2}
 .aim:before {content:"";position:absolute;bottom:100%;left:100%;height:150%;width:1px;transform:rotate(38deg);transform-origin:bottom;background:white}
 .aim span {font:600 clamp(10px,1vw,12px)/1.4 var(--md-code-font);white-space:nowrap;position:absolute;bottom:210%;left:158%;color:white;background:#0a1724;border:1px solid #92a4b475;padding:4px 8px;letter-spacing:.04em}
@@ -102,6 +118,10 @@ body[data-md-color-primary] { --md-primary-fg-color: #0c607a; --md-accent-fg-col
   .intro,.plate {grid-template-columns:1fr;gap:0}
   .intro {padding:44px 0 32px}
   .ssc-home .scope {margin:20px auto 0;max-width:460px;width:92%}
+  .ssc-home .scope .orbit {aspect-ratio:auto;display:flex;flex-direction:column;align-items:center}
+  .ssc-home .orbit:before,.ssc-home .orbit:after,.ssc-home .ar-box::after {display:none}
+  .ssc-home .disk-frame {width:100%}
+  .ssc-home .spot-scope {position:static;width:min(100%,280px);margin:14px auto 0}
   .ssc-home h1 {font-size:clamp(43px,11vw,70px)}
   .ssc-home .welcome p {max-width:620px}
   .actions {gap:9px;margin:24px 0 16px}
