@@ -52,6 +52,8 @@ def describe(path, kind):
                 "ARM_QUAL",
                 "HARPNUM",
                 "NOAA_AR",
+                "NOAA_ARS",
+                "NOAA_NUM",
                 "BUNIT",
                 "TIMESYS",
                 "RECNUM",
@@ -134,6 +136,7 @@ class Record:
     continuum: list | None
     magnetogram: list | None
     harps: list
+    quiet_harp: bool = False
 
     @property
     def time(self):
@@ -149,7 +152,7 @@ class Record:
             return MISSING[0]
         if not self.magnetogram:
             return MISSING[1]
-        if not self.harps:
+        if not self.harps and not self.quiet_harp:
             return MISSING[2]
         return None
 
@@ -160,7 +163,10 @@ class Record:
             return tuple(SERIES)
         return tuple(
             name
-            for name, value in (("magnetogram", self.magnetogram), ("harp", self.harps))
+            for name, value in (
+                ("magnetogram", self.magnetogram),
+                ("harp", self.harps or self.quiet_harp),
+            )
             if not value
         )
 
@@ -188,6 +194,17 @@ class Record:
         if obs.time != self.time:
             raise ValueError("FITS and map timestamps disagree")
         return obs
+
+
+def _register_quiet_harps(db, data_dir):
+    qpath = Path(data_dir) / "harp" / fetch.QUIET_SLOTS_FILENAME
+    if not qpath.is_file():
+        return
+    stamps = json.loads(qpath.read_text(encoding="utf-8"))
+    if not stamps:
+        return
+    db.execute("CREATE TABLE IF NOT EXISTS quiet_harps(nominal TEXT PRIMARY KEY)")
+    db.executemany("INSERT OR IGNORE INTO quiet_harps VALUES(?)", ((str(s),) for s in stamps))
 
 
 def match(db, requested, cadence, tolerance):
@@ -234,7 +251,23 @@ def match(db, requested, cadence, tolerance):
         ):
             item = json.loads(details)
             patches.setdefault(item[4]["HARPNUM"] or item[0], item)
-    return Record(requested, c, m, list(patches.values()))
+        return Record(requested, c, m, list(patches.values()))
+    quiet = False
+    if (
+        m is not None
+        and db.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='quiet_harps'"
+        ).fetchone()
+    ):
+        qdelta = timedelta(seconds=min(float(tolerance), 360.0))
+        quiet = (
+            db.execute(
+                "SELECT 1 FROM quiet_harps WHERE nominal BETWEEN ? AND ? LIMIT 1",
+                ((exposure - qdelta).isoformat(), (exposure + qdelta).isoformat()),
+            ).fetchone()
+            is not None
+        )
+    return Record(requested, c, m, [], quiet_harp=quiet)
 
 
 def records(db, start, end, tolerance, *, local, preflight, batch_size=BATCH_SIZE, **options):
@@ -246,6 +279,7 @@ def records(db, start, end, tolerance, *, local, preflight, batch_size=BATCH_SIZ
             "INSERT OR IGNORE INTO coverage(slot,status) VALUES(?,'pending')",
             ((s.isoformat(),) for s in slots(start, end, cadence)),
         )
+        _register_quiet_harps(db, options["data_dir"])
         # Track removed or modified inputs before deciding whether to reuse.
         for path, kind, details in db.execute("SELECT path,kind,details FROM inventory"):
             if not Path(path).is_file():
@@ -267,6 +301,7 @@ def records(db, start, end, tolerance, *, local, preflight, batch_size=BATCH_SIZ
 
         with db:
             register(db, dict(zip(SERIES, find_local_files(options["data_dir"]), strict=True)))
+            _register_quiet_harps(db, options["data_dir"])
 
     def acquire(left, right, series=None):
         preflight()
@@ -278,6 +313,7 @@ def records(db, start, end, tolerance, *, local, preflight, batch_size=BATCH_SIZ
             queries = {name: queries[name] for name in series}
         with db:
             register(db, files)
+            _register_quiet_harps(db, options["data_dir"])
             db.execute(
                 "INSERT INTO batches VALUES(?,?)",
                 (left.isoformat(), json.dumps(queries)),

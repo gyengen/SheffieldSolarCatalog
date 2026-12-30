@@ -7,7 +7,7 @@ When generating a multi-year SDO/HMI catalogue directly from Stanford JSOC, **do
 ## What the limitation is
 
 - **One email, limited queue (`status=7`):** JSOC stops accepting new export requests from an email address once too many are already waiting. In light tests it allowed up to **four** pending exports, but during a sustained multi-year pull it tightened down to **just one at a time**.
-- **Occasional dropped connections:** Over long runs, individual file downloads sometimes come back incomplete or time out, and status checks can briefly fail to respond even though the server is still working. SSC `0.4.1+` automatically retries brief HTTP and timeout status checks (in [`ssc/fetch.py`](../../ssc/fetch.py)). SSC `0.4.2+` also retries transient empty/non-JSON poll responses (`status=4`) and `ConnectionResetError`, and re-exports only the missing series on single-slot resume retries. SSC `0.4.4` supports compatible resume from existing `0.4.1`–`0.4.3` checkpoints.
+- **Occasional dropped connections:** Over long runs, individual file downloads sometimes come back incomplete or time out, and status checks can briefly fail to respond even though the server is still working. SSC `0.4.1+` automatically retries brief HTTP and timeout status checks (in [`ssc/fetch.py`](../../ssc/fetch.py)). SSC `0.4.2+` also retries transient empty/non-JSON poll responses (`status=4`) and `ConnectionResetError`, and re-exports only the missing series on single-slot resume retries. SSC `0.4.5` supports compatible resume from existing `0.4.1`–`0.4.4` checkpoints and confirms zero-HARP quiet-Sun slots against `hmi.M_720s`.
 
 ## What happened in practice
 

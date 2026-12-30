@@ -560,6 +560,47 @@ def test_regions_enriched(demo, tmp_path):
     )
     assert mrec["unsigned_flux_mx"] is None and mrec["flux_imbalance"] is None
 
+    # Invalid magnetogram units and incomplete spot fields propagate None
+    for bad_unit in ("unknown", "DN/s"):
+        bad_mag = [dict(r) for r in rows]
+        bad_mag[3]["unit"] = bad_unit
+        brec = dict(
+            zip(
+                REGION_ENRICHED,
+                aggregate_enriched(("2023-07-01T00:00:00", 13354, 9912), bad_mag),
+                strict=True,
+            )
+        )
+        assert brec["mean_field_g"] is None
+
+    for col, out_cols in (
+        ("lat_deg", ("lat_deg",)),
+        ("x_arcsec", ("x_arcsec", "r_arcsec", "x_arcsec_min", "x_arcsec_max")),
+        ("intensity_contrast", ("contrast_aw",)),
+    ):
+        partial = [dict(r) for r in rows]
+        partial[1][col] = np.nan
+        prec = dict(
+            zip(
+                REGION_ENRICHED,
+                aggregate_enriched(("2023-07-01T00:00:00", 13354, 9912), partial),
+                strict=True,
+            )
+        )
+        for oc in out_cols:
+            assert prec[oc] is None, f"Expected {oc} to be None when spot {col} is NaN"
+
+    partial_mean = [dict(r) for r in rows]
+    partial_mean[4]["mean"] = np.nan
+    pmrec = dict(
+        zip(
+            REGION_ENRICHED,
+            aggregate_enriched(("2023-07-01T00:00:00", 13354, 9912), partial_mean),
+            strict=True,
+        )
+    )
+    assert pmrec["mean_field_g"] is None
+
     # Quiet patch preserves NULL geometry/ratios/extrema
     quiet = dict(
         zip(REGION_ENRICHED, aggregate_enriched(("2023-07-01T00:00:00", 0, 1), []), strict=True)

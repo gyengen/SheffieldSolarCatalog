@@ -387,6 +387,8 @@ class CatalogIndex(Analysis):
         )
         from collections import defaultdict
 
+        from .observation import _resolve_noaa
+
         refs = defaultdict(list)
         with self._connect() as db:
             for slot, inputs in db.execute(
@@ -394,7 +396,8 @@ class CatalogIndex(Analysis):
             ):
                 for info in json.loads(inputs or "[]"):
                     if info and info["segment"] == "bitmap":
-                        refs[slot].append((info["NOAA_AR"], info["HARPNUM"]))
+                        noaa_val, _ = _resolve_noaa(info.get("NOAA_AR"), info.get("NOAA_ARS"))
+                        refs[slot].append((noaa_val, info["HARPNUM"]))
         failed["noaa_harp_candidates"] = [refs[s] for s in failed.requested_utc]
         return failed
 

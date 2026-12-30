@@ -601,6 +601,13 @@ def test_resume_retries_only_missing_series(tmp_path, monkeypatch, drop, expecte
             json.loads(q) for (q,) in db.execute("SELECT queries FROM batches ORDER BY rowid")
         ]
     assert tuple(queries[-1]) == (expected or ("continuum", "magnetogram", "harp"))
+    from importlib.resources import files
+
+    import jsonschema
+
+    meta = json.loads((c.out_dir / "catalog_metadata.json").read_text(encoding="utf-8"))
+    schema = json.loads(files("ssc").joinpath("run.schema.json").read_text(encoding="utf-8"))
+    jsonschema.validate(meta, schema)
 
 
 def test_download_files_series_subset(tmp_path, monkeypatch):
@@ -688,7 +695,7 @@ def test_compatible_patch_resume_records_provenance(tmp_path):
     from ssc.progress import Progress
 
     base = dict(
-        version="0.4.4",
+        version="0.4.5",
         source_sha256="f" * 64,
         start_utc="2010-05-11T00:00:00",
         end_utc="2010-05-20T23:48:00",
@@ -706,11 +713,12 @@ def test_compatible_patch_resume_records_provenance(tmp_path):
         extrapolation=None,
     )
 
-    # 1. Compatible patch releases (0.4.1, 0.4.2, 0.4.3) resume cleanly and record resumed_from.
+    # 1. Compatible patch releases (0.4.1 to 0.4.4) resume cleanly and record resumed_from.
     for old_ver, old_sha in (
         ("0.4.1", "1" * 64),
         ("0.4.2", "2" * 64),
         ("0.4.3", "3" * 64),
+        ("0.4.4", "4" * 64),
     ):
         out = tmp_path / f"from_{old_ver}"
         out.mkdir()
@@ -718,12 +726,16 @@ def test_compatible_patch_resume_records_provenance(tmp_path):
         old_settings = {**base, "version": old_ver, "source_sha256": old_sha}
         Progress(db, out, old_settings).initialize(resume=True)
 
-        p = Progress(db, out, dict(base))
+        p = Progress(
+            db,
+            out,
+            {**base, "export_method": "url-tar", "batch_size": 120, "poll_seconds": 15.0},
+        )
         p.initialize(resume=True)
         assert p.resumed_from == {"version": old_ver, "source_sha256": old_sha}
         row = db.execute("SELECT environment FROM segments WHERE id=?", (p.segment,)).fetchone()
         env = json.loads(row[0])
-        assert env["software_version"] == "0.4.4"
+        assert env["software_version"] == "0.4.5"
         assert env["source_sha256"] == "f" * 64
         assert env["resumed_from"] == {"version": old_ver, "source_sha256": old_sha}
         db.close()
@@ -831,3 +843,104 @@ def test_compatible_patch_resume_records_provenance(tmp_path):
     Progress(db, mod_out, mod_settings).initialize(resume=True)
     db.close()
     assert mod_plan.summary()["existing"] == "incompatible"
+
+
+def test_quiet_sun_zero_harps_and_resume_transport(tmp_path, monkeypatch):
+    from datetime import datetime
+
+    from astropy.time import Time
+
+    t0 = datetime(2010, 5, 16, 12, 36, 0)
+    t1 = t0 + timedelta(minutes=12)
+    t2 = t0 + timedelta(minutes=24)
+    end = t0 + timedelta(minutes=36)
+    tai = [f"{Time(t, scale='utc').tai.to_datetime():%Y.%m.%d_%H:%M:%S}_TAI" for t in (t0, t1, t2)]
+
+    root = tmp_path / "data"
+    out = tmp_path / "out"
+    export_calls = []
+
+    class FakeRequest:
+        def __init__(self, query, method):
+            self.query = query
+            self.method = method
+
+        def wait(self, **kwargs):
+            return True
+
+        def download(self, directory):
+            if self.query.startswith(fetch.HARP_SERIES):
+                return pd.DataFrame({"download": []})
+            if self.query.startswith(fetch.CONTINUUM_SERIES):
+                for t in (t0, t1, t2):
+                    _fixture(root, t, case="quiet")
+                for hp in (root / "harp").glob("*.bitmap.fits"):
+                    hp.unlink()
+                paths = sorted((root / "obs").glob("*.continuum.fits"))
+            else:
+                paths = sorted((root / "obs").glob("*.magnetogram.fits"))
+            if self.method == "url-tar":
+                tar_path = Path(directory) / "export.tar"
+                with tarfile.open(tar_path, "w") as archive:
+                    for p in paths:
+                        archive.add(p, arcname=p.name)
+                return pd.DataFrame({"download": [str(tar_path)]})
+            return pd.DataFrame({"download": [str(p) for p in paths]})
+
+    class FakeClient:
+        def export(self, query, *, method, protocol, email):
+            export_calls.append((query, method))
+            return FakeRequest(query, method)
+
+        def query(self, spec, *, key):
+            if spec.startswith(fetch.MAGNETOGRAM_720S_SERIES):
+                return pd.DataFrame({"T_REC": tai, "QUALITY": [0, 2147961856, 0]})
+            if spec.startswith(fetch.HARP_SERIES):
+                return pd.DataFrame({"T_REC": [tai[2]]})
+            raise AssertionError(f"unexpected query: {spec}")
+
+    monkeypatch.setitem(sys.modules, "drms", SimpleNamespace(Client=FakeClient))
+    monkeypatch.setattr(fetch, "settings", lambda: {"offline": False})
+    monkeypatch.setattr(import_module("ssc.streaming")._Model, "get", lambda self: None)
+
+    with pytest.warns(RuntimeWarning, match="incomplete"):
+        cat = ssc.run(
+            t0,
+            end,
+            cadence=12,
+            batch_size=10,
+            export_method="url-tar",
+            data_dir=root,
+            out_dir=out,
+            email="registered@example.org",
+            formats="sqlite",
+            progress=False,
+        )
+    cov = cat.coverage()
+    assert cov["status"].tolist() == ["no_numbered_harp", "missing_harp", "missing_harp"]
+
+    # Confirm resume retries only the two unconfirmed slots (t1, t2) with HARP only,
+    # and restores persisted transport settings (url-tar, batch_size=10).
+    export_calls.clear()
+    seen_opts = []
+    real_plan = ssc.cli.plan
+
+    def spy_plan(*args, **kwargs):
+        p = real_plan(*args, **kwargs)
+        seen_opts.append((p._options["export_method"], p._options["batch_size"]))
+        return p
+
+    monkeypatch.setattr(ssc.cli, "plan", spy_plan)
+    monkeypatch.setenv("JSOC_EMAIL", "registered@example.org")
+    with pytest.warns(RuntimeWarning, match="incomplete"):
+        resume(out)
+    assert seen_opts == [("url-tar", 10)]
+    assert len(export_calls) == 2
+    assert all(q.startswith(fetch.HARP_SERIES) and m == "url-tar" for q, m in export_calls)
+    assert tai[0] not in export_calls[0][0] and tai[0] not in export_calls[1][0]
+
+    # CLI override changes batch_size without triggering incompatible resume error.
+    seen_opts.clear()
+    with pytest.warns(RuntimeWarning, match="incomplete"):
+        main(["resume", str(out), "--batch-size", "5"])
+    assert seen_opts == [("url-tar", 5)]

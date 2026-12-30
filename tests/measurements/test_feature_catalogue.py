@@ -77,15 +77,89 @@ def test_empty_catalog(tmp_path):
         ssc.Catalog([]).save(tmp_path, formats="unknown")
 
 
-def test_time_scales():
+def test_time_scales(tmp_path):
+    import sunpy.map
+    from astropy.io import fits
+
+    from ssc.observation import _map_time
+
     utc = datetime(2023, 7, 1, 11, 59, 23)
     assert parse_jsoc_time("2023.07.01_12:00:00_TAI") == utc
+    assert parse_jsoc_time("2015-06-30T23:59:60Z") == datetime(2015, 7, 1, 0, 0, 0)
+    assert parse_jsoc_time("2015-06-30T23:59:60.200Z") == datetime(2015, 7, 1, 0, 0, 0, 200000)
+    assert parse_jsoc_time("2015.06.30_23:59:60_UTC") == datetime(2015, 7, 1, 0, 0, 0)
+    assert parse_jsoc_time("2014.10.24_11:59:60_TAI") == datetime(2014, 10, 24, 11, 59, 25)
+    assert parse_jsoc_time("2015.07.01_00:00:35.200_TAI") == datetime(2015, 7, 1, 0, 0, 0, 200000)
+    with pytest.raises(ValueError):
+        parse_jsoc_time("2015-06-30T23:59:61Z")
+    hdr = fits.Header(
+        dict(
+            CTYPE1="HPLN-TAN",
+            CTYPE2="HPLT-TAN",
+            CUNIT1="arcsec",
+            CUNIT2="arcsec",
+            CRPIX1=1.0,
+            CRPIX2=1.0,
+            CDELT1=0.5,
+            CDELT2=0.5,
+            CRVAL1=0.0,
+            CRVAL2=0.0,
+        )
+    )
+    hdr["DATE-OBS"] = "2015-06-30T23:59:60.200Z"
+    assert _map_time(sunpy.map.Map(np.zeros((2, 2), dtype=np.float32), hdr)) == parse_jsoc_time(
+        "2015-06-30T23:59:60.200Z"
+    )
     assert jsoc_time_spec(utc, None, 60) == "2023.07.01_12:00:00_TAI/1m@1m"
     assert to_datetime("2023-07-01T11:59:23") == utc
     assert pair_by_time([utc, utc], [utc], 0) == [(0, 0)]
     assert nearest_harps([], utc, 60) == []
     with pytest.raises(ValueError):
         jsoc_time_spec(utc, utc, 60)
+
+
+def test_harp_noaa_ars_fallback_and_sentinel(tmp_path):
+    from astropy.io import fits
+
+    from ssc.observation import HarpPatch
+
+    def write_harp(name, noaa_ar, noaa_ars):
+        path = tmp_path / name
+        hdr = fits.Header(
+            dict(
+                CRPIX1=10,
+                CRPIX2=10,
+                CRSIZE1=4,
+                CRSIZE2=4,
+                NOAA_AR=noaa_ar,
+                NOAA_ARS=noaa_ars,
+                HARPNUM=24,
+                CROTA2=0.0,
+            )
+        )
+        hdr["T_REC"] = "2014.10.24_12:00:00_TAI"
+        fits.writeto(path, np.full((4, 4), 34, dtype=np.uint8), hdr, overwrite=True)
+        return path
+
+    multi = HarpPatch.from_file(write_harp("multi.fits", 13354, "13351,13354"))
+    assert multi.noaa == 13354
+    assert multi.noaa_ars == (13351, 13354)
+    assert multi.is_numbered is True
+
+    fb_zero = HarpPatch.from_file(write_harp("fb_zero.fits", 0, "11072,11073"))
+    assert fb_zero.noaa == 11072
+    assert fb_zero.noaa_ars == (11072, 11073)
+    assert fb_zero.is_numbered is True
+
+    fb_sentinel = HarpPatch.from_file(write_harp("fb_sent.fits", -2147483648, "11072,11073"))
+    assert fb_sentinel.noaa == 11072
+    assert fb_sentinel.noaa_ars == (11072, 11073)
+    assert fb_sentinel.is_numbered is True
+
+    quiet = HarpPatch.from_file(write_harp("quiet.fits", -2147483648, "MISSING"))
+    assert quiet.noaa == 0
+    assert quiet.noaa_ars == ()
+    assert quiet.is_numbered is False
 
 
 def test_checkpoint(tmp_path, monkeypatch):

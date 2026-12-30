@@ -121,7 +121,8 @@ def solve(g, cfg, directory=None, show=None):
     from .measure import SOLAR_RADIUS_KM
 
     curvature_limit = 0.1 * (SOLAR_RADIUS_KM / 1000.0)
-    margin = ndi.distance_transform_edt(np.pad(valid, 1))[1:-1, 1:-1][roi].min() * d
+    outer_valid = ndi.binary_fill_holes(valid)
+    margin = ndi.distance_transform_edt(np.pad(outer_valid, 1))[1:-1, 1:-1][roi].min() * d
     previous_height = 0
     profile = []
     for j, (h, (x, y, z)) in enumerate(

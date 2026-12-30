@@ -18,7 +18,15 @@ from . import (
 from .params import PlotStyle
 
 
-def resume(out_dir, *, strict=False):
+def resume(
+    out_dir,
+    *,
+    strict=False,
+    export_method=None,
+    batch_size=None,
+    poll_seconds=None,
+    max_wait_polls=None,
+):
     """Reconstruct a saved streaming request, including the original source mode."""
     from .configuration import settings
     from .potential import PotentialField
@@ -47,6 +55,10 @@ def resume(out_dir, *, strict=False):
         quality=cfg["quality"],
         harp_tolerance_minutes=cfg["harp_tolerance_minutes"],
         full_disk=cfg["full_disk"],
+        export_method=cfg.get("export_method", "url") if export_method is None else export_method,
+        batch_size=cfg.get("batch_size", 24) if batch_size is None else batch_size,
+        poll_seconds=cfg.get("poll_seconds", 10) if poll_seconds is None else poll_seconds,
+        max_wait_polls=cfg.get("max_wait_polls", 60) if max_wait_polls is None else max_wait_polls,
         local=cfg["source"] != "JSOC",
         resume=True,
         strict=strict,
@@ -122,6 +134,8 @@ def main(argv=None):
         child.add_argument("out_dir")
         if name == "resume":
             child.add_argument("--strict", action="store_true")
+            child.add_argument("--export-method", choices=("url", "url-tar"), default=None)
+            child.add_argument("--batch-size", type=int, default=None)
         if name == "verify":
             child.add_argument("--products-only", action="store_true")
     opts = vars(parser.parse_args(argv))

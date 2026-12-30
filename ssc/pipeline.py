@@ -101,6 +101,8 @@ def _contour_one(
             "noaa": harp.noaa,
             "time_offset_s": (harp.time - obs.time).total_seconds(),
         }
+        if len(harp.noaa_ars) > 1:
+            record["noaa_ars"] = list(harp.noaa_ars)
         checks["harps"].append(record)
         try:
             bl, tr, member, origin_error = align_harp(harp, continuum)

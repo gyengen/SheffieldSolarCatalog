@@ -53,5 +53,23 @@ def test_download_model_api_and_cli(tmp_path, monkeypatch, capsys):
 
 
 def test_registry_download_target():
+    import json
+    import re
+    from importlib.resources import files
+
     assert neural.DEFAULT_CHECKPOINT_URL.endswith("/models-2026-12-15/unet_model.pth")
     assert neural.CHECKPOINT_FILENAME == "unet_model.pth"
+    registry = json.loads(files("ssc").joinpath("models.json").read_text(encoding="utf-8"))
+    digests = {}
+    for name, info in registry["models"].items():
+        digests[f"models.{name}.sha256"] = info["sha256"]
+    digests["inference_note.sha256"] = registry["inference_note"]["sha256"]
+    for ref_name, ref in registry["reference_code"].items():
+        for fname, sha in ref.get("files_sha256", {}).items():
+            digests[f"reference_code.{ref_name}.{fname}"] = sha
+    digests["verified_baseline.wheel.sha256"] = registry["verified_baseline"]["wheel"]["sha256"]
+    digests["verified_baseline.module_sha256"] = registry["verified_baseline"]["module_sha256"]
+    for key, val in digests.items():
+        assert isinstance(val, str) and re.fullmatch(r"[0-9a-f]{64}", val), (
+            f"Invalid SHA-256 for {key}: {val!r}"
+        )

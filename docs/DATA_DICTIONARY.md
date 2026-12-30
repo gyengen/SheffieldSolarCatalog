@@ -38,7 +38,7 @@ Requested slots are `start + i × cadence` before the exclusive `end`. SSC match
 | --- | --- |
 | `detections` | At least one measured spot |
 | `no_spots` | Numbered region processed with no retained detections |
-| `no_numbered_harp` | HARP files available, but none has a NOAA number |
+| `no_numbered_harp` | HARP files available with none numbered, or (in SSC `0.4.5+`) verified zero HARPs on valid `hmi.M_720s` (`QUALITY == 0`) |
 | `missing_continuum`, `missing_magnetogram`, `missing_harp` | Absent or unmatched input |
 | `rejected_quality` | Conservative header screening excluded one or more files |
 | `failed` | Processing failed at the recorded stage |

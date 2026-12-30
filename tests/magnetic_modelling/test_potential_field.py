@@ -648,3 +648,81 @@ def test_potential_field_buried_bipole_and_footprints(tmp_path, request):
             ("Bipole polarity separation at h=10 Mm (Mm)", float(roi_sep[-1])),
         ]
     )
+
+
+def test_near_limb_remap_no_farside_foldover_and_hole_margin(tmp_path):
+    import datetime
+
+    import sunpy.map
+    from astropy.io import fits
+
+    from ssc.atmosphere import solve
+    from ssc.catalog import SunspotGroup
+    from ssc.potential import remap
+
+    hdr = fits.Header(
+        dict(
+            CTYPE1="HPLN-TAN",
+            CTYPE2="HPLT-TAN",
+            CUNIT1="arcsec",
+            CUNIT2="arcsec",
+            CRPIX1=400.5,
+            CRPIX2=400.5,
+            CDELT1=0.5,
+            CDELT2=0.5,
+            CRVAL1=950.0,
+            CRVAL2=0.0,
+            CROTA2=0.0,
+            DSUN_OBS=149597870700.0,
+            RSUN_OBS=959.23,
+            RSUN_REF=695700000.0,
+            HGLN_OBS=0.0,
+            HGLT_OBS=0.0,
+            CRLN_OBS=0.0,
+            CRLT_OBS=0.0,
+            BUNIT="G",
+        )
+    )
+    hdr["DATE-OBS"] = "2023-07-01T12:00:00"
+    m = sunpy.map.Map(np.full((800, 800), 100.0, dtype=np.float32), hdr)
+    spot = np.zeros((40, 40), dtype=bool)
+    spot[15:25, 15:25] = True
+    glimb = SunspotGroup(
+        noaa=19999,
+        time=datetime.datetime(2023, 7, 1, 12),
+        harpnum=9999,
+        regional=False,
+        roi=((380, 380), (419, 419)),
+        penumbra=[],
+        umbra=[],
+        penumbra_mask=spot,
+        umbra_mask=np.zeros_like(spot),
+        pixel_ids={"penumbra": spot.astype(int), "umbra": np.zeros_like(spot, int)},
+        umbra_parent_ids=[],
+        unsplit_ids=(1,),
+        images={"continuum": m, "magnetogram": m},
+    )
+    from astropy import units as u
+
+    _, roi, (yy, xx), _, _ = remap(glimb)
+    assert not roi[:, -1].any()
+    px = xx[roi] + 380
+    py = yy[roi] + 380
+    h = m.pixel_to_world(px * u.pix, py * u.pix).heliographic_stonyhurst
+    b0 = m.carrington_latitude.rad
+    mu = np.sin(h.lat.rad) * np.sin(b0) + np.cos(h.lat.rad) * np.cos(b0) * np.cos(
+        h.lon.rad - m.heliographic_longitude.rad
+    )
+    assert np.isfinite(mu).all() and (mu > 0).all()
+
+    c = ssc.example(tmp_path / "hole", formats=("csv",))
+    g = c[0]
+    g.images["magnetogram"].data[48, 49] = np.nan
+    tables, _, _ = solve(
+        g, ssc.PotentialField(heights_mm=(1, 2, 30), targets=("region",), device="cpu")
+    )
+    by_h = {row["height_mm"]: row["quality_flags"] for row in tables["potential_field"]}
+    assert "incomplete_boundary" in by_h[1.0] and "partial_context" in by_h[1.0]
+    assert "limited_context" not in by_h[1.0]
+    assert "limited_context" not in by_h[2.0]
+    assert "limited_context" in by_h[30.0]

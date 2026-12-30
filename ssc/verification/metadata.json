@@ -139,7 +139,7 @@
     "title": "Scientific measurements and catalogue generation",
     "method": "Use known shapes and signed fields, then save and reopen the resulting measurements.",
     "criterion": "The expected values, identifiers or product structure were preserved.",
-    "count": 25,
+    "count": 26,
     "cases": {
       "test_flux_and_weighted_centre": "Recover signed and unsigned magnetic flux and the weighted centre",
       "test_preset": "Verify exported columns for the selected preset",
@@ -154,6 +154,7 @@
       "test_sqlite_migration": "Read older SQLite catalogues",
       "test_empty_catalog": "Save and reopen a catalogue with no detections",
       "test_time_scales": "Convert between observation time scales",
+      "test_harp_noaa_ars_fallback_and_sentinel": "Resolve NOAA_ARS fallback and clamp DRMS sentinel values in HARP headers",
       "test_checkpoint": "Detect missing or corrupted model weights",
       "test_style_and_public_api": "Validate plot settings and public functions",
       "test_custom_snapshot_and_reexport": "Reopen selected fields and export the snapshot again",
@@ -176,7 +177,8 @@
       "test_missing_measurements": "Missing intensity and area sums must remain NaN.",
       "test_sqlite_migration": "Repeated writes must preserve both keys and their parent values. Reject duplicate keys.",
       "test_empty_catalog": "Save both output files and reopen a catalogue with zero rows.",
-      "test_time_scales": "12:00:00 TAI on 1 July 2023 must map to 11:59:23 UTC and matching must handle missing patches.",
+      "test_time_scales": "12:00:00 TAI on 1 July 2023 must map to 11:59:23 UTC, trailing Z and :60 leap-second/rounded-second rollover must agree with _map_time, :61 must raise ValueError, and matching must handle missing patches.",
+      "test_harp_noaa_ars_fallback_and_sentinel": "HarpPatch.from_file must preserve NOAA_AR alongside multi-NOAA NOAA_ARS, fall back to NOAA_ARS when NOAA_AR is zero or -2147483648, and treat missing sentinels as unnumbered.",
       "test_checkpoint": "Accept the pinned local fixture and reject missing or damaged weights.",
       "test_style_and_public_api": "Accept the valid plot change and reject unsupported parameters.",
       "test_custom_snapshot_and_reexport": "Preserve selected columns, one spot and one umbra. Re-export all fields without the region file.",
@@ -184,14 +186,14 @@
       "test_probability_and_shape": "Mean and boundary probabilities must equal 0.72 and 0.7 with zero orientation.",
       "test_html_and_plot": "Embed at least three images, mark the synthetic source and omit the output path.",
       "test_quiet_overlap_and_filter": "Retain a quiet region with zero area, flag both overlaps and return empty selections for the absent region.",
-      "test_regions_enriched": "Match all 28 REGION_ENRICHED columns across Python, CSV, SQLite and Parquet, wrap Carrington longitude circularly, propagate missing flux as None, keep quiet patches with NULL geometry, and omit files when include_regions=False."
+      "test_regions_enriched": "Match all 28 REGION_ENRICHED columns across Python, CSV, SQLite and Parquet, wrap Carrington longitude circularly, validate magnetogram units, propagate missing spot/flux contributions as None, keep quiet patches with NULL geometry, and omit files when include_regions=False."
     }
   },
   "magnetic_modelling": {
     "title": "Magnetic field modelling",
     "method": "Compare the potential-field solver and extracted height-profile diagnostics against controlled vector arrays, analytical Fourier modes and buried-monopole bipoles, and inspect exported layers.",
     "criterion": "The solver, extracted diagnostics, configuration or saved layer met its analytical or structural checks.",
-    "count": 21,
+    "count": 22,
     "cases": {
       "test_harmonic_and_dc": "Compare the uniform and sinusoidal field components at three heights",
       "test_settings": "Reject invalid potential-field settings",
@@ -207,7 +209,8 @@
       "test_parquet_model": "Recover model measurements from Parquet",
       "test_diagnostics_controlled_vectors": "Verify potential-field diagnostics in isolation on controlled uniform, inclined and bipolar vector arrays",
       "test_potential_field_fourier_diagnostics": "Verify all ten elevated potential-field diagnostics against exact balanced and unbalanced Fourier modes across heights and footprints",
-      "test_potential_field_buried_bipole_and_footprints": "Verify elevated potential-field diagnostics on an asymmetric buried-monopole bipole and multi-target catalog footprints"
+      "test_potential_field_buried_bipole_and_footprints": "Verify elevated potential-field diagnostics on an asymmetric buried-monopole bipole and multi-target catalog footprints",
+      "test_near_limb_remap_no_farside_foldover_and_hole_margin": "Prevent far-side near-limb remap fold-over and hole-induced context-margin collapse"
     },
     "criteria": {
       "test_harmonic_and_dc": "Compare all three components at heights 0, 1 and 4 with the harmonic solution using atol 2e-13 and rtol 1e-7.",
@@ -224,14 +227,15 @@
       "test_parquet_model": "Reopen region, whole spot and umbra records with verified file integrity.",
       "test_diagnostics_controlled_vectors": "All ten potential_field diagnostics must match independent calculations within rtol=1e-12 across vertical, horizontal, inclined, zero-field and non-uniform asymmetric bipolar arrays at 0.5 and 0.75 Mm grid spacing, returning NaN where undefined.",
       "test_potential_field_fourier_diagnostics": "All ten potential_field diagnostics must agree with exact Fourier-mode solutions within rtol=1e-11 across heights 0–10 Mm on full and restricted footprints; full-domain signed flux must stay constant while restricted-footprint signed flux varies by more than 5%.",
-      "test_potential_field_buried_bipole_and_footprints": "All ten potential_field diagnostics on an asymmetric buried-monopole bipole must match the 3D analytical solution within 0.5% across heights 0–10 Mm, show lateral flux escape and increasing polarity separation, yield NaN separation on a unipolar lobe, and satisfy exact flux/bounds identities across region, whole_spot and umbra targets."
+      "test_potential_field_buried_bipole_and_footprints": "All ten potential_field diagnostics on an asymmetric buried-monopole bipole must match the 3D analytical solution within 0.5% across heights 0–10 Mm, show lateral flux escape and increasing polarity separation, yield NaN separation on a unipolar lobe, and satisfy exact flux/bounds identities across region, whole_spot and umbra targets.",
+      "test_near_limb_remap_no_farside_foldover_and_hole_margin": "remap() must exclude far-side (mu <= 0) and off-hemisphere (z <= 0) coordinates from roi near the limb, and solve() must keep interior NaN holes flagged without collapsing the outer context margin to 0."
     }
   },
   "reliability": {
     "title": "Reproducibility and operational reliability",
     "method": "Exercise replay, invalid settings, interruption, recovery and model integrity using isolated temporary files.",
     "criterion": "The expected result was preserved or the unsafe operation was rejected.",
-    "count": 60,
+    "count": 61,
     "cases": {
       "test_bad_options": "Reject invalid processing options before processing",
       "test_plan": "Check the processing plan before acquisition",
@@ -277,7 +281,8 @@
       "test_resume_retries_only_missing_series": "Re-export only the JSOC series missing from a resumed slot",
       "test_download_files_series_subset": "Export only the requested JSOC series and keep skipped series empty",
       "test_jsoc_poll_retries_empty_json_only": "Retry empty-JSON and connection-reset JSOC polling errors but not real export errors",
-      "test_compatible_patch_resume_records_provenance": "Resume verified science-compatible 0.4.1/0.4.2/0.4.3 checkpoints while recording segment provenance"
+      "test_compatible_patch_resume_records_provenance": "Resume verified science-compatible 0.4.1 to 0.4.4 checkpoints while recording segment provenance",
+      "test_quiet_sun_zero_harps_and_resume_transport": "Confirm zero-HARP quiet-Sun slots against hmi.M_720s and preserve transport flags on resume"
     },
     "criteria": {
       "test_bad_options": "Invalid processing options must be rejected before starting a run.",
@@ -285,7 +290,7 @@
       "test_default_pin": "Reject incorrect local and downloaded bytes. A valid transfer must be reusable.",
       "test_download_model_api_and_cli": "Public download_model() and ssc download-model must cache and reuse verified weights without re-downloading.",
       "test_full_example": "Recover whole, core and surrounding areas of 697, 109 and 588 pixels for both observables. Repair damaged output on resume.",
-      "test_registry_download_target": "The default URL and filename must target the registered U-Net release.",
+      "test_registry_download_target": "The default URL and filename must target the registered U-Net release and every SHA-256 entry in models.json must be 64 hex characters.",
       "test_dictionary_covers_every_table": "The field dictionary must account for the columns in every exported table.",
       "test_read_only_plan_storage_time_and_cli": "Planning must estimate the requested workload without creating a catalogue.",
       "test_benchmark_time_requires_matching_verified_workload": "Timing must be used only for the verified matching workload.",
@@ -308,7 +313,7 @@
       "test_private_preferences_and_reset": "Mask the address and reset saved preferences without deleting observations.",
       "test_explicit_environment_and_saved_precedence": "Explicit arguments must override environment variables, which override saved values.",
       "test_invalid_preferences_preserve_last_good_file": "Invalid updates must leave the saved configuration byte-for-byte unchanged.",
-      "test_offline_blocks_models_and_exports": "Offline mode must prevent both checkpoint and JSOC transfers.",
+      "test_offline_blocks_models_and_exports": "Offline mode must prevent both checkpoint and JSOC transfers while preserving explicit local=False.",
       "test_missing_email_blocks_only_dependent_checks": "Missing email must fail the initial stage with guidance and block all dependent stages.",
       "test_service_exception_is_redacted": "A failed connection must block registration and keep the submitted address private.",
       "test_local_input_never_contacts_jsoc": "Skip all five network stages and reject incomplete local data without contacting JSOC.",
@@ -317,14 +322,15 @@
       "test_all_skipped_cannot_pass": "A run with only skips must be incomplete.",
       "test_cache_integrity": "Reject partial replacement, retain the previous generation and reject modified cache contents.",
       "test_science_fingerprint": "Comments must preserve the signatures. A pointing change must alter the metadata digest and a pixel change the data digest.",
-      "test_resume_respects_saved_mode_and_preferences": "resume() must resume in place even when saved resume=False and raise a clear RuntimeError when resuming a JSOC run in offline mode.",
+      "test_resume_respects_saved_mode_and_preferences": "resume() must resume in place even when saved resume=False and block offline JSOC resume.",
       "test_jsoc_export_url_tar_and_safety": "Default exports must use method='url'; url-tar must flatten regular .fits members into obs/ and harp/, skip non-FITS files, delete temporary archives, handle empty exports, and reject traversal, absolute paths, symlinks and duplicate filenames.",
       "test_custom_batch_size_windows_and_cli": "Planning estimates, streaming download windows, and CLI flags must honour batch_size and forward export_method without leaking batch_size to the download helper.",
       "test_jsoc_poll_retries_transient_timeout": "Transient URLError/TimeoutError and HTTP 429/5xx polling errors must retry until the export deadline, while 4xx errors fail immediately and persistent timeouts raise TimeoutError.",
       "test_resume_retries_only_missing_series": "On resume, a slot missing only HARP must request series=('harp',), missing magnetogram and HARP must request both, and missing continuum must request all three; batches.queries must record only the requested series.",
       "test_download_files_series_subset": "series=('harp',) must issue exactly one HARP export and return empty continuum and magnetogram lists; unknown or empty series must raise ValueError before any export.",
       "test_jsoc_poll_retries_empty_json_only": "DrmsExportError wrapping an empty/non-JSON response and ConnectionResetError must retry; any other DrmsExportError (e.g. bad recordset, status=4) must raise immediately.",
-      "test_compatible_patch_resume_records_provenance": "Resuming 0.4.1/0.4.2/0.4.3 checkpoints on 0.4.4 must succeed only when all scientific/input settings match, record resumed_from on segments.environment, and still reject changed settings, resume=False, unknown versions, and modified source trees on the same version."
+      "test_compatible_patch_resume_records_provenance": "Resuming 0.4.1/0.4.2/0.4.3/0.4.4 checkpoints on 0.4.5 must succeed only when all scientific/input settings match (ignoring transport keys), record resumed_from on segments.environment, and still reject changed settings, resume=False, unknown versions, and modified source trees on the same version.",
+      "test_quiet_sun_zero_harps_and_resume_transport": "Confirmed zero-HARP slots on valid hmi.M_720s must classify as no_numbered_harp without borrowing across adjacent slots, unconfirmed slots must remain missing_harp and retry, and cli.resume() must restore and allow overriding transport flags."
     }
   }
 }

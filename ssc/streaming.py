@@ -58,6 +58,10 @@ def settings(p):
         source="local" if p["local"] else "JSOC",
         style=asdict(p["style"] or PlotStyle()) if set(p["formats"]) & io.FIGURE_FORMATS else None,
         harp_tolerance_minutes=float(p["harp_tolerance_minutes"]),
+        export_method=p["export_method"],
+        batch_size=int(p["batch_size"]),
+        poll_seconds=float(p["poll_seconds"]),
+        max_wait_polls=int(p["max_wait_polls"]),
     )
     return json.loads(json.dumps(result, allow_nan=False))
 
@@ -221,6 +225,12 @@ def run_streaming(*, _predictor=None, _cases=None, **p):
     ):
 
         def preflight():
+            from .configuration import settings as user_settings
+
+            if user_settings()["offline"]:
+                raise RuntimeError(
+                    "Offline mode prevents JSOC downloads. Use local=True or configure offline=False."
+                )
             if not (p["email"] or os.getenv("JSOC_EMAIL")):
                 raise ValueError("Set JSOC_EMAIL to a registered JSOC address")
             model.get()

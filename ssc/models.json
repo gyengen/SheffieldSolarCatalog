@@ -42,7 +42,7 @@
       "files_sha256": {
         "predict_all.py": "bea244e4f73de57676531d08576fedf72269f45d8f3e6c9a9898095b56f22b7e",
         "Umbra_and_Penumbra/peak_all.py": "921f054ef9d0412050c5af734374c63a3d89aa5288b412d2afa1981c6095243a",
-        "Umbra_and_Penumbra/k_all.py": "b59d01962a3f2b62b1866c5692f73941a863e2183582bc3836ca3c9f0f0fbd",
+        "Umbra_and_Penumbra/k_all.py": "b59d01962a3f2b62b1866c5692f703941a863e2183582bc3836ca3c9f0f90fbd",
         "image_processing/mask.py": "1f9530c617406be51b18c52c41b251d8085df06fb0aa57712df618cf5eff55b2",
         "dataset/data/hmi.ssc.gray.continuum.20100701_120041.png": "033be45605e2b909bb46efb7b65a1d45cc9277329828b8c0fded7357c6c9f827",
         "dataset/label/hmi.ssc.mask.continuum.20100701_120041.png": "60570a036705a53b6b0c1627689b566c9514ed687c22391b251336e393a52f55"

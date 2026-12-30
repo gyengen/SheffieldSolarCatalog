@@ -250,13 +250,14 @@ def aggregate_enriched(key, rows):
     )
 
     def weighted_field(col):
-        return [
+        pairs = [
             (float(r[col]), float(r["area_msh"]))
             for r in light
             if _is_finite(r.get(col))
             and _is_finite(r.get("area_msh"))
             and float(r["area_msh"]) > 0.0
         ]
+        return pairs if len(pairs) == n else []
 
     x_aw = _weighted_mean(weighted_field("x_arcsec"))
     y_aw = _weighted_mean(weighted_field("y_arcsec"))
@@ -267,11 +268,16 @@ def aggregate_enriched(key, rows):
     mu_aw = _weighted_mean(weighted_field("mu"))
     contrast_aw = _weighted_mean(weighted_field("intensity_contrast"))
 
-    mag_lookup = {
-        r["feature_id"]: float(r["mean"])
-        for r in mag
-        if r.get("feature_id") and _is_finite(r.get("mean"))
-    }
+    valid_mag_units = ("g", "gauss", "mx/cm2", "mx/cm^2")
+    mag_lookup = {}
+    for r in mag:
+        unit = str(r.get("unit") or "").strip().lower()
+        if (
+            r.get("feature_id")
+            and _is_finite(r.get("mean"))
+            and (not unit or unit in valid_mag_units)
+        ):
+            mag_lookup[r["feature_id"]] = float(r["mean"])
     mag_pairs = [
         (mag_lookup[r["feature_id"]], float(r["area_msh"]))
         for r in light
@@ -279,10 +285,12 @@ def aggregate_enriched(key, rows):
         and _is_finite(r.get("area_msh"))
         and float(r["area_msh"]) > 0.0
     ]
-    mean_field_g = _weighted_mean(mag_pairs)
+    mean_field_g = _weighted_mean(mag_pairs) if len(mag_pairs) == n else None
 
     xs = [float(r["x_arcsec"]) for r in light if _is_finite(r.get("x_arcsec"))]
     ys = [float(r["y_arcsec"]) for r in light if _is_finite(r.get("y_arcsec"))]
+    x_min, x_max = (min(xs), max(xs)) if len(xs) == n else (None, None)
+    y_min, y_max = (min(ys), max(ys)) if len(ys) == n else (None, None)
     return (
         *key,
         n,
@@ -300,10 +308,10 @@ def aggregate_enriched(key, rows):
         lcm_aw,
         lon_aw,
         mu_aw,
-        min(xs) if xs else None,
-        max(xs) if xs else None,
-        min(ys) if ys else None,
-        max(ys) if ys else None,
+        x_min,
+        x_max,
+        y_min,
+        y_max,
         contrast_aw,
         mean_field_g,
         flag_text,
