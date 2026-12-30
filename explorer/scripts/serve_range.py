@@ -28,7 +28,20 @@ class RangeCorsHandler(SimpleHTTPRequestHandler):
         self.send_header("Content-Length", "0")
         self.end_headers()
 
+    def do_HEAD(self) -> None:
+        try:
+            super().do_HEAD()
+        finally:
+            self._range_remaining = None
+
+    def _send_416(self, size: int) -> None:
+        self.send_response(416)
+        self.send_header("Content-Range", f"bytes */{size}")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
     def send_head(self):
+        self._range_remaining = None
         path = self.translate_path(self.path)
         if os.path.isdir(path) or not os.path.isfile(path):
             return super().send_head()
@@ -37,33 +50,40 @@ class RangeCorsHandler(SimpleHTTPRequestHandler):
         if not range_header:
             return super().send_head()
 
+        try:
+            f = open(path, "rb")
+            fs = os.fstat(f.fileno())
+        except OSError:
+            self.send_error(404, "File not found")
+            return None
+
+        size = fs.st_size
         match = RANGE_RE.fullmatch(range_header.strip())
         if not match:
-            self.send_error(416, "Invalid Range header")
+            f.close()
+            self._send_416(size)
             return None
 
-        f = open(path, "rb")
-        fs = os.fstat(f.fileno())
-        size = fs.st_size
         start_s, end_s = match.groups()
-
         if start_s == "" and end_s == "":
             f.close()
-            self.send_error(416, "Empty Range")
+            self._send_416(size)
             return None
         if start_s == "":
-            length = int(end_s)
-            start = max(0, size - length)
+            suffix_len = int(end_s)
+            if suffix_len <= 0 or size == 0:
+                f.close()
+                self._send_416(size)
+                return None
+            start = max(0, size - suffix_len)
             end = size - 1
         else:
             start = int(start_s)
             end = int(end_s) if end_s else size - 1
 
-        if start >= size or start > end:
+        if size == 0 or start >= size or start > end:
             f.close()
-            self.send_response(416)
-            self.send_header("Content-Range", f"bytes */{size}")
-            self.end_headers()
+            self._send_416(size)
             return None
 
         end = min(end, size - 1)

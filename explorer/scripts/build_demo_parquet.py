@@ -101,7 +101,7 @@ def main() -> None:
 
     spot_fields = list(csv_fields)
     if "obs_type" not in spot_fields:
-        idx = spot_fields.index("feature") + 1
+        idx = spot_fields.index("harpnum") + 1
         spot_fields.insert(idx, "obs_type")
 
     spot_rows = []
@@ -178,7 +178,7 @@ def main() -> None:
 
     manifest = {
         "schema_version": "2.5",
-        "ssc_version": "0.4.1",
+        "ssc_version": "0.4.4",
         "model_sha256": unet_sha256,
         "zenodo_doi": "PENDING_FULL_RUN_DOI",
         "data_base_url": "./",

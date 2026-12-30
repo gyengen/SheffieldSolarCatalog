@@ -353,7 +353,7 @@ def main():
     shutil.copytree(
         ROOT / "explorer",
         OUT / "site" / "explorer",
-        ignore=shutil.ignore_patterns("scripts", "__pycache__", "README.md"),
+        ignore=shutil.ignore_patterns("scripts", "tests", "__pycache__", "README.md"),
     )
 
     check_dictionary()

@@ -185,6 +185,16 @@ Slurm array tasks finish **out of order**. Once every chunk has a `DONE` flag an
 - Keep `regions.parquet`, `regions_enriched.parquet`, `coverage.parquet`, and a **`manifest.json`** (checksums, UTC bounds, row counts, byte sizes, SSC version, and model digest) alongside the shards.
 - Scratch storage is typically **not backed up**: copy final merged outputs to persistent storage and an archival repository promptly.
 
+```bash
+python3 explorer/scripts/merge_chunks.py \
+  --chunks-dir <SCRATCH_DIR>/ssc_run/chunks \
+  --out-dir <SCRATCH_DIR>/ssc_run/release_v1 \
+  --catalogue-version catalog-v1.0 \
+  --dataset-label "SSC 16.6-yr 12-min archive" \
+  --cadence-min 12 \
+  --target-shard-mib 950
+```
+
 ---
 
 **See also:** [Research workflow](index.md) · [← 7. Example workflow](../gallery/01_catalogue.ipynb) · [5. Long runs and recovery](../STREAMING.md) · [6. Reproduce and share](../REPRODUCIBILITY.md) · [5. JSOC bulk export limits and polling reliability](../issues/jsoc-export-limits.md) · [Data dictionary](../DATA_DICTIONARY.md)
