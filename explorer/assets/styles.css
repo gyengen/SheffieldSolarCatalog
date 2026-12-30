@@ -1623,8 +1623,20 @@ tr.is-hot td {
   white-space: nowrap;
 }
 
-.notice-link {
+.notice-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
   margin-left: auto;
+}
+
+.notice-switch {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.notice-link {
   font-weight: 600;
   white-space: nowrap;
 }
@@ -1647,6 +1659,20 @@ tr.is-hot td {
   gap: 8px;
   flex: 0 0 auto;
   flex-wrap: wrap;
+}
+
+.utc-snap-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.utc-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
 }
 
 /* Popovers built on <details> */
@@ -1693,6 +1719,11 @@ tr.is-hot td {
   font-size: 12.5px;
   white-space: nowrap;
   cursor: pointer;
+}
+
+.toggle-row.is-disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
 }
 
 .toggle-row input { margin: 0; accent-color: var(--solar-deep); }
@@ -1928,12 +1959,14 @@ tr.is-hot td {
   #layers-popover .popover-body { left: auto; right: 0; }
   .legend-hint { margin-left: 0; width: 100%; }
   .about-body { grid-template-columns: 1fr; }
-  .notice-link { margin-left: 0; }
+  .notice-actions { margin-left: 0; }
 }
 
 /* Polish: single-line header, wrapping flags, safe mobile popovers */
 .topbar-inner { flex-wrap: nowrap; }
 .brand { flex: 1 1 auto; }
+a.brand { color: inherit; text-decoration: none; }
+a.brand:hover h1 { color: var(--solar); }
 .brand-text { min-width: 0; }
 .brand-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .topbar-actions { flex: none; flex-wrap: nowrap; }
