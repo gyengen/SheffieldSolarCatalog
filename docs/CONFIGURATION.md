@@ -21,7 +21,7 @@ ssc.configure(device=None)   # remove one saved override
 ssc.configure(reset=True)    # delete the saved preferences file
 ```
 
-Saved preferences are stored in your user configuration directory (`config.json` under the platform config path returned by `platformdirs.user_config_path("ssc")`, or the path set in `SSC_CONFIG_FILE`). Setting `formats` to include `"parquet"` requires `pyarrow` to be installed (`pip install pyarrow`).
+Saved preferences are stored in your user configuration directory (`config.json` under the platform config path returned by `platformdirs.user_config_path("ssc")`, or the path set in `SSC_CONFIG_FILE`). Setting `formats` to include `"parquet"` requires `pyarrow` to be installed (`pip install "sheffield-solar-catalog[parquet]"`).
 
 ## 2. Precedence rules
 
@@ -44,9 +44,9 @@ When SSC resolves a setting, higher-priority sources override lower ones:
 | `data_dir` | `"ssc_data"` | Directory path | Default folder where downloaded or local FITS files are stored. |
 | `out_dir` | `"ssc_output"` | Directory path | Default output folder for catalogues and `ssc.open_catalog()`. |
 | `model_dir` | `"~/.cache/sheffield-solar-catalog"` | Directory path | Cache folder for the U-Net model weights. |
-| `formats` | `["csv", "png"]` | Any non-empty subset of `"csv"`, `"sqlite"`, `"parquet"`, `"fits"`, `"png"`, `"pdf"`, `"html"` | Default export formats for runs. |
+| `formats` | `["csv", "png"]` | Any non-empty subset of `"csv"`, `"sqlite"`, `"parquet"`, `"fits"`, `"png"`, `"pdf"`, `"html"` | Default export formats for runs (empty `()` is allowed per run in `ssc.plan()`/`ssc.run()`, not in saved preferences). |
 | `columns` | `"basic"` | `"basic"`, `"morphology"`, `"magnetic"`, `"quality"`, `"all"`, or a list of column names | Default measurement column preset or explicit field list. |
-| `progress` | `True` | `True` or `False` | Show or hide the streaming progress bar. |
+| `progress` | `True` | `True` or `False` | Show or hide the streaming progress bar (in `ssc.plan()`/`ssc.run()`, `None` auto-detects interactive terminals). |
 | `resume` | `True` | `True` or `False` | Reuse completed observations when re-running in the same `out_dir`. |
 | `offline` | `False` | `True` or `False` | Force local-only execution and block all network downloads (observations and models). |
 | `verbose` | `False` | `True` or `False` | Enable detailed SSC logging and verification output. |
@@ -67,6 +67,7 @@ Override preferences or model settings for the current terminal session (useful 
 | `SSC_UNET_MODEL_SHA256` | Overrides the expected SHA-256 digest when using a custom or mirrored checkpoint. |
 | `SSC_CONFIG_FILE` | Selects a separate preferences JSON file for a project or isolated run. |
 | `SSC_TEST_DATA` | Points `ssc self-test` and `pytest -m external_hmi` to a local single-slot HMI FITS directory. |
+| `SSC_BENCHMARK_DATA` | Points `benchmarks/hmi_preprocessing.py` to a local single-slot HMI FITS directory. |
 
 ### Local FITS files
 

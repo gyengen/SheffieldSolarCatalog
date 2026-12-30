@@ -6,6 +6,7 @@ Internal schema definitions, pipeline configuration labels, and data-completenes
 
 - **Catalogue schema, flags, and completeness (`14` of `69` columns in `ssc.output_columns("all")`):** `spot_key`, `feature_id`, `obs_type`, `quantity`, `unit`, `feature`, `spot_id`, `parent_spot_id`, `area_method`, `touches_boundary`, `quality_flags`, `n_valid`, `valid_fraction`, `flux_valid_fraction`.
 - **Optional model configuration and completeness (`6` fields):** `magnetic_structure.step_mm`, `magnetic_structure.valid_fraction`, `magnetic_structure.context_fraction`, `potential_field.height_mm`, `potential_field.n_pixels`, and `decay_index.height_mm` (alongside the table keys, `device`, and `quality_flags` already omitted from the model summaries).
+- **Active-region summary tables (`regions`, 11 columns; `regions_enriched`, 28 columns, added in `0.4.3`):** Deterministic aggregations of the verified `whole_spot` rows (plus quiet patches with `spots == 0`), covered by automated schema and export tests (`test_regions_enriched` in `tests/measurements/test_measurements_and_exports.py`; definitions in [Data dictionary](../DATA_DICTIONARY.md)).
 
 Numerical verification, equivalent checks, and literature sanity checks serve distinct, complementary roles. A parameter with a known mathematical definition or governing equation is appropriately verified numerically against analytical solutions and controlled inputs, whereas empirical solar relationships and cross-catalogue comparisons are evaluated in the [case studies](../gallery/index.md).
 

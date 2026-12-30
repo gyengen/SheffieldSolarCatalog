@@ -86,9 +86,9 @@ observations = ssc.download("2023-07-01 11:59:23", data_dir="hmi")
 print(len(observations))
 ```
 
-Give times in UTC with whole seconds. Omit `end` for one slot; when supplied, `end` is exclusive and must follow `start` by a whole number of minutes. Both `cadence` and `harp_tolerance_minutes` are in minutes. Observations without a matching HARP patch are skipped.
+Give times in UTC with whole seconds. Omit `end` for one slot; when supplied, `end` is exclusive and must follow `start` by a whole number of minutes. Both `cadence` and `harp_tolerance_minutes` are in minutes. Use `export_method="url-tar"` to package each series export as a single temporary tar archive (default `"url"`). Observations without a matching HARP patch are skipped.
 
-**If acquisition fails** a missing address or invalid time range raises `ValueError`, and offline mode raises `RuntimeError`. A `TimeoutError` means the export exceeded the polling limit—check JSOC availability before changing `poll_seconds` or `max_wait_polls`. An incomplete transfer can raise `OSError`.
+**If acquisition fails** a missing address or invalid time range raises `ValueError`, and offline mode raises `RuntimeError`. A `TimeoutError` means the export exceeded the polling limit: check JSOC availability before changing `poll_seconds` or `max_wait_polls`. An incomplete transfer can raise `OSError`.
 
 ## load | Read local HMI files
 
@@ -135,9 +135,9 @@ print(catalog.coverage())
 print(catalog.failure_table())
 ```
 
-Streaming keeps one observation in memory at a time and reuses matching completed slots when `resume=True`. Use `formats` for output files, `columns` for measurements, `quality` for HMI header screening, and `extrapolation` for experimental potential-field modelling. See [2. Parameters reference](../PARAMETERS.md).
+Streaming keeps one observation in memory at a time and reuses matching completed slots when `resume=True`. Use `formats` for output files, `columns` for measurements, `include_regions` for active-region summary tables (`regions` and `regions_enriched`), `export_method` and `batch_size` for JSOC transport and windowing, `quality` for HMI header screening, and `extrapolation` for experimental potential-field modelling. See [2. Parameters reference](../PARAMETERS.md).
 
-**If a slot fails** SSC emits a `RuntimeWarning` when gaps remain; always inspect `coverage()` and `failure_table()`. With `strict=True` errors propagate immediately. Conflicting saved settings raise `ValueError`—use a fresh `out_dir` or [resume the original request](../STREAMING.md).
+**If a slot fails** SSC emits a `RuntimeWarning` when gaps remain; always inspect `coverage()` and `failure_table()`. With `strict=True` errors propagate immediately. Conflicting saved settings raise `ValueError`: use a fresh `out_dir` or [resume the original request](../STREAMING.md).
 
 ## contour | Segment observations in memory
 
@@ -231,7 +231,7 @@ print(ssc.output_columns(["area_msh", "lat_deg"]))
 
 ## Catalog | Work with groups in memory
 
-Use [contour](#ssc.contour) (or `run(..., streaming=False)`) for in-memory analysis. `Catalog` supports indexing, iteration, `spots()`, `umbrae()`, `regions()`, `measure()`, `plot_evolution()`, `extrapolate()`, and `save()`.
+Use [contour](#ssc.contour) (or `run(..., streaming=False)`) for in-memory analysis. `Catalog` supports indexing, iteration, `spots()`, `umbrae()`, `regions()`, `regions_enriched()`, `measure()`, `plot_evolution()`, `extrapolate()`, and `save()`.
 
 ```python
 import ssc
@@ -246,7 +246,7 @@ Check `len(catalog)` before indexing. Use `strict=True` to propagate measurement
 
 ## CatalogIndex | Select saved measurements
 
-Use [open_catalog](#ssc.open_catalog) (or `run()`) to obtain a disk-backed index. Filter with `select(noaa=..., time=...)` before calling `spots()`, `umbrae()`, `regions()`, `measure()`, `export()`, or `extrapolate()`. This example selects NOAA 13354 from [4. Online example](../start/online.md).
+Use [open_catalog](#ssc.open_catalog) (or `run()`) to obtain a disk-backed index. Filter with `select(noaa=..., time=...)` before calling `spots()`, `umbrae()`, `regions()`, `regions_enriched()`, `measure()`, `export()`, or `extrapolate()`. This example selects NOAA 13354 from [4. Online example](../start/online.md).
 
 ```python
 import ssc

@@ -2,17 +2,18 @@
 
 **[Project website and documentation](https://gyengen.github.io/SheffieldSolarCatalog/)**
 
-> **Release `0.4.4`:** Pre-1.0 release — interfaces and schemas may still evolve before `1.0`. All magnetic measurements and potential-field products are experimental.
+> **Release `0.4.4`:** Pre-1.0 release: interfaces and schemas may still evolve before `1.0`. All magnetic measurements and potential-field products are experimental.
 
-The Sheffield Solar Catalog (SSC) is an open-source Python library (Python 3.10+) for the automated identification, segmentation, and characterisation of sunspots in observations from the Helioseismic and Magnetic Imager (HMI) aboard NASA's Solar Dynamics Observatory (SDO).
+The Sheffield Solar Catalog (SSC) is an open-source Python library (Python 3.10+) for the automated identification, segmentation, and characterisation of sunspots in observations from the Helioseismic and Magnetic Imager (HMI) aboard NASA's Solar Dynamics Observatory (SDO), paired with a shared [Catalogue](https://gyengen.github.io/SheffieldSolarCatalog/catalogue/) (`catalog-v0.1` preview available; full 12-minute 2010–2026 archive in production) and a browser-based [Static Explorer](https://gyengen.github.io/SheffieldSolarCatalog/explorer/).
 
 SSC combines deep-learning whole-spot segmentation (U-Net), deterministic intensity clustering for umbral cores, spherical surface-area geometry, and reproducible streaming catalogues.
 
 ## Key features
 
+- Interactive [Static Explorer](https://gyengen.github.io/SheffieldSolarCatalog/explorer/) and shared Parquet [Catalogue](https://gyengen.github.io/SheffieldSolarCatalog/catalogue/) (`catalog-v0.1` preview live).
 - Automated whole-spot and umbra segmentation on SDO/HMI observations.
 - Geometrical, morphological, intensity, and experimental magnetic measurements.
-- Active-region summaries and optional experimental potential-field modelling.
+- Active-region summaries (`regions` and `regions_enriched`) and optional experimental potential-field modelling.
 - Configurable data products (`CSV`, `SQLite`, `Parquet`, `FITS`, `PNG`, `PDF`, and `HTML`).
 - CPU and CUDA GPU processing.
 - Reproducible, checksum-verified, and resumable streaming workflows.
@@ -42,7 +43,7 @@ See the [Getting started guide](https://gyengen.github.io/SheffieldSolarCatalog/
 
 ## Documentation
 
-The [SSC website](https://gyengen.github.io/SheffieldSolarCatalog/) provides Getting started, Research workflow, Case studies, Scientific methods, Python API, Reference, Verification, and AI and Scientific Integrity documentation.
+The [SSC website](https://gyengen.github.io/SheffieldSolarCatalog/) provides the Catalogue guide, Static Explorer, Getting started, Research workflow, Case studies, Scientific methods, Python API, Reference, Verification, Known issues, Performance, and AI and Scientific Integrity documentation.
 
 ## Citation
 
@@ -56,7 +57,7 @@ If you use SSC in your research, please cite the software using the Zenodo conce
 - **Bug reports and feature requests:** [GitHub Issues](https://github.com/gyengen/SheffieldSolarCatalog/issues)
 - **Collaborations and direct contact:** [n.g.gyenge@sheffield.ac.uk](mailto:n.g.gyenge@sheffield.ac.uk)
 
-Contributions are welcome — see [CONTRIBUTING.md](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md).
+Contributions are welcome; see [CONTRIBUTING.md](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/CONTRIBUTING.md).
 
 ## Licence
 

@@ -15,11 +15,11 @@ request = ssc.plan(
     cadence=60,
     out_dir="study-run",
 )
-preview = request.summary(seconds_per_slot=18)
+preview = request.summary(seconds_per_slot=18)  # illustrative placeholder; use your measured rate
 print("Slots:", preview["slots"], "Estimated seconds:", preview["estimated_remaining_seconds"])
 ```
 
-From the command line, pass `--seconds-per-slot 18` to `ssc plan`. When resuming an existing directory, `request.summary()` automatically estimates the rate from up to 24 completed observations.
+From the command line, pass `--seconds-per-slot 18` to `ssc plan` (replacing `18` with your own measured rate, for example `~61 s` compute or `~77 s` wall time in the 8-core CPU run in [1. Full-resolution HMI timing (CPU)](real-hmi.md)). When resuming an existing directory, `request.summary()` automatically estimates the rate from up to 24 completed observations.
 
 ## Run the built-in benchmark tool
 

@@ -237,14 +237,11 @@ class Plan:
             try:
                 with closing(sqlite3.connect(index.as_uri() + "?mode=ro", uri=True)) as db:
                     old = json.loads(db.execute("SELECT settings FROM run").fetchone()[0])
+                    from .progress import resume_diff
                     from .streaming import settings
 
                     new = settings(p)
-                    changes = sorted(
-                        k
-                        for k in old.keys() | new.keys()
-                        if old.get(k) != new.get(k) and k != "style"
-                    )
+                    changes, _ = resume_diff(old, new, resume=p["resume"])
                     if changes:
                         state = "incompatible"
                         model["blockers"].append("Resume settings differ in " + ", ".join(changes))
