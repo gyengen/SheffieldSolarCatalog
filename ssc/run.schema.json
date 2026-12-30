@@ -32,7 +32,7 @@
       "source":{"enum":["JSOC","local","synthetic"]},"cadence":{"type":"integer","minimum":1},
       "source_sha256":{"$ref":"#/$defs/hash"},"quality":{"enum":["flag","strict"]}} },
     "files":{"$ref":"#/$defs/products"},
-    "queries":{"type":"array","items":{"type":"object","required":["continuum","magnetogram","harp"]}},
+    "queries":{"type":"array","items":{"type":"object","minProperties":1,"additionalProperties":false,"properties":{"continuum":{"type":"string","minLength":1},"magnetogram":{"type":"string","minLength":1},"harp":{"type":"string","minLength":1}}}},
     "inventory":{"type":"array","items":{"$ref":"#/$defs/source"}},
     "segments":{"type":"array","items":{"type":"object","required":["id","started_utc","finished_utc","execution","environment"]}},
     "observations":{"type":"array","items":{"type":"object",

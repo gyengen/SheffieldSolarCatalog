@@ -9,7 +9,7 @@
 | Coverage (UTC) | `2010-05-01` → `2026-12-01` (exclusive; last requested slot `2026-11-30 23:48 UTC`, Solar Cycles 24 & 25) |
 | Cadence | `12` minutes (`726,960` requested slots) |
 | Inputs | SDO/HMI `hmi.ic_45s`, `hmi.m_45s`, and `hmi.Mharp_720s` (NOAA-numbered HARPs only) |
-| Software & schema | SSC `0.4.1`–`0.4.4` (science-compatible patch series; exact per-segment version recorded in provenance), `Schema 2.5` (pinned U-Net SHA-256 recorded in `manifest.json`) |
+| Software & schema | SSC `0.4.1`–`0.4.5` (science-compatible patch series; exact per-segment version recorded in provenance), `Schema 2.5` (pinned U-Net SHA-256 recorded in `manifest.json`) |
 | Columns | All `69` feature-level columns (`columns="all"`) + active-region summaries |
 | Canonical format | Zstd-compressed **Apache Parquet** only |
 

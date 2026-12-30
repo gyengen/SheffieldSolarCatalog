@@ -181,12 +181,14 @@ def remap(g):
         )
         px, py = m.world_to_pixel(world)
         px, py = px.value, py.value
-        xx[sl], yy[sl] = px - lo[0], py - lo[1]
-        v = ndi.map_coordinates(m.data, [py, px], order=1, cval=np.nan, output=float)
         b0 = m.carrington_latitude.rad
         mu = np.sin(phi) * np.sin(b0) + np.cos(phi) * np.cos(b0) * np.cos(
             lam - m.heliographic_longitude.rad
         )
+        visible = (z > 0) & (mu > 0)
+        xx[sl] = np.where(visible, px - lo[0], np.nan)
+        yy[sl] = np.where(visible, py - lo[1], np.nan)
+        v = ndi.map_coordinates(m.data, [py, px], order=1, cval=np.nan, output=float)
         valid = (mu > 0.2) & (z > 0)
         if g.regional:
             np.divide(v, mu, out=v, where=valid)

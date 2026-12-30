@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS regions(time TEXT,noaa INTEGER,harpnum INTEGER,roi TE
 CREATE INDEX IF NOT EXISTS by_noaa ON regions(noaa,time);
 CREATE TABLE IF NOT EXISTS segments(id TEXT PRIMARY KEY,started TEXT,finished TEXT,execution TEXT,environment TEXT);
 CREATE TABLE IF NOT EXISTS published(name TEXT PRIMARY KEY,info TEXT);
+CREATE TABLE IF NOT EXISTS quiet_harps(nominal TEXT PRIMARY KEY);
 """
 _NAMES = ",".join(f'"{c}"' for c in COLUMNS)
 _OK = "('detections','no_spots','no_numbered_harp')"
@@ -79,15 +80,20 @@ def _sync_dir(path):
 
 
 # Releases whose scientific algorithms, measurements, and SQLite checkpoint
-# schema match 0.4.4 (0.4.2 changed JSOC retries only; 0.4.3 added the
-# post-run regions_enriched export).
-_COMPATIBLE_RESUME_VERSIONS = frozenset({"0.4.1", "0.4.2", "0.4.3"})
+# schema match 0.4.5 (0.4.2 changed JSOC retries only; 0.4.3 added the
+# post-run regions_enriched export; 0.4.4 added compatible patch resume).
+_COMPATIBLE_RESUME_VERSIONS = frozenset({"0.4.1", "0.4.2", "0.4.3", "0.4.4"})
+_NON_SCIENCE_RESUME_KEYS = frozenset(
+    {"style", "export_method", "batch_size", "poll_seconds", "max_wait_polls"}
+)
 
 
 def resume_diff(old, new, *, resume=True):
     """Return (changed_keys, resumed_from) for checkpoint resume checks."""
     changed = sorted(
-        k for k in old.keys() | new.keys() if old.get(k) != new.get(k) and k != "style"
+        k
+        for k in old.keys() | new.keys()
+        if old.get(k) != new.get(k) and k not in _NON_SCIENCE_RESUME_KEYS
     )
     if (
         resume

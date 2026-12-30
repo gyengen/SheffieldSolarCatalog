@@ -256,6 +256,8 @@ class Plan:
                 model["blockers"].append("Inspect saved index or use a new out_dir")
         if existing == n:
             model["blockers"].clear()
+        if not p["local"] and user_settings()["offline"] and existing < n:
+            model["blockers"].append("Offline mode prevents new JSOC downloads")
         if not p["local"] and not (p["email"] or os.getenv("JSOC_EMAIL")) and existing < n:
             model["blockers"].append("Set JSOC_EMAIL for new downloads")
         if p["local"] and not p["data_dir"].is_dir():

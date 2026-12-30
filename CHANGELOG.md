@@ -1,5 +1,17 @@
 # Changes
 
+## 0.4.5 · 30 December 2026
+
+- **Core audit fixes (science-compatible checkpoint resume from `0.4.1` to `0.4.4`):**
+  - **Quiet-Sun zero-HARP confirmation (`ssc/fetch.py`, `ssc/records.py`, `ssc/progress.py`, `ssc/observation.py`):** When a JSOC batch returns fewer distinct `hmi.Mharp_720s` timestamps than expected, SSC checks `hmi.M_720s` (`QUALITY == 0`) against `hmi.Mharp_720s` (`T_REC`), records verified zero-HARP slots in `harp/.quiet_slots.json` and the `quiet_harps` SQLite table, and classifies them as `no_numbered_harp` (using a `min(tolerance, 360 s)` window so adjacent corrupted frames cannot borrow confirmation) instead of `missing_harp`.
+  - **`NOAA_AR` / `NOAA_ARS` resolution and DRMS sentinel clamping (`ssc/observation.py`, `ssc/records.py`, `ssc/index.py`, `ssc/pipeline.py`):** Add `HarpPatch.noaa_ars`, clamp non-positive DRMS sentinel values (such as `-2147483648`) to `0`, fall back to the first positive entry in `NOAA_ARS` when `NOAA_AR` is `0`/missing, store `NOAA_ARS`/`NOAA_NUM` in inventory metadata, and record `noaa_ars` in alignment provenance when a HARP spans multiple NOAA regions. Live JSOC inspection confirms `hmi.Mharp_720s` already populates `NOAA_AR` with the best-matching region when `NOAA_NUM > 1`, so multi-NOAA HARPs are not skipped under `0.4.4`.
+  - **Timestamps and leap seconds (`ssc/observation.py`):** Handle trailing `Z`, `:60` UTC leap-second and TAI rounded-second rollover (still rejecting `:61`), and `leap_second_strict="silent"` in both `parse_jsoc_time()` and `_map_time()`.
+  - **`aggregate_enriched()` strictness (`ssc/analysis.py`):** Validate magnetogram `unit` (`g`, `gauss`, `mx/cm2`, `mx/cm^2`, or omitted) for `mean_field_g` and require complete `n`-spot participation for area-weighted group means and centroid-spread bounds (propagating `None` when any spot contribution is missing).
+  - **Potential-field geometry edge cases (`ssc/potential.py`, `ssc/atmosphere.py`):** Exclude far-side (`mu <= 0`) and off-hemisphere (`z <= 0`) pixels before storing `remap()` pixel coordinates so near-limb ROIs cannot fold over, and fill enclosed interior `NaN` holes with `scipy.ndimage.binary_fill_holes` before computing the outer-boundary context `margin` in `solve()`.
+  - **Offline precedence, resume transport settings, and JSON Schema (`ssc/configuration.py`, `ssc/streaming.py`, `ssc/planning.py`, `ssc/progress.py`, `ssc/cli.py`, `ssc/run.schema.json`):** Stop `offline=True` from overwriting an explicit `local=False` (enforced in `Plan.summary()` and `run_streaming()` preflight); persist and restore `export_method`, `batch_size`, `poll_seconds`, and `max_wait_polls` in `cli.resume()` (with optional `--export-method` and `--batch-size` flags) and exclude those transport keys from `resume_diff()`; allow `0.4.4` checkpoints to resume on `0.4.5`; allow selective-series retry objects in `run.schema.json` `queries`.
+  - **Reference registry integrity (`ssc/models.json`):** Restore the verified 64-character SHA-256 digest for `Umbra_and_Penumbra/k_all.py`.
+  - **Verification tests:** Added `test_harp_noaa_ars_fallback_and_sentinel`, `test_near_limb_remap_no_farside_foldover_and_hole_margin`, and `test_quiet_sun_zero_harps_and_resume_transport`, and extended existing tests in `tests/` (registered in `ssc/verification/metadata.json`).
+
 ## 0.4.4 · 30 December 2026
 
 - **Backward-compatible checkpoint resume across `0.4.1`, `0.4.2`, and `0.4.3`:**

@@ -136,9 +136,7 @@ def resolve(options, keys):
 
         enable_logging()
     for key in keys:
-        options.setdefault(key, False if key == "local" else config[key])
-    if "local" in keys and config["offline"]:
-        options["local"] = True
+        options.setdefault(key, bool(config["offline"]) if key == "local" else config[key])
     return options
 
 

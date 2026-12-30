@@ -13,8 +13,11 @@ or set ``JSOC_EMAIL`` or use ``ssc.configure(email=...)``.
 
 from __future__ import annotations
 
+import json
 import logging
+import math
 import os
+import re
 import shutil
 import tarfile
 import tempfile
@@ -31,9 +34,104 @@ log = logging.getLogger("ssc")
 DEFAULT_DATA_DIR = "ssc_data"
 CONTINUUM_SERIES = "hmi.ic_45s"
 MAGNETOGRAM_SERIES = "hmi.m_45s"
+MAGNETOGRAM_720S_SERIES = "hmi.M_720s"
 HARP_SERIES = "hmi.Mharp_720s"
 HARP_CADENCE_MIN = 12
 EXPORT_METHODS = ("url", "url-tar")
+QUIET_SLOTS_FILENAME = ".quiet_slots.json"
+_TAI_STAMP_RE = re.compile(r"\.(\d{8}_\d{6}_TAI)\.")
+
+
+def _load_quiet_slots(data_dir: Path) -> list[datetime]:
+    qpath = Path(data_dir) / "harp" / QUIET_SLOTS_FILENAME
+    if not qpath.is_file():
+        return []
+    raw = json.loads(qpath.read_text(encoding="utf-8"))
+    if not isinstance(raw, list):
+        return []
+    return [datetime.fromisoformat(str(s)) for s in raw if s]
+
+
+def _confirm_quiet_harps(
+    client,
+    t0: datetime,
+    t1: datetime | None,
+    cadence: int,
+    harp_dir: Path,
+    harp_files: list[Path],
+) -> list[str]:
+    """Verify slots with zero HARP bitmaps against valid hmi.M_720s records."""
+    query_fn = getattr(client, "query", None)
+    if not callable(query_fn):
+        return []
+    from .planning import count
+
+    step = max(int(cadence), HARP_CADENCE_MIN)
+    expected = 1 if t1 is None else count(t0, t1, step)
+    if t1 is None and harp_files:
+        return []
+    seen_stamps = {
+        m.group(1) for p in harp_files if (m := _TAI_STAMP_RE.search(Path(p).name)) is not None
+    }
+    if len(seen_stamps) >= expected:
+        return []
+    try:
+        from .observation import parse_jsoc_time
+
+        harp_spec = jsoc_time_spec(t0, t1, step, single_min=HARP_CADENCE_MIN)
+        m720 = query_fn(f"{MAGNETOGRAM_720S_SERIES}[{harp_spec}]", key="T_REC,QUALITY")
+        if m720 is None or len(m720) == 0 or "T_REC" not in m720 or "QUALITY" not in m720:
+            return []
+        valid_trec: set[str] = set()
+        for trec, qual in zip(m720["T_REC"], m720["QUALITY"], strict=False):
+            if trec is None or not str(trec).strip():
+                continue
+            is_zero = qual in (0, "0", "0x00000000") or (
+                isinstance(qual, (int, float))
+                and not isinstance(qual, bool)
+                and not math.isnan(qual)
+                and int(qual) == 0
+            )
+            if is_zero:
+                valid_trec.add(str(trec).strip())
+        if not valid_trec:
+            return []
+        mharp = query_fn(f"{HARP_SERIES}[][{harp_spec}]", key="T_REC")
+        active_trec = (
+            set()
+            if mharp is None or len(mharp) == 0 or "T_REC" not in mharp
+            else {str(x).strip() for x in mharp["T_REC"] if x is not None and str(x).strip()}
+        )
+        quiet_utc = sorted(parse_jsoc_time(t).isoformat() for t in (valid_trec - active_trec))
+        if quiet_utc:
+            qpath = harp_dir / QUIET_SLOTS_FILENAME
+            existing: list[str] = []
+            if qpath.is_file():
+                loaded = json.loads(qpath.read_text(encoding="utf-8"))
+                if isinstance(loaded, list):
+                    existing = [str(x) for x in loaded if x]
+            merged = sorted(set(existing) | set(quiet_utc))
+            tmp_path: Path | None = None
+            try:
+                with tempfile.NamedTemporaryFile(
+                    dir=harp_dir,
+                    prefix=".ssc-quiet-",
+                    mode="w",
+                    encoding="utf-8",
+                    delete=False,
+                ) as fh:
+                    tmp_path = Path(fh.name)
+                    json.dump(merged, fh, indent=2)
+                    fh.write("\n")
+                os.replace(tmp_path, qpath)
+                tmp_path = None
+            finally:
+                if tmp_path is not None:
+                    tmp_path.unlink(missing_ok=True)
+        return quiet_utc
+    except Exception as exc:
+        log.warning("Could not verify hmi.M_720s quiet-Sun coverage (%s)", exc)
+        return []
 
 
 def _wait_for_export(request, name: str, *, timeout: float, sleep: float, retries_notfound: int):
@@ -264,6 +362,7 @@ def download(
         files["magnetogram"],
         files["harp"],
         harp_tolerance_s=harp_tolerance_minutes * 60.0,
+        quiet_times=_load_quiet_slots(data_dir),
     )
     log.info("built %d observation(s)", len(observations))
     return observations
@@ -347,6 +446,8 @@ def _download_files(
                 raise OSError(f"incomplete JSOC download for {name}")
             files[name] = [Path(p) for p in table["download"].tolist()]
         log.info("downloaded %d %s file(s)", len(files[name]), name)
+        if name == "harp":
+            _confirm_quiet_harps(client, t0, t1, cadence, harp_dir, files["harp"])
 
     return files
 
@@ -362,15 +463,21 @@ def load(
     from .planning import positive
 
     positive(harp_tolerance_minutes, "harp_tolerance_minutes", zero=True)
-    cont, mag, harp = find_local_files(Path(data_dir).expanduser())
-    if not cont or not mag or not harp:
+    root = Path(data_dir).expanduser()
+    cont, mag, harp = find_local_files(root)
+    quiet_times = _load_quiet_slots(root)
+    if not cont or not mag or (not harp and not quiet_times):
         raise FileNotFoundError(
             f"no downloaded data found in {data_dir!s}: expected "
             "'obs/*.continuum.fits', 'obs/*.magnetogram.fits' and "
             "'harp/*.bitmap.fits'. Run ssc.download() first."
         )
     observations = build_observations(
-        cont, mag, harp, harp_tolerance_s=harp_tolerance_minutes * 60.0
+        cont,
+        mag,
+        harp,
+        harp_tolerance_s=harp_tolerance_minutes * 60.0,
+        quiet_times=quiet_times,
     )
     if start is not None:
         t = to_datetime(start)

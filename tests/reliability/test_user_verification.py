@@ -69,11 +69,16 @@ def test_invalid_preferences_preserve_last_good_file():
 def test_offline_blocks_models_and_exports(tmp_path):
     ssc.configure(offline=True, working_dir=tmp_path, model_dir="cache")
     assert ssc.plan("2012-01-01")._options["local"]
+    assert ssc.plan("2012-01-01", local=False)._options["local"] is False
+    recipe_path = ssc.plan("2012-01-01", local=False).save_config(tmp_path / "jsoc.json")
+    assert ssc.load_config(recipe_path)._options["local"] is False
     assert neural._checkpoint_path().parent == tmp_path / "cache"
     with pytest.raises(RuntimeError, match="Offline"):
         neural.ensure_checkpoint()
     with pytest.raises(RuntimeError, match="Offline"):
         ssc.download("2012-01-01")
+    with pytest.raises(RuntimeError, match="Offline mode prevents JSOC downloads"):
+        ssc.run("2012-01-01", local=False, email="a@b.org", out_dir=tmp_path / "jsoc_off")
     assert not (tmp_path / "ssc_data").exists()
 
 
