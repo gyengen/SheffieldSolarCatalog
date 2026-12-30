@@ -10,7 +10,7 @@ hide: [navigation, toc]
 <div class="eyebrow"><span></span> Explorer · Catalogue · Software</div>
 <h1>Sheffield<br>Solar Catalog</h1>
 <p>Measure sunspot positions, shapes, brightness and magnetic flux from SDO/HMI observations. Trace each result back to its image and mask.</p>
-<div class="actions"><a class="primary" href="explorer/">Explorer <span aria-hidden="true">→</span></a><a href="catalogue/download/">Catalogue &amp; downloads</a><a href="start/">Software docs</a></div>
+<div class="actions"><a class="primary" href="explorer/">Explorer <span aria-hidden="true">→</span></a><a href="catalogue/download/">Catalogue</a><a href="start/">Software</a></div>
 <div class="release">SSC @VERSION@ &nbsp; · &nbsp; Python 3.10+<br><a href="about/licensing/">Core licence · BSD-2-Clause and model terms</a></div>
 </div>
 <figure class="scope">
