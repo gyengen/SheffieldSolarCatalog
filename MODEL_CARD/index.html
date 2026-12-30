@@ -3541,7 +3541,11 @@
 <p>SSC uses the <a href="https://github.com/cjing00923/Automated-Sunspot-Segmentation">reference U-Net</a> (<code>unet_model.pth</code>) to detect whole sunspots on single-channel 4096 × 4096 HMI continuum images. Repeated CPU inference on the 1 July 2023 reference observation produces deterministic whole-spot masks across all 10 numbered HARPs; independent accuracy against external annotations and the original training split remain unconfirmed (see <a href="../MODEL_RELEASE/">5. Model provenance and checks</a>).</p>
 <p>Preprocessing and tiling steps:</p>
 <ol>
-<li><strong>Prepare continuum:</strong> Rotate the 4096 × 4096 continuum image north up, apply limb-darkening correction, mask pixels beyond <span class="arithmatex">\(0.99\,R_\odot\)</span>, softly lift deep finite on-disc intensities (<span class="arithmatex">\(&lt; 0.35\,I_{\text{QS}}\)</span>, where <span class="arithmatex">\(I_{\text{QS}}\)</span> is the on-disc median intensity) into <span class="arithmatex">\([0.25\,I_{\text{QS}},\,0.35\,I_{\text{QS}}]\)</span> on the temporary U-Net input copy (<code>soft_25_35</code>, see <a href="../issues/dark-umbra-dropout/">2. Dark-umbra U-Net dropout</a>), fill invalid (non-finite) pixels with <code>0.0</code>, scale to 8-bit greyscale (<code>0–255</code>), and flip vertically to match the U-Net training orientation. Raw floating-point continuum intensities used downstream for K-means and photometry are not modified.</li>
+<li><strong>Prepare continuum:</strong> Build a temporary 8-bit U-Net input copy without modifying the raw floating-point continuum intensities used downstream for K-means and photometry:</li>
+<li>Rotate the 4096 × 4096 continuum image north up and apply limb-darkening correction.</li>
+<li>Mask pixels beyond <span class="arithmatex">\(0.99\,R_\odot\)</span>.</li>
+<li>Softly lift deep finite on-disc intensities (<span class="arithmatex">\(&lt; 0.35\,I_{\text{QS}}\)</span>, where <span class="arithmatex">\(I_{\text{QS}}\)</span> is the on-disc median intensity) into <span class="arithmatex">\([0.25\,I_{\text{QS}},\,0.35\,I_{\text{QS}}]\)</span> (<code>soft_25_35</code>; see <a href="../issues/dark-umbra-dropout/">2. Dark-umbra U-Net dropout</a>).</li>
+<li>Fill invalid (non-finite) pixels with <code>0.0</code>, scale to 8-bit greyscale (<code>0–255</code>), and flip vertically to match the U-Net training orientation.</li>
 <li><strong>Tiled inference &amp; blending:</strong> Tile the image with a 1024-pixel stride and 256-pixel overlap (16 tiles: 1152 × 1152 at corners, 1152 × 1280 along edges, 1280 × 1280 in the interior), merge overlapping predictions with a cosine-weighted 32-bit floating-point (<code>FP32</code>) mean, flip back, and threshold strictly at probability <span class="arithmatex">\(&gt; 0.5\)</span>. <em>(Note: SSC's cosine-weighted mean can differ slightly from the upstream maximum-merge implementation.)</em></li>
 <li><strong>HARP filtering &amp; labelling:</strong> Intersect the binary mask with finite continuum samples and <a href="../ALIGNMENT/">HARP member pixels</a> (<code>codes 33 and 34</code>) for each NOAA-numbered patch. Retain 8-connected components with <strong>at least 2 pixels</strong> and contour area <span class="arithmatex">\(&gt; 1\,\text{px}^2\)</span>.</li>
 </ol>
@@ -3569,7 +3573,7 @@
 <p>Use <code>ssc download-model</code> (or <code>ssc.download_model()</code>) to download and SHA-256-verify the published BSD-2-Clause <code>unet_model.pth</code> checkpoint automatically; see <a href="../start/install/#3-download-the-u-net-model">1. Install SSC and model</a>, <a href="../MODEL_RELEASE/">5. Model provenance and checks</a> (for local paths, custom mirrors, and digest overrides), and <a href="../about/licensing/#models-and-third-party-code">Licensing and reuse</a>. PyTorch loads weights strictly with <code>weights_only=True</code>.</p>
 <p>The synthetic offline fixture (<code>ssc.example()</code>) intentionally bypasses U-Net inference and uses a fixed synthetic threshold.</p>
 <hr />
-<p><a href="../science/measurements/">Next: 3. Area, coordinates, and magnetic flux →</a></p>
+<p><a href="../science/">Methods overview</a> · <a href="../ALIGNMENT/">← 1. Image alignment and HARP membership</a> · <a href="../science/measurements/">Next: 3. Area, coordinates, and magnetic flux →</a></p>
 
 
 

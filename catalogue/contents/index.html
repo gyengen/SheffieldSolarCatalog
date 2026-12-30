@@ -3597,6 +3597,8 @@
 <li><strong>Fast remote filtering:</strong> Shards are strictly ordered by <code>(time, feature_id, obs_type)</code> with modest Parquet row groups (e.g. <code>50k–100k</code> rows), so tools such as DuckDB and PyArrow skip non-matching byte ranges via HTTP <code>Range</code> requests.</li>
 </ol>
 <p><em>(Note: because shard boundaries are size-based rather than calendar-based, a single shard may begin or end mid-day. Always read exact <code>start_utc</code> and <code>end_utc</code> ranges from <code>manifest.json</code>.)</em></p>
+<hr />
+<p><a href="../">Catalogue overview</a> · <a href="../download/">Next: 2. Formats and downloads →</a></p>
 
 
 

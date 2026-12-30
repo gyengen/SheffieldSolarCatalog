@@ -3539,6 +3539,7 @@
 <blockquote>
 <p><strong>Dataset:</strong> 27 June – 1 July 2023 · 19 SDO/HMI magnetograms · Six-hour sampling · <code>ssc 0.2.0.dev26</code></p>
 <p><strong>SSC capabilities evaluated:</strong> SSC-prepared line-of-sight magnetograms and region/time selection; the unsigned flux and spatial autocorrelation are calculated separately, not read from native catalogue columns.</p>
+<p><strong>Status:</strong> SSC magnetic workflows and magnetogram-derived diagnostics are <strong>experimental</strong> (see <a href="../../KNOWN_ISSUES/#geometry-and-magnetic-field-conventions">Known issues</a>).</p>
 </blockquote>
 <p><a href="https://doi.org/10.1093/mnras/stag212">Abramenko &amp; Suleymanova (2026)</a> found that the magnetic field in NOAA 13354 continued to reorganise after rapid growth in total unsigned magnetic flux ended. We tested whether we could recover that behaviour using magnetograms prepared with SSC.</p>
 <p>All three figures show our measurements. SSC prepared the line-of-sight magnetic maps. We used separate analysis code to follow the same 262 × 177 Mm rectangle as the Sun rotated and calculate flux and spatial autocorrelation. This area includes the sunspots and the field around them. One megametre (Mm) equals 1,000 km.</p>
@@ -3564,6 +3565,7 @@
 <p>We recovered the two broad trends reported for this active region: flux growth slowed, while long-range magnetic correlations continued to increase. This is a useful example of SSC as a starting point for magnetic time-series research, rather than a quantitative accuracy test of its catalogue measurements. We sampled 45-second HMI products every six hours using SSC 0.2.0.dev26; no separate tabular archive is bundled for this exploratory magnetogram example. The authors used 12-minute SHARP magnetograms. Our sampling limits how precisely we can locate the transition and cannot resolve sudden changes at flare onset. Both measurements use the magnetic maps directly, so this comparison does not test sunspot segmentation.</p>
 <p><strong>Reference.</strong> V. I. Abramenko &amp; R. A. Suleymanova (2026), <a href="https://doi.org/10.1093/mnras/stag212">Development of the autocorrelation function of the magnetic field in evolution of a solar active region</a>, <em>MNRAS</em> 546, stag212, figures 2–5.</p>
 <p>Observations courtesy of NASA/SDO and the HMI science team.</p>
+<hr />
 <p><a href="../">All case studies</a> · <a href="../noaa-13354-growth/">← Sunspot group growth</a> · <a href="../umbra-fraction/">Next → Umbra-to-whole-spot ratio across Cycles 24 &amp; 25</a></p>
 
 

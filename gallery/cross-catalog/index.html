@@ -3537,10 +3537,10 @@
 
 <h1 id="3-cross-catalogue-comparison-debrecen-and-noaaswpc">3. Cross-catalogue comparison: Debrecen and NOAA/SWPC<a class="headerlink" href="#3-cross-catalogue-comparison-debrecen-and-noaaswpc" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p><strong>Dataset:</strong> May 2010 – December 2025 (Solar Cycles 24 &amp; 25) · 27 U-Net sunspot snapshots (66 NOAA active-region groups, 466 whole spots) + 208 active-region magnetogram snapshots (1,046 HARPs), compared with Debrecen HMIDD (17 matched groups), Debrecen DPD (26 white-light / 408 HARP pairs), and NOAA/SWPC SRS (61 groups) · <code>ssc 0.3.2.dev1</code></p>
-<p><strong>SSC parameters evaluated:</strong> <code>lat_deg</code>, <code>lon_deg</code>, <code>lcm_deg</code>, <code>r_arcsec</code>, <code>limb_distance_arcsec</code>, <code>area_msh</code>, <code>umbra_fraction</code>, <code>magnetic_structure.latitude_deg</code>, and observation/region identifiers.</p>
+<p><strong>Dataset:</strong> May 2010 – December 2025 (Solar Cycles 24 &amp; 25) · 27 U-Net sunspot snapshots (66 NOAA active-region groups, 466 whole spots) + 208 valid active-region magnetogram snapshots (from 212 scheduled dates; 1,046 HARPs), compared with Debrecen HMIDD (17 matched groups), Debrecen DPD (26 white-light / 408 HARP pairs), and NOAA/SWPC SRS (61 groups) · <code>ssc 0.3.2.dev1</code></p>
+<p><strong>SSC parameters evaluated:</strong> <code>lat_deg</code>, <code>lon_deg</code>, <code>lcm_deg</code>, <code>r_arcsec</code>, <code>limb_distance_arcsec</code>, <code>area_msh</code>, <code>umbra_fraction</code>, <code>magnetic_structure.latitude_deg</code> (from the experimental <code>magnetic_structure</code> table, evaluated here as a geometric patch-centre coordinate), and observation/region identifiers.</p>
 </blockquote>
-<p>Different solar catalogues observe the same Sun through different instruments, segmentation methods, and group definitions. Here we compare SSC with three widely used active-region catalogues: <strong>Debrecen HMIDD</strong> (hourly HMI images, 2010–2014), <strong>Debrecen DPD</strong> (daily ground-based white-light observations, 2010–2018), and <strong>NOAA/SWPC Solar Region Summaries</strong> (daily operational reports, 2010–2025).</p>
+<p>Different solar catalogues observe the same Sun through different instruments, segmentation methods, and group definitions. Here we compare SSC with three widely used active-region catalogues: <strong>Debrecen HMIDD</strong> (hourly HMI images, 2010–2014), <strong>Debrecen DPD</strong> (daily ground-based white-light observations, 2010–2018; <a href="https://arxiv.org/abs/1606.00669">Baranyi, Győri, &amp; Ludmány 2016</a>; <a href="https://doi.org/10.1093/mnras/stw2667">Győri, Ludmány, &amp; Baranyi 2017</a>), and <strong>NOAA/SWPC Solar Region Summaries</strong> (daily operational reports, 2010–2025).</p>
 <p><strong>No catalogue is treated as ground truth.</strong> The goal is to see where measurements agree, where they diverge, and why.</p>
 <h2 id="how-the-catalogues-were-matched">How the catalogues were matched<a class="headerlink" href="#how-the-catalogues-were-matched" title="Permanent link">&para;</a></h2>
 <p>We match the 27-day active-region magnetogram series and 216-day U-Net sunspot series to each external catalogue by UTC date and NOAA number. Because HMIDD ends in 2014 and DPD ends in 2018, fewer U-Net dates overlap those catalogues (17 and 26 groups) than NOAA/SWPC (61 groups). HMIDD exposures are nearly simultaneous with SSC (median difference 0.0 minutes), DPD differs by a median of 2.7 hours, and NOAA daily reports correspond to the preceding observation day.</p>
@@ -3638,6 +3638,7 @@
 - L. Győri, A. Ludmány, &amp; T. Baranyi (2017), <a href="https://doi.org/10.1093/mnras/stw2667">Comparative analysis of Debrecen sunspot catalogues</a>, <em>MNRAS</em> 465, 1259–1273.
 - NOAA Space Weather Prediction Center (SWPC), <em>Solar Region Summaries (SRS)</em>, 2010–2025.</p>
 <p>Observations courtesy of NASA/SDO and the HMI science team, Debrecen Heliophysical Observatory, and NOAA/SWPC.</p>
+<hr />
 <p><a href="../">All case studies</a> · <a href="../silso-cycle/">← Tracking the solar cycle against WDC-SILSO</a> · <a href="../noaa-13354-growth/">Next → Sunspot group growth</a></p>
 
 

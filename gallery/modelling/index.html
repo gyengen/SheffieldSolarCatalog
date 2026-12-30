@@ -3561,10 +3561,11 @@
 <blockquote>
 <p><strong>Dataset:</strong> 28 bipolar NOAA active regions (2012–2024) · 28 SDO/HMI magnetograms · Potential-field modelling (<code>ssc 0.3.1.dev1</code>)</p>
 <p><strong>SSC parameters evaluated:</strong> <code>polarity_separation_mm</code>, <code>pil_length_mm</code>, <code>pil_mean_bh</code>, <code>decay_index</code>, <code>h15_mm</code> (equivalent crossing checks for <code>h10_mm</code> and <code>h20_mm</code> are numerical).</p>
+<p><strong>Status:</strong> SSC potential-field extrapolations and decay-index critical heights are <strong>experimental</strong> (see <a href="../../issues/magnetic-extrapolation/">3. Limitations of magnetic field extrapolation</a>).</p>
 </blockquote>
 <p>Solar eruptions often begin when a twisted magnetic structure rises into a layer of the corona where the overlying magnetic field weakens too rapidly to hold it down. In a simple bipolar active region, magnetic field models predict that the critical height is approximately half the distance between the positive and negative magnetic polarities.</p>
 <p>We tested whether SSC’s built-in potential-field diagnostics (<code>polarity_separation_mm</code>, <code>decay_index</code>, and <code>h15_mm</code> in <code>ssc 0.3.1.dev1</code>) reproduce the empirical relationship reported by <a href="https://doi.org/10.3847/2041-8213/aa7898">Wang et al. (2017)</a> and <a href="https://doi.org/10.1051/0004-6361/202243652">James et al. (2022</a>, <a href="https://arxiv.org/abs/2409.02695">2024)</a> across 28 simple bipolar active regions. One megametre (Mm) equals 1,000 km.</p>
-<p>Read <a href="../../issues/magnetic-extrapolation/">3. Limitations of magnetic field extrapolation</a> before interpreting these results. This comparison checks SSC’s extrapolation against published potential-field studies—it is not an independent observational test of the real coronal magnetic field.</p>
+<p>Read <a href="../../issues/magnetic-extrapolation/">3. Limitations of magnetic field extrapolation</a> before interpreting these results. This comparison checks SSC’s extrapolation against published potential-field studies; it is not an independent observational test of the real coronal magnetic field.</p>
 <h2 id="how-high-before-the-overlying-field-gives-way">How high before the overlying field gives way?<a class="headerlink" href="#how-high-before-the-overlying-field-gives-way" title="Permanent link">&para;</a></h2>
 <p>As you move upward above an active region, the horizontal magnetic field <span class="arithmatex">\(B_h(h)\)</span> that arches between its opposite polarities gets weaker. The <strong>magnetic decay index</strong> measures how steeply that field falls off with height <span class="arithmatex">\(h\)</span>:</p>
 <div class="arithmatex">\[
@@ -3610,6 +3611,7 @@ n(h) = -\frac{\mathrm{d}\ln B_h(h)}{\mathrm{d}\ln h}.
 - A. W. James, D. R. Williams, &amp; J. O’Kane (2022), <a href="https://doi.org/10.1051/0004-6361/202243652">Evolution of the critical torus instability height and CME likelihood in solar active regions</a>, <em>A&amp;A</em> 665, A37.
 - A. W. James, L. M. Green, G. Barnes, L. van Driel-Gesztelyi, &amp; D. R. Williams (2024), <a href="https://arxiv.org/abs/2409.02695">How does the critical torus instability height vary with the solar cycle?</a>, <em>arXiv:2409.02695</em>.</p>
 <p>Observations courtesy of NASA/SDO and the HMI science team.</p>
+<hr />
 <p><a href="../">All case studies</a> · <a href="../magnetic-complexity/">← Magnetic complexity and polarity inversion lines</a> · <a href="../flux-scaling/">Next → Magnetic flux, polarity separation, and critical height</a></p>
 
 

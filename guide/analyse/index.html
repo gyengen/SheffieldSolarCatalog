@@ -1474,10 +1474,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#example-supervised-learning-with-a-random-forest" class="md-nav__link">
+  <a href="#preparing-a-feature-matrix" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Example: supervised learning with a random forest
+        Preparing a feature matrix
       </span>
     </span>
   </a>
@@ -3645,10 +3645,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#example-supervised-learning-with-a-random-forest" class="md-nav__link">
+  <a href="#preparing-a-feature-matrix" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Example: supervised learning with a random forest
+        Preparing a feature matrix
       </span>
     </span>
   </a>
@@ -3693,7 +3693,7 @@
 
 <h1 id="4-analyse-and-export">4. Analyse and export<a class="headerlink" href="#4-analyse-and-export" title="Permanent link">&para;</a></h1>
 <p>After <a href="../segmentation/">inspecting the segmentation</a>, you can use the measurements to investigate scientific questions. SSC returns pandas DataFrames, so you can analyse, visualise and export the data using standard scientific Python libraries.</p>
-<p>The examples use the <code>research-july/</code> catalogue created in Step 2. The reference results below are from the previously measured NOAA 13354 observations; numerical results and local spot IDs can vary with software and model settings. Complete the coverage and integrity checks in <a href="../workflow/#3-check-the-completed-catalogue">Step 2</a> before analysis.</p>
+<p>The examples use the <code>research-july/</code> catalogue created in Step 2. The reference results below are from the previously measured NOAA 13354 observations; numerical results and local spot IDs can vary with software and model settings. Complete the coverage and integrity checks in <a href="../workflow/#3-check-the-completed-catalogue">Step 2</a> before analysis. The code blocks below run sequentially in one Python session: Section 1 opens <code>catalog</code>, <code>region</code>, <code>observation</code>, and <code>spots</code>, which Sections 2–8 reuse.</p>
 <h2 id="1-explore-available-measurements">1. Explore available measurements<a class="headerlink" href="#1-explore-available-measurements" title="Permanent link">&para;</a></h2>
 <p>SSC provides 69 feature-level catalogue columns, including measurements of sunspot geometry, morphology, intensity and magnetic properties. The <a href="../../DATA_DICTIONARY/">Data dictionary</a> lists their names, scientific definitions and units. You can also discover the available columns directly in Python:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
@@ -3705,20 +3705,21 @@
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">ssc</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="s2">"area_msh"</span><span class="p">))</span>
 </span></code></pre></div>
 <p>Reopen the catalogue and select both the active-region time series and the single reference observation:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="s2">"research-july"</span><span class="p">)</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">region</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">noaa</span><span class="o">=</span><span class="mi">13354</span><span class="p">)</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">observation</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">select</span><span class="p">(</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">noaa</span><span class="o">=</span><span class="mi">13354</span><span class="p">,</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">time</span><span class="o">=</span><span class="s2">"2023-07-01 11:59:08.900"</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">)</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="n">spots</span> <span class="o">=</span> <span class="n">observation</span><span class="o">.</span><span class="n">spots</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="s2">"area_msh"</span><span class="p">,</span>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="s2">"umbra_fraction"</span>
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="p">])</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">ssc</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">ssc</span><span class="o">.</span><span class="n">open_catalog</span><span class="p">(</span><span class="s2">"research-july"</span><span class="p">)</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">region</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">noaa</span><span class="o">=</span><span class="mi">13354</span><span class="p">)</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">observation</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">select</span><span class="p">(</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">noaa</span><span class="o">=</span><span class="mi">13354</span><span class="p">,</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">time</span><span class="o">=</span><span class="s2">"2023-07-01 11:59:08.900"</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="p">)</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">spots</span> <span class="o">=</span> <span class="n">observation</span><span class="o">.</span><span class="n">spots</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="s2">"area_msh"</span><span class="p">,</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    <span class="s2">"umbra_fraction"</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="p">])</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -4026,27 +4027,33 @@
 </tbody>
 </table>
 <p>Here, flux is summed over the detected whole spots, not the entire magnetogram patch. All magnetic quantities are experimental.</p>
+<p>For the 28-column active-region summary (including area-weighted centroids, centroid-spread bounds, and mean radial field):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># 28-column enriched active-region summary (area-weighted centroids, spread bounds, mean field)</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">enriched</span> <span class="o">=</span> <span class="n">region</span><span class="o">.</span><span class="n">regions_enriched</span><span class="p">()</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">enriched</span><span class="p">[[</span><span class="s2">"time"</span><span class="p">,</span> <span class="s2">"noaa"</span><span class="p">,</span> <span class="s2">"spots"</span><span class="p">,</span> <span class="s2">"area_msh"</span><span class="p">,</span> <span class="s2">"lat_deg"</span><span class="p">,</span> <span class="s2">"lon_deg"</span><span class="p">,</span> <span class="s2">"mu_aw"</span><span class="p">,</span> <span class="s2">"mean_field_g"</span><span class="p">]])</span>
+</span></code></pre></div>
+<p>The <code>mean_field_g</code> and flux columns remain experimental, and quiet patches (<code>spots == 0</code>) keep <code>NULL</code> geometry rather than placeholder zeros.</p>
 <h3 id="example-extended-temporal-evolution">Example: extended temporal evolution<a class="headerlink" href="#example-extended-temporal-evolution" title="Permanent link">&para;</a></h3>
 <p>The following figure uses the 19 SSC observations from <a href="../../gallery/noaa-13354-growth/">Case Study 4: Sunspot group growth</a>, sampled every six hours between 26 and 30 June 2023.</p>
 <p><img alt="SSC measured total sunspot area increasing from about 9 MSH to over 1100 MSH over five days" src="../../assets/analysis-area-evolution.svg" /></p>
 <p><em>Figure 3. Actual measured whole-sunspot areas from Case Study 4, without its empirical fitted curve. Times are nominal HMI record times in TAI. Only spots south of 20° N in HARP 9729 are included to distinguish NOAA 13354 from neighbouring NOAA 13351.</em></p>
 <p>The longer sequence shows rapid growth followed by relatively stable area. Download the <a href="../../assets/noaa-13354-growth.csv">Case Study 4 measurements (CSV)</a> to reproduce this plot independently of the shorter tutorial run:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">growth</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="s2">"noaa-13354-growth.csv"</span><span class="p">,</span>
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="s2">"time_TAI"</span><span class="p">]</span>
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="p">)</span>
-</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>
-</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="n">growth</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>    <span class="n">x</span><span class="o">=</span><span class="s2">"time_TAI"</span><span class="p">,</span>
-</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>    <span class="n">y</span><span class="o">=</span><span class="s2">"ssc_area_msh"</span><span class="p">,</span>
-</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>    <span class="n">style</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span>
-</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>    <span class="n">legend</span><span class="o">=</span><span class="kc">False</span>
-</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="p">)</span>
-</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Observation time (TAI)"</span><span class="p">)</span>
-</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Total sunspot area (MSH)"</span><span class="p">)</span>
-</span><span id="__span-11-16"><a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">growth</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    <span class="s2">"noaa-13354-growth.csv"</span><span class="p">,</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="s2">"time_TAI"</span><span class="p">]</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="p">)</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="n">growth</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>    <span class="n">x</span><span class="o">=</span><span class="s2">"time_TAI"</span><span class="p">,</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>    <span class="n">y</span><span class="o">=</span><span class="s2">"ssc_area_msh"</span><span class="p">,</span>
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>    <span class="n">style</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span>
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>    <span class="n">legend</span><span class="o">=</span><span class="kc">False</span>
+</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="p">)</span>
+</span><span id="__span-12-14"><a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Observation time (TAI)"</span><span class="p">)</span>
+</span><span id="__span-12-15"><a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Total sunspot area (MSH)"</span><span class="p">)</span>
+</span><span id="__span-12-16"><a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </span></code></pre></div>
 <p>The case-study selection is not the same as the unfiltered regional total returned by <code>region.plot_evolution()</code>. Interpret evolution alongside observation coverage and quality flags. A missing observation is not zero area, and individual local <code>spot_id</code> values do not identify the same physical spot across exposures.</p>
 <h2 id="7-machine-learning-and-multidimensional-analysis">7. Machine learning and multidimensional analysis<a class="headerlink" href="#7-machine-learning-and-multidimensional-analysis" title="Permanent link">&para;</a></h2>
@@ -4073,88 +4080,29 @@
 </tr>
 </tbody>
 </table>
-<h3 id="example-supervised-learning-with-a-random-forest">Example: supervised learning with a random forest<a class="headerlink" href="#example-supervised-learning-with-a-random-forest" title="Permanent link">&para;</a></h3>
-<p>Suppose we would like to investigate whether sunspot area can be predicted from intensity contrast and eccentricity. Here, intensity contrast and eccentricity are the input features, and sunspot area is the target.</p>
-<p>Scikit-learn is an external library, not part of SSC, and must be installed separately:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>pip<span class="w"> </span>install<span class="w"> </span>scikit-learn
-</span></code></pre></div>
-<p><strong>Prepare the dataset</strong></p>
+<h3 id="preparing-a-feature-matrix">Preparing a feature matrix<a class="headerlink" href="#preparing-a-feature-matrix" title="Permanent link">&para;</a></h3>
+<p>SSC tables are standard pandas DataFrames, so you can select features, drop incomplete rows, and pass the resulting arrays directly to external libraries such as <code>scikit-learn</code>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">data</span> <span class="o">=</span> <span class="n">observation</span><span class="o">.</span><span class="n">spots</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span>
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    <span class="s2">"intensity_contrast"</span><span class="p">,</span>
 </span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="s2">"eccentricity"</span><span class="p">,</span>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="s2">"area_msh"</span>
-</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="p">])</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="s2">"area_msh"</span><span class="p">,</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="p">])</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
 </span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>
-</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span>
-</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>    <span class="s2">"intensity_contrast"</span><span class="p">,</span> <span class="s2">"eccentricity"</span><span class="p">,</span> <span class="s2">"area_msh"</span>
-</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="p">])</span>
-</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>
-</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="n">X</span> <span class="o">=</span> <span class="n">data</span><span class="p">[[</span><span class="s2">"intensity_contrast"</span><span class="p">,</span> <span class="s2">"eccentricity"</span><span class="p">]]</span>
-</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="n">y</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"area_msh"</span><span class="p">]</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="n">X</span> <span class="o">=</span> <span class="n">data</span><span class="p">[[</span><span class="s2">"intensity_contrast"</span><span class="p">,</span> <span class="s2">"eccentricity"</span><span class="p">]]</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="n">y</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"area_msh"</span><span class="p">]</span>
 </span></code></pre></div>
-<p><strong>Reference measurements (first five rows, rounded)</strong></p>
-<table>
-<thead>
-<tr>
-<th style="text-align: right;"><code>intensity_contrast</code></th>
-<th style="text-align: right;"><code>eccentricity</code></th>
-<th style="text-align: right;"><code>area_msh</code></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: right;">-0.2702</td>
-<td style="text-align: right;">1.0000</td>
-<td style="text-align: right;">0.1059</td>
-</tr>
-<tr>
-<td style="text-align: right;">-0.3126</td>
-<td style="text-align: right;">0.7434</td>
-<td style="text-align: right;">45.9464</td>
-</tr>
-<tr>
-<td style="text-align: right;">-0.3398</td>
-<td style="text-align: right;">0.7588</td>
-<td style="text-align: right;">388.4011</td>
-</tr>
-<tr>
-<td style="text-align: right;">-0.2733</td>
-<td style="text-align: right;">0.6742</td>
-<td style="text-align: right;">0.3186</td>
-</tr>
-<tr>
-<td style="text-align: right;">-0.3010</td>
-<td style="text-align: right;">0.5840</td>
-<td style="text-align: right;">1.1073</td>
-</tr>
-</tbody>
-</table>
-<p>Intensity contrast is relative to the local quiet-Sun intensity; both input features are dimensionless. The target is in MSH.</p>
-<p><strong>Split the data</strong></p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span>
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="p">)</span>
-</span></code></pre></div>
-<p><strong>Train a random forest</strong></p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomForestRegressor</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">RandomForestRegressor</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
-</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
-</span></code></pre></div>
-<p>The example was tested on the 28 measured spots in the reference observation: 22 were used for training and six were held out. It demonstrates interoperability, not predictive validity. For scientific research, use substantially larger, independent samples, explicitly address missingness and selection bias, and split repeated observations by independent active regions or time blocks as appropriate to avoid data leakage. Predictive relationships do not establish causality.</p>
+<p>Do not train or evaluate a predictive model on a single exposure (the reference observation contains only 28 spots). For scientific modelling, use substantially larger independent samples, account for missingness and selection bias, and split repeated observations by independent active regions or time blocks to avoid data leakage. Predictive relationships do not establish causality.</p>
 <h2 id="8-export-scientific-measurements">8. Export scientific measurements<a class="headerlink" href="#8-export-scientific-measurements" title="Permanent link">&para;</a></h2>
 <p>Selected measurements can be exported using standard pandas functions:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">large_spots</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">"large-sunspots.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">large_spots</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">"large-sunspots.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </span></code></pre></div>
 <p>This saves the seven selected sunspots from Section 3 in the reference example.</p>
 <p>Alternatively, SSC can export the selected active-region catalogue directly in supported formats:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">region</span><span class="o">.</span><span class="n">export</span><span class="p">(</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>    <span class="s2">"noaa-13354-results"</span><span class="p">,</span>
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>    <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"sqlite"</span><span class="p">),</span>
-</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"area_msh"</span><span class="p">,</span> <span class="s2">"umbra_fraction"</span><span class="p">]</span>
-</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">region</span><span class="o">.</span><span class="n">export</span><span class="p">(</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>    <span class="s2">"noaa-13354-results"</span><span class="p">,</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>    <span class="n">formats</span><span class="o">=</span><span class="p">(</span><span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"sqlite"</span><span class="p">),</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"area_msh"</span><span class="p">,</span> <span class="s2">"umbra_fraction"</span><span class="p">]</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="p">)</span>
 </span></code></pre></div>
 <p>For other export options, see the <a href="../../PARAMETERS/">Parameters reference</a>. You can also produce a standalone HTML inspection report with <code>region.report("noaa-13354.html")</code>.</p>
 <p>Always export into a fresh directory. An exported selection is a standalone snapshot, not a resumable SSC catalogue; it cannot be reopened with <code>ssc.open_catalog()</code>. Keep the original run directory and FITS archive for reproducibility.</p>
