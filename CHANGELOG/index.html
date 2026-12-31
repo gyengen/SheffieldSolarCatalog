@@ -3369,6 +3369,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#046" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.4.6
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#045" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3910,6 +3921,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#046" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.4.6
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#045" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4414,6 +4436,13 @@
 
 
 <h1 id="changes">Changes<a class="headerlink" href="#changes" title="Permanent link">&para;</a></h1>
+<h2 id="046">0.4.6<a class="headerlink" href="#046" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>JSOC empty-JSON polling fail-fast (science-compatible checkpoint resume from <code>0.4.1</code> to <code>0.4.5</code>):</strong></li>
+<li><strong>Consecutive empty-JSON poll cap (<code>ssc/fetch.py</code>):</strong> In <code>_wait_for_export()</code>, fail fast with <code>TimeoutError</code> after <code>MAX_EMPTY_JSON_POLLS = 6</code> consecutive empty/non-JSON <code>DrmsExportError</code> (<code>status=4</code>) poll responses (roughly 90 s at 15 s cadence) instead of looping until the full batch export deadline (40 min by default). Non-empty-JSON retryable transient errors (<code>URLError</code>, <code>TimeoutError</code>, <code>ConnectionResetError</code>, HTTP 429/5xx) reset the streak so ordinary network blips still retry normally. <code>_download_files()</code> remains single-attempt so SSC does not multiply JSOC requests or prolong external locks.</li>
+<li><strong>Compatible patch resume (<code>ssc/progress.py</code>):</strong> Add <code>"0.4.5"</code> to <code>_COMPATIBLE_RESUME_VERSIONS</code> so verified checkpoints started on <code>0.4.1</code> to <code>0.4.5</code> resume cleanly on <code>0.4.6</code> while recording exact <code>resumed_from</code> provenance on <code>segments.environment</code>.</li>
+<li><strong>Verification tests:</strong> Add <code>test_jsoc_poll_empty_json_cap_fails_fast</code> and extend <code>test_compatible_patch_resume_records_provenance</code> in <code>tests/reliability/test_streaming_and_recovery.py</code> (registered in <code>ssc/verification/metadata.json</code>).</li>
+</ul>
 <h2 id="045">0.4.5<a class="headerlink" href="#045" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Core audit fixes (science-compatible checkpoint resume from <code>0.4.1</code> to <code>0.4.4</code>):</strong></li>
