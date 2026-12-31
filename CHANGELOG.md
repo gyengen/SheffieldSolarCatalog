@@ -1,5 +1,12 @@
 # Changes
 
+## 0.4.6 · 31 December 2026
+
+- **JSOC empty-JSON polling fail-fast (science-compatible checkpoint resume from `0.4.1` to `0.4.5`):**
+  - **Consecutive empty-JSON poll cap (`ssc/fetch.py`):** In `_wait_for_export()`, fail fast with `TimeoutError` after `MAX_EMPTY_JSON_POLLS = 6` consecutive empty/non-JSON `DrmsExportError` (`status=4`) poll responses (roughly 90 s at 15 s cadence) instead of looping until the full batch export deadline (40 min by default). Non-empty-JSON retryable transient errors (`URLError`, `TimeoutError`, `ConnectionResetError`, HTTP 429/5xx) reset the streak so ordinary network blips still retry normally. `_download_files()` remains single-attempt so SSC does not multiply JSOC requests or prolong external locks.
+  - **Compatible patch resume (`ssc/progress.py`):** Add `"0.4.5"` to `_COMPATIBLE_RESUME_VERSIONS` so verified checkpoints started on `0.4.1` to `0.4.5` resume cleanly on `0.4.6` while recording exact `resumed_from` provenance on `segments.environment`.
+  - **Verification tests:** Add `test_jsoc_poll_empty_json_cap_fails_fast` and extend `test_compatible_patch_resume_records_provenance` in `tests/reliability/test_streaming_and_recovery.py` (registered in `ssc/verification/metadata.json`).
+
 ## 0.4.5 · 30 December 2026
 
 - **Core audit fixes (science-compatible checkpoint resume from `0.4.1` to `0.4.4`):**

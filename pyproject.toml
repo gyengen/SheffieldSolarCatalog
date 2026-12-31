@@ -14,7 +14,7 @@ authors = [
     {name = "Robertus Erdélyi"},
 ]
 maintainers = [{name = "Norbert G. Gyenge", email = "n.g.gyenge@sheffield.ac.uk"}]
-version = "0.4.5"
+version = "0.4.6"
 description = "Automatic sunspot detection and contouring for SDO/HMI, as a local Python library"
 readme = "README.md"
 requires-python = ">=3.10"
