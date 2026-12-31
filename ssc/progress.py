@@ -80,9 +80,11 @@ def _sync_dir(path):
 
 
 # Releases whose scientific algorithms, measurements, and SQLite checkpoint
-# schema match 0.4.5 (0.4.2 changed JSOC retries only; 0.4.3 added the
-# post-run regions_enriched export; 0.4.4 added compatible patch resume).
-_COMPATIBLE_RESUME_VERSIONS = frozenset({"0.4.1", "0.4.2", "0.4.3", "0.4.4"})
+# schema match 0.4.6 (0.4.2 changed JSOC retries only; 0.4.3 added the
+# post-run regions_enriched export; 0.4.4 added compatible patch resume;
+# 0.4.5 added quiet-Sun confirmation and core audit fixes; 0.4.6 fails fast
+# on repeated empty-JSON JSOC poll responses).
+_COMPATIBLE_RESUME_VERSIONS = frozenset({"0.4.1", "0.4.2", "0.4.3", "0.4.4", "0.4.5"})
 _NON_SCIENCE_RESUME_KEYS = frozenset(
     {"style", "export_method", "batch_size", "poll_seconds", "max_wait_polls"}
 )

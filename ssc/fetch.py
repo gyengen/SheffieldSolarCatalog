@@ -38,6 +38,9 @@ MAGNETOGRAM_720S_SERIES = "hmi.M_720s"
 HARP_SERIES = "hmi.Mharp_720s"
 HARP_CADENCE_MIN = 12
 EXPORT_METHODS = ("url", "url-tar")
+# Fail fast on poisoned JSOC exports returning empty/non-JSON status=4 bodies
+# instead of polling until the full batch deadline (e.g. 40 min at 15 s cadence).
+MAX_EMPTY_JSON_POLLS = 6
 QUIET_SLOTS_FILENAME = ".quiet_slots.json"
 _TAI_STAMP_RE = re.compile(r"\.(\d{8}_\d{6}_TAI)\.")
 
@@ -134,9 +137,18 @@ def _confirm_quiet_harps(
         return []
 
 
-def _wait_for_export(request, name: str, *, timeout: float, sleep: float, retries_notfound: int):
+def _wait_for_export(
+    request,
+    name: str,
+    *,
+    timeout: float,
+    sleep: float,
+    retries_notfound: int,
+    max_empty_json: int = MAX_EMPTY_JSON_POLLS,
+):
     """Wait for a JSOC export while retrying transient polling errors until ``timeout``."""
     deadline = time.monotonic() + timeout
+    empty_streak = 0
     while True:
         remaining = deadline - time.monotonic()
         if remaining <= 0:
@@ -166,6 +178,14 @@ def _wait_for_export(request, name: str, *, timeout: float, sleep: float, retrie
                 504,
             ):
                 raise
+            if empty_json:
+                empty_streak += 1
+                if empty_streak >= max_empty_json:
+                    raise TimeoutError(
+                        f"JSOC export returned {empty_streak} consecutive empty JSON polls for {name}"
+                    ) from exc
+            else:
+                empty_streak = 0
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 raise TimeoutError(f"JSOC export timed out for {name}") from exc

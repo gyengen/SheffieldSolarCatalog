@@ -691,11 +691,53 @@ def test_jsoc_poll_retries_empty_json_only(monkeypatch):
     assert req.calls == 1
 
 
+def test_jsoc_poll_empty_json_cap_fails_fast(monkeypatch):
+    monkeypatch.setattr(fetch.time, "sleep", lambda _: None)
+
+    class DrmsExportError(RuntimeError):
+        pass
+
+    class AlwaysEmptyJson:
+        calls = 0
+
+        def wait(self, **kwargs):
+            self.calls += 1
+            raise DrmsExportError("Expecting value: line 1 column 1 (char 0) [status=4]")
+
+    req = AlwaysEmptyJson()
+    with pytest.raises(TimeoutError, match="consecutive empty JSON polls"):
+        fetch._wait_for_export(req, "continuum", timeout=2400, sleep=15, retries_notfound=160)
+    assert req.calls == fetch.MAX_EMPTY_JSON_POLLS
+
+    class ResetClearsStreak:
+        def __init__(self):
+            self.calls = 0
+            self.sequence = [
+                DrmsExportError("Expecting value: line 1 column 1 (char 0) [status=4]"),
+                DrmsExportError("Expecting value: line 1 column 1 (char 0) [status=4]"),
+                DrmsExportError("Expecting value: line 1 column 1 (char 0) [status=4]"),
+                ConnectionResetError("reset by peer"),
+                DrmsExportError("Expecting value: line 1 column 1 (char 0) [status=4]"),
+                DrmsExportError("Expecting value: line 1 column 1 (char 0) [status=4]"),
+                DrmsExportError("Expecting value: line 1 column 1 (char 0) [status=4]"),
+            ]
+
+        def wait(self, **kwargs):
+            self.calls += 1
+            if self.calls <= len(self.sequence):
+                raise self.sequence[self.calls - 1]
+            return True
+
+    req_reset = ResetClearsStreak()
+    fetch._wait_for_export(req_reset, "continuum", timeout=2400, sleep=15, retries_notfound=160)
+    assert req_reset.calls == 8
+
+
 def test_compatible_patch_resume_records_provenance(tmp_path):
     from ssc.progress import Progress
 
     base = dict(
-        version="0.4.5",
+        version="0.4.6",
         source_sha256="f" * 64,
         start_utc="2010-05-11T00:00:00",
         end_utc="2010-05-20T23:48:00",
@@ -713,12 +755,13 @@ def test_compatible_patch_resume_records_provenance(tmp_path):
         extrapolation=None,
     )
 
-    # 1. Compatible patch releases (0.4.1 to 0.4.4) resume cleanly and record resumed_from.
+    # 1. Compatible patch releases (0.4.1 to 0.4.5) resume cleanly and record resumed_from.
     for old_ver, old_sha in (
         ("0.4.1", "1" * 64),
         ("0.4.2", "2" * 64),
         ("0.4.3", "3" * 64),
         ("0.4.4", "4" * 64),
+        ("0.4.5", "5" * 64),
     ):
         out = tmp_path / f"from_{old_ver}"
         out.mkdir()
@@ -735,7 +778,7 @@ def test_compatible_patch_resume_records_provenance(tmp_path):
         assert p.resumed_from == {"version": old_ver, "source_sha256": old_sha}
         row = db.execute("SELECT environment FROM segments WHERE id=?", (p.segment,)).fetchone()
         env = json.loads(row[0])
-        assert env["software_version"] == "0.4.5"
+        assert env["software_version"] == "0.4.6"
         assert env["source_sha256"] == "f" * 64
         assert env["resumed_from"] == {"version": old_ver, "source_sha256": old_sha}
         db.close()
