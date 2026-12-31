@@ -69,7 +69,7 @@ When the script finishes, confirm that `catalog.verify()` reports `'ok': True` a
 
 - Some smaller or low-contrast spots show `quality_flags = "unsplit"`. They did not meet the 15% relative umbral contrast threshold, so they have whole-spot measurements only.
 - In `region.umbrae()`, `parent_spot_id` links each umbral core back to its enclosing `spot_id` in `region.spots()`.
-- Note that `unsigned_flux_mx` (included in the default `"basic"` columns) and all other magnetic measurements are **experimental**.
+- Note that `unsigned_flux_mx` (included in the default `"basic"` columns) and related flux metrics are derived from line-of-sight magnetograms under the radial-field approximation (`mu >= 0.8` recommended; see [Known issues](../KNOWN_ISSUES.md#geometry-and-magnetic-field-conventions)).
 
 Open `noaa13354.png` (which renders blue whole-spot and white umbral outlines on SunPy's continuum colormap with solar coordinates and colorbar) or `july/report.html` in your browser. Below is a reference contour overlay of NOAA 13354 for comparison:
 

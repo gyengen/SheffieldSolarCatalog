@@ -9,7 +9,7 @@ hide: [navigation, toc]
 <div class="welcome">
 <h1>Sheffield<br>Solar Catalog</h1>
 <div class="eyebrow"><span></span> Python library @VERSION@ &nbsp; · &nbsp; Python 3.10+</div>
-<p>Browse SDO/HMI sunspot observations, download the shared archive, or run the Python pipeline yourself. Every position, area, brightness, and experimental magnetic measurement traces back to its image and mask.</p>
+<p>Browse SDO/HMI sunspot observations, download the shared archive, or run the Python pipeline yourself. Every position, area, brightness, and magnetic measurement traces back to its image and mask.</p>
 <div class="actions"><a class="primary" href="explorer/">Explorer <span aria-hidden="true">→</span></a><a href="catalogue/">Catalogue</a><a href="start/">Software</a></div>
 </div>
 <figure class="scope">
@@ -59,17 +59,17 @@ hide: [navigation, toc]
 <p>Instead of every team re-downloading and re-measuring HMI images from scratch, we are building one shared 12-minute sunspot and active-region archive. Missing or failed observations are clearly marked, never hidden as zeros.</p>
 <ul class="pitch-points">
 <li><strong>Consistent across solar cycles.</strong> Every spot, umbra, penumbra, and active region measured the same way from May 2010 to November 2026.</li>
-<li><strong>Honest and traceable.</strong> Quality flags, gaps, and caveats are recorded openly. Magnetic measurements are labelled experimental.</li>
+<li><strong>Honest and traceable.</strong> Quality flags, gaps, and caveats are recorded openly. Potential-field modelling products are labelled experimental.</li>
 <li><strong>Built to cite and reuse.</strong> Versioned open release. The first full release is in production and an early preview is available now.</li>
 </ul>
 <div class="output-links"><a href="catalogue/">Catalogue guide →</a><a href="https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/catalog-v0.1">Try the v0.1 preview →</a></div>
-<p class="caution">Magnetic measurements and modelling products are experimental.</p>
+<p class="caution">Optional potential-field modelling products are experimental.</p>
 </div>
 <div id="software" class="outputs" role="tabpanel" aria-labelledby="tab-software" hidden>
 <h3>An open Python tool from raw images to checked tables.</h3>
 <p>The catalogue is built with our own open-source library. You can run the exact same pipeline on your own dates, test ideas, and verify how every number was produced.</p>
 <ul class="pitch-points">
-<li><strong>From image to science.</strong> Finds sunspots, separates umbrae from penumbrae, and measures positions, areas, shapes, brightness, and experimental magnetic properties.</li>
+<li><strong>From image to science.</strong> Finds sunspots, separates umbrae from penumbrae, and measures positions, areas, shapes, brightness, and line-of-sight magnetic properties.</li>
 <li><strong>Transparent by design.</strong> Every result traces back to its image, mask, settings, and checks.</li>
 <li><strong>Scales with your work.</strong> Runs smoothly for small laptop checks or long, resumable cluster jobs.</li>
 </ul>

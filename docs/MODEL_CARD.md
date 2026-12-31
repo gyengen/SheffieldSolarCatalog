@@ -4,7 +4,7 @@ SSC segments sunspots in two stages: a pre-trained U-Net neural network predicts
 
 ## Whole-spot segmentation (U-Net)
 
-SSC uses the [reference U-Net](https://github.com/cjing00923/Automated-Sunspot-Segmentation) (`unet_model.pth`) to detect whole sunspots on single-channel 4096 × 4096 HMI continuum images. Repeated CPU inference on the 1 July 2023 reference observation produces deterministic whole-spot masks across all 10 numbered HARPs; independent accuracy against external annotations and the original training split remain unconfirmed (see [5. Model provenance and checks](MODEL_RELEASE.md)).
+SSC uses the authors' published [reference U-Net](https://github.com/cjing00923/Automated-Sunspot-Segmentation) (`unet_model.pth`, Chen et al. 2025) to detect whole sunspots on single-channel 4096 × 4096 HMI continuum images. Repeated CPU inference on the 1 July 2023 reference observation produces deterministic whole-spot masks across all 10 numbered HARPs; see [5. Model provenance and checks](MODEL_RELEASE.md) for registry details and [1. Verification results](../VERIFICATION.md#interpretation) for the scope of automated checks versus independent catalogue benchmarking.
 
 Preprocessing and tiling steps:
 

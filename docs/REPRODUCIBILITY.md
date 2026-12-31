@@ -10,7 +10,7 @@ When `request.run()` finishes (such as your `research-july/` run from Step 2), S
 | --- | --- |
 | `run_config.json` | Portable scientific and export configuration for replaying the run. |
 | `catalog_metadata.json` | Full manifest with field definitions, software/model versions, slot coverage, and SHA-256 digests of all inputs and outputs. |
-| `METHODS.md` | Auto-generated plain-text summary of the methods, coverage, and experimental labels for this run (also printable via `ssc methods <out_dir>`). |
+| `METHODS.md` | Auto-generated plain-text summary of the methods, coverage, and status labels for this run (also printable via `ssc methods <out_dir>`; `0.4.x` runs retain `experimental` tags in runtime metadata for schema compatibility). |
 | `CITATION.bib` | BibTeX entries for SSC and the segmentation method papers (`ssc cite --bibtex` prints the SSC software entry). |
 
 > **Before sharing:** `catalog_metadata.json` already omits your JSOC email and local FITS/checkpoint paths (review OS/package environment details if sensitive). By contrast, `.ssc/index.sqlite` stores full local filesystem paths, so share exported tables and `catalog_metadata.json` rather than `.ssc/`.

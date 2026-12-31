@@ -4,7 +4,7 @@ This page documents the provenance of the published U-Net weights and environmen
 
 ## Model provenance
 
-The [models-2026-12-15 release](https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/models-2026-12-15) hosts the default U-Net whole-spot segmentation weights ([unet_model.pth](https://github.com/gyengen/SheffieldSolarCatalog/releases/download/models-2026-12-15/unet_model.pth), ~128 MB, BSD-2-Clause). The release tag marks the intake date, and the checkpoint matches its SHA-256 digest pinned in [ssc/models.json](../ssc/models.json). The original training dates, exact paper runs, and evaluation splits remain unconfirmed.
+The [models-2026-12-15 release](https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/models-2026-12-15) hosts the default U-Net whole-spot segmentation weights ([unet_model.pth](https://github.com/gyengen/SheffieldSolarCatalog/releases/download/models-2026-12-15/unet_model.pth), ~128 MB, BSD-2-Clause), corresponding to the authors' Chen et al. (2025) model. The release tag marks the intake date, and the checkpoint matches its SHA-256 digest pinned in [ssc/models.json](../ssc/models.json) (optional archival fields such as `epoch` are not yet populated in the registry).
 
 Review [Licensing and reuse](about/licensing.md#models-and-third-party-code) before redistributing model weights.
 

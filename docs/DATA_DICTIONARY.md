@@ -15,7 +15,7 @@ Schema 2.5 defines **69 feature columns**, active-region summaries, coverage dia
 | What summarises an entire active region or field model? | [Active-region properties](#active-region-properties) and [Optional model tables](#optional-model-tables) |
 | Where are masks, FITS headers, and exported files? | [Images and provenance](#images-and-provenance) and [Export formats and directory layout](#export-formats-and-directory-layout) |
 
-> **Evidence status:** Position and area have numerical tests conditional on the mask and WCS. Independent umbral boundary validation remains open. **All magnetic quantities** (magnetogram statistics, fluxes, and potential-field products) are **experimental**.
+> **Evidence status:** Position, area, and photospheric LOS-derived magnetic arithmetic are numerically verified conditional on the mask and WCS (see [Parameter verification](verification/parameters.md)); independent umbral boundary validation remains open, and radial-field conversion (`B_LOS / p`) carries viewing-angle caveats (`mu >= 0.8` recommended). Optional **potential-field extrapolation** products (`magnetic_structure`, `potential_field`, `decay_index`) are **experimental**. *(For schema compatibility across `0.4.x`, existing runtime headers and `catalog_metadata.json` still write `MAGSTAT="experimental"` and `measurement_status.magnetic="experimental"`.)*
 
 ## Column presets
 
@@ -119,7 +119,7 @@ Key geometry conventions:
 
 ### Magnetic properties
 
-All magnetic measurements are **experimental** and apply to the estimated radial field (see [3. Area, coordinates, and magnetic flux](science/measurements.md#from-the-los-magnetogram-to-flux)). Means are in gauss (G) and integrated fluxes are in maxwells (Mx).
+These quantities apply to the estimated radial field derived from co-aligned HMI line-of-sight magnetograms (`B_LOS / p`; see [3. Area, coordinates, and magnetic flux](science/measurements.md#from-the-los-magnetogram-to-flux) for continuum-mask and viewing-angle caveats, `mu >= 0.8` recommended). Means are in gauss (G) and integrated fluxes are in maxwells (Mx). *(Runtime `0.4.x` headers still record `MAGSTAT="experimental"` for schema compatibility.)*
 
 | Fields | Definition |
 | --- | --- |
@@ -162,7 +162,7 @@ The `regions` table (`catalog.regions()`, `regions.csv`, `regions.parquet`, and 
 | `time`, `noaa`, `harpnum` | Continuum exposure UTC, NOAA active-region number, and HARP number. |
 | `spots`, `umbrae` | Count of retained whole spots and umbral cores from continuum rows (`0` on quiet regions). |
 | `area_msh` | Total whole-spot surface area in MSH. |
-| `positive_flux_mx`, `negative_flux_mx`, `signed_flux_mx`, `unsigned_flux_mx` | Summed whole-spot radial magnetic fluxes in Mx (experimental). |
+| `positive_flux_mx`, `negative_flux_mx`, `signed_flux_mx`, `unsigned_flux_mx` | Summed whole-spot radial magnetic fluxes in Mx. |
 | `quality_flags` | Combined feature warnings across the region, plus `"no_spots"` (quiet patch) or `"unassessed"`. |
 
 Never sum regional totals across overlapping HARPs without resolving shared pixels. For optional polarity separation, tilt, and polarity inversion lines across the full rectangular patch, see [`magnetic_structure`](#magnetic_structure).
@@ -177,13 +177,13 @@ Added in `ssc 0.4.3`, `regions_enriched` (`catalog.regions_enriched()`, `regions
 | `spots`, `umbrae`, `unsplit_spots` | Counts of retained whole spots, umbral cores, and whole spots flagged `unsplit` (did not meet the 15% relative umbral contrast criterion). |
 | `area_msh`, `area_km2` | Total whole-spot surface area in MSH and km² (`0` on quiet regions; `NULL` if any spot area is unavailable). |
 | `largest_spot_fraction` | Area of the largest whole spot divided by total whole-spot area (`NULL` when `spots == 0` or total area is unavailable/zero). |
-| `positive_flux_mx`, `negative_flux_mx`, `signed_flux_mx`, `unsigned_flux_mx` | Summed whole-spot radial magnetic fluxes in Mx from magnetogram rows (experimental; `NULL` if any contribution is unavailable). |
+| `positive_flux_mx`, `negative_flux_mx`, `signed_flux_mx`, `unsigned_flux_mx` | Summed whole-spot radial magnetic fluxes in Mx from magnetogram rows (`NULL` if any contribution is unavailable). |
 | `flux_imbalance` | `signed_flux_mx / unsigned_flux_mx` (`NULL` when `unsigned_flux_mx` is zero or unavailable). |
 | `x_arcsec`, `y_arcsec`, `r_arcsec` | Area-weighted whole-spot helioprojective centroid and projected distance `hypot(x_arcsec, y_arcsec)` in arcsec. |
 | `lat_deg`, `lcm_deg`, `lon_deg`, `mu_aw` | Area-weighted Stonyhurst latitude, Stonyhurst longitude, circular mean Carrington longitude in `[0, 360)`, and viewing-angle cosine $\mu$. |
 | `x_arcsec_min`, `x_arcsec_max`, `y_arcsec_min`, `y_arcsec_max` | Whole-spot **centroid spread** bounds in arcsec (not outer penumbral pixel edges). |
 | `contrast_aw` | Area-weighted mean whole-spot `intensity_contrast`. |
-| `mean_field_g` | Area-weighted mean magnetogram radial field estimate in G across whole spots (experimental). |
+| `mean_field_g` | Area-weighted mean magnetogram radial field estimate in G across whole spots. |
 | `quality_flags` | Combined feature warnings across the region, plus `"no_spots"` (quiet patch) or `"unassessed"`. |
 
 *(For archives generated with `ssc <= 0.4.2`, [`explorer/scripts/enrich_regions.py`](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/explorer/scripts/enrich_regions.py) builds the same 28-column `regions_enriched.parquet` post-run.)*

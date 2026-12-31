@@ -17,7 +17,7 @@ Recorded from clean wheel installs of **SSC `0.4.0rc1`** on **26 December 2026**
 | [Reproducibility and operational reliability](tests/reliability/) | 47 | 47 / 0 | 47 / 0 |
 | **Total** | **174** | **160 / 14** | **154 / 20** |
 
-> **Current suite (`0.4.4`, 188 cases):** Patch releases `0.4.1`–`0.4.4` added 14 automated tests with no changes to scientific algorithms (`measurements`: `24 → 25` for `regions_enriched`; `reliability`: `47 → 60` for `url-tar`, `batch_size`, per-series retries, and compatible patch resume). The `0.4.0rc1` table and linked artefacts above remain the last full clean-wheel snapshot; CI runs all 188 cases on every pull request and release, and the full clean-wheel artefacts will be refreshed on the next minor release.
+> **Current suite (`0.4.6`, 192 cases):** Patch releases `0.4.1`–`0.4.6` added 18 automated tests (`measurements`: `24 → 26`; `magnetic_modelling`: `21 → 22`; `reliability`: `47 → 62` for `url-tar`, `batch_size`, per-series retries, compatible patch resume, quiet-Sun confirmation, and empty-JSON poll fail-fast cap). The `0.4.0rc1` table and linked artefacts above remain the last full clean-wheel snapshot; CI runs all 192 cases on every pull request and release, and the full clean-wheel artefacts will be refreshed on the next minor release.
 
 ## Interpretation
 
