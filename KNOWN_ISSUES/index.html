@@ -3599,7 +3599,7 @@
 <tr>
 <td>Whole-spot segmentation (U-Net)</td>
 <td>Pre-trained checkpoint verified by SHA-256</td>
-<td>Training/evaluation provenance unconfirmed; 4096 × 4096 HMI images only.</td>
+<td>Authors' published Chen et al. (2025) model; 4096 × 4096 HMI images only.</td>
 </tr>
 <tr>
 <td>Umbral separation (15% relative K-means)</td>
@@ -3607,9 +3607,9 @@
 <td>Independent umbral-boundary validation against reference annotations is pending.</td>
 </tr>
 <tr>
-<td>Photospheric magnetic flux &amp; statistics</td>
-<td><strong>Experimental</strong></td>
-<td>Parallel-ray radial approximation; accuracy unverified, especially near the limb and in inclined fields.</td>
+<td>Photospheric LOS-derived magnetic flux &amp; statistics</td>
+<td>Numerically verified (with projection caveats)</td>
+<td>Continuum-mask overlap only; parallel-ray <code>B_LOS / p</code> radial approximation can over-correct inclined fields away from disc centre (<code>mu &gt;= 0.8</code> recommended).</td>
 </tr>
 <tr>
 <td>Potential-field extrapolation &amp; PIL/decay index</td>
@@ -3619,7 +3619,7 @@
 </tbody>
 </table>
 <h2 id="checkpoint-provenance-and-licensing">Checkpoint provenance and licensing<a class="headerlink" href="#checkpoint-provenance-and-licensing" title="Permanent link">&para;</a></h2>
-<p>The <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/ssc/models.json">checkpoint registry</a> pins the SHA-256 digest of the published U-Net weights, but the original training dates, exact paper runs, and evaluation splits remain unconfirmed (<code>paper_checkpoint_identity: unconfirmed</code>). See <a href="../MODEL_RELEASE/">5. Model provenance and checks</a> for mirror/override options and <a href="../about/licensing/#models-and-third-party-code">Licensing and reuse</a> for the BSD-2-Clause terms.</p>
+<p>The <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/ssc/models.json">checkpoint registry</a> pins the SHA-256 digest of the authors' published Chen et al. (2025) U-Net weights (<code>unet_model.pth</code>; archival fields such as <code>epoch</code> are not yet populated in <code>ssc/models.json</code>). See <a href="../MODEL_RELEASE/">5. Model provenance and checks</a> for mirror/override options and <a href="../about/licensing/#models-and-third-party-code">Licensing and reuse</a> for the BSD-2-Clause terms.</p>
 <h2 id="scientific-validation">Scientific validation<a class="headerlink" href="#scientific-validation" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Whole spots and umbrae:</strong> The U-Net returns one whole-spot mask; SSC then applies a fixed two-cluster K-means procedure whose independent boundary validation is pending (the published count comparison in Wang et al. 2026 targets total sunspot number rather than umbral boundaries; see <a href="../MODEL_CARD/">2. Sunspot segmentation</a> and <a href="../VERIFICATION/#interpretation">1. Verification results</a>).</li>

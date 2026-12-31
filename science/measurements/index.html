@@ -3592,7 +3592,7 @@
 
 
 <h1 id="3-area-coordinates-and-magnetic-flux">3. Area, coordinates, and magnetic flux<a class="headerlink" href="#3-area-coordinates-and-magnetic-flux" title="Permanent link">&para;</a></h1>
-<p>SSC rotates the continuum image and magnetogram north up, corrects continuum limb darkening, and checks their grid alignment before running whole-spot segmentation and HARP bitmap alignment. From the resulting masks it then computes heliographic coordinates, surface areas, and experimental radial magnetic field estimates.</p>
+<p>SSC rotates the continuum image and magnetogram north up, corrects continuum limb darkening, and checks their grid alignment before running whole-spot segmentation and HARP bitmap alignment. From the resulting masks it then computes heliographic coordinates, surface areas, and radial magnetic field estimates from line-of-sight magnetograms.</p>
 <h2 id="prepare-a-common-image-grid">Prepare a common image grid<a class="headerlink" href="#prepare-a-common-image-grid" title="Permanent link">&para;</a></h2>
 <p>SSC rotates each image north up and checks grid alignment (see <a href="../../ALIGNMENT/">1. Image alignment and HARP membership</a>). Array indices use <code>[y, x]</code> (row, column), whereas the World Coordinate System (WCS) expects pixel coordinates in <code>(x, y)</code> order. SSC transforms each mask's unweighted pixel centroid to helioprojective coordinates and then to Stonyhurst heliographic latitude and longitude. Alignment checks do not compensate for solar rotation between exposures.</p>
 <h3 id="correct-limb-darkening">Correct limb darkening<a class="headerlink" href="#correct-limb-darkening" title="Permanent link">&para;</a></h3>
@@ -3635,13 +3635,13 @@ p = \sin(B_0)\sin(B) + \cos(B_0)\cos(B)\cos(L - L_0), \qquad B_{r,\text{est}} = 
 <div class="arithmatex">\[
 \Phi = 10^{10} \sum_i B_{r,\text{est},i}\, A_i, \qquad \Phi_{\text{unsigned}} = 10^{10} \sum_i \left|B_{r,\text{est},i}\right| A_i
 \]</div>
-<p>SSC withholds flux if a mask lacks complete usable field or area samples, though <code>mean</code> may still be reported. Compare <a href="../../guide/analyse/#1-explore-available-measurements">catalogue magnetic measurements</a> with <a href="../../POTENTIAL/">4. Magnetic structure and potential fields</a>, which remaps onto a local orthographic grid. <strong>All magnetic products are experimental.</strong></p>
+<p>SSC withholds flux if a mask lacks complete usable field or area samples, though <code>mean</code> may still be reported. Compare <a href="../../guide/analyse/#1-explore-available-measurements">catalogue magnetic measurements</a> with <a href="../../POTENTIAL/">4. Magnetic structure and potential fields</a>, which remaps onto a local orthographic grid. Optional <strong>potential-field extrapolation products are experimental.</strong> <em>(Note: <code>ssc 0.4.x</code> metadata and FITS headers retain <code>MAGSTAT="experimental"</code> for schema compatibility.)</em></p>
 <h2 id="reference-observation">Reference observation<a class="headerlink" href="#reference-observation" title="Permanent link">&para;</a></h2>
 <p>The single-observation examples and figures use the <strong>1 July 2023, 12:00:00 TAI</strong> SDO/HMI observation (<code>11:59:23 UTC</code> nominal slot; continuum exposure start <code>DATE-OBS</code> = <code>11:59:08.900 UTC</code>; TAI was 37 s ahead of UTC in 2023). The highlighted active region is <strong>NOAA 13354 (HARP 9729)</strong>.</p>
 <p><img alt="Whole spots in cyan and umbrae in pink on the HMI continuum" src="../../assets/masks.png" /></p>
 <p>Processed on CPU with the published U-Net weights, the cyan boundaries enclose <strong>17,197 whole-spot pixels</strong>, including <strong>3,972 umbral pixels</strong> outlined in pink.</p>
 <p><img alt="Estimated radial field in NOAA 13354" src="../../assets/field.png" /></p>
-<p>The magnetic panel shows the estimated radial field (blue negative, red positive, saturated at ±1,500 G). Magnetic outputs remain experimental.</p>
+<p>The magnetic panel shows the estimated radial field (blue negative, red positive, saturated at ±1,500 G).</p>
 <p>The <a href="https://github.com/cjing00923/Automated-Sunspot-Segmentation/tree/5e3658a389f2ac27c751eef303481dedc1645c8a/ssc_data/data">archived inputs</a> match the <a href="https://github.com/gyengen/SheffieldSolarCatalog/blob/master/tests/data/hmi-20230701.json">reference file checksums</a>. SDO/HMI images courtesy of NASA/SDO and the HMI science team.</p>
 <p>See <a href="../../VERIFICATION/">1. Verification results</a> and <a href="../../KNOWN_ISSUES/">Known issues</a> before using these measurements in a study.</p>
 <hr />

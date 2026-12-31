@@ -3836,7 +3836,7 @@
 </tr>
 </tbody>
 </table>
-<p>Both polarities are present even though the net magnetic flux is negative. The flux values incorporate each pixel's corrected surface area; they cannot be recovered from the unweighted mean field alone. These magnetic measurements are experimental radial-field estimates derived from line-of-sight observations, not directly measured vector radial fields. See <a href="../../science/measurements/#from-the-los-magnetogram-to-flux">scientific methods</a> for the assumptions and limitations.</p>
+<p>Both polarities are present even though the net magnetic flux is negative. The flux values incorporate each pixel's corrected surface area; they cannot be recovered from the unweighted mean field alone. These quantities are radial-field estimates derived from line-of-sight observations (<code>B_LOS / p</code>), not directly measured vector radial fields. See <a href="../../science/measurements/#from-the-los-magnetogram-to-flux">scientific methods</a> for the assumptions and viewing-angle caveats (<code>mu &gt;= 0.8</code> recommended).</p>
 <h2 id="2-descriptive-statistics">2. Descriptive statistics<a class="headerlink" href="#2-descriptive-statistics" title="Permanent link">&para;</a></h2>
 <p>Pandas provides built-in statistical functions that can be applied directly to SSC measurements. For example, summarise the distribution of sunspot areas:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">spots</span><span class="p">[</span><span class="s2">"area_msh"</span><span class="p">]</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
@@ -3983,7 +3983,7 @@
 </span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Number of umbrae"</span><span class="p">)</span>
 </span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>
-</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="c1"># Total unsigned magnetic flux (experimental)</span>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="c1"># Total unsigned magnetic flux</span>
 </span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="n">region</span><span class="o">.</span><span class="n">plot_evolution</span><span class="p">(</span><span class="s2">"unsigned_flux_mx"</span><span class="p">)</span>
 </span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Unsigned magnetic flux (Mx)"</span><span class="p">)</span>
 </span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
@@ -4026,13 +4026,13 @@
 </tr>
 </tbody>
 </table>
-<p>Here, flux is summed over the detected whole spots, not the entire magnetogram patch. All magnetic quantities are experimental.</p>
+<p>Here, flux is summed over the detected whole spots, not the entire magnetogram patch.</p>
 <p>For the 28-column active-region summary (including area-weighted centroids, centroid-spread bounds, and mean radial field):</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># 28-column enriched active-region summary (area-weighted centroids, spread bounds, mean field)</span>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">enriched</span> <span class="o">=</span> <span class="n">region</span><span class="o">.</span><span class="n">regions_enriched</span><span class="p">()</span>
 </span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">enriched</span><span class="p">[[</span><span class="s2">"time"</span><span class="p">,</span> <span class="s2">"noaa"</span><span class="p">,</span> <span class="s2">"spots"</span><span class="p">,</span> <span class="s2">"area_msh"</span><span class="p">,</span> <span class="s2">"lat_deg"</span><span class="p">,</span> <span class="s2">"lon_deg"</span><span class="p">,</span> <span class="s2">"mu_aw"</span><span class="p">,</span> <span class="s2">"mean_field_g"</span><span class="p">]])</span>
 </span></code></pre></div>
-<p>The <code>mean_field_g</code> and flux columns remain experimental, and quiet patches (<code>spots == 0</code>) keep <code>NULL</code> geometry rather than placeholder zeros.</p>
+<p>Quiet patches (<code>spots == 0</code>) keep <code>NULL</code> geometry rather than placeholder zeros.</p>
 <h3 id="example-extended-temporal-evolution">Example: extended temporal evolution<a class="headerlink" href="#example-extended-temporal-evolution" title="Permanent link">&para;</a></h3>
 <p>The following figure uses the 19 SSC observations from <a href="../../gallery/noaa-13354-growth/">Case Study 4: Sunspot group growth</a>, sampled every six hours between 26 and 30 June 2023.</p>
 <p><img alt="SSC measured total sunspot area increasing from about 9 MSH to over 1100 MSH over five days" src="../../assets/analysis-area-evolution.svg" /></p>

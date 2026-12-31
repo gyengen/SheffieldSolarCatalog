@@ -3910,7 +3910,7 @@
 </tbody>
 </table>
 <blockquote>
-<p><strong>Evidence status:</strong> Position and area have numerical tests conditional on the mask and WCS. Independent umbral boundary validation remains open. <strong>All magnetic quantities</strong> (magnetogram statistics, fluxes, and potential-field products) are <strong>experimental</strong>.</p>
+<p><strong>Evidence status:</strong> Position, area, and photospheric LOS-derived magnetic arithmetic are numerically verified conditional on the mask and WCS (see <a href="../verification/parameters/">Parameter verification</a>); independent umbral boundary validation remains open, and radial-field conversion (<code>B_LOS / p</code>) carries viewing-angle caveats (<code>mu &gt;= 0.8</code> recommended). Optional <strong>potential-field extrapolation</strong> products (<code>magnetic_structure</code>, <code>potential_field</code>, <code>decay_index</code>) are <strong>experimental</strong>. <em>(For schema compatibility across <code>0.4.x</code>, existing runtime headers and <code>catalog_metadata.json</code> still write <code>MAGSTAT="experimental"</code> and <code>measurement_status.magnetic="experimental"</code>.)</em></p>
 </blockquote>
 <h2 id="column-presets">Column presets<a class="headerlink" href="#column-presets" title="Permanent link">&para;</a></h2>
 <p>The streaming index (<code>.ssc/index.sqlite</code>) always stores all 69 feature columns. Passing <code>columns=</code> selects which columns are written to <code>catalog.csv</code>, <code>catalog.sqlite</code>, <code>catalog.parquet</code>, and <code>report.html</code> (identifiers and <code>area_method</code> are always retained; pass <code>"all"</code> for all 69 columns, or pass an explicit list of column names).</p>
@@ -4164,7 +4164,7 @@
 </tbody>
 </table>
 <h3 id="magnetic-properties">Magnetic properties<a class="headerlink" href="#magnetic-properties" title="Permanent link">&para;</a></h3>
-<p>All magnetic measurements are <strong>experimental</strong> and apply to the estimated radial field (see <a href="../science/measurements/#from-the-los-magnetogram-to-flux">3. Area, coordinates, and magnetic flux</a>). Means are in gauss (G) and integrated fluxes are in maxwells (Mx).</p>
+<p>These quantities apply to the estimated radial field derived from co-aligned HMI line-of-sight magnetograms (<code>B_LOS / p</code>; see <a href="../science/measurements/#from-the-los-magnetogram-to-flux">3. Area, coordinates, and magnetic flux</a> for continuum-mask and viewing-angle caveats, <code>mu &gt;= 0.8</code> recommended). Means are in gauss (G) and integrated fluxes are in maxwells (Mx). <em>(Runtime <code>0.4.x</code> headers still record <code>MAGSTAT="experimental"</code> for schema compatibility.)</em></p>
 <table>
 <thead>
 <tr>
@@ -4264,7 +4264,7 @@
 </tr>
 <tr>
 <td><code>positive_flux_mx</code>, <code>negative_flux_mx</code>, <code>signed_flux_mx</code>, <code>unsigned_flux_mx</code></td>
-<td>Summed whole-spot radial magnetic fluxes in Mx (experimental).</td>
+<td>Summed whole-spot radial magnetic fluxes in Mx.</td>
 </tr>
 <tr>
 <td><code>quality_flags</code></td>
@@ -4301,7 +4301,7 @@
 </tr>
 <tr>
 <td><code>positive_flux_mx</code>, <code>negative_flux_mx</code>, <code>signed_flux_mx</code>, <code>unsigned_flux_mx</code></td>
-<td>Summed whole-spot radial magnetic fluxes in Mx from magnetogram rows (experimental; <code>NULL</code> if any contribution is unavailable).</td>
+<td>Summed whole-spot radial magnetic fluxes in Mx from magnetogram rows (<code>NULL</code> if any contribution is unavailable).</td>
 </tr>
 <tr>
 <td><code>flux_imbalance</code></td>
@@ -4325,7 +4325,7 @@
 </tr>
 <tr>
 <td><code>mean_field_g</code></td>
-<td>Area-weighted mean magnetogram radial field estimate in G across whole spots (experimental).</td>
+<td>Area-weighted mean magnetogram radial field estimate in G across whole spots.</td>
 </tr>
 <tr>
 <td><code>quality_flags</code></td>
