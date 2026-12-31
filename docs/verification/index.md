@@ -6,7 +6,7 @@ Check your installation, inspect recorded test-suite results, review known scien
 
 | Step | Topic | What it covers |
 | --- | --- | --- |
-| [**1. Verification results**](../../VERIFICATION.md) | Recorded suite outcomes | Recorded test outcomes across the 7 verification objectives (current suite: `188` cases), interpretation, and historical geometry checks. |
+| [**1. Verification results**](../../VERIFICATION.md) | Recorded suite outcomes | Recorded test outcomes across the 7 verification objectives (current suite: `192` cases), interpretation, and historical geometry checks. |
 | [**2. Running the test suite**](../../TESTING.md) | `ssc self-test` and `pytest` | Self-test modes (`--offline`, `--data-dir`, `--refresh`, `--suite`), report files, developer `pytest` suites, and optional raw-HMI or CUDA checks. |
 | [**3. Parameter verification and scientific evidence**](parameters.md) | Parameter evidence register | Tracks all 91 checkable SSC parameters (`55` catalogue + `36` optional potential-field) across complementary evidence: literature sanity checks (`40`), equivalent checks (`16`), and automated numerical verification (`35`). |
 

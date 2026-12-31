@@ -37,7 +37,7 @@ The following is an excerpt of the measured reference catalogue for this observa
 | 2 | 13.35 | 158.38 | 45.95 | 1.148e21 | ok |
 | 3 | 15.03 | 160.55 | 388.40 | 8.504e21 | ok |
 
-Positions are Stonyhurst latitude and Carrington longitude in degrees. Area is measured in millionths of a solar hemisphere (MSH); unsigned magnetic flux is in maxwells (Mx) and is experimental. This excerpt is from the reference run, not a fixed expected output: results can vary with the SSC version and model settings.
+Positions are Stonyhurst latitude and Carrington longitude in degrees. Area is measured in millionths of a solar hemisphere (MSH); unsigned magnetic flux is in maxwells (Mx), derived from line-of-sight magnetograms under the radial-field approximation. This excerpt is from the reference run, not a fixed expected output: results can vary with the SSC version and model settings.
 
 The timestamp is the actual HMI continuum exposure start (`DATE-OBS`), not the nominal UTC request time of `11:59:23`. If this observation is unavailable in your run, inspect `catalog.select(noaa=13354).times` and select an available exposure.
 
@@ -49,7 +49,7 @@ The plot shows the continuum cutout, whole-spot outlines in blue and umbral outl
 
 *Reference illustration of NOAA 13354 on 1 July 2023; its colours differ from the built-in plot.*
 
-Check whether the detected boundaries follow the visible sunspots and whether the detected umbral cores are plausible. The table returned by `observation.spots()` is a pandas DataFrame with one row per detected whole spot in the selected observation. It includes the spot identifier, position, projection-corrected area, experimental unsigned magnetic flux and quality flags. Whole-spot area includes the umbra. In a Jupyter notebook, use `observation.spots()` directly to display the formatted table. See [Data dictionary](../DATA_DICTIONARY.md) for definitions and units.
+Check whether the detected boundaries follow the visible sunspots and whether the detected umbral cores are plausible. The table returned by `observation.spots()` is a pandas DataFrame with one row per detected whole spot in the selected observation. It includes the spot identifier, position, projection-corrected area, unsigned magnetic flux and quality flags. Whole-spot area includes the umbra. In a Jupyter notebook, use `observation.spots()` directly to display the formatted table. See [Data dictionary](../DATA_DICTIONARY.md) for definitions and units.
 
 ## Access images and segmentation masks
 

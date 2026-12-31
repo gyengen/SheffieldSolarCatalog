@@ -1,6 +1,6 @@
 # 3. Area, coordinates, and magnetic flux
 
-SSC rotates the continuum image and magnetogram north up, corrects continuum limb darkening, and checks their grid alignment before running whole-spot segmentation and HARP bitmap alignment. From the resulting masks it then computes heliographic coordinates, surface areas, and experimental radial magnetic field estimates.
+SSC rotates the continuum image and magnetogram north up, corrects continuum limb darkening, and checks their grid alignment before running whole-spot segmentation and HARP bitmap alignment. From the resulting masks it then computes heliographic coordinates, surface areas, and radial magnetic field estimates from line-of-sight magnetograms.
 
 ## Prepare a common image grid
 
@@ -61,7 +61,7 @@ $$
 \Phi = 10^{10} \sum_i B_{r,\text{est},i}\, A_i, \qquad \Phi_{\text{unsigned}} = 10^{10} \sum_i \left|B_{r,\text{est},i}\right| A_i
 $$
 
-SSC withholds flux if a mask lacks complete usable field or area samples, though `mean` may still be reported. Compare [catalogue magnetic measurements](../guide/analyse.md#1-explore-available-measurements) with [4. Magnetic structure and potential fields](../POTENTIAL.md), which remaps onto a local orthographic grid. **All magnetic products are experimental.**
+SSC withholds flux if a mask lacks complete usable field or area samples, though `mean` may still be reported. Compare [catalogue magnetic measurements](../guide/analyse.md#1-explore-available-measurements) with [4. Magnetic structure and potential fields](../POTENTIAL.md), which remaps onto a local orthographic grid. Optional **potential-field extrapolation products are experimental.** *(Note: `ssc 0.4.x` metadata and FITS headers retain `MAGSTAT="experimental"` for schema compatibility.)*
 
 ## Reference observation
 
@@ -73,7 +73,7 @@ Processed on CPU with the published U-Net weights, the cyan boundaries enclose *
 
 ![Estimated radial field in NOAA 13354](../assets/field.png)
 
-The magnetic panel shows the estimated radial field (blue negative, red positive, saturated at ±1,500 G). Magnetic outputs remain experimental.
+The magnetic panel shows the estimated radial field (blue negative, red positive, saturated at ±1,500 G).
 
 The [archived inputs](https://github.com/cjing00923/Automated-Sunspot-Segmentation/tree/5e3658a389f2ac27c751eef303481dedc1645c8a/ssc_data/data) match the [reference file checksums](https://github.com/gyengen/SheffieldSolarCatalog/blob/master/tests/data/hmi-20230701.json). SDO/HMI images courtesy of NASA/SDO and the HMI science team.
 

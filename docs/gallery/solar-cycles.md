@@ -4,7 +4,7 @@
 >
 > **SSC parameters evaluated:** `magnetic_structure.latitude_deg`, `longitude_deg`, `tilt_deg`, `polarity_separation_mm`, `active_unsigned_flux_mx` (plus equivalent flux columns).
 >
-> **Status:** SSC magnetic-structure and flux diagnostics are **experimental** (see [Known issues](../KNOWN_ISSUES.md#geometry-and-magnetic-field-conventions)).
+> **Status:** Optional `magnetic_structure` diagnostics are **experimental**; photospheric LOS-derived fluxes carry viewing-angle caveats (`mu >= 0.8` recommended; see [Known issues](../KNOWN_ISSUES.md#geometry-and-magnetic-field-conventions)).
 
 What happens if we run SSC at regular intervals across nearly 16 years of SDO/HMI magnetograms? The resulting active-region catalogue reveals familiar patterns of solar activity: active-region belts drift towards the equator, magnetic polarities reverse between cycles, and the average tilt of bipolar regions increases with latitude. These patterns offer useful checks on SSC's coordinate transforms and magnetic-structure measurements.
 

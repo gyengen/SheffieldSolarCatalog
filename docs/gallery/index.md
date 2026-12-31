@@ -4,7 +4,7 @@ These case studies demonstrate how SSC can support solar physics research using 
 
 The studies progress from solar-cycle and catalogue comparisons to individual regions, sunspot measurements, and magnetic modelling. A recovered trend is a scientific consistency check, not a guarantee of accuracy for every observation.
 
-**Note on magnetic products:** All SSC photospheric magnetic flux, magnetic-structure, and potential-field extrapolation quantities are **experimental** (see [Known issues](../KNOWN_ISSUES.md#geometry-and-magnetic-field-conventions) and [3. Limitations of magnetic field extrapolation](../issues/magnetic-extrapolation.md)).
+**Note on magnetic products:** Optional potential-field extrapolation products (`magnetic_structure`, `potential_field`, `decay_index`) are **experimental**. Photospheric LOS-derived fluxes carry continuum-mask and viewing-angle caveats (`mu >= 0.8` recommended; see [Known issues](../KNOWN_ISSUES.md#geometry-and-magnetic-field-conventions) and [3. Limitations of magnetic field extrapolation](../issues/magnetic-extrapolation.md)).
 
 | Case study | Objective |
 | --- | --- |

@@ -88,7 +88,7 @@ print(observation.spots(columns="magnetic"))
 | `signed_flux_mx` | −6.74e21 | Mx |
 | `unsigned_flux_mx` | 8.50e21 | Mx |
 
-Both polarities are present even though the net magnetic flux is negative. The flux values incorporate each pixel's corrected surface area; they cannot be recovered from the unweighted mean field alone. These magnetic measurements are experimental radial-field estimates derived from line-of-sight observations, not directly measured vector radial fields. See [scientific methods](../science/measurements.md#from-the-los-magnetogram-to-flux) for the assumptions and limitations.
+Both polarities are present even though the net magnetic flux is negative. The flux values incorporate each pixel's corrected surface area; they cannot be recovered from the unweighted mean field alone. These quantities are radial-field estimates derived from line-of-sight observations (`B_LOS / p`), not directly measured vector radial fields. See [scientific methods](../science/measurements.md#from-the-los-magnetogram-to-flux) for the assumptions and viewing-angle caveats (`mu >= 0.8` recommended).
 
 ## 2. Descriptive statistics
 
@@ -209,7 +209,7 @@ region.plot_evolution("umbrae")
 plt.ylabel("Number of umbrae")
 plt.show()
 
-# Total unsigned magnetic flux (experimental)
+# Total unsigned magnetic flux
 region.plot_evolution("unsigned_flux_mx")
 plt.ylabel("Unsigned magnetic flux (Mx)")
 plt.show()
@@ -229,7 +229,7 @@ print(region.regions())
 | 12:59 | 24 | 37 | 985.77 | 2.478e22 |
 | 13:59 | 24 | 33 | 989.68 | 2.495e22 |
 
-Here, flux is summed over the detected whole spots, not the entire magnetogram patch. All magnetic quantities are experimental.
+Here, flux is summed over the detected whole spots, not the entire magnetogram patch.
 
 For the 28-column active-region summary (including area-weighted centroids, centroid-spread bounds, and mean radial field):
 
@@ -239,7 +239,7 @@ enriched = region.regions_enriched()
 print(enriched[["time", "noaa", "spots", "area_msh", "lat_deg", "lon_deg", "mu_aw", "mean_field_g"]])
 ```
 
-The `mean_field_g` and flux columns remain experimental, and quiet patches (`spots == 0`) keep `NULL` geometry rather than placeholder zeros.
+Quiet patches (`spots == 0`) keep `NULL` geometry rather than placeholder zeros.
 
 ### Example: extended temporal evolution
 

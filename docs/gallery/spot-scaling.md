@@ -4,7 +4,7 @@
 >
 > **SSC parameters evaluated:** `area_msh`, `area_km2`, `diameter_km`, `mu`, `unsigned_flux_mx`, `positive_flux_mx`, `negative_flux_mx`, `flux_imbalance`, `min`, `mean`, `background_intensity`, `intensity_contrast`.
 >
-> **Status:** SSC spot-mask magnetic flux measurements are **experimental** (see [Known issues](../KNOWN_ISSUES.md#geometry-and-magnetic-field-conventions)).
+> **Status:** SSC spot-mask magnetic fluxes are derived from co-aligned HMI line-of-sight magnetograms under the radial-field approximation (`mu >= 0.8` recommended; see [Known issues](../KNOWN_ISSUES.md#geometry-and-magnetic-field-conventions)).
 
 Do larger sunspots contain more magnetic flux, and are their cores darker? Across 399 disc-interior sunspots (viewing cosine $\mu \ge 0.5$) from the 216-day U-Net catalogue, we compare SSC's flux, area, and continuum brightness measurements with published sunspot scaling laws.
 
