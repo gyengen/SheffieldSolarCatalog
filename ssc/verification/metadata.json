@@ -235,7 +235,7 @@
     "title": "Reproducibility and operational reliability",
     "method": "Exercise replay, invalid settings, interruption, recovery and model integrity using isolated temporary files.",
     "criterion": "The expected result was preserved or the unsafe operation was rejected.",
-    "count": 61,
+    "count": 62,
     "cases": {
       "test_bad_options": "Reject invalid processing options before processing",
       "test_plan": "Check the processing plan before acquisition",
