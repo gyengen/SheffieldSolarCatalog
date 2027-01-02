@@ -3593,7 +3593,7 @@
 <p>Rather than splitting files by month or year (which produces tiny files at solar minimum and huge files at solar maximum), the spot table is written as <strong>chronologically sorted, roughly equal-size Zstd Parquet shards</strong> (~<code>1 GiB</code> each):</p>
 <ol>
 <li><strong>Predictable downloads and memory use</strong> for both researchers and automated scripts/AI agents.</li>
-<li><strong>Platform compatibility:</strong> Each shard stays safely below GitHub Releases' <code>2 GiB/file</code> limit, and the full archive stays inside Zenodo's <code>50 GB / 100 files</code> record limit.</li>
+<li><strong>Platform compatibility:</strong> Shards stay well below <code>2 GiB</code> for portable HTTP handling and stay inside Zenodo's <code>50 GB / 100 files</code> record limit (the catalogue is hosted on Zenodo only).</li>
 <li><strong>Fast remote filtering:</strong> Shards are strictly ordered by <code>(time, feature_id, obs_type)</code> with modest Parquet row groups (e.g. <code>50k–100k</code> rows), so tools such as DuckDB and PyArrow skip non-matching byte ranges via HTTP <code>Range</code> requests.</li>
 </ol>
 <p><em>(Note: because shard boundaries are size-based rather than calendar-based, a single shard may begin or end mid-day. Always read exact <code>start_utc</code> and <code>end_utc</code> ranges from <code>manifest.json</code>.)</em></p>

@@ -3424,17 +3424,17 @@
 
 <h1 id="catalogue">Catalogue<a class="headerlink" href="#catalogue" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p><strong>Under development:</strong> The first full 12-minute catalogue (<code>catalog-v1.0</code>, May 2010 – December 2026) is currently in production. An early real 12-minute preview (<a href="https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/catalog-v0.1"><strong><code>catalog-v0.1</code></strong></a>, <code>2010-05-11 → 2010-05-21 UTC</code>, <code>0.15 MiB</code>) is live now for testing.</p>
+<p><strong>Under development:</strong> The first full 12-minute catalogue (<code>catalog-v1.0</code>, May 2010 to December 2026) is currently in production. The catalogue is hosted <strong>exclusively on Zenodo</strong> (GitHub Releases hosts <code>ssc</code> Python software releases only). A continuous 370-day preview (<a href="https://doi.org/10.5281/zenodo.25895431"><strong><code>catalog-v0.2</code></strong></a>, <a href="https://zenodo.org/records/25895431">Zenodo record <code>25895431</code></a>, concept DOI <a href="https://doi.org/10.5281/zenodo.25895430"><code>10.5281/zenodo.25895430</code></a>, <code>2010-05-01 → 2011-05-06 UTC</code> exclusive, <code>551 MiB</code>) is live now and directly powers the Explorer.</p>
 </blockquote>
 <p>The published <strong>Sheffield Solar Catalog</strong> dataset is a versioned, quality-controlled SDO/HMI sunspot and active-region archive released separately from the <code>ssc</code> Python library.</p>
 <div class="ssc-cat-stats" role="region" aria-label="Published catalogue size">
 <div class="ssc-cat-stat-grid">
-<div class="ssc-cat-stat"><strong>1,200</strong><span>12-min slots</span><small>944 resolved</small></div>
-<div class="ssc-cat-stat"><strong>3</strong><span>Active regions</span><small>unique NOAA</small></div>
-<div class="ssc-cat-stat"><strong>76</strong><span>Spot detections</span><small>whole spot</small></div>
-<div class="ssc-cat-stat"><strong>25,768</strong><span>Data points</span><small>non-null values</small></div>
+<div class="ssc-cat-stat"><strong>44,400</strong><span>12-min slots</span><small>41,264 resolved</small></div>
+<div class="ssc-cat-stat"><strong>127</strong><span>Active regions</span><small>unique NOAA</small></div>
+<div class="ssc-cat-stat"><strong>463,530</strong><span>Spot detections</span><small>whole spot</small></div>
+<div class="ssc-cat-stat"><strong>2,284,856</strong><span>Feature rows</span><small>all masks &amp; channels</small></div>
 </div>
-<div class="ssc-cat-stats-note"><a href="https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/catalog-v0.1">catalog-v0.1</a> preview · 11 to 20 May 2010 UTC · updated per release</div>
+<div class="ssc-cat-stats-note"><a href="https://doi.org/10.5281/zenodo.25895431">catalog-v0.2</a> preview · 1 May 2010 to 5 May 2011 UTC · <a href="https://zenodo.org/records/25895431">Zenodo record 25895431</a></div>
 </div>
 
 <h2 id="catalogue-guide">Catalogue guide<a class="headerlink" href="#catalogue-guide" title="Permanent link">&para;</a></h2>
@@ -3452,7 +3452,7 @@
 </tr>
 <tr>
 <td><a href="download/"><strong>2. Formats and downloads</strong></a></td>
-<td>Parquet-only distribution policy, getting CSV/Excel-ready subsets via the explorer or DuckDB, Zenodo/GitHub Release downloads, and checksum checks.</td>
+<td>Parquet-only policy, direct Zenodo download links &amp; SHA-256 checksums, and CSV/Excel-ready subsets via the explorer or DuckDB.</td>
 </tr>
 <tr>
 <td><a href="reading/"><strong>3. Reading and querying</strong></a></td>
@@ -3460,7 +3460,7 @@
 </tr>
 <tr>
 <td><a href="versioning/"><strong>4. Versioning and release checks</strong></a></td>
-<td><code>catalog-vX.Y</code> version rules (separate from <code>ssc</code> <code>vX.Y.Z</code> releases), <code>manifest.json</code> provenance, and automated release verification.</td>
+<td>Zenodo-only <code>catalog-vX.Y</code> version rules (separate from <code>ssc</code> <code>vX.Y.Z</code> GitHub/PyPI releases), <code>manifest.json</code> provenance, and automated verification.</td>
 </tr>
 </tbody>
 </table>
@@ -3468,7 +3468,7 @@
 <ul>
 <li><a href="../DATA_DICTIONARY/"><strong>Data dictionary</strong></a>: definitions, units, and flags for all 69 feature columns and active-region totals.</li>
 <li><a href="../issues/"><strong>Known issues</strong></a>: scientific caveats, upstream <code>hmi.Mharp_720s</code> metadata mismatches, and acquisition notes.</li>
-<li><a href="../explorer/"><strong>Static explorer</strong></a>: opens the real <code>catalog-v0.1</code> 12-min preview (<code>2010-05-11</code> to <code>2010-05-21</code>) by default in the browser with full cadence/coverage statuses, CSV export, and a schematic solar disc (Helioviewer HMI imagery starts <code>2010-12-06</code>). Use the built-in switcher or <a href="../explorer/?manifest=./data/manifest.json"><code>?manifest=./data/manifest.json</code></a> to view the Case Study 9 multi-cycle sample (<code>2010–2025</code>, with live Helioviewer HMI imagery).</li>
+<li><a href="../explorer/"><strong>Static explorer</strong></a>: opens the <code>catalog-v0.2</code> 12-min preview (<code>2010-05-01</code> to <code>2011-05-06</code> UTC) directly from Zenodo in the browser using DuckDB-Wasm HTTP <code>Range</code> requests, with full cadence/coverage statuses, CSV/Parquet export, live Helioviewer HMI imagery from <code>2010-12-06</code> onward, and a schematic solar disc for earlier dates. Previous preview datasets (<code>catalog-v0.1</code> and the Case Study 9 CSV sample) have been removed.</li>
 </ul>
 
 

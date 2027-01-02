@@ -962,10 +962,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#separate-tags-inside-the-same-repository" class="md-nav__link">
+  <a href="#separate-hosting-and-versioning" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Separate tags inside the same repository
+        Separate hosting and versioning
       </span>
     </span>
   </a>
@@ -3500,10 +3500,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#separate-tags-inside-the-same-repository" class="md-nav__link">
+  <a href="#separate-hosting-and-versioning" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Separate tags inside the same repository
+        Separate hosting and versioning
       </span>
     </span>
   </a>
@@ -3593,34 +3593,37 @@
 
 <h1 id="4-versioning-and-release-checks">4. Versioning and release checks<a class="headerlink" href="#4-versioning-and-release-checks" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p><strong>Under development:</strong> Automated release checks are available via <code>explorer/scripts/verify_catalogue.py</code>. Preview release <strong><code>catalog-v0.1</code></strong> is live on GitHub Releases; <code>catalog-v1.0</code> is reserved for the complete 16.6-year archive.</p>
+<p><strong>Under development:</strong> Automated release checks are available via <code>explorer/scripts/verify_catalogue.py</code>. Preview release <strong><code>catalog-v0.2</code></strong> is live on Zenodo (<code>10.5281/zenodo.25895431</code>); <code>catalog-v1.0</code> is reserved for the complete 16.6-year archive.</p>
 </blockquote>
-<h2 id="separate-tags-inside-the-same-repository">Separate tags inside the same repository<a class="headerlink" href="#separate-tags-inside-the-same-repository" title="Permanent link">&para;</a></h2>
-<p>Catalogue data releases are versioned <strong>independently</strong> of the <code>ssc</code> Python package, while staying inside <code>gyengen/SheffieldSolarCatalog</code>:</p>
+<h2 id="separate-hosting-and-versioning">Separate hosting and versioning<a class="headerlink" href="#separate-hosting-and-versioning" title="Permanent link">&para;</a></h2>
+<p>Catalogue data releases are versioned <strong>independently</strong> of the <code>ssc</code> Python package and hosted exclusively on <strong>Zenodo</strong>:</p>
 <table>
 <thead>
 <tr>
 <th>Release type</th>
-<th>Git tag format</th>
+<th>Version format</th>
+<th>Where hosted</th>
 <th>Triggers PyPI publish?</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Software (<code>ssc</code> library)</td>
-<td><strong><code>vX.Y.Z</code></strong> (e.g. <code>v0.4.1</code>)</td>
+<td><strong><code>vX.Y.Z</code></strong> (e.g. <code>v0.4.6</code>)</td>
+<td>GitHub Releases &amp; PyPI</td>
 <td>Yes (<code>.github/workflows/release.yml</code> matches <code>v*</code>)</td>
 </tr>
 <tr>
 <td>Catalogue (Parquet archive)</td>
-<td><strong><code>catalog-vX.Y</code></strong> (e.g. <code>catalog-v1.0</code>)</td>
-<td><strong>No</strong> (completely isolated from <code>v*</code>)</td>
+<td><strong><code>catalog-vX.Y</code></strong> (e.g. <code>catalog-v0.2</code>, <code>catalog-v1.0</code>)</td>
+<td><strong>Zenodo only</strong> (concept DOI <a href="https://doi.org/10.5281/zenodo.25895430"><code>10.5281/zenodo.25895430</code></a>)</td>
+<td><strong>No</strong></td>
 </tr>
 </tbody>
 </table>
 <h2 id="catalogue-version-rules">Catalogue version rules<a class="headerlink" href="#catalogue-version-rules" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong><code>catalog-v0.x</code></strong>: phased pre-release previews (single chunks or partial milestones) used to validate the explorer, packaging, and checksum pipeline while <code>catalog-v1.0</code> runs.</li>
+<li><strong><code>catalog-v0.x</code></strong>: phased pre-release previews (partial milestones) used to validate the explorer, packaging, and checksum pipeline while <code>catalog-v1.0</code> runs.</li>
 <li><strong><code>catalog-v1.0</code></strong>: first complete public release of the 16.6-year, 12-minute SDO/HMI catalogue.</li>
 <li><strong>Major bump (<code>catalog-v2.0</code>, <code>v3.0</code>, …)</strong>: any <strong>full rerun</strong> (for example, a new segmentation model, changed measurement definition, new cadence, breaking schema change, or full reprocessing).</li>
 <li><strong>Minor bump (<code>catalog-v1.1</code>, <code>v1.2</code>, …)</strong>: a <strong>small targeted fix</strong> (for example, reprocessing specific missing/failed slots, regenerating <code>regions_enriched.parquet</code> or <code>manifest.json</code>, or fixing metadata). Each minor release records which shards changed and which stayed byte-identical.</li>
@@ -3632,7 +3635,7 @@
 <li>For each file: <code>name</code>, <code>role</code> (<code>spots</code>, <code>regions_enriched</code>, <code>regions</code>, <code>coverage</code>), <code>start_utc</code>, <code>end_utc</code>, <code>rows</code>, <code>row_groups</code>, <code>bytes</code>, and <code>sha256</code></li>
 </ul>
 <h2 id="automated-release-check-verify_cataloguepy">Automated release check (<code>verify_catalogue.py</code>)<a class="headerlink" href="#automated-release-check-verify_cataloguepy" title="Permanent link">&para;</a></h2>
-<p>Before publishing any <code>catalog-v*</code> release (on HPC right after merging shards, and when checking a downloaded archive), run:</p>
+<p>Before publishing any <code>catalog-v*</code> release on Zenodo (on HPC right after merging shards, and when checking a downloaded archive), run:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python3<span class="w"> </span>explorer/scripts/verify_catalogue.py<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>--dir<span class="w"> </span>/path/to/catalogue_release<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>--expected-version<span class="w"> </span>catalog-v1.0<span class="w"> </span><span class="se">\</span>
@@ -3644,7 +3647,7 @@
 <ol>
 <li><strong>Manifest and integrity:</strong> Required metadata present, no duplicate or malformed entries, exact <code>bytes</code>, <code>row_groups</code>, <code>start_utc</code>/<code>end_utc</code>, and <code>sha256</code> match, and no stray unlisted <code>.parquet</code> files sit in the release directory.</li>
 <li><strong>Parquet format and schema:</strong> <code>zstd</code> compression across every row group, exact canonical Arrow schemas (<code>69</code> spot columns, <code>28</code> <code>regions_enriched</code> columns, <code>11</code> <code>regions</code> columns) with <code>timestamp[us, tz=UTC]</code> for <code>time</code>, finite values in all float columns, and zero nulls in core ID columns (<code>spot_key</code>, <code>feature_id</code>, <code>time</code>, <code>noaa</code>, <code>harpnum</code>, <code>obs_type</code>, <code>feature</code>).</li>
-<li><strong>Ordering, uniqueness, and repository limits:</strong> Non-decreasing <code>time</code> within and across consecutive shards, zero duplicate <code>spot_key</code> values (optional <code>--skip-dup-keys</code> for low-RAM checks), every shard <code>&lt; 2 GiB</code> (GitHub Releases cap), and total archive size/count within Zenodo's <code>50 GB / 100 files</code> limit.</li>
+<li><strong>Ordering, uniqueness, and repository limits:</strong> Non-decreasing <code>time</code> within and across consecutive shards, zero duplicate <code>spot_key</code> values (optional <code>--skip-dup-keys</code> for low-RAM checks), every shard <code>&lt; 2 GiB</code> (portability guard), and total archive size/count within Zenodo's <code>50 GB / 100 files</code> limit.</li>
 <li><strong>Cross-table invariants and coverage:</strong> Consistency across <code>regions.parquet</code>, <code>regions_enriched.parquet</code>, <code>whole_spot</code> continuum counts in spot shards, and <code>coverage.parquet</code> (<code>stale == 0</code>, valid statuses, strict file-order timestamp monotonicity, zero duplicate slots, uniform cadence when <code>--cadence-min</code> is supplied). In <code>--strict-release</code> mode, zero <code>pending</code> slots, a finalised Zenodo DOI, and <code>is_demo = false</code> are required.</li>
 <li><strong>Version and diff check:</strong> Asserts <code>catalogue_version</code> matches <code>--expected-version</code>, and diffs checksums against a previous <code>manifest.json</code> when supplied.</li>
 </ol>
@@ -3660,9 +3663,14 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/catalog-v0.1"><code>catalog-v0.1</code></a></td>
-<td><em>Pre-release (preview)</em></td>
-<td><code>chunk_0002</code> (<code>2010-05-11 → 2010-05-21 UTC</code>, <code>1,200</code> slots, <code>436</code> feature rows, <code>683</code> region rows, <code>0.15 MiB</code>; generated with <code>ssc 0.4.1</code>; <code>63</code> <code>AlignmentError during segmentation</code>; Zenodo DOI pending).</td>
+<td><code>catalog-v0.1</code></td>
+<td><em>Removed / withdrawn</em></td>
+<td>Earlier single-chunk GitHub Release (<code>chunk_0002</code>, <code>2010-05-11 → 2010-05-21 UTC</code>, <code>0.15 MiB</code>, <code>ssc 0.4.1</code>). Deleted after catalogue hosting moved exclusively to Zenodo.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.5281/zenodo.25895431"><code>catalog-v0.2</code></a></td>
+<td><em>Pre-release (active Explorer preview)</em></td>
+<td><code>chunk_0001..chunk_0037</code> (<code>2010-05-01 → 2011-05-06 UTC</code> exclusive, <code>44,400</code> slots, <code>41,264</code> resolved, <code>127</code> NOAA ARs, <code>147,556</code> region rows, <code>463,530</code> <code>whole_spot</code> continuum detections, <code>2,284,856</code> feature rows, <code>551 MiB</code> Zstd Parquet; generated with <code>ssc 0.4.1–0.4.6</code>; Zenodo DOI <a href="https://doi.org/10.5281/zenodo.25895431"><code>10.5281/zenodo.25895431</code></a>, record page <a href="https://zenodo.org/records/25895431"><code>zenodo.org/records/25895431</code></a>).</td>
 </tr>
 <tr>
 <td><code>catalog-v1.0</code></td>
