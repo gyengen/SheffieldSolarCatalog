@@ -371,11 +371,35 @@ function rowsFromArrowTable(table) {
   return out;
 }
 
+const RETRY_429_DELAYS_MS = [700, 1500, 3000];
+
+function sleepMs(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function fetchWith429Retry(url, opts) {
+  for (let i = 0; ; i++) {
+    const resp = await fetch(url, opts);
+    if (resp.status !== 429 || i >= RETRY_429_DELAYS_MS.length) return resp;
+    await sleepMs(RETRY_429_DELAYS_MS[i]);
+  }
+}
+
 async function runQuery(sql) {
-  const t0 = performance.now();
-  const table = await state.conn.query(sql);
-  state.lastQueryMs = performance.now() - t0;
-  return rowsFromArrowTable(table);
+  for (let i = 0; ; i++) {
+    try {
+      const t0 = performance.now();
+      const table = await state.conn.query(sql);
+      state.lastQueryMs = performance.now() - t0;
+      return rowsFromArrowTable(table);
+    } catch (err) {
+      const msg = String(err?.message || err);
+      if (!/\b429\b|too many requests/i.test(msg) || i >= RETRY_429_DELAYS_MS.length) {
+        throw err;
+      }
+      await sleepMs(RETRY_429_DELAYS_MS[i]);
+    }
+  }
 }
 
 async function initDuckDb() {
@@ -394,8 +418,70 @@ async function initDuckDb() {
   };
   const bundle = await duckdb.selectBundle(bundles);
 
-  // Classic Blob wrapper avoids cross-origin Worker security errors on GitHub Pages.
-  const workerBlob = new Blob([`importScripts("${bundle.mainWorker}");`], {
+  // Classic Blob wrapper avoids cross-origin Worker security errors on GitHub Pages,
+  // and exposes manifest-verified byte sizes for Zenodo /content URLs whose CORS policy
+  // omits Content-Length/Accept-Ranges and returns 200 on HEAD Range: bytes=0-.
+  const workerPrelude = `
+    const __sscFileSizes = new Map();
+    self.addEventListener("message", (ev) => {
+      if (ev.data && Array.isArray(ev.data.__sscFileSizes)) {
+        ev.stopImmediatePropagation();
+        for (const [u, sz] of ev.data.__sscFileSizes) {
+          if (typeof u === "string" && Number.isFinite(sz) && sz > 0) __sscFileSizes.set(u, sz);
+        }
+      }
+    });
+    const __sscOrigOpen = XMLHttpRequest.prototype.open;
+    const __sscOrigSetHdr = XMLHttpRequest.prototype.setRequestHeader;
+    const __sscOrigGetHdr = XMLHttpRequest.prototype.getResponseHeader;
+    const __sscOrigSend = XMLHttpRequest.prototype.send;
+    XMLHttpRequest.prototype.open = function(method, url, ...rest) {
+      this.__sscMethod = String(method || "").toUpperCase();
+      this.__sscUrl = String(url || "");
+      this.__sscRange = null;
+      return __sscOrigOpen.call(this, method, url, ...rest);
+    };
+    XMLHttpRequest.prototype.setRequestHeader = function(name, value) {
+      if (String(name || "").toLowerCase() === "range") this.__sscRange = String(value || "");
+      return __sscOrigSetHdr.call(this, name, value);
+    };
+    XMLHttpRequest.prototype.getResponseHeader = function(name) {
+      const val = __sscOrigGetHdr.call(this, name);
+      if (val !== null) return val;
+      const key = String(name || "").toLowerCase();
+      const total = __sscFileSizes.get(this.__sscUrl);
+      if (total !== undefined && (this.status === 200 || this.status === 206)) {
+        if (key === "accept-ranges") return "bytes";
+        if (key === "content-length") {
+          if (this.__sscMethod === "HEAD") return String(total);
+          if (this.__sscRange === "bytes=0-0") return "1";
+          if (this.__sscRange) {
+            const m = this.__sscRange.match(/^bytes=(\\d+)-(\\d*)$/);
+            if (m) {
+              const s = Number(m[1]);
+              const e = m[2] ? Math.min(Number(m[2]), total - 1) : total - 1;
+              return String(e - s + 1);
+            }
+          }
+        }
+      }
+      return val;
+    };
+    XMLHttpRequest.prototype.send = function(...args) {
+      const res = __sscOrigSend.apply(this, args);
+      if (
+        this.__sscMethod === "HEAD"
+        && this.__sscRange === "bytes=0-"
+        && this.status === 200
+        && __sscFileSizes.has(this.__sscUrl)
+      ) {
+        Object.defineProperty(this, "status", { get: () => 206, configurable: true });
+      }
+      return res;
+    };
+    importScripts(${JSON.stringify(bundle.mainWorker)});
+  `;
+  const workerBlob = new Blob([workerPrelude], {
     type: "text/javascript",
   });
   const workerUrl = URL.createObjectURL(workerBlob);
@@ -404,6 +490,15 @@ async function initDuckDb() {
   const db = new duckdb.AsyncDuckDB(logger, worker);
   await db.instantiate(bundle.mainModule, bundle.pthreadWorker);
   URL.revokeObjectURL(workerUrl);
+
+  // DuckDB-Wasm 1.32.0 defaults to full HTTP downloads unless explicitly disabled here.
+  await db.open({
+    filesystem: {
+      reliableHeadRequests: true,
+      allowFullHTTPReads: false,
+      forceFullHTTPReads: false,
+    },
+  });
 
   const conn = await db.connect();
   state.duckdb = duckdb;
@@ -414,7 +509,7 @@ async function initDuckDb() {
 
 async function loadManifestAndRegister() {
   state.manifestUrl = parseManifestUrl();
-  const resp = await fetch(state.manifestUrl, { cache: "no-cache" });
+  const resp = await fetchWith429Retry(state.manifestUrl, { cache: "no-cache" });
   if (!resp.ok) {
     throw new Error(`Failed to fetch manifest (${resp.status}) from ${state.manifestUrl}`);
   }
@@ -481,8 +576,20 @@ async function loadManifestAndRegister() {
     if (devBanner) devBanner.insertBefore(extBadge, devBanner.querySelector(".notice-actions"));
   }
 
-  // Register summary tables for HTTP Range (directIO=true) so boot never downloads the full regions table.
-  // Keep compact coverage.parquet (< 5 MiB) buffered so 1-day slot lists switch instantaneously.
+  // Provide manifest-verified byte sizes to the Worker shim for Zenodo /content URLs
+  // (Zenodo omits Content-Length/Accept-Ranges from CORS expose headers and returns 200 on HEAD Range).
+  const sizeEntries = [];
+  for (const entry of [state.files.regions, ...state.files.spots, state.files.coverage]) {
+    if (entry && entry.url && Number.isFinite(Number(entry.bytes)) && Number(entry.bytes) > 0 && zenodoRecordFromUrl(entry.url)) {
+      sizeEntries.push([entry.url, Number(entry.bytes)]);
+    }
+  }
+  if (sizeEntries.length && state.worker) {
+    state.worker.postMessage({ __sscFileSizes: sizeEntries });
+  }
+
+  // Register large tables strictly for HTTP Range (allowFullHTTPReads=false in initDuckDb).
+  // Fetch compact coverage.parquet (< 5 MiB) once into a buffer to avoid 8-9 extra Range round-trips.
   state.registeredShards = new Set();
   await state.db.registerFileURL(
     "regions_enriched.parquet",
@@ -492,12 +599,20 @@ async function loadManifestAndRegister() {
   );
   if (state.files.coverage) {
     const covIsSmall = !state.files.coverage.bytes || state.files.coverage.bytes < 5 * 1024 * 1024;
-    await state.db.registerFileURL(
-      "coverage.parquet",
-      state.files.coverage.url,
-      state.duckdb.DuckDBDataProtocol.HTTP,
-      !covIsSmall
-    );
+    if (covIsSmall) {
+      const covResp = await fetchWith429Retry(state.files.coverage.url);
+      if (!covResp.ok) {
+        throw new Error(`Failed to fetch coverage.parquet (${covResp.status}) from ${state.files.coverage.url}`);
+      }
+      await state.db.registerFileBuffer("coverage.parquet", new Uint8Array(await covResp.arrayBuffer()));
+    } else {
+      await state.db.registerFileURL(
+        "coverage.parquet",
+        state.files.coverage.url,
+        state.duckdb.DuckDBDataProtocol.HTTP,
+        true
+      );
+    }
   }
   for (const shard of state.files.spots) {
     await state.db.registerFileURL(
