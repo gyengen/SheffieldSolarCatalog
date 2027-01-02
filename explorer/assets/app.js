@@ -610,7 +610,9 @@ async function loadSlots() {
   $("wrap-detections-only").hidden = !(state.useDayPicker && hasNonDetection);
   $("select-slot").classList.toggle("is-time-only", state.useDayPicker);
 
-  // Prefer URL ?date=..., else 2023-07-01 if available, else slot with the most spots & area.
+  // Prefer URL ?date=..., else 2023-07-01, else curated catalog-v0.2 showcase slot with live Helioviewer HMI support
+  // (2011-03-08T05:23:44Z: highest total area 1,717 MSH, bipolar NOAA 11166 near disc centre at mu=0.94),
+  // else the richest slot inside Helioviewer HMI coverage (>= 2010-12-06T06:53:41Z), else any slot.
   const params = new URLSearchParams(window.location.search);
   const reqDate = params.get("date");
   const reqNoaa = params.get("noaa");
@@ -622,9 +624,14 @@ async function loadSlots() {
   if (!initial) {
     initial = rows.find((s) => s.time_iso.startsWith("2023-07-01"));
   }
+  if (!initial) {
+    initial = rows.find((s) => s.time_iso.startsWith("2011-03-08T05:23:44"));
+  }
   if (!initial && rows.length) {
     const score = (s) => (num(s.spots) || 0) * 1000 + (num(s.area_msh) || 0) + (num(s.regions) || 0);
-    initial = rows.reduce((best, cur) => (score(cur) > score(best) ? cur : best), rows[0]);
+    const hvRows = rows.filter((s) => Number.isFinite(s.time_ms) && s.time_ms >= HV_HMI_EARLIEST_MS && (num(s.spots) || 0) > 0);
+    const pool = hvRows.length ? hvRows : rows;
+    initial = pool.reduce((best, cur) => (score(cur) > score(best) ? cur : best), pool[0]);
   }
 
   // Date bounds for filter inputs (include actual exposure date so prev-day 23:59:53 slots are selectable).
@@ -647,7 +654,7 @@ async function loadSlots() {
   // Give visitors immediate context when a high-cadence preview has mostly quiet/solar-minimum slots.
   if (state.useDayPicker && state.manifest?.catalogue_version && /^catalog-v0\./.test(String(state.manifest.catalogue_version))) {
     const detCount = rows.filter((s) => (num(s.spots) || 0) > 0).length;
-    $("notice-dataset").textContent = ` on ${state.manifest.catalogue_version} preview (${detCount}/${rows.length.toLocaleString("en-US")} slots have spots)`;
+    $("notice-dataset").textContent = ` on ${state.manifest.catalogue_version} preview (${detCount.toLocaleString("en-US")}/${rows.length.toLocaleString("en-US")} slots have spots)`;
   }
 
   rebuildSlotPickers();
