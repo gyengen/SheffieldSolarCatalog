@@ -3369,6 +3369,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#047" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.4.7
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#046" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3921,6 +3932,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#047" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.4.7
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#046" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4436,6 +4458,14 @@
 
 
 <h1 id="changes">Changes<a class="headerlink" href="#changes" title="Permanent link">&para;</a></h1>
+<h2 id="047">0.4.7<a class="headerlink" href="#047" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Per-table Parquet row groups and committed inventory preservation (science-compatible checkpoint resume from <code>0.4.1</code> to <code>0.4.6</code>):</strong></li>
+<li><strong>Per-table Parquet row-group defaults (<code>explorer/scripts/merge_chunks.py</code>, <code>explorer/scripts/enrich_regions.py</code>):</strong> Split the single shared <code>row_group_size = 75_000</code> default into <code>regions_row_group_size = 10_000</code> (for <code>regions.parquet</code> and <code>regions_enriched.parquet</code>), <code>spots_row_group_size = 50_000</code> (for <code>ssc_spots_*.parquet</code>), and <code>coverage_row_group_size = 75_000</code> (for <code>coverage.parquet</code>), with matching CLI flags (<code>--regions-row-group-size</code>, <code>--spots-row-group-size</code>, <code>--coverage-row-group-size</code>) and keeping <code>--row-group-size</code> as an optional override for all tables. Lowered the standalone <code>enrich_regions.py</code> default from <code>50_000</code> to <code>10_000</code>. Existing per-chunk writes via <code>ssc/parquet.py</code> already use <code>4,096</code>-row batches, so running <code>0.4.6</code> HPC jobs do not need to restart. <code>catalog-v0.2</code> remains immutable on Zenodo (<code>0.4.1</code> to <code>0.4.6</code>); future releases benefit automatically.</li>
+<li><strong>Preserve committed inventory snapshots in <code>register()</code> (<code>ssc/records.py</code>):</strong> Skip overwriting <code>inventory</code> rows already referenced by committed <code>observations.inputs</code> inside <code>register()</code>, preventing overlapping mid-run JSOC re-exports from silently replacing provenance records (including new keys such as <code>NOAA_ARS</code> / <code>NOAA_NUM</code> on <code>0.4.5+</code>). Startup refresh in <code>records()</code> still detects replaced or removed local files so resume re-processes genuine input changes.</li>
+<li><strong>Compatible patch resume (<code>ssc/progress.py</code>):</strong> Add <code>"0.4.6"</code> to <code>_COMPATIBLE_RESUME_VERSIONS</code> so verified checkpoints started on <code>0.4.1</code> to <code>0.4.6</code> resume cleanly on <code>0.4.7</code> while recording exact <code>resumed_from</code> provenance on <code>segments.environment</code>.</li>
+<li><strong>Verification tests:</strong> Add <code>test_merge_chunks_per_table_row_groups</code> in <code>explorer/tests/test_release_tooling.py</code>; add <code>test_committed_inventory_not_overwritten_on_resume</code> and extend <code>test_compatible_patch_resume_records_provenance</code> in <code>tests/reliability/test_streaming_and_recovery.py</code> (registered in <code>ssc/verification/metadata.json</code>).</li>
+</ul>
 <h2 id="046">0.4.6<a class="headerlink" href="#046" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>JSOC empty-JSON polling fail-fast (science-compatible checkpoint resume from <code>0.4.1</code> to <code>0.4.5</code>):</strong></li>
