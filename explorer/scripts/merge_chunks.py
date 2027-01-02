@@ -516,6 +516,11 @@ def _write_spot_shards(
     return shard_paths
 
 
+DEFAULT_REGIONS_ROW_GROUP_SIZE = 10_000
+DEFAULT_SPOTS_ROW_GROUP_SIZE = 50_000
+DEFAULT_COVERAGE_ROW_GROUP_SIZE = 75_000
+
+
 def merge_chunks(
     *,
     chunks_dir: Path | None = None,
@@ -526,12 +531,15 @@ def merge_chunks(
     catalogue_version: str,
     dataset_label: str,
     zenodo_doi: str = "PENDING",
-    ssc_version: str = "0.4.5",
+    ssc_version: str = "0.4.7",
     model_sha256: str | None = None,
     data_base_url: str = "./",
     cadence_min: int | None = 12,
     target_shard_mib: float = 950.0,
-    row_group_size: int = 75_000,
+    row_group_size: int | None = None,
+    regions_row_group_size: int = DEFAULT_REGIONS_ROW_GROUP_SIZE,
+    spots_row_group_size: int = DEFAULT_SPOTS_ROW_GROUP_SIZE,
+    coverage_row_group_size: int = DEFAULT_COVERAGE_ROW_GROUP_SIZE,
     allow_chunk_gaps: bool = False,
     ignore_done_flag: bool = False,
     strict_release: bool = False,
@@ -548,6 +556,20 @@ def merge_chunks(
         allow_chunk_gaps=allow_chunk_gaps,
         ignore_done_flag=ignore_done_flag,
     )
+
+    if row_group_size is not None:
+        effective_regions_rg = effective_spots_rg = effective_coverage_rg = row_group_size
+    else:
+        effective_regions_rg = regions_row_group_size
+        effective_spots_rg = spots_row_group_size
+        effective_coverage_rg = coverage_row_group_size
+    for label, size in (
+        ("regions_row_group_size", effective_regions_rg),
+        ("spots_row_group_size", effective_spots_rg),
+        ("coverage_row_group_size", effective_coverage_rg),
+    ):
+        if size <= 0:
+            raise ValueError(f"{label} must be a positive integer, got {size}")
 
     out_dir.mkdir(parents=True, exist_ok=True)
     target_shard_bytes = max(1, int(target_shard_mib * 1024 * 1024))
@@ -599,7 +621,7 @@ def merge_chunks(
         cov_all,
         cov_out,
         compression="zstd",
-        row_group_size=row_group_size,
+        row_group_size=effective_coverage_rg,
         write_statistics=True,
     )
 
@@ -615,7 +637,7 @@ def merge_chunks(
         reg_all,
         reg_out,
         compression="zstd",
-        row_group_size=row_group_size,
+        row_group_size=effective_regions_rg,
         write_statistics=True,
     )
 
@@ -633,7 +655,7 @@ def merge_chunks(
         enr_all,
         enr_out,
         compression="zstd",
-        row_group_size=row_group_size,
+        row_group_size=effective_regions_rg,
         write_statistics=True,
     )
 
@@ -642,7 +664,7 @@ def merge_chunks(
         chunk_spot_files,
         out_dir,
         target_shard_bytes=target_shard_bytes,
-        row_group_size=row_group_size,
+        row_group_size=effective_spots_rg,
     )
 
     files = [
@@ -693,12 +715,35 @@ def main() -> int:
     parser.add_argument("--catalogue-version", required=True, help="Release version string (e.g. catalog-v1.0).")
     parser.add_argument("--dataset-label", required=True, help="Human-readable label for manifest.json.")
     parser.add_argument("--zenodo-doi", default="PENDING", help="Zenodo DOI or PENDING.")
-    parser.add_argument("--ssc-version", default="0.4.5", help="SSC software version recorded in manifest.json.")
+    parser.add_argument("--ssc-version", default="0.4.7", help="SSC software version recorded in manifest.json.")
     parser.add_argument("--model-sha256", default=None, help="Model SHA-256 digest (defaults to ssc/models.json).")
     parser.add_argument("--data-base-url", default="./", help="Base URL written to manifest.json.")
     parser.add_argument("--cadence-min", type=int, default=12, help="Expected slot cadence in minutes.")
     parser.add_argument("--target-shard-mib", type=float, default=950.0, help="Target spot shard size in MiB.")
-    parser.add_argument("--row-group-size", type=int, default=75_000, help="Parquet row group size.")
+    parser.add_argument(
+        "--row-group-size",
+        type=int,
+        default=None,
+        help="Optional override setting the Parquet row group size for all tables.",
+    )
+    parser.add_argument(
+        "--regions-row-group-size",
+        type=int,
+        default=DEFAULT_REGIONS_ROW_GROUP_SIZE,
+        help="Parquet row group size for regions.parquet and regions_enriched.parquet.",
+    )
+    parser.add_argument(
+        "--spots-row-group-size",
+        type=int,
+        default=DEFAULT_SPOTS_ROW_GROUP_SIZE,
+        help="Parquet row group size for ssc_spots_XXXX.parquet shards.",
+    )
+    parser.add_argument(
+        "--coverage-row-group-size",
+        type=int,
+        default=DEFAULT_COVERAGE_ROW_GROUP_SIZE,
+        help="Parquet row group size for coverage.parquet.",
+    )
     parser.add_argument("--allow-chunk-gaps", action="store_true", help="Allow missing chunk IDs in range.")
     parser.add_argument("--ignore-done-flag", action="store_true", help="Do not require out/DONE marker files.")
     parser.add_argument("--strict-release", action="store_true", help="Run verify_catalogue with --strict-release.")
@@ -727,6 +772,9 @@ def main() -> int:
         cadence_min=args.cadence_min,
         target_shard_mib=args.target_shard_mib,
         row_group_size=args.row_group_size,
+        regions_row_group_size=args.regions_row_group_size,
+        spots_row_group_size=args.spots_row_group_size,
+        coverage_row_group_size=args.coverage_row_group_size,
         allow_chunk_gaps=args.allow_chunk_gaps,
         ignore_done_flag=args.ignore_done_flag,
         strict_release=args.strict_release,

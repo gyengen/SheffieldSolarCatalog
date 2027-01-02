@@ -613,3 +613,103 @@ def test_serve_range_keepalive_head_range_then_get_and_416(tmp_path: Path) -> No
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_merge_chunks_per_table_row_groups(tmp_path: Path) -> None:
+    assert merge_chunks.DEFAULT_REGIONS_ROW_GROUP_SIZE == 10_000
+    assert merge_chunks.DEFAULT_SPOTS_ROW_GROUP_SIZE == 50_000
+    assert merge_chunks.DEFAULT_COVERAGE_ROW_GROUP_SIZE == 75_000
+
+    chunks_root = tmp_path / "chunks"
+    times = [
+        datetime(2010, 5, 11, 0, 0, 0, tzinfo=timezone.utc) + timedelta(minutes=12 * i)
+        for i in range(12)
+    ]
+    cov_rows = []
+    reg_rows = []
+    spot_rows = []
+    for i, ts in enumerate(times):
+        req_iso = ts.strftime("%Y-%m-%dT%H:%M:%SZ")
+        cov_rows.append({
+            "requested_utc": req_iso,
+            "time_utc": req_iso,
+            "status": "detections",
+            "stage": "done",
+            "reason": "ok",
+            "flags": "ok",
+            "stale": 0,
+            "regions": 1,
+            "measurements": 2,
+            "device": "cpu",
+        })
+        reg_rows.append({
+            "time": ts,
+            "noaa": 11072,
+            "harpnum": 14,
+            "spots": 1,
+            "umbrae": 0,
+            "area_msh": 50.0,
+            "positive_flux_mx": 1e20,
+            "negative_flux_mx": 0.0,
+            "signed_flux_mx": 1e20,
+            "unsigned_flux_mx": 1e20,
+            "quality_flags": "ok",
+        })
+        spot_rows.append(_minimal_spot_row(
+            time=ts, feature_id=f"fid_{i}", obs_type="continuum", feature="whole_spot",
+            noaa=11072, harpnum=14, area_msh=50.0,
+        ))
+        spot_rows.append(_minimal_spot_row(
+            time=ts, feature_id=f"fid_{i}", obs_type="magnetogram", feature="whole_spot",
+            noaa=11072, harpnum=14, area_msh=50.0, flux=1e20,
+        ))
+    _make_synthetic_chunk(
+        chunks_root / "chunk_0001",
+        cov_rows=cov_rows,
+        reg_rows=reg_rows,
+        spot_rows=spot_rows,
+    )
+
+    out_per_table = tmp_path / "per_table"
+    _, errors, warnings = merge_chunks.merge_chunks(
+        chunks_dir=chunks_root,
+        out_dir=out_per_table,
+        catalogue_version="catalog-v0.3",
+        dataset_label="Row group test",
+        cadence_min=12,
+        regions_row_group_size=3,
+        spots_row_group_size=8,
+        coverage_row_group_size=6,
+    )
+    assert errors == []
+    assert warnings == []
+    assert pq.ParquetFile(out_per_table / "regions.parquet").metadata.num_row_groups == 4
+    assert pq.ParquetFile(out_per_table / "regions_enriched.parquet").metadata.num_row_groups == 4
+    assert pq.ParquetFile(out_per_table / "coverage.parquet").metadata.num_row_groups == 2
+    assert pq.ParquetFile(out_per_table / "ssc_spots_0000.parquet").metadata.num_row_groups == 3
+
+    out_override = tmp_path / "override"
+    _, errors, warnings = merge_chunks.merge_chunks(
+        chunks_dir=chunks_root,
+        out_dir=out_override,
+        catalogue_version="catalog-v0.3",
+        dataset_label="Row group override test",
+        cadence_min=12,
+        row_group_size=4,
+    )
+    assert errors == []
+    assert warnings == []
+    assert pq.ParquetFile(out_override / "regions.parquet").metadata.num_row_groups == 3
+    assert pq.ParquetFile(out_override / "regions_enriched.parquet").metadata.num_row_groups == 3
+    assert pq.ParquetFile(out_override / "coverage.parquet").metadata.num_row_groups == 3
+    assert pq.ParquetFile(out_override / "ssc_spots_0000.parquet").metadata.num_row_groups == 6
+
+    with pytest.raises(ValueError, match="positive integer"):
+        merge_chunks.merge_chunks(
+            chunks_dir=chunks_root,
+            out_dir=tmp_path / "bad",
+            catalogue_version="catalog-v0.3",
+            dataset_label="Bad row group",
+            regions_row_group_size=0,
+        )
+

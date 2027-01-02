@@ -352,7 +352,7 @@ def parquet_file_entry(path: Path, role: str, time_col: str | None = "time") -> 
     }
 
 
-def write_regions_enriched(path: Path, rows: list[dict[str, Any]], row_group_size: int = 50_000) -> Path:
+def write_regions_enriched(path: Path, rows: list[dict[str, Any]], row_group_size: int = 10_000) -> Path:
     table = pa.Table.from_pylist(rows, schema=REGIONS_ENRICHED_SCHEMA)
     pq.write_table(
         table,
@@ -388,11 +388,11 @@ def main() -> None:
     )
     parser.add_argument("--coverage", help="Optional path to coverage.parquet to include in manifest.")
     parser.add_argument("--out-dir", required=True, help="Output directory for regions_enriched.parquet and manifest.json.")
-    parser.add_argument("--row-group-size", type=int, default=50_000)
+    parser.add_argument("--row-group-size", type=int, default=10_000)
     parser.add_argument("--data-base-url", default="./")
     parser.add_argument("--catalogue-version", default=None, help="Optional catalogue release version (e.g. catalog-v0.1).")
     parser.add_argument("--zenodo-doi", default="PENDING")
-    parser.add_argument("--ssc-version", default="0.4.5")
+    parser.add_argument("--ssc-version", default="0.4.7")
     parser.add_argument("--model-sha256", default="d4d03268110740b212e96a269be2632a65a12aa128439a03ada730e15ff53cd2")
     parser.add_argument("--dataset-label", default="SSC catalogue")
     args = parser.parse_args()
