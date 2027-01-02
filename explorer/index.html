@@ -70,7 +70,7 @@
     <section class="panel datebar" aria-label="Date and layer controls">
       <div class="slot-nav">
         <button type="button" class="btn btn-sm" id="btn-prev-slot" title="Previous observation" aria-label="Previous observation">‹</button>
-        <select id="select-day" class="slot-select day-select" aria-label="Select UTC day" hidden></select>
+        <input type="date" id="select-day" class="slot-select day-select" aria-label="Select UTC day" hidden />
         <select id="select-slot" class="slot-select" aria-label="Select UTC timestamp slot">
           <option value="">Loading slots…</option>
         </select>
@@ -390,6 +390,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="./assets/app.js?v=7"></script>
+  <script type="module" src="./assets/app.js?v=8"></script>
 </body>
 </html>
