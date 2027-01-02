@@ -423,6 +423,48 @@ async function initDuckDb() {
   // omits Content-Length/Accept-Ranges and returns 200 on HEAD Range: bytes=0-.
   const workerPrelude = `
     const __sscFileSizes = new Map();
+    const __sscHeadCache = new Set();
+    const __sscRangeCache = new Map(); // url -> [{ start, end, buf }]
+    let __sscCachedBytes = 0;
+    const __SSC_MAX_CACHE_BYTES = 48 * 1024 * 1024;
+    const __SSC_READ_AHEAD = 256 * 1024;
+    const __SSC_FOOTER_WINDOW = 1024 * 1024;
+    const __SSC_MAX_ENTRY_BYTES = 8 * 1024 * 1024;
+    const __sscCacheLookup = (url, s, e) => {
+      const list = __sscRangeCache.get(url);
+      if (!list) return null;
+      for (let i = list.length - 1; i >= 0; i--) {
+        const item = list[i];
+        if (item.start <= s && item.end >= e) {
+          // Bump to MRU.
+          list.splice(i, 1);
+          list.push(item);
+          return item.buf.slice(s - item.start, e - item.start + 1);
+        }
+      }
+      return null;
+    };
+    const __sscCacheStore = (url, start, end, buf) => {
+      const sz = buf && buf.byteLength ? buf.byteLength : 0;
+      if (!sz || sz > __SSC_MAX_ENTRY_BYTES || sz !== (end - start + 1)) return;
+      let list = __sscRangeCache.get(url);
+      if (!list) { list = []; __sscRangeCache.set(url, list); }
+      list.push({ start, end, buf });
+      __sscCachedBytes += sz;
+      while (__sscCachedBytes > __SSC_MAX_CACHE_BYTES) {
+        let evicted = false;
+        for (const [k, arr] of __sscRangeCache.entries()) {
+          if (arr.length) {
+            const old = arr.shift();
+            __sscCachedBytes -= old.buf.byteLength;
+            if (!arr.length) __sscRangeCache.delete(k);
+            evicted = true;
+            break;
+          }
+        }
+        if (!evicted) break;
+      }
+    };
     self.addEventListener("message", (ev) => {
       if (ev.data && Array.isArray(ev.data.__sscFileSizes)) {
         ev.stopImmediatePropagation();
@@ -439,16 +481,28 @@ async function initDuckDb() {
       this.__sscMethod = String(method || "").toUpperCase();
       this.__sscUrl = String(url || "");
       this.__sscRange = null;
+      this.__sscRangeDeferred = false;
+      this.__sscFakeCL = null;
+      this.__sscFakeStatus = null;
+      this.__sscFakeResp = undefined;
       return __sscOrigOpen.call(this, method, url, ...rest);
     };
     XMLHttpRequest.prototype.setRequestHeader = function(name, value) {
-      if (String(name || "").toLowerCase() === "range") this.__sscRange = String(value || "");
+      if (String(name || "").toLowerCase() === "range") {
+        this.__sscRange = String(value || "");
+        if (this.__sscMethod === "GET" && __sscFileSizes.has(this.__sscUrl)) {
+          this.__sscRangeDeferred = true;
+          return;
+        }
+      }
       return __sscOrigSetHdr.call(this, name, value);
     };
     XMLHttpRequest.prototype.getResponseHeader = function(name) {
+      const key = String(name || "").toLowerCase();
+      if (key === "content-length" && this.__sscFakeCL !== null) return this.__sscFakeCL;
+      if (key === "accept-ranges" && this.__sscFakeStatus !== null) return "bytes";
       const val = __sscOrigGetHdr.call(this, name);
       if (val !== null) return val;
-      const key = String(name || "").toLowerCase();
       const total = __sscFileSizes.get(this.__sscUrl);
       if (total !== undefined && (this.status === 200 || this.status === 206)) {
         if (key === "accept-ranges") return "bytes";
@@ -468,16 +522,69 @@ async function initDuckDb() {
       return val;
     };
     XMLHttpRequest.prototype.send = function(...args) {
-      const res = __sscOrigSend.apply(this, args);
-      if (
-        this.__sscMethod === "HEAD"
-        && this.__sscRange === "bytes=0-"
-        && this.status === 200
-        && __sscFileSizes.has(this.__sscUrl)
-      ) {
-        Object.defineProperty(this, "status", { get: () => 206, configurable: true });
+      const total = __sscFileSizes.get(this.__sscUrl);
+      if (total !== undefined && this.__sscMethod === "HEAD" && this.__sscRange === "bytes=0-") {
+        if (__sscHeadCache.has(this.__sscUrl)) {
+          this.__sscFakeStatus = 206;
+          this.__sscFakeCL = String(total);
+          Object.defineProperty(this, "status", { get: () => 206, configurable: true });
+          Object.defineProperty(this, "readyState", { get: () => 4, configurable: true });
+          return;
+        }
+        const res = __sscOrigSend.apply(this, args);
+        if (this.status === 200 || this.status === 206) {
+          __sscHeadCache.add(this.__sscUrl);
+          if (this.status === 200) {
+            Object.defineProperty(this, "status", { get: () => 206, configurable: true });
+          }
+        }
+        return res;
       }
-      return res;
+      if (total !== undefined && this.__sscMethod === "GET" && this.__sscRangeDeferred && this.__sscRange) {
+        const m = this.__sscRange.match(/^bytes=(\\d+)-(\\d*)$/);
+        if (m) {
+          const s = Number(m[1]);
+          const e = m[2] ? Math.min(Number(m[2]), total - 1) : total - 1;
+          const wantLen = e - s + 1;
+          const cached = __sscCacheLookup(this.__sscUrl, s, e);
+          if (cached) {
+            this.__sscFakeStatus = 206;
+            this.__sscFakeCL = String(wantLen);
+            this.__sscFakeResp = cached;
+            Object.defineProperty(this, "status", { get: () => 206, configurable: true });
+            Object.defineProperty(this, "statusText", { get: () => "Partial Content", configurable: true });
+            Object.defineProperty(this, "readyState", { get: () => 4, configurable: true });
+            Object.defineProperty(this, "response", { get: () => cached, configurable: true });
+            return;
+          }
+          let fetchStart = s;
+          let fetchEnd = e;
+          if (wantLen < __SSC_READ_AHEAD) {
+            if (total - s <= __SSC_FOOTER_WINDOW) {
+              fetchStart = Math.max(0, total - __SSC_FOOTER_WINDOW);
+              fetchEnd = total - 1;
+            } else {
+              fetchEnd = Math.min(total - 1, s + __SSC_READ_AHEAD - 1);
+            }
+          }
+          __sscOrigSetHdr.call(this, "Range", "bytes=" + fetchStart + "-" + fetchEnd);
+          const res = __sscOrigSend.apply(this, args);
+          if ((this.status === 206 || this.status === 200) && this.response && this.response.byteLength !== undefined) {
+            const fullBuf = this.response;
+            if (fullBuf.byteLength === fetchEnd - fetchStart + 1) {
+              __sscCacheStore(this.__sscUrl, fetchStart, fetchEnd, fullBuf);
+              if (fetchStart !== s || fetchEnd !== e) {
+                const sliced = fullBuf.slice(s - fetchStart, e - fetchStart + 1);
+                this.__sscFakeCL = String(wantLen);
+                Object.defineProperty(this, "response", { get: () => sliced, configurable: true });
+              }
+            }
+          }
+          return res;
+        }
+        __sscOrigSetHdr.call(this, "Range", this.__sscRange);
+      }
+      return __sscOrigSend.apply(this, args);
     };
     importScripts(${JSON.stringify(bundle.mainWorker)});
   `;
@@ -1040,16 +1147,29 @@ function renderRegionsPager() {
 
 async function refreshDataAndView({ reloadImage = true } = {}) {
   if (!state.conn) return;
+  const reqId = (state.refreshRequestId = (state.refreshRequestId || 0) + 1);
   const f = state.appliedFilters;
   const nFilters = countActiveFilters(f);
   $("active-filter-count").textContent = String(nFilters);
   $("active-filter-count").hidden = nFilters === 0;
   $("regions-table").classList.toggle("scope-slot", f.scope === "slot");
 
+  // Kick off the full-disc Helioviewer image and coverage banner immediately so imagery loads
+  // in parallel with DuckDB queries instead of waiting seconds behind regions + spots.
+  updateCoverageBanner();
+  if (reloadImage) {
+    state.slotRows = [];
+    renderOverlay();
+    loadHelioviewerImage();
+    maybeCheckClosestImage();
+  }
+
   // 1. Always fetch overlay rows for the currently selected UTC slot (date range does not apply to slot view).
   const slotClauses = buildWhereClauses(f, state.selectedSlotIso);
   const slotWhere = slotClauses.length ? slotClauses.join(" AND ") : "1 = 1";
-  state.slotRows = await runQuery(selectSqlForRegions(slotWhere));
+  const slotRows = await runQuery(selectSqlForRegions(slotWhere));
+  if (reqId !== state.refreshRequestId) return;
+  state.slotRows = slotRows;
   if (!state.hasMagnetogramMean && state.slotRows.some((r) => num(r.mean_field_g) !== null)) {
     state.hasMagnetogramMean = true;
   }
@@ -1077,6 +1197,7 @@ async function refreshDataAndView({ reloadImage = true } = {}) {
       FROM 'regions_enriched.parquet'
       WHERE ${tableWhere}
     `);
+    if (reqId !== state.refreshRequestId) return;
     const agg = aggRows[0] || {};
     state.tableTotalRows = num(agg.total_rows) || 0;
     state.tableDistinctNoaa = num(agg.distinct_noaa) || 0;
@@ -1093,7 +1214,9 @@ async function refreshDataAndView({ reloadImage = true } = {}) {
       limit: TABLE_PAGE_SIZE,
       offset: state.tableOffset,
     });
-    state.tableRows = await runQuery(state.lastRegionSql);
+    const tableRows = await runQuery(state.lastRegionSql);
+    if (reqId !== state.refreshRequestId) return;
+    state.tableRows = tableRows;
   }
 
   if (!state.placeholdersSet) {
@@ -1126,16 +1249,10 @@ async function refreshDataAndView({ reloadImage = true } = {}) {
       : null;
     state.initialNoaaParam = null;
     if (urlMatch) {
-      await selectRegion(urlMatch, { scroll: false });
+      selectRegion(urlMatch, { scroll: false });
     } else {
-      await autoSelectLargest();
+      autoSelectLargest();
     }
-  }
-
-  await updateCoverageBanner();
-  if (reloadImage) {
-    loadHelioviewerImage();
-    maybeCheckClosestImage();
   }
 }
 
@@ -2262,7 +2379,7 @@ async function selectRegion(r, { scroll = true } = {}) {
   if (scroll) {
     $("cutouts-panel").scrollIntoView({ behavior: "smooth", block: "start" });
   }
-  await loadSpotDrilldown();
+  loadSpotDrilldown();
 }
 
 function renderDetailCard(r) {
