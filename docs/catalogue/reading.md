@@ -1,6 +1,6 @@
 # 3. Reading and querying
 
-> **Under development:** Examples below run against the live [`catalog-v0.2`](https://doi.org/10.5281/zenodo.25895431) preview (`ssc_catalog_v0.2/`, NOAA `11166`, `2011-03-07`) and use the same `Schema 2.5` Parquet layout planned for `catalog-v1.0`. Swap the folder path, region, and dates once `catalog-v1.0` is released.
+> **Under development:** Examples below run against the live [`catalog-v0.2`](https://doi.org/10.5281/zenodo.25895431) preview on [Zenodo (`zenodo.org/records/25895431`)](https://zenodo.org/records/25895431) (`ssc_catalog_v0.2/`, NOAA `11166`, `2011-03-07`) and use the same `Schema 2.5` Parquet layout planned for `catalog-v1.0`. The catalogue is hosted exclusively on Zenodo (see [direct file links](download.md)).
 
 Before running statistics, keep two essential rules in mind (see [Data dictionary](../DATA_DICTIONARY.md)):
 
