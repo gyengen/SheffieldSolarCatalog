@@ -1,5 +1,13 @@
 # Changes
 
+## 0.4.7 · 2 January 2027
+
+- **Per-table Parquet row groups and committed inventory preservation (science-compatible checkpoint resume from `0.4.1` to `0.4.6`):**
+  - **Per-table Parquet row-group defaults (`explorer/scripts/merge_chunks.py`, `explorer/scripts/enrich_regions.py`):** Split the single shared `row_group_size = 75_000` default into `regions_row_group_size = 10_000` (for `regions.parquet` and `regions_enriched.parquet`), `spots_row_group_size = 50_000` (for `ssc_spots_*.parquet`), and `coverage_row_group_size = 75_000` (for `coverage.parquet`), with matching CLI flags (`--regions-row-group-size`, `--spots-row-group-size`, `--coverage-row-group-size`) and keeping `--row-group-size` as an optional override for all tables. Lowered the standalone `enrich_regions.py` default from `50_000` to `10_000`. Existing per-chunk writes via `ssc/parquet.py` already use `4,096`-row batches, so running `0.4.6` HPC jobs do not need to restart. `catalog-v0.2` remains immutable on Zenodo (`0.4.1` to `0.4.6`); future releases benefit automatically.
+  - **Preserve committed inventory snapshots in `register()` (`ssc/records.py`):** Skip overwriting `inventory` rows already referenced by committed `observations.inputs` inside `register()`, preventing overlapping mid-run JSOC re-exports from silently replacing provenance records (including new keys such as `NOAA_ARS` / `NOAA_NUM` on `0.4.5+`). Startup refresh in `records()` still detects replaced or removed local files so resume re-processes genuine input changes.
+  - **Compatible patch resume (`ssc/progress.py`):** Add `"0.4.6"` to `_COMPATIBLE_RESUME_VERSIONS` so verified checkpoints started on `0.4.1` to `0.4.6` resume cleanly on `0.4.7` while recording exact `resumed_from` provenance on `segments.environment`.
+  - **Verification tests:** Add `test_merge_chunks_per_table_row_groups` in `explorer/tests/test_release_tooling.py`; add `test_committed_inventory_not_overwritten_on_resume` and extend `test_compatible_patch_resume_records_provenance` in `tests/reliability/test_streaming_and_recovery.py` (registered in `ssc/verification/metadata.json`).
+
 ## 0.4.6 · 31 December 2026
 
 - **JSOC empty-JSON polling fail-fast (science-compatible checkpoint resume from `0.4.1` to `0.4.5`):**

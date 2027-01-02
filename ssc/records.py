@@ -108,12 +108,22 @@ def slots(start, end, cadence):
         yield start + timedelta(minutes=i * cadence)
 
 
+def _committed_paths(db):
+    used = set()
+    for (inputs,) in db.execute("SELECT inputs FROM observations"):
+        for item in json.loads(inputs):
+            if item:
+                used.add(item[0])
+    return used
+
+
 def register(db, files):
+    committed = _committed_paths(db)
     for kind in SERIES:
         for path in files[kind]:
             local = fingerprint(path)
             row = db.execute("SELECT details FROM inventory WHERE path=?", (local[0],)).fetchone()
-            if row and json.loads(row[0])[:3] == local:
+            if row and (local[0] in committed or json.loads(row[0])[:3] == local):
                 continue
             source = describe(path, kind)
             meta = source[4]

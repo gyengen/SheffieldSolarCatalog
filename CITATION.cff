@@ -8,8 +8,8 @@ license-url: https://gyengen.github.io/SheffieldSolarCatalog/about/licensing/
 title: Sheffield Solar Catalog
 repository-code: https://github.com/gyengen/SheffieldSolarCatalog
 url: https://gyengen.github.io/SheffieldSolarCatalog/
-date-released: '2026-12-31'
-version: 0.4.6
+date-released: '2027-01-02'
+version: 0.4.7
 doi: 10.5281/zenodo.25655550
 identifiers:
   - type: doi

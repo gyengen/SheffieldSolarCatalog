@@ -737,7 +737,7 @@ def test_compatible_patch_resume_records_provenance(tmp_path):
     from ssc.progress import Progress
 
     base = dict(
-        version="0.4.6",
+        version="0.4.7",
         source_sha256="f" * 64,
         start_utc="2010-05-11T00:00:00",
         end_utc="2010-05-20T23:48:00",
@@ -755,13 +755,14 @@ def test_compatible_patch_resume_records_provenance(tmp_path):
         extrapolation=None,
     )
 
-    # 1. Compatible patch releases (0.4.1 to 0.4.5) resume cleanly and record resumed_from.
+    # 1. Compatible patch releases (0.4.1 to 0.4.6) resume cleanly and record resumed_from.
     for old_ver, old_sha in (
         ("0.4.1", "1" * 64),
         ("0.4.2", "2" * 64),
         ("0.4.3", "3" * 64),
         ("0.4.4", "4" * 64),
         ("0.4.5", "5" * 64),
+        ("0.4.6", "6" * 64),
     ):
         out = tmp_path / f"from_{old_ver}"
         out.mkdir()
@@ -778,7 +779,7 @@ def test_compatible_patch_resume_records_provenance(tmp_path):
         assert p.resumed_from == {"version": old_ver, "source_sha256": old_sha}
         row = db.execute("SELECT environment FROM segments WHERE id=?", (p.segment,)).fetchone()
         env = json.loads(row[0])
-        assert env["software_version"] == "0.4.6"
+        assert env["software_version"] == "0.4.7"
         assert env["source_sha256"] == "f" * 64
         assert env["resumed_from"] == {"version": old_ver, "source_sha256": old_sha}
         db.close()
@@ -987,3 +988,124 @@ def test_quiet_sun_zero_harps_and_resume_transport(tmp_path, monkeypatch):
     with pytest.warns(RuntimeWarning, match="incomplete"):
         main(["resume", str(out), "--batch-size", "5"])
     assert seen_opts == [("url-tar", 5)]
+
+
+def test_committed_inventory_not_overwritten_on_resume(tmp_path, monkeypatch):
+    import os
+
+    from ssc import progress, records
+
+    committed_file = tmp_path / "committed.bitmap.fits"
+    unused_file = tmp_path / "unused.bitmap.fits"
+    committed_file.write_bytes(b"original-committed")
+    unused_file.write_bytes(b"original-unused")
+
+    db = sqlite3.connect(":memory:")
+    db.executescript(progress._SCHEMA)
+
+    orig_c_fp = records.fingerprint(committed_file)
+    orig_u_fp = records.fingerprint(unused_file)
+    orig_c_meta = {
+        "record_utc": "2010-09-23T07:47:26",
+        "time_utc": "2010-09-23T07:47:26",
+        "HARPNUM": 175,
+        "NOAA_AR": 11106,
+    }
+    orig_u_meta = {
+        "record_utc": "2010-09-23T08:00:00",
+        "time_utc": "2010-09-23T08:00:00",
+        "HARPNUM": 176,
+        "NOAA_AR": 0,
+    }
+    orig_c_src = [*orig_c_fp, "a" * 64, orig_c_meta]
+    orig_u_src = [*orig_u_fp, "b" * 64, orig_u_meta]
+
+    db.execute(
+        "INSERT INTO inventory VALUES(?,?,?,?,?,?)",
+        (
+            orig_c_fp[0],
+            "harp",
+            orig_c_meta["record_utc"],
+            orig_c_meta["time_utc"],
+            175,
+            json.dumps(orig_c_src),
+        ),
+    )
+    db.execute(
+        "INSERT INTO inventory VALUES(?,?,?,?,?,?)",
+        (
+            orig_u_fp[0],
+            "harp",
+            orig_u_meta["record_utc"],
+            orig_u_meta["time_utc"],
+            176,
+            json.dumps(orig_u_src),
+        ),
+    )
+    db.execute(
+        "INSERT INTO observations(time,slot,inputs) VALUES(?,?,?)",
+        (
+            "2010-09-23T07:47:26",
+            "2010-09-23T07:48:00",
+            json.dumps([orig_c_src]),
+        ),
+    )
+
+    # Touch both files so fingerprint() mtime changes (simulating re-export).
+    os.utime(committed_file, (orig_c_fp[2] / 1e9 + 60, orig_c_fp[2] / 1e9 + 60))
+    os.utime(unused_file, (orig_u_fp[2] / 1e9 + 60, orig_u_fp[2] / 1e9 + 60))
+
+    calls = []
+
+    def fake_describe(path, kind):
+        calls.append((Path(path), kind))
+        fp = records.fingerprint(path)
+        meta = dict(orig_c_meta if Path(path) == committed_file else orig_u_meta)
+        meta["NOAA_ARS"] = "11106"
+        meta["NOAA_NUM"] = 1
+        return [*fp, "c" * 64, meta]
+
+    monkeypatch.setattr(records, "describe", fake_describe)
+
+    # 1. register() must preserve the committed inventory row and refresh only the unused row.
+    records.register(
+        db,
+        {"continuum": [], "magnetogram": [], "harp": [committed_file, unused_file]},
+    )
+    c_row = json.loads(
+        db.execute("SELECT details FROM inventory WHERE path=?", (str(committed_file),)).fetchone()[
+            0
+        ]
+    )
+    u_row = json.loads(
+        db.execute("SELECT details FROM inventory WHERE path=?", (str(unused_file),)).fetchone()[0]
+    )
+    assert c_row == orig_c_src
+    assert u_row[4]["NOAA_ARS"] == "11106"
+    assert calls == [(unused_file, "harp")]
+
+    # 2. records() startup refresh still removes deleted inventory entries so local
+    # modifications/removals are detected on resume.
+    committed_file.unlink()
+    unused_file.unlink()
+    list(
+        records.records(
+            db,
+            START,
+            START + timedelta(minutes=12),
+            360,
+            local=True,
+            preflight=lambda: None,
+            data_dir=tmp_path,
+            cadence=12,
+        )
+    )
+    c_after = db.execute(
+        "SELECT details FROM inventory WHERE path=?", (str(committed_file),)
+    ).fetchone()
+    u_after = db.execute(
+        "SELECT details FROM inventory WHERE path=?", (str(unused_file),)
+    ).fetchone()
+    assert c_after is None
+    assert u_after is None
+    db.close()

@@ -235,7 +235,7 @@
     "title": "Reproducibility and operational reliability",
     "method": "Exercise replay, invalid settings, interruption, recovery and model integrity using isolated temporary files.",
     "criterion": "The expected result was preserved or the unsafe operation was rejected.",
-    "count": 62,
+    "count": 63,
     "cases": {
       "test_bad_options": "Reject invalid processing options before processing",
       "test_plan": "Check the processing plan before acquisition",
@@ -282,8 +282,9 @@
       "test_download_files_series_subset": "Export only the requested JSOC series and keep skipped series empty",
       "test_jsoc_poll_retries_empty_json_only": "Retry empty-JSON and connection-reset JSOC polling errors but not real export errors",
       "test_jsoc_poll_empty_json_cap_fails_fast": "Fail fast after repeated consecutive empty-JSON JSOC poll responses",
-      "test_compatible_patch_resume_records_provenance": "Resume verified science-compatible 0.4.1 to 0.4.5 checkpoints while recording segment provenance",
-      "test_quiet_sun_zero_harps_and_resume_transport": "Confirm zero-HARP quiet-Sun slots against hmi.M_720s and preserve transport flags on resume"
+      "test_compatible_patch_resume_records_provenance": "Resume verified science-compatible 0.4.1 to 0.4.6 checkpoints while recording segment provenance",
+      "test_quiet_sun_zero_harps_and_resume_transport": "Confirm zero-HARP quiet-Sun slots against hmi.M_720s and preserve transport flags on resume",
+      "test_committed_inventory_not_overwritten_on_resume": "Preserve committed inventory snapshots during resume and re-export registration"
     },
     "criteria": {
       "test_bad_options": "Invalid processing options must be rejected before starting a run.",
@@ -331,8 +332,9 @@
       "test_download_files_series_subset": "series=('harp',) must issue exactly one HARP export and return empty continuum and magnetogram lists; unknown or empty series must raise ValueError before any export.",
       "test_jsoc_poll_retries_empty_json_only": "DrmsExportError wrapping an empty/non-JSON response and ConnectionResetError must retry; any other DrmsExportError (e.g. bad recordset, status=4) must raise immediately.",
       "test_jsoc_poll_empty_json_cap_fails_fast": "Six consecutive empty-JSON status=4 polling responses must raise TimeoutError immediately instead of waiting until the full export deadline, and any non-empty-JSON retryable transient error must reset the streak.",
-      "test_compatible_patch_resume_records_provenance": "Resuming 0.4.1/0.4.2/0.4.3/0.4.4/0.4.5 checkpoints on 0.4.6 must succeed only when all scientific/input settings match (ignoring transport keys), record resumed_from on segments.environment, and still reject changed settings, resume=False, unknown versions, and modified source trees on the same version.",
-      "test_quiet_sun_zero_harps_and_resume_transport": "Confirm zero-HARP slots on valid hmi.M_720s must classify as no_numbered_harp without borrowing across adjacent slots, unconfirmed slots must remain missing_harp and retry, and cli.resume() must restore and allow overriding transport flags."
+      "test_compatible_patch_resume_records_provenance": "Resuming 0.4.1/0.4.2/0.4.3/0.4.4/0.4.5/0.4.6 checkpoints on 0.4.7 must succeed only when all scientific/input settings match (ignoring transport keys), record resumed_from on segments.environment, and still reject changed settings, resume=False, unknown versions, and modified source trees on the same version.",
+      "test_quiet_sun_zero_harps_and_resume_transport": "Confirm zero-HARP slots on valid hmi.M_720s must classify as no_numbered_harp without borrowing across adjacent slots, unconfirmed slots must remain missing_harp and retry, and cli.resume() must restore and allow overriding transport flags.",
+      "test_committed_inventory_not_overwritten_on_resume": "records.register() must leave inventory rows already referenced by observations.inputs unchanged even when mtime or non-scientific metadata keys change, while still refreshing uncommitted inventory entries and allowing records.records() startup refresh to detect removed or replaced local files."
     }
   }
 }
