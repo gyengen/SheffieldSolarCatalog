@@ -13,7 +13,7 @@ import shutil
 import subprocess
 import sys
 import threading
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from functools import partial
 from http.server import ThreadingHTTPServer
 from pathlib import Path
@@ -25,8 +25,6 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parents[2]
 EXPLORER_DIR = REPO_ROOT / "explorer"
 SCRIPTS_DIR = EXPLORER_DIR / "scripts"
-REAL_V01_DIR = EXPLORER_DIR / "data" / "catalog-v0.1"
-DEMO_DIR = EXPLORER_DIR / "data"
 
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
@@ -36,12 +34,81 @@ import serve_range  # noqa: E402
 import verify_catalogue  # noqa: E402
 
 
-def _copy_v01_bundle(dest: Path) -> Path:
-    dest.mkdir(parents=True, exist_ok=True)
-    for src in REAL_V01_DIR.iterdir():
-        if src.is_file():
-            shutil.copy2(src, dest / src.name)
-    return dest
+def _build_synthetic_bundle(dest: Path, *, version: str = "catalog-v0.2") -> Path:
+    chunks_root = dest / "_chunks"
+    times = [
+        datetime(2010, 5, 11, 0, 0, 0, tzinfo=timezone.utc) + timedelta(minutes=12 * i)
+        for i in range(12)
+    ]
+    cov_rows = []
+    reg_rows = []
+    spot_rows = []
+    for i, ts in enumerate(times):
+        req_iso = ts.strftime("%Y-%m-%dT%H:%M:%SZ")
+        if i == 0:
+            cov_rows.append({
+                "requested_utc": req_iso,
+                "time_utc": req_iso,
+                "status": "detections",
+                "stage": "done",
+                "reason": "ok",
+                "flags": "ok",
+                "stale": 0,
+                "regions": 1,
+                "measurements": 2,
+                "device": "cpu",
+            })
+            reg_rows.append({
+                "time": ts,
+                "noaa": 11072,
+                "harpnum": 14,
+                "spots": 1,
+                "umbrae": 0,
+                "area_msh": 50.0,
+                "positive_flux_mx": 1e20,
+                "negative_flux_mx": 0.0,
+                "signed_flux_mx": 1e20,
+                "unsigned_flux_mx": 1e20,
+                "quality_flags": "ok",
+            })
+            spot_rows.append(_minimal_spot_row(
+                time=ts, feature_id="fid_1", obs_type="continuum", feature="whole_spot",
+                noaa=11072, harpnum=14, area_msh=50.0,
+            ))
+            spot_rows.append(_minimal_spot_row(
+                time=ts, feature_id="fid_1", obs_type="magnetogram", feature="whole_spot",
+                noaa=11072, harpnum=14, area_msh=50.0, flux=1e20,
+            ))
+        else:
+            cov_rows.append({
+                "requested_utc": req_iso,
+                "time_utc": None,
+                "status": "no_numbered_harp",
+                "stage": None,
+                "reason": None,
+                "flags": None,
+                "stale": 0,
+                "regions": 0,
+                "measurements": 0,
+                "device": None,
+            })
+    _make_synthetic_chunk(
+        chunks_root / "chunk_0001",
+        cov_rows=cov_rows,
+        reg_rows=reg_rows,
+        spot_rows=spot_rows,
+    )
+    bundle_dir = dest / "bundle"
+    _, errors, warnings = merge_chunks.merge_chunks(
+        chunks_dir=chunks_root,
+        out_dir=bundle_dir,
+        catalogue_version=version,
+        dataset_label="Synthetic regression bundle",
+        cadence_min=12,
+    )
+    assert errors == []
+    assert warnings == []
+    return bundle_dir
 
 
 def _refresh_manifest_file(manifest_path: Path, filename: str) -> None:
@@ -58,11 +125,12 @@ def _refresh_manifest_file(manifest_path: Path, filename: str) -> None:
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
 
-def test_enrich_regions_exact_parity_v01(tmp_path: Path) -> None:
+def test_enrich_regions_exact_parity_synthetic(tmp_path: Path) -> None:
+    bundle = _build_synthetic_bundle(tmp_path / "src", version="catalog-v0.2")
     out_dir = tmp_path / "enriched"
     out_dir.mkdir(parents=True, exist_ok=True)
     for name in ("regions.parquet", "coverage.parquet", "ssc_spots_0000.parquet"):
-        shutil.copy2(REAL_V01_DIR / name, out_dir / name)
+        shutil.copy2(bundle / name, out_dir / name)
 
     proc = subprocess.run(
         [
@@ -77,11 +145,11 @@ def test_enrich_regions_exact_parity_v01(tmp_path: Path) -> None:
             "--out-dir",
             str(out_dir),
             "--catalogue-version",
-            "catalog-v0.1",
+            "catalog-v0.2",
             "--dataset-label",
             "Parity test",
             "--ssc-version",
-            "0.4.1",
+            "0.4.6",
         ],
         capture_output=True,
         text=True,
@@ -89,7 +157,7 @@ def test_enrich_regions_exact_parity_v01(tmp_path: Path) -> None:
     )
     assert "Wrote" in proc.stdout
 
-    expected = pq.read_table(REAL_V01_DIR / "regions_enriched.parquet")
+    expected = pq.read_table(bundle / "regions_enriched.parquet")
     actual = pq.read_table(out_dir / "regions_enriched.parquet")
     assert actual.schema == expected.schema
     assert len(actual) == len(expected)
@@ -107,37 +175,29 @@ def test_enrich_regions_exact_parity_v01(tmp_path: Path) -> None:
     errors, warnings, _ = verify_catalogue.verify(
         out_dir,
         out_dir / "manifest.json",
-        expected_version="catalog-v0.1",
+        expected_version="catalog-v0.2",
         cadence_min=12,
     )
     assert errors == []
     assert warnings == []
 
 
-def test_verify_catalogue_positive_bundles() -> None:
-    errors_v01, warnings_v01, stats_v01 = verify_catalogue.verify(
-        REAL_V01_DIR,
-        REAL_V01_DIR / "manifest.json",
-        expected_version="catalog-v0.1",
+def test_verify_catalogue_positive_bundle(tmp_path: Path) -> None:
+    bundle = _build_synthetic_bundle(tmp_path / "src", version="catalog-v0.2")
+    errors, warnings, stats = verify_catalogue.verify(
+        bundle,
+        bundle / "manifest.json",
+        expected_version="catalog-v0.2",
         cadence_min=12,
     )
-    assert errors_v01 == []
-    assert warnings_v01 == []
-    assert stats_v01["spot_rows"] == 436
-    assert stats_v01["coverage_rows"] == 1200
-
-    errors_demo, warnings_demo, stats_demo = verify_catalogue.verify(
-        DEMO_DIR,
-        DEMO_DIR / "manifest.json",
-    )
-    assert errors_demo == []
-    assert stats_demo["coverage_rows"] == 42
-    # Regenerated demo bundle follows canonical schema order and sort order.
-    assert warnings_demo == []
+    assert errors == []
+    assert warnings == []
+    assert stats["spot_rows"] == 2
+    assert stats["coverage_rows"] == 12
 
 
 def test_verify_fault_nulled_active_flux(tmp_path: Path) -> None:
-    bundle = _copy_v01_bundle(tmp_path / "b")
+    bundle = _build_synthetic_bundle(tmp_path / "b", version="catalog-v0.2")
     fpath = bundle / "regions_enriched.parquet"
     rows = pq.read_table(fpath).to_pylist()
     for r in rows:
@@ -150,24 +210,24 @@ def test_verify_fault_nulled_active_flux(tmp_path: Path) -> None:
         compression="zstd",
     )
     _refresh_manifest_file(bundle / "manifest.json", "regions_enriched.parquet")
-    errors, _, _ = verify_catalogue.verify(bundle, bundle / "manifest.json", expected_version="catalog-v0.1")
+    errors, _, _ = verify_catalogue.verify(bundle, bundle / "manifest.json", expected_version="catalog-v0.2")
     assert any("cross-table mismatch between regions and regions_enriched" in e for e in errors)
 
 
 def test_verify_fault_unsorted_coverage(tmp_path: Path) -> None:
-    bundle = _copy_v01_bundle(tmp_path / "b")
+    bundle = _build_synthetic_bundle(tmp_path / "b", version="catalog-v0.2")
     fpath = bundle / "coverage.parquet"
     table = pq.read_table(fpath)
     rows = table.to_pylist()
-    rows[10], rows[11] = rows[11], rows[10]
+    rows[5], rows[6] = rows[6], rows[5]
     pq.write_table(pa.Table.from_pylist(rows, schema=table.schema), fpath, compression="zstd")
     _refresh_manifest_file(bundle / "manifest.json", "coverage.parquet")
-    errors, _, _ = verify_catalogue.verify(bundle, bundle / "manifest.json", expected_version="catalog-v0.1")
+    errors, _, _ = verify_catalogue.verify(bundle, bundle / "manifest.json", expected_version="catalog-v0.2")
     assert any("out-of-order timestamp" in e for e in errors)
 
 
 def test_verify_fault_duplicate_coverage_without_cadence(tmp_path: Path) -> None:
-    bundle = _copy_v01_bundle(tmp_path / "b")
+    bundle = _build_synthetic_bundle(tmp_path / "b", version="catalog-v0.2")
     fpath = bundle / "coverage.parquet"
     table = pq.read_table(fpath)
     rows = table.to_pylist()
@@ -179,7 +239,7 @@ def test_verify_fault_duplicate_coverage_without_cadence(tmp_path: Path) -> None
 
 
 def test_verify_fault_snappy_in_second_row_group(tmp_path: Path) -> None:
-    bundle = _copy_v01_bundle(tmp_path / "b")
+    bundle = _build_synthetic_bundle(tmp_path / "b", version="catalog-v0.2")
     fpath = bundle / "ssc_spots_0000.parquet"
     table = pq.read_table(fpath)
     mid = len(table) // 2
@@ -199,7 +259,7 @@ def test_verify_fault_snappy_in_second_row_group(tmp_path: Path) -> None:
 
 
 def test_verify_fault_nan_in_circularity(tmp_path: Path) -> None:
-    bundle = _copy_v01_bundle(tmp_path / "b")
+    bundle = _build_synthetic_bundle(tmp_path / "b", version="catalog-v0.2")
     fpath = bundle / "ssc_spots_0000.parquet"
     table = pq.read_table(fpath)
     rows = table.to_pylist()
@@ -211,7 +271,7 @@ def test_verify_fault_nan_in_circularity(tmp_path: Path) -> None:
 
 
 def test_verify_fault_malformed_manifest_entry_missing_name(tmp_path: Path) -> None:
-    bundle = _copy_v01_bundle(tmp_path / "b")
+    bundle = _build_synthetic_bundle(tmp_path / "b", version="catalog-v0.2")
     manifest_path = bundle / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     manifest["files"].append({"role": "spots", "rows": 0, "bytes": 0, "sha256": "deadbeef"})

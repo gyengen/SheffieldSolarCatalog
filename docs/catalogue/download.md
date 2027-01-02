@@ -18,26 +18,28 @@ Once released, the exact same verified shards and `manifest.json` will be publis
 1. **Zenodo *(canonical archival DOI)***: permanent, citable record for publications (cite the version DOI for reproducibility or the concept DOI for the latest release).
 2. **GitHub Releases *(convenient mirror)***: attached to a dedicated **`catalog-vX.Y`** release tag inside this repository (kept separate from `vX.Y.Z` software releases).
 
-### Available preview (`catalog-v0.1`)
+### Available preview (`catalog-v0.2`)
 
-Download directly from [`catalog-v0.1` on GitHub Releases](https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/catalog-v0.1) (includes `ssc_spots_0000.parquet`, `regions.parquet`, `regions_enriched.parquet`, `coverage.parquet`, and `manifest.json`), or via the `gh` CLI:
+Download the canonical 370-day preview (`2010-05-01 → 2011-05-06 UTC` exclusive, `551 MiB` / `576.9 MB` across 5 files) directly from **Zenodo**:
 
-```bash
-# Download the first real 12-min preview chunk (2010-05-11 -> 2010-05-21 UTC, 0.15 MiB)
-gh release download catalog-v0.1 \
-  --repo gyengen/SheffieldSolarCatalog \
-  --dir ./ssc_catalog_v0.1
-```
+- Version DOI: [`10.5281/zenodo.25895431`](https://doi.org/10.5281/zenodo.25895431) (`https://zenodo.org/records/25895431`)
+- Concept DOI (always resolves to latest version): [`10.5281/zenodo.25895430`](https://doi.org/10.5281/zenodo.25895430)
 
-*(Note on browser access: verified on 29 December 2026 that GitHub Releases serves `HTTP/2 206` byte-`Range` responses for Python/DuckDB/curl, **without** `Access-Control-Allow-Origin` headers. The [Static explorer](../explorer/) therefore loads the staged copy under `explorer/data/catalog-v0.1/` by default instead of fetching GitHub Releases directly.)*
-
-### Full archive command *(once `catalog-v1.0` is published)*
+Included files: `ssc_spots_0000.parquet` (`554.4 MB`), `regions_enriched.parquet` (`17.4 MB`), `regions.parquet` (`4.7 MB`), `coverage.parquet` (`295.0 kB`), and `manifest.json` (`1.7 kB`).
 
 ```bash
-gh release download catalog-v1.0 \
-  --repo gyengen/SheffieldSolarCatalog \
-  --dir ./ssc_catalog_v1.0
+# Download catalog-v0.2 files directly via Zenodo's content API
+mkdir -p ./ssc_catalog_v0.2
+for f in manifest.json coverage.parquet regions.parquet regions_enriched.parquet ssc_spots_0000.parquet; do
+  curl -fL "https://zenodo.org/api/records/25895431/files/${f}/content" -o "./ssc_catalog_v0.2/${f}"
+done
 ```
+
+*(Note on browser access: verified on 2 January 2027 that Zenodo's `/api/records/<ID>/files/<FILE>/content` endpoint serves both `Access-Control-Allow-Origin: *` and `HTTP/1.1 206 Partial Content` byte-`Range` responses (with `OPTIONS` preflight approval for `Range`), enabling the [Static explorer](../explorer/) to query `catalog-v0.2` directly from Zenodo via DuckDB-Wasm with no duplicate copy stored in git. Zenodo applies a `133 req/min` per-IP API rate limit and may return transient nginx `429 Too Many Requests` responses under tight bursts to the same URL. The earlier single-chunk preview [`catalog-v0.1`](https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/catalog-v0.1) remains archived on GitHub Releases but has been withdrawn from the Explorer.)*
+
+### Full archive *(once `catalog-v1.0` is published)*
+
+The full 16.6-year release will be published on Zenodo under its canonical DOI (and linked from the concept DOI above). GitHub Releases is not used to host full-archive copies once file counts and total size exceed practical repository limits.
 
 ## Verify your download
 
@@ -45,12 +47,12 @@ Check every downloaded file against the SHA-256 digests recorded in `manifest.js
 
 ```bash
 python3 explorer/scripts/verify_catalogue.py \
-  --dir ./ssc_catalog_v0.1 \
-  --expected-version catalog-v0.1 \
+  --dir ./ssc_catalog_v0.2 \
+  --expected-version catalog-v0.2 \
   --cadence-min 12
 ```
 
-*(Add `--strict-release` for finalised `catalog-v1.0` releases with a published Zenodo DOI. Without cloning the repository, you can check individual file checksums directly against `manifest.json` using `sha256sum` on Linux or `shasum -a 256` on macOS.)*
+*(Add `--strict-release` for finalised `catalog-v1.0` releases with a published Zenodo DOI inside `manifest.json`. Without cloning the repository, you can check individual file checksums directly against `manifest.json` using `sha256sum` on Linux or `shasum -a 256` on macOS.)*
 
 ---
 

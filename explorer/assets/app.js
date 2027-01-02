@@ -282,9 +282,38 @@ function clearError() {
   $("error-banner").hidden = true;
 }
 
+const DEFAULT_MANIFEST_URL = "https://zenodo.org/api/records/25895431/files/manifest.json/content";
+
+function zenodoRecordFromUrl(url) {
+  try {
+    const u = new URL(url);
+    const m = u.pathname.match(/^\/api\/records\/(\d+)\/files\/.+\/content$/);
+    if (m && (u.hostname === "zenodo.org" || u.hostname === "sandbox.zenodo.org")) {
+      return { origin: u.origin, host: u.hostname, id: m[1] };
+    }
+  } catch { /* ignore invalid URL */ }
+  return null;
+}
+
 function resolveFileUrl(manifestUrl, dataBaseUrl, name) {
+  if (/^https?:\/\//i.test(name)) return name;
+  const zenodo = zenodoRecordFromUrl(manifestUrl);
+  const relBase = !dataBaseUrl || dataBaseUrl === "." || dataBaseUrl === "./";
+  if (zenodo && relBase) {
+    return `${zenodo.origin}/api/records/${zenodo.id}/files/${encodeURIComponent(name)}/content`;
+  }
   const base = new URL(dataBaseUrl || "./", manifestUrl);
   return new URL(name, base).toString();
+}
+
+function effectiveZenodoDoi(manifest, manifestUrl) {
+  const raw = manifest?.zenodo_doi ? String(manifest.zenodo_doi).trim() : "";
+  if (raw && !raw.startsWith("PENDING")) return raw;
+  const zenodo = zenodoRecordFromUrl(manifestUrl);
+  if (zenodo && zenodo.host === "zenodo.org") {
+    return `10.5281/zenodo.${zenodo.id}`;
+  }
+  return "";
 }
 
 function parseUtcInput(raw) {
@@ -303,7 +332,7 @@ function parseUtcInput(raw) {
 function parseManifestUrl() {
   const params = new URLSearchParams(window.location.search);
   const custom = params.get("manifest");
-  const resolved = new URL(custom || "./data/catalog-v0.1/manifest.json", window.location.href);
+  const resolved = new URL(custom || DEFAULT_MANIFEST_URL, window.location.href);
   if (custom) {
     const isLocalHost = resolved.hostname === "localhost" || resolved.hostname === "127.0.0.1" || resolved.hostname === "[::1]";
     const sameOrigin = resolved.origin === window.location.origin;
@@ -412,36 +441,26 @@ async function loadManifestAndRegister() {
   const schemaLabel = `Schema ${manifest.schema_version || "2.5"} · SSC ${manifest.ssc_version || "-"}`;
   $("manifest-meta").textContent = manifest.dataset_label || schemaLabel;
   if ($("meta-schema")) $("meta-schema").textContent = schemaLabel;
-  const doi = manifest.zenodo_doi && !String(manifest.zenodo_doi).startsWith("PENDING")
-    ? `DOI: ${manifest.zenodo_doi}`
-    : "Zenodo DOI pending full 16.6-yr run";
+  const resolvedDoi = effectiveZenodoDoi(manifest, state.manifestUrl);
+  const doi = resolvedDoi ? `DOI: ${resolvedDoi}` : "Zenodo DOI pending full 16.6-yr run";
   $("footer-doi").textContent = doi;
 
   const switcher = $("btn-switch-dataset");
+  if (switcher) switcher.hidden = true;
   if (manifest.is_demo) {
     $("demo-banner-title").textContent = "Prototype dataset:";
     $("demo-banner-text").textContent = `${manifest.dataset_label}. ${manifest.pilot_note || ""} Use ?manifest=<url> to load another manifest.`;
     $("demo-banner").hidden = false;
     $("notice-dataset").textContent = " on a sample dataset (with solar imagery)";
-    if (switcher) {
-      switcher.href = "./";
-      switcher.textContent = "Back to v0.1 preview (May 2010)";
-      switcher.hidden = false;
-    }
   } else if (manifest.catalogue_version && /^catalog-v0\./.test(String(manifest.catalogue_version))) {
     $("demo-banner-title").textContent = `${manifest.catalogue_version} preview:`;
-    $("demo-banner-text").textContent = `${manifest.dataset_label || ""} Switch to the 2010-2025 sample to browse with live solar imagery.`;
+    const host = new URL(state.manifestUrl).host;
+    $("demo-banner-text").textContent = `${manifest.dataset_label || ""} Served directly from ${host}.`;
     $("demo-banner").hidden = false;
     $("notice-dataset").textContent = ` on ${manifest.catalogue_version} preview`;
-    if (switcher) {
-      switcher.href = "?manifest=./data/manifest.json";
-      switcher.textContent = "View 2010–2025 sample (with solar imagery)";
-      switcher.hidden = false;
-    }
   } else {
     $("demo-banner").hidden = true;
     $("notice-dataset").textContent = "";
-    if (switcher) switcher.hidden = true;
   }
 
   if (manifest.helioviewer_check_closest_image) {
@@ -2586,7 +2605,7 @@ async function loadSpotDrilldown() {
       // If DuckDB-Wasm's VFS dropped/failed to open an HTTP Range handle (e.g. strict host),
       // re-register matching shard(s) and retry once cleanly.
       const msg = String(firstErr?.message || firstErr);
-      if (/Opening file|No files found|Failed to open/i.test(msg)) {
+      if (/Opening file|No files found|Failed to open/i.test(msg) && matching.every((s) => s.bytes && s.bytes < 50 * 1024 * 1024)) {
         for (const s of matching) {
           try { await state.db.dropFile(s.name); } catch { /* ignore */ }
           await state.db.registerFileURL(
@@ -2714,7 +2733,7 @@ function escapePyString(val) {
 
 function buildReproSnippet(tab) {
   const url = state.files.regions?.url || "./data/regions_enriched.parquet";
-  const doi = state.manifest?.zenodo_doi || "PENDING_FULL_RUN_DOI";
+  const doi = effectiveZenodoDoi(state.manifest, state.manifestUrl) || "PENDING_FULL_RUN_DOI";
   const schemaVer = state.manifest?.schema_version || "2.5";
   const manifestUrl = state.manifestUrl || "";
   const whereSql = state.lastWhereSql || "1 = 1";

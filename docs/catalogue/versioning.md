@@ -1,6 +1,6 @@
 # 4. Versioning and release checks
 
-> **Under development:** Automated release checks are available via `explorer/scripts/verify_catalogue.py`. Preview release **`catalog-v0.1`** is live on GitHub Releases; `catalog-v1.0` is reserved for the complete 16.6-year archive.
+> **Under development:** Automated release checks are available via `explorer/scripts/verify_catalogue.py`. Preview release **`catalog-v0.2`** is live on Zenodo (`10.5281/zenodo.25895431`); `catalog-v1.0` is reserved for the complete 16.6-year archive.
 
 ## Separate tags inside the same repository
 
@@ -53,7 +53,8 @@ For minor updates (`catalog-v1.1`, …), pass `--compare-manifest /path/to/previ
 
 | Version | Status | Notes |
 | --- | --- | --- |
-| [`catalog-v0.1`](https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/catalog-v0.1) | *Pre-release (preview)* | `chunk_0002` (`2010-05-11 → 2010-05-21 UTC`, `1,200` slots, `436` feature rows, `683` region rows, `0.15 MiB`; generated with `ssc 0.4.1`; `63` `AlignmentError during segmentation`; Zenodo DOI pending). |
+| [`catalog-v0.1`](https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/catalog-v0.1) | *Archived preview (withdrawn from Explorer)* | `chunk_0002` (`2010-05-11 → 2010-05-21 UTC`, `1,200` slots, `436` feature rows, `683` region rows, `0.15 MiB`; generated with `ssc 0.4.1`; `63` `AlignmentError during segmentation`; Zenodo DOI pending). |
+| [`catalog-v0.2`](https://doi.org/10.5281/zenodo.25895431) | *Pre-release (active Explorer preview)* | `chunk_0001..chunk_0037` (`2010-05-01 → 2011-05-06 UTC` exclusive, `44,400` slots, `41,264` resolved, `127` NOAA ARs, `147,556` region rows, `463,530` `whole_spot` continuum detections, `2,284,856` feature rows, `551 MiB` Zstd Parquet; generated with `ssc 0.4.1–0.4.6`; Zenodo DOI `10.5281/zenodo.25895431`). |
 | `catalog-v1.0` | *In production* | Initial 16.6-year, 12-minute SDO/HMI release (May 2010 – November 2026; exclusive end `2026-12-01`). |
 
 ---
