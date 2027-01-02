@@ -186,6 +186,11 @@ const state = {
   display: { crop: true, tint: true }, // display-only: trim polar caps, solar colour map
   initialNoaaParam: null,
   bootComplete: false,
+  slotRowsCache: new Map(), // slotIso|filterKey -> rows[] (capped LRU for instant prev/next)
+  prefetchTimer: null,
+  prefetchedImages: new Set(),
+  cutoutsVisible: false,
+  cutoutObserver: null,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -614,13 +619,31 @@ async function initDuckDb() {
   state.worker = worker;
 }
 
-async function loadManifestAndRegister() {
-  state.manifestUrl = parseManifestUrl();
-  const resp = await fetchWith429Retry(state.manifestUrl, { cache: "no-cache" });
+async function fetchManifestAndCoverage() {
+  const manifestUrl = parseManifestUrl();
+  const resp = await fetchWith429Retry(manifestUrl, { cache: "no-cache" });
   if (!resp.ok) {
-    throw new Error(`Failed to fetch manifest (${resp.status}) from ${state.manifestUrl}`);
+    throw new Error(`Failed to fetch manifest (${resp.status}) from ${manifestUrl}`);
   }
   const manifest = await resp.json();
+  const base = manifest.data_base_url || "./";
+  const files = manifest.files || [];
+  const coverage = files.find((f) => f.role === "coverage" || f.name === "coverage.parquet");
+  let coverageBuf = null;
+  if (coverage && (!coverage.bytes || coverage.bytes < 5 * 1024 * 1024)) {
+    const covUrl = resolveFileUrl(manifestUrl, base, coverage.name);
+    const covResp = await fetchWith429Retry(covUrl);
+    if (!covResp.ok) {
+      throw new Error(`Failed to fetch coverage.parquet (${covResp.status}) from ${covUrl}`);
+    }
+    coverageBuf = new Uint8Array(await covResp.arrayBuffer());
+  }
+  return { manifestUrl, manifest, coverageBuf };
+}
+
+async function loadManifestAndRegister(prefetched = null) {
+  const { manifestUrl, manifest, coverageBuf } = prefetched || (await fetchManifestAndCoverage());
+  state.manifestUrl = manifestUrl;
   state.manifest = manifest;
 
   const base = manifest.data_base_url || "./";
@@ -696,7 +719,7 @@ async function loadManifestAndRegister() {
   }
 
   // Register large tables strictly for HTTP Range (allowFullHTTPReads=false in initDuckDb).
-  // Fetch compact coverage.parquet (< 5 MiB) once into a buffer to avoid 8-9 extra Range round-trips.
+  // Register compact coverage.parquet (< 5 MiB) directly from the pre-fetched buffer.
   state.registeredShards = new Set();
   await state.db.registerFileURL(
     "regions_enriched.parquet",
@@ -705,13 +728,8 @@ async function loadManifestAndRegister() {
     true
   );
   if (state.files.coverage) {
-    const covIsSmall = !state.files.coverage.bytes || state.files.coverage.bytes < 5 * 1024 * 1024;
-    if (covIsSmall) {
-      const covResp = await fetchWith429Retry(state.files.coverage.url);
-      if (!covResp.ok) {
-        throw new Error(`Failed to fetch coverage.parquet (${covResp.status}) from ${state.files.coverage.url}`);
-      }
-      await state.db.registerFileBuffer("coverage.parquet", new Uint8Array(await covResp.arrayBuffer()));
+    if (coverageBuf) {
+      await state.db.registerFileBuffer("coverage.parquet", coverageBuf);
     } else {
       await state.db.registerFileURL(
         "coverage.parquet",
@@ -1167,8 +1185,22 @@ async function refreshDataAndView({ reloadImage = true } = {}) {
   // 1. Always fetch overlay rows for the currently selected UTC slot (date range does not apply to slot view).
   const slotClauses = buildWhereClauses(f, state.selectedSlotIso);
   const slotWhere = slotClauses.length ? slotClauses.join(" AND ") : "1 = 1";
-  const slotRows = await runQuery(selectSqlForRegions(slotWhere));
-  if (reqId !== state.refreshRequestId) return;
+  const slotSql = selectSqlForRegions(slotWhere);
+  const cacheKey = `${state.selectedSlotIso}|${slotSql}`;
+  const cachedSlotRows = state.slotRowsCache.get(cacheKey);
+  let slotRows;
+  if (cachedSlotRows) {
+    slotRows = cachedSlotRows;
+    state.slotRowsCache.delete(cacheKey);
+    state.slotRowsCache.set(cacheKey, cachedSlotRows);
+  } else {
+    slotRows = await runQuery(slotSql);
+    if (reqId !== state.refreshRequestId) return;
+    state.slotRowsCache.set(cacheKey, slotRows);
+    while (state.slotRowsCache.size > 24) {
+      state.slotRowsCache.delete(state.slotRowsCache.keys().next().value);
+    }
+  }
   state.slotRows = slotRows;
   if (!state.hasMagnetogramMean && state.slotRows.some((r) => num(r.mean_field_g) !== null)) {
     state.hasMagnetogramMean = true;
@@ -1254,6 +1286,55 @@ async function refreshDataAndView({ reloadImage = true } = {}) {
       autoSelectLargest();
     }
   }
+
+  scheduleNeighborPrefetch();
+}
+
+function scheduleNeighborPrefetch() {
+  clearTimeout(state.prefetchTimer);
+  if (!state.bootComplete || !state.selectedSlotIso) return;
+  if (navigator.connection?.saveData) return;
+  const activeSlot = state.selectedSlotIso;
+  const activeFilter = state.appliedFilters;
+  const activeLayer = state.layerSourceId;
+  state.prefetchTimer = setTimeout(async () => {
+    if (state.selectedSlotIso !== activeSlot) return;
+    const list = state.navSlots.length ? state.navSlots : state.slots;
+    const idx = list.findIndex((s) => s.time_iso === activeSlot);
+    if (idx < 0) return;
+    const neighbors = [list[idx + 1], list[idx - 1]].filter(Boolean);
+    // Warm browser HTTP cache for full-disc Helioviewer PNGs on slot+1 and slot-1.
+    for (const nb of neighbors) {
+      if (isBeforeHelioviewerHmi(nb.time_iso)) continue;
+      const url = buildHelioviewerUrl(nb.time_iso, activeLayer, state.view);
+      if (state.imageCache.has(url) || state.prefetchedImages.has(url)) continue;
+      state.prefetchedImages.add(url);
+      if (state.prefetchedImages.size > 60) {
+        state.prefetchedImages.delete(state.prefetchedImages.values().next().value);
+      }
+      const pre = new Image();
+      pre.decoding = "async";
+      pre.referrerPolicy = "no-referrer";
+      pre.src = url;
+    }
+    // Prefetch 1-second regions_enriched rows for slot+1 only (gentle on Zenodo rate limits).
+    const nextSlot = list[idx + 1];
+    if (nextSlot && activeFilter.scope === "slot") {
+      const nbClauses = buildWhereClauses(activeFilter, nextSlot.time_iso);
+      const nbSql = selectSqlForRegions(nbClauses.length ? nbClauses.join(" AND ") : "1 = 1");
+      const nbKey = `${nextSlot.time_iso}|${nbSql}`;
+      if (!state.slotRowsCache.has(nbKey)) {
+        try {
+          const rows = await runQuery(nbSql);
+          if (state.selectedSlotIso !== activeSlot) return;
+          state.slotRowsCache.set(nbKey, rows);
+          while (state.slotRowsCache.size > 24) {
+            state.slotRowsCache.delete(state.slotRowsCache.keys().next().value);
+          }
+        } catch { /* best-effort background prefetch */ }
+      }
+    }
+  }, 500);
 }
 
 function isUnmeasuredSlotStatus(status) {
@@ -1721,12 +1802,15 @@ function hideTooltip() {
 }
 
 async function discoverRegionColumns() {
+  const isCanonical25 = String(state.manifest?.schema_version || "") === "2.5" && !state.manifest?.is_demo;
   let cols = [];
-  try {
-    const rows = await runQuery(`DESCRIBE SELECT * FROM 'regions_enriched.parquet'`);
-    cols = rows.map((r) => ({ name: String(r.column_name), type: String(r.column_type || "") }));
-  } catch (err) {
-    console.warn("Active-region schema discovery failed; falling back to default column list.", err);
+  if (!isCanonical25) {
+    try {
+      const rows = await runQuery(`DESCRIBE SELECT * FROM 'regions_enriched.parquet'`);
+      cols = rows.map((r) => ({ name: String(r.column_name), type: String(r.column_type || "") }));
+    } catch (err) {
+      console.warn("Active-region schema discovery failed; falling back to default column list.", err);
+    }
   }
   if (!cols.length) {
     cols = REGION_COL_CATEGORIES.flatMap(([, list]) => list).map((name) => ({ name, type: "" }));
@@ -2073,6 +2157,7 @@ function loadCutouts(r) {
   if (magLabel) magLabel.textContent = "Magnetogram · hover a spot to locate it";
   if (spotsSub) spotsSub.textContent = "Individual sunspots of the selected region · hover a row to find it on the cutouts";
 
+  const shouldLoadNow = isCutoutsNearViewport();
   const targets = [
     ["cont", "cont", 18],
     ["mag", "mag", 19],
@@ -2085,7 +2170,11 @@ function loadCutouts(r) {
     const url = buildHelioviewerUrl(r.time_iso, sourceId, view);
 
     // Avoid duplicate requests when the exact cutout URL is already loaded/in flight.
-    if (img.dataset.url === url && img.getAttribute("src")) {
+    if (img.dataset.url === url && (img.getAttribute("src") || img.dataset.pendingUrl === url)) {
+      if (shouldLoadNow && img.dataset.pendingUrl === url) {
+        delete img.dataset.pendingUrl;
+        img.src = url;
+      }
       renderCutoutSpotLabels();
       continue;
     }
@@ -2094,9 +2183,9 @@ function loadCutouts(r) {
     svg.innerHTML = "";
     img.dataset.url = url;
     img.dataset.loaded = "false";
-    msg.textContent = "Loading…";
+    msg.textContent = shouldLoadNow ? "Loading…" : "Scroll down to load cutout";
     msg.hidden = false;
-    meta.textContent = `${view.imageScale.toFixed(2)}″/px · loading…`;
+    meta.textContent = shouldLoadNow ? `${view.imageScale.toFixed(2)}″/px · loading…` : `${view.imageScale.toFixed(2)}″/px · deferred`;
 
     img.onload = () => {
       if (img.dataset.url !== url) return;
@@ -2123,8 +2212,56 @@ function loadCutouts(r) {
       msg.hidden = false;
       meta.textContent = `${view.imageScale.toFixed(2)}″/px · failed`;
     };
-    img.src = url;
+    if (shouldLoadNow) {
+      delete img.dataset.pendingUrl;
+      img.src = url;
+    } else {
+      img.removeAttribute("src");
+      img.dataset.pendingUrl = url;
+    }
   }
+}
+
+function isCutoutsNearViewport() {
+  if (state.cutoutsVisible || typeof IntersectionObserver === "undefined") return true;
+  const panel = $("cutouts-panel");
+  if (!panel) return true;
+  const rect = panel.getBoundingClientRect();
+  return rect.top < window.innerHeight && rect.bottom > 0;
+}
+
+function flushPendingCutouts() {
+  state.cutoutsVisible = true;
+  for (const domKey of ["cont", "mag"]) {
+    const img = $(`cutout-${domKey}-img`);
+    const msg = $(`cutout-${domKey}-msg`);
+    if (img && img.dataset.pendingUrl) {
+      const url = img.dataset.pendingUrl;
+      delete img.dataset.pendingUrl;
+      if (msg && msg.textContent === "Scroll down to load cutout") msg.textContent = "Loading…";
+      img.src = url;
+    }
+  }
+}
+
+function setupCutoutObserver() {
+  const panel = $("cutouts-panel");
+  if (!panel || typeof IntersectionObserver === "undefined") {
+    state.cutoutsVisible = true;
+    return;
+  }
+  state.cutoutObserver = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        state.cutoutsVisible = true;
+        flushPendingCutouts();
+      } else {
+        state.cutoutsVisible = false;
+      }
+    },
+    { rootMargin: "0px" }
+  );
+  state.cutoutObserver.observe(panel);
 }
 
 function setSpotPinHot(spotId, hot) {
@@ -2377,6 +2514,7 @@ async function selectRegion(r, { scroll = true } = {}) {
   renderDetailCard(r);
   loadCutouts(r);
   if (scroll) {
+    flushPendingCutouts();
     $("cutouts-panel").scrollIntoView({ behavior: "smooth", block: "start" });
   }
   loadSpotDrilldown();
@@ -2459,8 +2597,9 @@ function findMatchingSpotShards(isoUtc) {
 
 async function discoverSpotColumns() {
   const first = state.files.spots[0];
+  const isCanonical25 = String(state.manifest?.schema_version || "") === "2.5" && !state.manifest?.is_demo;
   let cols = [];
-  if (first) {
+  if (first && !isCanonical25) {
     try {
       const rows = await runQuery(`DESCRIBE SELECT * FROM ${sqlString(first.name)}`);
       cols = rows.map((r) => ({ name: String(r.column_name), type: String(r.column_type || "") }));
@@ -3416,10 +3555,14 @@ async function boot() {
   if (window.location.hash === "#about") openAboutFromHash({ scroll: false });
 
   wireEvents();
+  setupCutoutObserver();
   try {
     clearError();
-    await initDuckDb();
-    await loadManifestAndRegister();
+    const [, prefetched] = await Promise.all([
+      initDuckDb(),
+      fetchManifestAndCoverage(),
+    ]);
+    await loadManifestAndRegister(prefetched);
     await discoverRegionColumns();
     renderRegionTableHead();
     await discoverSpotColumns();
