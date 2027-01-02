@@ -1,6 +1,6 @@
 # 3. Reading and querying
 
-> **Under development:** Examples below run directly against the live [`catalog-v0.1`](https://github.com/gyengen/SheffieldSolarCatalog/releases/tag/catalog-v0.1) preview (`ssc_catalog_v0.1/`, NOAA `11072`, `2010-05-20`) and use the same `Schema 2.5` Parquet layout planned for `catalog-v1.0`. Swap the folder path, region, and dates once `catalog-v1.0` is released.
+> **Under development:** Examples below run against the live [`catalog-v0.2`](https://doi.org/10.5281/zenodo.25895431) preview on [Zenodo (`zenodo.org/records/25895431`)](https://zenodo.org/records/25895431) (`ssc_catalog_v0.2/`, NOAA `11166`, `2011-03-07`) and use the same `Schema 2.5` Parquet layout planned for `catalog-v1.0`. The catalogue is hosted exclusively on Zenodo (see [direct file links](download.md)).
 
 Before running statistics, keep two essential rules in mind (see [Data dictionary](../DATA_DICTIONARY.md)):
 
@@ -17,8 +17,8 @@ import duckdb
 # Query one NOAA active region across all shards
 df = duckdb.sql("""
     SELECT time, noaa, harpnum, spot_id, area_msh, lat_deg, lon_deg, quality_flags
-    FROM 'ssc_catalog_v0.1/ssc_spots_*.parquet'
-    WHERE noaa = 11072
+    FROM 'ssc_catalog_v0.2/ssc_spots_*.parquet'
+    WHERE noaa = 11166
       AND feature = 'whole_spot'
       AND obs_type = 'continuum'
     ORDER BY time, spot_id
@@ -28,15 +28,17 @@ df = duckdb.sql("""
 duckdb.sql("""
     COPY (
         SELECT time, noaa, harpnum, spot_id, area_msh, lat_deg, lon_deg, quality_flags
-        FROM 'ssc_catalog_v0.1/ssc_spots_*.parquet'
-        WHERE time >= TIMESTAMPTZ '2010-05-20 00:00:00+00'
-          AND time <  TIMESTAMPTZ '2010-05-21 00:00:00+00'
+        FROM 'ssc_catalog_v0.2/ssc_spots_*.parquet'
+        WHERE time >= TIMESTAMPTZ '2011-03-07 00:00:00+00'
+          AND time <  TIMESTAMPTZ '2011-03-08 00:00:00+00'
           AND feature = 'whole_spot'
           AND obs_type = 'continuum'
         ORDER BY time, noaa, spot_id
-    ) TO 'ssc_2010-05-20_spots.csv' (HEADER, DELIMITER ',')
+    ) TO 'ssc_2011-03-07_spots.csv' (HEADER, DELIMITER ',')
 """)
 ```
+
+*(You can also query Zenodo directly without downloading first using `read_parquet('https://zenodo.org/api/records/25895431/files/regions_enriched.parquet/content')`.)*
 
 ## PyArrow and pandas
 
@@ -44,12 +46,12 @@ duckdb.sql("""
 from glob import glob
 import pyarrow.dataset as ds
 
-shards = sorted(glob("ssc_catalog_v0.1/ssc_spots_*.parquet"))
+shards = sorted(glob("ssc_catalog_v0.2/ssc_spots_*.parquet"))
 dataset = ds.dataset(shards, format="parquet")
 table = dataset.to_table(
     columns=["time", "noaa", "harpnum", "area_msh", "lat_deg", "lon_deg"],
     filter=(
-        (ds.field("noaa") == 11072)
+        (ds.field("noaa") == 11166)
         & (ds.field("feature") == "whole_spot")
         & (ds.field("obs_type") == "continuum")
     ),
@@ -65,9 +67,9 @@ df = table.to_pandas()
 import polars as pl
 
 df = (
-    pl.scan_parquet("ssc_catalog_v0.1/ssc_spots_*.parquet")
+    pl.scan_parquet("ssc_catalog_v0.2/ssc_spots_*.parquet")
     .filter(
-        (pl.col("noaa") == 11072)
+        (pl.col("noaa") == 11166)
         & (pl.col("feature") == "whole_spot")
         & (pl.col("obs_type") == "continuum")
     )
@@ -82,7 +84,7 @@ df = (
 ```python
 import pandas as pd
 
-cov = pd.read_parquet("ssc_catalog_v0.1/coverage.parquet")
+cov = pd.read_parquet("ssc_catalog_v0.2/coverage.parquet")
 print(cov["status"].value_counts())
 ```
 

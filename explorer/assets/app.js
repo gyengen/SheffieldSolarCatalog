@@ -282,9 +282,38 @@ function clearError() {
   $("error-banner").hidden = true;
 }
 
+const DEFAULT_MANIFEST_URL = "https://zenodo.org/api/records/25895431/files/manifest.json/content";
+
+function zenodoRecordFromUrl(url) {
+  try {
+    const u = new URL(url);
+    const m = u.pathname.match(/^\/api\/records\/(\d+)\/files\/.+\/content$/);
+    if (m && (u.hostname === "zenodo.org" || u.hostname === "sandbox.zenodo.org")) {
+      return { origin: u.origin, host: u.hostname, id: m[1] };
+    }
+  } catch { /* ignore invalid URL */ }
+  return null;
+}
+
 function resolveFileUrl(manifestUrl, dataBaseUrl, name) {
+  if (/^https?:\/\//i.test(name)) return name;
+  const zenodo = zenodoRecordFromUrl(manifestUrl);
+  const relBase = !dataBaseUrl || dataBaseUrl === "." || dataBaseUrl === "./";
+  if (zenodo && relBase) {
+    return `${zenodo.origin}/api/records/${zenodo.id}/files/${encodeURIComponent(name)}/content`;
+  }
   const base = new URL(dataBaseUrl || "./", manifestUrl);
   return new URL(name, base).toString();
+}
+
+function effectiveZenodoDoi(manifest, manifestUrl) {
+  const raw = manifest?.zenodo_doi ? String(manifest.zenodo_doi).trim() : "";
+  if (raw && !raw.startsWith("PENDING")) return raw;
+  const zenodo = zenodoRecordFromUrl(manifestUrl);
+  if (zenodo && zenodo.host === "zenodo.org") {
+    return `10.5281/zenodo.${zenodo.id}`;
+  }
+  return "";
 }
 
 function parseUtcInput(raw) {
@@ -303,7 +332,7 @@ function parseUtcInput(raw) {
 function parseManifestUrl() {
   const params = new URLSearchParams(window.location.search);
   const custom = params.get("manifest");
-  const resolved = new URL(custom || "./data/catalog-v0.1/manifest.json", window.location.href);
+  const resolved = new URL(custom || DEFAULT_MANIFEST_URL, window.location.href);
   if (custom) {
     const isLocalHost = resolved.hostname === "localhost" || resolved.hostname === "127.0.0.1" || resolved.hostname === "[::1]";
     const sameOrigin = resolved.origin === window.location.origin;
@@ -412,36 +441,26 @@ async function loadManifestAndRegister() {
   const schemaLabel = `Schema ${manifest.schema_version || "2.5"} · SSC ${manifest.ssc_version || "-"}`;
   $("manifest-meta").textContent = manifest.dataset_label || schemaLabel;
   if ($("meta-schema")) $("meta-schema").textContent = schemaLabel;
-  const doi = manifest.zenodo_doi && !String(manifest.zenodo_doi).startsWith("PENDING")
-    ? `DOI: ${manifest.zenodo_doi}`
-    : "Zenodo DOI pending full 16.6-yr run";
+  const resolvedDoi = effectiveZenodoDoi(manifest, state.manifestUrl);
+  const doi = resolvedDoi ? `DOI: ${resolvedDoi}` : "Zenodo DOI pending full 16.6-yr run";
   $("footer-doi").textContent = doi;
 
   const switcher = $("btn-switch-dataset");
+  if (switcher) switcher.hidden = true;
   if (manifest.is_demo) {
     $("demo-banner-title").textContent = "Prototype dataset:";
     $("demo-banner-text").textContent = `${manifest.dataset_label}. ${manifest.pilot_note || ""} Use ?manifest=<url> to load another manifest.`;
     $("demo-banner").hidden = false;
     $("notice-dataset").textContent = " on a sample dataset (with solar imagery)";
-    if (switcher) {
-      switcher.href = "./";
-      switcher.textContent = "Back to v0.1 preview (May 2010)";
-      switcher.hidden = false;
-    }
   } else if (manifest.catalogue_version && /^catalog-v0\./.test(String(manifest.catalogue_version))) {
     $("demo-banner-title").textContent = `${manifest.catalogue_version} preview:`;
-    $("demo-banner-text").textContent = `${manifest.dataset_label || ""} Switch to the 2010-2025 sample to browse with live solar imagery.`;
+    const host = new URL(state.manifestUrl).host;
+    $("demo-banner-text").textContent = `${manifest.dataset_label || ""} Served directly from ${host}.`;
     $("demo-banner").hidden = false;
     $("notice-dataset").textContent = ` on ${manifest.catalogue_version} preview`;
-    if (switcher) {
-      switcher.href = "?manifest=./data/manifest.json";
-      switcher.textContent = "View 2010–2025 sample (with solar imagery)";
-      switcher.hidden = false;
-    }
   } else {
     $("demo-banner").hidden = true;
     $("notice-dataset").textContent = "";
-    if (switcher) switcher.hidden = true;
   }
 
   if (manifest.helioviewer_check_closest_image) {
@@ -591,7 +610,9 @@ async function loadSlots() {
   $("wrap-detections-only").hidden = !(state.useDayPicker && hasNonDetection);
   $("select-slot").classList.toggle("is-time-only", state.useDayPicker);
 
-  // Prefer URL ?date=..., else 2023-07-01 if available, else slot with the most spots & area.
+  // Prefer URL ?date=..., else 2023-07-01, else curated catalog-v0.2 showcase slot with live Helioviewer HMI support
+  // (2011-03-08T05:23:44Z: highest total area 1,717 MSH, bipolar NOAA 11166 near disc centre at mu=0.94),
+  // else the richest slot inside Helioviewer HMI coverage (>= 2010-12-06T06:53:41Z), else any slot.
   const params = new URLSearchParams(window.location.search);
   const reqDate = params.get("date");
   const reqNoaa = params.get("noaa");
@@ -603,9 +624,14 @@ async function loadSlots() {
   if (!initial) {
     initial = rows.find((s) => s.time_iso.startsWith("2023-07-01"));
   }
+  if (!initial) {
+    initial = rows.find((s) => s.time_iso.startsWith("2011-03-08T05:23:44"));
+  }
   if (!initial && rows.length) {
     const score = (s) => (num(s.spots) || 0) * 1000 + (num(s.area_msh) || 0) + (num(s.regions) || 0);
-    initial = rows.reduce((best, cur) => (score(cur) > score(best) ? cur : best), rows[0]);
+    const hvRows = rows.filter((s) => Number.isFinite(s.time_ms) && s.time_ms >= HV_HMI_EARLIEST_MS && (num(s.spots) || 0) > 0);
+    const pool = hvRows.length ? hvRows : rows;
+    initial = pool.reduce((best, cur) => (score(cur) > score(best) ? cur : best), pool[0]);
   }
 
   // Date bounds for filter inputs (include actual exposure date so prev-day 23:59:53 slots are selectable).
@@ -628,7 +654,7 @@ async function loadSlots() {
   // Give visitors immediate context when a high-cadence preview has mostly quiet/solar-minimum slots.
   if (state.useDayPicker && state.manifest?.catalogue_version && /^catalog-v0\./.test(String(state.manifest.catalogue_version))) {
     const detCount = rows.filter((s) => (num(s.spots) || 0) > 0).length;
-    $("notice-dataset").textContent = ` on ${state.manifest.catalogue_version} preview (${detCount}/${rows.length.toLocaleString("en-US")} slots have spots)`;
+    $("notice-dataset").textContent = ` on ${state.manifest.catalogue_version} preview (${detCount.toLocaleString("en-US")}/${rows.length.toLocaleString("en-US")} slots have spots)`;
   }
 
   rebuildSlotPickers();
@@ -2586,7 +2612,7 @@ async function loadSpotDrilldown() {
       // If DuckDB-Wasm's VFS dropped/failed to open an HTTP Range handle (e.g. strict host),
       // re-register matching shard(s) and retry once cleanly.
       const msg = String(firstErr?.message || firstErr);
-      if (/Opening file|No files found|Failed to open/i.test(msg)) {
+      if (/Opening file|No files found|Failed to open/i.test(msg) && matching.every((s) => s.bytes && s.bytes < 50 * 1024 * 1024)) {
         for (const s of matching) {
           try { await state.db.dropFile(s.name); } catch { /* ignore */ }
           await state.db.registerFileURL(
@@ -2714,7 +2740,7 @@ function escapePyString(val) {
 
 function buildReproSnippet(tab) {
   const url = state.files.regions?.url || "./data/regions_enriched.parquet";
-  const doi = state.manifest?.zenodo_doi || "PENDING_FULL_RUN_DOI";
+  const doi = effectiveZenodoDoi(state.manifest, state.manifestUrl) || "PENDING_FULL_RUN_DOI";
   const schemaVer = state.manifest?.schema_version || "2.5";
   const manifestUrl = state.manifestUrl || "";
   const whereSql = state.lastWhereSql || "1 = 1";

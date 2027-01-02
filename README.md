@@ -4,13 +4,13 @@
 
 > **Release `0.4.6`:** Pre-1.0 release: interfaces and schemas may still evolve before `1.0`. Optional potential-field extrapolation products are experimental.
 
-The Sheffield Solar Catalog (SSC) is an open-source Python library (Python 3.10+) for the automated identification, segmentation, and characterisation of sunspots in observations from the Helioseismic and Magnetic Imager (HMI) aboard NASA's Solar Dynamics Observatory (SDO), paired with a shared [Catalogue](https://gyengen.github.io/SheffieldSolarCatalog/catalogue/) (`catalog-v0.1` preview available; full 12-minute 2010–2026 archive in production) and a browser-based [Static Explorer](https://gyengen.github.io/SheffieldSolarCatalog/explorer/).
+The Sheffield Solar Catalog (SSC) is an open-source Python library (Python 3.10+) for the automated identification, segmentation, and characterisation of sunspots in observations from the Helioseismic and Magnetic Imager (HMI) aboard NASA's Solar Dynamics Observatory (SDO), paired with a shared [Catalogue](https://gyengen.github.io/SheffieldSolarCatalog/catalogue/) ([`catalog-v0.2`](https://doi.org/10.5281/zenodo.25895431) preview live on Zenodo; full 12-minute 2010–2026 archive in production) and a browser-based [Static Explorer](https://gyengen.github.io/SheffieldSolarCatalog/explorer/).
 
 SSC combines deep-learning whole-spot segmentation (U-Net), deterministic intensity clustering for umbral cores, spherical surface-area geometry, and reproducible streaming catalogues.
 
 ## Key features
 
-- Interactive [Static Explorer](https://gyengen.github.io/SheffieldSolarCatalog/explorer/) and shared Parquet [Catalogue](https://gyengen.github.io/SheffieldSolarCatalog/catalogue/) (`catalog-v0.1` preview live).
+- Interactive [Static Explorer](https://gyengen.github.io/SheffieldSolarCatalog/explorer/) and shared Parquet [Catalogue](https://gyengen.github.io/SheffieldSolarCatalog/catalogue/) ([`catalog-v0.2`](https://doi.org/10.5281/zenodo.25895431) preview live on Zenodo).
 - Automated whole-spot and umbra segmentation on SDO/HMI observations.
 - Geometrical, morphological, intensity, and line-of-sight-derived magnetic measurements.
 - Active-region summaries (`regions` and `regions_enriched`) and optional experimental potential-field modelling.
