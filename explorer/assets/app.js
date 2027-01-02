@@ -481,20 +481,22 @@ async function loadManifestAndRegister() {
     if (devBanner) devBanner.insertBefore(extBadge, devBanner.querySelector(".notice-actions"));
   }
 
-  // Register compact summary tables with directIO=false and spot shards with directIO=true (HTTP Range).
+  // Register summary tables for HTTP Range (directIO=true) so boot never downloads the full regions table.
+  // Keep compact coverage.parquet (< 5 MiB) buffered so 1-day slot lists switch instantaneously.
   state.registeredShards = new Set();
   await state.db.registerFileURL(
     "regions_enriched.parquet",
     state.files.regions.url,
     state.duckdb.DuckDBDataProtocol.HTTP,
-    false
+    true
   );
   if (state.files.coverage) {
+    const covIsSmall = !state.files.coverage.bytes || state.files.coverage.bytes < 5 * 1024 * 1024;
     await state.db.registerFileURL(
       "coverage.parquet",
       state.files.coverage.url,
       state.duckdb.DuckDBDataProtocol.HTTP,
-      false
+      !covIsSmall
     );
   }
   for (const shard of state.files.spots) {
@@ -507,13 +509,8 @@ async function loadManifestAndRegister() {
     state.registeredShards.add(shard.name);
   }
 
-  // Discover whether optional mean_field_g column exists & has any non-null values
-  try {
-    const colCheck = await runQuery(`SELECT COUNT(mean_field_g) AS n FROM 'regions_enriched.parquet'`);
-    state.hasMagnetogramMean = (colCheck[0]?.n || 0) > 0;
-  } catch {
-    state.hasMagnetogramMean = false;
-  }
+  // Discovered lazily from loaded rows so boot never triggers a full-table scan on regions_enriched.parquet.
+  state.hasMagnetogramMean = false;
 
   // Detect real SSC coverage.parquet schema (requested_utc/time_utc/measurements) vs legacy demo (slot/actual/spots).
   state.coverageSchema = null;
@@ -542,20 +539,10 @@ function normalizeCoverageIso(raw) {
 }
 
 async function loadSlots() {
-  const regRows = await runQuery(`
-    SELECT
-      strftime(CAST(time AS TIMESTAMP), '%Y-%m-%dT%H:%M:%SZ') AS time_iso,
-      CAST(epoch_ms(CAST(time AS TIMESTAMP)) AS DOUBLE) AS time_ms,
-      COUNT(*) AS regions,
-      COALESCE(SUM(spots), 0) AS spots,
-      COALESCE(SUM(area_msh), 0) AS area_msh
-    FROM 'regions_enriched.parquet'
-    GROUP BY time
-    ORDER BY time ASC
-  `);
-
-  let rows = regRows;
+  let rows = [];
   if (state.coverageSchema?.isSscSchema) {
+    // Build the slot calendar strictly from compact coverage.parquet so boot never downloads
+    // or scans the entire regions_enriched.parquet table (which grows to hundreds of MB on v1.0).
     const stageExpr = state.coverageSchema.hasStage ? "stage" : "NULL AS stage";
     const covRows = await runQuery(`
       SELECT
@@ -564,21 +551,18 @@ async function loadSlots() {
         status,
         ${stageExpr},
         reason,
-        flags
+        flags,
+        regions,
+        ${state.coverageSchema.countCol} AS meas_count
       FROM 'coverage.parquet'
       ORDER BY requested_utc ASC
     `);
-    const regByIso = new Map(regRows.map((r) => [r.time_iso, r]));
-    const seen = new Set();
-    const merged = [];
     for (const c of covRows) {
       const obsIso = normalizeCoverageIso(c.time_utc);
       const reqIso = normalizeCoverageIso(c.requested_utc);
       const timeIso = obsIso || reqIso;
       if (!timeIso) continue;
-      const reg = obsIso ? regByIso.get(obsIso) : null;
-      if (reg) seen.add(obsIso);
-      merged.push({
+      rows.push({
         time_iso: timeIso,
         time_ms: Date.parse(timeIso),
         requested_iso: reqIso,
@@ -587,16 +571,25 @@ async function loadSlots() {
         stage: c.stage ? String(c.stage) : null,
         reason: c.reason ? String(c.reason) : null,
         flags: c.flags ? String(c.flags) : null,
-        regions: reg ? reg.regions : 0,
-        spots: reg ? reg.spots : 0,
-        area_msh: reg ? reg.area_msh : 0,
+        regions: num(c.regions) || 0,
+        meas_count: num(c.meas_count) || 0,
+        spots: null,
+        area_msh: null,
       });
     }
-    for (const r of regRows) {
-      if (!seen.has(r.time_iso)) merged.push(r);
-    }
-    merged.sort((a, b) => a.time_ms - b.time_ms);
-    rows = merged;
+    rows.sort((a, b) => a.time_ms - b.time_ms);
+  } else {
+    rows = await runQuery(`
+      SELECT
+        strftime(CAST(time AS TIMESTAMP), '%Y-%m-%dT%H:%M:%SZ') AS time_iso,
+        CAST(epoch_ms(CAST(time AS TIMESTAMP)) AS DOUBLE) AS time_ms,
+        COUNT(*) AS regions,
+        COALESCE(SUM(spots), 0) AS spots,
+        COALESCE(SUM(area_msh), 0) AS area_msh
+      FROM 'regions_enriched.parquet'
+      GROUP BY time
+      ORDER BY time ASC
+    `);
   }
 
   state.slots = rows;
@@ -605,7 +598,7 @@ async function loadSlots() {
   state.detectionsOnly = false;
   $("toggle-detections-only").checked = false;
 
-  const hasNonDetection = rows.some((s) => (num(s.spots) || 0) === 0);
+  const hasNonDetection = rows.some((s) => !isDetectionSlot(s));
   $("select-day").hidden = !state.useDayPicker;
   $("wrap-detections-only").hidden = !(state.useDayPicker && hasNonDetection);
   $("select-slot").classList.toggle("is-time-only", state.useDayPicker);
@@ -628,13 +621,12 @@ async function loadSlots() {
     initial = rows.find((s) => s.time_iso.startsWith("2011-03-08T05:23:44"));
   }
   if (!initial && rows.length) {
-    const score = (s) => (num(s.spots) || 0) * 1000 + (num(s.area_msh) || 0) + (num(s.regions) || 0);
-    const hvRows = rows.filter((s) => Number.isFinite(s.time_ms) && s.time_ms >= HV_HMI_EARLIEST_MS && (num(s.spots) || 0) > 0);
+    const hvRows = rows.filter((s) => Number.isFinite(s.time_ms) && s.time_ms >= HV_HMI_EARLIEST_MS && isDetectionSlot(s));
     const pool = hvRows.length ? hvRows : rows;
-    initial = pool.reduce((best, cur) => (score(cur) > score(best) ? cur : best), pool[0]);
+    initial = pool.reduce((best, cur) => (slotScore(cur) > slotScore(best) ? cur : best), pool[0]);
   }
 
-  // Date bounds for filter inputs (include actual exposure date so prev-day 23:59:53 slots are selectable).
+  // Date bounds for date picker and filter inputs (include actual exposure date for prev-day 23:59:53 slots).
   if (rows.length) {
     const allDates = rows
       .flatMap((s) => [s.time_iso?.slice(0, 10), s.requested_iso?.slice(0, 10)])
@@ -642,6 +634,8 @@ async function loadSlots() {
       .sort();
     const minDate = allDates[0] || rows[0].time_iso.slice(0, 10);
     const maxDate = allDates[allDates.length - 1] || rows[rows.length - 1].time_iso.slice(0, 10);
+    $("select-day").min = minDate;
+    $("select-day").max = maxDate;
     $("filter-date-from").min = minDate;
     $("filter-date-from").max = maxDate;
     $("filter-date-to").min = minDate;
@@ -653,7 +647,7 @@ async function loadSlots() {
 
   // Give visitors immediate context when a high-cadence preview has mostly quiet/solar-minimum slots.
   if (state.useDayPicker && state.manifest?.catalogue_version && /^catalog-v0\./.test(String(state.manifest.catalogue_version))) {
-    const detCount = rows.filter((s) => (num(s.spots) || 0) > 0).length;
+    const detCount = rows.filter(isDetectionSlot).length;
     $("notice-dataset").textContent = ` on ${state.manifest.catalogue_version} preview (${detCount.toLocaleString("en-US")}/${rows.length.toLocaleString("en-US")} slots have spots)`;
   }
 
@@ -668,37 +662,30 @@ function slotDayKey(s) {
 }
 
 function isDetectionSlot(s) {
+  if (s.status === "detections") return true;
+  if (s.status && s.status !== "detections") return false;
   return (num(s.spots) || 0) > 0;
 }
 
-function summarizeDayCounts(slots) {
-  let det = 0;
-  let quiet = 0;
-  let failed = 0;
-  let noHarp = 0;
-  let missHarp = 0;
-  let missCont = 0;
-  for (const s of slots) {
-    if (isDetectionSlot(s)) det++;
-    else if (s.status === "no_spots") quiet++;
-    else if (s.status === "failed") failed++;
-    else if (s.status === "no_numbered_harp") noHarp++;
-    else if (s.status === "missing_harp") missHarp++;
-    else if (s.status === "missing_continuum") missCont++;
+function slotScore(s) {
+  if (s.spots !== null && s.spots !== undefined) {
+    return (num(s.spots) || 0) * 1000 + (num(s.area_msh) || 0) + (num(s.regions) || 0);
   }
-  const parts = [];
-  if (det) parts.push(`${det} det`);
-  if (quiet) parts.push(`${quiet} quiet`);
-  if (noHarp) parts.push(`${noHarp} no HARP`);
-  if (missHarp) parts.push(`${missHarp} miss`);
-  if (failed) parts.push(`${failed} fail`);
-  if (missCont) parts.push(`${missCont} no cont`);
-  return parts.join(", ") || `${slots.length} slots`;
+  return (isDetectionSlot(s) ? 1e9 : 0) + (num(s.meas_count) || 0) * 10 + (num(s.regions) || 0);
 }
 
 function formatSlotOptionText(s, timeOnly) {
   const hasRegions = !s.status || s.status === "detections" || s.status === "no_spots";
-  const suffix = hasRegions ? `(${s.regions} AR · ${s.spots} sp)` : `[${s.status}]`;
+  let suffix;
+  if (!hasRegions) {
+    suffix = `[${s.status}]`;
+  } else if (s.spots !== null && s.spots !== undefined) {
+    suffix = `(${s.regions} AR · ${s.spots} sp)`;
+  } else if (s.status === "detections") {
+    suffix = `(${s.regions} AR · det)`;
+  } else {
+    suffix = `(${s.regions} AR · quiet)`;
+  }
   let ts;
   if (timeOnly) {
     const prevDay = s.time_iso.slice(0, 10) !== slotDayKey(s);
@@ -734,27 +721,6 @@ function rebuildSlotPickers() {
   }
   state.days = [...byDay.entries()].map(([day, list]) => ({ day, list }));
 
-  const byMonth = new Map();
-  for (const entry of state.days) {
-    const ym = entry.day.slice(0, 7);
-    if (!byMonth.has(ym)) byMonth.set(ym, []);
-    byMonth.get(ym).push(entry);
-  }
-  if (byMonth.size > 1) {
-    $("select-day").innerHTML = [...byMonth.entries()]
-      .map(([ym, entries]) => {
-        const opts = entries
-          .map(({ day, list }) => `<option value="${escapeHtml(day)}">${escapeHtml(day)} · ${escapeHtml(summarizeDayCounts(list))}</option>`)
-          .join("");
-        return `<optgroup label="${escapeHtml(ym)}">${opts}</optgroup>`;
-      })
-      .join("");
-  } else {
-    $("select-day").innerHTML = state.days
-      .map(({ day, list }) => `<option value="${escapeHtml(day)}">${escapeHtml(day)} · ${escapeHtml(summarizeDayCounts(list))}</option>`)
-      .join("");
-  }
-
   const curSlot = state.slotByIso.get(state.selectedSlotIso);
   const curDay = curSlot ? slotDayKey(curSlot) : state.selectedDay;
   const activeDay = byDay.has(curDay) ? curDay : (state.days[0]?.day || null);
@@ -769,6 +735,12 @@ function populateTimeSelectForDay(day) {
   $("select-slot").innerHTML = list
     .map((s) => `<option value="${escapeHtml(s.time_iso)}">${escapeHtml(formatSlotOptionText(s, true))}</option>`)
     .join("");
+  // Keep scrubber scoped to the active 1-day range when browsing multi-day archives.
+  if (state.useDayPicker) {
+    const scrubber = $("slot-scrubber");
+    scrubber.min = "0";
+    scrubber.max = String(Math.max(0, list.length - 1));
+  }
 }
 
 function findNearestSlot(targetMs, list = state.slots) {
@@ -811,11 +783,20 @@ function syncSlotControls() {
     }
   }
 
+  const dayList = state.useDayPicker
+    ? (state.days.find((d) => d.day === state.selectedDay)?.list || [])
+    : activeList;
   const idx = activeList.findIndex((s) => s.time_iso === state.selectedSlotIso);
+  const scrubIdx = state.useDayPicker
+    ? dayList.findIndex((s) => s.time_iso === state.selectedSlotIso)
+    : idx;
   if (idx >= 0) {
     $("select-slot").value = state.selectedSlotIso;
-    $("slot-scrubber").value = String(idx);
-    $("scrubber-readout").textContent = `${idx + 1} / ${activeList.length}`;
+    if (scrubIdx >= 0) {
+      $("slot-scrubber").max = String(Math.max(0, dayList.length - 1));
+      $("slot-scrubber").value = String(scrubIdx);
+      $("scrubber-readout").textContent = `${scrubIdx + 1} / ${dayList.length}`;
+    }
     $("input-utc-snap").value = state.selectedSlotIso.slice(0, 16);
     $("btn-prev-slot").disabled = idx === 0;
     $("btn-next-slot").disabled = idx === activeList.length - 1;
@@ -954,6 +935,9 @@ async function refreshDataAndView({ reloadImage = true } = {}) {
   const slotClauses = buildWhereClauses(f, state.selectedSlotIso);
   const slotWhere = slotClauses.length ? slotClauses.join(" AND ") : "1 = 1";
   state.slotRows = await runQuery(selectSqlForRegions(slotWhere));
+  if (!state.hasMagnetogramMean && state.slotRows.some((r) => num(r.mean_field_g) !== null)) {
+    state.hasMagnetogramMean = true;
+  }
 
   // 2. Fetch table rows according to table scope (paginated in "all" mode to avoid freezing large releases).
   const tableClauses = buildWhereClauses(f, null);
@@ -2184,7 +2168,7 @@ function renderDetailCard(r) {
   const spreadX = num(r.x_arcsec_min) !== null ? `[${fmt(r.x_arcsec_min, 1)}, ${fmt(r.x_arcsec_max, 1)}]″` : "NULL";
   const spreadY = num(r.y_arcsec_min) !== null ? `[${fmt(r.y_arcsec_min, 1)}, ${fmt(r.y_arcsec_max, 1)}]″` : "NULL";
   const meanB = num(r.mean_field_g);
-  const magNote = meanB !== null ? `${fmt(meanB, 1)} G` : (state.hasMagnetogramMean ? "NULL" : "NULL (no mag rows)");
+  const magNote = meanB !== null ? `${fmt(meanB, 1)} G` : "NULL";
 
   $("detail-grid").innerHTML = `
     <div class="detail-card">
@@ -2828,13 +2812,23 @@ function wireEvents() {
   // Slot navigation
   $("select-day").addEventListener("change", (ev) => {
     const day = ev.target.value;
-    state.selectedDay = day;
-    populateTimeSelectForDay(day);
-    const entry = state.days.find((d) => d.day === day);
+    if (!day) return;
+    let entry = state.days.find((d) => d.day === day);
+    if (!entry && state.days.length) {
+      // Snap to nearest available day if a user enters a date outside the current filter/coverage.
+      const targetMs = parseUtcInput(day);
+      const nearest = findNearestSlot(targetMs, state.navSlots.length ? state.navSlots : state.slots);
+      if (nearest) {
+        const nearestDay = slotDayKey(nearest);
+        entry = state.days.find((d) => d.day === nearestDay);
+        $("select-day").value = nearestDay;
+      }
+    }
     if (entry?.list?.length) {
+      state.selectedDay = entry.day;
+      populateTimeSelectForDay(entry.day);
       // Land on the richest slot in that day (so clicking a day with detections shows them immediately).
-      const score = (s) => (num(s.spots) || 0) * 1000 + (num(s.area_msh) || 0) + (num(s.regions) || 0);
-      const best = entry.list.reduce((b, cur) => (score(cur) > score(b) ? cur : b), entry.list[0]);
+      const best = entry.list.reduce((b, cur) => (slotScore(cur) > slotScore(b) ? cur : b), entry.list[0]);
       state.selectedSlotIso = best.time_iso;
       syncSlotControls();
       refreshDataAndView({ reloadImage: true });
@@ -2846,8 +2840,7 @@ function wireEvents() {
     rebuildSlotPickers();
     const activeList = state.navSlots.length ? state.navSlots : state.slots;
     if (!activeList.some((s) => s.time_iso === state.selectedSlotIso) && activeList.length) {
-      const score = (s) => (num(s.spots) || 0) * 1000 + (num(s.area_msh) || 0) + (num(s.regions) || 0);
-      const best = activeList.reduce((b, cur) => (score(cur) > score(b) ? cur : b), activeList[0]);
+      const best = activeList.reduce((b, cur) => (slotScore(cur) > slotScore(b) ? cur : b), activeList[0]);
       state.selectedSlotIso = best.time_iso;
     }
     syncSlotControls();
@@ -2892,21 +2885,15 @@ function wireEvents() {
     }
   });
 
-  // Debounced scrubber (rate-limit etiquette: do not fire takeScreenshot on every tick!)
+  // Debounced scrubber scoped to the active 1-day range in multi-day archives.
   $("slot-scrubber").addEventListener("input", (ev) => {
-    const activeList = state.navSlots.length ? state.navSlots : state.slots;
+    const dayList = state.useDayPicker
+      ? (state.days.find((d) => d.day === state.selectedDay)?.list || [])
+      : (state.navSlots.length ? state.navSlots : state.slots);
     const idx = Number(ev.target.value);
-    const slot = activeList[idx];
+    const slot = dayList[idx];
     if (!slot) return;
-    $("scrubber-readout").textContent = `${idx + 1} / ${activeList.length}`;
-    if (state.useDayPicker) {
-      const day = slotDayKey(slot);
-      if (day !== state.selectedDay && state.days.some((d) => d.day === day)) {
-        state.selectedDay = day;
-        $("select-day").value = day;
-        populateTimeSelectForDay(day);
-      }
-    }
+    $("scrubber-readout").textContent = `${idx + 1} / ${dayList.length}`;
     $("select-slot").value = slot.time_iso;
     $("meta-utc").textContent = fmtShortUtc(slot.time_iso);
     clearTimeout(state.scrubTimer);
